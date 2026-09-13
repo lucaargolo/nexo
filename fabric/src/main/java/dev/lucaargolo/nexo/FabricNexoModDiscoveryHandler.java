@@ -37,7 +37,8 @@ public class FabricNexoModDiscoveryHandler extends NexoModDiscoveryHandler {
                 for (String entry : Files.readString(Path.of(fabricCp)).split(File.pathSeparator)) {
                     NexoModDiscoveryHandler.addPath(Path.of(entry), jars, dirs);
                 }
-            } catch (IOException ignored) {
+            } catch (IOException e) {
+                NexoMinecraft.LOGGER.warn("Failed to read Fabric remap classpath file '{}'; continuing mod discovery", fabricCp, e);
             }
         }
 
@@ -53,7 +54,8 @@ public class FabricNexoModDiscoveryHandler extends NexoModDiscoveryHandler {
             try (var stream = Files.list(modsDir)) {
                 stream.filter(p -> p.getFileName().toString().endsWith(".jar"))
                       .forEach(p -> NexoModDiscoveryHandler.addPath(p, jars, dirs));
-            } catch (IOException ignored) {
+            } catch (IOException e) {
+                NexoMinecraft.LOGGER.warn("Failed to list Fabric mods directory '{}'; continuing mod discovery", modsDir, e);
             }
         }
 

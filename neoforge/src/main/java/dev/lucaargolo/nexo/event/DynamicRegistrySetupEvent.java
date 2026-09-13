@@ -2,16 +2,17 @@ package dev.lucaargolo.nexo.event;
 
 import dev.lucaargolo.nexo.util.DynamicRegistryView;
 import net.neoforged.bus.api.Event;
+import org.jetbrains.annotations.NotNull;
 
 public class DynamicRegistrySetupEvent extends Event {
 
-    private final DynamicRegistryView view;
+    private final @NotNull DynamicRegistryView view;
 
-    public DynamicRegistrySetupEvent(DynamicRegistryView view) {
+    public DynamicRegistrySetupEvent(@NotNull DynamicRegistryView view) {
         this.view = view;
     }
 
-    public DynamicRegistryView view() {
+    public @NotNull DynamicRegistryView view() {
         return view;
     }
 

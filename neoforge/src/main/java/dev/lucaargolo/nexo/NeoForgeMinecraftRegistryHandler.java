@@ -235,13 +235,17 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
         private final MinecraftScreen.ScreenCrafter<D> screenCrafter;
 
         public ExtendedMenuTypeImpl(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> screen, MinecraftScreen.MenuCrafter<D> menuCrafter, MinecraftScreen.ScreenCrafter<D> screenCrafter) {
-            super((IContainerFactory<AbstractContainerMenu>) (id, inventory, buf) -> {
+            super(createMenuFactory(nexo, screen, menuCrafter), FeatureFlags.VANILLA_SET);
+            this.menuCrafter = menuCrafter;
+            this.screenCrafter = screenCrafter;
+        }
+
+        private static <D> IContainerFactory<AbstractContainerMenu> createMenuFactory(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> screen, @NotNull MinecraftScreen.MenuCrafter<D> menuCrafter) {
+            return (id, inventory, buf) -> {
                 D data = NexoMinecraft.packetCodec(screen.data()).decode(buf);
                 Unit<?> owner = MinecraftScreenUnit.decodeOwner(nexo, buf, inventory.player.level());
                 return menuCrafter.craft(new MinecraftScreen.MenuParameters<>(MinecraftScreen.MENU_HOLDER_MAP.get(screen.location()).value(), id, inventory, data, owner));
-            }, FeatureFlags.VANILLA_SET);
-            this.menuCrafter = menuCrafter;
-            this.screenCrafter = screenCrafter;
+            };
         }
 
         @Override

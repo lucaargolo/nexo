@@ -8,13 +8,13 @@ import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
 import dev.lucaargolo.nexo.unit.fluid.NeoForgeMinecraftFluidUnit;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -28,8 +28,8 @@ public class NeoForgeVaultFluidHandler implements IFluidHandler {
 
     public NeoForgeVaultFluidHandler(@NotNull NexoMinecraft nexo, @NotNull List<? extends Vault.Slotted<FluidUnit>> vaults) {
         this.nexo = nexo;
-        this.vaults = List.copyOf(new ArrayList<>(vaults));
-        FluidUnit water = nexo.unit(MinecraftFeatureType.FLUID.convert(nexo, net.minecraft.world.level.material.Fluids.WATER));
+        this.vaults = List.copyOf(vaults);
+        FluidUnit water = nexo.unit(MinecraftFeatureType.FLUID.convert(nexo, Fluids.WATER));
         this.empty = water.decrement(water.amount(), water.divisor());
         this.offsets = new int[this.vaults.size() + 1];
         for (int index = 0; index < this.vaults.size(); index++) {

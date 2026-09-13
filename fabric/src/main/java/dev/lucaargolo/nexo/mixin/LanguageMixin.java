@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class LanguageMixin {
 
     @Inject(method = "getOrDefault(Ljava/lang/String;)Ljava/lang/String;", at = @At("RETURN"), cancellable = true)
-    private void exposeNexoTranslations(@NotNull String key, CallbackInfoReturnable<String> callbackInfo) {
+    private void nexo$exposeTranslations(@NotNull String key, @NotNull CallbackInfoReturnable<@NotNull String> callbackInfo) {
         if (MinecraftLanguageHandler.isMinecraftLookup()) {
             return;
         }

@@ -105,7 +105,7 @@ public class NeoForgeNexoModContainer extends ModContainer {
 
         @Override
         public IModFileInfo getOwningFile() {
-            return new FileInfo(mod);
+            return new FileInfo(this);
         }
 
         @Override
@@ -115,10 +115,10 @@ public class NeoForgeNexoModContainer extends ModContainer {
 
     }
 
-    private record FileInfo(Nexo.Mod mod) implements IModFileInfo {
+    private record FileInfo(ModInfo modInfo) implements IModFileInfo {
         @Override
         public List<IModInfo> getMods() {
-            return List.of();
+            return List.of(modInfo);
         }
 
         @Override
@@ -148,12 +148,12 @@ public class NeoForgeNexoModContainer extends ModContainer {
 
         @Override
         public String moduleName() {
-            return mod.value();
+            return modInfo.mod().value();
         }
 
         @Override
         public String versionString() {
-            return "0.0.0";
+            return modInfo.mod().version();
         }
 
         @Override
@@ -184,7 +184,7 @@ public class NeoForgeNexoModContainer extends ModContainer {
         }
         @Override
         public ModContainer loadMod(IModInfo info, ModFileScanData scanData, ModuleLayer layer) {
-            return null;
+            throw new UnsupportedOperationException("Nexo synthetic mod containers are injected into ModList and cannot be loaded through the language loader");
         }
     }
 

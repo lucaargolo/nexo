@@ -39,20 +39,19 @@ public class FabricMinecraftScreenUnit<D> extends MinecraftScreenUnit<D> {
                 if(entity instanceof MinecraftEntityUnit<?> minecraftEntity && minecraftEntity.get() instanceof ServerPlayer player) {
                     Class<MinecraftScreen.ExtendedMenuType<D>> type = Nexo.type(MinecraftScreen.ExtendedMenuType.class);
                     MinecraftScreen.ExtendedMenuType<D> menuType = type.cast(MinecraftScreen.MENU_HOLDER_MAP.get(feature.location()).value());
-                    return player.openMenu(new ExtendedScreenHandlerFactory<Pair<D, byte[]>>() {
+                    return player.openMenu(new ExtendedScreenHandlerFactory<Pair<@NotNull D, byte @NotNull []>>() {
                         @Override
-                        public @NotNull AbstractContainerMenu createMenu(int i, Inventory inventory, Player player) {
+                        public @NotNull AbstractContainerMenu createMenu(int i, @NotNull Inventory inventory, @NotNull Player player) {
                             return menuType.craftMenu(i, inventory, data, owner);
                         }
 
                         @Override
                         public @NotNull Component getDisplayName() {
-                            //TODO
-                            return Component.empty();
+                            return Component.translatable(feature.languageKey());
                         }
 
                         @Override
-                        public Pair<D, byte[]> getScreenOpeningData(ServerPlayer player) {
+                        public @NotNull Pair<@NotNull D, byte @NotNull []> getScreenOpeningData(@NotNull ServerPlayer player) {
                             RegistryFriendlyByteBuf ownerBuffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), player.level().registryAccess());
                             try {
                                 MinecraftScreenUnit.encodeOwner(ownerBuffer, owner);
@@ -68,8 +67,7 @@ public class FabricMinecraftScreenUnit<D> extends MinecraftScreenUnit<D> {
                     throw new IllegalArgumentException("Minecraft dynamic screens can only be opened by minecraft server players");
                 }
             }else{
-                //TODO: Send packet to server to open screen
-                return false;
+                throw new UnsupportedOperationException("Dynamic screens must be opened server-side");
             }
         }else{
             return super.open(entity, data, owner);

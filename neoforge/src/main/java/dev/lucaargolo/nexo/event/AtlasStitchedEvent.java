@@ -4,22 +4,23 @@ import net.minecraft.client.renderer.texture.SpriteLoader;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.neoforged.bus.api.Event;
 import net.neoforged.fml.event.IModBusEvent;
+import org.jetbrains.annotations.NotNull;
 
 public class AtlasStitchedEvent extends Event implements IModBusEvent {
 
-    private final TextureAtlas atlas;
-    private final SpriteLoader.Preparations preparations;
+    private final @NotNull TextureAtlas atlas;
+    private final @NotNull SpriteLoader.Preparations preparations;
 
-    public AtlasStitchedEvent(TextureAtlas atlas, SpriteLoader.Preparations preparations) {
+    public AtlasStitchedEvent(@NotNull TextureAtlas atlas, @NotNull SpriteLoader.Preparations preparations) {
         this.atlas = atlas;
         this.preparations = preparations;
     }
 
-    public TextureAtlas atlas() {
+    public @NotNull TextureAtlas atlas() {
         return atlas;
     }
 
-    public SpriteLoader.Preparations preparations() {
+    public @NotNull SpriteLoader.Preparations preparations() {
         return preparations;
     }
 

@@ -111,17 +111,17 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     @Override
-    public <T> Holder<T> registerBuiltinFeature(Registry<T> registry, ResourceLocation id, Supplier<T> feature) {
+    public <T> @NotNull Holder<T> registerBuiltinFeature(@NotNull Registry<T> registry, @NotNull ResourceLocation id, @NotNull Supplier<T> feature) {
         return Registry.registerForHolder(registry, id, feature.get());
     }
 
     @Override
-    protected <T> Registry<T> createRegistry(ResourceKey<Registry<T>> registryKey) {
+    protected <T> @NotNull Registry<T> createRegistry(@NotNull ResourceKey<Registry<T>> registryKey) {
         return FabricRegistryBuilder.createSimple(registryKey).buildAndRegister();
     }
 
     @Override
-    protected <M> void addBuiltinRegistryListener(MinecraftFeatureType<?, M> type) {
+    protected <M> void addBuiltinRegistryListener(@NotNull MinecraftFeatureType<?, M> type) {
         RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY).registry(type.registry()).ifPresent(registry -> {
             RegistryEntryAddedCallback.allEntries(registry, holder -> {
                 emitFeatureRegistered(new FeatureRegisteredEvent(NexoMinecraft.id(holder), type.index(this.nexo(), holder)));
@@ -130,7 +130,7 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     @Override
-    public <D> void registerDataAttachment(DataBase<D> data) {
+    public <D> void registerDataAttachment(@NotNull DataBase<D> data) {
         ResourceLocation id = NexoMinecraft.rl(data.location());
         AttachmentType<D> type = AttachmentRegistry.create(id, builder -> {
             builder.initializer(data::initial);
@@ -150,7 +150,8 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
 
     public <D> @NotNull AttachmentType<D> getDataAttachment(@NotNull DataBase<D> data) {
         Class<AttachmentType<D>> clazz = Nexo.type(AttachmentType.class);
-        return clazz.cast(dataAttachmentMap.get(data));
+        AttachmentType<?> attachment = Objects.requireNonNull(dataAttachmentMap.get(data), "No Fabric attachment registered for data '" + data.location() + "'");
+        return clazz.cast(attachment);
     }
 
     public @Nullable DataBase<?> getAttachmentData(@NotNull AttachmentType<?> type) {
@@ -163,7 +164,7 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     @Override
-    public CreativeModeTab craftCreativeTab(ItemCategoryBase category) {
+    public @NotNull CreativeModeTab craftCreativeTab(@NotNull ItemCategoryBase category) {
         Component title = Component.translatable(category.languageKey());
         return FabricItemGroup.builder().title(title).displayItems((parameters, output) -> {
             MinecraftItemCategory.ITEM_MAP.getOrDefault(category, List.of()).forEach(item -> {

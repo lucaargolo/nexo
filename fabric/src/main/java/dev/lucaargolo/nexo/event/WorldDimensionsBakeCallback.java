@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.event.EventFactory;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.dimension.LevelStem;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
 
@@ -16,6 +17,9 @@ public interface WorldDimensionsBakeCallback  {
         }
     });
 
-    void onBake(Registry<LevelStem> registry, Map<ResourceKey<LevelStem>, LevelStem> dimensions);
+    void onBake(
+            @NotNull Registry<@NotNull LevelStem> registry,
+            @NotNull Map<@NotNull ResourceKey<@NotNull LevelStem>, @NotNull LevelStem> dimensions
+    );
 
 }

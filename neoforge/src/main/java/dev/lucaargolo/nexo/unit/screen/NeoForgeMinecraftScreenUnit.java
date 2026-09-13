@@ -44,8 +44,7 @@ public class NeoForgeMinecraftScreenUnit<D> extends MinecraftScreenUnit<D> {
 
                         @Override
                         public @NotNull Component getDisplayName() {
-                            //TODO
-                            return Component.empty();
+                            return Component.translatable(feature.languageKey());
                         }
                     }, buf -> {
                         NexoMinecraft.packetCodec(feature.data()).encode(buf, data);
@@ -55,8 +54,7 @@ public class NeoForgeMinecraftScreenUnit<D> extends MinecraftScreenUnit<D> {
                     throw new IllegalArgumentException("Minecraft dynamic screens can only be opened by minecraft server players");
                 }
             }else{
-                //TODO: Send packet to server to open screen
-                return false;
+                throw new UnsupportedOperationException("Dynamic Minecraft screens must be opened server-side");
             }
         }else{
             return super.open(entity, data, owner);

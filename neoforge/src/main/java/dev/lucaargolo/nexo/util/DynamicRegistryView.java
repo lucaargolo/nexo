@@ -21,6 +21,7 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceKey;
 import net.neoforged.neoforge.registries.callback.AddCallback;
 import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -28,8 +29,8 @@ import java.util.stream.Stream;
 /**
  * A view providing access to the registries that are currently being loaded.
  *
- * @apiNote This might not contain all the registry, as the event is invoked for each layer of
- * the combined registry manager, and each layer holds different registries. For example, the biome
+ * This view might not contain all registries, as the event is invoked for each layer of the
+ * combined registry manager, and each layer holds different registries. For example, the biome
  * registry is not loaded in the {@link net.minecraft.server.RegistryLayer#DIMENSIONS}
  * layer.
  */
@@ -38,12 +39,12 @@ public interface DynamicRegistryView {
 	/**
 	 * @return an {@link RegistryAccess} instance representing the registry view
 	 */
-	RegistryAccess asDynamicRegistryManager();
+	@NotNull RegistryAccess asDynamicRegistryManager();
 
 	/**
 	 * @return the stream of registries that are currently being loaded
 	 */
-	Stream<Registry<?>> stream();
+	@NotNull Stream<@NotNull Registry<?>> stream();
 
 	/**
 	 * Returns the registry identified by the registry key. This returns an empty optional if
@@ -53,12 +54,12 @@ public interface DynamicRegistryView {
 	 * @param registryRef the registry key of the registry to get
 	 * @return the registry, or {@link Optional#empty()} if the registry is not currently being loaded
 	 */
-	<T> Optional<Registry<T>> getOptional(ResourceKey<? extends Registry<? extends T>> registryRef);
+	<T> @NotNull Optional<@NotNull Registry<T>> getOptional(@NotNull ResourceKey<? extends Registry<? extends T>> registryRef);
 
 	/**
 	 * A shortcut to register {@link AddCallback}.
 	 * @param registryRef the registry key of the registry to register the event to
 	 * @param callback the callback of the event
 	 */
-	<T> void registerEntryAdded(ResourceKey<? extends Registry<? extends T>> registryRef, AddCallback<T> callback);
+	<T> void registerEntryAdded(@NotNull ResourceKey<? extends Registry<? extends T>> registryRef, @NotNull AddCallback<T> callback);
 }

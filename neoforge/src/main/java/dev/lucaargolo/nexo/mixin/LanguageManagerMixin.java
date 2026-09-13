@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class LanguageManagerMixin {
 
     @Inject(method = "onResourceManagerReload", at = @At("TAIL"))
-    private void selectNexoLanguage(@NotNull ResourceManager resourceManager, CallbackInfo callbackInfo) {
+    private void nexo$selectLanguage(@NotNull ResourceManager resourceManager, CallbackInfo callbackInfo) {
         LanguageManager manager = (LanguageManager) (Object) this;
         NeoForge.EVENT_BUS.post(new LanguageReloadEvent(manager.getSelected()));
     }

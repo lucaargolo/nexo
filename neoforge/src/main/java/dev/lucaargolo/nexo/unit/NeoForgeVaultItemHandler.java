@@ -8,7 +8,6 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -21,7 +20,7 @@ public final class NeoForgeVaultItemHandler implements IItemHandler {
 
     public NeoForgeVaultItemHandler(@NotNull NexoMinecraft nexo, @NotNull List<? extends Vault.Slotted<ItemUnit>> vaults) {
         this.nexo = nexo;
-        this.vaults = List.copyOf(new ArrayList<>(vaults));
+        this.vaults = List.copyOf(vaults);
         this.offsets = new int[this.vaults.size() + 1];
         for (int index = 0; index < this.vaults.size(); index++) {
             this.offsets[index + 1] = Math.addExact(this.offsets[index], this.vaults.get(index).slots());

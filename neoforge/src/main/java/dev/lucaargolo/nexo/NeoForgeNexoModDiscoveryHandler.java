@@ -42,7 +42,8 @@ public class NeoForgeNexoModDiscoveryHandler extends NexoModDiscoveryHandler {
             try (var stream = Files.list(modsDir)) {
                 stream.filter(p -> p.getFileName().toString().endsWith(".jar"))
                       .forEach(p -> NexoModDiscoveryHandler.addPath(p, jars, dirs));
-            } catch (IOException ignored) {
+            } catch (IOException e) {
+                NexoMinecraft.LOGGER.error("Failed to list NeoForge mods directory '{}'", modsDir, e);
             }
         }
 

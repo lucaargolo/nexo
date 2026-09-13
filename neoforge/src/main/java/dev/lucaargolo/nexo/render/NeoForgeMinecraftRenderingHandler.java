@@ -96,6 +96,9 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
 
     @Override
     public void init() {
+        if (!this.nexo.getSide().isClient()) {
+            return;
+        }
         super.init();
         NeoForgeNexoMinecraft nexo = (NeoForgeNexoMinecraft) this.nexo;
         NeoForge.EVENT_BUS.addListener(RenderLevelStageEvent.class, event -> {
@@ -206,15 +209,16 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
         Minecraft minecraft = Minecraft.getInstance();
         BlockEntityRenderDispatcher dispatcher = minecraft.getBlockEntityRenderDispatcher();
         EntityModelSet models = minecraft.getEntityModels();
+        BlockEntityWithoutLevelRenderer customRenderer = new BlockEntityWithoutLevelRenderer(dispatcher, models) {
+            @Override
+            public void renderByItem(@NotNull ItemStack pStack, @NotNull ItemDisplayContext pDisplayContext, @NotNull PoseStack pPoseStack, @NotNull MultiBufferSource pBuffer, int pPackedLight, int pPackedOverlay) {
+                renderer.render(pStack, pDisplayContext, pPoseStack, pBuffer, pPackedLight, pPackedOverlay);
+            }
+        };
         return new IClientItemExtensions() {
             @Override
             public @NotNull BlockEntityWithoutLevelRenderer getCustomRenderer() {
-            return new BlockEntityWithoutLevelRenderer(dispatcher, models) {
-                @Override
-                public void renderByItem(@NotNull ItemStack pStack, @NotNull ItemDisplayContext pDisplayContext, @NotNull PoseStack pPoseStack, @NotNull MultiBufferSource pBuffer, int pPackedLight, int pPackedOverlay) {
-                    renderer.render(pStack, pDisplayContext, pPoseStack, pBuffer, pPackedLight, pPackedOverlay);
-                }
-            };
+                return customRenderer;
             }
         };
     }
@@ -226,7 +230,10 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
 
     @Override
     protected <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> void registerMenuScreen(Supplier<T> supplier) {
-        menuScreensToRegister.add(event -> event.register(supplier.get(), supplier.get()::craftScreen));
+        menuScreensToRegister.add(event -> {
+            T menuType = supplier.get();
+            event.register(menuType, menuType::craftScreen);
+        });
     }
 
 }

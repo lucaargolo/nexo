@@ -13,18 +13,22 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.jetbrains.annotations.NotNull;
 
 @Mixin(SpriteLoader.class)
 public class SpriteLoaderMixin {
 
     @Final @Shadow
-    private ResourceLocation location;
+    private @NotNull ResourceLocation location;
 
     @ModifyVariable(method = "stitch", at = @At("HEAD"), argsOnly = true)
-    private List<SpriteContents> injectNexoSprites(List<SpriteContents> contents) {
+    private @NotNull List<@NotNull SpriteContents> nexo$injectSprites(@NotNull List<@NotNull SpriteContents> contents) {
         Location atlasKey = Location.of(location.getNamespace(), location.getPath());
-        List<SpriteContents> injected = InjectOnAtlasStitchCallback.EVENT.invoker().onStitch(atlasKey);
-        List<SpriteContents> augmented = new ArrayList<>();
+        List<@NotNull SpriteContents> injected = InjectOnAtlasStitchCallback.EVENT.invoker().onStitch(atlasKey);
+        if (injected.isEmpty()) {
+            return contents;
+        }
+        List<@NotNull SpriteContents> augmented = new ArrayList<>(contents.size() + injected.size());
         augmented.addAll(contents);
         augmented.addAll(injected);
         return augmented;

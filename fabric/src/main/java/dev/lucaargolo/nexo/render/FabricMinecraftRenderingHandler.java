@@ -59,8 +59,11 @@ public class FabricMinecraftRenderingHandler extends MinecraftRenderingHandler {
 
     @Override
     public void init() {
-        super.init();
+        if (this.nexo.getSide() != Side.CLIENT) {
+            return;
+        }
 
+        super.init();
         WorldRenderEvents.START.register(context -> shaderHandler.beginFrame());
         WorldRenderEvents.LAST.register(context -> shaderHandler.endFrame());
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> shaderHandler.close());
@@ -119,7 +122,7 @@ public class FabricMinecraftRenderingHandler extends MinecraftRenderingHandler {
                 0x3f76e4
         ) {
             @Override
-            public int getFluidColor(@Nullable BlockAndTintGetter view, @Nullable BlockPos pos, FluidState state) {
+            public int getFluidColor(@Nullable BlockAndTintGetter view, @Nullable BlockPos pos, @NotNull FluidState state) {
                 return view != null && pos != null ? BiomeColors.getAverageWaterColor(view, pos) : 0x3f76e4;
             }
         });
@@ -153,8 +156,12 @@ public class FabricMinecraftRenderingHandler extends MinecraftRenderingHandler {
     }
 
     @Override
-    protected <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> void registerMenuScreen(Supplier<T> supplier) {
-        MenuScreens.register(supplier.get(), supplier.get()::craftScreen);
+    protected <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> void registerMenuScreen(@NotNull Supplier<T> supplier) {
+        if (this.nexo.getSide() != Side.CLIENT) {
+            return;
+        }
+        T menuType = supplier.get();
+        MenuScreens.register(menuType, menuType::craftScreen);
     }
 
 }

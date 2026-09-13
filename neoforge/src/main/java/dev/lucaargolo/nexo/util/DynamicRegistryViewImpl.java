@@ -28,26 +28,26 @@ import java.util.Optional;
 import java.util.stream.Stream;
 
 public final class DynamicRegistryViewImpl implements DynamicRegistryView {
-	private final Map<ResourceKey<? extends Registry<?>>, Registry<?>> registries;
+	private final @NotNull Map<@NotNull ResourceKey<? extends Registry<?>>, @NotNull Registry<?>> registries;
 
-	public DynamicRegistryViewImpl(Map<ResourceKey<? extends Registry<?>>, Registry<?>> registries) {
+	public DynamicRegistryViewImpl(@NotNull Map<@NotNull ResourceKey<? extends Registry<?>>, @NotNull Registry<?>> registries) {
 		this.registries = registries;
 	}
 
 	@Override
-	public RegistryAccess asDynamicRegistryManager() {
+	public @NotNull RegistryAccess asDynamicRegistryManager() {
 		return new RegistryAccess.Frozen() {
-			public <T> @NotNull Optional<Registry<T>> registry(@NotNull ResourceKey<? extends Registry<? extends T>> key) {
+			public <T> @NotNull Optional<@NotNull Registry<T>> registry(@NotNull ResourceKey<? extends Registry<? extends T>> key) {
 				Registry<?> registry = DynamicRegistryViewImpl.this.registries.get(key);
 				Class<Registry<T>> clazz = Nexo.type(Registry.class);
-				return Optional.ofNullable(registry != null ? clazz.cast(registry) : null);
+				return Optional.ofNullable(clazz.cast(registry));
 			}
 
-			public @NotNull Stream<RegistryEntry<?>> registries() {
+			public @NotNull Stream<@NotNull RegistryEntry<?>> registries() {
 				return DynamicRegistryViewImpl.this.stream().map(this::entry);
 			}
 
-			private <T> RegistryEntry<T> entry(Registry<T> registry) {
+			private <T> @NotNull RegistryEntry<T> entry(@NotNull Registry<T> registry) {
 				return new RegistryEntry<>(registry.key(), registry);
 			}
 
@@ -58,19 +58,19 @@ public final class DynamicRegistryViewImpl implements DynamicRegistryView {
 	}
 
 	@Override
-	public Stream<Registry<?>> stream() {
+	public @NotNull Stream<@NotNull Registry<?>> stream() {
 		return this.registries.values().stream();
 	}
 
 	@Override
-	public <T> Optional<Registry<T>> getOptional(ResourceKey<? extends Registry<? extends T>> registryRef) {
+	public <T> @NotNull Optional<@NotNull Registry<T>> getOptional(@NotNull ResourceKey<? extends Registry<? extends T>> registryRef) {
 		Registry<?> registry = this.registries.get(registryRef);
 		Class<Registry<T>> clazz = Nexo.type(Registry.class);
-		return Optional.ofNullable(registry != null ? clazz.cast(registry) : null);
+		return Optional.ofNullable(clazz.cast(registry));
 	}
 
 	@Override
-	public <T> void registerEntryAdded(ResourceKey<? extends Registry<? extends T>> registryRef, AddCallback<T> callback) {
+	public <T> void registerEntryAdded(@NotNull ResourceKey<? extends Registry<? extends T>> registryRef, @NotNull AddCallback<T> callback) {
 		Registry<?> registry = this.registries.get(registryRef);
 		Class<Registry<T>> clazz = Nexo.type(Registry.class);
 		if (registry != null) {

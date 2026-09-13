@@ -18,6 +18,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.stream.IntStream;
 
@@ -118,7 +119,22 @@ public final class FabricVaultFluidStorage extends SnapshotParticipant<FabricVau
 
     @Override
     public @NotNull Iterator<StorageView<FluidVariant>> iterator() {
-        return this.slots.stream().map(slot -> (StorageView<FluidVariant>) slot).iterator();
+        return new Iterator<>() {
+            private int index;
+
+            @Override
+            public boolean hasNext() {
+                return this.index < FabricVaultFluidStorage.this.slots.size();
+            }
+
+            @Override
+            public @NotNull StorageView<FluidVariant> next() {
+                if (!this.hasNext()) {
+                    throw new NoSuchElementException();
+                }
+                return FabricVaultFluidStorage.this.slots.get(this.index++);
+            }
+        };
     }
 
     @Override
