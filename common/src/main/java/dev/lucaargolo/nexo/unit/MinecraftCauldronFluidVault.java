@@ -14,7 +14,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -35,8 +34,7 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
         this.level = level;
         this.position = position;
         FluidUnit water = nexo.unit(MinecraftFeatureType.FLUID.convert(nexo, Fluids.WATER));
-        water.decrement(water.amount());
-        this.empty = water;
+        this.empty = water.decrement(water.amount(), water.divisor());
     }
 
     @Override
@@ -46,8 +44,7 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
 
     @Override
     public boolean canInsert() {
-        Fluid fluid = this.currentFluid();
-        return this.isEmptyCauldron() || fluid != null && this.currentLevel(fluid) < this.maxLevel(fluid);
+        return this.isEmptyCauldron();
     }
 
     @Override
@@ -60,7 +57,7 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
     public boolean canInsert(@NotNull FluidUnit value) {
         Fluid fluid = this.fluid(value);
         Fluid current = this.currentFluid();
-        return this.canInsert() && (current == null || current == fluid);
+        return this.canInsert() && (current == null || current.isSame(fluid));
     }
 
     @Override
@@ -72,7 +69,7 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
     @Override
     public boolean canExtract() {
         Fluid fluid = this.currentFluid();
-        return fluid != null && this.currentLevel(fluid) > 0;
+        return fluid != null && this.currentLevel(fluid) == this.maxLevel(fluid);
     }
 
     @Override
@@ -82,7 +79,8 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
     }
 
     public boolean canExtract(@NotNull FluidUnit value) {
-        return this.canExtract() && this.currentFluid() == this.fluid(value);
+        Fluid current = this.currentFluid();
+        return this.canExtract() && current != null && current.isSame(this.fluid(value));
     }
 
     public boolean canExtract(int slot, @NotNull FluidUnit value) {
@@ -111,19 +109,25 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
     public @NotNull FluidUnit get(int slot) {
         Objects.checkIndex(slot, this.slots());
         Fluid fluid = this.currentFluid();
-        if(fluid != null) {
-            int level = this.currentLevel(fluid);
-            FluidState fluidState = fluid.defaultFluidState();
-            //TODO: Set level to fluid state
-            return this.nexo.fluidToUnit(null, null, fluidState);
-        }else{
+        if (fluid == null) {
+            if (!this.isEmptyCauldron()) {
+                throw new IllegalStateException("Cauldron state does not store a supported fluid");
+            }
             return this.empty();
         }
+        // A partial water cauldron stores thirds of a bucket, which FluidState cannot represent exactly.
+        if (this.currentLevel(fluid) != this.maxLevel(fluid)) {
+            throw new IllegalStateException("Partial cauldron fluid cannot be represented by FluidState");
+        }
+        return this.nexo.fluidToUnit(null, null, fluid.defaultFluidState());
     }
 
     @Override
     public @NotNull FluidUnit set(int slot, @NotNull FluidUnit value) {
         Objects.checkIndex(slot, this.slots());
+        if (!this.supportsCurrentState()) {
+            throw new IllegalStateException("Partial cauldron fluid cannot be represented by FluidState");
+        }
         FluidUnit previous = this.get(slot);
         if (value.amount() == 0) {
             this.clear();
@@ -135,7 +139,7 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
         if (current == null && !this.isEmptyCauldron()) {
             throw new IllegalStateException("Cauldron state does not store a supported fluid");
         }
-        if (current != null && current != fluid) {
+        if (current != null && !current.isSame(fluid)) {
             throw new IllegalArgumentException("Cauldron fluid does not match " + value.feature().location());
         }
         int levels = this.toLevels(value, fluid);
@@ -191,6 +195,9 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
         }
 
         Fluid fluid = this.currentFluid();
+        if(fluid == null) {
+            return 0;
+        }
         int levelsPerBucket = this.levelsPerBucket(fluid);
         int currentLevel = this.currentLevel(fluid);
         int levels = (int) Math.min(currentLevel, (long) max * levelsPerBucket / value.divisor());
@@ -224,7 +231,10 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
         Objects.checkIndex(slot, this.slots());
         Fluid fluid = this.fluid(value);
         Fluid current = this.currentFluid();
-        if (current != null && current != fluid) {
+        if (!this.supportsCurrentState()) {
+            return 0;
+        }
+        if (current != null && !current.isSame(fluid)) {
             return 0;
         }
         long capacity = (long) this.maxLevel(fluid) * value.divisor() / this.levelsPerBucket(fluid);
@@ -248,11 +258,11 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
 
     private int currentLevel(@NotNull Fluid fluid) {
         BlockState state = this.level.getBlockState(this.position);
-        return fluid == Fluids.WATER ? state.getValue(LayeredCauldronBlock.LEVEL) : 1;
+        return fluid.isSame(Fluids.WATER) ? state.getValue(LayeredCauldronBlock.LEVEL) : 1;
     }
 
     private int maxLevel(@NotNull Fluid fluid) {
-        return fluid == Fluids.WATER ? WATER_LEVELS : 1;
+        return fluid.isSame(Fluids.WATER) ? WATER_LEVELS : 1;
     }
 
     private int levelsPerBucket(@NotNull Fluid fluid) {
@@ -261,7 +271,7 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
 
     private @NotNull Fluid fluid(@NotNull FluidUnit value) {
         Fluid fluid = MinecraftFeatureType.FLUID.convert(value.feature());
-        if (fluid != Fluids.WATER && fluid != Fluids.LAVA) {
+        if (!fluid.isSame(Fluids.WATER) && !fluid.isSame(Fluids.LAVA)) {
             throw new IllegalArgumentException("Cauldron does not support fluid " + value.feature().location());
         }
         return fluid;
@@ -275,13 +285,18 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
         return Math.toIntExact(numerator / value.divisor());
     }
 
+    private boolean supportsCurrentState() {
+        Fluid fluid = this.currentFluid();
+        return this.isEmptyCauldron() || fluid != null && this.currentLevel(fluid) == this.maxLevel(fluid);
+    }
+
     private void set(@NotNull Fluid fluid, int currentLevel, int change) {
         int level = currentLevel + change;
         if (level == 0) {
             this.level.setBlockAndUpdate(this.position, Blocks.CAULDRON.defaultBlockState());
             return;
         }
-        BlockState state = fluid == Fluids.WATER
+        BlockState state = fluid.isSame(Fluids.WATER)
                 ? Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, level)
                 : Blocks.LAVA_CAULDRON.defaultBlockState();
         this.level.setBlockAndUpdate(this.position, state);
@@ -296,6 +311,9 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
         }
         Block block = level.getBlockState(position).getBlock();
         if (block != Blocks.CAULDRON && block != Blocks.WATER_CAULDRON && block != Blocks.LAVA_CAULDRON) {
+            return null;
+        }
+        if (block == Blocks.WATER_CAULDRON && level.getBlockState(position).getValue(LayeredCauldronBlock.LEVEL) != WATER_LEVELS) {
             return null;
         }
         return Nexo.<Vault<U>>type(Vault.class).cast(new MinecraftCauldronFluidVault(nexo, level, position));

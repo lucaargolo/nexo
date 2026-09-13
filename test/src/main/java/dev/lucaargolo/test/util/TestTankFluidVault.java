@@ -17,9 +17,9 @@ public final class TestTankFluidVault implements Vault.Slotted<FluidUnit> {
         if (capacity < 0) {
             throw new IllegalArgumentException("Test tank maximum stack amount cannot be negative");
         }
-        this.empty = prototype.copy();
+        FluidUnit empty = prototype.copy();
+        this.empty = empty.decrement(empty.amount(), empty.divisor());
         this.capacity = capacity;
-        this.empty.decrement(this.empty.divisor(), this.empty.amount());
     }
 
     @Override
@@ -122,13 +122,13 @@ public final class TestTankFluidVault implements Vault.Slotted<FluidUnit> {
                 FluidUnit result = value.copy();
                 int difference = amount - result.amount();
                 if (difference > 0) {
-                    result.increment(result.divisor(), difference);
+                    result = result.increment(difference, result.divisor());
                 } else if (difference < 0) {
-                    result.decrement(result.divisor(), -difference);
+                    result = result.decrement(-difference, result.divisor());
                 }
                 this.fluid = result;
             } else {
-                this.fluid.increment(this.fluid.divisor(), amount);
+                this.fluid = this.fluid.increment(amount, this.fluid.divisor());
             }
         }
         return amount;
@@ -155,7 +155,7 @@ public final class TestTankFluidVault implements Vault.Slotted<FluidUnit> {
             if (amount == this.fluid.amount()) {
                 this.fluid = null;
             } else {
-                this.fluid.decrement(this.fluid.divisor(), amount);
+                this.fluid = this.fluid.decrement(amount, this.fluid.divisor());
             }
         }
         return amount;

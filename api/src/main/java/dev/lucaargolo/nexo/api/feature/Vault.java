@@ -104,9 +104,9 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
                         Stackable<?> result = incoming.copy();
                         int difference = amount - result.amount();
                         if (difference > 0) {
-                            result.increment(result.divisor(), difference);
+                            result = result.increment(difference, result.divisor());
                         } else if (difference < 0) {
-                            result.decrement(result.divisor(), -difference);
+                            result = result.decrement(-difference, result.divisor());
                         }
                         this.set(slot, (U) result);
                     }
@@ -128,7 +128,7 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
             }
             if (!simulate) {
                 Stackable<?> result = stack.copy();
-                result.increment(result.divisor(), amount);
+                result = result.increment(amount, result.divisor());
                 this.set(slot, (U) result);
             }
             return amount;
@@ -184,7 +184,7 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
                         this.clear(slot);
                     } else {
                         Stackable<?> result = stack.copy();
-                        result.decrement(result.divisor(), amount);
+                        result = result.decrement(amount, result.divisor());
                         this.set(slot, (U) result);
                     }
                 }
@@ -247,9 +247,9 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
                 Stackable<?> removed = stack.copy();
                 int difference = removed.amount() - removedAmount;
                 if (difference > 0) {
-                    removed.decrement(removed.divisor(), difference);
+                    removed = removed.decrement(difference, removed.divisor());
                 } else if (difference < 0) {
-                    removed.increment(removed.divisor(), -difference);
+                    removed = removed.increment(-difference, removed.divisor());
                 }
                 return (U) removed;
             }

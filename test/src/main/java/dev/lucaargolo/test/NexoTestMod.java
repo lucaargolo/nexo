@@ -122,29 +122,21 @@ public class NexoTestMod {
         if (nexo.getFeature(Feature.Type.FLUID, fluidLocation) != fluid) {
             throw new IllegalStateException("Fluid feature round trip failed");
         }
-        FluidUnit bucket = nexo.unit(fluid);
-        if (bucket.divisor() != 1 || bucket.amount() != 1) {
-            throw new IllegalStateException("Fluid unit did not start as a bucket");
+        FluidUnit full = nexo.unit(fluid);
+        if (full.divisor() != 8 || full.amount() != 8 || full.maxAmount() != 8) {
+            throw new IllegalStateException("Fluid unit was not derived from a full FluidState");
         }
-        FluidUnit reservoir = bucket.copy();
-        reservoir.increment(999);
-        if (reservoir.divisor() != 1 || reservoir.amount() != 1000 || reservoir.maxAmount() != Integer.MAX_VALUE) {
-            throw new IllegalStateException("Fluid unit did not retain bulk bucket amounts");
+        FluidUnit bottle = full.decrement(7, full.divisor());
+        if (full.amount() != 8 || bottle.divisor() != 8 || bottle.amount() != 1) {
+            throw new IllegalStateException("Fluid unit mutation did not retain state-derived quantities");
         }
-        reservoir.decrement(3, 1);
-        if (reservoir.divisor() != 3 || reservoir.amount() != 2999) {
-            throw new IllegalStateException("Fluid unit did not retain bulk fractional amounts");
+        FluidUnit restored = bottle.increment(7, bottle.divisor());
+        if (restored.amount() != 8) {
+            throw new IllegalStateException("Fluid unit increment did not restore the full state");
         }
-        FluidUnit bottle = bucket.copy();
-        bottle.decrement(3, 2);
-        if (bottle.divisor() != 3 || bottle.amount() != 1) {
-            throw new IllegalStateException("Fluid unit did not become a bottle");
-        }
-        FluidUnit mixedFraction = bucket.copy();
-        mixedFraction.decrement(2, 1);
-        mixedFraction.decrement(3, 1);
-        if (mixedFraction.divisor() != 6 || mixedFraction.amount() != 1) {
-            throw new IllegalStateException("Fluid unit did not preserve mixed fractional arithmetic");
+        FluidUnit empty = bottle.decrement(1, bottle.divisor());
+        if (empty.amount() != 0 || empty.divisor() != 8) {
+            throw new IllegalStateException("Fluid unit did not produce an empty FluidState");
         }
         TestTankFluidVault tank = new TestTankFluidVault(bottle, 3);
         if (tank.maxStackAmount() != 3 || tank.maxStackAmount(0) != 3 || tank.maxStackAmount(0, bottle) != 3) {
@@ -154,8 +146,8 @@ public class NexoTestMod {
             throw new IllegalStateException("Test tank fluid insertion failed");
         }
         FluidUnit storedFluid = tank.get(0);
-        if (storedFluid.divisor() != 3 || storedFluid.amount() != 1) {
-            throw new IllegalStateException("Test tank did not retain its fractional fluid amount");
+        if (storedFluid.divisor() != 8 || storedFluid.amount() != 1) {
+            throw new IllegalStateException("Test tank did not retain its FluidState amount");
         }
         if (tank.insert(bottle, bottle.amount(), false) != 1 || tank.get(0).amount() != 2) {
             throw new IllegalStateException("Test tank did not combine fluid bottles");
@@ -203,12 +195,12 @@ public class NexoTestMod {
             throw new IllegalStateException("Item unit amount mismatch");
         }
         try {
-            appleStack.increment(3, 1);
+            appleStack.increment(1, 3);
             throw new IllegalStateException("Item unit accepted a fractional increment");
         } catch (IllegalArgumentException ignored) {
         }
         try {
-            appleStack.decrement(3, 1);
+            appleStack.decrement(1, 3);
             throw new IllegalStateException("Item unit accepted a fractional decrement");
         } catch (IllegalArgumentException ignored) {
         }

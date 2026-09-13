@@ -1,39 +1,25 @@
 package dev.lucaargolo.nexo.unit.fluid;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.Nexo;
-import dev.lucaargolo.nexo.api.feature.Vault;
-import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.role.Role;
-import dev.lucaargolo.nexo.api.unit.Unit;
-import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
-import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
-import dev.lucaargolo.nexo.feature.world.MinecraftWorld;
-import dev.lucaargolo.nexo.unit.MinecraftCauldronFluidVault;
-import dev.lucaargolo.nexo.unit.MinecraftContainerVault;
+import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
-import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.world.Container;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateHolder;
-import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.FlowingFluid;
+import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3i;
 
-import java.util.*;
+import java.util.List;
 
 public final class MinecraftFluidUnit extends FluidUnit implements MinecraftUnit<FluidState> {
 
@@ -77,13 +63,13 @@ public final class MinecraftFluidUnit extends FluidUnit implements MinecraftUnit
     }
 
     @Override
-    public void increment(int amount, int divisor) {
-        //TODO: Make it so increment and decrement return a mutated unit instead of modifying the unit directly
+    public @NotNull FluidUnit increment(int amount, int divisor) {
+        return this.change(amount, divisor, true);
     }
 
     @Override
-    public void decrement(int amount, int divisor) {
-        //TODO: Make it so increment and decrement return a mutated unit instead of modifying the unit directly
+    public @NotNull FluidUnit decrement(int amount, int divisor) {
+        return this.change(amount, divisor, false);
     }
 
     @Override
@@ -126,6 +112,43 @@ public final class MinecraftFluidUnit extends FluidUnit implements MinecraftUnit
         } else {
             throw new IllegalArgumentException("Tried to set non-constrained data " + data + " to MinecraftFluidUnit");
         }
+    }
+
+    private @NotNull FluidUnit change(int amount, int divisor, boolean increment) {
+        if (divisor <= 0) {
+            throw new IllegalArgumentException("Fluid divisor must be positive");
+        }
+        if (amount < 0) {
+            throw new IllegalArgumentException("Fluid amount cannot be negative");
+        }
+        long numerator = (long) amount * this.divisor();
+        if (numerator % divisor != 0) {
+            throw new IllegalArgumentException("Fluid amount cannot be represented by FluidState");
+        }
+        long changedAmount = numerator / divisor;
+        long result = increment ? (long) this.amount() + changedAmount : this.amount() - changedAmount;
+        if (result < 0) {
+            throw new IllegalArgumentException("Fluid amount cannot be negative");
+        }
+        if (result > this.maxAmount()) {
+            throw new IllegalArgumentException("Fluid amount exceeds FluidState range");
+        }
+        if (result == this.amount()) {
+            return this;
+        }
+        return new MinecraftFluidUnit(this.nexo, this.feature, this.role, this.level, this.position, this.state((int) result));
+    }
+
+    private @NotNull FluidState state(int amount) {
+        if (amount == 0) {
+            return Fluids.EMPTY.defaultFluidState();
+        }
+        Fluid fluid = this.state.isEmpty() ? MinecraftFeatureType.FLUID.convert(this.feature) : this.state.getType();
+        if (!(fluid instanceof FlowingFluid flowing)) {
+            throw new IllegalArgumentException("Fluid " + this.feature.location() + " does not support state mutations");
+        }
+        boolean falling = this.state.hasProperty(FlowingFluid.FALLING) && this.state.getValue(FlowingFluid.FALLING);
+        return amount == FluidState.AMOUNT_FULL ? flowing.getSource(falling) : flowing.getFlowing(amount, falling);
     }
 
 }

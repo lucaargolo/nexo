@@ -1,21 +1,23 @@
 package dev.lucaargolo.nexo.api.unit;
 
+import org.jetbrains.annotations.NotNull;
+
 public interface Stackable<S extends Stackable<S>> extends Copyable<S> {
 
     int maxAmount();
 
     int amount();
 
-    void increment(int amount, int divisor);
+    @NotNull S increment(int amount, int divisor);
 
-    default void increment(int amount) {
-        this.increment(amount, 1);
+    default @NotNull S increment(int amount) {
+        return this.increment(amount, 1);
     }
 
-    void decrement(int amount, int divisor);
+    @NotNull S decrement(int amount, int divisor);
 
-    default void decrement(int amount) {
-        this.decrement(amount, 1);
+    default @NotNull S decrement(int amount) {
+        return this.decrement(amount, 1);
     }
 
     default int divisor() {
