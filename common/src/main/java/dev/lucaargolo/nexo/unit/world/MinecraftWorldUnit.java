@@ -73,7 +73,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     @Override
     public boolean setFluid(@NotNull Vector3i pos, @NotNull FluidUnit fluid) {
         BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
-        FluidState fluidState = ((MinecraftFluidUnit) fluid).get();
+        FluidState fluidState = ((MinecraftFluidUnit) fluid).getState();
         return setFluid(level, mcPos, fluidState);
     }
 
@@ -92,7 +92,6 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
 
             return false;
         }
-
 
         // Respect waterlogging / fluid-container behavior
         if (blockState.getBlock() instanceof LiquidBlockContainer container) {

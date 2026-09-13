@@ -2,8 +2,10 @@ package dev.lucaargolo.nexo.unit;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.Vault;
+import dev.lucaargolo.nexo.api.unit.Stackable;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.unit.fluid.NeoForgeMinecraftFluidUnit;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -16,17 +18,19 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-//TODO
-public class NeoForgeVaultFluidHandler {}/*implements IFluidHandler {
+public class NeoForgeVaultFluidHandler implements IFluidHandler {
 
     private final @NotNull NexoMinecraft nexo;
     private final @NotNull List<Vault.Slotted<FluidUnit>> vaults;
+    private final @NotNull FluidUnit empty;
     private final int[] offsets;
     private final int tanks;
 
     public NeoForgeVaultFluidHandler(@NotNull NexoMinecraft nexo, @NotNull List<? extends Vault.Slotted<FluidUnit>> vaults) {
         this.nexo = nexo;
         this.vaults = List.copyOf(new ArrayList<>(vaults));
+        FluidUnit water = nexo.unit(MinecraftFeatureType.FLUID.convert(nexo, net.minecraft.world.level.material.Fluids.WATER));
+        this.empty = water.decrement(water.amount(), water.divisor());
         this.offsets = new int[this.vaults.size() + 1];
         for (int index = 0; index < this.vaults.size(); index++) {
             this.offsets[index + 1] = Math.addExact(this.offsets[index], this.vaults.get(index).slots());
@@ -80,10 +84,12 @@ public class NeoForgeVaultFluidHandler {}/*implements IFluidHandler {
             Vault.Slotted<FluidUnit> vault = this.vaults.get(vaultIndex);
             int slot = tank - this.offsets[vaultIndex];
             int maximum = value.amount() - filled;
-            if (!vault.canInsert(slot, value)) {
+            FluidUnit current = vault.get(slot);
+            FluidUnit request = current.amount() > 0 && this.fluid(current) == resource.getFluid() ? current.copy() : value;
+            if (!vault.canInsert(slot, request)) {
                 continue;
             }
-            int inserted = checkedAmount("insert", vault.insert(slot, value, maximum, action.simulate()), maximum);
+            int inserted = checkedAmount("insert", vault.insert(slot, request, maximum, action.simulate()), maximum);
             filled += inserted;
             if (inserted > 0 && action.execute()) {
                 vault.changed();
@@ -108,7 +114,7 @@ public class NeoForgeVaultFluidHandler {}/*implements IFluidHandler {
                 continue;
             }
             int maximum = value.amount() - drained;
-            int extracted = checkedAmount("extract", vault.extract(slot, value, maximum, action.simulate()), maximum);
+            int extracted = checkedAmount("extract", vault.extract(slot, current, maximum, action.simulate()), maximum);
             drained += extracted;
             if (extracted > 0 && action.execute()) {
                 vault.changed();
@@ -163,23 +169,34 @@ public class NeoForgeVaultFluidHandler {}/*implements IFluidHandler {
         if (amount < 0) {
             throw new IllegalStateException("Fluid amount cannot be represented by NeoForge millibuckets");
         }
+        if (value instanceof NeoForgeMinecraftFluidUnit unit) {
+            FluidStack stack = unit.get().copy();
+            stack.setAmount(Math.toIntExact(amount));
+            return stack;
+        }
         return new FluidStack(this.fluid(value), Math.toIntExact(amount));
     }
 
     private @NotNull FluidUnit unit(@NotNull FluidStack stack) {
-        long amount = stack.getAmount();
-        long divisor = FluidType.BUCKET_VOLUME;
-        long greatestCommonDivisor = greatestCommonDivisor(amount, divisor);
-        return new FluidUnit(this.nexo, MinecraftFeatureType.FLUID.convert(this.nexo, stack.getFluid()), Math.toIntExact(divisor / greatestCommonDivisor), Math.toIntExact(amount / greatestCommonDivisor));
+        if (stack.isEmpty()) {
+            return this.empty.copy();
+        }
+        if (!stack.isComponentsPatchEmpty()) {
+            throw new IllegalArgumentException(this.getClass().getSimpleName() + " does not support fluid components");
+        }
+        return NeoForgeMinecraftFluidUnit.fromStack(this.nexo, stack);
     }
 
     private @NotNull Fluid fluid(@NotNull FluidUnit value) {
+        if (value instanceof NeoForgeMinecraftFluidUnit unit && !unit.get().isEmpty()) {
+            return unit.get().getFluid();
+        }
         return MinecraftFeatureType.FLUID.convert(value.feature());
     }
 
     private static long externalAmount(int divisor, long amount) {
         if (divisor <= 0 || amount < 0) {
-            throw new IllegalArgumentException("Fluid divisor and amount must be positive");
+            throw new IllegalArgumentException("Fluid divisor must be positive and amount cannot be negative");
         }
         long numerator = Math.multiplyExact(amount, FluidType.BUCKET_VOLUME);
         return numerator % divisor == 0 ? numerator / divisor : -1;
@@ -195,7 +212,7 @@ public class NeoForgeVaultFluidHandler {}/*implements IFluidHandler {
                 ? Integer.MAX_VALUE
                 : quotient * divisor + remainder * divisor / FluidType.BUCKET_VOLUME;
         units = Math.min(Integer.MAX_VALUE, units);
-        long period = divisor / greatestCommonDivisor(divisor, FluidType.BUCKET_VOLUME);
+        long period = divisor / Stackable.greatestCommonDivisor(divisor, FluidType.BUCKET_VOLUME);
         units -= units % period;
         return Math.toIntExact(Math.min(Integer.MAX_VALUE, units));
     }
@@ -217,7 +234,7 @@ public class NeoForgeVaultFluidHandler {}/*implements IFluidHandler {
         }
 
         @Override
-        public ItemStack getContainer() {
+        public @NotNull ItemStack getContainer() {
             return this.container;
         }
 
@@ -238,4 +255,3 @@ public class NeoForgeVaultFluidHandler {}/*implements IFluidHandler {
     }
 
 }
-*/

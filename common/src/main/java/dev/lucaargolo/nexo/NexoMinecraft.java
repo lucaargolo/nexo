@@ -31,6 +31,7 @@ import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacket;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacketPayload;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
@@ -41,6 +42,7 @@ import dev.lucaargolo.nexo.resource.MinecraftResourceType;
 import dev.lucaargolo.nexo.unit.block.MinecraftBlockUnit;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
 import dev.lucaargolo.nexo.unit.fluid.MinecraftFluidUnit;
+import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemCategoryUnit;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
 import dev.lucaargolo.nexo.unit.screen.MinecraftScreenUnit;
@@ -335,7 +337,10 @@ public abstract class NexoMinecraft implements Nexo {
 
     @Override
     public @NotNull FluidUnit unit(@NotNull FluidBase fluid) {
-        return stateToUnit(MinecraftFeatureType.FLUID.convert(fluid).defaultFluidState());
+        Fluid minecraft = MinecraftFluid.entry(fluid.location()) == null
+                ? MinecraftFeatureType.FLUID.convert(fluid)
+                : MinecraftFluid.craft(this, fluid);
+        return stateToUnit(minecraft.defaultFluidState());
     }
 
     @Override
@@ -402,11 +407,11 @@ public abstract class NexoMinecraft implements Nexo {
             if (cached != null) {
                 return cached;
             }
-            MinecraftFluidUnit unit = new MinecraftFluidUnit(this, fluid, fluid.role(), null, null, state);
-            cache.nexo$setUnit(unit);
+            MinecraftFluidUnit unit = Utils.loadPlatformClass(this, MinecraftFluidUnit.class, this, fluid, fluid.role(), null, null, state);
+            cache.nexo$setUnit((MinecraftUnit<?>) unit);
             return unit;
         }
-        return new MinecraftFluidUnit(this, fluid, fluid.role(), level, pos, state);
+        return Utils.loadPlatformClass(this, MinecraftFluidUnit.class, this, fluid, fluid.role(), level, pos, state);
     }
 
     public @NotNull ItemUnit stackToUnit(@NotNull ItemStack stack) {

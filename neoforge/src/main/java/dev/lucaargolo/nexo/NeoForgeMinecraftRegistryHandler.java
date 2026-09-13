@@ -20,6 +20,7 @@ import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.item.MinecraftItemCategory;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
 import dev.lucaargolo.nexo.unit.NeoForgeVaultItemHandler;
+import dev.lucaargolo.nexo.unit.NeoForgeVaultFluidHandler;
 import dev.lucaargolo.nexo.unit.screen.MinecraftScreenUnit;
 import dev.lucaargolo.nexo.util.DynamicRegistryView;
 import net.minecraft.client.gui.screens.Screen;
@@ -330,11 +331,11 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     private @Nullable IFluidHandler createFluidVaultHandler(@NotNull List<Vault.Slotted<FluidUnit>> vaults) {
-        return vaults.isEmpty() ? null : null;//TODO: new NeoForgeVaultFluidHandler(this.nexo(), vaults);
+        return vaults.isEmpty() ? null : new NeoForgeVaultFluidHandler(this.nexo(), vaults);
     }
 
     private @NotNull IFluidHandlerItem createFluidItemHandler(@NotNull ItemStack stack, @NotNull List<Vault.Slotted<FluidUnit>> vaults) {
-        return null;//new NeoForgeVaultFluidHandler.Item(this.nexo(), stack, vaults);
+        return new NeoForgeVaultFluidHandler.Item(this.nexo(), stack, vaults);
     }
 
     private <T> @Nullable T createVaultCapability(@NotNull Object feature, @NotNull Supplier<T> creator) {

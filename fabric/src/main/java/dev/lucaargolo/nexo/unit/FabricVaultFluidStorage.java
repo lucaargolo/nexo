@@ -1,10 +1,10 @@
 package dev.lucaargolo.nexo.unit;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.unit.fluid.FabricMinecraftFluidUnit;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.SlottedStorage;
 import net.fabricmc.fabric.api.transfer.v1.storage.StoragePreconditions;
@@ -21,8 +21,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.IntStream;
 
-//TODO
-public final class FabricVaultFluidStorage {}/*extends SnapshotParticipant<FabricVaultFluidStorage.State> implements SlottedStorage<FluidVariant> {
+public final class FabricVaultFluidStorage extends SnapshotParticipant<FabricVaultFluidStorage.State> implements SlottedStorage<FluidVariant> {
 
     private final @NotNull NexoMinecraft nexo;
     private final @NotNull Vault.Slotted<FluidUnit> vault;
@@ -49,7 +48,7 @@ public final class FabricVaultFluidStorage {}/*extends SnapshotParticipant<Fabri
     @Override
     public long insert(@NotNull FluidVariant resource, long maxAmount, @NotNull TransactionContext transaction) {
         StoragePreconditions.notBlankNotNegative(resource, maxAmount);
-        if (maxAmount == 0 || resource.hasComponents() || !this.vault.canInsert()) {
+        if (maxAmount == 0 || !this.vault.canInsert()) {
             return 0;
         }
 
@@ -60,7 +59,7 @@ public final class FabricVaultFluidStorage {}/*extends SnapshotParticipant<Fabri
             if (requested == 0) {
                 continue;
             }
-            FluidUnit value = this.unit(resource, divisor, 1);
+            FluidUnit value = this.value(slot, resource, divisor);
             if (!this.vault.canInsert(slot, value)) {
                 continue;
             }
@@ -87,7 +86,7 @@ public final class FabricVaultFluidStorage {}/*extends SnapshotParticipant<Fabri
     @Override
     public long extract(@NotNull FluidVariant resource, long maxAmount, @NotNull TransactionContext transaction) {
         StoragePreconditions.notBlankNotNegative(resource, maxAmount);
-        if (maxAmount == 0 || resource.hasComponents() || !this.vault.canExtract()) {
+        if (maxAmount == 0 || !this.vault.canExtract()) {
             return 0;
         }
 
@@ -102,7 +101,7 @@ public final class FabricVaultFluidStorage {}/*extends SnapshotParticipant<Fabri
             if (requested == 0 || !this.vault.canExtract(slot)) {
                 continue;
             }
-            FluidUnit value = this.unit(resource, divisor, 1);
+            FluidUnit value = current.copy();
             int simulated = checkedAmount("extract", this.vault.extract(slot, value, requested, true), requested);
             if (simulated == 0) {
                 continue;
@@ -146,12 +145,19 @@ public final class FabricVaultFluidStorage {}/*extends SnapshotParticipant<Fabri
     }
 
     private @NotNull FluidUnit unit(@NotNull FluidVariant resource, int divisor, int amount) {
-        Fluid fluid = resource.getFluid();
-        return new FluidUnit(this.nexo, MinecraftFeatureType.FLUID.convert(this.nexo, fluid), divisor, amount);
+        long externalAmount = FabricFluidStorageVault.externalAmountForUnits(amount, divisor);
+        return FabricMinecraftFluidUnit.fromVariant(this.nexo, resource, externalAmount);
     }
 
     private @NotNull FluidVariant variant(@NotNull FluidUnit value) {
-        return value.amount() == 0 ? FluidVariant.blank() : FluidVariant.of(MinecraftFeatureType.FLUID.convert(value.feature()));
+        if (value.amount() == 0) {
+            return FluidVariant.blank();
+        }
+        if (value instanceof FabricMinecraftFluidUnit unit) {
+            return unit.get();
+        }
+        Fluid fluid = MinecraftFeatureType.FLUID.convert(value.feature());
+        return FluidVariant.of(fluid);
     }
 
     private long capacity(int slot) {
@@ -219,7 +225,7 @@ public final class FabricVaultFluidStorage {}/*extends SnapshotParticipant<Fabri
         @Override
         public long insert(@NotNull FluidVariant resource, long maxAmount, @NotNull TransactionContext transaction) {
             StoragePreconditions.notBlankNotNegative(resource, maxAmount);
-            if (maxAmount == 0 || resource.hasComponents() || !this.supportsInsertion()) {
+            if (maxAmount == 0 || !this.supportsInsertion()) {
                 return 0;
             }
             return FabricVaultFluidStorage.this.insertSlot(this.slot, resource, maxAmount, transaction);
@@ -233,7 +239,7 @@ public final class FabricVaultFluidStorage {}/*extends SnapshotParticipant<Fabri
         @Override
         public long extract(@NotNull FluidVariant resource, long maxAmount, @NotNull TransactionContext transaction) {
             StoragePreconditions.notBlankNotNegative(resource, maxAmount);
-            if (maxAmount == 0 || resource.hasComponents() || !this.supportsExtraction()) {
+            if (maxAmount == 0 || !this.supportsExtraction()) {
                 return 0;
             }
             return FabricVaultFluidStorage.this.extractSlot(this.slot, resource, maxAmount, transaction);
@@ -266,7 +272,7 @@ public final class FabricVaultFluidStorage {}/*extends SnapshotParticipant<Fabri
         if (requested == 0) {
             return 0;
         }
-        FluidUnit value = this.unit(resource, divisor, 1);
+        FluidUnit value = this.value(slot, resource, divisor);
         int simulated = checkedAmount("insert", this.vault.insert(slot, value, requested, true), requested);
         if (simulated == 0) {
             return 0;
@@ -289,7 +295,7 @@ public final class FabricVaultFluidStorage {}/*extends SnapshotParticipant<Fabri
         if (requested == 0) {
             return 0;
         }
-        FluidUnit value = this.unit(resource, divisor, 1);
+        FluidUnit value = current.copy();
         int simulated = checkedAmount("extract", this.vault.extract(slot, value, requested, true), requested);
         if (simulated == 0) {
             return 0;
@@ -309,5 +315,9 @@ public final class FabricVaultFluidStorage {}/*extends SnapshotParticipant<Fabri
         return FabricFluidStorageVault.externalAmountForUnits(value.amount(), value.divisor());
     }
 
+    private @NotNull FluidUnit value(int slot, @NotNull FluidVariant resource, int divisor) {
+        FluidUnit current = this.vault.get(slot);
+        return current.amount() > 0 && resource.equals(this.variant(current)) ? current.copy() : this.unit(resource, divisor, 1);
+    }
+
 }
-*/

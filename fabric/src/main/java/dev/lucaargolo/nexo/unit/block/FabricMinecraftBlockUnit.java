@@ -12,6 +12,7 @@ import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
 import dev.lucaargolo.nexo.unit.FabricAttachmentData;
+import dev.lucaargolo.nexo.unit.FabricFluidStorageVault;
 import dev.lucaargolo.nexo.unit.FabricItemStorageVault;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
@@ -119,7 +120,8 @@ public class FabricMinecraftBlockUnit extends MinecraftBlockUnit{
             if (vanilla != null) {
                 return vanilla;
             }
-            //TODO: return FabricFluidStorageVault.create(this.nexo, type, this.fluidStorage());
+            Vault<U> vault = FabricFluidStorageVault.create(this.nexo, type, this.fluidStorage());
+            return vault != null ? vault : super.vault(type, key);
         }
         return super.vault(type, key);
     }

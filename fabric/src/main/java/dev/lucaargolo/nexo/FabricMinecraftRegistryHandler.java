@@ -20,6 +20,7 @@ import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.item.MinecraftItemCategory;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
 import dev.lucaargolo.nexo.unit.FabricVaultItemStorage;
+import dev.lucaargolo.nexo.unit.FabricVaultFluidStorage;
 import dev.lucaargolo.nexo.unit.screen.MinecraftScreenUnit;
 import io.netty.buffer.Unpooled;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
@@ -288,7 +289,7 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
     private @Nullable Storage<FluidVariant> createFluidVaultStorage(@NotNull List<Vault.Slotted<FluidUnit>> vaults) {
         List<SlottedStorage<FluidVariant>> storages = new ArrayList<>(vaults.size());
         for (Vault.Slotted<FluidUnit> vault : vaults) {
-            //TODO: storages.add(new FabricVaultFluidStorage(this.nexo(), vault));
+            storages.add(new FabricVaultFluidStorage(this.nexo(), vault));
         }
         return switch (storages.size()) {
             case 0 -> null;

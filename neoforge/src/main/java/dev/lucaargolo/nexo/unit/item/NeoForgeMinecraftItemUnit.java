@@ -8,6 +8,7 @@ import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.unit.NeoForgeItemHandlerVault;
+import dev.lucaargolo.nexo.unit.NeoForgeFluidHandlerVault;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
@@ -46,7 +47,7 @@ public class NeoForgeMinecraftItemUnit extends MinecraftItemUnit {
             }
         }
         if(type == FluidUnit.class && key.equals("fluid")) {
-            //TODO: return NeoForgeFluidHandlerVault.create(this.nexo, type, this.fluidHandler());
+            return NeoForgeFluidHandlerVault.create(this.nexo, type, this.fluidHandler());
         }
         return null;
     }

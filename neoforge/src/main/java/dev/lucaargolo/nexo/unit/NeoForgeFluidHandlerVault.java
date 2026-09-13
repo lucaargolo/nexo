@@ -6,18 +6,21 @@ import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.unit.fluid.NeoForgeMinecraftFluidUnit;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Iterator;
 import java.util.stream.IntStream;
 
-public class NeoForgeFluidHandlerVault {}/*implements Vault<FluidUnit> {
+public class NeoForgeFluidHandlerVault implements Vault<FluidUnit> {
 
     protected final @NotNull NexoMinecraft nexo;
     protected final @NotNull IFluidHandler handler;
@@ -26,7 +29,8 @@ public class NeoForgeFluidHandlerVault {}/*implements Vault<FluidUnit> {
     public NeoForgeFluidHandlerVault(@NotNull NexoMinecraft nexo, @NotNull IFluidHandler handler) {
         this.nexo = nexo;
         this.handler = handler;
-        this.empty = new FluidUnit(nexo, MinecraftFeatureType.FLUID.convert(nexo, Fluids.WATER), 1, 0);
+        FluidUnit water = nexo.unit(MinecraftFeatureType.FLUID.convert(nexo, Fluids.WATER));
+        this.empty = water.decrement(water.amount(), water.divisor());
     }
 
     @Override
@@ -137,24 +141,29 @@ public class NeoForgeFluidHandlerVault {}/*implements Vault<FluidUnit> {
         if (!stack.isComponentsPatchEmpty()) {
             throw new IllegalArgumentException(this.getClass().getSimpleName() + " does not support fluid components");
         }
-        long amount = stack.getAmount();
-        long divisor = FluidType.BUCKET_VOLUME;
-        long greatestCommonDivisor = greatestCommonDivisor(amount, divisor);
-        return new FluidUnit(this.nexo, MinecraftFeatureType.FLUID.convert(this.nexo, stack.getFluid()), Math.toIntExact(divisor / greatestCommonDivisor), Math.toIntExact(amount / greatestCommonDivisor));
+        return NeoForgeMinecraftFluidUnit.fromStack(this.nexo, stack);
     }
 
     protected @NotNull FluidStack stack(@NotNull FluidUnit value, int amount) {
         if (amount == 0) {
             return FluidStack.EMPTY;
         }
-        Fluid fluid = MinecraftFeatureType.FLUID.convert(value.feature());
         long millibuckets = externalAmount(value.divisor(), amount);
-        return millibuckets < 0 ? FluidStack.EMPTY : new FluidStack(fluid, Math.toIntExact(millibuckets));
+        if (millibuckets < 0) {
+            return FluidStack.EMPTY;
+        }
+        if (value instanceof NeoForgeMinecraftFluidUnit unit) {
+            FluidStack stack = unit.get().copy();
+            stack.setAmount(Math.toIntExact(millibuckets));
+            return stack;
+        }
+        Fluid fluid = MinecraftFeatureType.FLUID.convert(value.feature());
+        return new FluidStack(fluid, Math.toIntExact(millibuckets));
     }
 
     protected static long externalAmount(int divisor, long amount) {
         if (divisor <= 0 || amount < 0) {
-            throw new IllegalArgumentException("Fluid divisor and amount must be positive");
+            throw new IllegalArgumentException("Fluid divisor must be positive and amount cannot be negative");
         }
         long numerator = Math.multiplyExact(amount, FluidType.BUCKET_VOLUME);
         return numerator % divisor == 0 ? numerator / divisor : -1;
@@ -162,7 +171,7 @@ public class NeoForgeFluidHandlerVault {}/*implements Vault<FluidUnit> {
 
     protected static int apiAmount(int externalAmount, int divisor) {
         if (externalAmount < 0 || divisor <= 0) {
-            throw new IllegalArgumentException("Fluid divisor and amount must be positive");
+            throw new IllegalArgumentException("Fluid external amount must be non-negative and divisor must be positive");
         }
         long numerator = (long) externalAmount * divisor;
         if (numerator % FluidType.BUCKET_VOLUME != 0) {
@@ -182,4 +191,3 @@ public class NeoForgeFluidHandlerVault {}/*implements Vault<FluidUnit> {
     }
 
 }
-*/

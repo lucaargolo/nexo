@@ -123,39 +123,41 @@ public class NexoTestMod {
             throw new IllegalStateException("Fluid feature round trip failed");
         }
         FluidUnit full = nexo.unit(fluid);
-        if (full.divisor() != 8 || full.amount() != 8 || full.maxAmount() != 8) {
-            throw new IllegalStateException("Fluid unit was not derived from a full FluidState");
+        int fluidDivisor = full.divisor();
+        if ((fluidDivisor != 1000 && fluidDivisor != 81000) || full.amount() != fluidDivisor || full.maxAmount() != Integer.MAX_VALUE) {
+            throw new IllegalStateException("Fluid unit did not use the platform fluid divisor");
         }
-        FluidUnit bottle = full.decrement(7, full.divisor());
-        if (full.amount() != 8 || bottle.divisor() != 8 || bottle.amount() != 1) {
-            throw new IllegalStateException("Fluid unit mutation did not retain state-derived quantities");
+        FluidUnit bottle = full.decrement(full.amount() - 250, full.divisor());
+        if (full.amount() != fluidDivisor || bottle.divisor() != fluidDivisor || bottle.amount() != 250) {
+            throw new IllegalStateException("Fluid unit mutation did not retain native quantities");
         }
-        FluidUnit restored = bottle.increment(7, bottle.divisor());
-        if (restored.amount() != 8) {
-            throw new IllegalStateException("Fluid unit increment did not restore the full state");
+        FluidUnit restored = bottle.increment(full.amount() - bottle.amount(), bottle.divisor());
+        if (restored.amount() != fluidDivisor) {
+            throw new IllegalStateException("Fluid unit increment did not restore the full fluid amount");
         }
-        FluidUnit empty = bottle.decrement(1, bottle.divisor());
-        if (empty.amount() != 0 || empty.divisor() != 8) {
-            throw new IllegalStateException("Fluid unit did not produce an empty FluidState");
+        FluidUnit empty = bottle.decrement(bottle.amount(), bottle.divisor());
+        if (empty.amount() != 0 || empty.divisor() != fluidDivisor) {
+            throw new IllegalStateException("Fluid unit did not produce an empty native fluid");
         }
-        TestTankFluidVault tank = new TestTankFluidVault(bottle, 3);
-        if (tank.maxStackAmount() != 3 || tank.maxStackAmount(0) != 3 || tank.maxStackAmount(0, bottle) != 3) {
+        int tankCapacity = bottle.amount() * 3;
+        TestTankFluidVault tank = new TestTankFluidVault(bottle, tankCapacity);
+        if (tank.maxStackAmount() != tankCapacity || tank.maxStackAmount(0) != tankCapacity || tank.maxStackAmount(0, bottle) != tankCapacity) {
             throw new IllegalStateException("Test tank capacity was not configured");
         }
-        if (tank.insert(bottle, bottle.amount(), false) != 1) {
+        if (tank.insert(bottle, bottle.amount(), false) != bottle.amount()) {
             throw new IllegalStateException("Test tank fluid insertion failed");
         }
         FluidUnit storedFluid = tank.get(0);
-        if (storedFluid.divisor() != 8 || storedFluid.amount() != 1) {
-            throw new IllegalStateException("Test tank did not retain its FluidState amount");
+        if (storedFluid.divisor() != fluidDivisor || storedFluid.amount() != bottle.amount()) {
+            throw new IllegalStateException("Test tank did not retain its native fluid amount");
         }
-        if (tank.insert(bottle, bottle.amount(), false) != 1 || tank.get(0).amount() != 2) {
-            throw new IllegalStateException("Test tank did not combine fluid bottles");
+        if (tank.insert(bottle, bottle.amount(), false) != bottle.amount() || tank.get(0).amount() != bottle.amount() * 2) {
+            throw new IllegalStateException("Test tank did not combine native fluid amounts");
         }
-        if (tank.extract(bottle, 1, false) != 1 || tank.get(0).amount() != 1) {
+        if (tank.extract(bottle, bottle.amount(), false) != bottle.amount() || tank.get(0).amount() != bottle.amount()) {
             throw new IllegalStateException("Test tank fluid extraction failed");
         }
-        if (tank.remove(0).amount() != 1 || !tank.isEmpty()) {
+        if (tank.remove(0).amount() != bottle.amount() || !tank.isEmpty()) {
             throw new IllegalStateException("Test tank fluid removal failed");
         }
         requireNonNull(

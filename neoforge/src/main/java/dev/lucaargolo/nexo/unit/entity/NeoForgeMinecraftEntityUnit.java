@@ -12,6 +12,7 @@ import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
 import dev.lucaargolo.nexo.unit.NeoForgeAttachmentData;
+import dev.lucaargolo.nexo.unit.NeoForgeFluidHandlerVault;
 import dev.lucaargolo.nexo.unit.NeoForgeItemHandlerVault;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -73,7 +74,8 @@ public class NeoForgeMinecraftEntityUnit<E extends Entity> extends MinecraftEnti
             }
         }
         if (type == FluidUnit.class && key.equals("fluid")) {
-            //TODO: return NeoForgeFluidHandlerVault.create(this.nexo, type, this.fluidHandler());
+            Vault<U> fluidVault = NeoForgeFluidHandlerVault.create(this.nexo, type, this.fluidHandler());
+            return fluidVault != null ? fluidVault : super.vault(type, key);
         }
         return super.vault(type, key);
     }

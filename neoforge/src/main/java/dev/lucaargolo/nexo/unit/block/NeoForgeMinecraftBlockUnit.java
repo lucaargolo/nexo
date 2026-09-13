@@ -13,6 +13,7 @@ import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import dev.lucaargolo.nexo.unit.NeoForgeAttachmentData;
+import dev.lucaargolo.nexo.unit.NeoForgeFluidHandlerVault;
 import dev.lucaargolo.nexo.unit.NeoForgeItemHandlerVault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -117,7 +118,8 @@ public class NeoForgeMinecraftBlockUnit extends MinecraftBlockUnit {
             if (vault != null) {
                 return vault;
             }
-            //TODO: return NeoForgeFluidHandlerVault.create(this.nexo, type, this.fluidHandler());
+            Vault<U> fluidVault = NeoForgeFluidHandlerVault.create(this.nexo, type, this.fluidHandler());
+            return fluidVault != null ? fluidVault : super.vault(type, key);
         }
         return super.vault(type, key);
     }

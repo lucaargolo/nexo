@@ -3,14 +3,15 @@ package dev.lucaargolo.nexo.unit;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Vault;
+import dev.lucaargolo.nexo.api.unit.Stackable;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.unit.fluid.FabricMinecraftFluidUnit;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.SlottedStorage;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
-import net.fabricmc.fabric.api.transfer.v1.storage.StoragePreconditions;
 import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.world.level.material.Fluid;
@@ -21,8 +22,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Iterator;
 import java.util.Objects;
 
-//TODO
-public class FabricFluidStorageVault {} /*implements Vault<FluidUnit> {
+public class FabricFluidStorageVault implements Vault<FluidUnit> {
 
     protected final @NotNull NexoMinecraft nexo;
     protected final @NotNull Storage<FluidVariant> storage;
@@ -31,7 +31,8 @@ public class FabricFluidStorageVault {} /*implements Vault<FluidUnit> {
     public FabricFluidStorageVault(@NotNull NexoMinecraft nexo, @NotNull Storage<FluidVariant> storage) {
         this.nexo = nexo;
         this.storage = storage;
-        this.empty = new FluidUnit(nexo, MinecraftFeatureType.FLUID.convert(nexo, Fluids.WATER), 1, 0);
+        FluidUnit water = nexo.unit(MinecraftFeatureType.FLUID.convert(nexo, Fluids.WATER));
+        this.empty = water.decrement(water.amount(), water.divisor());
     }
 
     @Override
@@ -45,7 +46,7 @@ public class FabricFluidStorageVault {} /*implements Vault<FluidUnit> {
     }
 
     public boolean canInsert(@NotNull FluidUnit value) {
-        return this.canInsert();
+        return this.canInsert() && !this.variant(value).isBlank();
     }
 
     @Override
@@ -53,7 +54,7 @@ public class FabricFluidStorageVault {} /*implements Vault<FluidUnit> {
         if (max < 0) {
             throw new IllegalArgumentException("Insertion amount cannot be negative");
         }
-        if (max == 0 || !this.canInsert()) {
+        if (max == 0 || !this.canInsert(value)) {
             return 0;
         }
 
@@ -82,7 +83,7 @@ public class FabricFluidStorageVault {} /*implements Vault<FluidUnit> {
     }
 
     public boolean canExtract(@NotNull FluidUnit value) {
-        return this.canExtract();
+        return this.canExtract() && !this.variant(value).isBlank();
     }
 
     @Override
@@ -90,7 +91,7 @@ public class FabricFluidStorageVault {} /*implements Vault<FluidUnit> {
         if (max < 0) {
             throw new IllegalArgumentException("Extraction amount cannot be negative");
         }
-        if (max == 0 || !this.canExtract()) {
+        if (max == 0 || !this.canExtract(value)) {
             return 0;
         }
 
@@ -174,20 +175,23 @@ public class FabricFluidStorageVault {} /*implements Vault<FluidUnit> {
         if (variant.hasComponents()) {
             throw new IllegalArgumentException(this.getClass().getSimpleName() + " does not support fluid components");
         }
-        Fluid fluid = variant.getFluid();
-        long divisor = FluidConstants.BUCKET;
-        long greatestCommonDivisor = greatestCommonDivisor(amount, divisor);
-        return new FluidUnit(this.nexo, MinecraftFeatureType.FLUID.convert(this.nexo, fluid), Math.toIntExact(divisor / greatestCommonDivisor), Math.toIntExact(amount / greatestCommonDivisor));
+        return FabricMinecraftFluidUnit.fromVariant(this.nexo, variant, amount);
     }
 
     protected @NotNull FluidVariant variant(@NotNull FluidUnit value) {
+        if (value.amount() == 0) {
+            return FluidVariant.blank();
+        }
+        if (value instanceof FabricMinecraftFluidUnit unit) {
+            return unit.get();
+        }
         Fluid fluid = MinecraftFeatureType.FLUID.convert(value.feature());
         return FluidVariant.of(fluid);
     }
 
     protected static long externalAmount(int divisor, long amount) {
         if (divisor <= 0 || amount < 0) {
-            throw new IllegalArgumentException("Fluid divisor and amount must be positive");
+            throw new IllegalArgumentException("Fluid divisor must be positive and amount cannot be negative");
         }
         long numerator = Math.multiplyExact(amount, FluidConstants.BUCKET);
         return numerator % divisor == 0 ? numerator / divisor : -1;
@@ -195,7 +199,7 @@ public class FabricFluidStorageVault {} /*implements Vault<FluidUnit> {
 
     protected static int apiAmount(long externalAmount, int divisor) {
         if (externalAmount < 0 || divisor <= 0) {
-            throw new IllegalArgumentException("Fluid divisor and amount must be positive");
+            throw new IllegalArgumentException("Fluid external amount must be non-negative and divisor must be positive");
         }
         long numerator = Math.multiplyExact(externalAmount, divisor);
         if (numerator % FluidConstants.BUCKET != 0) {
@@ -214,14 +218,14 @@ public class FabricFluidStorageVault {} /*implements Vault<FluidUnit> {
                 ? Integer.MAX_VALUE
                 : quotient * divisor + remainder * divisor / FluidConstants.BUCKET;
         units = Math.min(Integer.MAX_VALUE, units);
-        long period = divisor / greatestCommonDivisor(divisor, (int) FluidConstants.BUCKET);
+        long period = divisor / Stackable.greatestCommonDivisor(divisor, (int) FluidConstants.BUCKET);
         units -= units % period;
         return Math.toIntExact(Math.min(Integer.MAX_VALUE, units));
     }
 
     protected static long externalAmountForUnits(int amount, int divisor) {
         if (amount < 0 || divisor <= 0) {
-            throw new IllegalArgumentException("Fluid divisor and amount must be positive");
+            throw new IllegalArgumentException("Fluid amount must be non-negative and divisor must be positive");
         }
         long numerator = Math.multiplyExact((long) amount, FluidConstants.BUCKET);
         if (numerator % divisor != 0) {
@@ -305,11 +309,6 @@ public class FabricFluidStorageVault {} /*implements Vault<FluidUnit> {
         }
 
         @Override
-        public int insert(@NotNull FluidUnit value, int max, boolean simulate) {
-            return super.insert(value, max, simulate);
-        }
-
-        @Override
         public int insert(int slot, @NotNull FluidUnit value, int max, boolean simulate) {
             Objects.checkIndex(slot, this.slots());
             if (max < 0) {
@@ -318,13 +317,12 @@ public class FabricFluidStorageVault {} /*implements Vault<FluidUnit> {
             if (max == 0 || !this.canInsert(slot, value)) {
                 return 0;
             }
-            FluidVariant variant = this.variant(value);
             long maximum = externalAmount(value.divisor(), max);
             if (maximum <= 0) {
                 return 0;
             }
             try (Transaction transaction = openTransaction()) {
-                long inserted = this.slottedStorage.getSlot(slot).insert(variant, maximum, transaction);
+                long inserted = this.slottedStorage.getSlot(slot).insert(this.variant(value), maximum, transaction);
                 int amount = apiAmount(inserted, value.divisor());
                 if (amount == 0 || externalAmount(value.divisor(), amount) != inserted) {
                     return 0;
@@ -337,11 +335,6 @@ public class FabricFluidStorageVault {} /*implements Vault<FluidUnit> {
         }
 
         @Override
-        public int extract(@NotNull FluidUnit value, int max, boolean simulate) {
-            return super.extract(value, max, simulate);
-        }
-
-        @Override
         public int extract(int slot, @NotNull FluidUnit value, int max, boolean simulate) {
             Objects.checkIndex(slot, this.slots());
             if (max < 0) {
@@ -350,13 +343,12 @@ public class FabricFluidStorageVault {} /*implements Vault<FluidUnit> {
             if (max == 0 || !this.canExtract(slot)) {
                 return 0;
             }
-            FluidVariant variant = this.variant(value);
             long maximum = externalAmount(value.divisor(), max);
             if (maximum <= 0) {
                 return 0;
             }
             try (Transaction transaction = openTransaction()) {
-                long extracted = this.slottedStorage.getSlot(slot).extract(variant, maximum, transaction);
+                long extracted = this.slottedStorage.getSlot(slot).extract(this.variant(value), maximum, transaction);
                 int amount = apiAmount(extracted, value.divisor());
                 if (amount == 0 || externalAmount(value.divisor(), amount) != extracted) {
                     return 0;
@@ -377,7 +369,7 @@ public class FabricFluidStorageVault {} /*implements Vault<FluidUnit> {
         @Override
         public boolean canInsert(int slot, @NotNull FluidUnit value) {
             Objects.checkIndex(slot, this.slots());
-            if (!this.canInsert(slot)) {
+            if (!this.canInsert(slot) || value.amount() == 0) {
                 return false;
             }
             long amount = externalAmount(value.divisor(), 1);
@@ -386,8 +378,7 @@ public class FabricFluidStorageVault {} /*implements Vault<FluidUnit> {
             }
             FluidVariant variant = this.variant(value);
             try (Transaction transaction = openTransaction()) {
-                long inserted = this.slottedStorage.getSlot(slot).insert(variant, amount, transaction);
-                return inserted == amount;
+                return this.slottedStorage.getSlot(slot).insert(variant, amount, transaction) == amount;
             }
         }
 
@@ -407,7 +398,7 @@ public class FabricFluidStorageVault {} /*implements Vault<FluidUnit> {
         @Override
         public int maxStackAmount(int slot) {
             Objects.checkIndex(slot, this.slots());
-            return (int) Math.min(Integer.MAX_VALUE, this.slottedStorage.getSlot(slot).getCapacity() / FluidConstants.BUCKET);
+            return unitsForExternalAmount(this.slottedStorage.getSlot(slot).getCapacity(), this.empty.divisor());
         }
 
         @Override
@@ -418,4 +409,3 @@ public class FabricFluidStorageVault {} /*implements Vault<FluidUnit> {
     }
 
 }
-*/
