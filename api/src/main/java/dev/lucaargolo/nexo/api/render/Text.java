@@ -30,10 +30,10 @@ public final class Text {
     );
 
     private final @NotNull String source;
-    private final @NotNull List<Run> runs;
+    private final @NotNull List<@NotNull Run> runs;
     private final @Nullable Translation translation;
 
-    private Text(@NotNull String source, @NotNull List<Run> runs, @Nullable Translation translation) {
+    private Text(@NotNull String source, @NotNull List<@NotNull Run> runs, @Nullable Translation translation) {
         this.source = source;
         this.runs = List.copyOf(runs);
         this.translation = translation;
@@ -57,7 +57,7 @@ public final class Text {
         return source;
     }
 
-    public @NotNull List<Run> runs() {
+    public @NotNull List<@NotNull Run> runs() {
         return runs;
     }
 

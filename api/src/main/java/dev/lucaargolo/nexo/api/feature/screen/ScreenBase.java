@@ -59,11 +59,7 @@ public abstract class ScreenBase<D> extends Feature<ScreenBase<D>, ScreenUnit<D>
 
     @Override
     public @NotNull Transform transform(@NotNull Location location) {
-        return new Transform(
-                new Vector3f(),
-                new Vector3f(),
-                new Vector3f(1.0F, 1.0F, 1.0F)
-        );
+        return new Transform(new Vector3f(), new Vector3f(), new Vector3f(1.0F, 1.0F, 1.0F));
     }
 
 

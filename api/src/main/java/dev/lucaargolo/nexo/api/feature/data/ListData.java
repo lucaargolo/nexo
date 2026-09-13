@@ -8,25 +8,25 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class ListData<D> extends DataBase<List<D>> {
+public final class ListData<D> extends DataBase<@NotNull List<@NotNull D>> {
 
-    private final @NotNull DataBase<D> data;
+    private final @NotNull DataBase<@NotNull D> data;
 
-    public ListData(@NotNull DataBase<D> data) {
+    public ListData(@NotNull DataBase<@NotNull D> data) {
         this.data = data;
     }
 
-    public @NotNull DataBase<D> data() {
+    public @NotNull DataBase<@NotNull D> data() {
         return this.data;
     }
 
     @Override
-    public @NotNull List<D> initial() {
+    public @NotNull List<@NotNull D> initial() {
         return List.of();
     }
 
     @Override
-    public @NotNull ByteBuffer write(@NotNull List<D> value) {
+    public @NotNull ByteBuffer write(@NotNull List<@NotNull D> value) {
         ByteBuffer[] buffers = new ByteBuffer[value.size()];
         int bytes = Integer.BYTES;
         for (int index = 0; index < value.size(); index++) {
@@ -44,9 +44,9 @@ public final class ListData<D> extends DataBase<List<D>> {
     }
 
     @Override
-    public @NotNull List<D> read(@NotNull ByteBuffer buffer) {
+    public @NotNull List<@NotNull D> read(@NotNull ByteBuffer buffer) {
         int size = buffer.getInt();
-        List<D> result = new ArrayList<>(size);
+        List<@NotNull D> result = new ArrayList<>(size);
         for (int index = 0; index < size; index++) {
             result.add(this.data.read(buffer));
         }
@@ -54,18 +54,18 @@ public final class ListData<D> extends DataBase<List<D>> {
     }
 
     @Override
-    public @NotNull JsonElement serialize(@NotNull List<D> value) {
+    public @NotNull JsonElement serialize(@NotNull List<@NotNull D> value) {
         JsonArray array = new JsonArray(value.size());
-        for (D element : value) {
+        for (@NotNull D element : value) {
             array.add(this.data.serialize(element));
         }
         return array;
     }
 
     @Override
-    public @NotNull List<D> deserialize(@NotNull JsonElement element) {
+    public @NotNull List<@NotNull D> deserialize(@NotNull JsonElement element) {
         JsonArray array = element.getAsJsonArray();
-        List<D> result = new ArrayList<>(array.size());
+        List<@NotNull D> result = new ArrayList<>(array.size());
         for (JsonElement item : array) {
             result.add(this.data.deserialize(item));
         }

@@ -15,7 +15,7 @@ public abstract class ItemCategoryUnit extends Unit<ItemCategoryBase> {
         super(nexo, feature, role);
     }
 
-    public abstract @NotNull Stream<ItemUnit> stream();
+    public abstract @NotNull Stream<@NotNull ItemUnit> stream();
 
     public abstract void add(@NotNull ItemUnit item);
 

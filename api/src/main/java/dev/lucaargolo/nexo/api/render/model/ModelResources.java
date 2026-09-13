@@ -24,7 +24,7 @@ public final class ModelResources {
         if (suffix >= 0) {
             value = value.substring(0, suffix);
         }
-        value = URLDecoder.decode(value, StandardCharsets.UTF_8);
+        value = URLDecoder.decode(value.replace("+", "%2B"), StandardCharsets.UTF_8);
 
         int colon = value.indexOf(':');
         int firstSlash = value.indexOf('/');

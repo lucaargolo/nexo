@@ -6,12 +6,13 @@ import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.Locale;
 
 public final class TtfFontLoader implements FontLoader {
 
     @Override
     public boolean supports(@NotNull Location path) {
-        return path.path().endsWith(".ttf");
+        return path.path().toLowerCase(Locale.ROOT).endsWith(".ttf");
     }
 
     @Override

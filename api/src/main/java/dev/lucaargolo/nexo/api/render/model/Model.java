@@ -15,13 +15,14 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 public record Model(
         byte @NotNull [] data,
-        @NotNull List<Mesh> meshes,
-        @NotNull Map<String, Material<?>> materials,
-        @NotNull Map<Location, Transform> transforms,
+        @NotNull List<@NotNull Mesh> meshes,
+        @NotNull Map<@NotNull String, @NotNull Material<?>> materials,
+        @NotNull Map<@NotNull Location, @NotNull Transform> transforms,
         boolean shade
 ) {
 
@@ -29,21 +30,40 @@ public record Model(
 
     public Model(
             byte @NotNull [] data,
-            @NotNull List<Mesh> meshes,
-            @NotNull Map<String, Material<?>> materials,
-            @NotNull Map<Location, Transform> transforms,
+            @NotNull List<@NotNull Mesh> meshes,
+            @NotNull Map<@NotNull String, @NotNull Material<?>> materials,
+            @NotNull Map<@NotNull Location, @NotNull Transform> transforms,
             boolean shade
     ) {
-        this.data = data;
-        this.meshes = List.copyOf(meshes);
-        this.materials = Collections.unmodifiableMap(new LinkedHashMap<>(materials));
+        this.data = Objects.requireNonNull(data, "data").clone();
+        this.meshes = List.copyOf(Objects.requireNonNull(meshes, "meshes"));
+        Map<String, Material<?>> materialCopy = new LinkedHashMap<>();
+        for (Map.Entry<String, Material<?>> entry : Objects.requireNonNull(materials, "materials").entrySet()) {
+            materialCopy.put(
+                    Objects.requireNonNull(entry.getKey(), "material key"),
+                    Objects.requireNonNull(entry.getValue(), "material value")
+            );
+        }
+        this.materials = Collections.unmodifiableMap(materialCopy);
         for (Mesh mesh : this.meshes) {
             if (!this.materials.containsKey(mesh.material())) {
                 throw new IllegalArgumentException("Mesh references unknown material '" + mesh.material() + "'");
             }
         }
-        this.transforms = Collections.unmodifiableMap(new LinkedHashMap<>(transforms));
+        Map<Location, Transform> transformCopy = new LinkedHashMap<>();
+        for (Map.Entry<Location, Transform> entry : Objects.requireNonNull(transforms, "transforms").entrySet()) {
+            transformCopy.put(
+                    Objects.requireNonNull(entry.getKey(), "transform key"),
+                    Objects.requireNonNull(entry.getValue(), "transform value")
+            );
+        }
+        this.transforms = Collections.unmodifiableMap(transformCopy);
         this.shade = shade;
+    }
+
+    @Override
+    public byte @NotNull [] data() {
+        return data.clone();
     }
 
     public @Nullable Transform transform(@NotNull Location location) {

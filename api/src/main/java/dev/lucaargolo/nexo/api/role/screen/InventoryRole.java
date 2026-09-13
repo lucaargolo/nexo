@@ -7,7 +7,11 @@ import org.joml.Vector2i;
 import java.util.List;
 import java.util.Objects;
 
-public record InventoryRole(@NotNull List<Config> configs) implements Role {
+public record InventoryRole(@NotNull List<@NotNull Config> configs) implements Role {
+
+    public InventoryRole {
+        configs = List.copyOf(Objects.requireNonNull(configs, "configs"));
+    }
 
     public record Config(@NotNull Target target, @NotNull String key, @NotNull SlotDistribution distribution, int slotWidth, int slotHeight) {
 

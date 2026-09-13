@@ -25,6 +25,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -113,7 +114,7 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
 
     public static final class Type<T extends Feature<?, ?>, U extends Unit<?>> {
 
-        private static final @NotNull List<Type<?, ?>> ALL = new ArrayList<>();
+        private static final @NotNull List<@NotNull Type<?, ?>> ALL = new ArrayList<>();
 
         public static final @NotNull Type<?, ?> DATA = new Type<>("data", DataBase.class);
         public static final @NotNull Type<?, ?> PACKET = new Type<>("packet", Packet.class);
@@ -177,8 +178,8 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
             return Objects.hash(identifier, featureType, unitType);
         }
 
-        public static @NotNull Iterable<Type<?, ?>> values() {
-            return ALL;
+        public static @NotNull Iterable<@NotNull Type<?, ?>> values() {
+            return Collections.unmodifiableList(ALL);
         }
 
         public static @NotNull Feature.Type<DataBase<?>, Unit<DataBase<?>>> data() {

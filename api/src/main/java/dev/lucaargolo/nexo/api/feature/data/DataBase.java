@@ -84,19 +84,19 @@ public abstract class DataBase<T> extends Feature<DataBase<?>, Unit<DataBase<?>>
 
     }
 
-    public static <D> @NotNull ListData<D> list(@NotNull DataBase<D> data) {
+    public static <D> @NotNull ListData<@NotNull D> list(@NotNull DataBase<@NotNull D> data) {
         return new ListData<>(data);
     }
 
-    public static <D> @NotNull SetData<D> set(@NotNull DataBase<D> data) {
+    public static <D> @NotNull SetData<@NotNull D> set(@NotNull DataBase<@NotNull D> data) {
         return new SetData<>(data);
     }
 
-    public static <D> @NotNull ArrayData<D> array(@NotNull DataBase<D> data, @NotNull IntFunction<D[]> factory) {
+    public static <D> @NotNull ArrayData<@NotNull D> array(@NotNull DataBase<@NotNull D> data, @NotNull IntFunction<@NotNull D @NotNull []> factory) {
         return new ArrayData<>(data, factory);
     }
 
-    public static <D> @NotNull ArrayData<D> array(@NotNull DataBase<D> data, @NotNull Class<D> componentType) {
+    public static <D> @NotNull ArrayData<@NotNull D> array(@NotNull DataBase<@NotNull D> data, @NotNull Class<@NotNull D> componentType) {
         return new ArrayData<>(data, componentType);
     }
 

@@ -10,6 +10,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 public record Image(byte @NotNull [] data) {
@@ -17,7 +18,7 @@ public record Image(byte @NotNull [] data) {
     private static final @NotNull List<ImageLoader> LOADERS = new CopyOnWriteArrayList<>();
 
     public Image(byte @NotNull [] data) {
-        this.data = data.clone();
+        this.data = Objects.requireNonNull(data, "data").clone();
     }
 
     @Override

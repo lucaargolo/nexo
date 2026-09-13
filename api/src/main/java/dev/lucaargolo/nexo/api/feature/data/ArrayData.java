@@ -9,26 +9,26 @@ import java.lang.reflect.Array;
 import java.nio.ByteBuffer;
 import java.util.function.IntFunction;
 
-public final class ArrayData<D> extends DataBase<D[]> {
+public final class ArrayData<D> extends DataBase<@NotNull D @NotNull []> {
 
-    private final @NotNull DataBase<D> data;
-    private final @NotNull IntFunction<D[]> factory;
+    private final @NotNull DataBase<@NotNull D> data;
+    private final @NotNull IntFunction<@NotNull D @NotNull []> factory;
 
-    public ArrayData(@NotNull DataBase<D> data, @NotNull IntFunction<D[]> factory) {
+    public ArrayData(@NotNull DataBase<@NotNull D> data, @NotNull IntFunction<@NotNull D @NotNull []> factory) {
         this.data = data;
         this.factory = factory;
     }
 
-    public ArrayData(@NotNull DataBase<D> data, @NotNull Class<D> componentType) {
+    public ArrayData(@NotNull DataBase<@NotNull D> data, @NotNull Class<@NotNull D> componentType) {
         this(data, size -> createArray(componentType, size));
     }
 
-    public @NotNull DataBase<D> data() {
+    public @NotNull DataBase<@NotNull D> data() {
         return this.data;
     }
 
     @Override
-    public @NotNull D[] initial() {
+    public @NotNull D @NotNull [] initial() {
         return this.factory.apply(0);
     }
 
@@ -51,9 +51,9 @@ public final class ArrayData<D> extends DataBase<D[]> {
     }
 
     @Override
-    public @NotNull D[] read(@NotNull ByteBuffer buffer) {
+    public @NotNull D @NotNull [] read(@NotNull ByteBuffer buffer) {
         int size = buffer.getInt();
-        D[] result = this.factory.apply(size);
+        @NotNull D @NotNull [] result = this.factory.apply(size);
         for (int index = 0; index < size; index++) {
             result[index] = this.data.read(buffer);
         }
@@ -63,25 +63,25 @@ public final class ArrayData<D> extends DataBase<D[]> {
     @Override
     public @NotNull JsonElement serialize(@NotNull D @NotNull [] value) {
         JsonArray array = new JsonArray(value.length);
-        for (D element : value) {
+        for (@NotNull D element : value) {
             array.add(this.data.serialize(element));
         }
         return array;
     }
 
     @Override
-    public @NotNull D[] deserialize(@NotNull JsonElement element) {
+    public @NotNull D @NotNull [] deserialize(@NotNull JsonElement element) {
         JsonArray array = element.getAsJsonArray();
-        D[] result = this.factory.apply(array.size());
+        @NotNull D @NotNull [] result = this.factory.apply(array.size());
         for (int index = 0; index < array.size(); index++) {
             result[index] = this.data.deserialize(array.get(index));
         }
         return result;
     }
 
-    private static <D> @NotNull D[] createArray(@NotNull Class<D> componentType, int size) {
+    private static <D> @NotNull D @NotNull [] createArray(@NotNull Class<@NotNull D> componentType, int size) {
         Object array = Array.newInstance(componentType, size);
-        return Nexo.<D[]>type(array.getClass()).cast(array);
+        return Nexo.<@NotNull D @NotNull []>type(array.getClass()).cast(array);
     }
 
 }

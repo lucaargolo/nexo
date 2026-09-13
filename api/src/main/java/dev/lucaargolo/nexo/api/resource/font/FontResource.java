@@ -16,7 +16,7 @@ public abstract class FontResource extends Resource<FontResource> {
 
     public FontResource(@NotNull Location location, @NotNull Supplier<Font> supplier) {
         super(location);
-        this.supplier = supplier;
+        this.supplier = Objects.requireNonNull(supplier, "supplier");
     }
 
     @Override

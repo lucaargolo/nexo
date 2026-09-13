@@ -39,7 +39,7 @@ public abstract class MinecraftItemCategoryUnit extends ItemCategoryUnit impleme
     }
 
     @Override
-    public @NotNull Stream<ItemUnit> stream() {
+    public @NotNull Stream<@NotNull ItemUnit> stream() {
         return tab.getDisplayItems().stream().map(nexo::stackToUnit);
     }
 

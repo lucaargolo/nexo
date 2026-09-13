@@ -24,7 +24,7 @@ public abstract class ModelResource extends Resource<ModelResource> {
 
     public ModelResource(@NotNull Location location, @NotNull Supplier<Model> supplier) {
         super(location);
-        this.supplier = supplier;
+        this.supplier = Objects.requireNonNull(supplier, "supplier");
     }
 
     @Override

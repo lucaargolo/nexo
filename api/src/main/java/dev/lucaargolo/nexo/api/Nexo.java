@@ -22,6 +22,7 @@ import org.slf4j.Logger;
 
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Predicate;
 
 public interface Nexo {
@@ -78,8 +79,17 @@ public interface Nexo {
             @NotNull String name,
             @NotNull String description,
             @NotNull String version,
-            @NotNull List<String> authors,
+            @NotNull List<@NotNull String> authors,
             @NotNull Path path
-    ) {}
+    ) {
+        public Mod {
+            Objects.requireNonNull(value, "value");
+            Objects.requireNonNull(name, "name");
+            Objects.requireNonNull(description, "description");
+            Objects.requireNonNull(version, "version");
+            authors = List.copyOf(Objects.requireNonNull(authors, "authors"));
+            Objects.requireNonNull(path, "path");
+        }
+    }
 
 }

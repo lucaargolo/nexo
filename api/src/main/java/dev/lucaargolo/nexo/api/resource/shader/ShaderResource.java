@@ -16,7 +16,7 @@ public abstract class ShaderResource extends Resource<ShaderResource> {
 
     public ShaderResource(@NotNull Location location, @NotNull Supplier<String> supplier) {
         super(location);
-        this.supplier = supplier;
+        this.supplier = Objects.requireNonNull(supplier, "supplier");
     }
 
     @Override

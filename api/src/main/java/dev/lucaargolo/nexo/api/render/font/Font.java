@@ -10,6 +10,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 public final class Font {
@@ -35,6 +36,8 @@ public final class Font {
             boolean trueTypeOutlines,
             boolean linearFiltering
     ) {
+        Objects.requireNonNull(vectorData, "vectorData");
+        Objects.requireNonNull(supportedGlyphs, "supportedGlyphs");
         if (vectorData.length == 0) {
             throw new IllegalArgumentException("Font vector data must not be empty");
         }

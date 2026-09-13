@@ -30,7 +30,7 @@ public final class ModelRenderer<U> implements StaticRenderer<Graphics3D, U> {
     }
 
     @Override
-    public @NotNull Map<String, Material<?>> materials() {
+    public @NotNull Map<@NotNull String, @NotNull Material<?>> materials() {
         return compiled().materials();
     }
 
@@ -99,9 +99,9 @@ public final class ModelRenderer<U> implements StaticRenderer<Graphics3D, U> {
     }
 
     private record CompiledModel(
-            @NotNull List<DrawCall<Graphics3D>> calls,
-            @NotNull Map<String, Material<?>> materials,
-            @NotNull Map<Location, Transform> transforms,
+            @NotNull List<@NotNull DrawCall<Graphics3D>> calls,
+            @NotNull Map<@NotNull String, @NotNull Material<?>> materials,
+            @NotNull Map<@NotNull Location, @NotNull Transform> transforms,
             boolean shade
     ) {
 

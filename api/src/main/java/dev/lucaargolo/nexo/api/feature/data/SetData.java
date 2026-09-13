@@ -8,29 +8,29 @@ import java.nio.ByteBuffer;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
-public final class SetData<D> extends DataBase<Set<D>> {
+public final class SetData<D> extends DataBase<@NotNull Set<@NotNull D>> {
 
-    private final @NotNull DataBase<D> data;
+    private final @NotNull DataBase<@NotNull D> data;
 
-    public SetData(@NotNull DataBase<D> data) {
+    public SetData(@NotNull DataBase<@NotNull D> data) {
         this.data = data;
     }
 
-    public @NotNull DataBase<D> data() {
+    public @NotNull DataBase<@NotNull D> data() {
         return this.data;
     }
 
     @Override
-    public @NotNull Set<D> initial() {
+    public @NotNull Set<@NotNull D> initial() {
         return Set.of();
     }
 
     @Override
-    public @NotNull ByteBuffer write(@NotNull Set<D> value) {
+    public @NotNull ByteBuffer write(@NotNull Set<@NotNull D> value) {
         ByteBuffer[] buffers = new ByteBuffer[value.size()];
         int bytes = Integer.BYTES;
         int index = 0;
-        for (D element : value) {
+        for (@NotNull D element : value) {
             ByteBuffer buffer = this.data.write(element);
             buffers[index++] = buffer;
             bytes += buffer.remaining();
@@ -45,9 +45,9 @@ public final class SetData<D> extends DataBase<Set<D>> {
     }
 
     @Override
-    public @NotNull Set<D> read(@NotNull ByteBuffer buffer) {
+    public @NotNull Set<@NotNull D> read(@NotNull ByteBuffer buffer) {
         int size = buffer.getInt();
-        Set<D> result = new LinkedHashSet<>(size);
+        Set<@NotNull D> result = new LinkedHashSet<>(size);
         for (int index = 0; index < size; index++) {
             result.add(this.data.read(buffer));
         }
@@ -55,18 +55,18 @@ public final class SetData<D> extends DataBase<Set<D>> {
     }
 
     @Override
-    public @NotNull JsonElement serialize(@NotNull Set<D> value) {
+    public @NotNull JsonElement serialize(@NotNull Set<@NotNull D> value) {
         JsonArray array = new JsonArray(value.size());
-        for (D element : value) {
+        for (@NotNull D element : value) {
             array.add(this.data.serialize(element));
         }
         return array;
     }
 
     @Override
-    public @NotNull Set<D> deserialize(@NotNull JsonElement element) {
+    public @NotNull Set<@NotNull D> deserialize(@NotNull JsonElement element) {
         JsonArray array = element.getAsJsonArray();
-        Set<D> values = new LinkedHashSet<>(array.size());
+        Set<@NotNull D> values = new LinkedHashSet<>(array.size());
         for (JsonElement item : array) {
             values.add(this.data.deserialize(item));
         }

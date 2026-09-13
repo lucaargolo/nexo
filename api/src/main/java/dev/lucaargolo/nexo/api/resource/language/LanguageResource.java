@@ -45,6 +45,7 @@ public abstract class LanguageResource extends Resource<LanguageResource> {
     }
 
     public final @Nullable String entry(@NotNull String key) {
+        Objects.requireNonNull(key, "key");
         return entries.get(key);
     }
     public final void entry(@NotNull String key, @NotNull String value) {
@@ -54,6 +55,7 @@ public abstract class LanguageResource extends Resource<LanguageResource> {
     }
 
     private static void validateKey(@NotNull String key, @NotNull Location location) {
+        Objects.requireNonNull(key, "key");
         String[] parts = key.split("\\.", -1);
         if (parts.length < 3 || !parts[1].equals(location.namespace())) {
             throw new IllegalArgumentException("Invalid Nexo translation key: " + key);
@@ -66,6 +68,7 @@ public abstract class LanguageResource extends Resource<LanguageResource> {
     }
 
     public final void removeEntry(@NotNull String key) {
+        Objects.requireNonNull(key, "key");
         entries.remove(key);
     }
 

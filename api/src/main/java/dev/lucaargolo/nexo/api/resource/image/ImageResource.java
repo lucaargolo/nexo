@@ -16,7 +16,7 @@ public abstract class ImageResource extends Resource<ImageResource> {
 
     public ImageResource(@NotNull Location location, @NotNull Supplier<Image> supplier) {
         super(location);
-        this.supplier = supplier;
+        this.supplier = Objects.requireNonNull(supplier, "supplier");
     }
 
     @Override

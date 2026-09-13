@@ -4,6 +4,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
@@ -71,17 +72,53 @@ public final class Location {
     }
 
     public static @NotNull Location of(@NotNull String namespace, @NotNull String path) {
+        Objects.requireNonNull(namespace, "namespace");
+        Objects.requireNonNull(path, "path");
+        if (!valid(namespace, false) || !valid(path, true)) {
+            throw invalid(namespace + ":" + path);
+        }
         return CACHE
                 .computeIfAbsent(namespace, ns -> new ConcurrentHashMap<>())
                 .computeIfAbsent(path, p -> new Location(namespace, path));
     }
 
     public static @NotNull Location parse(@NotNull String value) {
+        Objects.requireNonNull(value, "value");
         int separator = value.indexOf(':');
-        if (separator <= 0 || separator == value.length() - 1) {
-            throw new IllegalArgumentException("Invalid item location: " + value);
+        if (separator <= 0 || separator == value.length() - 1 || separator != value.lastIndexOf(':')) {
+            throw invalid(value);
         }
         return Location.of(value.substring(0, separator), value.substring(separator + 1));
+    }
+
+    private static boolean valid(@NotNull String value, boolean path) {
+        if (value.isEmpty()) {
+            return false;
+        }
+        boolean segment = false;
+        for (int i = 0; i < value.length(); i++) {
+            char character = value.charAt(i);
+            if (path && character == '/') {
+                if (!segment) {
+                    return false;
+                }
+                segment = false;
+                continue;
+            }
+            if ((character < 'a' || character > 'z')
+                    && (!path || character < 'A' || character > 'Z')
+                    && (character < '0' || character > '9')
+                    && character != '.' && character != '_' && character != '-'
+                    && (!path || character != '+')) {
+                return false;
+            }
+            segment = true;
+        }
+        return segment;
+    }
+
+    private static @NotNull IllegalArgumentException invalid(@NotNull String value) {
+        return new IllegalArgumentException("Invalid location: " + value);
     }
 
     @Override

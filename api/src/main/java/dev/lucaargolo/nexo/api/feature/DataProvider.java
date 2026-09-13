@@ -21,4 +21,5 @@ public interface DataProvider<P> {
             d = data.initial();
         }
         return this.setData(data, function.apply(d));
-    }}
+    }
+}

@@ -10,7 +10,7 @@ public interface Renderer<G extends Graphics2D, U> {
 
     void render(@NotNull U u, @NotNull G g);
 
-    @NotNull Map<String, Material<?>> materials();
+    @NotNull Map<@NotNull String, @NotNull Material<?>> materials();
 
     default @Nullable Material<?> material(@NotNull String name) {
         return materials().get(name);
