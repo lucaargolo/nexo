@@ -19,11 +19,13 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class MinecraftData<D> extends DataBase<D> {
@@ -125,7 +127,7 @@ public class MinecraftData<D> extends DataBase<D> {
 
     }
 
-    public static DataBase<?> lookup(Location location) {
+    public static @Nullable DataBase<?> lookup(@NotNull Location location) {
         return FEATURE_MAP.get(location);
     }
 
@@ -162,7 +164,8 @@ public class MinecraftData<D> extends DataBase<D> {
 
     public static <D> @NotNull Holder<DataComponentType<D>> holder(@NotNull DataBase<D> data) {
         Class<Holder<DataComponentType<D>>> clazz = Nexo.type(Holder.class);
-        return clazz.cast(HOLDER_MAP.get(data.location()));
+        Holder<DataComponentType<?>> holder = HOLDER_MAP.get(data.location());
+        return clazz.cast(Objects.requireNonNull(holder, "No Minecraft data holder registered for " + data.location()));
     }
 
 }

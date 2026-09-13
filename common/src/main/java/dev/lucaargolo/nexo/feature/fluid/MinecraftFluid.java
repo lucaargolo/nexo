@@ -88,7 +88,7 @@ public final class MinecraftFluid extends FluidBase {
         return this.holder.tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
     }
 
-    public static FluidBase lookup(Location location) {
+    public static @Nullable FluidBase lookup(@NotNull Location location) {
         return FEATURE_MAP.get(location);
     }
 

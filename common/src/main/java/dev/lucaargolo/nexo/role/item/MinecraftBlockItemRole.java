@@ -9,12 +9,14 @@ import dev.lucaargolo.nexo.role.MinecraftRoleType;
 import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Function;
 
 public class MinecraftBlockItemRole {
 
-    public static MinecraftRoleType.Info<Item, Item.Properties> craft(NexoMinecraft nexo, ItemBase base) {
+    public static @Nullable MinecraftRoleType.Info<Item, Item.Properties> craft(@NotNull NexoMinecraft nexo, @NotNull ItemBase base) {
         if (base.role() instanceof BlockItemRole(BlockBase block)) {
             Utils.Extender<Item> extender = Utils.extend(nexo, BlockItem.class);
             Function<Item.Properties, Item> function = properties -> extender.instantiate(MinecraftFeatureType.BLOCK.convert(block), properties);
@@ -23,7 +25,7 @@ public class MinecraftBlockItemRole {
         return null;
     }
 
-    public static BlockItemRole uncraft(NexoMinecraft nexo, Item item) {
+    public static @Nullable BlockItemRole uncraft(@NotNull NexoMinecraft nexo, @NotNull Item item) {
         if (item instanceof BlockItem blockItem) {
             return new BlockItemRole(MinecraftFeatureType.BLOCK.convert(nexo, blockItem.getBlock()));
         }

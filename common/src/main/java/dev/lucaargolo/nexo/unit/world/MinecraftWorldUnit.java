@@ -56,8 +56,11 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
 
     @Override
     public boolean setBlock(@NotNull Vector3i pos, @NotNull BlockUnit block) {
+        if (!(block instanceof MinecraftBlockUnit minecraftBlock)) {
+            throw new IllegalArgumentException("MinecraftWorldUnit only accepts MinecraftBlockUnit instances");
+        }
         BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
-        return level.setBlockAndUpdate(mcPos, ((MinecraftBlockUnit) block).get());
+        return level.setBlockAndUpdate(mcPos, minecraftBlock.get());
     }
 
     @Override
@@ -72,8 +75,11 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
 
     @Override
     public boolean setFluid(@NotNull Vector3i pos, @NotNull FluidUnit fluid) {
+        if (!(fluid instanceof MinecraftFluidUnit minecraftFluid)) {
+            throw new IllegalArgumentException("MinecraftWorldUnit only accepts MinecraftFluidUnit instances");
+        }
         BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
-        FluidState fluidState = ((MinecraftFluidUnit) fluid).getState();
+        FluidState fluidState = minecraftFluid.getState();
         return setFluid(level, mcPos, fluidState);
     }
 

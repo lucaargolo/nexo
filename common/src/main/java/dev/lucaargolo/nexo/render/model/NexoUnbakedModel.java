@@ -23,7 +23,7 @@ import org.joml.Vector3f;
 
 import java.util.Collection;
 import java.util.List;
-
+import java.util.Objects;
 import java.util.function.Function;
 
 public final class NexoUnbakedModel<M, U> implements UnbakedModel {
@@ -84,7 +84,8 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
         return textureGetter.apply(new Material(InventoryMenu.BLOCK_ATLAS, location == null ? MissingTextureAtlasSprite.getLocation() : NexoMinecraft.rl(location)));
     }
 
-    public static UnbakedModel builtin(Renderer<?, ?> renderer) {
+    public static @NotNull UnbakedModel builtin(@NotNull Renderer<?, ?> renderer) {
+        Objects.requireNonNull(renderer, "renderer");
         return new UnbakedModel() {
             @Override
             public @NotNull Collection<ResourceLocation> getDependencies() {

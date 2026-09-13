@@ -39,7 +39,8 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
     private final Map<Location, List<Material<?>>> atlasEmbeddedRegistry = new ConcurrentHashMap<>();
     private final Map<Location, Location> atlasLookup = new LinkedHashMap<>();
 
-    private final Map<Location, NativeImage> imagesToRegister = new LinkedHashMap<>();
+    /* Encoded data is retained for future reloads; NativeImages belong to their DynamicTexture. */
+    private final Map<Location, byte[]> imagesToRegister = new LinkedHashMap<>();
 
     private final NexoMinecraft nexo;
 
@@ -57,9 +58,7 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
             @NotNull Executor gameExecutor
     ) {
         TextureManager manager = Minecraft.getInstance().getTextureManager();
-        imagesToRegister.forEach((location, image) -> {
-            manager.register(NexoMinecraft.rl(location), new DynamicTexture(image));
-        });
+        imagesToRegister.forEach((location, data) -> registerTexture(manager, location, data));
 
         Set<Location> atlasesLocations = Sets.union(atlasRegistry.keySet(), atlasEmbeddedRegistry.keySet());
         List<CompletableFuture<Void>> reloads = new ArrayList<>();
@@ -98,11 +97,32 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
     }
 
     public void register(ImageResource resource) {
+        byte[] data = resource.data();
+        imagesToRegister.put(resource.location(), data.clone());
+    }
+
+    private static void registerTexture(@NotNull TextureManager manager, @NotNull Location location, byte @NotNull [] data) {
+        NativeImage image = null;
+        DynamicTexture texture = null;
+        boolean textureOwnsImage = false;
         try {
-            NativeImage image = NativeImage.read(resource.data());
-            imagesToRegister.put(resource.location(), image);
+            image = NativeImage.read(new ByteArrayInputStream(data));
+            texture = new DynamicTexture(image);
+            textureOwnsImage = true;
+            ResourceLocation id = NexoMinecraft.rl(location);
+            manager.release(id);
+            manager.register(id, texture);
+            texture = null;
         } catch (IOException e) {
-            NexoMinecraft.LOGGER.error("Failed to load Nexo image '{}'", resource.location(), e);
+            NexoMinecraft.LOGGER.error("Failed to load Nexo image '{}'", location, e);
+        } catch (RuntimeException e) {
+            NexoMinecraft.LOGGER.error("Failed to register Nexo image '{}'", location, e);
+        } finally {
+            if (texture != null) {
+                texture.close();
+            } else if (image != null && !textureOwnsImage) {
+                image.close();
+            }
         }
     }
 
@@ -120,18 +140,24 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
             }
             Location location = texture.left();
             ResourceLocation id = NexoMinecraft.rl(location.withoutExtension());
+            NativeImage image = null;
             try {
                 ImageResource resource = nexo.getResource(Resource.Type.IMAGE, location);
                 if (resource != null) {
-                    NativeImage image = NativeImage.read(resource.data());
+                    image = NativeImage.read(resource.data());
                     classify(material, image);
                     FrameSize dimensions = new FrameSize(image.getWidth(), image.getHeight());
                     SpriteContents spriteContents = new SpriteContents(id, dimensions, image, ResourceMetadata.EMPTY);
                     list.add(spriteContents);
+                    image = null;
                     NexoMinecraft.LOGGER.debug("Injected {} at {}", spriteContents, id);
                 }
             } catch (Exception e) {
                 NexoMinecraft.LOGGER.error("Failed to load Nexo atlas sprite '{}'", location, e);
+            } finally {
+                if (image != null) {
+                    image.close();
+                }
             }
         }
 
@@ -141,13 +167,19 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
                 continue;
             }
             ResourceLocation id = NexoMinecraft.rl(texture.left().withoutExtension());
+            NativeImage image = null;
             try (InputStream in = new ByteArrayInputStream(data)) {
-                NativeImage image = NativeImage.read(in);
+                image = NativeImage.read(in);
                 classify(material, image);
                 FrameSize dimensions = new FrameSize(image.getWidth(), image.getHeight());
                 list.add(new SpriteContents(id, dimensions, image, ResourceMetadata.EMPTY));
+                image = null;
             } catch (IOException e) {
                 NexoMinecraft.LOGGER.error("Failed to load embedded Nexo atlas sprite '{}'", id, e);
+            } finally {
+                if (image != null) {
+                    image.close();
+                }
             }
         }
 

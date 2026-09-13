@@ -22,7 +22,7 @@ import java.util.List;
 
 public class MinecraftInventoryRole {
 
-    public static MinecraftRoleType.Info<Screen, MinecraftScreen.ScreenParameters<?>> craftScreen(NexoMinecraft nexo, ScreenBase<?> base) {
+    public static @Nullable MinecraftRoleType.Info<Screen, MinecraftScreen.ScreenParameters<?>> craftScreen(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<?> base) {
         if (base.role() instanceof InventoryRole(@NotNull List<InventoryRole.Config> configs)) {
             Utils.Extender<Screen> extender = Utils.extend(nexo, AbstractContainerScreen.class);
             extender.override("renderBg", void.class, GuiGraphics.class, float.class, int.class, int.class, (screen, superCall, graphics, partial, mouseX, mouseY) -> {
@@ -33,7 +33,7 @@ public class MinecraftInventoryRole {
         return null;
     }
 
-    public static MinecraftRoleType.Info<MinecraftScreen.ExtendedMenu<?>, MinecraftScreen.MenuParameters<?>> craftMenu(NexoMinecraft nexo, ScreenBase<?> base) {
+    public static @Nullable MinecraftRoleType.Info<MinecraftScreen.ExtendedMenu<?>, MinecraftScreen.MenuParameters<?>> craftMenu(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<?> base) {
         if (base.role() instanceof InventoryRole(@NotNull List<InventoryRole.Config> configs)) {
             Utils.Extender<MinecraftScreen.ExtendedMenu<?>> extender = Utils.extend(nexo, Nexo.type(MinecraftScreen.ExtendedMenu.class));
             extender.initialize(menu -> {
@@ -66,16 +66,6 @@ public class MinecraftInventoryRole {
             case OWNER -> menu.owner() instanceof VaultProvider provider ? provider : null;
         };
         return target == null ? null : target.vault(ItemUnit.class, config.key());
-    }
-
-    public static InventoryRole uncraftScreen(NexoMinecraft nexo, MinecraftScreen.ScreenCrafter<?> screen) {
-        //TODO
-        return null;
-    }
-
-    public static InventoryRole uncraftMenu(NexoMinecraft nexo, MinecraftScreen.MenuCrafter<?> menu) {
-        //TODO
-        return null;
     }
 
 }

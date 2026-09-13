@@ -76,8 +76,7 @@ public abstract class MinecraftScreenUnit<D> extends ScreenUnit<D> implements Mi
             Minecraft.getInstance().setScreen(this.screen);
             return true;
         }else{
-            //TODO: Send packet to client to open screen
-            return false;
+            throw new UnsupportedOperationException("Opening a Minecraft screen from the server is not supported");
         }
     }
 
@@ -109,10 +108,12 @@ public abstract class MinecraftScreenUnit<D> extends ScreenUnit<D> implements Mi
             if(position != null) {
                 buf.writeEnum(OwnerType.BLOCK);
                 buf.writeLong(BlockPos.asLong(position.x, position.y, position.z));
+                return;
             }
         }else if(owner instanceof MinecraftEntityUnit<?> entity) {
             buf.writeEnum(OwnerType.ENTITY);
             buf.writeVarInt(entity.get().getId());
+            return;
         }
         buf.writeEnum(OwnerType.NULL);
     }

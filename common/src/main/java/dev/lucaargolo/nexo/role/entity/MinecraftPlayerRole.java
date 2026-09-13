@@ -8,26 +8,20 @@ import dev.lucaargolo.nexo.role.MinecraftRoleType;
 import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
 import java.util.function.Function;
 
 public class MinecraftPlayerRole {
 
-    public static MinecraftRoleType.Info<Entity, MinecraftEntity.Parameters> craft(NexoMinecraft nexo, EntityBase base) {
+    public static @Nullable MinecraftRoleType.Info<Entity, MinecraftEntity.Parameters> craft(@NotNull NexoMinecraft nexo, @NotNull EntityBase base) {
         if (base.role() instanceof PlayerRole(UUID uuid, String name)) {
             Utils.Extender<Entity> extender = Utils.extend(nexo, ServerPlayer.class);
             Function<MinecraftEntity.Parameters, Entity> function = parameters -> nexo.createFakePlayer(parameters.level(), uuid, name);
             return new MinecraftRoleType.Info<>(extender, function);
         }
-        return null;
-    }
-
-    public static PlayerRole uncraft(NexoMinecraft nexo, EntityType<?> type) {
-        if (type == EntityType.PLAYER) {
-            return new PlayerRole(new UUID(0 ,0), "Null");
-        };
         return null;
     }
 

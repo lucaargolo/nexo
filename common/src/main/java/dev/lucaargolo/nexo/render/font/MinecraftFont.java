@@ -35,6 +35,7 @@ import java.nio.IntBuffer;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
@@ -49,6 +50,8 @@ public final class MinecraftFont {
 
     private static final Map<Location, Font> REGISTERED_FONTS = new ConcurrentHashMap<>();
     private static final Map<Location, GlyphProvider> REGISTERED_PROVIDERS = new ConcurrentHashMap<>();
+    /* The weak key follows the GlyphRenderTypes instance owned by a FontSet/reload. */
+    private static final Map<GlyphRenderTypes, GlyphRenderTypes> LINEAR_RENDER_TYPES = new WeakHashMap<>();
 
     private static volatile FontManager activeFontManager;
 
@@ -77,12 +80,20 @@ public final class MinecraftFont {
         return matchedFont != null && matchedFont.linearFiltering();
     }
 
-    public static GlyphRenderTypes linearFilteringRenderTypes(GlyphRenderTypes renderTypes) {
-        return new GlyphRenderTypes(
-                linearFilteringRenderType(renderTypes.normal()),
-                linearFilteringRenderType(renderTypes.seeThrough()),
-                linearFilteringRenderType(renderTypes.polygonOffset())
-        );
+    public static @NotNull GlyphRenderTypes linearFilteringRenderTypes(@NotNull GlyphRenderTypes renderTypes) {
+        synchronized (LINEAR_RENDER_TYPES) {
+            GlyphRenderTypes cached = LINEAR_RENDER_TYPES.get(renderTypes);
+            if (cached != null) {
+                return cached;
+            }
+            GlyphRenderTypes filtered = new GlyphRenderTypes(
+                    linearFilteringRenderType(renderTypes.normal()),
+                    linearFilteringRenderType(renderTypes.seeThrough()),
+                    linearFilteringRenderType(renderTypes.polygonOffset())
+            );
+            LINEAR_RENDER_TYPES.put(renderTypes, filtered);
+            return filtered;
+        }
     }
 
     private static RenderType linearFilteringRenderType(RenderType delegate) {
@@ -106,6 +117,9 @@ public final class MinecraftFont {
 
     public static void reloadRegisteredFonts(@NotNull FontManager fontManager) {
         activeFontManager = fontManager;
+        synchronized (LINEAR_RENDER_TYPES) {
+            LINEAR_RENDER_TYPES.clear();
+        }
         REGISTERED_PROVIDERS.clear();
         REGISTERED_FONTS.forEach((location, font) -> {
             try {

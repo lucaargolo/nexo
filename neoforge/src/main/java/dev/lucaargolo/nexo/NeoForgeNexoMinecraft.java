@@ -73,12 +73,12 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
     }
 
     @Override
-    public Side getSide() {
+    public @NotNull Side getSide() {
         return FMLEnvironment.dist.isClient() ? Side.CLIENT : Side.SERVER;
     }
 
     @Override
-    public String getPlatform() {
+    public @NotNull String getPlatform() {
         return "NeoForge";
     }
 
@@ -93,12 +93,12 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
     }
 
     @Override
-    public MinecraftServer getServer() {
+    public @Nullable MinecraftServer getServer() {
         return ServerLifecycleHooks.getCurrentServer();
     }
 
     @Override
-    public Player createFakePlayer(Level level, UUID uuid, String name) {
+    public @NotNull Player createFakePlayer(@NotNull Level level, @NotNull UUID uuid, @NotNull String name) {
         return FakePlayerFactory.get((ServerLevel) level, new GameProfile(uuid, name));
     }
 

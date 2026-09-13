@@ -17,7 +17,7 @@ public final class MinecraftImageResource extends ImageResource {
 
     private final boolean resolved;
 
-    private MinecraftImageResource(Location location, boolean resolved, Supplier<Image> supplier) {
+    private MinecraftImageResource(@NotNull Location location, boolean resolved, @NotNull Supplier<@NotNull Image> supplier) {
         super(location, supplier);
         this.resolved = resolved;
     }
@@ -27,7 +27,7 @@ public final class MinecraftImageResource extends ImageResource {
         return image != null || resolved;
     }
 
-    public static ImageResource lookup(NexoMinecraft nexo, Location location) {
+    public static @NotNull ImageResource lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
         ImageResource registered = RESOURCE_MAP.get(location);
         if (registered != null) {
             return registered;

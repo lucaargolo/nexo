@@ -118,7 +118,7 @@ public class MinecraftItem extends ItemBase {
         return null;
     }
 
-    public static ItemBase lookup(Location location) {
+    public static @Nullable ItemBase lookup(@NotNull Location location) {
         return FEATURE_MAP.get(location);
     }
 

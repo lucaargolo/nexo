@@ -30,8 +30,8 @@ public class FaceBakeryMixin {
             BlockElementRotation rotation,
             CallbackInfo ci
     ) {
+        SAVED_VERTEX.remove();
         if (rotation == null) {
-            SAVED_VERTEX.remove();
             return;
         }
         Vector3f euler = ((BlockElementRotationMixed) (Object) rotation).nexo$getEulerRotation();
@@ -48,35 +48,42 @@ public class FaceBakeryMixin {
             BlockElementRotation rotation,
             CallbackInfo ci
     ) {
-        Vector3f original = SAVED_VERTEX.get();
-        if (original == null) {
-            return;
+        try {
+            Vector3f original = SAVED_VERTEX.get();
+            if (original == null || rotation == null) {
+                return;
+            }
+
+            vertex.set(original);
+            Vector3f euler = ((BlockElementRotationMixed) (Object) rotation).nexo$getEulerRotation();
+            if (euler == null) {
+                return;
+            }
+
+            Vector3f origin = rotation.origin();
+            float toRad = (float) Math.PI / 180.0F;
+            Quaternionf quat = new Quaternionf()
+                    .rotationZYX(euler.z() * toRad, euler.y() * toRad, euler.x() * toRad);
+            Matrix4f matrix = new Matrix4f().rotation(quat);
+
+            Vector3f rescaleVec;
+            if (rotation.rescale()) {
+                rescaleVec = nexo$computeEulerRescale(euler);
+            } else {
+                rescaleVec = new Vector3f(1.0F, 1.0F, 1.0F);
+            }
+
+            Vector4f v = matrix.transform(new Vector4f(
+                    vertex.x() - origin.x(),
+                    vertex.y() - origin.y(),
+                    vertex.z() - origin.z(),
+                    1.0F
+            ));
+            v.mul(new Vector4f(rescaleVec, 1.0F));
+            vertex.set(v.x() + origin.x(), v.y() + origin.y(), v.z() + origin.z());
+        } finally {
+            SAVED_VERTEX.remove();
         }
-
-        vertex.set(original);
-        Vector3f euler = ((BlockElementRotationMixed) (Object) rotation).nexo$getEulerRotation();
-
-        Vector3f origin = rotation.origin();
-        float toRad = (float) Math.PI / 180.0F;
-        Quaternionf quat = new Quaternionf()
-                .rotationZYX(euler.z() * toRad, euler.y() * toRad, euler.x() * toRad);
-        Matrix4f matrix = new Matrix4f().rotation(quat);
-
-        Vector3f rescaleVec;
-        if (rotation.rescale()) {
-            rescaleVec = nexo$computeEulerRescale(euler);
-        } else {
-            rescaleVec = new Vector3f(1.0F, 1.0F, 1.0F);
-        }
-
-        Vector4f v = matrix.transform(new Vector4f(
-                vertex.x() - origin.x(),
-                vertex.y() - origin.y(),
-                vertex.z() - origin.z(),
-                1.0F
-        ));
-        v.mul(new Vector4f(rescaleVec, 1.0F));
-        vertex.set(v.x() + origin.x(), v.y() + origin.y(), v.z() + origin.z());
     }
 
     @Unique

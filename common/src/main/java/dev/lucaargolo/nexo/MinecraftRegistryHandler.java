@@ -39,20 +39,20 @@ public abstract class MinecraftRegistryHandler {
     private final List<FeatureRegisteredEvent> pendingFeatureEvents = new ArrayList<>();
     private boolean featureRegistrationActive = false;
 
-    private final NexoMinecraft nexo;
+    private final @NotNull NexoMinecraft nexo;
 
-    public MinecraftRegistryHandler(NexoMinecraft nexo) {
+    public MinecraftRegistryHandler(@NotNull NexoMinecraft nexo) {
         this.nexo = nexo;
     }
 
-    public NexoMinecraft nexo() {
+    public @NotNull NexoMinecraft nexo() {
         return nexo;
     }
 
     public void init() {
         for (MinecraftFeatureType<?, ?> type : MinecraftFeatureType.all()) {
             if (type.registryType() == MinecraftFeatureType.RegistryType.CUSTOM) {
-                this.getOrCreateRegistry(type.registry());
+                this.initializeCustomRegistry(type);
             }
             if (type.registryType() != MinecraftFeatureType.RegistryType.DIRECT) {
                 this.addBuiltinRegistryListener(type);
@@ -71,7 +71,7 @@ public abstract class MinecraftRegistryHandler {
         events.forEach(this.nexo()::emit);
     }
 
-    protected void emitFeatureRegistered(FeatureRegisteredEvent event) {
+    protected void emitFeatureRegistered(@NotNull FeatureRegisteredEvent event) {
         if (featureRegistrationActive) {
             pendingFeatureEvents.add(event);
         } else {
@@ -79,13 +79,13 @@ public abstract class MinecraftRegistryHandler {
         }
     }
 
-    public abstract <T> Holder<T> registerBuiltinFeature(Registry<T> registry, ResourceLocation id, Supplier<T> feature);
+    public abstract <T> @NotNull Holder<T> registerBuiltinFeature(@NotNull Registry<T> registry, @NotNull ResourceLocation id, @NotNull Supplier<T> feature);
 
-    public final <T> Holder<T> registerBuiltinFeature(ResourceKey<Registry<T>> registryKey, ResourceLocation id, Supplier<T> feature) {
+    public final <T> @NotNull Holder<T> registerBuiltinFeature(@NotNull ResourceKey<Registry<T>> registryKey, @NotNull ResourceLocation id, @NotNull Supplier<T> feature) {
         return registerBuiltinFeature(getOrCreateRegistry(registryKey), id, feature);
     }
 
-    public <T> void registerDynamicFeature(ResourceKey<? extends Registry<T>> registryKey, ResourceLocation id, Supplier<T> feature) {
+    public <T> void registerDynamicFeature(@NotNull ResourceKey<? extends Registry<T>> registryKey, @NotNull ResourceLocation id, @NotNull Supplier<T> feature) {
         ResourceKey<T> key = ResourceKey.create(registryKey, id);
         dynamicRegistrars.put(key, r -> {
             Class<Registry<T>> clazz = Nexo.type(Registry.class);
@@ -93,7 +93,7 @@ public abstract class MinecraftRegistryHandler {
         });
     }
 
-    public <T> Holder<T> getDynamicFeature(ResourceKey<T> key) {
+    public <T> @NotNull Holder<T> getDynamicFeature(@NotNull ResourceKey<T> key) {
         Holder<?> holder = dynamicHolders.get(key);
         if (holder == null) {
             throw new IllegalStateException("Dynamic feature " + key.location() + " is not registered");
@@ -102,7 +102,7 @@ public abstract class MinecraftRegistryHandler {
         return clazz.cast(holder);
     }
 
-    protected final <T> Registry<T> getOrCreateRegistry(ResourceKey<Registry<T>> registryKey) {
+    protected final <T> @NotNull Registry<T> getOrCreateRegistry(@NotNull ResourceKey<Registry<T>> registryKey) {
         RegistryAccess registries = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
         return registries.registry(registryKey).orElseGet(() -> {
             Registry<?> existing = customRegistries.get(registryKey);
@@ -115,15 +115,23 @@ public abstract class MinecraftRegistryHandler {
         });
     }
 
-    protected abstract <T> Registry<T> createRegistry(ResourceKey<Registry<T>> registryKey);
+    private <M> void initializeCustomRegistry(@NotNull MinecraftFeatureType<?, M> type) {
+        ResourceKey<Registry<M>> registryKey = type.registry();
+        if (registryKey == null) {
+            throw new IllegalStateException("Custom feature type " + type + " has no registry");
+        }
+        this.getOrCreateRegistry(registryKey);
+    }
 
-    protected abstract <M> void addBuiltinRegistryListener(MinecraftFeatureType<?, M> type);
+    protected abstract <T> @NotNull Registry<T> createRegistry(@NotNull ResourceKey<Registry<T>> registryKey);
 
-    public abstract <D> void registerDataAttachment(DataBase<D> data);
+    protected abstract <M> void addBuiltinRegistryListener(@NotNull MinecraftFeatureType<?, M> type);
+
+    public abstract <D> void registerDataAttachment(@NotNull DataBase<D> data);
 
     public abstract void registerFluidType(@NotNull MinecraftFluid.Entry entry);
 
-    public abstract CreativeModeTab craftCreativeTab(ItemCategoryBase category);
+    public abstract @NotNull CreativeModeTab craftCreativeTab(@NotNull ItemCategoryBase category);
 
     public abstract <D> MinecraftScreen.ExtendedMenuType<D> craftMenuType(@NotNull ScreenBase<D> screen, @NotNull MinecraftScreen.MenuCrafter<D> menuCrafter, @NotNull MinecraftScreen.ScreenCrafter<D> screenCrafter);
 

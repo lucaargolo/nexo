@@ -50,7 +50,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -250,7 +250,7 @@ public class MinecraftFeatureType<T extends Feature<?, ?>, M> {
         return this.type.isInstance(feature);
     }
 
-    public ResourceKey<Registry<M>> registry() {
+    public @Nullable ResourceKey<Registry<M>> registry() {
         return registry;
     }
 
@@ -265,7 +265,7 @@ public class MinecraftFeatureType<T extends Feature<?, ?>, M> {
     public @NotNull T register(NexoMinecraft nexo, Feature<?, ?> feature) {
         T registered = registrar.apply(nexo, type.cast(feature));
         if (registryType == RegistryType.DIRECT) {
-            nexo.directRegistry.computeIfAbsent(type, ignored -> new ConcurrentHashMap<>()).put(registered.location(), registered);
+            nexo.registerDirectFeature(type, registered);
         }
         return registered;
     }
@@ -283,8 +283,8 @@ public class MinecraftFeatureType<T extends Feature<?, ?>, M> {
 
     public @Nullable T lookup(NexoMinecraft nexo, Location location) {
         if (registryType == RegistryType.DIRECT) {
-            Map<Location, Feature<?, ?>> registry = nexo.directRegistry.get(type);
-            return registry == null ? null : type.cast(registry.get(location));
+            Feature<?, ?> feature = nexo.getDirectFeature(type, location);
+            return feature == null ? null : type.cast(feature);
         }
         return lookup(location);
     }

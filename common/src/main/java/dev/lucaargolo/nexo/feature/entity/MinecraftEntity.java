@@ -67,7 +67,7 @@ public final class MinecraftEntity extends EntityBase {
         return null;
     }
 
-    public static EntityBase lookup(Location location) {
+    public static @Nullable EntityBase lookup(@NotNull Location location) {
         return FEATURE_MAP.get(location);
     }
 

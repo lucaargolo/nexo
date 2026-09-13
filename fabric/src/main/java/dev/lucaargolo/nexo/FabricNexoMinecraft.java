@@ -68,12 +68,12 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
     }
 
     @Override
-    public Side getSide() {
+    public @NotNull Side getSide() {
         return FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT ? Side.CLIENT : Side.SERVER;
     }
 
     @Override
-    public String getPlatform() {
+    public @NotNull String getPlatform() {
         return "Fabric";
     }
 
@@ -97,12 +97,12 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
     }
 
     @Override
-    public MinecraftServer getServer() {
+    public @Nullable MinecraftServer getServer() {
         return this.currentServer;
     }
 
     @Override
-    public Player createFakePlayer(Level level, UUID uuid, String name) {
+    public @NotNull Player createFakePlayer(@NotNull Level level, @NotNull UUID uuid, @NotNull String name) {
         return FakePlayer.get((ServerLevel) level, new GameProfile(uuid, name));
     }
 

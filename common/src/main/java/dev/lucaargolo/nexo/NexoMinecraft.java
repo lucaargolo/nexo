@@ -69,6 +69,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -107,7 +108,7 @@ public abstract class NexoMinecraft implements Nexo {
 
     private final Map<Class<?>, Map<Event.Priority, CopyOnWriteArrayList<Predicate<?>>>> listeners = new ConcurrentHashMap<>();
     private final List<FeatureRegisteredEvent> pendingFeatureEvents = new ArrayList<>();
-    public final Map<Feature.Type<?, ?>, Map<Location, Feature<?, ?>>> directRegistry = new ConcurrentHashMap<>();
+    private final Map<Feature.Type<?, ?>, Map<Location, Feature<?, ?>>> directRegistry = new ConcurrentHashMap<>();
 
     public NexoMinecraft() {
         this.discoveryHandler = Utils.loadPlatformClass(this, NexoModDiscoveryHandler.class, this);
@@ -151,17 +152,17 @@ public abstract class NexoMinecraft implements Nexo {
         return languageHandler;
     }
 
-    public abstract Side getSide();
+    public abstract @NotNull Side getSide();
 
-    public abstract String getPlatform();
+    public abstract @NotNull String getPlatform();
 
     public abstract String getMapping(@NotNull Class<?> ownerType, @NotNull String memberName, @NotNull Class<?> returnType, Class<?>... parameterTypes);
 
     public abstract boolean isModLoaded(String modId);
 
-    public abstract MinecraftServer getServer();
+    public abstract @Nullable MinecraftServer getServer();
 
-    public abstract Player createFakePlayer(Level level, UUID uuid, String name);
+    public abstract @NotNull Player createFakePlayer(@NotNull Level level, @NotNull UUID uuid, @NotNull String name);
 
     @Override
     public @NotNull Logger getLogger() {
@@ -242,6 +243,24 @@ public abstract class NexoMinecraft implements Nexo {
     @Override
     public @Nullable <T extends Feature<T, U>, U extends Unit<T>> T getFeature(@NotNull Feature.Type<T, U> type, @NotNull Location location) {
         return MinecraftFeatureType.of(type).lookup(this, location);
+    }
+
+    @ApiStatus.Internal
+    public final void registerDirectFeature(@NotNull Feature.Type<?, ?> type, @NotNull Feature<?, ?> feature) {
+        if (!type.isInstance(feature)) {
+            throw new IllegalArgumentException("Feature " + feature.getClass().getName() + " does not belong to type " + type.identifier());
+        }
+        Map<Location, Feature<?, ?>> registry = directRegistry.computeIfAbsent(type, ignored -> new ConcurrentHashMap<>());
+        Feature<?, ?> previous = registry.putIfAbsent(feature.location(), feature);
+        if (previous != null && previous != feature) {
+            throw new IllegalStateException("Direct feature " + feature.location() + " is already registered for type " + type.identifier());
+        }
+    }
+
+    @ApiStatus.Internal
+    public final @Nullable Feature<?, ?> getDirectFeature(@NotNull Feature.Type<?, ?> type, @NotNull Location location) {
+        Map<Location, Feature<?, ?>> registry = directRegistry.get(type);
+        return registry == null ? null : registry.get(location);
     }
 
     @Override
@@ -506,7 +525,8 @@ public abstract class NexoMinecraft implements Nexo {
         return id(holder.unwrapKey().orElseThrow());
     }
 
-    //TODO: Cache codec and cache packet codec
+    // Codecs are intentionally created per call: each instance closes over its data definition,
+    // and caching would retain that definition beyond the registry lifecycle that uses it.
 
     public static <D> Codec<D> codec(DataBase<D> data) {
         return Codec.STRING.xmap(

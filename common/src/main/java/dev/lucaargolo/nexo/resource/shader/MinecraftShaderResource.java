@@ -17,7 +17,7 @@ public final class MinecraftShaderResource extends ShaderResource {
 
     private final boolean resolved;
 
-    private MinecraftShaderResource(Location location, boolean resolved, Supplier<String> supplier) {
+    private MinecraftShaderResource(@NotNull Location location, boolean resolved, @NotNull Supplier<@NotNull String> supplier) {
         super(location, supplier);
         this.resolved = resolved;
     }
@@ -27,7 +27,7 @@ public final class MinecraftShaderResource extends ShaderResource {
         return source != null || resolved;
     }
 
-    public static ShaderResource lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
+    public static @NotNull ShaderResource lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
         ShaderResource registered = RESOURCE_MAP.get(location);
         if (registered != null) {
             return registered;

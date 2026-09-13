@@ -28,7 +28,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
 
     private static final Location MISSING_TEXTURE = Location.of("minecraft", "missingno");
 
-    private final Function<Material, TextureAtlasSprite> textureGetter;
+    private final @NotNull Function<Material, TextureAtlasSprite> textureGetter;
 
     private final Deque<Matrix4f> matrices = new ArrayDeque<>();
 
@@ -47,7 +47,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
     private Matrix4f matrix = new Matrix4f();
     private @Nullable TextureAtlasSprite particle;
 
-    private BakedMinecraftGraphics3D(@Nullable Function<Material, TextureAtlasSprite> textureGetter) {
+    private BakedMinecraftGraphics3D(@NotNull Function<Material, TextureAtlasSprite> textureGetter) {
         this.textureGetter = textureGetter;
     }
 
@@ -293,11 +293,6 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
         primitive = null;
         format = null;
 
-        if (textureGetter == null) {
-            vertices.clear();
-            return;
-        }
-
         TextureAtlasSprite sprite = sprite(texture());
         if (particle == null) {
             particle = sprite;
@@ -425,8 +420,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
         Location actual = texture != null ? texture.withoutExtension() : MISSING_TEXTURE;
         ResourceLocation location = NexoMinecraft.rl(actual);
         Material material = new Material(InventoryMenu.BLOCK_ATLAS, location);
-        assert textureGetter != null;
-        return textureGetter.apply(material);
+        return Objects.requireNonNull(textureGetter.apply(material), "Texture getter returned null for " + location);
     }
 
     private void addQuad(

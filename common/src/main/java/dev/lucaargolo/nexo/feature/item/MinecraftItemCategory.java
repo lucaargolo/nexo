@@ -12,6 +12,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
@@ -49,7 +50,7 @@ public class MinecraftItemCategory extends ItemCategoryBase {
         return this.holder.tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
     }
 
-    public static ItemCategoryBase lookup(Location location) {
+    public static @Nullable ItemCategoryBase lookup(@NotNull Location location) {
         return FEATURE_MAP.get(location);
     }
 

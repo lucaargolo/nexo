@@ -36,7 +36,9 @@ public final class MinecraftLanguageResource extends LanguageResource {
             return null;
         }
         try {
-            return parse(location, data);
+            LanguageResource parsed = parse(location, data);
+            LanguageResource cached = RESOURCE_MAP.putIfAbsent(location, parsed);
+            return cached == null ? parsed : cached;
         } catch (RuntimeException exception) {
             NexoMinecraft.LOGGER.warn("Could not parse language resource {}", location, exception);
             return null;

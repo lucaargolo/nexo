@@ -29,27 +29,27 @@ public abstract class NexoModDiscoveryHandler {
 
     private static final Map<String, URLClassLoader> LOADERS = new ConcurrentHashMap<>();
 
-    protected final Map<String, Nexo.Mod> mods = new ConcurrentHashMap<>();
+    protected final @NotNull Map<String, Nexo.Mod> mods = new ConcurrentHashMap<>();
 
-    protected final Nexo nexo;
+    protected final @NotNull Nexo nexo;
 
-    public NexoModDiscoveryHandler(Nexo nexo) {
+    public NexoModDiscoveryHandler(@NotNull Nexo nexo) {
         this.nexo = nexo;
     }
 
     public abstract void init();
 
     public final @NotNull Collection<Nexo.Mod> getMods() {
-        return mods.values();
+        return List.copyOf(mods.values());
     }
 
-    public final @Nullable Nexo.Mod getMod(String id) {
+    public final @Nullable Nexo.Mod getMod(@NotNull String id) {
         return mods.get(id);
     }
 
     protected final void init(
-            @NotNull Collection<Path> jarPaths,
-            @NotNull Collection<Path> dirPaths,
+            @NotNull Collection<@NotNull Path> jarPaths,
+            @NotNull Collection<@NotNull Path> dirPaths,
             @NotNull Consumer<Nexo.Mod> afterModInitialized
     ) {
         ClassLoader parentCl = NexoModDiscoveryHandler.class.getClassLoader();
@@ -82,14 +82,15 @@ public abstract class NexoModDiscoveryHandler {
         NexoMinecraft.LOGGER.info("Nexo mod scan complete: {} entries, {} mods discovered", jarPaths.size() + dirPaths.size(), discovered);
     }
 
-    protected static void addPath(Path path, Collection<Path> jars, Collection<Path> dirs) {
+    protected static void addPath(@NotNull Path path, @NotNull Collection<@NotNull Path> jars, @NotNull Collection<@NotNull Path> dirs) {
         try {
             if (Files.isDirectory(path)) {
                 dirs.add(path);
-            } else if (path.getFileName().toString().endsWith(".jar") && Files.exists(path)) {
+            } else if (path.getFileName() != null && path.getFileName().toString().endsWith(".jar") && Files.isRegularFile(path)) {
                 jars.add(path);
             }
-        } catch (Exception ignored) {
+        } catch (SecurityException | UnsupportedOperationException exception) {
+            NexoMinecraft.LOGGER.warn("Failed to inspect Nexo mod discovery path {}", path, exception);
         }
     }
 
@@ -155,8 +156,8 @@ public abstract class NexoModDiscoveryHandler {
                 if (previous != null) {
                     try {
                         previous.close();
-                    } catch (IOException ignored) {
-                        NexoMinecraft.LOGGER.warn("Failed to close classloader for mod {}", descriptor.id, ignored);
+                    } catch (IOException exception) {
+                        NexoMinecraft.LOGGER.warn("Failed to close classloader for mod {}", descriptor.id, exception);
                     }
                 }
                 URLClassLoader jarLoader = new URLClassLoader(new URL[]{url}, parentCl);

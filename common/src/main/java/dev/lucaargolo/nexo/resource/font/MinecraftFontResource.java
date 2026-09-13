@@ -17,7 +17,7 @@ public final class MinecraftFontResource extends FontResource {
 
     private final boolean resolved;
 
-    private MinecraftFontResource(Location location, boolean resolved, Supplier<Font> supplier) {
+    private MinecraftFontResource(@NotNull Location location, boolean resolved, @NotNull Supplier<@NotNull Font> supplier) {
         super(location, supplier);
         this.resolved = resolved;
     }
@@ -27,7 +27,7 @@ public final class MinecraftFontResource extends FontResource {
         return font != null || resolved;
     }
 
-    public static FontResource lookup(NexoMinecraft nexo, Location location) {
+    public static @NotNull FontResource lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
         FontResource registered = RESOURCE_MAP.get(location);
         if (registered != null) {
             return registered;

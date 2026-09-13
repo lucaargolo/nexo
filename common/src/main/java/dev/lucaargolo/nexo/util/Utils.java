@@ -80,10 +80,18 @@ public final class Utils {
         String clientClassName = originalName.substring(0, originalName.lastIndexOf('.')) + "." + clientClassPrefix + originalName.substring(originalName.lastIndexOf('.') + 1);
 
         if (nexo.getSide().isClient()) {
+            Class<?> clientPlatformClass;
             try {
-                Class<?> clientPlatformClass = clazz.getClassLoader().loadClass(clientClassName).asSubclass(clazz);
-                return instantiate(clientPlatformClass, parameters);
-            } catch (Exception ignored) {
+                clientPlatformClass = clazz.getClassLoader().loadClass(clientClassName);
+            } catch (ClassNotFoundException exception) {
+                clientPlatformClass = null;
+            }
+            if (clientPlatformClass != null) {
+                try {
+                    return instantiate(clientPlatformClass.asSubclass(clazz), parameters);
+                } catch (ReflectiveOperationException | RuntimeException exception) {
+                    throw new NexoException("Failed to load client platform class for " + clazz.getName(), exception);
+                }
             }
         }
         try {

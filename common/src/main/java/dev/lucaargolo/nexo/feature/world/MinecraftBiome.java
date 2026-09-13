@@ -14,6 +14,7 @@ import net.minecraft.world.level.biome.BiomeGenerationSettings;
 import net.minecraft.world.level.biome.BiomeSpecialEffects;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
@@ -49,7 +50,7 @@ public class MinecraftBiome extends BiomeBase {
         return this.holder.tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
     }
 
-    public static BiomeBase lookup(Location location) {
+    public static @Nullable BiomeBase lookup(@NotNull Location location) {
         return FEATURE_MAP.get(location);
     }
 

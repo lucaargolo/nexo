@@ -5,11 +5,9 @@ import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.data.TextData;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.input.Input;
-import dev.lucaargolo.nexo.api.render.Graphics2D;
 import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.unit.Unit;
-import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
 import dev.lucaargolo.nexo.input.GlfwKeyConversions;
@@ -32,6 +30,8 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.net.URISyntaxException;
+import java.nio.file.Path;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -57,36 +57,8 @@ public final class MinecraftScreen extends ScreenBase<Text> {
     }
 
     @Override
-    public void build(@NotNull ScreenUnit<Text> unit) {
-        //TODO
-    }
-
-    @Override
-    public void render(@NotNull ScreenUnit<Text> unit, @NotNull Graphics2D graphics) {
-        //TODO
-    }
-
-    @Override
-    public boolean inputPressed(@NotNull ScreenUnit<Text> unit, @NotNull Input input) {
-        //TODO
-        return false;
-    }
-
-    @Override
-    public boolean inputReleased(@NotNull ScreenUnit<Text> unit, @NotNull Input input) {
-        //TODO
-        return false;
-    }
-
-    @Override
-    public boolean inputMove(@NotNull ScreenUnit<Text> unit, @NotNull Input.Axis axis, float delta) {
-        //TODO
-        return false;
-    }
-
-    @Override
-    public @NotNull Map<String, Material<?>> materials() {
-        //TODO
+    public @NotNull Map<@NotNull String, @NotNull Material<?>> materials() {
+        // Vanilla screen wrappers delegate rendering to Minecraft and own no Nexo materials.
         return Map.of();
     }
 
@@ -175,26 +147,53 @@ public final class MinecraftScreen extends ScreenBase<Text> {
             return null;
         });
         Function<ScreenParameters<?>, M> screenFactory = factory != null ? factory : parameters -> extender.instantiate(parameters.title);
-        return screenCrafter(screenFactory, feature);
-    }
-
-    private static <D, M extends Screen> MinecraftScreen.ScreenCrafter<D> screenCrafter(@NotNull Function<ScreenParameters<?>, M> screenFactory, @NotNull ScreenBase<D> feature) {
         return screenFactory::apply;
     }
 
-    private static Location location(NexoMinecraft nexo, Screen screen) {
+    private static @NotNull Location location(@NotNull NexoMinecraft nexo, @NotNull Screen screen) {
         if (screen instanceof AbstractContainerScreen<?> container) {
             return NexoMinecraft.id(BuiltInRegistries.MENU.getKey(container.getMenu().getType()));
         }
-        //TODO: Use the mod namespace for modded screens.
-        String name = screen.getClass().getSimpleName()
+        Class<?> screenType = screen.getClass();
+        String name = screenType.getSimpleName()
                 .replaceAll("([a-z])([A-Z])", "$1_$2")
                 .toLowerCase(Locale.ROOT);
-        return Location.of("minecraft", name);
+        if (screenType.getName().startsWith("net.minecraft.")) {
+            return Location.of("minecraft", name);
+        }
+        String className = screenType.getName()
+                .replace('$', '/')
+                .replaceAll("([a-z0-9])([A-Z])", "$1_$2")
+                .toLowerCase(Locale.ROOT);
+        return Location.of(namespace(nexo, screenType), "screens/" + className);
+    }
+
+    private static @NotNull String namespace(@NotNull NexoMinecraft nexo, @NotNull Class<?> screenType) {
+        try {
+            var protectionDomain = screenType.getProtectionDomain();
+            var codeSource = protectionDomain == null ? null : protectionDomain.getCodeSource();
+            if (codeSource != null) {
+                Path source = Path.of(codeSource.getLocation().toURI()).toAbsolutePath().normalize();
+                for (Nexo.Mod mod : nexo.getDiscoveryHandler().getMods()) {
+                    Path modPath = mod.path().toAbsolutePath().normalize();
+                    if (source.equals(modPath)) {
+                        return mod.value();
+                    }
+                }
+            }
+        } catch (URISyntaxException | IllegalArgumentException | SecurityException ignored) {
+            // Fall back to the class package when discovery metadata is unavailable.
+        }
+        String packageName = screenType.getPackageName();
+        if (!packageName.isEmpty()) {
+            return packageName.toLowerCase(Locale.ROOT);
+        }
+        return screenType.getName()
+                .replaceAll("[^a-zA-Z0-9_.-]", "_")
+                .toLowerCase(Locale.ROOT);
     }
 
     public static boolean isDynamicScreen(@NotNull ScreenBase<?> base) {
-        //TODO
         return base.role() != null;
     }
 

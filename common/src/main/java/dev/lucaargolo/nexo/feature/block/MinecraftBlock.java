@@ -147,7 +147,7 @@ public class MinecraftBlock extends BlockBase {
         return null;
     }
 
-    public static BlockBase lookup(Location location) {
+    public static @Nullable BlockBase lookup(@NotNull Location location) {
         return FEATURE_MAP.get(location);
     }
 
@@ -177,7 +177,7 @@ public class MinecraftBlock extends BlockBase {
     }
 
     public static <M extends Block> Block craft(NexoMinecraft nexo, @NotNull Utils.Extender<M> extender, @Nullable Function<BlockBehaviour.Properties, M> factory, BlockBase block) {
-        @Nullable List<MinecraftDataProperty<?>> dataProperties = new ArrayList<>();
+        List<MinecraftDataProperty<?>> dataProperties = new ArrayList<>();
         for (DataBase<?> data : block.initialData()) {
             if (data instanceof DataBase.Constrained<?> constrained) {
                 dataProperties.add(new MinecraftDataProperty<>(constrained));

@@ -17,7 +17,7 @@ public final class MinecraftModelResource extends ModelResource {
 
     private final boolean resolved;
 
-    private MinecraftModelResource(Location location, boolean resolved, Supplier<Model> supplier) {
+    private MinecraftModelResource(@NotNull Location location, boolean resolved, @NotNull Supplier<@NotNull Model> supplier) {
         super(location, supplier);
         this.resolved = resolved;
     }
@@ -27,7 +27,7 @@ public final class MinecraftModelResource extends ModelResource {
         return model != null || resolved;
     }
 
-    public static ModelResource lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
+    public static @NotNull ModelResource lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
         ModelResource registered = RESOURCE_MAP.get(location);
         if (registered != null) {
             return registered;

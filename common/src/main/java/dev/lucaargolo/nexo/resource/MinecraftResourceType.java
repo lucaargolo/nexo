@@ -24,50 +24,50 @@ import java.util.function.BiFunction;
 
 public class MinecraftResourceType<T extends Resource<T>> {
 
-    private static final Map<Resource.Type<?>, MinecraftResourceType<?>> TYPES = new HashMap<>();
+    private static final @NotNull Map<Resource.Type<?>, @NotNull MinecraftResourceType<?>> TYPES = new HashMap<>();
 
-    public static final MinecraftResourceType<ModelResource> MODEL = new MinecraftResourceType<>(
+    public static final @NotNull MinecraftResourceType<ModelResource> MODEL = new MinecraftResourceType<>(
             Resource.Type.MODEL,
             MinecraftModelResource::lookup,
             MinecraftModelResource::register,
             MinecraftModelResource::register
     );
 
-    public static final MinecraftResourceType<ImageResource> IMAGE = new MinecraftResourceType<>(
+    public static final @NotNull MinecraftResourceType<ImageResource> IMAGE = new MinecraftResourceType<>(
             Resource.Type.IMAGE,
             MinecraftImageResource::lookup,
             MinecraftImageResource::register,
             MinecraftImageResource::register
     );
 
-    public static final MinecraftResourceType<ShaderResource> SHADER = new MinecraftResourceType<>(
+    public static final @NotNull MinecraftResourceType<ShaderResource> SHADER = new MinecraftResourceType<>(
             Resource.Type.SHADER,
             MinecraftShaderResource::lookup,
             MinecraftShaderResource::register
     );
 
-    public static final MinecraftResourceType<FontResource> FONT = new MinecraftResourceType<>(
+    public static final @NotNull MinecraftResourceType<FontResource> FONT = new MinecraftResourceType<>(
             Resource.Type.FONT,
             MinecraftFontResource::lookup,
             MinecraftFontResource::register,
             MinecraftFontResource::register
     );
 
-    public static final MinecraftResourceType<LanguageResource> LANGUAGE = new MinecraftResourceType<>(
+    public static final @NotNull MinecraftResourceType<LanguageResource> LANGUAGE = new MinecraftResourceType<>(
             Resource.Type.LANGUAGE,
             MinecraftLanguageResource::lookup,
             MinecraftLanguageResource::register,
             MinecraftLanguageResource::register
     );
 
-    private final BiFunction<NexoMinecraft, Location, T> lookup;
-    private final BiFunction<NexoMinecraft, Location, T> registrar;
-    private final TriFunction<NexoMinecraft, Location, byte[], T> dataRegistrar;
+    private final @NotNull BiFunction<@NotNull NexoMinecraft, @NotNull Location, @Nullable T> lookup;
+    private final @NotNull BiFunction<@NotNull NexoMinecraft, @NotNull Location, @NotNull T> registrar;
+    private final @NotNull TriFunction<@NotNull NexoMinecraft, @NotNull Location, byte @NotNull [], @NotNull T> dataRegistrar;
 
     private MinecraftResourceType(
-            Resource.Type<T> type,
-            BiFunction<NexoMinecraft, Location, T> lookup,
-            TriFunction<NexoMinecraft, Location, byte[], T> registrar
+            @NotNull Resource.Type<T> type,
+            @NotNull BiFunction<@NotNull NexoMinecraft, @NotNull Location, @Nullable T> lookup,
+            @NotNull TriFunction<@NotNull NexoMinecraft, @NotNull Location, byte @NotNull [], @NotNull T> registrar
     ) {
         this.lookup = lookup;
         this.registrar = (nexo, location) -> {
@@ -75,17 +75,21 @@ public class MinecraftResourceType<T extends Resource<T>> {
             if (resource == null) {
                 throw new IllegalStateException("Could not register resource " + location);
             }
-            return registrar.apply(nexo, location, resource.data());
+            byte[] data = resource.data();
+            if (data == null) {
+                throw new IllegalStateException("Could not register unresolved resource " + location);
+            }
+            return registrar.apply(nexo, location, data);
         };
         this.dataRegistrar = registrar;
         TYPES.put(type, this);
     }
 
     private MinecraftResourceType(
-            Resource.Type<T> type,
-            BiFunction<NexoMinecraft, Location, T> lookup,
-            BiFunction<NexoMinecraft, Location, T> registrar,
-            TriFunction<NexoMinecraft, Location, byte[], T> dataRegistrar
+            @NotNull Resource.Type<T> type,
+            @NotNull BiFunction<@NotNull NexoMinecraft, @NotNull Location, @Nullable T> lookup,
+            @NotNull BiFunction<@NotNull NexoMinecraft, @NotNull Location, @NotNull T> registrar,
+            @NotNull TriFunction<@NotNull NexoMinecraft, @NotNull Location, byte @NotNull [], @NotNull T> dataRegistrar
     ) {
         this.lookup = lookup;
         this.registrar = registrar;
@@ -93,22 +97,19 @@ public class MinecraftResourceType<T extends Resource<T>> {
         TYPES.put(type, this);
     }
 
-    @Nullable
-    public T lookup(NexoMinecraft nexo, Location location) {
+    public @Nullable T lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
         return lookup.apply(nexo, location);
     }
 
-    @NotNull
-    public T register(NexoMinecraft nexo, Location location) {
+    public @NotNull T register(@NotNull NexoMinecraft nexo, @NotNull Location location) {
         return registrar.apply(nexo, location);
     }
 
-    @NotNull
-    public T register(NexoMinecraft nexo, Location location, byte[] data) {
+    public @NotNull T register(@NotNull NexoMinecraft nexo, @NotNull Location location, byte @NotNull [] data) {
         return dataRegistrar.apply(nexo, location, data);
     }
 
-    public static <T extends Resource<T>> MinecraftResourceType<T> of(Resource.Type<T> type) {
+    public static <T extends Resource<T>> @NotNull MinecraftResourceType<T> of(@NotNull Resource.Type<T> type) {
         MinecraftResourceType<?> t = TYPES.get(type);
         if (t == null) {
             throw new UnsupportedOperationException("Unsupported resource type: " + type);

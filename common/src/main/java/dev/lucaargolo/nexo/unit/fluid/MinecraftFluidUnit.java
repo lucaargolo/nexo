@@ -50,7 +50,7 @@ public abstract class MinecraftFluidUnit extends FluidUnit {
     }
 
     @Override
-    public <D> D getData(@NotNull DataBase<D> data) {
+    public <D> @Nullable D getData(@NotNull DataBase<D> data) {
         if (data instanceof DataBase.Constrained<?> constrained && this.feature.initialData().contains(constrained)) {
             return data.cast(MinecraftUnit.getStateData(this.getState(), constrained));
         } else if (data instanceof DataBase.Constrained<?>) {
@@ -64,6 +64,9 @@ public abstract class MinecraftFluidUnit extends FluidUnit {
     @Override
     public <D> FluidUnit setData(@NotNull DataBase<D> data, @Nullable D value) {
         if (data instanceof DataBase.Constrained<?> constrained && this.feature.initialData().contains(constrained)) {
+            if (value == null) {
+                throw new IllegalArgumentException("Constrained state data cannot be null: " + data);
+            }
             FluidState state = MinecraftUnit.setStateData(this.getState(), constrained, value);
             if (this.level != null && this.position != null) {
                 MinecraftWorldUnit.setFluid(this.level, this.position, state);

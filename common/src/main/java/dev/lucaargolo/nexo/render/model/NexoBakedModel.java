@@ -15,6 +15,8 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
 public abstract class NexoBakedModel<M, U> implements BakedModel {
@@ -25,6 +27,14 @@ public abstract class NexoBakedModel<M, U> implements BakedModel {
     protected final boolean ambientOcclusion;
     protected final @NotNull ItemTransforms transforms;
     protected final @NotNull TextureAtlasSprite particle;
+
+    /*
+     * BlockState is immutable and fully describes the value passed to a static block renderer. The
+     * cache belongs to this baked-model instance, so it is discarded with the texture/model reload
+     * that created the instance. ItemStack values remain uncached because their mutable components
+     * can change while the same stack is rendered.
+     */
+    private final @NotNull Map<BlockState, BakedMinecraftGraphics3D> bakedByState = new ConcurrentHashMap<>();
 
     public NexoBakedModel(
             @NotNull NexoUnbakedModel<M, U> model,
@@ -55,6 +65,13 @@ public abstract class NexoBakedModel<M, U> implements BakedModel {
     }
 
     protected final @NotNull BakedMinecraftGraphics3D bake(@NotNull M value) {
+        if (model.type == BlockState.class && value instanceof BlockState state) {
+            return bakedByState.computeIfAbsent(state, ignored -> bakeUncached(value));
+        }
+        return bakeUncached(value);
+    }
+
+    private @NotNull BakedMinecraftGraphics3D bakeUncached(@NotNull M value) {
         return BakedMinecraftGraphics3D.bake(
                 model.renderer,
                 model.factory.apply(value),
