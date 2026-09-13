@@ -4,13 +4,19 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
+import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import dev.lucaargolo.nexo.unit.block.MinecraftBlockUnit;
+import dev.lucaargolo.nexo.unit.fluid.MinecraftFluidUnit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.FluidState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3i;
@@ -49,9 +55,57 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     }
 
     @Override
-    public void setBlock(@NotNull Vector3i pos, @NotNull BlockUnit block) {
+    public boolean setBlock(@NotNull Vector3i pos, @NotNull BlockUnit block) {
         BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
-        level.setBlockAndUpdate(mcPos, ((MinecraftBlockUnit) block).get());
+        return level.setBlockAndUpdate(mcPos, ((MinecraftBlockUnit) block).get());
     }
 
+    @Override
+    public @Nullable FluidUnit getFluid(@NotNull Vector3i pos) {
+        BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
+        FluidState state = level.getFluidState(mcPos);
+        if (state.isEmpty()) {
+            return null;
+        }
+        return this.nexo.fluidToUnit(level, mcPos, state);
+    }
+
+    @Override
+    public boolean setFluid(@NotNull Vector3i pos, @NotNull FluidUnit fluid) {
+        BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
+        FluidState fluidState = ((MinecraftFluidUnit) fluid).get();
+        return setFluid(level, mcPos, fluidState);
+    }
+
+    public static boolean setFluid(Level level, BlockPos pos, FluidState fluidState) {
+        Fluid mcFluid = fluidState.getType();
+        BlockState blockState = level.getBlockState(pos);
+        // Removing fluid from a waterlogged block
+        if (fluidState.isEmpty()) {
+            if (blockState.hasProperty(BlockStateProperties.WATERLOGGED) && blockState.getValue(BlockStateProperties.WATERLOGGED)) {
+
+                return level.setBlockAndUpdate(
+                        pos,
+                        blockState.setValue(BlockStateProperties.WATERLOGGED, false)
+                );
+            }
+
+            return false;
+        }
+
+
+        // Respect waterlogging / fluid-container behavior
+        if (blockState.getBlock() instanceof LiquidBlockContainer container) {
+            if (container.canPlaceLiquid(null, level, pos, blockState, mcFluid)) {
+                return container.placeLiquid(level, pos, blockState, fluidState);
+            }
+        }
+
+        // If the block can simply be replaced by the fluid
+        if (blockState.canBeReplaced(mcFluid)) {
+            return level.setBlockAndUpdate(pos, fluidState.createLegacyBlock());
+        }
+
+        return false;
+    }
 }

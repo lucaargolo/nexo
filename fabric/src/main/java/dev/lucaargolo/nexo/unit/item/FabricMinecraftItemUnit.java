@@ -5,9 +5,12 @@ import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
+import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.unit.FabricItemStorageVault;
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
@@ -30,6 +33,11 @@ public class FabricMinecraftItemUnit extends MinecraftItemUnit {
                 return Set.of("inventory");
             }
         }
+        if (type == FluidUnit.class) {
+            if (this.fluidStorage() != null) {
+                return Set.of("fluid");
+            }
+        }
         return Set.of();
     }
 
@@ -40,10 +48,17 @@ public class FabricMinecraftItemUnit extends MinecraftItemUnit {
                 return FabricItemStorageVault.create(this.nexo, type, this.itemStorage());
             }
         }
+        if(type == FluidUnit.class && key.equals("fluid")) {
+            //TODO: return FabricFluidStorageVault.create(this.nexo, type, this.fluidStorage());
+        }
         return null;
     }
 
     private @Nullable Storage<ItemVariant> itemStorage() {
         return ItemStorage.ITEM.find(this.get(), ContainerItemContext.withConstant(this.get()));
+    }
+
+    private @Nullable Storage<FluidVariant> fluidStorage() {
+        return FluidStorage.ITEM.find(this.get(), ContainerItemContext.withConstant(this.get()));
     }
 }

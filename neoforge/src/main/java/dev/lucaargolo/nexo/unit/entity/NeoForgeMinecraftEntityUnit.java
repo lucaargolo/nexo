@@ -8,6 +8,7 @@ import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
+import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
 import dev.lucaargolo.nexo.unit.NeoForgeAttachmentData;
@@ -16,6 +17,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -56,6 +58,9 @@ public class NeoForgeMinecraftEntityUnit<E extends Entity> extends MinecraftEnti
                         .build();
             }
         }
+        if (type == FluidUnit.class && this.fluidHandler() != null) {
+            return Set.of("fluid");
+        }
         return super.vaults(type);
     }
 
@@ -67,11 +72,18 @@ public class NeoForgeMinecraftEntityUnit<E extends Entity> extends MinecraftEnti
                 return vault != null ? vault : super.vault(type, key);
             }
         }
+        if (type == FluidUnit.class && key.equals("fluid")) {
+            //TODO: return NeoForgeFluidHandlerVault.create(this.nexo, type, this.fluidHandler());
+        }
         return super.vault(type, key);
     }
 
     private @Nullable IItemHandler itemHandler() {
         return this.entity.getCapability(Capabilities.ItemHandler.ENTITY);
+    }
+
+    private @Nullable IFluidHandler fluidHandler() {
+        return this.entity.getCapability(Capabilities.FluidHandler.ENTITY, null);
     }
 
 }

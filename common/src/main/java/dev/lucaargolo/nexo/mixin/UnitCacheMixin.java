@@ -8,10 +8,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
-@Mixin({BlockEntity.class, BlockState.class, CreativeModeTab.class, Entity.class, ItemStack.class, Level.class})
+@Mixin({BlockEntity.class, BlockState.class, FluidState.class, CreativeModeTab.class, Entity.class, ItemStack.class, Level.class})
 public abstract class UnitCacheMixin implements UnitCacheMixed {
 
     @Unique

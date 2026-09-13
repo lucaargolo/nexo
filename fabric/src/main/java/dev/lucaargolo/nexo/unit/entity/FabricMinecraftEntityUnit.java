@@ -9,10 +9,12 @@ import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
+import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
 import dev.lucaargolo.nexo.unit.FabricAttachmentData;
 import dev.lucaargolo.nexo.unit.FabricItemStorageVault;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.minecraft.core.component.DataComponents;
@@ -28,10 +30,6 @@ public class FabricMinecraftEntityUnit<E extends Entity> extends MinecraftEntity
 
     public FabricMinecraftEntityUnit(@NotNull NexoMinecraft nexo, @NotNull EntityBase feature, @Nullable Role role, @NotNull E entity) {
         super(nexo, feature, role, entity);
-    }
-
-    private @Nullable Storage<ItemVariant> itemStorage() {
-        return FabricMinecraftRegistryHandler.ENTITY_ITEM_STORAGE.find(this.entity, null);
     }
 
     @Override
@@ -61,6 +59,9 @@ public class FabricMinecraftEntityUnit<E extends Entity> extends MinecraftEntity
                         .build();
             }
         }
+        if (type == FluidUnit.class && this.fluidStorage() != null) {
+            return Set.of("fluid");
+        }
         return super.vaults(type);
     }
 
@@ -72,7 +73,18 @@ public class FabricMinecraftEntityUnit<E extends Entity> extends MinecraftEntity
                 return vault != null ? vault : super.vault(type, key);
             }
         }
+        if (type == FluidUnit.class && key.equals("fluid")) {
+            //TODO: return FabricFluidStorageVault.create(this.nexo, type, this.fluidStorage());
+        }
         return super.vault(type, key);
+    }
+
+    private @Nullable Storage<ItemVariant> itemStorage() {
+        return FabricMinecraftRegistryHandler.ENTITY_ITEM_STORAGE.find(this.entity, null);
+    }
+
+    private @Nullable Storage<FluidVariant> fluidStorage() {
+        return FabricMinecraftRegistryHandler.ENTITY_FLUID_STORAGE.find(this.entity, null);
     }
 
 

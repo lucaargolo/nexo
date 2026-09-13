@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.feature.world;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
@@ -50,6 +51,11 @@ public class MinecraftWorld extends WorldBase {
         super(MinecraftRoleType.uncraft(nexo, Type.WORLD, holder));
         this.identify(nexo, nexo.getRegistryHandler().identity(holder));
         this.holder = holder;
+    }
+
+    @Override
+    public @NotNull List<@NotNull DataBase<?>> initialData() {
+        return List.of();
     }
 
     @Override

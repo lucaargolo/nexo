@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.api.feature.fluid;
 
+import dev.lucaargolo.nexo.api.feature.DataInitializer;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
@@ -7,7 +8,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.function.Supplier;
 
-public abstract class FluidBase extends Feature<FluidBase, FluidUnit> {
+public abstract class FluidBase extends Feature<FluidBase, FluidUnit> implements DataInitializer {
 
     public FluidBase() {
 

@@ -12,6 +12,7 @@ import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.unit.Unit;
+import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.event.WorldDimensionsBakeCallback;
 import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
@@ -30,6 +31,8 @@ import net.fabricmc.fabric.api.event.registry.RegistryEntryAddedCallback;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.lookup.v1.entity.EntityApiLookup;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.SlottedStorage;
@@ -67,6 +70,7 @@ import java.util.function.Supplier;
 public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
 
     public static final EntityApiLookup<Storage<ItemVariant>, Void> ENTITY_ITEM_STORAGE = EntityApiLookup.get(ResourceLocation.fromNamespaceAndPath(NexoMinecraft.MOD_ID, "entity_item_storage"), Storage.asClass(), Void.class);
+    public static final EntityApiLookup<Storage<FluidVariant>, Void> ENTITY_FLUID_STORAGE = EntityApiLookup.get(ResourceLocation.fromNamespaceAndPath(NexoMinecraft.MOD_ID, "entity_fluid_storage"), Storage.asClass(), Void.class);
 
     private final Map<DataBase<?>, AttachmentType<?>> dataAttachmentMap = new LinkedHashMap<>();
     private final Map<AttachmentType<?>, DataBase<?>> attachmentDataMap = new IdentityHashMap<>();
@@ -231,20 +235,39 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
 
     @Override
     public <T extends Feature<T, U> & VaultFactory<U>, U extends Unit<T> & VaultProvider, M> void registerVaults(@NotNull MinecraftFeatureType<T, M> type, @NotNull T feature, @NotNull Supplier<M> minecraft) {
-        Map<String, Function<U, Vault.Slotted<ItemUnit>>> factories = feature.vaults(ItemUnit.class);
-        if (factories.isEmpty()) {
+        Map<String, Function<U, Vault.Slotted<ItemUnit>>> itemFactories = feature.vaults(ItemUnit.class);
+        Map<String, Function<U, Vault.Slotted<FluidUnit>>> fluidFactories = feature.vaults(FluidUnit.class);
+        if (itemFactories.isEmpty() && fluidFactories.isEmpty()) {
             return;
         }
         M value = minecraft.get();
         if (type.minecraftType() == Block.class) {
             if (!(value instanceof EntityBlock)) {
-                throw new IllegalArgumentException("Blocks with item Vaults must implement EntityBlock");
+                throw new IllegalArgumentException("Blocks with Vaults must implement EntityBlock");
             }
-            ItemStorage.SIDED.registerForBlocks((world, pos, state, blockEntity, direction) -> this.createVaultCapability(feature, () -> this.createVaultStorage(this.createVaults(this.nexo().blockToUnit(world, pos, state, blockEntity, direction), factories))), (Block) value);
+            Block block = (Block) value;
+            if (!itemFactories.isEmpty()) {
+                ItemStorage.SIDED.registerForBlocks((world, pos, state, blockEntity, direction) -> this.createVaultCapability(feature, () -> this.createVaultStorage(this.createVaults(this.nexo().blockToUnit(world, pos, state, blockEntity, direction), itemFactories))), block);
+            }
+            if (!fluidFactories.isEmpty()) {
+                FluidStorage.SIDED.registerForBlocks((world, pos, state, blockEntity, direction) -> this.createVaultCapability(feature, () -> this.createFluidVaultStorage(this.createVaults(this.nexo().blockToUnit(world, pos, state, blockEntity, direction), fluidFactories))), block);
+            }
         } else if (type.minecraftType() == Item.class) {
-            ItemStorage.ITEM.registerForItems((stack, context) -> this.createVaultCapability(feature, () -> this.createVaultStorage(this.createVaults(this.nexo().stackToUnit(stack), factories))), (Item) value);
+            Item item = (Item) value;
+            if (!itemFactories.isEmpty()) {
+                ItemStorage.ITEM.registerForItems((stack, context) -> this.createVaultCapability(feature, () -> this.createVaultStorage(this.createVaults(this.nexo().stackToUnit(stack), itemFactories))), item);
+            }
+            if (!fluidFactories.isEmpty()) {
+                FluidStorage.ITEM.registerForItems((stack, context) -> this.createVaultCapability(feature, () -> this.createFluidVaultStorage(this.createVaults(this.nexo().stackToUnit(stack), fluidFactories))), item);
+            }
         } else if (type.minecraftType() == EntityType.class) {
-            ENTITY_ITEM_STORAGE.registerForTypes((entity, context) -> this.createVaultCapability(feature, () -> this.createVaultStorage(this.createVaults(this.nexo().entityToUnit(entity), factories))), (EntityType<?>) value);
+            EntityType<?> entityType = (EntityType<?>) value;
+            if (!itemFactories.isEmpty()) {
+                ENTITY_ITEM_STORAGE.registerForTypes((entity, context) -> this.createVaultCapability(feature, () -> this.createVaultStorage(this.createVaults(this.nexo().entityToUnit(entity), itemFactories))), entityType);
+            }
+            if (!fluidFactories.isEmpty()) {
+                ENTITY_FLUID_STORAGE.registerForTypes((entity, context) -> this.createVaultCapability(feature, () -> this.createFluidVaultStorage(this.createVaults(this.nexo().entityToUnit(entity), fluidFactories))), entityType);
+            }
         } else {
             throw new IllegalArgumentException("Unsupported vault feature type: " + type.minecraftType().getName());
         }
@@ -254,6 +277,18 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
         List<SlottedStorage<ItemVariant>> storages = new ArrayList<>(vaults.size());
         for (Vault.Slotted<ItemUnit> vault : vaults) {
             storages.add(new FabricVaultItemStorage(this.nexo(), vault));
+        }
+        return switch (storages.size()) {
+            case 0 -> null;
+            case 1 -> storages.getFirst();
+            default -> new CombinedSlottedStorage<>(storages);
+        };
+    }
+
+    private @Nullable Storage<FluidVariant> createFluidVaultStorage(@NotNull List<Vault.Slotted<FluidUnit>> vaults) {
+        List<SlottedStorage<FluidVariant>> storages = new ArrayList<>(vaults.size());
+        for (Vault.Slotted<FluidUnit> vault : vaults) {
+            //TODO: storages.add(new FabricVaultFluidStorage(this.nexo(), vault));
         }
         return switch (storages.size()) {
             case 0 -> null;

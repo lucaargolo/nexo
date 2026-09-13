@@ -44,12 +44,18 @@ public abstract class MinecraftItemUnit extends ItemUnit implements MinecraftUni
     }
 
     @Override
-    public void increment(int amount) {
+    public void increment(int amount, int divisor) {
+        if (divisor != 1) {
+            throw new IllegalArgumentException("This stackable does not support fractional amounts");
+        }
         this.stack.grow(amount);
     }
 
     @Override
-    public void decrement(int amount) {
+    public void decrement(int amount, int divisor) {
+        if (divisor != 1) {
+            throw new IllegalArgumentException("This stackable does not support fractional amounts");
+        }
         this.stack.shrink(amount);
     }
 

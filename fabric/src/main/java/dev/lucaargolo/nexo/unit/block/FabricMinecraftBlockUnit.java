@@ -2,17 +2,20 @@ package dev.lucaargolo.nexo.unit.block;
 
 import com.google.common.collect.ImmutableSet;
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
+import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
 import dev.lucaargolo.nexo.unit.FabricAttachmentData;
 import dev.lucaargolo.nexo.unit.FabricItemStorageVault;
+import dev.lucaargolo.nexo.unit.MinecraftUnit;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
@@ -40,13 +43,6 @@ public class FabricMinecraftBlockUnit extends MinecraftBlockUnit{
         super(nexo, feature, role, level, position, state, entity, direction);
     }
 
-    private @Nullable Storage<ItemVariant> itemStorage() {
-        if (this.level == null || this.position == null) {
-            return null;
-        }
-        return ItemStorage.SIDED.find(this.level, this.position, this.state, this.entity, this.direction);
-    }
-
     @Override
     public @NotNull List<@NotNull DataBase<?>> data() {
         if (this.entity == null) {
@@ -62,13 +58,13 @@ public class FabricMinecraftBlockUnit extends MinecraftBlockUnit{
     @Override
     public <D> D getData(@NotNull DataBase<D> data) {
         if (data instanceof DataBase.Constrained<?> constrained && this.feature.initialData().contains(constrained)) {
-            return data.cast(this.getStateData(constrained));
+            return data.cast(MinecraftUnit.getStateData(this.state, constrained));
         } else if (this.entity != null) {
             return FabricAttachmentData.getData(this.nexo, this.feature.initialData(), this.entity, data);
         } else if (data instanceof DataBase.Constrained<?>) {
             throw new IllegalArgumentException("Tried to get non-initial constrained data " + data + " from non-dynamic MinecraftBlockUnit");
         } else {
-            throw new IllegalArgumentException("Tried to ge non-constrained data " + data + " from non-dynamic MinecraftBlockUnit");
+            throw new IllegalArgumentException("Tried to get non-constrained data " + data + " from non-dynamic MinecraftBlockUnit");
         }
     }
 
@@ -76,12 +72,11 @@ public class FabricMinecraftBlockUnit extends MinecraftBlockUnit{
     @Override
     public <D> BlockUnit setData(@NotNull DataBase<D> data, @Nullable D d) {
         if (data instanceof DataBase.Constrained<?> constrained && this.feature.initialData().contains(constrained)) {
-            BlockState state = this.setStateData(constrained, d);
+            BlockState state = MinecraftUnit.setStateData(this.state, constrained, d);
             if (this.level != null && this.position != null) {
                 this.level.setBlockAndUpdate(this.position, state);
             }
-            Class<BlockUnit> type = Nexo.type(this.getClass());
-            return type.cast(this.nexo.stateToUnit(state));
+            return this.nexo.stateToUnit(state);
         } else if (this.entity != null) {
             FabricAttachmentData.setData(this.nexo, this.entity, data, d);
             return this;
@@ -102,6 +97,12 @@ public class FabricMinecraftBlockUnit extends MinecraftBlockUnit{
                         .build();
             }
         }
+        if (type == FluidUnit.class && this.fluidStorage() != null) {
+            return ImmutableSet.<String>builder()
+                    .addAll(super.vaults(type))
+                    .add("fluid")
+                    .build();
+        }
         return super.vaults(type);
     }
 
@@ -113,7 +114,28 @@ public class FabricMinecraftBlockUnit extends MinecraftBlockUnit{
                 return vault != null ? vault : super.vault(type, key);
             }
         }
+        if (type == FluidUnit.class && key.equals("fluid")) {
+            Vault<U> vanilla = super.vault(type, key);
+            if (vanilla != null) {
+                return vanilla;
+            }
+            //TODO: return FabricFluidStorageVault.create(this.nexo, type, this.fluidStorage());
+        }
         return super.vault(type, key);
+    }
+
+    private @Nullable Storage<ItemVariant> itemStorage() {
+        if (this.level == null || this.position == null) {
+            return null;
+        }
+        return ItemStorage.SIDED.find(this.level, this.position, this.state, this.entity, this.direction);
+    }
+
+    private @Nullable Storage<FluidVariant> fluidStorage() {
+        if (this.level == null || this.position == null) {
+            return null;
+        }
+        return FluidStorage.SIDED.find(this.level, this.position, this.state, this.entity, this.direction);
     }
 
 }

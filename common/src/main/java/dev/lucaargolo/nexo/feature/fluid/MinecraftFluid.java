@@ -1,8 +1,10 @@
 package dev.lucaargolo.nexo.feature.fluid;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.feature.data.MinecraftPropertyData;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
 import dev.lucaargolo.nexo.util.Bijection;
 import net.minecraft.core.BlockPos;
@@ -23,6 +25,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
@@ -30,6 +33,7 @@ import net.minecraft.world.level.material.PushReaction;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -51,12 +55,32 @@ public final class MinecraftFluid extends FluidBase {
         }
     };
 
+    @NotNull
+    private final NexoMinecraft nexo;
     private final @NotNull Holder<Fluid> holder;
+
+    private final @NotNull List<@NotNull DataBase<?>> initialData;
 
     private MinecraftFluid(@NotNull NexoMinecraft nexo, @NotNull Holder<Fluid> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.FLUID, holder));
         this.identify(nexo, nexo.getRegistryHandler().identity(holder));
+        this.nexo = nexo;
         this.holder = holder;
+        Fluid fluid = holder.value();
+        FluidState defaultState = fluid.defaultFluidState();
+        List<@NotNull DataBase<?>> initialData = new ArrayList<>();
+        for (Property<?> property : fluid.getStateDefinition().getProperties()) {
+            Location location = NexoMinecraft.id(holder).withPath(l -> l.path() + "/" + property.getName());
+            MinecraftPropertyData<?> data = MinecraftPropertyData.of(property, defaultState::getValue);
+            nexo.registerFeature(data, location);
+            initialData.add(data);
+        }
+        this.initialData = List.copyOf(initialData);
+    }
+
+    @Override
+    public @NotNull List<@NotNull DataBase<?>> initialData() {
+        return this.initialData;
     }
 
     @Override

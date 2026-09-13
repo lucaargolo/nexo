@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.api.feature.item;
 
+import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.render.Graphics3D;
 import dev.lucaargolo.nexo.api.render.Renderer;
 import dev.lucaargolo.nexo.api.render.model.ModelRenderer;
@@ -8,26 +9,26 @@ import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class SimpleItem extends ItemBase {
+import java.util.List;
 
+public class SimpleItem extends ItemBase {
 
     private final @Nullable Renderer<Graphics3D, ItemUnit> renderer;
     private final @Nullable ItemCategoryBase category;
 
-    public SimpleItem(
-            @Nullable ModelResource resource,
-            @Nullable ItemCategoryBase category
-    ) {
+    public SimpleItem(@Nullable ModelResource resource, @Nullable ItemCategoryBase category) {
         this.renderer = resource != null ? new ModelRenderer<>(resource) : null;
         this.category = category;
     }
 
-    public SimpleItem(
-            @NotNull Renderer<Graphics3D, ItemUnit> renderer,
-            @Nullable ItemCategoryBase category
-    ) {
+    public SimpleItem(@NotNull Renderer<Graphics3D, ItemUnit> renderer, @Nullable ItemCategoryBase category) {
         this.renderer = renderer;
         this.category = category;
+    }
+
+    @Override
+    public @NotNull List<@NotNull DataBase<?>> initialData() {
+        return List.of();
     }
 
     @Override

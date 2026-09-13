@@ -11,6 +11,7 @@ import dev.lucaargolo.nexo.api.render.Renderer;
 import dev.lucaargolo.nexo.api.render.StaticRenderer;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
+import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Interaction;
@@ -110,6 +111,11 @@ public class MinecraftBlock extends BlockBase {
     }
 
     @Override
+    public @NotNull List<@NotNull DataBase<?>> initialData() {
+        return this.initialData;
+    }
+
+    @Override
     public @NotNull Interaction onInteract(@NotNull BlockUnit block, @NotNull WorldUnit world, @NotNull EntityUnit entity, @NotNull Vector3i pos) {
         BlockState state = ((MinecraftBlockUnit) block).get();
         Level level = ((MinecraftWorldUnit) world).get();
@@ -139,11 +145,6 @@ public class MinecraftBlock extends BlockBase {
     public @Nullable Renderer<Graphics3D, BlockUnit> renderer() {
         // Minecraft-backed features are created from vanilla holders and carry no user-supplied renderer.
         return null;
-    }
-
-    @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
-        return this.initialData;
     }
 
     public static BlockBase lookup(Location location) {
@@ -264,7 +265,8 @@ public class MinecraftBlock extends BlockBase {
         return block.ticker() != null
                 || (renderer != null && !(renderer instanceof StaticRenderer<?, ?>))
                 || block.initialData().stream().anyMatch(data -> !(data instanceof DataBase.Constrained<?>))
-                || !block.vaults(ItemUnit.class).isEmpty();
+                || !block.vaults(ItemUnit.class).isEmpty()
+                || !block.vaults(FluidUnit.class).isEmpty();
     }
 
 }

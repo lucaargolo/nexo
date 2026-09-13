@@ -8,6 +8,7 @@ import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.data.ItemData;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
+import dev.lucaargolo.nexo.api.feature.fluid.SimpleFluid;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.item.SimpleItemCategory;
@@ -73,6 +74,8 @@ public class NexoTestMod {
             throw new IllegalStateException("Screen unit did not retain its registered feature");
         }
 
+        Location fluidLocation = id("test_fluid");
+        FluidBase fluid = nexo.registerFeature(new SimpleFluid(), fluidLocation);
         BlockTest.register(nexo, category, testScreen, testInventoryScreen);
         PacketTest.register(nexo, category);
         WorldTest.register(nexo);
@@ -102,7 +105,6 @@ public class NexoTestMod {
         if (nexo.getFeature(Feature.Type.BIOME, id("test_biome")) != biome) {
             throw new IllegalStateException("Biome feature round trip failed");
         }
-        Location fluidLocation = id("test_fluid");
         nexo.on(FeatureRegisteredEvent.class, event -> {
             if (event.location().equals(fluidLocation) && event.value() instanceof BlockBase block) {
                 if (nexo.getFeature(Feature.Type.BLOCK, event.location()) != block) {
@@ -117,7 +119,6 @@ public class NexoTestMod {
             }
             return true;
         });
-        FluidBase fluid = nexo.registerFeature(new FluidBase() {}, fluidLocation);
         if (nexo.getFeature(Feature.Type.FLUID, fluidLocation) != fluid) {
             throw new IllegalStateException("Fluid feature round trip failed");
         }

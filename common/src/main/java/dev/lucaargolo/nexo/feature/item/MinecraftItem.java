@@ -77,6 +77,11 @@ public class MinecraftItem extends ItemBase {
     }
 
     @Override
+    public @NotNull List<@NotNull DataBase<?>> initialData() {
+        return this.initialData;
+    }
+
+    @Override
     public @Nullable ItemCategoryBase category() {
         if (!this.computedCategory) {
             this.computedCategory = true;
@@ -111,11 +116,6 @@ public class MinecraftItem extends ItemBase {
     public @Nullable StaticRenderer<Graphics3D, ItemUnit> renderer() {
         // Minecraft-backed features are created from vanilla holders and carry no user-supplied renderer.
         return null;
-    }
-
-    @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
-        return this.initialData;
     }
 
     public static ItemBase lookup(Location location) {

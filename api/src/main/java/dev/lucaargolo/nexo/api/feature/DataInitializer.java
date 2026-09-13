@@ -7,8 +7,6 @@ import java.util.List;
 
 public interface DataInitializer {
 
-    @NotNull default List<@NotNull DataBase<?>> initialData() {
-        return List.of();
-    }
+    @NotNull List<@NotNull DataBase<?>> initialData();
 
 }

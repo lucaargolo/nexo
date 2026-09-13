@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.api.feature.block;
 
+import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.render.Graphics3D;
 import dev.lucaargolo.nexo.api.render.StaticRenderer;
@@ -13,6 +14,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3i;
 
+import java.util.List;
+
 public class SimpleBlock extends BlockBase {
 
     private final @Nullable StaticRenderer<Graphics3D, BlockUnit> renderer;
@@ -22,6 +25,11 @@ public class SimpleBlock extends BlockBase {
 
     public SimpleBlock(@Nullable ModelResource resource) {
         this.renderer = resource != null ? new ModelRenderer<>(resource) : null;
+    }
+
+    @Override
+    public @NotNull List<@NotNull DataBase<?>> initialData() {
+        return List.of();
     }
 
     @Override

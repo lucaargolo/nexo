@@ -8,9 +8,11 @@ import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
+import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.unit.MinecraftContainerVault;
+import dev.lucaargolo.nexo.unit.MinecraftCauldronFluidVault;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
 import net.minecraft.core.BlockPos;
@@ -67,6 +69,9 @@ public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftU
                 return Set.of("inventory");
             }
         }
+        if (type == FluidUnit.class && MinecraftCauldronFluidVault.create(this.nexo, type, this.level, this.position) != null) {
+            return Set.of("fluid");
+        }
         return Set.of();
     }
 
@@ -76,6 +81,9 @@ public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftU
             if (key.equals("inventory")) {
                 return MinecraftContainerVault.create(this.nexo, type, this.container());
             }
+        }
+        if (type == FluidUnit.class && key.equals("fluid")) {
+            return MinecraftCauldronFluidVault.create(this.nexo, type, this.level, this.position);
         }
         return null;
     }
@@ -105,52 +113,6 @@ public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftU
 
     private @Nullable Container container() {
         return this.entity instanceof Container container ? container : null;
-    }
-
-    protected @NotNull <T extends Comparable<T>> T getStateData(@NotNull DataBase.Constrained<T> data) {
-        Property<T> property = find(data);
-        return this.state.getValue(property);
-    }
-
-    protected <T extends Comparable<T>> BlockState setStateData(@NotNull DataBase.Constrained<T> data, Object value) {
-        Property<T> property = find(data);
-        return this.state.setValue(property, data.cast(value));
-    }
-
-    private @NotNull <T extends Comparable<T>> Property<T> find(@NotNull DataBase.Constrained<T> data) {
-        for (Property<?> property : this.state.getProperties()) {
-            if (!property.getName().equals(data.name())) continue;
-            if (!property.getValueClass().equals(data.valueClass())) continue;
-            if (different(property.getPossibleValues(), data.values())) continue;
-            if (different(serializedValues(property), serializedValues(data))) continue;
-            Class<Property<T>> clazz = Nexo.type(Property.class);
-            return clazz.cast(property);
-        }
-        throw new IllegalArgumentException("Couldn't find constrained data " + data + " in MinecraftBlockUnit");
-    }
-
-    private static <T extends Comparable<T>> Collection<String> serializedValues(Property<T> property) {
-        return property.getPossibleValues().stream().map(property::getName).toList();
-    }
-
-    private static <T extends Comparable<T>> Collection<String> serializedValues(DataBase.Constrained<T> property) {
-        return property.values().stream().map(property::toString).toList();
-    }
-
-    private static boolean different(Collection<?> c1, Collection<?> c2) {
-        if (c1.size() != c2.size()) {
-            return true;
-        }
-
-        Iterator<?> it1 = c1.iterator();
-        Iterator<?> it2 = c2.iterator();
-        while (it1.hasNext()) {
-            if (!Objects.equals(it1.next(), it2.next())) {
-                return true;
-            }
-        }
-
-        return false;
     }
 
 }

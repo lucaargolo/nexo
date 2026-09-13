@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.api.feature.item;
 
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
+import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.render.*;
 import dev.lucaargolo.nexo.api.role.item.BlockItemRole;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
@@ -17,13 +18,15 @@ public class BlockItem extends ItemBase {
     private final @Nullable ItemCategoryBase category;
     private final @Nullable Renderer<Graphics3D, ItemUnit> renderer;
 
-    public BlockItem(
-            @NotNull BlockBase block,
-            @Nullable ItemCategoryBase category
-    ) {
+    public BlockItem(@NotNull BlockBase block, @Nullable ItemCategoryBase category) {
         super(() -> new BlockItemRole(block));
         this.renderer = renderer(block.renderer());
         this.category = category;
+    }
+
+    @Override
+    public @NotNull List<@NotNull DataBase<?>> initialData() {
+        return List.of();
     }
 
     @Override

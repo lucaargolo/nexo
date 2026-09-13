@@ -11,6 +11,7 @@ import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.unit.Unit;
+import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.event.DynamicRegistrySetupEvent;
 import dev.lucaargolo.nexo.event.WorldDimensionsBakeEvent;
@@ -39,6 +40,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.dimension.LevelStem;
@@ -47,6 +49,8 @@ import net.neoforged.neoforge.attachment.IAttachmentHolder;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.network.IContainerFactory;
@@ -278,24 +282,43 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
 
     @Override
     public <T extends Feature<T, U> & VaultFactory<U>, U extends Unit<T> & VaultProvider, M> void registerVaults(@NotNull MinecraftFeatureType<T, M> type, @NotNull T feature, @NotNull Supplier<M> minecraft) {
-        Map<String, Function<U, Vault.Slotted<ItemUnit>>> factories = feature.vaults(ItemUnit.class);
-        if (factories.isEmpty()) {
+        Map<String, Function<U, Vault.Slotted<ItemUnit>>> itemFactories = feature.vaults(ItemUnit.class);
+        Map<String, Function<U, Vault.Slotted<FluidUnit>>> fluidFactories = feature.vaults(FluidUnit.class);
+        if (itemFactories.isEmpty() && fluidFactories.isEmpty()) {
             return;
         }
         if (type.minecraftType() == Block.class) {
             this.inventoryRegistrars.add(event -> {
                 Block block = (Block) minecraft.get();
                 if (!(block instanceof EntityBlock)) {
-                    throw new IllegalArgumentException("Blocks with item Vaults must implement EntityBlock");
+                    throw new IllegalArgumentException("Blocks with Vaults must implement EntityBlock");
                 }
-                event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, blockEntity, context) -> this.createVaultCapability(feature, () -> this.createVaultHandler(this.createVaults(this.nexo().blockToUnit(level, pos, state, blockEntity, context), factories))), block);
+                if (!itemFactories.isEmpty()) {
+                    event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, blockEntity, context) -> this.createVaultCapability(feature, () -> this.createVaultHandler(this.createVaults(this.nexo().blockToUnit(level, pos, state, blockEntity, context), itemFactories))), block);
+                }
+                if (!fluidFactories.isEmpty()) {
+                    event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, blockEntity, context) -> this.createVaultCapability(feature, () -> this.createFluidVaultHandler(this.createVaults(this.nexo().blockToUnit(level, pos, state, blockEntity, context), fluidFactories))), block);
+                }
             });
         } else if (type.minecraftType() == Item.class) {
-            this.inventoryRegistrars.add(event -> event.registerItem(Capabilities.ItemHandler.ITEM, (stack, context) -> this.createVaultCapability(feature, () -> this.createVaultHandler(this.createVaults(this.nexo().stackToUnit(stack), factories))), (Item) minecraft.get()));
+            this.inventoryRegistrars.add(event -> {
+                Item item = (Item) minecraft.get();
+                if (!itemFactories.isEmpty()) {
+                    event.registerItem(Capabilities.ItemHandler.ITEM, (stack, context) -> this.createVaultCapability(feature, () -> this.createVaultHandler(this.createVaults(this.nexo().stackToUnit(stack), itemFactories))), item);
+                }
+                if (!fluidFactories.isEmpty()) {
+                    event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> this.createVaultCapability(feature, () -> this.createFluidItemHandler(stack, this.createVaults(this.nexo().stackToUnit(stack), fluidFactories))), item);
+                }
+            });
         } else if (type.minecraftType() == EntityType.class) {
             this.inventoryRegistrars.add(event -> {
                 EntityType<?> entityType = Nexo.<EntityType<?>>type(EntityType.class).cast(minecraft.get());
-                event.registerEntity(Capabilities.ItemHandler.ENTITY, entityType, (entity, context) -> this.createVaultCapability(feature, () -> this.createVaultHandler(this.createVaults(this.nexo().entityToUnit(entity), factories))));
+                if (!itemFactories.isEmpty()) {
+                    event.registerEntity(Capabilities.ItemHandler.ENTITY, entityType, (entity, context) -> this.createVaultCapability(feature, () -> this.createVaultHandler(this.createVaults(this.nexo().entityToUnit(entity), itemFactories))));
+                }
+                if (!fluidFactories.isEmpty()) {
+                    event.registerEntity(Capabilities.FluidHandler.ENTITY, entityType, (entity, context) -> this.createVaultCapability(feature, () -> this.createFluidVaultHandler(this.createVaults(this.nexo().entityToUnit(entity), fluidFactories))));
+                }
             });
         } else {
             throw new IllegalArgumentException("Unsupported vault feature type: " + type.minecraftType().getName());
@@ -304,6 +327,14 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
 
     private @Nullable IItemHandler createVaultHandler(@NotNull List<Vault.Slotted<ItemUnit>> vaults) {
         return vaults.isEmpty() ? null : new NeoForgeVaultItemHandler(this.nexo(), vaults);
+    }
+
+    private @Nullable IFluidHandler createFluidVaultHandler(@NotNull List<Vault.Slotted<FluidUnit>> vaults) {
+        return vaults.isEmpty() ? null : null;//TODO: new NeoForgeVaultFluidHandler(this.nexo(), vaults);
+    }
+
+    private @NotNull IFluidHandlerItem createFluidItemHandler(@NotNull ItemStack stack, @NotNull List<Vault.Slotted<FluidUnit>> vaults) {
+        return null;//new NeoForgeVaultFluidHandler.Item(this.nexo(), stack, vaults);
     }
 
     private <T> @Nullable T createVaultCapability(@NotNull Object feature, @NotNull Supplier<T> creator) {

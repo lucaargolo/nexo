@@ -40,6 +40,7 @@ import dev.lucaargolo.nexo.render.MinecraftRenderingHandler;
 import dev.lucaargolo.nexo.resource.MinecraftResourceType;
 import dev.lucaargolo.nexo.unit.block.MinecraftBlockUnit;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
+import dev.lucaargolo.nexo.unit.fluid.MinecraftFluidUnit;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemCategoryUnit;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
 import dev.lucaargolo.nexo.unit.screen.MinecraftScreenUnit;
@@ -64,6 +65,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.dimension.LevelStem;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.FluidState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -332,7 +335,7 @@ public abstract class NexoMinecraft implements Nexo {
 
     @Override
     public @NotNull FluidUnit unit(@NotNull FluidBase fluid) {
-        return new FluidUnit(this, fluid, 1, 1);
+        return stateToUnit(MinecraftFeatureType.FLUID.convert(fluid).defaultFluidState());
     }
 
     @Override
@@ -360,6 +363,10 @@ public abstract class NexoMinecraft implements Nexo {
         return blockToUnit(null, null, state, null);
     }
 
+    public @NotNull FluidUnit stateToUnit(@NotNull FluidState state) {
+        return fluidToUnit(null, null, state);
+    }
+
     public @NotNull BlockUnit blockToUnit(@NotNull Level level, @NotNull BlockPos pos) {
         return blockToUnit(level, pos, level.getBlockState(pos), level.getBlockEntity(pos));
     }
@@ -385,6 +392,21 @@ public abstract class NexoMinecraft implements Nexo {
             return unit;
         }
         return Utils.loadPlatformClass(this, MinecraftBlockUnit.class, this, block, block.role(), level, pos, state, blockEntity, direction);
+    }
+
+    public @NotNull FluidUnit fluidToUnit(@Nullable Level level, @Nullable BlockPos pos, @NotNull FluidState state) {
+        FluidBase fluid = MinecraftFeatureType.FLUID.convert(this, state.getType());
+        if (level == null && pos == null) {
+            UnitCacheMixed cache = (UnitCacheMixed) (Object) state;
+            MinecraftFluidUnit cached = (MinecraftFluidUnit) cache.nexo$getUnit();
+            if (cached != null) {
+                return cached;
+            }
+            MinecraftFluidUnit unit = new MinecraftFluidUnit(this, fluid, fluid.role(), null, null, state);
+            cache.nexo$setUnit(unit);
+            return unit;
+        }
+        return new MinecraftFluidUnit(this, fluid, fluid.role(), level, pos, state);
     }
 
     public @NotNull ItemUnit stackToUnit(@NotNull ItemStack stack) {

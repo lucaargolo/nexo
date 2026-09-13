@@ -6,26 +6,29 @@ public interface Stackable<S extends Stackable<S>> extends Copyable<S> {
 
     int amount();
 
-    void increment(int amount);
+    void increment(int amount, int divisor);
 
-    default void increment(int divisor, int amount) {
-        if (divisor != 1) {
-            throw new IllegalArgumentException("This stackable does not support fractional amounts");
-        }
-        this.increment(amount);
+    default void increment(int amount) {
+        this.increment(amount, 1);
     }
 
-    void decrement(int amount);
+    void decrement(int amount, int divisor);
 
-    default void decrement(int divisor, int amount) {
-        if (divisor != 1) {
-            throw new IllegalArgumentException("This stackable does not support fractional amounts");
-        }
-        this.decrement(amount);
+    default void decrement(int amount) {
+        this.decrement(amount, 1);
     }
 
     default int divisor() {
         return 1;
+    }
+
+    static int greatestCommonDivisor(int first, int second) {
+        while (second != 0) {
+            int remainder = first % second;
+            first = second;
+            second = remainder;
+        }
+        return first;
     }
 
 }

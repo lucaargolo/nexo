@@ -2,15 +2,16 @@ package dev.lucaargolo.nexo.unit.block;
 
 import com.google.common.collect.ImmutableSet;
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
+import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import dev.lucaargolo.nexo.unit.NeoForgeAttachmentData;
 import dev.lucaargolo.nexo.unit.NeoForgeItemHandlerVault;
 import net.minecraft.core.BlockPos;
@@ -21,6 +22,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -54,13 +56,13 @@ public class NeoForgeMinecraftBlockUnit extends MinecraftBlockUnit {
     @Override
     public <D> D getData(@NotNull DataBase<D> data) {
         if (data instanceof DataBase.Constrained<?> constrained && this.feature.initialData().contains(constrained)) {
-            return data.cast(this.getStateData(constrained));
+            return data.cast(MinecraftUnit.getStateData(this.state, constrained));
         } else if (this.entity != null) {
             return NeoForgeAttachmentData.getData(this.nexo, this.feature.initialData(), this.entity, data);
         } else if (data instanceof DataBase.Constrained<?>) {
             throw new IllegalArgumentException("Tried to get non-initial constrained data " + data + " from non-dynamic MinecraftBlockUnit");
         } else {
-            throw new IllegalArgumentException("Tried to ge non-constrained data " + data + " from non-dynamic MinecraftBlockUnit");
+            throw new IllegalArgumentException("Tried to get non-constrained data " + data + " from non-dynamic MinecraftBlockUnit");
         }
     }
 
@@ -68,12 +70,11 @@ public class NeoForgeMinecraftBlockUnit extends MinecraftBlockUnit {
     @Override
     public <D> BlockUnit setData(@NotNull DataBase<D> data, @Nullable D d) {
         if (data instanceof DataBase.Constrained<?> constrained && this.feature.initialData().contains(constrained)) {
-            BlockState state = this.setStateData(constrained, d);
+            BlockState state = MinecraftUnit.setStateData(this.state, constrained, d);
             if (this.level != null && this.position != null) {
                 this.level.setBlockAndUpdate(this.position, state);
             }
-            Class<BlockUnit> type = Nexo.type(this.getClass());
-            return type.cast(this.nexo.stateToUnit(state));
+            return this.nexo.stateToUnit(state);
         } else if (this.entity != null) {
             NeoForgeAttachmentData.setData(this.nexo, this.entity, data, d);
             return this;
@@ -94,6 +95,12 @@ public class NeoForgeMinecraftBlockUnit extends MinecraftBlockUnit {
                         .build();
             }
         }
+        if (type == FluidUnit.class && this.fluidHandler() != null) {
+            return ImmutableSet.<String>builder()
+                    .addAll(super.vaults(type))
+                    .add("fluid")
+                    .build();
+        }
         return super.vaults(type);
     }
 
@@ -105,6 +112,13 @@ public class NeoForgeMinecraftBlockUnit extends MinecraftBlockUnit {
                 return vault != null ? vault : super.vault(type, key);
             }
         }
+        if (type == FluidUnit.class && key.equals("fluid")) {
+            Vault<U> vault = super.vault(type, key);
+            if (vault != null) {
+                return vault;
+            }
+            //TODO: return NeoForgeFluidHandlerVault.create(this.nexo, type, this.fluidHandler());
+        }
         return super.vault(type, key);
     }
 
@@ -113,6 +127,13 @@ public class NeoForgeMinecraftBlockUnit extends MinecraftBlockUnit {
             return null;
         }
         return this.level.getCapability(Capabilities.ItemHandler.BLOCK, this.position, this.state, this.entity, this.direction);
+    }
+
+    private @Nullable IFluidHandler fluidHandler() {
+        if (this.level == null || this.position == null) {
+            return null;
+        }
+        return this.level.getCapability(Capabilities.FluidHandler.BLOCK, this.position, this.state, this.entity, this.direction);
     }
 
 }

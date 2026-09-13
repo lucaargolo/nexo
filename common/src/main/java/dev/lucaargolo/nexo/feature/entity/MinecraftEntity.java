@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.feature.entity;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import dev.lucaargolo.nexo.api.render.Graphics3D;
 import dev.lucaargolo.nexo.api.render.Renderer;
@@ -48,6 +49,11 @@ public final class MinecraftEntity extends EntityBase {
         super(MinecraftRoleType.uncraft(nexo, Type.ENTITY, holder));
         this.identify(nexo, nexo.getRegistryHandler().identity(holder));
         this.holder = holder;
+    }
+
+    @Override
+    public @NotNull List<@NotNull DataBase<?>> initialData() {
+        return List.of();
     }
 
     @Override
