@@ -6,6 +6,7 @@ import dev.lucaargolo.nexo.api.util.Location;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.NotNull;
 
 import java.nio.ByteBuffer;
@@ -39,8 +40,9 @@ public record MinecraftPacketPayload(@NotNull Packet<?, ?> packet, byte @NotNull
     }
 
     private static @NotNull MinecraftPacketPayload decode(@NotNull RegistryFriendlyByteBuf buffer) {
-        Location location = NexoMinecraft.id(buffer.readResourceLocation());
-        Packet<?, ?> packet = MinecraftPacket.lookup(location);
+        ResourceLocation id = buffer.readResourceLocation();
+        Location location = NexoMinecraft.id(id);
+        Packet<?, ?> packet = buffer.registryAccess().registryOrThrow(MinecraftPacket.REGISTRY).get(id);
         if (packet == null) {
             throw new IllegalArgumentException("Received unregistered packet: " + location);
         }

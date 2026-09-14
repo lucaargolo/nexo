@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.feature.screen;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.MinecraftRegistryHandler;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.data.TextData;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
@@ -9,7 +10,8 @@ import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.util.Location;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
+
 import dev.lucaargolo.nexo.input.GlfwKeyConversions;
 import dev.lucaargolo.nexo.render.DynamicMinecraftGraphics2D;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
@@ -34,21 +36,15 @@ import java.net.URISyntaxException;
 import java.nio.file.Path;
 import java.util.Locale;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
 public final class MinecraftScreen extends ScreenBase<Text> {
-
-    private static final Map<Location, ScreenBase<?>> FEATURE_MAP = new ConcurrentHashMap<>();
-
-    public static final Map<Location, ScreenCrafter<?>> CRAFTER_MAP = new ConcurrentHashMap<>();
-    public static final Map<Location, Holder<MenuType<?>>> MENU_HOLDER_MAP = new ConcurrentHashMap<>();
 
     private final @NotNull Screen screen;
 
     private MinecraftScreen(@NotNull NexoMinecraft nexo, @NotNull Screen screen) {
         super(MinecraftRoleType.uncraft(nexo, Type.SCREEN, screen), TextData.TEXT);
-        this.identify(nexo, nexo.getRegistryHandler().identity(location(nexo, screen)));
+        this.identify(nexo, new Identity(nexo.getRegistryHandler(), location(nexo, screen)));
         this.screen = screen;
     }
 
@@ -62,21 +58,17 @@ public final class MinecraftScreen extends ScreenBase<Text> {
         return Map.of();
     }
 
-    public static @Nullable ScreenBase<?> lookup(@NotNull Location location) {
-        return FEATURE_MAP.get(location);
-    }
-
     public static <D> @NotNull ScreenBase<D> register(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> screen) {
-        ScreenCrafter<?> screenCrafter = MinecraftFeatureType.SCREEN.craft(nexo, screen).get();
-        FEATURE_MAP.put(screen.location(), screen);
-        CRAFTER_MAP.put(screen.location(), screenCrafter);
+        ScreenCrafter<?> screenCrafter = MinecraftFeature.SCREEN.craft(nexo, screen).get();
+        Identity identity = identity(screen);
+        identity.bindCrafter(screenCrafter);
         if (MinecraftScreen.isDynamicScreen(screen)) {
             Class<ScreenCrafter<D>> screenCrafterType = Nexo.type(ScreenCrafter.class);
             Class<MenuCrafter<D>> menuCrafterType = Nexo.type(MenuCrafter.class);
-            MenuCrafter<?> menuCrafter = MinecraftFeatureType.SCREEN.craft(nexo, MenuCrafter.class, screen).get();
+            MenuCrafter<?> menuCrafter = MinecraftFeature.SCREEN.craft(nexo, MenuCrafter.class, screen).get();
             MenuType<?> menuType = nexo.getRegistryHandler().craftMenuType(screen, menuCrafterType.cast(menuCrafter), screenCrafterType.cast(screenCrafter)).type();
             Holder<MenuType<?>> menuHolder = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.MENU, NexoMinecraft.rl(screen.location()), () -> menuType);
-            MENU_HOLDER_MAP.put(screen.location(), menuHolder);
+            identity.bindMenu(menuHolder);
         }
         return screen;
     }
@@ -195,6 +187,54 @@ public final class MinecraftScreen extends ScreenBase<Text> {
 
     public static boolean isDynamicScreen(@NotNull ScreenBase<?> base) {
         return base.role() != null;
+    }
+
+    public static @NotNull ScreenCrafter<?> crafter(@NotNull ScreenBase<?> screen) {
+        return identity(screen).crafter();
+    }
+
+    public static @NotNull Holder<MenuType<?>> menuHolder(@NotNull ScreenBase<?> screen) {
+        return identity(screen).menuHolder();
+    }
+
+    private static @NotNull Identity identity(@NotNull ScreenBase<?> screen) {
+        if (!(screen.identity() instanceof Identity identity)) {
+            throw new IllegalStateException("Screen " + screen.location() + " does not have a Minecraft screen identity");
+        }
+        return identity;
+    }
+
+    public static final class Identity extends MinecraftFeature.Identity<ScreenCrafter<?>> {
+
+        private @Nullable ScreenCrafter<?> crafter;
+        private @Nullable Holder<MenuType<?>> menuHolder;
+
+        public Identity(@NotNull MinecraftRegistryHandler authority, @NotNull Location location) {
+            super(authority, location);
+        }
+
+        private void bindCrafter(@NotNull ScreenCrafter<?> crafter) {
+            this.crafter = crafter;
+        }
+
+        private @NotNull ScreenCrafter<?> crafter() {
+            if (this.crafter == null) {
+                throw new IllegalStateException("Screen " + location() + " has no Minecraft screen crafter");
+            }
+            return this.crafter;
+        }
+
+        private void bindMenu(@NotNull Holder<MenuType<?>> menuHolder) {
+            this.menuHolder = menuHolder;
+        }
+
+        private @NotNull Holder<MenuType<?>> menuHolder() {
+            if (this.menuHolder == null) {
+                throw new IllegalStateException("Screen " + location() + " has no Minecraft menu holder");
+            }
+            return this.menuHolder;
+        }
+
     }
 
     public record ScreenParameters<D>(@Nullable AbstractContainerMenu menu, @Nullable Inventory inventory, @NotNull Component title, @NotNull D data) {

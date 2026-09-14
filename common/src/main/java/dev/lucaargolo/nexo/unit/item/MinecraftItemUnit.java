@@ -6,7 +6,7 @@ import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.data.MinecraftData;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import net.minecraft.core.component.DataComponentType;
@@ -72,7 +72,7 @@ public abstract class MinecraftItemUnit extends ItemUnit implements MinecraftUni
         stack.getComponents().forEach(component -> {
             Object entry = stack.getComponentsPatch().get(component.type());
             if(entry != null) {
-                list.add(MinecraftFeatureType.DATA.convert(nexo, component.type()));
+                list.add(MinecraftFeature.DATA.convert(nexo, component.type()));
             }
         });
         return list;
@@ -114,7 +114,7 @@ public abstract class MinecraftItemUnit extends ItemUnit implements MinecraftUni
             return minecraftData.component();
         }
         Class<DataComponentType<D>> clazz = Nexo.type(DataComponentType.class);
-        return clazz.cast(MinecraftFeatureType.DATA.convert(data));
+        return clazz.cast(MinecraftFeature.DATA.convert(data));
     }
 
 }

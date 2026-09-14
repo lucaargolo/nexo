@@ -5,7 +5,7 @@ import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.unit.fluid.NeoForgeMinecraftFluidUnit;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
@@ -29,7 +29,7 @@ public class NeoForgeFluidHandlerVault implements Vault<FluidUnit> {
     public NeoForgeFluidHandlerVault(@NotNull NexoMinecraft nexo, @NotNull IFluidHandler handler) {
         this.nexo = nexo;
         this.handler = handler;
-        FluidUnit water = nexo.unit(MinecraftFeatureType.FLUID.convert(nexo, Fluids.WATER));
+        FluidUnit water = nexo.unit(MinecraftFeature.FLUID.convert(nexo, Fluids.WATER));
         this.empty = water.decrement(water.amount(), water.divisor());
     }
 
@@ -157,7 +157,7 @@ public class NeoForgeFluidHandlerVault implements Vault<FluidUnit> {
             stack.setAmount(Math.toIntExact(millibuckets));
             return stack;
         }
-        Fluid fluid = MinecraftFeatureType.FLUID.convert(value.feature());
+        Fluid fluid = MinecraftFeature.FLUID.convert(value.feature());
         return new FluidStack(fluid, Math.toIntExact(millibuckets));
     }
 

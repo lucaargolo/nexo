@@ -1,12 +1,12 @@
 package dev.lucaargolo.nexo.feature.world;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
-import dev.lucaargolo.nexo.api.util.Location;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
+
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
-import dev.lucaargolo.nexo.util.Bijection;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -21,37 +21,16 @@ import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.FlatLevelSource;
 import net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorSettings;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.OptionalLong;
-import java.util.concurrent.ConcurrentHashMap;
 
 public class MinecraftWorld extends WorldBase {
 
-    private static final ConcurrentHashMap<Location, WorldBase> FEATURE_MAP = new ConcurrentHashMap<>();
-    private static final ConcurrentHashMap<Location, Holder<LevelStem>> HOLDER_MAP = new ConcurrentHashMap<>();
-
-    public static Bijection<WorldBase, Holder<LevelStem>> CONVERT = new Bijection<>() {
-        @Override
-        public Holder<LevelStem> forward(WorldBase feature) {
-            return HOLDER_MAP.get(feature.location());
-        }
-
-        @Override
-        public WorldBase backward(Holder<LevelStem> holder) {
-            return FEATURE_MAP.get(NexoMinecraft.id(holder));
-        }
-    };
-
-    @NotNull
-    private final Holder<LevelStem> holder;
-
     private MinecraftWorld(@NotNull NexoMinecraft nexo, @NotNull Holder<LevelStem> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.WORLD, holder));
-        this.identify(nexo, nexo.getRegistryHandler().identity(holder));
-        this.holder = holder;
+        this.identify(nexo, new MinecraftFeature.Identity<>(nexo.getRegistryHandler(), holder));
     }
 
     @Override
@@ -61,29 +40,18 @@ public class MinecraftWorld extends WorldBase {
 
     @Override
     public @NotNull List<@NotNull Tag> tags() {
-        return this.holder.tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
-    }
-
-    public static @Nullable WorldBase lookup(@NotNull Location location) {
-        return FEATURE_MAP.get(location);
+        return identity(this).holder().tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
     }
 
     public static WorldBase register(NexoMinecraft nexo, WorldBase world) {
-        WorldBase registered = FEATURE_MAP.get(world.location());
-        if (registered != null) {
-            return registered;
-        }
         ResourceLocation id = NexoMinecraft.rl(world.location());
-        FEATURE_MAP.put(world.location(), world);
-        nexo.getRegistryHandler().registerDynamicFeature(Registries.DIMENSION_TYPE, id, MinecraftFeatureType.WORLD.craft(nexo, DimensionType.class, world));
-        nexo.getRegistryHandler().registerDynamicFeature(Registries.LEVEL_STEM, id, MinecraftFeatureType.WORLD.craft(nexo, world));
+        nexo.getRegistryHandler().registerDynamicFeature(Registries.DIMENSION_TYPE, id, MinecraftFeature.WORLD.craft(nexo, DimensionType.class, world));
+        nexo.getRegistryHandler().registerDynamicFeature(Registries.LEVEL_STEM, id, MinecraftFeature.WORLD.craft(nexo, world));
         return world;
     }
 
     public static WorldBase index(NexoMinecraft nexo, Holder<LevelStem> holder) {
-        Location location = NexoMinecraft.id(holder);
-        HOLDER_MAP.put(location, holder);
-        return FEATURE_MAP.computeIfAbsent(location, l -> new MinecraftWorld(nexo, holder));
+        return new MinecraftWorld(nexo, holder);
     }
 
     public static DimensionType craftType(NexoMinecraft nexo, WorldBase world) {
@@ -114,6 +82,14 @@ public class MinecraftWorld extends WorldBase {
         FlatLevelGeneratorSettings settings = new FlatLevelGeneratorSettings(Optional.empty(), biomeHolder, List.of());
         FlatLevelSource source = new FlatLevelSource(settings);
         return new LevelStem(type, source);
+    }
+
+    private static @NotNull MinecraftFeature.Identity<LevelStem> identity(@NotNull WorldBase world) {
+        if (!(world.identity() instanceof MinecraftFeature.Identity<?> identity)) {
+            throw new IllegalStateException("World " + world.location() + " does not have a Minecraft world identity");
+        }
+        Class<MinecraftFeature.Identity<LevelStem>> identityType = Nexo.type(MinecraftFeature.Identity.class);
+        return identityType.cast(identity);
     }
 
 }

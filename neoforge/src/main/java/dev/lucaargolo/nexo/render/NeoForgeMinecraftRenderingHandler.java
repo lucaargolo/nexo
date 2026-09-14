@@ -11,7 +11,7 @@ import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.event.AtlasStitchedEvent;
 import dev.lucaargolo.nexo.event.InjectOnAtlasStitchEvent;
 import dev.lucaargolo.nexo.event.ModelLoadingQueryEvent;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.block.MinecraftBlock;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
@@ -117,7 +117,7 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
         });
         nexo.modBus().addListener(RegisterClientExtensionsEvent.class, event -> {
             for (ItemBase base : itemsToRegister) {
-                Item item = MinecraftFeatureType.ITEM.convert(base);
+                Item item = MinecraftFeature.ITEM.convert(base);
                 IClientItemExtensions extensions = createItemExtensions(this.nexo, base);
                 event.registerItem(extensions, item);
             }
@@ -127,11 +127,11 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
         });
         nexo.modBus().addListener(EntityRenderersEvent.RegisterRenderers.class, event -> {
             for (BlockBase base : blocksToRegister) {
-                BlockEntityType<?> type = MinecraftBlock.CONVERT_ENTITY.forward(base).value();
+                BlockEntityType<?> type = MinecraftBlock.blockEntityType(base);
                 this.registerBlockRenderer(type, base, event::registerBlockEntityRenderer);
             }
             for (EntityBase base : entitiesToRegister) {
-                EntityType<? extends Entity> type = MinecraftFeatureType.ENTITY.convert(base);
+                EntityType<? extends Entity> type = MinecraftFeature.ENTITY.convert(base);
                 this.registerEntityRenderer(type, base, event::registerEntityRenderer);
             }
         });
@@ -183,7 +183,7 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
         if (!this.nexo.getSide().isClient()) {
             return;
         }
-        MinecraftFluid.Entry entry = MinecraftFluid.entry(block.location());
+        MinecraftFluid.Entry entry = MinecraftFluid.entry(this.nexo, block.location());
         if (entry == null) {
             return;
         }

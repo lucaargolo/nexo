@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.feature.block;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.MinecraftRegistryHandler;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Ticker;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
@@ -16,13 +17,13 @@ import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Interaction;
 import dev.lucaargolo.nexo.api.util.Location;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
+
 import dev.lucaargolo.nexo.feature.data.MinecraftPropertyData;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
 import dev.lucaargolo.nexo.unit.block.MinecraftBlockUnit;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
-import dev.lucaargolo.nexo.util.Bijection;
 import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -51,53 +52,19 @@ import org.joml.Vector3i;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
 public class MinecraftBlock extends BlockBase {
 
-    private static final ConcurrentHashMap<Location, BlockBase> FEATURE_MAP = new ConcurrentHashMap<>();
-    private static final ConcurrentHashMap<Location, Holder<Block>> HOLDER_MAP = new ConcurrentHashMap<>();
-
-    private static final ConcurrentHashMap<Location, BlockEntityType.BlockEntitySupplier<?>> ENTITY_MAP = new ConcurrentHashMap<>();
-    private static final ConcurrentHashMap<Location, Holder<BlockEntityType<?>>> ENTITY_HOLDER_MAP = new ConcurrentHashMap<>();
-
-    public static Bijection<BlockBase, Holder<Block>> CONVERT = new Bijection<>() {
-        @Override
-        public Holder<Block> forward(BlockBase feature) {
-            return HOLDER_MAP.get(feature.location());
-        }
-
-        @Override
-        public BlockBase backward(Holder<Block> holder) {
-            return FEATURE_MAP.get(NexoMinecraft.id(holder));
-        }
-    };
-
-    public static Bijection<BlockBase, Holder<BlockEntityType<?>>> CONVERT_ENTITY = new Bijection<>() {
-        @Override
-        public Holder<BlockEntityType<?>> forward(BlockBase feature) {
-            return ENTITY_HOLDER_MAP.get(feature.location());
-        }
-
-        @Override
-        public BlockBase backward(Holder<BlockEntityType<?>> holder) {
-            return FEATURE_MAP.get(NexoMinecraft.id(holder));
-        }
-    };
-
     @NotNull
     private final NexoMinecraft nexo;
-    @NotNull
-    private final Holder<Block> holder;
 
     private final @NotNull List<@NotNull DataBase<?>> initialData;
 
     private MinecraftBlock(@NotNull NexoMinecraft nexo, @NotNull Holder<Block> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.BLOCK, holder));
-        this.identify(nexo, nexo.getRegistryHandler().identity(holder));
+        this.identify(nexo, new Identity(nexo.getRegistryHandler(), holder));
         this.nexo = nexo;
-        this.holder = holder;
         Block block = holder.value();
         BlockState defaultState = block.defaultBlockState();
         List<@NotNull DataBase<?>> initialData = new ArrayList<>();
@@ -132,13 +99,13 @@ public class MinecraftBlock extends BlockBase {
 
     @Override
     public @NotNull List<@NotNull Tag> tags() {
-        return this.holder.tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
+        return identity(this).holder().tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
     }
 
     @Override
     public @Nullable ItemBase item() {
-        Item item = this.holder.value().asItem();
-        return item != Items.AIR ? MinecraftFeatureType.ITEM.convert(nexo, item) : null;
+        Item item = identity(this).value().asItem();
+        return item != Items.AIR ? MinecraftFeature.ITEM.convert(nexo, item) : null;
     }
 
     @Override
@@ -147,33 +114,21 @@ public class MinecraftBlock extends BlockBase {
         return null;
     }
 
-    public static @Nullable BlockBase lookup(@NotNull Location location) {
-        return FEATURE_MAP.get(location);
-    }
-
     public static BlockBase register(NexoMinecraft nexo, BlockBase block) {
-        BlockBase registered = FEATURE_MAP.get(block.location());
-        if (registered != null) {
-            return registered;
-        }
         ResourceLocation id = NexoMinecraft.rl(block.location());
-        FEATURE_MAP.put(block.location(), block);
-        Holder<Block> blockHolder = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.BLOCK, id, MinecraftFeatureType.BLOCK.craft(nexo, block));
-        nexo.getRegistryHandler().registerVaults(MinecraftFeatureType.BLOCK, block, blockHolder::value);
+        Holder<Block> blockHolder = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.BLOCK, id, MinecraftFeature.BLOCK.craft(nexo, block));
+        identity(block).bind(blockHolder);
+        nexo.getRegistryHandler().registerVaults(MinecraftFeature.BLOCK, block, blockHolder::value);
         if (MinecraftBlock.isDynamicBlock(block)) {
-            Holder<BlockEntityType<?>> holder = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.BLOCK_ENTITY_TYPE, id, () -> {
-                BlockEntityType.BlockEntitySupplier<?> supplier = ENTITY_MAP.get(block.location());
-                return BlockEntityType.Builder.of(supplier, HOLDER_MAP.get(block.location()).value()).build(null);
-            });
-            ENTITY_HOLDER_MAP.put(block.location(), holder);
+            Identity identity = identity(block);
+            Holder<BlockEntityType<?>> holder = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.BLOCK_ENTITY_TYPE, id, () -> BlockEntityType.Builder.of(identity.entitySupplier(), blockHolder.value()).build(null));
+            identity.bindEntity(holder);
         }
         return block;
     }
 
     public static BlockBase index(NexoMinecraft nexo, Holder<Block> holder) {
-        Location location = NexoMinecraft.id(holder);
-        HOLDER_MAP.put(location, holder);
-        return FEATURE_MAP.computeIfAbsent(location, l -> new MinecraftBlock(nexo, holder));
+        return new MinecraftBlock(nexo, holder);
     }
 
     public static <M extends Block> Block craft(NexoMinecraft nexo, @NotNull Utils.Extender<M> extender, @Nullable Function<BlockBehaviour.Properties, M> factory, BlockBase block) {
@@ -222,7 +177,7 @@ public class MinecraftBlock extends BlockBase {
                 private BlockEntityType<?> blockEntityType;
 
                 {
-                    ENTITY_MAP.put(block.location(), this::newBlockEntity);
+                    identity(block).bindEntitySupplier(this::newBlockEntity);
                 }
 
                 @Override
@@ -241,7 +196,7 @@ public class MinecraftBlock extends BlockBase {
 
                 private @NotNull BlockEntityType<?> blockEntityType() {
                     if (this.blockEntityType == null) {
-                        this.blockEntityType = ENTITY_HOLDER_MAP.get(block.location()).value();
+                        this.blockEntityType = MinecraftBlock.blockEntityType(block);
                     }
                     return this.blockEntityType;
                 }
@@ -267,6 +222,54 @@ public class MinecraftBlock extends BlockBase {
                 || block.initialData().stream().anyMatch(data -> !(data instanceof DataBase.Constrained<?>))
                 || !block.vaults(ItemUnit.class).isEmpty()
                 || !block.vaults(FluidUnit.class).isEmpty();
+    }
+
+    public static @NotNull BlockEntityType<?> blockEntityType(@NotNull BlockBase block) {
+        return identity(block).entityHolder().value();
+    }
+
+    private static @NotNull Identity identity(@NotNull BlockBase block) {
+        if (!(block.identity() instanceof Identity identity)) {
+            throw new IllegalStateException("Block " + block.location() + " does not have a Minecraft block identity");
+        }
+        return identity;
+    }
+
+    public static final class Identity extends MinecraftFeature.Identity<Block> {
+
+        private @Nullable BlockEntityType.BlockEntitySupplier<?> entitySupplier;
+        private @Nullable Holder<BlockEntityType<?>> entityHolder;
+
+        public Identity(@NotNull MinecraftRegistryHandler authority, @NotNull Location location) {
+            super(authority, location);
+        }
+
+        private Identity(@NotNull MinecraftRegistryHandler authority, @NotNull Holder<Block> holder) {
+            super(authority, holder);
+        }
+
+        private void bindEntitySupplier(@NotNull BlockEntityType.BlockEntitySupplier<?> entitySupplier) {
+            this.entitySupplier = entitySupplier;
+        }
+
+        private @NotNull BlockEntityType.BlockEntitySupplier<?> entitySupplier() {
+            if (this.entitySupplier == null) {
+                throw new IllegalStateException("Block " + location() + " has no block-entity supplier");
+            }
+            return this.entitySupplier;
+        }
+
+        private void bindEntity(@NotNull Holder<BlockEntityType<?>> entityHolder) {
+            this.entityHolder = entityHolder;
+        }
+
+        private @NotNull Holder<BlockEntityType<?>> entityHolder() {
+            if (this.entityHolder == null) {
+                throw new IllegalStateException("Block " + location() + " has no block-entity holder");
+            }
+            return this.entityHolder;
+        }
+
     }
 
 }

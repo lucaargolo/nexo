@@ -30,7 +30,7 @@ import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacket;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacketPayload;
@@ -108,7 +108,7 @@ public abstract class NexoMinecraft implements Nexo {
 
     private final Map<Class<?>, Map<Event.Priority, CopyOnWriteArrayList<Predicate<?>>>> listeners = new ConcurrentHashMap<>();
     private final List<FeatureRegisteredEvent> pendingFeatureEvents = new ArrayList<>();
-    private final Map<Feature.Type<?, ?>, Map<Location, Feature<?, ?>>> directRegistry = new ConcurrentHashMap<>();
+    private final Map<Feature.Type<?, ?>, Map<Location, Feature<?, ?>>> featureRegistry = new ConcurrentHashMap<>();
 
     public NexoMinecraft() {
         this.discoveryHandler = Utils.loadPlatformClass(this, NexoModDiscoveryHandler.class, this);
@@ -242,35 +242,33 @@ public abstract class NexoMinecraft implements Nexo {
 
     @Override
     public @Nullable <T extends Feature<T, U>, U extends Unit<T>> T getFeature(@NotNull Feature.Type<T, U> type, @NotNull Location location) {
-        return MinecraftFeatureType.of(type).lookup(this, location);
+        return MinecraftFeature.of(type).lookup(this, location);
     }
 
     @ApiStatus.Internal
-    public final void registerDirectFeature(@NotNull Feature.Type<?, ?> type, @NotNull Feature<?, ?> feature) {
+    public final @NotNull Feature<?, ?> indexFeature(@NotNull Feature.Type<?, ?> type, @NotNull Feature<?, ?> feature) {
         if (!type.isInstance(feature)) {
             throw new IllegalArgumentException("Feature " + feature.getClass().getName() + " does not belong to type " + type.identifier());
         }
-        Map<Location, Feature<?, ?>> registry = directRegistry.computeIfAbsent(type, ignored -> new ConcurrentHashMap<>());
+        Map<Location, Feature<?, ?>> registry = featureRegistry.computeIfAbsent(type, ignored -> new ConcurrentHashMap<>());
         Feature<?, ?> previous = registry.putIfAbsent(feature.location(), feature);
-        if (previous != null && previous != feature) {
-            throw new IllegalStateException("Direct feature " + feature.location() + " is already registered for type " + type.identifier());
-        }
+        return previous == null ? feature : previous;
     }
 
     @ApiStatus.Internal
-    public final @Nullable Feature<?, ?> getDirectFeature(@NotNull Feature.Type<?, ?> type, @NotNull Location location) {
-        Map<Location, Feature<?, ?>> registry = directRegistry.get(type);
+    public final @Nullable Feature<?, ?> getIndexedFeature(@NotNull Feature.Type<?, ?> type, @NotNull Location location) {
+        Map<Location, Feature<?, ?>> registry = featureRegistry.get(type);
         return registry == null ? null : registry.get(location);
     }
 
     @Override
     public @NotNull <T extends Feature<T, U>, U extends Unit<T>, F extends T> F registerFeature(@NotNull F feature, @NotNull Location location) {
-        feature.identify(this, registryHandler.identity(location));
         for (Feature.Type<?, ?> type : Feature.Type.values()) {
-            MinecraftFeatureType<?, ?> t = MinecraftFeatureType.of(type);
+            MinecraftFeature.Type<?, ?> t = MinecraftFeature.of(type);
             if (t.isInstance(feature)) {
+                feature.identify(this, t.identity(registryHandler, location));
                 Feature<?, ?> registered = t.register(this, feature);
-                if (t.registryType() == MinecraftFeatureType.RegistryType.DIRECT) {
+                if (t.registryType() == MinecraftFeature.RegistryType.DIRECT) {
                     this.pendingFeatureEvents.add(new FeatureRegisteredEvent(registered.location(), registered));
                 }
                 return feature;
@@ -281,7 +279,7 @@ public abstract class NexoMinecraft implements Nexo {
 
     @Override
     public final void sendPacket(@NotNull PacketReceiver receiver, @NotNull Packet<?, ?> packet) {
-        Packet<?, ?> registered = MinecraftPacket.lookup(packet.location());
+        Packet<?, ?> registered = getFeature(Feature.Type.packet(), packet.location());
         if (registered == null) {
             throw new IllegalArgumentException("Cannot send unregistered packet: " + packet.location());
         }
@@ -351,20 +349,20 @@ public abstract class NexoMinecraft implements Nexo {
 
     @Override
     public @NotNull BlockUnit unit(@NotNull BlockBase block) {
-        return stateToUnit(MinecraftFeatureType.BLOCK.convert(block).defaultBlockState());
+        return stateToUnit(MinecraftFeature.BLOCK.convert(block).defaultBlockState());
     }
 
     @Override
     public @NotNull FluidUnit unit(@NotNull FluidBase fluid) {
-        Fluid minecraft = MinecraftFluid.entry(fluid.location()) == null
-                ? MinecraftFeatureType.FLUID.convert(fluid)
+        Fluid minecraft = MinecraftFluid.entry(fluid) == null
+                ? MinecraftFeature.FLUID.convert(fluid)
                 : MinecraftFluid.craft(this, fluid);
         return stateToUnit(minecraft.defaultFluidState());
     }
 
     @Override
     public @NotNull ItemUnit unit(@NotNull ItemBase item) {
-        return stackToUnit(MinecraftFeatureType.ITEM.convert(item).getDefaultInstance());
+        return stackToUnit(MinecraftFeature.ITEM.convert(item).getDefaultInstance());
     }
 
     @Override
@@ -372,15 +370,17 @@ public abstract class NexoMinecraft implements Nexo {
         if (amount < 0) {
             throw new IllegalArgumentException("Item amount must not be negative");
         }
-        ItemStack stack = MinecraftFeatureType.ITEM.convert(item).getDefaultInstance();
+        ItemStack stack = MinecraftFeature.ITEM.convert(item).getDefaultInstance();
         stack.setCount(amount);
         return stackToUnit(stack);
     }
 
     @Override
     public @NotNull <D> ScreenUnit<D> unit(@NotNull ScreenBase<D> screen) {
-        MinecraftScreen.ScreenCrafter<?> crafter = MinecraftScreen.CRAFTER_MAP.get(screen.location());
-        return Utils.<MinecraftScreenUnit<D>>loadPlatformClass(this, MinecraftScreenUnit.class, this, screen, screen.role(), crafter);
+        if (screen instanceof MinecraftScreen minecraftScreen) {
+            return Utils.<MinecraftScreenUnit<D>>loadPlatformClass(this, MinecraftScreenUnit.class, this, screen, screen.role(), minecraftScreen.screen());
+        }
+        return Utils.<MinecraftScreenUnit<D>>loadPlatformClass(this, MinecraftScreenUnit.class, this, screen, screen.role(), MinecraftScreen.crafter(screen));
     }
 
     public @NotNull BlockUnit stateToUnit(@NotNull BlockState state) {
@@ -404,7 +404,7 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     public @NotNull BlockUnit blockToUnit(@Nullable Level level, @Nullable BlockPos pos, @NotNull BlockState state, @Nullable BlockEntity blockEntity, @Nullable Direction direction) {
-        BlockBase block = MinecraftFeatureType.BLOCK.convert(this, state.getBlock());
+        BlockBase block = MinecraftFeature.BLOCK.convert(this, state.getBlock());
         if (level == null && pos == null && blockEntity == null && direction == null) {
             UnitCacheMixed cache = (UnitCacheMixed) state;
             MinecraftBlockUnit cached = (MinecraftBlockUnit) cache.nexo$getUnit();
@@ -419,7 +419,7 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     public @NotNull FluidUnit fluidToUnit(@Nullable Level level, @Nullable BlockPos pos, @NotNull FluidState state) {
-        FluidBase fluid = MinecraftFeatureType.FLUID.convert(this, state.getType());
+        FluidBase fluid = MinecraftFeature.FLUID.convert(this, state.getType());
         if (level == null && pos == null) {
             UnitCacheMixed cache = (UnitCacheMixed) (Object) state;
             MinecraftFluidUnit cached = (MinecraftFluidUnit) cache.nexo$getUnit();
@@ -439,7 +439,7 @@ public abstract class NexoMinecraft implements Nexo {
         if (cached != null) {
             return cached;
         }
-        ItemBase item = MinecraftFeatureType.ITEM.convert(this, stack.getItem());
+        ItemBase item = MinecraftFeature.ITEM.convert(this, stack.getItem());
         MinecraftItemUnit unit = Utils.loadPlatformClass(this, MinecraftItemUnit.class, this, item, item.role(), stack);
         cache.nexo$setUnit(unit);
         return unit;
@@ -453,7 +453,7 @@ public abstract class NexoMinecraft implements Nexo {
         }
         ResourceKey<LevelStem> key = Registries.levelToLevelStem(level.dimension());
         Location location = NexoMinecraft.id(key.location());
-        WorldBase world = MinecraftFeatureType.WORLD.lookup(location);
+        WorldBase world = MinecraftFeature.WORLD.lookup(this, location);
         if (world == null) {
             throw new IllegalStateException("Couldn't find world from level");
         }
@@ -469,7 +469,7 @@ public abstract class NexoMinecraft implements Nexo {
             Class<MinecraftEntityUnit<E>> cachedClass = Nexo.type(MinecraftEntityUnit.class);
             return cachedClass.cast(cached);
         }
-        EntityBase feature = MinecraftFeatureType.ENTITY.convert(this, entity.getType());
+        EntityBase feature = MinecraftFeature.ENTITY.convert(this, entity.getType());
         MinecraftEntityUnit<?> unit = Utils.loadPlatformClass(this, MinecraftEntityUnit.class, this, feature, feature.role(), entity);
         cache.nexo$setUnit(unit);
         Class<MinecraftEntityUnit<E>> clazz = Nexo.type(MinecraftEntityUnit.class);
@@ -482,7 +482,7 @@ public abstract class NexoMinecraft implements Nexo {
         if (cached != null) {
             return cached;
         }
-        ItemCategoryBase feature = MinecraftFeatureType.ITEM_CATEGORY.convert(this, tab);
+        ItemCategoryBase feature = MinecraftFeature.ITEM_CATEGORY.convert(this, tab);
         MinecraftItemCategoryUnit unit = Utils.loadPlatformClass(this, MinecraftItemCategoryUnit.class, this, feature, feature.role(), tab);
         cache.nexo$setUnit(unit);
         return unit;

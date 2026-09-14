@@ -4,7 +4,7 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.unit.Stackable;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.unit.fluid.NeoForgeMinecraftFluidUnit;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
@@ -29,7 +29,7 @@ public class NeoForgeVaultFluidHandler implements IFluidHandler {
     public NeoForgeVaultFluidHandler(@NotNull NexoMinecraft nexo, @NotNull List<? extends Vault.Slotted<FluidUnit>> vaults) {
         this.nexo = nexo;
         this.vaults = List.copyOf(vaults);
-        FluidUnit water = nexo.unit(MinecraftFeatureType.FLUID.convert(nexo, Fluids.WATER));
+        FluidUnit water = nexo.unit(MinecraftFeature.FLUID.convert(nexo, Fluids.WATER));
         this.empty = water.decrement(water.amount(), water.divisor());
         this.offsets = new int[this.vaults.size() + 1];
         for (int index = 0; index < this.vaults.size(); index++) {
@@ -191,7 +191,7 @@ public class NeoForgeVaultFluidHandler implements IFluidHandler {
         if (value instanceof NeoForgeMinecraftFluidUnit unit && !unit.get().isEmpty()) {
             return unit.get().getFluid();
         }
-        return MinecraftFeatureType.FLUID.convert(value.feature());
+        return MinecraftFeature.FLUID.convert(value.feature());
     }
 
     private static long externalAmount(int divisor, long amount) {

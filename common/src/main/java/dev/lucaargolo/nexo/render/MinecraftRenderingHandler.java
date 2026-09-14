@@ -20,7 +20,7 @@ import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.util.Location;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
 import dev.lucaargolo.nexo.render.atlas.MinecraftAtlasHandler;
@@ -33,7 +33,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.UnbakedModel;
-import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -46,7 +45,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collection;
-import java.util.Objects;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -86,14 +84,14 @@ public abstract class MinecraftRenderingHandler {
                         this.collectModel(feature, modelId, () -> new NexoUnbakedModel<>(
                                 nexo,
                                 BlockState.class,
-                                MinecraftFeatureType.BLOCK.convert(block).defaultBlockState(),
+                                MinecraftFeature.BLOCK.convert(block).defaultBlockState(),
                                 nexo::stateToUnit,
                                 staticRenderer
                         ));
                     } else if (renderer != null) {
                         this.collectModel(feature, modelId, () -> NexoUnbakedModel.builtin(renderer));
                         this.registerBlockRenderer(block);
-                    } else if (MinecraftFluid.isFluidBlock(event.location())) {
+                    } else if (MinecraftFluid.entry(nexo, event.location()) != null) {
                         this.registerFluidBlock(block);
                     }
                 }
@@ -107,7 +105,7 @@ public abstract class MinecraftRenderingHandler {
                         this.collectModel(feature, modelId, () -> new NexoUnbakedModel<>(
                                 nexo,
                                 ItemStack.class,
-                                MinecraftFeatureType.ITEM.convert(item).getDefaultInstance(),
+                                MinecraftFeature.ITEM.convert(item).getDefaultInstance(),
                                 nexo::stackToUnit,
                                 staticRenderer
                         ));
@@ -127,7 +125,7 @@ public abstract class MinecraftRenderingHandler {
                 }
                 case ScreenBase<?> screen -> {
                     if (MinecraftScreen.isDynamicScreen(screen)) {
-                        this.registerMenuScreen(() -> menuType(event.location()));
+                        this.registerMenuScreen(() -> menuType(screen));
                     }
                     if (screen.resolved()) {
                         this.registerMaterials(nexo, MinecraftAtlasHandler.SCREEN_ATLAS, screen.materials().values());
@@ -216,14 +214,10 @@ public abstract class MinecraftRenderingHandler {
 
     protected abstract <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> void registerMenuScreen(@NotNull Supplier<T> type);
 
-    private static <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> @NotNull T menuType(@NotNull Location location) {
-        Holder<MenuType<?>> holder = MinecraftScreen.MENU_HOLDER_MAP.get(location);
-        if (holder == null) {
-            throw new IllegalStateException("No menu holder registered for dynamic screen " + location);
-        }
-        MenuType<?> menuType = Objects.requireNonNull(holder.value(), "Menu holder for dynamic screen " + location + " contains null");
+    private static <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> @NotNull T menuType(@NotNull ScreenBase<?> screen) {
+        MenuType<?> menuType = MinecraftScreen.menuHolder(screen).value();
         if (!(menuType instanceof MinecraftScreen.ExtendedMenuType<?>)) {
-            throw new IllegalStateException("Menu holder for dynamic screen " + location + " contains " + menuType.getClass().getName() + " without the ExtendedMenuType contract");
+            throw new IllegalStateException("Menu holder for dynamic screen " + screen.location() + " contains " + menuType.getClass().getName() + " without the ExtendedMenuType contract");
         }
         Class<T> type = Nexo.<T>type(MenuType.class);
         return type.cast(menuType);

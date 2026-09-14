@@ -6,7 +6,7 @@ import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.unit.Stackable;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.unit.fluid.FabricMinecraftFluidUnit;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
@@ -31,7 +31,7 @@ public class FabricFluidStorageVault implements Vault<FluidUnit> {
     public FabricFluidStorageVault(@NotNull NexoMinecraft nexo, @NotNull Storage<FluidVariant> storage) {
         this.nexo = nexo;
         this.storage = storage;
-        FluidUnit water = nexo.unit(MinecraftFeatureType.FLUID.convert(nexo, Fluids.WATER));
+        FluidUnit water = nexo.unit(MinecraftFeature.FLUID.convert(nexo, Fluids.WATER));
         this.empty = water.decrement(water.amount(), water.divisor());
     }
 
@@ -185,7 +185,7 @@ public class FabricFluidStorageVault implements Vault<FluidUnit> {
         if (value instanceof FabricMinecraftFluidUnit unit) {
             return unit.get();
         }
-        Fluid fluid = MinecraftFeatureType.FLUID.convert(value.feature());
+        Fluid fluid = MinecraftFeature.FLUID.convert(value.feature());
         return FluidVariant.of(fluid);
     }
 

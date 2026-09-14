@@ -10,7 +10,7 @@ import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.unit.FabricAttachmentData;
 import dev.lucaargolo.nexo.unit.FabricFluidStorageVault;
 import dev.lucaargolo.nexo.unit.FabricItemStorageVault;
@@ -50,10 +50,10 @@ public class FabricMinecraftBlockUnit extends MinecraftBlockUnit{
             return List.of();
         }
         List<@NotNull DataBase<?>> componentData = new ArrayList<>();
-        this.entity.collectComponents().forEach(component -> componentData.add(MinecraftFeatureType.DATA.convert(this.nexo, component.type())));
+        this.entity.collectComponents().forEach(component -> componentData.add(MinecraftFeature.DATA.convert(this.nexo, component.type())));
         CompoundTag tag = this.entity.saveWithFullMetadata(this.nexo.getRegistryHandler().access());
         this.entity.removeComponentsFromTag(tag);
-        return FabricAttachmentData.data(this.nexo, this.entity, componentData, tag, MinecraftFeatureType.DATA.convert(this.nexo, DataComponents.BLOCK_ENTITY_DATA));
+        return FabricAttachmentData.data(this.nexo, this.entity, componentData, tag, MinecraftFeature.DATA.convert(this.nexo, DataComponents.BLOCK_ENTITY_DATA));
     }
 
     @Override

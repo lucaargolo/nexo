@@ -4,7 +4,7 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
@@ -33,7 +33,7 @@ public final class NeoForgeMinecraftFluidUnit extends MinecraftFluidUnit impleme
     }
 
     public static @NotNull NeoForgeMinecraftFluidUnit fromStack(@NotNull NexoMinecraft nexo, @NotNull FluidStack stack) {
-        FluidBase feature = MinecraftFeatureType.FLUID.convert(nexo, stack.isEmpty() ? Fluids.WATER : stack.getFluid());
+        FluidBase feature = MinecraftFeature.FLUID.convert(nexo, stack.isEmpty() ? Fluids.WATER : stack.getFluid());
         return new NeoForgeMinecraftFluidUnit(nexo, feature, feature.role(), null, null, stack);
     }
 

@@ -5,7 +5,7 @@ import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.unit.NeoForgeAttachmentData;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -29,7 +29,7 @@ public class NeoForgeMinecraftWorldUnit extends MinecraftWorldUnit {
         if (attachments != null) {
             tag.put(AttachmentHolder.ATTACHMENTS_NBT_KEY, attachments);
         }
-        return NeoForgeAttachmentData.data(this.nexo, this.level, List.of(), tag, MinecraftFeatureType.DATA.convert(this.nexo, DataComponents.CUSTOM_DATA));
+        return NeoForgeAttachmentData.data(this.nexo, this.level, List.of(), tag, MinecraftFeature.DATA.convert(this.nexo, DataComponents.CUSTOM_DATA));
     }
 
     @Override

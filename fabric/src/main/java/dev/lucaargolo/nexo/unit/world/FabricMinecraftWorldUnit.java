@@ -5,7 +5,7 @@ import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.unit.FabricAttachmentData;
 import net.fabricmc.fabric.impl.attachment.AttachmentTargetImpl;
 import net.minecraft.core.component.DataComponents;
@@ -28,7 +28,7 @@ public class FabricMinecraftWorldUnit extends MinecraftWorldUnit {
         AttachmentTargetImpl target = (AttachmentTargetImpl) this.level;
         CompoundTag tag = new CompoundTag();
         target.fabric_writeAttachmentsToNbt(tag, this.level.registryAccess());
-        return FabricAttachmentData.data(this.nexo, this.level, List.of(), tag, MinecraftFeatureType.DATA.convert(this.nexo, DataComponents.CUSTOM_DATA));
+        return FabricAttachmentData.data(this.nexo, this.level, List.of(), tag, MinecraftFeature.DATA.convert(this.nexo, DataComponents.CUSTOM_DATA));
     }
 
     @Override

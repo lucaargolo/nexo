@@ -10,7 +10,7 @@ import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.unit.NeoForgeAttachmentData;
 import dev.lucaargolo.nexo.unit.NeoForgeFluidHandlerVault;
 import dev.lucaargolo.nexo.unit.NeoForgeItemHandlerVault;
@@ -35,7 +35,7 @@ public class NeoForgeMinecraftEntityUnit<E extends Entity> extends MinecraftEnti
     @Override
     public @NotNull List<@NotNull DataBase<?>> data() {
         CompoundTag tag = this.entity.saveWithoutId(new CompoundTag());
-        return NeoForgeAttachmentData.data(this.nexo, this.entity, List.of(), tag, MinecraftFeatureType.DATA.convert(this.nexo, DataComponents.ENTITY_DATA));
+        return NeoForgeAttachmentData.data(this.nexo, this.entity, List.of(), tag, MinecraftFeature.DATA.convert(this.nexo, DataComponents.ENTITY_DATA));
     }
 
     @Override

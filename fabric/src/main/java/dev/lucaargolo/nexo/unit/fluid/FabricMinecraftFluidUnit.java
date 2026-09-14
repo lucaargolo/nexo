@@ -4,7 +4,7 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
@@ -41,7 +41,7 @@ public final class FabricMinecraftFluidUnit extends MinecraftFluidUnit implement
     }
 
     public static @NotNull FabricMinecraftFluidUnit fromVariant(@NotNull NexoMinecraft nexo, @NotNull FluidVariant variant, long amount) {
-        FluidBase feature = MinecraftFeatureType.FLUID.convert(nexo, variant.isBlank() ? Fluids.WATER : variant.getFluid());
+        FluidBase feature = MinecraftFeature.FLUID.convert(nexo, variant.isBlank() ? Fluids.WATER : variant.getFluid());
         return new FabricMinecraftFluidUnit(nexo, feature, feature.role(), null, null, variant, amount);
     }
 

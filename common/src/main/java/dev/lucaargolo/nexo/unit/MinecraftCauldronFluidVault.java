@@ -6,7 +6,7 @@ import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.unit.Stackable;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -33,7 +33,7 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
         this.nexo = nexo;
         this.level = level;
         this.position = position;
-        FluidUnit water = nexo.unit(MinecraftFeatureType.FLUID.convert(nexo, Fluids.WATER));
+        FluidUnit water = nexo.unit(MinecraftFeature.FLUID.convert(nexo, Fluids.WATER));
         this.empty = water.decrement(water.amount(), water.divisor());
     }
 
@@ -116,7 +116,7 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
             }
             return this.empty();
         }
-        FluidUnit full = this.nexo.unit(MinecraftFeatureType.FLUID.convert(this.nexo, fluid));
+        FluidUnit full = this.nexo.unit(MinecraftFeature.FLUID.convert(this.nexo, fluid));
         int level = this.currentLevel(fluid);
         long numerator = (long) level * full.amount();
         if (numerator % full.divisor() != 0) {
@@ -268,7 +268,7 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
     }
 
     private @NotNull Fluid fluid(@NotNull FluidUnit value) {
-        Fluid fluid = MinecraftFeatureType.FLUID.convert(value.feature());
+        Fluid fluid = MinecraftFeature.FLUID.convert(value.feature());
         if (!fluid.isSame(Fluids.WATER) && !fluid.isSame(Fluids.LAVA)) {
             throw new IllegalArgumentException("Cauldron does not support fluid " + value.feature().location());
         }
@@ -308,7 +308,7 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
         }
         if (block == Blocks.WATER_CAULDRON) {
             int levelAmount = level.getBlockState(position).getValue(LayeredCauldronBlock.LEVEL);
-            FluidUnit full = nexo.unit(MinecraftFeatureType.FLUID.convert(nexo, Fluids.WATER));
+            FluidUnit full = nexo.unit(MinecraftFeature.FLUID.convert(nexo, Fluids.WATER));
             if ((long) levelAmount * full.amount() % full.divisor() != 0) {
                 return null;
             }

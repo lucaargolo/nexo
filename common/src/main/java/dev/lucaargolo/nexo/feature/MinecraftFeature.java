@@ -1,0 +1,446 @@
+package dev.lucaargolo.nexo.feature;
+
+import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.MinecraftRegistryHandler;
+import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.feature.Feature;
+import dev.lucaargolo.nexo.api.feature.block.BlockBase;
+import dev.lucaargolo.nexo.api.feature.data.DataBase;
+import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
+import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
+import dev.lucaargolo.nexo.api.feature.item.ItemBase;
+import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
+import dev.lucaargolo.nexo.api.feature.packet.Packet;
+import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
+import dev.lucaargolo.nexo.api.feature.world.BiomeBase;
+import dev.lucaargolo.nexo.api.feature.world.WorldBase;
+import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.feature.block.MinecraftBlock;
+import dev.lucaargolo.nexo.feature.data.MinecraftData;
+import dev.lucaargolo.nexo.feature.entity.MinecraftEntity;
+import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
+import dev.lucaargolo.nexo.feature.item.MinecraftItem;
+import dev.lucaargolo.nexo.feature.item.MinecraftItemCategory;
+import dev.lucaargolo.nexo.feature.packet.MinecraftPacket;
+import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
+import dev.lucaargolo.nexo.feature.world.MinecraftBiome;
+import dev.lucaargolo.nexo.feature.world.MinecraftWorld;
+import dev.lucaargolo.nexo.role.MinecraftRoleType;
+import dev.lucaargolo.nexo.util.Utils;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.dimension.DimensionType;
+import net.minecraft.world.level.dimension.LevelStem;
+import net.minecraft.world.level.material.Fluid;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Map;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+import java.util.function.Supplier;
+
+public final class MinecraftFeature {
+
+    public enum RegistryType {
+        BUILTIN,
+        CUSTOM,
+        DIRECT
+    }
+
+    public static final Type<DataBase<?>, DataComponentType<?>> DATA = MinecraftFeature.base(
+            Nexo.type(DataComponentType.class),
+            Feature.Type.data(),
+            Registries.DATA_COMPONENT_TYPE,
+            MinecraftData.Identity::new,
+            MinecraftData::register,
+            MinecraftData::index,
+            Map.of(DataComponentType.class, CraftStrategy.<DataBase<?>, DataComponentType<?>>direct(Nexo.type(DataComponentType.class), MinecraftData::craft))
+    );
+
+    public static final Type<Packet<?, ?>, Packet<?, ?>> PACKET = MinecraftFeature.custom(
+            Nexo.type(Packet.class),
+            Feature.Type.packet(),
+            MinecraftPacket.REGISTRY,
+            Identity::new,
+            MinecraftPacket::register,
+            MinecraftPacket::index,
+            Map.of(Packet.class, CraftStrategy.direct(Nexo.type(Packet.class), MinecraftPacket::craft))
+    );
+
+    public static final Type<BlockBase, Block> BLOCK = MinecraftFeature.base(
+            Block.class,
+            Feature.Type.BLOCK,
+            Registries.BLOCK,
+            MinecraftBlock.Identity::new,
+            MinecraftBlock::register,
+            MinecraftBlock::index,
+            Map.of(Block.class, CraftStrategy.extensible(Block.class, Block.class, BlockBehaviour.Properties.class, MinecraftBlock::craft))
+    );
+
+    public static final Type<FluidBase, Fluid> FLUID = MinecraftFeature.base(
+            Fluid.class,
+            Feature.Type.FLUID,
+            Registries.FLUID,
+            MinecraftFluid.Identity::new,
+            MinecraftFluid::register,
+            MinecraftFluid::index,
+            Map.of(Fluid.class, CraftStrategy.direct(Fluid.class, MinecraftFluid::craft))
+    );
+
+    public static final Type<ItemBase, Item> ITEM = MinecraftFeature.base(
+            Item.class,
+            Feature.Type.ITEM,
+            Registries.ITEM,
+            Identity::new,
+            MinecraftItem::register,
+            MinecraftItem::index,
+            Map.of(Item.class, CraftStrategy.extensible(Item.class, Item.class, Item.Properties.class, MinecraftItem::craft))
+    );
+
+    public static final Type<ItemCategoryBase, CreativeModeTab> ITEM_CATEGORY = MinecraftFeature.base(
+            CreativeModeTab.class,
+            Feature.Type.ITEM_CATEGORY,
+            Registries.CREATIVE_MODE_TAB,
+            MinecraftItemCategory.Identity::new,
+            MinecraftItemCategory::register,
+            MinecraftItemCategory::index,
+            Map.of(CreativeModeTab.class, CraftStrategy.direct(CreativeModeTab.class, MinecraftItemCategory::craft))
+    );
+
+    public static final Type<EntityBase, EntityType<?>> ENTITY = MinecraftFeature.base(
+            Nexo.type(EntityType.class),
+            Feature.Type.ENTITY,
+            Registries.ENTITY_TYPE,
+            Identity::new,
+            MinecraftEntity::register,
+            MinecraftEntity::index,
+            Map.of(EntityType.class, CraftStrategy.extensible(Nexo.type(EntityType.class), Entity.class, MinecraftEntity.Parameters.class, MinecraftEntity::craft))
+    );
+
+    public static final Type<WorldBase, LevelStem> WORLD = MinecraftFeature.base(
+            LevelStem.class,
+            Feature.Type.WORLD,
+            Registries.LEVEL_STEM,
+            Identity::new,
+            MinecraftWorld::register,
+            MinecraftWorld::index,
+            Map.of(DimensionType.class, CraftStrategy.direct(DimensionType.class, MinecraftWorld::craftType), LevelStem.class, CraftStrategy.direct(LevelStem.class, MinecraftWorld::craftStem))
+    );
+
+    public static final Type<BiomeBase, Biome> BIOME = MinecraftFeature.base(
+            Biome.class,
+            Feature.Type.BIOME,
+            Registries.BIOME,
+            Identity::new,
+            MinecraftBiome::register,
+            MinecraftBiome::index,
+            Map.of(Biome.class, CraftStrategy.direct(Biome.class, MinecraftBiome::craft))
+    );
+
+    public static final Type<ScreenBase<?>, MinecraftScreen.ScreenCrafter<?>> SCREEN = MinecraftFeature.direct(
+            Nexo.type(MinecraftScreen.ScreenCrafter.class),
+            Feature.Type.SCREEN,
+            MinecraftScreen.Identity::new,
+            MinecraftScreen::register,
+            Map.of(MinecraftScreen.ScreenCrafter.class, CraftStrategy.extensible(Nexo.type(MinecraftScreen.ScreenCrafter.class), Screen.class, Nexo.<MinecraftScreen.ScreenParameters<?>>type(MinecraftScreen.ScreenParameters.class), MinecraftScreen::craftScreen),
+                    MinecraftScreen.MenuCrafter.class, CraftStrategy.extensible(Nexo.type(MinecraftScreen.MenuCrafter.class), MinecraftScreen.ExtendedMenu.class, Nexo.<MinecraftScreen.MenuParameters<?>>type(MinecraftScreen.MenuParameters.class), MinecraftScreen::craftMenu))
+    );
+
+    private MinecraftFeature() {
+    }
+
+    private static <T extends Feature<?, ?>, M> Type<T, M> base(
+            @NotNull Class<M> minecraftType,
+            @NotNull Feature.Type<T, ?> type,
+            @NotNull ResourceKey<Registry<M>> registry,
+            @NotNull BiFunction<MinecraftRegistryHandler, Location, ? extends Identity<M>> identityFactory,
+            @NotNull BiFunction<NexoMinecraft, T, T> registrar,
+            @NotNull BiFunction<NexoMinecraft, Holder<M>, T> holderIndex,
+            @NotNull Map<Class<?>, CraftStrategy<T>> crafters
+    ) {
+        return new Type<>(minecraftType, type, registry, RegistryType.BUILTIN, identityFactory, registrar, holderIndex, crafters);
+    }
+
+    private static <T extends Feature<?, ?>, M> Type<T, M> custom(
+            @NotNull Class<M> minecraftType,
+            @NotNull Feature.Type<T, ?> type,
+            @NotNull ResourceKey<Registry<M>> registry,
+            @NotNull BiFunction<MinecraftRegistryHandler, Location, ? extends Identity<M>> identityFactory,
+            @NotNull BiFunction<NexoMinecraft, T, T> registrar,
+            @NotNull BiFunction<NexoMinecraft, Holder<M>, T> holderIndex,
+            @NotNull Map<Class<?>, CraftStrategy<T>> crafters
+    ) {
+        return new Type<>(minecraftType, type, registry, RegistryType.CUSTOM, identityFactory, registrar, holderIndex, crafters);
+    }
+
+    private static <T extends Feature<?, ?>, M> Type<T, M> direct(
+            @NotNull Class<M> minecraftType,
+            @NotNull Feature.Type<T, ?> type,
+            @NotNull BiFunction<MinecraftRegistryHandler, Location, ? extends Identity<M>> identityFactory,
+            @NotNull BiFunction<NexoMinecraft, T, T> registrar,
+            @NotNull Map<Class<?>, CraftStrategy<T>> crafters
+    ) {
+        return new Type<>(minecraftType, type, null, RegistryType.DIRECT, identityFactory, registrar, null, crafters);
+    }
+
+    public static <T extends Feature<?, ?>> @NotNull Type<T, ?> of(Feature.Type<T, ?> type) {
+        Class<Type<T, ?>> clazz = Nexo.type(Type.class);
+        if (DATA.type.equals(type)) return clazz.cast(DATA);
+        if (PACKET.type.equals(type)) return clazz.cast(PACKET);
+        if (BLOCK.type.equals(type)) return clazz.cast(BLOCK);
+        if (FLUID.type.equals(type)) return clazz.cast(FLUID);
+        if (ITEM.type.equals(type)) return clazz.cast(ITEM);
+        if (ITEM_CATEGORY.type.equals(type)) return clazz.cast(ITEM_CATEGORY);
+        if (ENTITY.type.equals(type)) return clazz.cast(ENTITY);
+        if (WORLD.type.equals(type)) return clazz.cast(WORLD);
+        if (BIOME.type.equals(type)) return clazz.cast(BIOME);
+        if (SCREEN.type.equals(type)) return clazz.cast(SCREEN);
+        throw new UnsupportedOperationException("Unsupported feature type: " + type);
+    }
+
+    public static final class Type<T extends Feature<?, ?>, M> {
+
+        private final @NotNull Class<M> minecraftType;
+        private final @NotNull Feature.Type<T, ?> type;
+
+        private final @Nullable ResourceKey<Registry<M>> registry;
+        private final @NotNull RegistryType registryType;
+
+        private final @NotNull BiFunction<MinecraftRegistryHandler, Location, ? extends Identity<M>> identityFactory;
+        private final @NotNull BiFunction<NexoMinecraft, T, T> registrar;
+        private final @Nullable BiFunction<NexoMinecraft, Holder<M>, T> index;
+
+        private final @NotNull Map<Class<?>, CraftStrategy<T>> crafters;
+
+        private Type(
+                @NotNull Class<M> minecraftType,
+                @NotNull Feature.Type<T, ?> type,
+                @Nullable ResourceKey<Registry<M>> registry,
+                @NotNull RegistryType registryType,
+                @NotNull BiFunction<MinecraftRegistryHandler, Location, ? extends Identity<M>> identityFactory,
+                @NotNull BiFunction<NexoMinecraft, T, T> registrar,
+                @Nullable BiFunction<NexoMinecraft, Holder<M>, T> index,
+                @NotNull Map<Class<?>, CraftStrategy<T>> crafters
+        ) {
+            this.minecraftType = minecraftType;
+            this.type = type;
+            this.registry = registry;
+            this.registryType = registryType;
+            this.identityFactory = identityFactory;
+            this.registrar = registrar;
+            this.index = index;
+            this.crafters = crafters;
+        }
+
+        public boolean isInstance(Feature<?, ?> feature) {
+            return this.type.isInstance(feature);
+        }
+
+        public @Nullable ResourceKey<Registry<M>> registry() {
+            return registry;
+        }
+
+        public Class<M> minecraftType() {
+            return minecraftType;
+        }
+
+        public @NotNull RegistryType registryType() {
+            return registryType;
+        }
+
+        public @NotNull Feature.Identity<?> identity(@NotNull MinecraftRegistryHandler handler, @NotNull Location location) {
+            return this.identityFactory.apply(handler, location);
+        }
+
+        public @NotNull T register(NexoMinecraft nexo, Feature<?, ?> feature) {
+            T typed = type.cast(feature);
+            Feature<?, ?> previous = nexo.indexFeature(type, typed);
+            if (previous != typed) {
+                throw new IllegalStateException("Feature " + feature.location() + " is already registered for type " + type.identifier());
+            }
+            return registrar.apply(nexo, typed);
+        }
+
+        public @NotNull T index(NexoMinecraft nexo, Holder<M> holder) {
+            if (index == null) {
+                throw new UnsupportedOperationException("Direct feature types do not support indexing");
+            }
+            Location location = NexoMinecraft.id(holder);
+            T feature = lookup(nexo, location);
+            if (feature == null) {
+                feature = type.cast(nexo.indexFeature(type, index.apply(nexo, holder)));
+            }
+            bind(feature, holder);
+            return feature;
+        }
+
+        public void bind(@NotNull T feature, @NotNull Holder<M> holder) {
+            identity(feature).bind(holder);
+        }
+
+        public @Nullable T lookup(NexoMinecraft nexo, Location location) {
+            Feature<?, ?> feature = nexo.getIndexedFeature(type, location);
+            return feature == null ? null : type.cast(feature);
+        }
+
+        public @NotNull M convert(T feature) {
+            return identity(feature).value();
+        }
+
+        public @NotNull Holder<M> holder(T feature) {
+            return identity(feature).holder();
+        }
+
+        public @NotNull T convert(NexoMinecraft nexo, M feature) {
+            if (this.registry == null) {
+                throw new IllegalStateException("Feature type has no registry");
+            }
+            Registry<M> registry = nexo.getRegistryHandler().access().registryOrThrow(this.registry);
+            net.minecraft.resources.ResourceLocation location = registry.getKey(feature);
+            if (location == null) {
+                throw new IllegalArgumentException("Minecraft value is not registered in " + this.registry.location());
+            }
+            T converted = lookup(nexo, NexoMinecraft.id(location));
+            if (converted == null) {
+                throw new IllegalStateException("Minecraft feature " + location + " has not been indexed");
+            }
+            return converted;
+        }
+
+        private @NotNull Identity<M> identity(@NotNull T feature) {
+            Feature.Identity<?> identity = feature.identity();
+            if (!(identity instanceof Identity<?> minecraftIdentity) || !feature.nexo().validate(minecraftIdentity.authority())) {
+                throw new IllegalStateException("Feature " + feature.location() + " does not have a Minecraft identity");
+            }
+            Class<Identity<M>> identityType = Nexo.type(Identity.class);
+            return identityType.cast(minecraftIdentity);
+        }
+
+        public @NotNull Supplier<M> craft(NexoMinecraft nexo, T feature) {
+            return craft(nexo, minecraftType, feature);
+        }
+
+        public @NotNull <MM> Supplier<MM> craft(NexoMinecraft nexo, Class<MM> minecraftType, T feature) {
+            return () -> {
+                CraftStrategy<T> strategy = this.crafters.get(minecraftType);
+                if (strategy == null) {
+                    throw new UnsupportedOperationException("Unsupported feature crafter: " + minecraftType.getName());
+                }
+                return minecraftType.cast(strategy.craft(nexo, feature));
+            };
+        }
+
+    }
+
+    public static class Identity<M> implements Feature.Identity<MinecraftRegistryHandler> {
+
+        private final @NotNull MinecraftRegistryHandler authority;
+        private final @NotNull Location location;
+        private volatile @Nullable Holder<M> holder;
+
+        public Identity(@NotNull MinecraftRegistryHandler authority, @NotNull Location location) {
+            this.authority = authority;
+            this.location = location;
+        }
+
+        public Identity(@NotNull MinecraftRegistryHandler authority, @NotNull Holder<M> holder) {
+            this(authority, NexoMinecraft.id(holder));
+            this.holder = holder;
+        }
+
+        @Override
+        public final @NotNull Nexo nexo() {
+            return this.authority.nexo();
+        }
+
+        @Override
+        public final @NotNull MinecraftRegistryHandler authority() {
+            return this.authority;
+        }
+
+        @Override
+        public final @NotNull Location location() {
+            return this.location;
+        }
+
+        public final void bind(@NotNull Holder<M> holder) {
+            Location holderLocation = NexoMinecraft.id(holder);
+            if (!this.location.equals(holderLocation)) {
+                throw new IllegalArgumentException("Cannot bind holder " + holderLocation + " to feature " + this.location);
+            }
+            this.holder = holder;
+        }
+
+        public final @NotNull Holder<M> holder() {
+            Holder<M> holder = this.holder;
+            if (holder == null) {
+                throw new IllegalStateException("Feature " + this.location + " has no Minecraft holder");
+            }
+            return holder;
+        }
+
+        public final @NotNull M value() {
+            return this.holder().value();
+        }
+
+    }
+
+    private interface CraftStrategy<T extends Feature<?, ?>> {
+        @NotNull Object craft(@NotNull NexoMinecraft nexo, @NotNull T feature);
+
+        private static <T extends Feature<?, ?>, M> CraftStrategy<T> direct(Class<M> minecraftType, DirectCrafter<T, M> crafter) {
+            return new DirectStrategy<>(minecraftType, crafter);
+        }
+
+        private static <T extends Feature<?, ?>, M, E, P> CraftStrategy<T> extensible(Class<M> minecraftType, Class<E> extensionType, Class<P> parameterType, ExtensibleCrafter<T, M, E, P> crafter) {
+            if (!Utils.isExtendable(extensionType)) {
+                throw new IllegalArgumentException(extensionType.getName() + " is not extendable");
+            }
+            return new ExtensibleStrategy<>(minecraftType, extensionType, parameterType, crafter);
+        }
+
+    }
+
+    private record DirectStrategy<T extends Feature<?, ?>, M>(Class<M> minecraftType, DirectCrafter<T, M> crafter) implements CraftStrategy<T> {
+        @Override
+        public @NotNull M craft(@NotNull NexoMinecraft nexo, @NotNull T feature) {
+            return crafter.craft(nexo, feature);
+        }
+    }
+
+    private record ExtensibleStrategy<T extends Feature<?, ?>, M, E, P>(Class<M> minecraftType, Class<E> extensionType, Class<P> parameterType, ExtensibleCrafter<T, M, E, P> crafter) implements CraftStrategy<T> {
+        @Override
+        public @NotNull M craft(@NotNull NexoMinecraft nexo, @NotNull T feature) {
+            MinecraftRoleType.Info<E, P> info = MinecraftRoleType.craft(nexo, feature, extensionType);
+            if (info == null) {
+                info = new MinecraftRoleType.Info<>(Utils.extend(nexo, extensionType), null);
+            }
+            Utils.Extender<E> extender = info.extender();
+            return crafter.craft(nexo, extender, info.factory(), feature);
+        }
+    }
+
+    @FunctionalInterface
+    private interface DirectCrafter<T extends Feature<?, ?>, M> {
+        @NotNull M craft(@NotNull NexoMinecraft nexo, @NotNull T feature);
+    }
+
+    @FunctionalInterface
+    private interface ExtensibleCrafter<T extends Feature<?, ?>, M, E, P> {
+        @NotNull M craft(@NotNull NexoMinecraft nexo, @NotNull Utils.Extender<E> extender, @Nullable Function<P, E> factory, @NotNull T feature);
+    }
+
+
+}

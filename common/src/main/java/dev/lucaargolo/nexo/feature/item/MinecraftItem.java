@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.feature.item;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Ticker;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
@@ -8,11 +9,11 @@ import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.render.Graphics3D;
 import dev.lucaargolo.nexo.api.render.StaticRenderer;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
-import dev.lucaargolo.nexo.api.util.Location;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
+
 import dev.lucaargolo.nexo.feature.data.MinecraftData;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
-import dev.lucaargolo.nexo.util.Bijection;
 import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
@@ -30,30 +31,12 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.List;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
 public class MinecraftItem extends ItemBase {
 
-    private static final ConcurrentHashMap<Location, ItemBase> FEATURE_MAP = new ConcurrentHashMap<>();
-    private static final ConcurrentHashMap<Location, Holder<Item>> HOLDER_MAP = new ConcurrentHashMap<>();
-
-    public static Bijection<ItemBase, Holder<Item>> CONVERT = new Bijection<>() {
-        @Override
-        public Holder<Item> forward(ItemBase feature) {
-            return HOLDER_MAP.get(feature.location());
-        }
-
-        @Override
-        public ItemBase backward(Holder<Item> holder) {
-            return FEATURE_MAP.get(NexoMinecraft.id(holder));
-        }
-    };
-
     private final @NotNull NexoMinecraft nexo;
-    private final @NotNull Holder<Item> holder;
 
     private boolean computedCategory;
     private @Nullable ItemCategoryBase category;
@@ -62,9 +45,8 @@ public class MinecraftItem extends ItemBase {
 
     private MinecraftItem(@NotNull NexoMinecraft nexo, @NotNull Holder<Item> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.ITEM, holder));
-        this.identify(nexo, nexo.getRegistryHandler().identity(holder));
+        this.identify(nexo, new MinecraftFeature.Identity<>(nexo.getRegistryHandler(), holder));
         this.nexo = nexo;
-        this.holder = holder;
         Item item = holder.value();
         List<@NotNull DataBase<?>> initialData = new ArrayList<>();
         for (TypedDataComponent<?> component : item.components()) {
@@ -85,11 +67,11 @@ public class MinecraftItem extends ItemBase {
     public @Nullable ItemCategoryBase category() {
         if (!this.computedCategory) {
             this.computedCategory = true;
-            Item item = MinecraftFeatureType.ITEM.convert(this);
+            Item item = identity(this).value();
             for (CreativeModeTab tab : BuiltInRegistries.CREATIVE_MODE_TAB) {
                 for (ItemStack stack : tab.getDisplayItems()) {
                     if (stack.getItem() == item) {
-                        this.category = MinecraftFeatureType.ITEM_CATEGORY.convert(this.nexo, tab);
+                        this.category = MinecraftFeature.ITEM_CATEGORY.convert(this.nexo, tab);
                         return this.category;
                     }
                 }
@@ -109,7 +91,7 @@ public class MinecraftItem extends ItemBase {
 
     @Override
     public @NotNull List<@NotNull Tag> tags() {
-        return this.holder.tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
+        return identity(this).holder().tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
     }
 
     @Override
@@ -118,29 +100,19 @@ public class MinecraftItem extends ItemBase {
         return null;
     }
 
-    public static @Nullable ItemBase lookup(@NotNull Location location) {
-        return FEATURE_MAP.get(location);
-    }
-
     public static ItemBase register(NexoMinecraft nexo, ItemBase item) {
-        ItemBase registered = FEATURE_MAP.get(item.location());
-        if (registered != null) {
-            return registered;
-        }
         ResourceLocation id = NexoMinecraft.rl(item.location());
-        FEATURE_MAP.put(item.location(), item);
         if (item.category() != null) {
-            MinecraftItemCategory.ITEM_MAP.computeIfAbsent(item.category(), c -> new LinkedList<>()).add(item);
+            MinecraftItemCategory.add(item.category(), item);
         }
-        Holder<Item> itemHolder = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.ITEM, id, MinecraftFeatureType.ITEM.craft(nexo, item));
-        nexo.getRegistryHandler().registerVaults(MinecraftFeatureType.ITEM, item, itemHolder::value);
+        Holder<Item> itemHolder = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.ITEM, id, MinecraftFeature.ITEM.craft(nexo, item));
+        identity(item).bind(itemHolder);
+        nexo.getRegistryHandler().registerVaults(MinecraftFeature.ITEM, item, itemHolder::value);
         return item;
     }
 
     public static ItemBase index(NexoMinecraft nexo, Holder<Item> holder) {
-        Location location = NexoMinecraft.id(holder);
-        HOLDER_MAP.put(location, holder);
-        return FEATURE_MAP.computeIfAbsent(location, l -> new MinecraftItem(nexo, holder));
+        return new MinecraftItem(nexo, holder);
     }
 
     public static <M extends Item> Item craft(NexoMinecraft nexo, @NotNull Utils.Extender<M> extender, @Nullable Function<Item.Properties, M> factory, ItemBase item) {
@@ -167,8 +139,16 @@ public class MinecraftItem extends ItemBase {
         if (data instanceof MinecraftData<?>) {
             return properties;
         }
-        Holder<DataComponentType<D>> holder = MinecraftData.holder(data);
-        return properties.component(holder.value(), data.initial());
+        Class<DataComponentType<D>> type = Nexo.type(DataComponentType.class);
+        return properties.component(type.cast(MinecraftFeature.DATA.convert(data)), data.initial());
+    }
+
+    private static @NotNull MinecraftFeature.Identity<Item> identity(@NotNull ItemBase item) {
+        if (!(item.identity() instanceof MinecraftFeature.Identity<?> identity)) {
+            throw new IllegalStateException("Item " + item.location() + " does not have a Minecraft item identity");
+        }
+        Class<MinecraftFeature.Identity<Item>> identityType = Nexo.type(MinecraftFeature.Identity.class);
+        return identityType.cast(identity);
     }
 
 }

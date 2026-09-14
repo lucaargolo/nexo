@@ -10,8 +10,7 @@ import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.unit.Unit;
-import dev.lucaargolo.nexo.api.util.Location;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
 import net.minecraft.core.Holder;
@@ -50,11 +49,12 @@ public abstract class MinecraftRegistryHandler {
     }
 
     public void init() {
-        for (MinecraftFeatureType<?, ?> type : MinecraftFeatureType.all()) {
-            if (type.registryType() == MinecraftFeatureType.RegistryType.CUSTOM) {
+        for (Feature.Type<?, ?> featureType : Feature.Type.values()) {
+            MinecraftFeature.Type<?, ?> type = MinecraftFeature.of(featureType);
+            if (type.registryType() == MinecraftFeature.RegistryType.CUSTOM) {
                 this.initializeCustomRegistry(type);
             }
-            if (type.registryType() != MinecraftFeatureType.RegistryType.DIRECT) {
+            if (type.registryType() != MinecraftFeature.RegistryType.DIRECT) {
                 this.addBuiltinRegistryListener(type);
             }
         }
@@ -115,7 +115,7 @@ public abstract class MinecraftRegistryHandler {
         });
     }
 
-    private <M> void initializeCustomRegistry(@NotNull MinecraftFeatureType<?, M> type) {
+    private <M> void initializeCustomRegistry(@NotNull MinecraftFeature.Type<?, M> type) {
         ResourceKey<Registry<M>> registryKey = type.registry();
         if (registryKey == null) {
             throw new IllegalStateException("Custom feature type " + type + " has no registry");
@@ -125,7 +125,7 @@ public abstract class MinecraftRegistryHandler {
 
     protected abstract <T> @NotNull Registry<T> createRegistry(@NotNull ResourceKey<Registry<T>> registryKey);
 
-    protected abstract <M> void addBuiltinRegistryListener(@NotNull MinecraftFeatureType<?, M> type);
+    protected abstract <M> void addBuiltinRegistryListener(@NotNull MinecraftFeature.Type<?, M> type);
 
     public abstract <D> void registerDataAttachment(@NotNull DataBase<D> data);
 
@@ -137,7 +137,7 @@ public abstract class MinecraftRegistryHandler {
 
     public abstract @NotNull MinecraftFluid.ExtendedFluid craftFluid(@NotNull MinecraftFluid.Entry entry, boolean source);
 
-    public abstract <T extends Feature<T, U> & VaultFactory<U>, U extends Unit<T> & VaultProvider, M> void registerVaults(@NotNull MinecraftFeatureType<T, M> type, @NotNull T feature, @NotNull Supplier<M> minecraft);
+    public abstract <T extends Feature<T, U> & VaultFactory<U>, U extends Unit<T> & VaultProvider, M> void registerVaults(@NotNull MinecraftFeature.Type<T, M> type, @NotNull T feature, @NotNull Supplier<M> minecraft);
 
     protected final <U extends Unit<?>> @NotNull List<Vault.Slotted<U>> createVaults(@NotNull Unit<?> unit, @NotNull Map<String, ? extends Function<?, ? extends Vault.Slotted<U>>> vaultFactories) {
         List<String> names = new ArrayList<>(vaultFactories.keySet());
@@ -164,39 +164,6 @@ public abstract class MinecraftRegistryHandler {
             return currentServer.registryAccess();
         }
         return RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
-    }
-
-    public final Feature.Identity<MinecraftRegistryHandler> identity(@NotNull Holder<?> holder) {
-        return new Identity(NexoMinecraft.id(holder));
-    }
-
-    public final Feature.Identity<MinecraftRegistryHandler> identity(@NotNull Location location) {
-        return new Identity(location);
-    }
-
-    public class Identity implements Feature.Identity<MinecraftRegistryHandler> {
-
-        private final Location location;
-
-        public Identity(Location location) {
-            this.location = location;
-        }
-
-        @Override
-        public @NotNull Nexo nexo() {
-            return MinecraftRegistryHandler.this.nexo;
-        }
-
-        @Override
-        public @NotNull MinecraftRegistryHandler authority() {
-            return MinecraftRegistryHandler.this;
-        }
-
-        @Override
-        public @NotNull Location location() {
-            return this.location;
-        }
-
     }
 
 }

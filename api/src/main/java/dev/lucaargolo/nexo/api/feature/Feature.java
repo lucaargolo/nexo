@@ -66,17 +66,18 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
     public abstract @NotNull Type<T, U> type();
 
     public final @NotNull Nexo nexo() {
-        if(identity == null) {
-            throw new IllegalStateException("Feature has not been registered");
-        }
-        return identity.nexo();
+        return identity().nexo();
     }
 
     public final @NotNull Location location() {
-        if(identity == null) {
+        return identity().location();
+    }
+
+    public final @NotNull Feature.Identity<?> identity() {
+        if (identity == null) {
             throw new IllegalStateException("Feature has not been registered");
         }
-        return identity.location();
+        return identity;
     }
 
     public final @NotNull String languageKey() {

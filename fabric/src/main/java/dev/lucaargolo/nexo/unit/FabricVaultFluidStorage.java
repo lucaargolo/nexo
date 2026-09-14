@@ -3,7 +3,7 @@ package dev.lucaargolo.nexo.unit;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.unit.fluid.FabricMinecraftFluidUnit;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.SlottedStorage;
@@ -172,7 +172,7 @@ public final class FabricVaultFluidStorage extends SnapshotParticipant<FabricVau
         if (value instanceof FabricMinecraftFluidUnit unit) {
             return unit.get();
         }
-        Fluid fluid = MinecraftFeatureType.FLUID.convert(value.feature());
+        Fluid fluid = MinecraftFeature.FLUID.convert(value.feature());
         return FluidVariant.of(fluid);
     }
 

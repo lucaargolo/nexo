@@ -9,7 +9,7 @@ import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.event.AtlasStitchedCallback;
 import dev.lucaargolo.nexo.event.InjectOnAtlasStitchCallback;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.block.MinecraftBlock;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
@@ -98,7 +98,7 @@ public class FabricMinecraftRenderingHandler extends MinecraftRenderingHandler {
     protected void collectModel(@NotNull Feature<?, ?> feature, @NotNull ResourceLocation modelId, @NotNull Supplier<UnbakedModel> model) {
         registerModel(modelId, model);
         if (feature instanceof BlockBase block) {
-            blockToModel.put(MinecraftFeatureType.BLOCK.convert(block), modelId);
+            blockToModel.put(MinecraftFeature.BLOCK.convert(block), modelId);
         } else if (feature instanceof ItemBase) {
             itemModelIds.add(modelId);
         }
@@ -109,7 +109,7 @@ public class FabricMinecraftRenderingHandler extends MinecraftRenderingHandler {
         if (this.nexo.getSide() != Side.CLIENT) {
             return;
         }
-        MinecraftFluid.Entry entry = MinecraftFluid.entry(block.location());
+        MinecraftFluid.Entry entry = MinecraftFluid.entry(this.nexo, block.location());
         if (entry == null) {
             return;
         }
@@ -133,7 +133,7 @@ public class FabricMinecraftRenderingHandler extends MinecraftRenderingHandler {
         if (this.nexo.getSide() != Side.CLIENT) {
             return;
         }
-        BlockEntityType<?> type = MinecraftBlock.CONVERT_ENTITY.forward(block).value();
+        BlockEntityType<?> type = MinecraftBlock.blockEntityType(block);
         this.registerBlockRenderer(type, block, BlockEntityRenderers::register);
     }
 
@@ -143,7 +143,7 @@ public class FabricMinecraftRenderingHandler extends MinecraftRenderingHandler {
             return;
         }
         ItemRenderer renderer = createItemRenderer(this.nexo, item);
-        BuiltinItemRendererRegistry.INSTANCE.register(MinecraftFeatureType.ITEM.convert(item), renderer::render);
+        BuiltinItemRendererRegistry.INSTANCE.register(MinecraftFeature.ITEM.convert(item), renderer::render);
     }
 
     @Override
@@ -151,7 +151,7 @@ public class FabricMinecraftRenderingHandler extends MinecraftRenderingHandler {
         if (this.nexo.getSide() != Side.CLIENT) {
             return;
         }
-        EntityType<? extends Entity> type = MinecraftFeatureType.ENTITY.convert(entity);
+        EntityType<? extends Entity> type = MinecraftFeature.ENTITY.convert(entity);
         registerEntityRenderer(type, entity, EntityRendererRegistry::register);
     }
 

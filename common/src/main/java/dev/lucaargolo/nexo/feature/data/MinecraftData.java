@@ -5,12 +5,13 @@ import com.google.gson.JsonObject;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.MinecraftRegistryHandler;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.util.Location;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
+
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
-import dev.lucaargolo.nexo.util.Bijection;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
@@ -19,40 +20,22 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+
 
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.List;
-import java.util.Objects;
-import java.util.concurrent.ConcurrentHashMap;
 
 public class MinecraftData<D> extends DataBase<D> {
 
-    private static final ConcurrentHashMap<Location, DataBase<?>> FEATURE_MAP = new ConcurrentHashMap<>();
-    private static final ConcurrentHashMap<Location, Holder<DataComponentType<?>>> HOLDER_MAP = new ConcurrentHashMap<>();
-
-    public static Bijection<DataBase<?>, Holder<DataComponentType<?>>> CONVERT = new Bijection<>() {
-        @Override
-        public Holder<DataComponentType<?>> forward(DataBase<?> feature) {
-            return HOLDER_MAP.get(feature.location());
-        }
-
-        @Override
-        public DataBase<?> backward(Holder<DataComponentType<?>> holder) {
-            return FEATURE_MAP.get(NexoMinecraft.id(holder));
-        }
-    };
-
     private final @NotNull NexoMinecraft nexo;
-    private final @NotNull Holder<?> holder;
 
     private MinecraftData(@NotNull NexoMinecraft nexo, @NotNull Holder<?> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.DATA, holder));
-        this.identify(nexo, nexo.getRegistryHandler().identity(holder));
+        Class<Holder<DataComponentType<?>>> holderType = Nexo.type(Holder.class);
+        this.identify(nexo, new Identity(nexo.getRegistryHandler(), holderType.cast(holder)));
         this.nexo = nexo;
-        this.holder = holder;
     }
 
     @Override
@@ -99,12 +82,12 @@ public class MinecraftData<D> extends DataBase<D> {
 
     @Override
     public @NotNull List<@NotNull Tag> tags() {
-        return this.holder.tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
+        return identity(this).holder().tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
     }
 
     private @NotNull DataComponentType<D> componentType() {
         Class<DataComponentType<D>> clazz = Nexo.type(DataComponentType.class);
-        return clazz.cast(this.holder.value());
+        return clazz.cast(identity(this).value());
     }
 
     public @NotNull DataComponentType<D> component() {
@@ -127,26 +110,16 @@ public class MinecraftData<D> extends DataBase<D> {
 
     }
 
-    public static @Nullable DataBase<?> lookup(@NotNull Location location) {
-        return FEATURE_MAP.get(location);
-    }
-
     public static DataBase<?> register(NexoMinecraft nexo, DataBase<?> data) {
-        DataBase<?> registered = FEATURE_MAP.get(data.location());
-        if (registered != null) {
-            return registered;
-        }
         ResourceLocation id = NexoMinecraft.rl(data.location());
-        FEATURE_MAP.put(data.location(), data);
-        nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.DATA_COMPONENT_TYPE, id, MinecraftFeatureType.DATA.craft(nexo, data));
+        Holder<DataComponentType<?>> holder = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.DATA_COMPONENT_TYPE, id, MinecraftFeature.DATA.craft(nexo, data));
+        identity(data).bind(holder);
         nexo.getRegistryHandler().registerDataAttachment(data);
         return data;
     }
 
     public static DataBase<?> index(NexoMinecraft nexo, Holder<DataComponentType<?>> holder) {
-        Location location = NexoMinecraft.id(holder);
-        HOLDER_MAP.put(location, holder);
-        return FEATURE_MAP.computeIfAbsent(location, l -> new MinecraftData<>(nexo, holder));
+        return new MinecraftData<>(nexo, holder);
     }
 
     public static <T> DataComponentType<T> craft(NexoMinecraft nexo, DataBase<T> data) {
@@ -162,10 +135,23 @@ public class MinecraftData<D> extends DataBase<D> {
         return builder.build();
     }
 
-    public static <D> @NotNull Holder<DataComponentType<D>> holder(@NotNull DataBase<D> data) {
-        Class<Holder<DataComponentType<D>>> clazz = Nexo.type(Holder.class);
-        Holder<DataComponentType<?>> holder = HOLDER_MAP.get(data.location());
-        return clazz.cast(Objects.requireNonNull(holder, "No Minecraft data holder registered for " + data.location()));
+    private static @NotNull Identity identity(@NotNull DataBase<?> data) {
+        if (!(data.identity() instanceof Identity identity)) {
+            throw new IllegalStateException("Data " + data.location() + " does not have a Minecraft data identity");
+        }
+        return identity;
+    }
+
+    public static final class Identity extends MinecraftFeature.Identity<DataComponentType<?>> {
+
+        public Identity(@NotNull MinecraftRegistryHandler authority, @NotNull Location location) {
+            super(authority, location);
+        }
+
+        private Identity(@NotNull MinecraftRegistryHandler authority, @NotNull Holder<DataComponentType<?>> holder) {
+            super(authority, holder);
+        }
+
     }
 
 }

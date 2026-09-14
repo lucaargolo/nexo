@@ -15,7 +15,7 @@ import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.event.DynamicRegistrySetupEvent;
 import dev.lucaargolo.nexo.event.WorldDimensionsBakeEvent;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.item.MinecraftItemCategory;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
@@ -92,9 +92,12 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
             this.inventoryRegistrars.forEach(registrar -> registrar.accept(event));
         });
         NeoForge.EVENT_BUS.addListener(DynamicRegistrySetupEvent.class, event -> {
-            MinecraftFeatureType.all().stream()
-                    .filter(type -> type.registryType() != MinecraftFeatureType.RegistryType.DIRECT)
-                    .forEach(type -> this.addDynamicRegistryListener(event.view(), type));
+            for (Feature.Type<?, ?> featureType : Feature.Type.values()) {
+                MinecraftFeature.Type<?, ?> type = MinecraftFeature.of(featureType);
+                if (type.registryType() != MinecraftFeature.RegistryType.DIRECT) {
+                    this.addDynamicRegistryListener(event.view(), type);
+                }
+            }
             dynamicRegistrars.forEach((key, registrar) -> {
                 event.view().getOptional(key.registryKey()).ifPresent(registrar);
             });
@@ -102,12 +105,12 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
         NeoForge.EVENT_BUS.addListener(WorldDimensionsBakeEvent.class, event -> {
             event.dimensions().forEach((key, stem) -> {
                 Holder<LevelStem> holder = event.registry().getHolderOrThrow(key);
-                MinecraftFeatureType.WORLD.index(this.nexo(), holder);
+                MinecraftFeature.WORLD.index(this.nexo(), holder);
             });
         });
     }
 
-    private <M> void addDynamicRegistryListener(DynamicRegistryView view, MinecraftFeatureType<?, M> type) {
+    private <M> void addDynamicRegistryListener(DynamicRegistryView view, MinecraftFeature.Type<?, M> type) {
         view.registerEntryAdded(type.registry(), (r, raw, id, value) -> {
             Holder.Reference<M> holder = view.getOptional(type.registry()).flatMap(registry -> registry.getHolder(raw)).orElseThrow();
             emitFeatureRegistered(new FeatureRegisteredEvent(NexoMinecraft.id(holder), type.index(this.nexo(), holder)));
@@ -143,7 +146,7 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     @Override
-    protected <M> void addBuiltinRegistryListener(MinecraftFeatureType<?, M> type) {
+    protected <M> void addBuiltinRegistryListener(MinecraftFeature.Type<?, M> type) {
         RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY).registry(type.registry()).ifPresent(registry -> {
             Consumer<Holder<M>> consumer = (holder) -> {
                 emitFeatureRegistered(new FeatureRegisteredEvent(NexoMinecraft.id(holder), type.index(this.nexo(), holder)));
@@ -218,8 +221,8 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
     public CreativeModeTab craftCreativeTab(ItemCategoryBase category) {
         Component title = Component.translatable(category.languageKey());
         return CreativeModeTab.builder().title(title).displayItems((parameters, output) -> {
-            MinecraftItemCategory.ITEM_MAP.getOrDefault(category, List.of()).forEach(item -> {
-                output.accept(MinecraftFeatureType.ITEM.convert(item));
+            MinecraftItemCategory.items(category).forEach(item -> {
+                output.accept(MinecraftFeature.ITEM.convert(item));
             });
         }).build();
     }
@@ -244,7 +247,7 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
             return (id, inventory, buf) -> {
                 D data = NexoMinecraft.packetCodec(screen.data()).decode(buf);
                 Unit<?> owner = MinecraftScreenUnit.decodeOwner(nexo, buf, inventory.player.level());
-                return menuCrafter.craft(new MinecraftScreen.MenuParameters<>(MinecraftScreen.MENU_HOLDER_MAP.get(screen.location()).value(), id, inventory, data, owner));
+                return menuCrafter.craft(new MinecraftScreen.MenuParameters<>(MinecraftScreen.menuHolder(screen).value(), id, inventory, data, owner));
             };
         }
 
@@ -286,7 +289,7 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     @Override
-    public <T extends Feature<T, U> & VaultFactory<U>, U extends Unit<T> & VaultProvider, M> void registerVaults(@NotNull MinecraftFeatureType<T, M> type, @NotNull T feature, @NotNull Supplier<M> minecraft) {
+    public <T extends Feature<T, U> & VaultFactory<U>, U extends Unit<T> & VaultProvider, M> void registerVaults(@NotNull MinecraftFeature.Type<T, M> type, @NotNull T feature, @NotNull Supplier<M> minecraft) {
         Map<String, Function<U, Vault.Slotted<ItemUnit>>> itemFactories = feature.vaults(ItemUnit.class);
         Map<String, Function<U, Vault.Slotted<FluidUnit>>> fluidFactories = feature.vaults(FluidUnit.class);
         if (itemFactories.isEmpty() && fluidFactories.isEmpty()) {

@@ -11,7 +11,7 @@ import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.unit.FabricAttachmentData;
 import dev.lucaargolo.nexo.unit.FabricFluidStorageVault;
 import dev.lucaargolo.nexo.unit.FabricItemStorageVault;
@@ -36,7 +36,7 @@ public class FabricMinecraftEntityUnit<E extends Entity> extends MinecraftEntity
     @Override
     public @NotNull List<@NotNull DataBase<?>> data() {
         CompoundTag tag = this.entity.saveWithoutId(new CompoundTag());
-        return FabricAttachmentData.data(this.nexo, this.entity, List.of(), tag, MinecraftFeatureType.DATA.convert(this.nexo, DataComponents.ENTITY_DATA));
+        return FabricAttachmentData.data(this.nexo, this.entity, List.of(), tag, MinecraftFeature.DATA.convert(this.nexo, DataComponents.ENTITY_DATA));
     }
 
     @Override

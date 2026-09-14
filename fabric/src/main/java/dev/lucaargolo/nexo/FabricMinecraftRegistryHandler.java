@@ -15,7 +15,7 @@ import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.event.WorldDimensionsBakeCallback;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.item.MinecraftItemCategory;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
@@ -86,12 +86,13 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
     public void init() {
         super.init();
         DynamicRegistrySetupCallback.EVENT.register(view -> {
-            MinecraftFeatureType.all().forEach(type -> {
-                if (type.registryType() == MinecraftFeatureType.RegistryType.DIRECT) {
+            Feature.Type.values().forEach(featureType -> {
+                MinecraftFeature.Type<?, ?> type = MinecraftFeature.of(featureType);
+                if (type.registryType() == MinecraftFeature.RegistryType.DIRECT) {
                     return;
                 }
-                Class<MinecraftFeatureType<?, Object>> featureTypeClass = Nexo.type(MinecraftFeatureType.class);
-                MinecraftFeatureType<?, Object> typedType = featureTypeClass.cast(type);
+                Class<MinecraftFeature.Type<?, Object>> featureTypeClass = Nexo.type(MinecraftFeature.Type.class);
+                MinecraftFeature.Type<?, Object> typedType = featureTypeClass.cast(type);
                 view.registerEntryAdded(typedType.registry(), (raw, id, value) -> {
                     Holder.Reference<Object> holder = view.getOptional(typedType.registry()).flatMap(registry -> registry.getHolder(raw)).orElseThrow();
                     emitFeatureRegistered(new FeatureRegisteredEvent(NexoMinecraft.id(id), typedType.index(this.nexo(), holder)));
@@ -105,7 +106,7 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
         WorldDimensionsBakeCallback.EVENT.register((registry, dimensions) -> {
             dimensions.forEach((key, stem) -> {
                 Holder<LevelStem> holder = registry.getHolderOrThrow(key);
-                MinecraftFeatureType.WORLD.index(this.nexo(), holder);
+                MinecraftFeature.WORLD.index(this.nexo(), holder);
             });
         });
     }
@@ -121,7 +122,7 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     @Override
-    protected <M> void addBuiltinRegistryListener(@NotNull MinecraftFeatureType<?, M> type) {
+    protected <M> void addBuiltinRegistryListener(@NotNull MinecraftFeature.Type<?, M> type) {
         RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY).registry(type.registry()).ifPresent(registry -> {
             RegistryEntryAddedCallback.allEntries(registry, holder -> {
                 emitFeatureRegistered(new FeatureRegisteredEvent(NexoMinecraft.id(holder), type.index(this.nexo(), holder)));
@@ -167,8 +168,8 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
     public @NotNull CreativeModeTab craftCreativeTab(@NotNull ItemCategoryBase category) {
         Component title = Component.translatable(category.languageKey());
         return FabricItemGroup.builder().title(title).displayItems((parameters, output) -> {
-            MinecraftItemCategory.ITEM_MAP.getOrDefault(category, List.of()).forEach(item -> {
-                output.accept(MinecraftFeatureType.ITEM.convert(item));
+            MinecraftItemCategory.items(category).forEach(item -> {
+                output.accept(MinecraftFeature.ITEM.convert(item));
             });
         }).build();
     }
@@ -193,7 +194,7 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
                 } finally {
                     ownerBuffer.release();
                 }
-                return menuCrafter.craft(new MinecraftScreen.MenuParameters<>(MinecraftScreen.MENU_HOLDER_MAP.get(screen.location()).value(), id, inventory, pair.getFirst(), owner));
+                return menuCrafter.craft(new MinecraftScreen.MenuParameters<>(MinecraftScreen.menuHolder(screen).value(), id, inventory, pair.getFirst(), owner));
             }, new StreamCodec<>() {
                 @Override
                 public void encode(RegistryFriendlyByteBuf buf, Pair<D, byte[]> pair) {
@@ -236,7 +237,7 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     @Override
-    public <T extends Feature<T, U> & VaultFactory<U>, U extends Unit<T> & VaultProvider, M> void registerVaults(@NotNull MinecraftFeatureType<T, M> type, @NotNull T feature, @NotNull Supplier<M> minecraft) {
+    public <T extends Feature<T, U> & VaultFactory<U>, U extends Unit<T> & VaultProvider, M> void registerVaults(@NotNull MinecraftFeature.Type<T, M> type, @NotNull T feature, @NotNull Supplier<M> minecraft) {
         Map<String, Function<U, Vault.Slotted<ItemUnit>>> itemFactories = feature.vaults(ItemUnit.class);
         Map<String, Function<U, Vault.Slotted<FluidUnit>>> fluidFactories = feature.vaults(FluidUnit.class);
         if (itemFactories.isEmpty() && fluidFactories.isEmpty()) {

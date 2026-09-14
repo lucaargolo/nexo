@@ -1,15 +1,15 @@
 package dev.lucaargolo.nexo.feature.entity;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import dev.lucaargolo.nexo.api.render.Graphics3D;
 import dev.lucaargolo.nexo.api.render.Renderer;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
-import dev.lucaargolo.nexo.api.util.Location;
-import dev.lucaargolo.nexo.feature.MinecraftFeatureType;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
+
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
-import dev.lucaargolo.nexo.util.Bijection;
 import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -22,33 +22,13 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
 public final class MinecraftEntity extends EntityBase {
 
-    private static final ConcurrentHashMap<Location, EntityBase> FEATURE_MAP = new ConcurrentHashMap<>();
-    private static final ConcurrentHashMap<Location, Holder<EntityType<?>>> HOLDER_MAP = new ConcurrentHashMap<>();
-
-    public static Bijection<EntityBase, Holder<EntityType<?>>> CONVERT = new Bijection<>() {
-        @Override
-        public Holder<EntityType<?>> forward(EntityBase feature) {
-            return HOLDER_MAP.get(feature.location());
-        }
-
-        @Override
-        public EntityBase backward(Holder<EntityType<?>> holder) {
-            return FEATURE_MAP.get(NexoMinecraft.id(holder));
-        }
-    };
-
-    @NotNull
-    private final Holder<EntityType<?>> holder;
-
     private MinecraftEntity(@NotNull NexoMinecraft nexo, @NotNull Holder<EntityType<?>> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.ENTITY, holder));
-        this.identify(nexo, nexo.getRegistryHandler().identity(holder));
-        this.holder = holder;
+        this.identify(nexo, new MinecraftFeature.Identity<>(nexo.getRegistryHandler(), holder));
     }
 
     @Override
@@ -58,7 +38,7 @@ public final class MinecraftEntity extends EntityBase {
 
     @Override
     public @NotNull List<@NotNull Tag> tags() {
-        return this.holder.tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
+        return identity(this).holder().tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
     }
 
     @Override
@@ -67,26 +47,16 @@ public final class MinecraftEntity extends EntityBase {
         return null;
     }
 
-    public static @Nullable EntityBase lookup(@NotNull Location location) {
-        return FEATURE_MAP.get(location);
-    }
-
     public static EntityBase register(NexoMinecraft nexo, EntityBase entity) {
-        EntityBase registered = FEATURE_MAP.get(entity.location());
-        if (registered != null) {
-            return registered;
-        }
         ResourceLocation id = NexoMinecraft.rl(entity.location());
-        FEATURE_MAP.put(entity.location(), entity);
-        Holder<EntityType<?>> entityHolder = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.ENTITY_TYPE, id, MinecraftFeatureType.ENTITY.craft(nexo, entity));
-        nexo.getRegistryHandler().registerVaults(MinecraftFeatureType.ENTITY, entity, entityHolder::value);
+        Holder<EntityType<?>> entityHolder = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.ENTITY_TYPE, id, MinecraftFeature.ENTITY.craft(nexo, entity));
+        identity(entity).bind(entityHolder);
+        nexo.getRegistryHandler().registerVaults(MinecraftFeature.ENTITY, entity, entityHolder::value);
         return entity;
     }
 
     public static EntityBase index(NexoMinecraft nexo, Holder<EntityType<?>> holder) {
-        Location location = NexoMinecraft.id(holder);
-        HOLDER_MAP.put(location, holder);
-        return FEATURE_MAP.computeIfAbsent(location, l -> new MinecraftEntity(nexo, holder));
+        return new MinecraftEntity(nexo, holder);
     }
 
     public static <M extends Entity> EntityType<?> craft(NexoMinecraft nexo, @NotNull Utils.Extender<M> extender, @Nullable Function<Parameters, M> factory, EntityBase entity) {
@@ -103,6 +73,14 @@ public final class MinecraftEntity extends EntityBase {
                 .noSave()
                 .sized(0.6F, 1.8F)
                 .build(entity.location().toString());
+    }
+
+    private static @NotNull MinecraftFeature.Identity<EntityType<?>> identity(@NotNull EntityBase entity) {
+        if (!(entity.identity() instanceof MinecraftFeature.Identity<?> identity)) {
+            throw new IllegalStateException("Entity " + entity.location() + " does not have a Minecraft entity identity");
+        }
+        Class<MinecraftFeature.Identity<EntityType<?>>> identityType = Nexo.type(MinecraftFeature.Identity.class);
+        return identityType.cast(identity);
     }
 
     public record Parameters(@NotNull EntityType<?> type, @NotNull Level level) {
