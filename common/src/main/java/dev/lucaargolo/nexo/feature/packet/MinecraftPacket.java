@@ -28,7 +28,7 @@ public final class MinecraftPacket {
 
     public static @NotNull Packet<?, ?> index(@NotNull NexoMinecraft nexo, @NotNull Holder<Packet<?, ?>> holder) {
         Packet<?, ?> packet = holder.value();
-        packet.identify(nexo, new MinecraftFeature.Identity<>(nexo.getRegistryHandler(), holder));
+        packet.identify(nexo, MinecraftFeature.PACKET.identity(nexo, holder));
         return packet;
     }
 

@@ -1,7 +1,6 @@
 package dev.lucaargolo.nexo.feature;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.MinecraftRegistryHandler;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
@@ -47,11 +46,15 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
 public final class MinecraftFeature {
+
+    private static final Set<Feature.Identity> VALID_IDENTITIES = ConcurrentHashMap.newKeySet();
 
     public enum RegistryType {
         BUILTIN,
@@ -165,7 +168,7 @@ public final class MinecraftFeature {
             @NotNull Class<M> minecraftType,
             @NotNull Feature.Type<T, ?> type,
             @NotNull ResourceKey<Registry<M>> registry,
-            @NotNull BiFunction<MinecraftRegistryHandler, Location, ? extends Identity<M>> identityFactory,
+            @NotNull BiFunction<NexoMinecraft, Location, ? extends Identity<M>> identityFactory,
             @NotNull BiFunction<NexoMinecraft, T, T> registrar,
             @NotNull BiFunction<NexoMinecraft, Holder<M>, T> holderIndex,
             @NotNull Map<Class<?>, CraftStrategy<T>> crafters
@@ -177,7 +180,7 @@ public final class MinecraftFeature {
             @NotNull Class<M> minecraftType,
             @NotNull Feature.Type<T, ?> type,
             @NotNull ResourceKey<Registry<M>> registry,
-            @NotNull BiFunction<MinecraftRegistryHandler, Location, ? extends Identity<M>> identityFactory,
+            @NotNull BiFunction<NexoMinecraft, Location, ? extends Identity<M>> identityFactory,
             @NotNull BiFunction<NexoMinecraft, T, T> registrar,
             @NotNull BiFunction<NexoMinecraft, Holder<M>, T> holderIndex,
             @NotNull Map<Class<?>, CraftStrategy<T>> crafters
@@ -188,7 +191,7 @@ public final class MinecraftFeature {
     private static <T extends Feature<?, ?>, M> Type<T, M> direct(
             @NotNull Class<M> minecraftType,
             @NotNull Feature.Type<T, ?> type,
-            @NotNull BiFunction<MinecraftRegistryHandler, Location, ? extends Identity<M>> identityFactory,
+            @NotNull BiFunction<NexoMinecraft, Location, ? extends Identity<M>> identityFactory,
             @NotNull BiFunction<NexoMinecraft, T, T> registrar,
             @NotNull Map<Class<?>, CraftStrategy<T>> crafters
     ) {
@@ -218,7 +221,7 @@ public final class MinecraftFeature {
         private final @Nullable ResourceKey<Registry<M>> registry;
         private final @NotNull RegistryType registryType;
 
-        private final @NotNull BiFunction<MinecraftRegistryHandler, Location, ? extends Identity<M>> identityFactory;
+        private final @NotNull BiFunction<NexoMinecraft, Location, ? extends Identity<M>> identityFactory;
         private final @NotNull BiFunction<NexoMinecraft, T, T> registrar;
         private final @Nullable BiFunction<NexoMinecraft, Holder<M>, T> index;
 
@@ -229,7 +232,7 @@ public final class MinecraftFeature {
                 @NotNull Feature.Type<T, ?> type,
                 @Nullable ResourceKey<Registry<M>> registry,
                 @NotNull RegistryType registryType,
-                @NotNull BiFunction<MinecraftRegistryHandler, Location, ? extends Identity<M>> identityFactory,
+                @NotNull BiFunction<NexoMinecraft, Location, ? extends Identity<M>> identityFactory,
                 @NotNull BiFunction<NexoMinecraft, T, T> registrar,
                 @Nullable BiFunction<NexoMinecraft, Holder<M>, T> index,
                 @NotNull Map<Class<?>, CraftStrategy<T>> crafters
@@ -260,8 +263,16 @@ public final class MinecraftFeature {
             return registryType;
         }
 
-        public @NotNull Feature.Identity<?> identity(@NotNull MinecraftRegistryHandler handler, @NotNull Location location) {
-            return this.identityFactory.apply(handler, location);
+        public @NotNull Identity<M> identity(@NotNull NexoMinecraft nexo, @NotNull Location location) {
+            Identity<M> identity = this.identityFactory.apply(nexo, location);
+            VALID_IDENTITIES.add(identity);
+            return identity;
+        }
+
+        public @NotNull Identity<M> identity(@NotNull NexoMinecraft nexo, @NotNull Holder<M> holder) {
+            Identity<M> identity = identity(nexo, NexoMinecraft.id(holder));
+            identity.bind(holder);
+            return identity;
         }
 
         public @NotNull T register(NexoMinecraft nexo, Feature<?, ?> feature) {
@@ -320,8 +331,8 @@ public final class MinecraftFeature {
         }
 
         private @NotNull Identity<M> identity(@NotNull T feature) {
-            Feature.Identity<?> identity = feature.identity();
-            if (!(identity instanceof Identity<?> minecraftIdentity) || !feature.nexo().validate(minecraftIdentity.authority())) {
+            Feature.Identity identity = feature.identity();
+            if (!(identity instanceof Identity<?> minecraftIdentity) || minecraftIdentity.nexo() != feature.nexo()) {
                 throw new IllegalStateException("Feature " + feature.location() + " does not have a Minecraft identity");
             }
             Class<Identity<M>> identityType = Nexo.type(Identity.class);
@@ -344,30 +355,32 @@ public final class MinecraftFeature {
 
     }
 
-    public static class Identity<M> implements Feature.Identity<MinecraftRegistryHandler> {
+    public static boolean validateIdentity(@NotNull Feature.Identity identity, @NotNull NexoMinecraft nexo) {
+        if (!(identity instanceof Identity<?> minecraftIdentity) || minecraftIdentity.nexo != nexo) {
+            return false;
+        }
+        return VALID_IDENTITIES.remove(identity);
+    }
 
-        private final @NotNull MinecraftRegistryHandler authority;
+    public static class Identity<M> implements Feature.Identity {
+
+        private final @NotNull NexoMinecraft nexo;
         private final @NotNull Location location;
         private volatile @Nullable Holder<M> holder;
 
-        public Identity(@NotNull MinecraftRegistryHandler authority, @NotNull Location location) {
-            this.authority = authority;
+        public Identity(@NotNull NexoMinecraft nexo, @NotNull Location location) {
+            this.nexo = nexo;
             this.location = location;
         }
 
-        public Identity(@NotNull MinecraftRegistryHandler authority, @NotNull Holder<M> holder) {
-            this(authority, NexoMinecraft.id(holder));
+        public Identity(@NotNull NexoMinecraft nexo, @NotNull Holder<M> holder) {
+            this(nexo, NexoMinecraft.id(holder));
             this.holder = holder;
         }
 
         @Override
         public final @NotNull Nexo nexo() {
-            return this.authority.nexo();
-        }
-
-        @Override
-        public final @NotNull MinecraftRegistryHandler authority() {
-            return this.authority;
+            return this.nexo;
         }
 
         @Override

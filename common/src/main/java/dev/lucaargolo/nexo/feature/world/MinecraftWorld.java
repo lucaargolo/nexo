@@ -30,7 +30,7 @@ public class MinecraftWorld extends WorldBase {
 
     private MinecraftWorld(@NotNull NexoMinecraft nexo, @NotNull Holder<LevelStem> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.WORLD, holder));
-        this.identify(nexo, new MinecraftFeature.Identity<>(nexo.getRegistryHandler(), holder));
+        this.identify(nexo, MinecraftFeature.WORLD.identity(nexo, holder));
     }
 
     @Override

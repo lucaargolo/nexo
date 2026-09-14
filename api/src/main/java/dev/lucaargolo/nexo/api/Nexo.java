@@ -35,7 +35,7 @@ public interface Nexo {
 
     byte @Nullable [] loadResource(@NotNull Location location);
 
-    <T> boolean validate(@NotNull T authority);
+    boolean validate(@NotNull Feature.Identity identity);
 
     @Nullable <T extends Feature<T, U>, U extends Unit<T>> T getFeature(@NotNull Feature.Type<T, U> type, @NotNull Location location);
 

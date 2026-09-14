@@ -236,8 +236,8 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     @Override
-    public <T> boolean validate(@NotNull T authority) {
-        return authority == registryHandler;
+    public boolean validate(@NotNull Feature.Identity identity) {
+        return MinecraftFeature.validateIdentity(identity, this);
     }
 
     @Override
@@ -266,7 +266,7 @@ public abstract class NexoMinecraft implements Nexo {
         for (Feature.Type<?, ?> type : Feature.Type.values()) {
             MinecraftFeature.Type<?, ?> t = MinecraftFeature.of(type);
             if (t.isInstance(feature)) {
-                feature.identify(this, t.identity(registryHandler, location));
+                feature.identify(this, t.identity(this, location));
                 Feature<?, ?> registered = t.register(this, feature);
                 if (t.registryType() == MinecraftFeature.RegistryType.DIRECT) {
                     this.pendingFeatureEvents.add(new FeatureRegisteredEvent(registered.location(), registered));

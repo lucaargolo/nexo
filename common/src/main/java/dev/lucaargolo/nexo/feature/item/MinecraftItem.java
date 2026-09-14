@@ -45,7 +45,7 @@ public class MinecraftItem extends ItemBase {
 
     private MinecraftItem(@NotNull NexoMinecraft nexo, @NotNull Holder<Item> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.ITEM, holder));
-        this.identify(nexo, new MinecraftFeature.Identity<>(nexo.getRegistryHandler(), holder));
+        this.identify(nexo, MinecraftFeature.ITEM.identity(nexo, holder));
         this.nexo = nexo;
         Item item = holder.value();
         List<@NotNull DataBase<?>> initialData = new ArrayList<>();

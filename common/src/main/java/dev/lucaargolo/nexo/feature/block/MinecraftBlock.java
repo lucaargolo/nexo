@@ -1,7 +1,6 @@
 package dev.lucaargolo.nexo.feature.block;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.MinecraftRegistryHandler;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Ticker;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
@@ -63,7 +62,7 @@ public class MinecraftBlock extends BlockBase {
 
     private MinecraftBlock(@NotNull NexoMinecraft nexo, @NotNull Holder<Block> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.BLOCK, holder));
-        this.identify(nexo, new Identity(nexo.getRegistryHandler(), holder));
+        this.identify(nexo, MinecraftFeature.BLOCK.identity(nexo, holder));
         this.nexo = nexo;
         Block block = holder.value();
         BlockState defaultState = block.defaultBlockState();
@@ -240,12 +239,12 @@ public class MinecraftBlock extends BlockBase {
         private @Nullable BlockEntityType.BlockEntitySupplier<?> entitySupplier;
         private @Nullable Holder<BlockEntityType<?>> entityHolder;
 
-        public Identity(@NotNull MinecraftRegistryHandler authority, @NotNull Location location) {
-            super(authority, location);
+        public Identity(@NotNull NexoMinecraft nexo, @NotNull Location location) {
+            super(nexo, location);
         }
 
-        private Identity(@NotNull MinecraftRegistryHandler authority, @NotNull Holder<Block> holder) {
-            super(authority, holder);
+        private Identity(@NotNull NexoMinecraft nexo, @NotNull Holder<Block> holder) {
+            super(nexo, holder);
         }
 
         private void bindEntitySupplier(@NotNull BlockEntityType.BlockEntitySupplier<?> entitySupplier) {

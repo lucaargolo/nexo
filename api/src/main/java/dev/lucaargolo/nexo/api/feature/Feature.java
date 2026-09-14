@@ -39,7 +39,7 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
     private final Supplier<Role> role;
 
     @Nullable
-    private Feature.Identity<?> identity = null;
+    private Feature.Identity identity = null;
 
     public Feature(@NotNull Supplier<Role> role) {
         this.role = role;
@@ -50,13 +50,13 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
         this(() -> null);
     }
 
-    public void identify(@NotNull Nexo nexo, @NotNull Feature.Identity<?> identity) {
+    public void identify(@NotNull Nexo nexo, @NotNull Feature.Identity identity) {
         if(this.identity == null) {
-            if(nexo.validate(identity.authority())) {
+            if(nexo.validate(identity)) {
                 INVALID.remove(this);
                 this.identity = identity;
             }else{
-                throw new IllegalStateException("Feature authority is not valid for current platform");
+                throw new IllegalStateException("Feature identity is not valid for current platform");
             }
         }else{
             throw new IllegalStateException("Feature already has an identity");
@@ -73,7 +73,7 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
         return identity().location();
     }
 
-    public final @NotNull Feature.Identity<?> identity() {
+    public final @NotNull Feature.Identity identity() {
         if (identity == null) {
             throw new IllegalStateException("Feature has not been registered");
         }
@@ -200,11 +200,9 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
 
     }
 
-    public interface Identity<T> {
+    public interface Identity {
 
         @NotNull Nexo nexo();
-
-        @NotNull T authority();
 
         @NotNull Location location();
 

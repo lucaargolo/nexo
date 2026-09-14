@@ -1,7 +1,6 @@
 package dev.lucaargolo.nexo.feature.screen;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.MinecraftRegistryHandler;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.data.TextData;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
@@ -44,7 +43,7 @@ public final class MinecraftScreen extends ScreenBase<Text> {
 
     private MinecraftScreen(@NotNull NexoMinecraft nexo, @NotNull Screen screen) {
         super(MinecraftRoleType.uncraft(nexo, Type.SCREEN, screen), TextData.TEXT);
-        this.identify(nexo, new Identity(nexo.getRegistryHandler(), location(nexo, screen)));
+        this.identify(nexo, MinecraftFeature.SCREEN.identity(nexo, location(nexo, screen)));
         this.screen = screen;
     }
 
@@ -209,8 +208,8 @@ public final class MinecraftScreen extends ScreenBase<Text> {
         private @Nullable ScreenCrafter<?> crafter;
         private @Nullable Holder<MenuType<?>> menuHolder;
 
-        public Identity(@NotNull MinecraftRegistryHandler authority, @NotNull Location location) {
-            super(authority, location);
+        public Identity(@NotNull NexoMinecraft nexo, @NotNull Location location) {
+            super(nexo, location);
         }
 
         private void bindCrafter(@NotNull ScreenCrafter<?> crafter) {

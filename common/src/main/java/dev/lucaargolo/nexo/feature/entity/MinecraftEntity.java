@@ -28,7 +28,7 @@ public final class MinecraftEntity extends EntityBase {
 
     private MinecraftEntity(@NotNull NexoMinecraft nexo, @NotNull Holder<EntityType<?>> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.ENTITY, holder));
-        this.identify(nexo, new MinecraftFeature.Identity<>(nexo.getRegistryHandler(), holder));
+        this.identify(nexo, MinecraftFeature.ENTITY.identity(nexo, holder));
     }
 
     @Override

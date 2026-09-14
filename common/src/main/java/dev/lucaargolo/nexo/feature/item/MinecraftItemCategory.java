@@ -1,7 +1,6 @@
 package dev.lucaargolo.nexo.feature.item;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.MinecraftRegistryHandler;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -22,7 +21,7 @@ public class MinecraftItemCategory extends ItemCategoryBase {
 
     private MinecraftItemCategory(@NotNull NexoMinecraft nexo, @NotNull Holder<CreativeModeTab> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.ITEM_CATEGORY, holder));
-        this.identify(nexo, new Identity(nexo.getRegistryHandler(), holder));
+        this.identify(nexo, MinecraftFeature.ITEM_CATEGORY.identity(nexo, holder));
     }
 
     @Override
@@ -64,12 +63,12 @@ public class MinecraftItemCategory extends ItemCategoryBase {
 
         private final @NotNull List<@NotNull ItemBase> items = new CopyOnWriteArrayList<>();
 
-        public Identity(@NotNull MinecraftRegistryHandler authority, @NotNull Location location) {
-            super(authority, location);
+        public Identity(@NotNull NexoMinecraft nexo, @NotNull Location location) {
+            super(nexo, location);
         }
 
-        private Identity(@NotNull MinecraftRegistryHandler authority, @NotNull Holder<CreativeModeTab> holder) {
-            super(authority, holder);
+        private Identity(@NotNull NexoMinecraft nexo, @NotNull Holder<CreativeModeTab> holder) {
+            super(nexo, holder);
         }
 
     }

@@ -61,6 +61,38 @@ public class NexoTestMod {
         nexo.registerResource(Resource.Type.IMAGE, id("test_block_webp"));
         nexo.registerResource(Resource.Type.IMAGE, id("test_block_translucent"));
         ItemCategoryBase category = nexo.registerFeature(new SimpleItemCategory(), NexoTestMod.id("test"));
+        ItemCategoryBase invalidCategory = new SimpleItemCategory();
+        Feature.Identity registeredIdentity = category.identity();
+        Feature.Identity copiedIdentity = new Feature.Identity() {
+            @Override
+            public @NotNull Nexo nexo() {
+                return registeredIdentity.nexo();
+            }
+
+            @Override
+            public @NotNull Location location() {
+                return registeredIdentity.location();
+            }
+        };
+        boolean copiedIdentityRejected = false;
+        try {
+            invalidCategory.identify(nexo, copiedIdentity);
+        } catch (IllegalStateException ignored) {
+            copiedIdentityRejected = true;
+        }
+        if (!copiedIdentityRejected) {
+            throw new IllegalStateException("Copied feature identity was accepted");
+        }
+        boolean reusedIdentityRejected = false;
+        try {
+            invalidCategory.identify(nexo, registeredIdentity);
+        } catch (IllegalStateException ignored) {
+            reusedIdentityRejected = true;
+        }
+        if (!reusedIdentityRejected) {
+            throw new IllegalStateException("Registered feature identity was reused");
+        }
+        nexo.registerFeature(invalidCategory, NexoTestMod.id("identity_validation"));
 
         TestScreen testScreen = nexo.registerFeature(new TestScreen(), NexoTestMod.id("test_screen"));
         ScreenUnit<Text> testScreenUnit = requireNonNull(nexo.unit(testScreen), "Missing test screen unit");

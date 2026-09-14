@@ -21,7 +21,7 @@ public class MinecraftBiome extends BiomeBase {
 
     private MinecraftBiome(@NotNull NexoMinecraft nexo, @NotNull Holder<Biome> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.BIOME, holder));
-        this.identify(nexo, new MinecraftFeature.Identity<>(nexo.getRegistryHandler(), holder));
+        this.identify(nexo, MinecraftFeature.BIOME.identity(nexo, holder));
     }
 
     @Override

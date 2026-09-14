@@ -5,7 +5,6 @@ import com.google.gson.JsonObject;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.MinecraftRegistryHandler;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -34,7 +33,7 @@ public class MinecraftData<D> extends DataBase<D> {
     private MinecraftData(@NotNull NexoMinecraft nexo, @NotNull Holder<?> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.DATA, holder));
         Class<Holder<DataComponentType<?>>> holderType = Nexo.type(Holder.class);
-        this.identify(nexo, new Identity(nexo.getRegistryHandler(), holderType.cast(holder)));
+        this.identify(nexo, MinecraftFeature.DATA.identity(nexo, holderType.cast(holder)));
         this.nexo = nexo;
     }
 
@@ -144,12 +143,12 @@ public class MinecraftData<D> extends DataBase<D> {
 
     public static final class Identity extends MinecraftFeature.Identity<DataComponentType<?>> {
 
-        public Identity(@NotNull MinecraftRegistryHandler authority, @NotNull Location location) {
-            super(authority, location);
+        public Identity(@NotNull NexoMinecraft nexo, @NotNull Location location) {
+            super(nexo, location);
         }
 
-        private Identity(@NotNull MinecraftRegistryHandler authority, @NotNull Holder<DataComponentType<?>> holder) {
-            super(authority, holder);
+        private Identity(@NotNull NexoMinecraft nexo, @NotNull Holder<DataComponentType<?>> holder) {
+            super(nexo, holder);
         }
 
     }

@@ -1,7 +1,6 @@
 package dev.lucaargolo.nexo.feature.fluid;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.MinecraftRegistryHandler;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -47,7 +46,7 @@ public final class MinecraftFluid extends FluidBase {
 
     private MinecraftFluid(@NotNull NexoMinecraft nexo, @NotNull Holder<Fluid> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.FLUID, holder));
-        this.identify(nexo, new Identity(nexo.getRegistryHandler(), holder));
+        this.identify(nexo, MinecraftFeature.FLUID.identity(nexo, holder));
         this.nexo = nexo;
         Fluid fluid = holder.value();
         FluidState defaultState = fluid.defaultFluidState();
@@ -297,12 +296,12 @@ public final class MinecraftFluid extends FluidBase {
 
         private volatile @Nullable Entry entry;
 
-        public Identity(@NotNull MinecraftRegistryHandler authority, @NotNull Location location) {
-            super(authority, location);
+        public Identity(@NotNull NexoMinecraft nexo, @NotNull Location location) {
+            super(nexo, location);
         }
 
-        private Identity(@NotNull MinecraftRegistryHandler authority, @NotNull Holder<Fluid> holder) {
-            super(authority, holder);
+        private Identity(@NotNull NexoMinecraft nexo, @NotNull Holder<Fluid> holder) {
+            super(nexo, holder);
         }
 
         private @NotNull Entry entry() {
