@@ -48,7 +48,7 @@ public class NeoForgeNexoModDiscoveryHandler extends NexoModDiscoveryHandler {
         }
 
         NeoForgeNexoMinecraft nexo = (NeoForgeNexoMinecraft) this.nexo;
-        init(jars, dirs, nexo.getLanguageHandler()::load);
+        init(jars, dirs);
         nexo.modBus().addListener(this::onLoadComplete);
     }
 

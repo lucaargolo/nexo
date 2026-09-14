@@ -54,13 +54,7 @@ import java.util.function.Supplier;
 
 public final class MinecraftFeature {
 
-    private static final Set<Feature.Identity> VALID_IDENTITIES = ConcurrentHashMap.newKeySet();
-
-    public enum RegistryType {
-        BUILTIN,
-        CUSTOM,
-        DIRECT
-    }
+    private static final Set<Feature.Identity> VALID = ConcurrentHashMap.newKeySet();
 
     public static final Type<DataBase<?>, DataComponentType<?>> DATA = MinecraftFeature.base(
             Nexo.type(DataComponentType.class),
@@ -213,7 +207,22 @@ public final class MinecraftFeature {
         throw new UnsupportedOperationException("Unsupported feature type: " + type);
     }
 
+    public static boolean validate(@NotNull Feature.Identity identity, @NotNull NexoMinecraft nexo) {
+        if (!(identity instanceof Identity<?> minecraftIdentity) || minecraftIdentity.nexo != nexo) {
+            return false;
+        }
+        return VALID.remove(identity);
+    }
+
+    public enum RegistryType {
+        BUILTIN,
+        CUSTOM,
+        DIRECT
+    }
+
     public static final class Type<T extends Feature<?, ?>, M> {
+
+        private final Map<Location, T> indexed = new ConcurrentHashMap<>();
 
         private final @NotNull Class<M> minecraftType;
         private final @NotNull Feature.Type<T, ?> type;
@@ -265,7 +274,7 @@ public final class MinecraftFeature {
 
         public @NotNull Identity<M> identity(@NotNull NexoMinecraft nexo, @NotNull Location location) {
             Identity<M> identity = this.identityFactory.apply(nexo, location);
-            VALID_IDENTITIES.add(identity);
+            VALID.add(identity);
             return identity;
         }
 
@@ -277,7 +286,7 @@ public final class MinecraftFeature {
 
         public @NotNull T register(NexoMinecraft nexo, Feature<?, ?> feature) {
             T typed = type.cast(feature);
-            Feature<?, ?> previous = nexo.indexFeature(type, typed);
+            T previous = this.indexed(typed);
             if (previous != typed) {
                 throw new IllegalStateException("Feature " + feature.location() + " is already registered for type " + type.identifier());
             }
@@ -285,13 +294,13 @@ public final class MinecraftFeature {
         }
 
         public @NotNull T index(NexoMinecraft nexo, Holder<M> holder) {
-            if (index == null) {
+            if (this.index == null) {
                 throw new UnsupportedOperationException("Direct feature types do not support indexing");
             }
             Location location = NexoMinecraft.id(holder);
-            T feature = lookup(nexo, location);
+            T feature = this.lookup(location);
             if (feature == null) {
-                feature = type.cast(nexo.indexFeature(type, index.apply(nexo, holder)));
+                feature = this.indexed(this.index.apply(nexo, holder));
             }
             bind(feature, holder);
             return feature;
@@ -301,9 +310,8 @@ public final class MinecraftFeature {
             identity(feature).bind(holder);
         }
 
-        public @Nullable T lookup(NexoMinecraft nexo, Location location) {
-            Feature<?, ?> feature = nexo.getIndexedFeature(type, location);
-            return feature == null ? null : type.cast(feature);
+        public @Nullable T lookup(Location location) {
+            return this.indexed.get(location);
         }
 
         public @NotNull M convert(T feature) {
@@ -323,7 +331,7 @@ public final class MinecraftFeature {
             if (location == null) {
                 throw new IllegalArgumentException("Minecraft value is not registered in " + this.registry.location());
             }
-            T converted = lookup(nexo, NexoMinecraft.id(location));
+            T converted = this.lookup(NexoMinecraft.id(location));
             if (converted == null) {
                 throw new IllegalStateException("Minecraft feature " + location + " has not been indexed");
             }
@@ -353,13 +361,11 @@ public final class MinecraftFeature {
             };
         }
 
-    }
-
-    public static boolean validateIdentity(@NotNull Feature.Identity identity, @NotNull NexoMinecraft nexo) {
-        if (!(identity instanceof Identity<?> minecraftIdentity) || minecraftIdentity.nexo != nexo) {
-            return false;
+        private @NotNull T indexed(@NotNull T feature) {
+            T previous = indexed.putIfAbsent(feature.location(), feature);
+            return previous == null ? feature : previous;
         }
-        return VALID_IDENTITIES.remove(identity);
+
     }
 
     public static class Identity<M> implements Feature.Identity {

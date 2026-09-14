@@ -32,17 +32,16 @@ import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
-import dev.lucaargolo.nexo.feature.packet.MinecraftPacket;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacketPayload;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
 import dev.lucaargolo.nexo.language.MinecraftLanguageHandler;
 import dev.lucaargolo.nexo.mixed.UnitCacheMixed;
 import dev.lucaargolo.nexo.render.MinecraftRenderingHandler;
 import dev.lucaargolo.nexo.resource.MinecraftResourceType;
+import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import dev.lucaargolo.nexo.unit.block.MinecraftBlockUnit;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
 import dev.lucaargolo.nexo.unit.fluid.MinecraftFluidUnit;
-import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemCategoryUnit;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
 import dev.lucaargolo.nexo.unit.screen.MinecraftScreenUnit;
@@ -69,7 +68,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -83,10 +81,7 @@ import java.nio.file.FileSystem;
 import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Predicate;
@@ -107,8 +102,8 @@ public abstract class NexoMinecraft implements Nexo {
     protected final MinecraftLanguageHandler languageHandler;
 
     private final Map<Class<?>, Map<Event.Priority, CopyOnWriteArrayList<Predicate<?>>>> listeners = new ConcurrentHashMap<>();
+
     private final List<FeatureRegisteredEvent> pendingFeatureEvents = new ArrayList<>();
-    private final Map<Feature.Type<?, ?>, Map<Location, Feature<?, ?>>> featureRegistry = new ConcurrentHashMap<>();
 
     public NexoMinecraft() {
         this.discoveryHandler = Utils.loadPlatformClass(this, NexoModDiscoveryHandler.class, this);
@@ -120,20 +115,26 @@ public abstract class NexoMinecraft implements Nexo {
     protected final void init() {
         this.registerResource(Resource.Type.FONT, Graphics2D.DEFAULT_FONT);
 
-        this.registryHandler.init();
+        this.discoveryHandler.init();
         this.renderingHandler.init();
-        this.registryHandler.beginFeatureRegistration();
-        try {
-            this.registerFeature(TextData.TEXT, Location.of(MOD_ID, "text"));
-            this.discoveryHandler.init();
-        } finally {
-            this.registryHandler.endFeatureRegistration();
-            List<FeatureRegisteredEvent> events = List.copyOf(this.pendingFeatureEvents);
-            this.pendingFeatureEvents.clear();
-            events.forEach(this::emit);
-        }
+        this.registryHandler.init();
+        this.registryHandler.run(() -> {
+            this.registryHandler.begin();
+            try {
+                this.registerFeature(TextData.TEXT, Location.of(MOD_ID, "text"));
+                this.discoveryHandler.initializeMods();
+                this.discoveryHandler.getMods().forEach(this.languageHandler::load);
+            } finally {
+                this.registryHandler.end();
+                Iterator<FeatureRegisteredEvent> iterator = this.pendingFeatureEvents.iterator();
+                while(iterator.hasNext()) {
+                    this.emit(iterator.next());
+                    iterator.remove();
+                }
+            }
 
-        Feature.validateAll();
+            Feature.validateAll();
+        });
     }
 
     public NexoModDiscoveryHandler getDiscoveryHandler() {
@@ -237,28 +238,12 @@ public abstract class NexoMinecraft implements Nexo {
 
     @Override
     public boolean validate(@NotNull Feature.Identity identity) {
-        return MinecraftFeature.validateIdentity(identity, this);
+        return MinecraftFeature.validate(identity, this);
     }
 
     @Override
     public @Nullable <T extends Feature<T, U>, U extends Unit<T>> T getFeature(@NotNull Feature.Type<T, U> type, @NotNull Location location) {
-        return MinecraftFeature.of(type).lookup(this, location);
-    }
-
-    @ApiStatus.Internal
-    public final @NotNull Feature<?, ?> indexFeature(@NotNull Feature.Type<?, ?> type, @NotNull Feature<?, ?> feature) {
-        if (!type.isInstance(feature)) {
-            throw new IllegalArgumentException("Feature " + feature.getClass().getName() + " does not belong to type " + type.identifier());
-        }
-        Map<Location, Feature<?, ?>> registry = featureRegistry.computeIfAbsent(type, ignored -> new ConcurrentHashMap<>());
-        Feature<?, ?> previous = registry.putIfAbsent(feature.location(), feature);
-        return previous == null ? feature : previous;
-    }
-
-    @ApiStatus.Internal
-    public final @Nullable Feature<?, ?> getIndexedFeature(@NotNull Feature.Type<?, ?> type, @NotNull Location location) {
-        Map<Location, Feature<?, ?>> registry = featureRegistry.get(type);
-        return registry == null ? null : registry.get(location);
+        return MinecraftFeature.of(type).lookup(location);
     }
 
     @Override
@@ -453,7 +438,7 @@ public abstract class NexoMinecraft implements Nexo {
         }
         ResourceKey<LevelStem> key = Registries.levelToLevelStem(level.dimension());
         Location location = NexoMinecraft.id(key.location());
-        WorldBase world = MinecraftFeature.WORLD.lookup(this, location);
+        WorldBase world = MinecraftFeature.WORLD.lookup(location);
         if (world == null) {
             throw new IllegalStateException("Couldn't find world from level");
         }

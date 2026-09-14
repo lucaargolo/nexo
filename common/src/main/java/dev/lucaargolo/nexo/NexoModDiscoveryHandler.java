@@ -19,7 +19,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Consumer;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 
@@ -30,6 +29,10 @@ public abstract class NexoModDiscoveryHandler {
     private static final Map<String, URLClassLoader> LOADERS = new ConcurrentHashMap<>();
 
     protected final @NotNull Map<String, Nexo.Mod> mods = new ConcurrentHashMap<>();
+
+    private final List<ModDescriptor> discoveredMods = new ArrayList<>();
+    private boolean discoveryComplete;
+    private boolean modsInitialized;
 
     protected final @NotNull Nexo nexo;
 
@@ -49,10 +52,11 @@ public abstract class NexoModDiscoveryHandler {
 
     protected final void init(
             @NotNull Collection<@NotNull Path> jarPaths,
-            @NotNull Collection<@NotNull Path> dirPaths,
-            @NotNull Consumer<Nexo.Mod> afterModInitialized
+            @NotNull Collection<@NotNull Path> dirPaths
     ) {
-        ClassLoader parentCl = NexoModDiscoveryHandler.class.getClassLoader();
+        if (this.discoveryComplete) {
+            throw new IllegalStateException("Nexo mod discovery has already completed");
+        }
 
         List<ModDescriptor> descriptors = new ArrayList<>();
         for (Path jarPath : jarPaths) {
@@ -72,14 +76,31 @@ public abstract class NexoModDiscoveryHandler {
 
             Nexo.Mod mod = new Nexo.Mod(descriptor.id, descriptor.name, descriptor.description, descriptor.version, descriptor.authors, descriptor.sourcePath);
             mods.put(descriptor.id, mod);
-
-            if (descriptor.entrypoint != null && !descriptor.entrypoint.isEmpty()) {
-                instantiateMod(loadEntrypoint(descriptor, parentCl), nexo);
-            }
-            afterModInitialized.accept(mod);
+            this.discoveredMods.add(descriptor);
         }
 
+        this.discoveryComplete = true;
         NexoMinecraft.LOGGER.info("Nexo mod scan complete: {} entries, {} mods discovered", jarPaths.size() + dirPaths.size(), discovered);
+    }
+
+    public final void initializeMods() {
+        if (!this.discoveryComplete) {
+            throw new IllegalStateException("Nexo mods cannot be initialized before discovery completes");
+        }
+        if (this.modsInitialized) {
+            return;
+        }
+        this.modsInitialized = true;
+
+        ClassLoader parentCl = NexoModDiscoveryHandler.class.getClassLoader();
+        int initialized = 0;
+        for (ModDescriptor descriptor : this.discoveredMods) {
+            if (descriptor.entrypoint != null && !descriptor.entrypoint.isEmpty()) {
+                instantiateMod(loadEntrypoint(descriptor, parentCl), nexo);
+                initialized++;
+            }
+        }
+        NexoMinecraft.LOGGER.info("Nexo mod initialization complete: {} mods initialized", initialized);
     }
 
     protected static void addPath(@NotNull Path path, @NotNull Collection<@NotNull Path> jars, @NotNull Collection<@NotNull Path> dirs) {

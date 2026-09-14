@@ -59,8 +59,7 @@ public class FabricNexoModDiscoveryHandler extends NexoModDiscoveryHandler {
             }
         }
 
-        FabricNexoMinecraft nexo = (FabricNexoMinecraft) this.nexo;
-        init(jars, dirs, nexo.getLanguageHandler()::load);
+        init(jars, dirs);
         registerNexoMods();
     }
 

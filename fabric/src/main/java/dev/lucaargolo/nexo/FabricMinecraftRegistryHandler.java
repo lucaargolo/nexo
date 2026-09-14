@@ -3,7 +3,6 @@ package dev.lucaargolo.nexo;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import dev.lucaargolo.nexo.api.Nexo;
-import dev.lucaargolo.nexo.api.event.FeatureRegisteredEvent;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.VaultFactory;
@@ -19,8 +18,8 @@ import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.item.MinecraftItemCategory;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
-import dev.lucaargolo.nexo.unit.FabricVaultItemStorage;
 import dev.lucaargolo.nexo.unit.FabricVaultFluidStorage;
+import dev.lucaargolo.nexo.unit.FabricVaultItemStorage;
 import dev.lucaargolo.nexo.unit.screen.MinecraftScreenUnit;
 import io.netty.buffer.Unpooled;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
@@ -95,7 +94,7 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
                 MinecraftFeature.Type<?, Object> typedType = featureTypeClass.cast(type);
                 view.registerEntryAdded(typedType.registry(), (raw, id, value) -> {
                     Holder.Reference<Object> holder = view.getOptional(typedType.registry()).flatMap(registry -> registry.getHolder(raw)).orElseThrow();
-                    emitFeatureRegistered(new FeatureRegisteredEvent(NexoMinecraft.id(id), typedType.index(this.nexo(), holder)));
+                    emitFeatureRegistered(NexoMinecraft.id(id), typedType.index(this.nexo(), holder));
                     dynamicHolders.put(holder.key(), holder);
                 });
             });
@@ -112,6 +111,11 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     @Override
+    public void run(@NotNull Runnable registration) {
+        registration.run();
+    }
+
+    @Override
     public <T> @NotNull Holder<T> registerBuiltinFeature(@NotNull Registry<T> registry, @NotNull ResourceLocation id, @NotNull Supplier<T> feature) {
         return Registry.registerForHolder(registry, id, feature.get());
     }
@@ -125,7 +129,7 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
     protected <M> void addBuiltinRegistryListener(@NotNull MinecraftFeature.Type<?, M> type) {
         RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY).registry(type.registry()).ifPresent(registry -> {
             RegistryEntryAddedCallback.allEntries(registry, holder -> {
-                emitFeatureRegistered(new FeatureRegisteredEvent(NexoMinecraft.id(holder), type.index(this.nexo(), holder)));
+                emitFeatureRegistered(NexoMinecraft.id(holder), type.index(this.nexo(), holder));
             });
         });
     }

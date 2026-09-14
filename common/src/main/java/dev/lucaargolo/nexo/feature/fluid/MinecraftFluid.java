@@ -4,9 +4,8 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.util.Location;
-import dev.lucaargolo.nexo.feature.data.MinecraftPropertyData;
-
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
+import dev.lucaargolo.nexo.feature.data.MinecraftPropertyData;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -92,7 +91,7 @@ public final class MinecraftFluid extends FluidBase {
     }
 
     public static @Nullable Entry entry(@NotNull NexoMinecraft nexo, @NotNull Location location) {
-        FluidBase fluid = MinecraftFeature.FLUID.lookup(nexo, location);
+        FluidBase fluid = MinecraftFeature.FLUID.lookup(location);
         return fluid == null ? null : entry(fluid);
     }
 

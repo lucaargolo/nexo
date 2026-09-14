@@ -10,6 +10,7 @@ import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.unit.Unit;
+import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
@@ -36,7 +37,7 @@ public abstract class MinecraftRegistryHandler {
     protected final Map<ResourceKey<?>, Holder<?>> dynamicHolders = new LinkedHashMap<>();
 
     private final List<FeatureRegisteredEvent> pendingFeatureEvents = new ArrayList<>();
-    private boolean featureRegistrationActive = false;
+    private boolean active = false;
 
     private final @NotNull NexoMinecraft nexo;
 
@@ -60,20 +61,25 @@ public abstract class MinecraftRegistryHandler {
         }
     }
 
-    public void beginFeatureRegistration() {
-        featureRegistrationActive = true;
+    public abstract void run(@NotNull Runnable registration);
+
+    public void begin() {
+        this.active = true;
     }
 
-    public void endFeatureRegistration() {
-        featureRegistrationActive = false;
-        List<FeatureRegisteredEvent> events = List.copyOf(pendingFeatureEvents);
-        pendingFeatureEvents.clear();
-        events.forEach(this.nexo()::emit);
+    public void end() {
+        this.active = false;
+        Iterator<FeatureRegisteredEvent> iterator = this.pendingFeatureEvents.iterator();
+        while(iterator.hasNext()) {
+            this.nexo.emit(iterator.next());
+            iterator.remove();
+        }
     }
 
-    protected void emitFeatureRegistered(@NotNull FeatureRegisteredEvent event) {
-        if (featureRegistrationActive) {
-            pendingFeatureEvents.add(event);
+    protected void emitFeatureRegistered(@NotNull Location location, @NotNull Feature<?, ?> value) {
+        FeatureRegisteredEvent event = new FeatureRegisteredEvent(location, value);
+        if (this.active) {
+            this.pendingFeatureEvents.add(event);
         } else {
             this.nexo().emit(event);
         }

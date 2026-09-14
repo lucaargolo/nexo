@@ -2,7 +2,6 @@ package dev.lucaargolo.nexo;
 
 import com.mojang.serialization.Codec;
 import dev.lucaargolo.nexo.api.Nexo;
-import dev.lucaargolo.nexo.api.event.FeatureRegisteredEvent;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.VaultFactory;
@@ -19,8 +18,8 @@ import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.item.MinecraftItemCategory;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
-import dev.lucaargolo.nexo.unit.NeoForgeVaultItemHandler;
 import dev.lucaargolo.nexo.unit.NeoForgeVaultFluidHandler;
+import dev.lucaargolo.nexo.unit.NeoForgeVaultItemHandler;
 import dev.lucaargolo.nexo.unit.screen.MinecraftScreenUnit;
 import dev.lucaargolo.nexo.util.DynamicRegistryView;
 import net.minecraft.client.gui.screens.Screen;
@@ -50,9 +49,9 @@ import net.neoforged.neoforge.attachment.IAttachmentHolder;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.network.IContainerFactory;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -78,6 +77,9 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
     private final ThreadLocal<Set<Object>> activeVaultFeatures = ThreadLocal.withInitial(() -> Collections.newSetFromMap(new IdentityHashMap<>()));
 
     private final Set<ResourceKey<? extends Registry<?>>> firedRegistries = ConcurrentHashMap.newKeySet();
+
+    private boolean registeringNexoFeatures;
+    private boolean nexoFeaturesRegistered;
 
     public NeoForgeMinecraftRegistryHandler(NeoForgeNexoMinecraft nexo) {
         super(nexo);
@@ -110,10 +112,27 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
         });
     }
 
+    @Override
+    public void run(@NotNull Runnable registration) {
+        NeoForgeNexoMinecraft nexo = (NeoForgeNexoMinecraft) this.nexo();
+        nexo.modBus().addListener(RegisterEvent.class, event -> {
+            if (this.nexoFeaturesRegistered) {
+                return;
+            }
+            this.nexoFeaturesRegistered = true;
+            this.registeringNexoFeatures = true;
+            try {
+                registration.run();
+            } finally {
+                this.registeringNexoFeatures = false;
+            }
+        });
+    }
+
     private <M> void addDynamicRegistryListener(DynamicRegistryView view, MinecraftFeature.Type<?, M> type) {
         view.registerEntryAdded(type.registry(), (r, raw, id, value) -> {
             Holder.Reference<M> holder = view.getOptional(type.registry()).flatMap(registry -> registry.getHolder(raw)).orElseThrow();
-            emitFeatureRegistered(new FeatureRegisteredEvent(NexoMinecraft.id(holder), type.index(this.nexo(), holder)));
+            emitFeatureRegistered(NexoMinecraft.id(holder), type.index(this.nexo(), holder));
             dynamicHolders.put(holder.key(), holder);
         });
     }
@@ -124,14 +143,13 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     private <R> Holder<R> registerDeferred(Registry<R> registry, ResourceLocation id, Supplier<R> feature) {
-        DeferredRegister<R> deferredRegistry = getOrCreateDeferredRegister(registry, id.getNamespace());
-        if (this.firedRegistries.contains(registry.key())) {
-            // The RegisterEvent for this registry already fired: DeferredRegister rejects new entries after
-            // that point, but the registry stays unfrozen for the whole postRegisterEvents window, so
-            // register directly (this mirrors how Fabric registers builtin features).
+        if (this.registeringNexoFeatures || this.firedRegistries.contains(registry.key())) {
+            // NeoForge unfreezes every registry before dispatching the first RegisterEvent. Nexo initializes
+            // its mods from that event and registers directly so every feature is usable during its entrypoint,
+            // matching Fabric. Registrations made after a registry's event use the same open window.
             return Registry.registerForHolder(registry, id, feature.get());
         }
-        return deferredRegistry.register(id.getPath(), feature);
+        return getOrCreateDeferredRegister(registry, id.getNamespace()).register(id.getPath(), feature);
     }
 
     @Override
@@ -149,7 +167,7 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
     protected <M> void addBuiltinRegistryListener(MinecraftFeature.Type<?, M> type) {
         RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY).registry(type.registry()).ifPresent(registry -> {
             Consumer<Holder<M>> consumer = (holder) -> {
-                emitFeatureRegistered(new FeatureRegisteredEvent(NexoMinecraft.id(holder), type.index(this.nexo(), holder)));
+                emitFeatureRegistered(NexoMinecraft.id(holder), type.index(this.nexo(), holder));
             };
             registry.addCallback((AddCallback<M>) (r, raw, id, value) -> {
                 // Look the holder up by key: the raw id only matches the appended byId index during
