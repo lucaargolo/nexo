@@ -31,20 +31,26 @@ public class MinecraftRoleType<F extends Feature<?, ?>, M, E, P> {
 
     private static final Map<Feature.Type<?, ?>, List<MinecraftRoleType<?, ?, ?, ?>>> TYPES = new ConcurrentHashMap<>();
 
-    public static final MinecraftRoleType<ItemBase, Item, Item, Item.Properties> BLOCK_ITEM = new MinecraftRoleType<>(Feature.Type.ITEM, Item.class, MinecraftBlockItemRole::craft, MinecraftBlockItemRole::uncraft);
-    public static final MinecraftRoleType<EntityBase, EntityType<?>, Entity, MinecraftEntity.Parameters> PLAYER = new MinecraftRoleType<>(Feature.Type.ENTITY, Nexo.type(EntityType.class), MinecraftPlayerRole::craft, null);
-    public static final MinecraftRoleType<ScreenBase<?>, MinecraftScreen.ScreenCrafter<?>, Screen, MinecraftScreen.ScreenParameters<?>> INVENTORY_SCREEN = new MinecraftRoleType<>(Feature.Type.SCREEN, Nexo.type(MinecraftScreen.ScreenCrafter.class), MinecraftInventoryRole::craftScreen, null);
-    public static final MinecraftRoleType<ScreenBase<?>, MinecraftScreen.MenuCrafter<?>, MinecraftScreen.ExtendedMenu<?>, MinecraftScreen.MenuParameters<?>> INVENTORY_MENU = new MinecraftRoleType<>(Feature.Type.SCREEN, Nexo.type(MinecraftScreen.MenuCrafter.class), MinecraftInventoryRole::craftMenu, null);
+    public static final MinecraftRoleType<ItemBase, Item, Item, Item.Properties> BLOCK_ITEM = new MinecraftRoleType<>(Feature.Type.ITEM, Item.class, Item.class, MinecraftBlockItemRole::craft, MinecraftBlockItemRole::uncraft);
+    public static final MinecraftRoleType<EntityBase, EntityType<?>, Entity, MinecraftEntity.Parameters> PLAYER = new MinecraftRoleType<>(Feature.Type.ENTITY, Nexo.type(EntityType.class), Entity.class, MinecraftPlayerRole::craft, null);
+    public static final MinecraftRoleType<ScreenBase<?>, MinecraftScreen.ScreenCrafter<?>, Screen, MinecraftScreen.ScreenParameters<?>> INVENTORY_SCREEN = new MinecraftRoleType<>(Feature.Type.SCREEN, Nexo.type(MinecraftScreen.ScreenCrafter.class), () -> Screen.class, () -> MinecraftInventoryRole::craftScreen, null);
+    public static final MinecraftRoleType<ScreenBase<?>, MinecraftScreen.MenuCrafter<?>, MinecraftScreen.ExtendedMenu<?>, MinecraftScreen.MenuParameters<?>> INVENTORY_MENU = new MinecraftRoleType<>(Feature.Type.SCREEN, Nexo.type(MinecraftScreen.MenuCrafter.class), Nexo.type(MinecraftScreen.ExtendedMenu.class), MinecraftInventoryRole::craftMenu, null);
 
     private final @NotNull Feature.Type<F, ?> type;
     private final @NotNull Class<M> clazz;
-    private final @NotNull BiFunction<NexoMinecraft, F, @Nullable Info<E, P>> craft;
+    private final @NotNull Supplier<Class<E>> extensionTypeSupplier;
+    private final @NotNull Supplier<BiFunction<NexoMinecraft, F, @Nullable Info<E, P>>> craftSupplier;
     private final @Nullable BiFunction<NexoMinecraft, M, @Nullable Role> uncraft;
 
-    public MinecraftRoleType(@NotNull Feature.Type<F, ?> type, @NotNull Class<M> clazz, @NotNull BiFunction<NexoMinecraft, F, @Nullable Info<E, P>> craft, @Nullable BiFunction<NexoMinecraft, M, @Nullable Role> uncraft) {
+    public MinecraftRoleType(@NotNull Feature.Type<F, ?> type, @NotNull Class<M> clazz, @NotNull Class<E> extensionType, @NotNull BiFunction<NexoMinecraft, F, @Nullable Info<E, P>> craft, @Nullable BiFunction<NexoMinecraft, M, @Nullable Role> uncraft) {
+        this(type, clazz, () -> extensionType, () -> craft, uncraft);
+    }
+
+    public MinecraftRoleType(@NotNull Feature.Type<F, ?> type, @NotNull Class<M> clazz, @NotNull Supplier<Class<E>> extensionTypeSupplier, @NotNull Supplier<BiFunction<NexoMinecraft, F, @Nullable Info<E, P>>> craftSupplier, @Nullable BiFunction<NexoMinecraft, M, @Nullable Role> uncraft) {
         this.type = Objects.requireNonNull(type, "type");
         this.clazz = Objects.requireNonNull(clazz, "clazz");
-        this.craft = Objects.requireNonNull(craft, "craft");
+        this.extensionTypeSupplier = Objects.requireNonNull(extensionTypeSupplier, "extensionTypeSupplier");
+        this.craftSupplier = Objects.requireNonNull(craftSupplier, "craftSupplier");
         this.uncraft = uncraft;
         register(this);
     }
@@ -66,7 +72,7 @@ public class MinecraftRoleType<F extends Feature<?, ?>, M, E, P> {
 
     private @Nullable Info<E, P> innerCraft(@NotNull NexoMinecraft nexo, @NotNull Feature<?, ?> feature) {
         if (this.type.isInstance(feature)) {
-            return this.craft.apply(nexo, this.type.cast(feature));
+            return this.craftSupplier.get().apply(nexo, this.type.cast(feature));
         }
         return null;
     }
@@ -81,6 +87,15 @@ public class MinecraftRoleType<F extends Feature<?, ?>, M, E, P> {
     public static <F extends Feature<?, ?>, M, E, P> @Nullable Info<E, P> craft(@NotNull NexoMinecraft nexo, @NotNull F feature, @NotNull Class<M> type) {
         List<MinecraftRoleType<?, ?, ?, ?>> list = registered(feature.type());
         for (MinecraftRoleType<?, ?, ?, ?> roleType : list) {
+            Class<?> roleExtensionType;
+            try {
+                roleExtensionType = roleType.extensionTypeSupplier.get();
+            } catch (Throwable t) {
+                continue;
+            }
+            if (!type.isAssignableFrom(roleExtensionType)) {
+                continue;
+            }
             @Nullable Info<?, ?> optional = roleType.innerCraft(nexo, feature);
             if (optional != null) {
                 if (type.isAssignableFrom(optional.extender().type())) {

@@ -23,6 +23,7 @@ import dev.lucaargolo.nexo.api.render.Graphics2D;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
+
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemCategoryUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
@@ -34,6 +35,7 @@ import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacketPayload;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
+
 import dev.lucaargolo.nexo.language.MinecraftLanguageHandler;
 import dev.lucaargolo.nexo.mixed.UnitCacheMixed;
 import dev.lucaargolo.nexo.render.MinecraftRenderingHandler;
@@ -98,7 +100,7 @@ public abstract class NexoMinecraft implements Nexo {
 
     protected final NexoModDiscoveryHandler discoveryHandler;
     protected final MinecraftRegistryHandler registryHandler;
-    protected final MinecraftRenderingHandler renderingHandler;
+    protected @Nullable MinecraftRenderingHandler renderingHandler;
     protected final MinecraftLanguageHandler languageHandler;
 
     private final Map<Class<?>, Map<Event.Priority, CopyOnWriteArrayList<Predicate<?>>>> listeners = new ConcurrentHashMap<>();
@@ -108,15 +110,17 @@ public abstract class NexoMinecraft implements Nexo {
     public NexoMinecraft() {
         this.discoveryHandler = Utils.loadPlatformClass(this, NexoModDiscoveryHandler.class, this);
         this.registryHandler = Utils.loadPlatformClass(this, MinecraftRegistryHandler.class, this);
-        this.renderingHandler = Utils.loadPlatformClass(this, MinecraftRenderingHandler.class, this);
         this.languageHandler = new MinecraftLanguageHandler(this);
     }
 
     protected final void init() {
+        if (this.getSide().isClient()) {
+            this.renderingHandler = Utils.loadPlatformClass(this, MinecraftRenderingHandler.class, this);
+            this.renderingHandler.init();
+        }
         this.registerResource(Resource.Type.FONT, Graphics2D.DEFAULT_FONT);
 
         this.discoveryHandler.init();
-        this.renderingHandler.init();
         this.registryHandler.init();
         this.registryHandler.run(() -> {
             this.registryHandler.begin();
@@ -146,7 +150,7 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     public MinecraftRenderingHandler getRenderingHandler() {
-        return renderingHandler;
+        return Objects.requireNonNull(renderingHandler, "Rendering is unavailable on a dedicated server");
     }
 
     public MinecraftLanguageHandler getLanguageHandler() {
@@ -219,18 +223,20 @@ public abstract class NexoMinecraft implements Nexo {
             }
         }
 
-        // 3. Try Minecraft resource manager (any namespace, any resource type)
-        try {
-            ResourceLocation rl = NexoMinecraft.rl(location);
-            Minecraft minecraft = Minecraft.getInstance();
-            var optResource = minecraft.getResourceManager().getResource(rl);
-            if (optResource.isPresent()) {
-                try (InputStream is = optResource.get().open()) {
-                    return is.readAllBytes();
+        // 3. Try the client resource manager (any namespace, any resource type)
+        if (this.getSide().isClient()) {
+            try {
+                ResourceLocation rl = NexoMinecraft.rl(location);
+                Minecraft minecraft = Minecraft.getInstance();
+                var optResource = minecraft.getResourceManager().getResource(rl);
+                if (optResource.isPresent()) {
+                    try (InputStream is = optResource.get().open()) {
+                        return is.readAllBytes();
+                    }
                 }
+            } catch (Exception e) {
+                LOGGER.debug("Failed to read resource {} from Minecraft resource manager", location);
             }
-        } catch (Exception e) {
-            LOGGER.debug("Failed to read resource {} from Minecraft resource manager", location);
         }
 
         return null;
@@ -238,7 +244,7 @@ public abstract class NexoMinecraft implements Nexo {
 
     @Override
     public boolean validate(@NotNull Feature.Identity identity) {
-        return MinecraftFeature.validate(identity, this);
+        return MinecraftFeature.validate(this, identity);
     }
 
     @Override
@@ -365,7 +371,8 @@ public abstract class NexoMinecraft implements Nexo {
         if (screen instanceof MinecraftScreen minecraftScreen) {
             return Utils.<MinecraftScreenUnit<D>>loadPlatformClass(this, MinecraftScreenUnit.class, this, screen, screen.role(), minecraftScreen.screen());
         }
-        return Utils.<MinecraftScreenUnit<D>>loadPlatformClass(this, MinecraftScreenUnit.class, this, screen, screen.role(), MinecraftScreen.crafter(screen));
+        MinecraftScreen.ScreenCrafter<D> crafter = this.getSide().isClient() ? Nexo.<MinecraftScreen.ScreenCrafter<D>>type(MinecraftScreen.ScreenCrafter.class).cast(MinecraftScreen.crafter(screen)) : null;
+        return Utils.<MinecraftScreenUnit<D>>loadPlatformClass(this, MinecraftScreenUnit.class, this, screen, screen.role(), crafter);
     }
 
     public @NotNull BlockUnit stateToUnit(@NotNull BlockState state) {

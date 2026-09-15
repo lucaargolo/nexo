@@ -4,6 +4,7 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.render.font.Font;
 import dev.lucaargolo.nexo.api.resource.font.FontResource;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.render.font.MinecraftFont;
 import org.jetbrains.annotations.NotNull;
 
@@ -44,23 +45,25 @@ public final class MinecraftFontResource extends FontResource {
     @NotNull
     public static FontResource register(@NotNull NexoMinecraft nexo, @NotNull Location location) {
         Font loaded = Font.load(nexo, location);
-        return register(location, loaded);
+        return register(nexo, location, loaded);
     }
 
     @NotNull
     public static FontResource register(@NotNull NexoMinecraft nexo, @NotNull Location location, byte @NotNull [] data) {
         Font loaded = Font.load(nexo, location, data);
-        return register(location, loaded);
+        return register(nexo, location, loaded);
     }
 
-    private static FontResource register(@NotNull Location location, Font loaded) {
+    private static FontResource register(@NotNull NexoMinecraft nexo, @NotNull Location location, Font loaded) {
         if (loaded == null) {
             throw new IllegalArgumentException("Could not load font " + location);
         }
 
         FontResource resource = new MinecraftFontResource(location, true, () -> loaded);
         RESOURCE_MAP.put(location, resource);
-        MinecraftFont.register(location, loaded);
+        if (nexo.getSide() == Side.CLIENT) {
+            MinecraftFont.register(location, loaded);
+        }
         return resource;
     }
 

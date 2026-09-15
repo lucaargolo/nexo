@@ -5,6 +5,7 @@ import dev.lucaargolo.nexo.util.Utils;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforgespi.language.IModFileInfo;
 
 import java.io.File;
 import java.io.IOException;
@@ -72,8 +73,9 @@ public class NeoForgeNexoModDiscoveryHandler extends NexoModDiscoveryHandler {
             List<Object> sortedList = new ArrayList<>(Utils.<List<Object>>getField(ModList.class, "sortedList", modList));
             Utils.setField(ModList.class, "sortedList", modList, sortedList);
 
+            IModFileInfo owningFile = modList.getModContainerById(NexoMinecraft.MOD_ID).orElseThrow().getModInfo().getOwningFile();
             for (Nexo.Mod mod : this.mods.values()) {
-                NeoForgeNexoModContainer container = new NeoForgeNexoModContainer(mod);
+                NeoForgeNexoModContainer container = new NeoForgeNexoModContainer(mod, owningFile);
                 modsList.add(container);
                 indexedMods.put(mod.value(), container);
                 sortedContainers.add(container);

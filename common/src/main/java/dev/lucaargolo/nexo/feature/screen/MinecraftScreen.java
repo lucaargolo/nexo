@@ -10,16 +10,12 @@ import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
-
 import dev.lucaargolo.nexo.input.GlfwKeyConversions;
-import dev.lucaargolo.nexo.render.DynamicMinecraftGraphics2D;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
 import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -41,7 +37,7 @@ public final class MinecraftScreen extends ScreenBase<Text> {
 
     private final @NotNull Screen screen;
 
-    private MinecraftScreen(@NotNull NexoMinecraft nexo, @NotNull Screen screen) {
+    public MinecraftScreen(@NotNull NexoMinecraft nexo, @NotNull Screen screen) {
         super(MinecraftRoleType.uncraft(nexo, Type.SCREEN, screen), TextData.TEXT);
         this.identify(nexo, MinecraftFeature.SCREEN.identity(nexo, location(nexo, screen)));
         this.screen = screen;
@@ -58,16 +54,15 @@ public final class MinecraftScreen extends ScreenBase<Text> {
     }
 
     public static <D> @NotNull ScreenBase<D> register(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> screen) {
-        ScreenCrafter<?> screenCrafter = MinecraftFeature.SCREEN.craft(nexo, screen).get();
-        Identity identity = identity(screen);
-        identity.bindCrafter(screenCrafter);
+        if (nexo.getSide().isClient()) {
+            identity(screen).bindCrafter(MinecraftFeature.SCREEN.craft(nexo, screen).get());
+        }
         if (MinecraftScreen.isDynamicScreen(screen)) {
-            Class<ScreenCrafter<D>> screenCrafterType = Nexo.type(ScreenCrafter.class);
             Class<MenuCrafter<D>> menuCrafterType = Nexo.type(MenuCrafter.class);
             MenuCrafter<?> menuCrafter = MinecraftFeature.SCREEN.craft(nexo, MenuCrafter.class, screen).get();
-            MenuType<?> menuType = nexo.getRegistryHandler().craftMenuType(screen, menuCrafterType.cast(menuCrafter), screenCrafterType.cast(screenCrafter)).type();
+            MenuType<?> menuType = nexo.getRegistryHandler().craftMenuType(screen, menuCrafterType.cast(menuCrafter)).type();
             Holder<MenuType<?>> menuHolder = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.MENU, NexoMinecraft.rl(screen.location()), () -> menuType);
-            identity.bindMenu(menuHolder);
+            identity(screen).bindMenu(menuHolder);
         }
         return screen;
     }
@@ -96,15 +91,8 @@ public final class MinecraftScreen extends ScreenBase<Text> {
         });
         extender.override("render", void.class, GuiGraphics.class, int.class, int.class, float.class, (screen, superCall, graphics, mouseX, mouseY, partialTick) -> {
             superCall.apply(screen, graphics, mouseX, mouseY, partialTick);
-            DynamicMinecraftGraphics2D g = new DynamicMinecraftGraphics2D(nexo, graphics.pose(), graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
-            try {
-                nexo.screenToUnit(screen, feature).mouse().set(mouseX, mouseY);
-                nexo.screenToUnit(screen, feature).render(g);
-            } catch (Throwable t) {
-                NexoMinecraft.LOGGER.error("Failed to render Nexo screen {}", feature.location(), t);
-                throw t;
-            } finally {
-                g.finish();
+            if (nexo.getRenderingHandler() != null) {
+                nexo.getRenderingHandler().renderScreen(screen, feature, graphics, mouseX, mouseY);
             }
             return null;
         });
@@ -137,7 +125,7 @@ public final class MinecraftScreen extends ScreenBase<Text> {
             nexo.screenToUnit(screen, feature).handleMouseMoved(mouseX, mouseY);
             return null;
         });
-        Function<ScreenParameters<?>, M> screenFactory = factory != null ? factory : parameters -> extender.instantiate(parameters.title);
+        Function<ScreenParameters<?>, M> screenFactory = factory != null ? factory : parameters -> extender.instantiate(parameters.title());
         return screenFactory::apply;
     }
 
@@ -188,8 +176,9 @@ public final class MinecraftScreen extends ScreenBase<Text> {
         return base.role() != null;
     }
 
-    public static @NotNull ScreenCrafter<?> crafter(@NotNull ScreenBase<?> screen) {
-        return identity(screen).crafter();
+    public static <D> @NotNull ScreenCrafter<D> crafter(@NotNull ScreenBase<D> screen) {
+        Class<ScreenCrafter<D>> type = Nexo.type(ScreenCrafter.class);
+        return type.cast(identity(screen).crafter());
     }
 
     public static @NotNull Holder<MenuType<?>> menuHolder(@NotNull ScreenBase<?> screen) {
@@ -258,9 +247,7 @@ public final class MinecraftScreen extends ScreenBase<Text> {
 
         @NotNull MenuType<?> type();
 
-        @NotNull ExtendedMenu<D> craftMenu(int id, @NotNull Inventory inventory, @NotNull D data, @Nullable Unit<?> owner);
-
-        @NotNull AbstractContainerScreen<ExtendedMenu<D>> craftScreen(@NotNull ExtendedMenu<D> menu, @NotNull Inventory inventory, @NotNull Component title);
+        @NotNull ExtendedMenu<D> craft(int id, @NotNull Inventory inventory, @NotNull D data, @Nullable Unit<?> owner);
 
     }
 

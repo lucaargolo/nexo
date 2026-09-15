@@ -25,9 +25,7 @@ public class MinecraftInventoryRole {
     public static @Nullable MinecraftRoleType.Info<Screen, MinecraftScreen.ScreenParameters<?>> craftScreen(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<?> base) {
         if (base.role() instanceof InventoryRole(@NotNull List<InventoryRole.Config> configs)) {
             Utils.Extender<Screen> extender = Utils.extend(nexo, AbstractContainerScreen.class);
-            extender.override("renderBg", void.class, GuiGraphics.class, float.class, int.class, int.class, (screen, superCall, graphics, partial, mouseX, mouseY) -> {
-                return null;
-            });
+            extender.override("renderBg", void.class, GuiGraphics.class, float.class, int.class, int.class, (screen, superCall, graphics, partial, mouseX, mouseY) -> null);
             return new MinecraftRoleType.Info<>(extender, parameters -> extender.instantiate(parameters.menu(), parameters.inventory(), parameters.title()));
         }
         return null;

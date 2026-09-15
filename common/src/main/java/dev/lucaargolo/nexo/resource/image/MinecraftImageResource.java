@@ -4,6 +4,7 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.render.image.Image;
 import dev.lucaargolo.nexo.api.resource.image.ImageResource;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Side;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -64,7 +65,9 @@ public final class MinecraftImageResource extends ImageResource {
 
         ImageResource resource = new MinecraftImageResource(location, true, () -> loaded);
         RESOURCE_MAP.put(location, resource);
-        nexo.getRenderingHandler().atlasHandler().register(resource);
+        if (nexo.getSide() == Side.CLIENT) {
+            nexo.getRenderingHandler().atlasHandler().register(resource);
+        }
         return resource;
     }
 }

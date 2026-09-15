@@ -38,8 +38,6 @@ import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.SlottedStorage;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.CombinedSlottedStorage;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
@@ -179,16 +177,15 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     @Override
-    public <D> MinecraftScreen.ExtendedMenuType<D> craftMenuType(@NotNull ScreenBase<D> screen, @NotNull MinecraftScreen.MenuCrafter<D> menuCrafter, @NotNull MinecraftScreen.ScreenCrafter<D> screenCrafter) {
-        return new ExtendedMenuTypeImpl<>(screen, menuCrafter, screenCrafter);
+    public <D> MinecraftScreen.ExtendedMenuType<D> craftMenuType(@NotNull ScreenBase<D> screen, @NotNull MinecraftScreen.MenuCrafter<D> menuCrafter) {
+        return new ExtendedMenuTypeImpl<>(screen, menuCrafter);
     }
 
     private final class ExtendedMenuTypeImpl<D> extends ExtendedScreenHandlerType<AbstractContainerMenu, Pair<D, byte[]>> implements MinecraftScreen.ExtendedMenuType<D> {
 
         private final MinecraftScreen.MenuCrafter<D> menuCrafter;
-        private final MinecraftScreen.ScreenCrafter<D> screenCrafter;
 
-        public ExtendedMenuTypeImpl(@NotNull ScreenBase<D> screen, MinecraftScreen.MenuCrafter<D> menuCrafter, MinecraftScreen.ScreenCrafter<D> screenCrafter) {
+        public ExtendedMenuTypeImpl(@NotNull ScreenBase<D> screen, MinecraftScreen.MenuCrafter<D> menuCrafter) {
             super((id, inventory, pair) -> {
                 Level level = inventory.player.level();
                 RegistryFriendlyByteBuf ownerBuffer = new RegistryFriendlyByteBuf(Unpooled.wrappedBuffer(pair.getSecond()), level.registryAccess());
@@ -213,7 +210,6 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
                 }
             });
             this.menuCrafter = menuCrafter;
-            this.screenCrafter = screenCrafter;
         }
 
         @Override
@@ -222,15 +218,8 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
         }
 
         @Override
-        public @NotNull MinecraftScreen.ExtendedMenu<D> craftMenu(int id, @NotNull Inventory inventory, @NotNull D data, @Nullable Unit<?> owner) {
+        public @NotNull MinecraftScreen.ExtendedMenu<D> craft(int id, @NotNull Inventory inventory, @NotNull D data, @Nullable Unit<?> owner) {
             return this.menuCrafter.craft(new MinecraftScreen.MenuParameters<>(this, id, inventory, data, owner));
-        }
-
-        @Override
-        public @NotNull AbstractContainerScreen<MinecraftScreen.ExtendedMenu<D>> craftScreen(@NotNull MinecraftScreen.ExtendedMenu<D> menu, @NotNull Inventory inventory, @NotNull Component title) {
-            Class<AbstractContainerScreen<MinecraftScreen.ExtendedMenu<D>>> screenType = Nexo.type(AbstractContainerScreen.class);
-            Screen screen = this.screenCrafter.craft(new MinecraftScreen.ScreenParameters<>(menu, inventory, title, menu.data()));
-            return screenType.cast(screen);
         }
 
     }

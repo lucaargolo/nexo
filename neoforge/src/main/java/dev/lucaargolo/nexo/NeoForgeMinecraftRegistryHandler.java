@@ -22,8 +22,6 @@ import dev.lucaargolo.nexo.unit.NeoForgeVaultFluidHandler;
 import dev.lucaargolo.nexo.unit.NeoForgeVaultItemHandler;
 import dev.lucaargolo.nexo.unit.screen.MinecraftScreenUnit;
 import dev.lucaargolo.nexo.util.DynamicRegistryView;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
@@ -246,19 +244,17 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     @Override
-    public <D> MinecraftScreen.ExtendedMenuType<D> craftMenuType(@NotNull ScreenBase<D> screen, @NotNull MinecraftScreen.MenuCrafter<D> menuCrafter, @NotNull MinecraftScreen.ScreenCrafter<D> screenCrafter) {
-        return new ExtendedMenuTypeImpl<>(this.nexo(), screen, menuCrafter, screenCrafter);
+    public <D> MinecraftScreen.ExtendedMenuType<D> craftMenuType(@NotNull ScreenBase<D> screen, @NotNull MinecraftScreen.MenuCrafter<D> menuCrafter) {
+        return new ExtendedMenuTypeImpl<>(this.nexo(), screen, menuCrafter);
     }
 
     private static final class ExtendedMenuTypeImpl<D> extends MenuType<AbstractContainerMenu> implements MinecraftScreen.ExtendedMenuType<D> {
 
         private final MinecraftScreen.MenuCrafter<D> menuCrafter;
-        private final MinecraftScreen.ScreenCrafter<D> screenCrafter;
 
-        public ExtendedMenuTypeImpl(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> screen, MinecraftScreen.MenuCrafter<D> menuCrafter, MinecraftScreen.ScreenCrafter<D> screenCrafter) {
+        public ExtendedMenuTypeImpl(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> screen, MinecraftScreen.MenuCrafter<D> menuCrafter) {
             super(createMenuFactory(nexo, screen, menuCrafter), FeatureFlags.VANILLA_SET);
             this.menuCrafter = menuCrafter;
-            this.screenCrafter = screenCrafter;
         }
 
         private static <D> IContainerFactory<AbstractContainerMenu> createMenuFactory(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> screen, @NotNull MinecraftScreen.MenuCrafter<D> menuCrafter) {
@@ -275,15 +271,8 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
         }
 
         @Override
-        public @NotNull MinecraftScreen.ExtendedMenu<D> craftMenu(int id, @NotNull Inventory inventory, @NotNull D data, @Nullable Unit<?> owner) {
+        public @NotNull MinecraftScreen.ExtendedMenu<D> craft(int id, @NotNull Inventory inventory, @NotNull D data, @Nullable Unit<?> owner) {
             return this.menuCrafter.craft(new MinecraftScreen.MenuParameters<>(this, id, inventory, data, owner));
-        }
-
-        @Override
-        public @NotNull AbstractContainerScreen<MinecraftScreen.ExtendedMenu<D>> craftScreen(@NotNull MinecraftScreen.ExtendedMenu<D> menu, @NotNull Inventory inventory, @NotNull Component title) {
-            Class<AbstractContainerScreen<MinecraftScreen.ExtendedMenu<D>>> screenType = Nexo.type(AbstractContainerScreen.class);
-            Screen screen = this.screenCrafter.craft(new MinecraftScreen.ScreenParameters<>(menu, inventory, title, menu.data()));
-            return screenType.cast(screen);
         }
 
     }

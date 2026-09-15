@@ -63,7 +63,7 @@ public final class MinecraftFeature {
             MinecraftData.Identity::new,
             MinecraftData::register,
             MinecraftData::index,
-            Map.of(DataComponentType.class, CraftStrategy.<DataBase<?>, DataComponentType<?>>direct(Nexo.type(DataComponentType.class), MinecraftData::craft))
+            Map.of(DataComponentType.class, CraftStrategy.direct(Nexo.type(DataComponentType.class), MinecraftData::craft))
     );
 
     public static final Type<Packet<?, ?>, Packet<?, ?>> PACKET = MinecraftFeature.custom(
@@ -151,7 +151,7 @@ public final class MinecraftFeature {
             Feature.Type.SCREEN,
             MinecraftScreen.Identity::new,
             MinecraftScreen::register,
-            Map.of(MinecraftScreen.ScreenCrafter.class, CraftStrategy.extensible(Nexo.type(MinecraftScreen.ScreenCrafter.class), Screen.class, Nexo.<MinecraftScreen.ScreenParameters<?>>type(MinecraftScreen.ScreenParameters.class), MinecraftScreen::craftScreen),
+            Map.of(MinecraftScreen.ScreenCrafter.class, CraftStrategy.lazy(() -> CraftStrategy.extensible(Nexo.type(MinecraftScreen.ScreenCrafter.class), () -> Screen.class, Nexo.<MinecraftScreen.ScreenParameters<?>>type(MinecraftScreen.ScreenParameters.class), MinecraftScreen::craftScreen)),
                     MinecraftScreen.MenuCrafter.class, CraftStrategy.extensible(Nexo.type(MinecraftScreen.MenuCrafter.class), MinecraftScreen.ExtendedMenu.class, Nexo.<MinecraftScreen.MenuParameters<?>>type(MinecraftScreen.MenuParameters.class), MinecraftScreen::craftMenu))
     );
 
@@ -165,7 +165,7 @@ public final class MinecraftFeature {
             @NotNull BiFunction<NexoMinecraft, Location, ? extends Identity<M>> identityFactory,
             @NotNull BiFunction<NexoMinecraft, T, T> registrar,
             @NotNull BiFunction<NexoMinecraft, Holder<M>, T> holderIndex,
-            @NotNull Map<Class<?>, CraftStrategy<T>> crafters
+            @NotNull Map<Class<?>, CraftStrategy<T, ?>> crafters
     ) {
         return new Type<>(minecraftType, type, registry, RegistryType.BUILTIN, identityFactory, registrar, holderIndex, crafters);
     }
@@ -177,7 +177,7 @@ public final class MinecraftFeature {
             @NotNull BiFunction<NexoMinecraft, Location, ? extends Identity<M>> identityFactory,
             @NotNull BiFunction<NexoMinecraft, T, T> registrar,
             @NotNull BiFunction<NexoMinecraft, Holder<M>, T> holderIndex,
-            @NotNull Map<Class<?>, CraftStrategy<T>> crafters
+            @NotNull Map<Class<?>, CraftStrategy<T, ?>> crafters
     ) {
         return new Type<>(minecraftType, type, registry, RegistryType.CUSTOM, identityFactory, registrar, holderIndex, crafters);
     }
@@ -187,7 +187,7 @@ public final class MinecraftFeature {
             @NotNull Feature.Type<T, ?> type,
             @NotNull BiFunction<NexoMinecraft, Location, ? extends Identity<M>> identityFactory,
             @NotNull BiFunction<NexoMinecraft, T, T> registrar,
-            @NotNull Map<Class<?>, CraftStrategy<T>> crafters
+            @NotNull Map<Class<?>, CraftStrategy<T, ?>> crafters
     ) {
         return new Type<>(minecraftType, type, null, RegistryType.DIRECT, identityFactory, registrar, null, crafters);
     }
@@ -207,7 +207,7 @@ public final class MinecraftFeature {
         throw new UnsupportedOperationException("Unsupported feature type: " + type);
     }
 
-    public static boolean validate(@NotNull Feature.Identity identity, @NotNull NexoMinecraft nexo) {
+    public static boolean validate(@NotNull NexoMinecraft nexo, @NotNull Feature.Identity identity) {
         if (!(identity instanceof Identity<?> minecraftIdentity) || minecraftIdentity.nexo != nexo) {
             return false;
         }
@@ -234,7 +234,7 @@ public final class MinecraftFeature {
         private final @NotNull BiFunction<NexoMinecraft, T, T> registrar;
         private final @Nullable BiFunction<NexoMinecraft, Holder<M>, T> index;
 
-        private final @NotNull Map<Class<?>, CraftStrategy<T>> crafters;
+        private final @NotNull Map<Class<?>, CraftStrategy<T, ?>> crafters;
 
         private Type(
                 @NotNull Class<M> minecraftType,
@@ -244,7 +244,7 @@ public final class MinecraftFeature {
                 @NotNull BiFunction<NexoMinecraft, Location, ? extends Identity<M>> identityFactory,
                 @NotNull BiFunction<NexoMinecraft, T, T> registrar,
                 @Nullable BiFunction<NexoMinecraft, Holder<M>, T> index,
-                @NotNull Map<Class<?>, CraftStrategy<T>> crafters
+                @NotNull Map<Class<?>, CraftStrategy<T, ?>> crafters
         ) {
             this.minecraftType = minecraftType;
             this.type = type;
@@ -353,7 +353,7 @@ public final class MinecraftFeature {
 
         public @NotNull <MM> Supplier<MM> craft(NexoMinecraft nexo, Class<MM> minecraftType, T feature) {
             return () -> {
-                CraftStrategy<T> strategy = this.crafters.get(minecraftType);
+                CraftStrategy<T, ?> strategy = this.crafters.get(minecraftType);
                 if (strategy == null) {
                     throw new UnsupportedOperationException("Unsupported feature crafter: " + minecraftType.getName());
                 }
@@ -416,32 +416,58 @@ public final class MinecraftFeature {
 
     }
 
-    private interface CraftStrategy<T extends Feature<?, ?>> {
-        @NotNull Object craft(@NotNull NexoMinecraft nexo, @NotNull T feature);
+    private interface CraftStrategy<T extends Feature<?, ?>, M> {
+        @NotNull M craft(@NotNull NexoMinecraft nexo, @NotNull T feature);
 
-        private static <T extends Feature<?, ?>, M> CraftStrategy<T> direct(Class<M> minecraftType, DirectCrafter<T, M> crafter) {
+        private static <T extends Feature<?, ?>, M> CraftStrategy<T, M> direct(Class<M> minecraftType, DirectCrafter<T, M> crafter) {
             return new DirectStrategy<>(minecraftType, crafter);
         }
 
-        private static <T extends Feature<?, ?>, M, E, P> CraftStrategy<T> extensible(Class<M> minecraftType, Class<E> extensionType, Class<P> parameterType, ExtensibleCrafter<T, M, E, P> crafter) {
-            if (!Utils.isExtendable(extensionType)) {
-                throw new IllegalArgumentException(extensionType.getName() + " is not extendable");
-            }
-            return new ExtensibleStrategy<>(minecraftType, extensionType, parameterType, crafter);
+        private static <T extends Feature<?, ?>, M, E, P> CraftStrategy<T, M> extensible(Class<M> minecraftType, Class<E> extensionType, Class<P> parameterType, ExtensibleCrafter<T, M, E, P> crafter) {
+            return extensible(minecraftType, () -> extensionType, parameterType, crafter);
+        }
+
+        private static <T extends Feature<?, ?>, M, E, P> CraftStrategy<T, M> extensible(Class<M> minecraftType, Supplier<Class<E>> extensionTypeSupplier, Class<P> parameterType, ExtensibleCrafter<T, M, E, P> crafter) {
+            return new ExtensibleStrategy<>(minecraftType, extensionTypeSupplier, parameterType, crafter);
+        }
+
+        private static <T extends Feature<?, ?>, M> CraftStrategy<T, M> lazy(Supplier<CraftStrategy<T, M>> delegateSupplier) {
+            return new LazyStrategy<>(delegateSupplier);
         }
 
     }
 
-    private record DirectStrategy<T extends Feature<?, ?>, M>(Class<M> minecraftType, DirectCrafter<T, M> crafter) implements CraftStrategy<T> {
+    private static final class LazyStrategy<T extends Feature<?, ?>, M> implements CraftStrategy<T, M> {
+        private final Supplier<CraftStrategy<T, M>> delegateSupplier;
+        private CraftStrategy<T, M> delegate;
+
+        private LazyStrategy(Supplier<CraftStrategy<T, M>> delegateSupplier) {
+            this.delegateSupplier = delegateSupplier;
+        }
+
+        @Override
+        public @NotNull M craft(@NotNull NexoMinecraft nexo, @NotNull T feature) {
+            if (this.delegate == null) {
+                this.delegate = this.delegateSupplier.get();
+            }
+            return this.delegate.craft(nexo, feature);
+        }
+    }
+
+    private record DirectStrategy<T extends Feature<?, ?>, M>(Class<M> minecraftType, DirectCrafter<T, M> crafter) implements CraftStrategy<T, M> {
         @Override
         public @NotNull M craft(@NotNull NexoMinecraft nexo, @NotNull T feature) {
             return crafter.craft(nexo, feature);
         }
     }
 
-    private record ExtensibleStrategy<T extends Feature<?, ?>, M, E, P>(Class<M> minecraftType, Class<E> extensionType, Class<P> parameterType, ExtensibleCrafter<T, M, E, P> crafter) implements CraftStrategy<T> {
+    private record ExtensibleStrategy<T extends Feature<?, ?>, M, E, P>(Class<M> minecraftType, Supplier<Class<E>> extensionTypeSupplier, Class<P> parameterType, ExtensibleCrafter<T, M, E, P> crafter) implements CraftStrategy<T, M> {
         @Override
         public @NotNull M craft(@NotNull NexoMinecraft nexo, @NotNull T feature) {
+            Class<E> extensionType = extensionTypeSupplier.get();
+            if (!Utils.isExtendable(extensionType)) {
+                throw new IllegalArgumentException(extensionType.getName() + " is not extendable");
+            }
             MinecraftRoleType.Info<E, P> info = MinecraftRoleType.craft(nexo, feature, extensionType);
             if (info == null) {
                 info = new MinecraftRoleType.Info<>(Utils.extend(nexo, extensionType), null);
@@ -457,7 +483,7 @@ public final class MinecraftFeature {
     }
 
     @FunctionalInterface
-    private interface ExtensibleCrafter<T extends Feature<?, ?>, M, E, P> {
+    interface ExtensibleCrafter<T extends Feature<?, ?>, M, E, P> {
         @NotNull M craft(@NotNull NexoMinecraft nexo, @NotNull Utils.Extender<E> extender, @Nullable Function<P, E> factory, @NotNull T feature);
     }
 

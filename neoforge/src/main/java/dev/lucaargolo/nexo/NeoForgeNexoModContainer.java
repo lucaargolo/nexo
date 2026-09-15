@@ -6,7 +6,6 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.neoforgespi.language.*;
 import net.neoforged.neoforgespi.locating.ForgeFeature;
-import net.neoforged.neoforgespi.locating.IModFile;
 import org.apache.maven.artifact.versioning.ArtifactVersion;
 import org.apache.maven.artifact.versioning.DefaultArtifactVersion;
 
@@ -17,8 +16,8 @@ import java.util.Optional;
 
 public class NeoForgeNexoModContainer extends ModContainer {
 
-    public NeoForgeNexoModContainer(Nexo.Mod mod) {
-        super(new ModInfo(mod));
+    public NeoForgeNexoModContainer(Nexo.Mod mod, IModFileInfo owningFile) {
+        super(new ModInfo(mod, owningFile));
     }
 
     @Override
@@ -26,7 +25,7 @@ public class NeoForgeNexoModContainer extends ModContainer {
         return null;
     }
 
-    private record ModInfo(Nexo.Mod mod) implements IModInfo {
+    private record ModInfo(Nexo.Mod mod, IModFileInfo owningFile) implements IModInfo {
 
         @Override
         public String getModId() {
@@ -105,7 +104,7 @@ public class NeoForgeNexoModContainer extends ModContainer {
 
         @Override
         public IModFileInfo getOwningFile() {
-            return new FileInfo(this);
+            return owningFile;
         }
 
         @Override
@@ -113,63 +112,6 @@ public class NeoForgeNexoModContainer extends ModContainer {
             return Loader.INSTANCE;
         }
 
-    }
-
-    private record FileInfo(ModInfo modInfo) implements IModFileInfo {
-        @Override
-        public List<IModInfo> getMods() {
-            return List.of(modInfo);
-        }
-
-        @Override
-        public List<LanguageSpec> requiredLanguageLoaders() {
-            return List.of();
-        }
-
-        @Override
-        public boolean showAsResourcePack() {
-            return false;
-        }
-
-        @Override
-        public boolean showAsDataPack() {
-            return false;
-        }
-
-        @Override
-        public Map<String, Object> getFileProperties() {
-            return Map.of();
-        }
-
-        @Override
-        public String getLicense() {
-            return "";
-        }
-
-        @Override
-        public String moduleName() {
-            return modInfo.mod().value();
-        }
-
-        @Override
-        public String versionString() {
-            return modInfo.mod().version();
-        }
-
-        @Override
-        public List<String> usesServices() {
-            return List.of();
-        }
-
-        @Override
-        public IModFile getFile() {
-            return null;
-        }
-
-        @Override
-        public IConfigurable getConfig() {
-            return Config.INSTANCE;
-        }
     }
 
     private static class Loader implements IModLanguageLoader {

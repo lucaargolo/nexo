@@ -4,6 +4,7 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.render.model.Model;
 import dev.lucaargolo.nexo.api.resource.model.ModelResource;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Side;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -64,7 +65,9 @@ public final class MinecraftModelResource extends ModelResource {
 
         ModelResource resource = new MinecraftModelResource(location, true, () -> loaded);
         RESOURCE_MAP.put(location, resource);
-        nexo.getRenderingHandler().registerModel(resource);
+        if (nexo.getSide() == Side.CLIENT) {
+            nexo.getRenderingHandler().registerModel(resource);
+        }
         return resource;
     }
 

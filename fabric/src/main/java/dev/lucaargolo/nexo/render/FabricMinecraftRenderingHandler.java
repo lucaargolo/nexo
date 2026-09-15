@@ -2,10 +2,12 @@ package dev.lucaargolo.nexo.render;
 
 import dev.lucaargolo.nexo.FabricNexoMinecraft;
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
+import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.event.AtlasStitchedCallback;
 import dev.lucaargolo.nexo.event.InjectOnAtlasStitchCallback;
@@ -23,6 +25,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BlockModel;
@@ -156,12 +159,16 @@ public class FabricMinecraftRenderingHandler extends MinecraftRenderingHandler {
     }
 
     @Override
-    protected <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> void registerMenuScreen(@NotNull Supplier<T> supplier) {
+    protected <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> void registerMenuScreen(@NotNull ScreenBase<D> screen, @NotNull Supplier<T> supplier) {
         if (this.nexo.getSide() != Side.CLIENT) {
             return;
         }
         T menuType = supplier.get();
-        MenuScreens.register(menuType, menuType::craftScreen);
+        MinecraftScreen.ScreenCrafter<D> crafter = MinecraftScreen.crafter(screen);
+        MenuScreens.register(menuType, (menu, inventory, title) -> {
+            Class<AbstractContainerScreen<MinecraftScreen.ExtendedMenu<D>>> screenType = Nexo.type(AbstractContainerScreen.class);
+            return screenType.cast(crafter.craft(new MinecraftScreen.ScreenParameters<>(menu, inventory, title, menu.data())));
+        });
     }
 
 }

@@ -11,11 +11,8 @@ import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import dev.lucaargolo.nexo.unit.block.MinecraftBlockUnit;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
@@ -23,30 +20,19 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2f;
 import org.joml.Vector3i;
 
-public abstract class MinecraftScreenUnit<D> extends ScreenUnit<D> implements MinecraftUnit<MinecraftScreen.ScreenCrafter<D>> {
-
-    private final @Nullable MinecraftScreen.ScreenCrafter<D> crafter;
+public class MinecraftScreenUnit<D> extends ScreenUnit<D> implements MinecraftUnit<MinecraftScreen.ScreenCrafter<D>> {
 
     private final @NotNull Vector2f mouse = new Vector2f();
     private double previousMouseX = Double.NaN;
     private double previousMouseY = Double.NaN;
-    private @Nullable Screen screen;
 
-    public MinecraftScreenUnit(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> feature, @Nullable Role role, @NotNull MinecraftScreen.ScreenCrafter<D> crafter) {
+    public MinecraftScreenUnit(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> feature, @Nullable Role role) {
         super(nexo, feature, role);
-        this.crafter = crafter;
-        this.screen = null;
-    }
-
-    public MinecraftScreenUnit(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> feature, @Nullable Role role, @NotNull Screen screen) {
-        super(nexo, feature, role);
-        this.crafter = null;
-        this.screen = screen;
     }
 
     @Override
     public @Nullable MinecraftScreen.ScreenCrafter<D> get() {
-        return crafter;
+        return null;
     }
 
     @Override
@@ -56,28 +42,17 @@ public abstract class MinecraftScreenUnit<D> extends ScreenUnit<D> implements Mi
 
     @Override
     public int width() {
-        return this.screen != null ? this.screen.width : 0;
+        return 0;
     }
 
     @Override
     public int height() {
-        return this.screen != null ? this.screen.height : 0;
+        return 0;
     }
 
     @Override
     public boolean open(@NotNull EntityUnit entity, @NotNull D data, @Nullable Unit<?> owner) {
-        if(entity.side().isClient()) {
-            if(this.screen == null) {
-                if(this.crafter == null) {
-                    throw new IllegalStateException("Screen and ScreenCrafter are both null");
-                }
-                this.screen = crafter.craft(new MinecraftScreen.ScreenParameters<>(null, null, Component.translatable(feature.languageKey()), data));
-            }
-            Minecraft.getInstance().setScreen(this.screen);
-            return true;
-        }else{
-            throw new UnsupportedOperationException("Opening a Minecraft screen from the server is not supported");
-        }
+        throw new UnsupportedOperationException("Opening a static Minecraft screen from the server is not supported");
     }
 
     @Override

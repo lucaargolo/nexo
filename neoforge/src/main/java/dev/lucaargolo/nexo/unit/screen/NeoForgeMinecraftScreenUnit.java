@@ -8,7 +8,6 @@ import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
@@ -20,45 +19,45 @@ import org.jetbrains.annotations.Nullable;
 
 public class NeoForgeMinecraftScreenUnit<D> extends MinecraftScreenUnit<D> {
 
-    public NeoForgeMinecraftScreenUnit(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> feature, @Nullable Role role, @NotNull MinecraftScreen.ScreenCrafter<D> crafter) {
-        super(nexo, feature, role, crafter);
+    public NeoForgeMinecraftScreenUnit(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> feature, @Nullable Role role) {
+        super(nexo, feature, role);
     }
 
-    public NeoForgeMinecraftScreenUnit(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> feature, @Nullable Role role, @NotNull Screen screen) {
-        super(nexo, feature, role, screen);
+    public NeoForgeMinecraftScreenUnit(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> feature, @Nullable Role role, @Nullable MinecraftScreen.ScreenCrafter<D> crafter) {
+        super(nexo, feature, role);
+    }
+
+    public NeoForgeMinecraftScreenUnit(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> feature, @Nullable Role role, @NotNull Object screen) {
+        super(nexo, feature, role);
     }
 
     @Override
     public boolean open(@NotNull EntityUnit entity, @NotNull D data, @Nullable Unit<?> owner) {
-        boolean isDynamic = MinecraftScreen.isDynamicScreen(feature);
-        if(isDynamic) {
-            if(entity.side().isServer()) {
-                if(entity instanceof MinecraftEntityUnit<?> minecraftEntity && minecraftEntity.get() instanceof ServerPlayer player) {
-                    Class<MinecraftScreen.ExtendedMenuType<D>> type = Nexo.type(MinecraftScreen.ExtendedMenuType.class);
-                    MinecraftScreen.ExtendedMenuType<D> menuType = type.cast(MinecraftScreen.menuHolder(feature).value());
-                    return player.openMenu(new MenuProvider() {
-                        @Override
-                        public @NotNull AbstractContainerMenu createMenu(int i, @NotNull Inventory inventory, @NotNull Player player) {
-                            return menuType.craftMenu(i, inventory, data, owner);
-                        }
-
-                        @Override
-                        public @NotNull Component getDisplayName() {
-                            return Component.translatable(feature.languageKey());
-                        }
-                    }, buf -> {
-                        NexoMinecraft.packetCodec(feature.data()).encode(buf, data);
-                        MinecraftScreenUnit.encodeOwner(buf, owner);
-                    }).isPresent();
-                }else{
-                    throw new IllegalArgumentException("Minecraft dynamic screens can only be opened by minecraft server players");
-                }
-            }else{
-                throw new UnsupportedOperationException("Dynamic Minecraft screens must be opened server-side");
-            }
-        }else{
+        if (!MinecraftScreen.isDynamicScreen(feature)) {
             return super.open(entity, data, owner);
         }
+        if (entity.side().isClient()) {
+            throw new UnsupportedOperationException("Dynamic Minecraft screens must be opened server-side");
+        }
+        if (!(entity instanceof MinecraftEntityUnit<?> minecraftEntity) || !(minecraftEntity.get() instanceof ServerPlayer player)) {
+            throw new IllegalArgumentException("Minecraft dynamic screens can only be opened by minecraft server players");
+        }
+        Class<MinecraftScreen.ExtendedMenuType<D>> type = Nexo.type(MinecraftScreen.ExtendedMenuType.class);
+        MinecraftScreen.ExtendedMenuType<D> menuType = type.cast(MinecraftScreen.menuHolder(feature).value());
+        return player.openMenu(new MenuProvider() {
+            @Override
+            public @NotNull AbstractContainerMenu createMenu(int id, @NotNull Inventory inventory, @NotNull Player player) {
+                return menuType.craft(id, inventory, data, owner);
+            }
+
+            @Override
+            public @NotNull Component getDisplayName() {
+                return Component.translatable(feature.languageKey());
+            }
+        }, buf -> {
+            NexoMinecraft.packetCodec(feature.data()).encode(buf, data);
+            MinecraftScreenUnit.encodeOwner(buf, owner);
+        }).isPresent();
     }
 
 }

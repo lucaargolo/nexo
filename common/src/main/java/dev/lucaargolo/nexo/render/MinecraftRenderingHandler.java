@@ -26,6 +26,9 @@ import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
 import dev.lucaargolo.nexo.render.atlas.MinecraftAtlasHandler;
 import dev.lucaargolo.nexo.render.model.NexoUnbakedModel;
 import dev.lucaargolo.nexo.render.shader.MinecraftShaderHandler;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -125,7 +128,7 @@ public abstract class MinecraftRenderingHandler {
                 }
                 case ScreenBase<?> screen -> {
                     if (MinecraftScreen.isDynamicScreen(screen)) {
-                        this.registerMenuScreen(() -> menuType(screen));
+                        this.registerMenuScreen(screen, () -> menuType(screen));
                     }
                     if (screen.resolved()) {
                         this.registerMaterials(nexo, MinecraftAtlasHandler.SCREEN_ATLAS, screen.materials().values());
@@ -212,7 +215,20 @@ public abstract class MinecraftRenderingHandler {
         }
     }
 
-    protected abstract <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> void registerMenuScreen(@NotNull Supplier<T> type);
+    public void renderScreen(@NotNull Screen screen, @NotNull ScreenBase<?> feature, @NotNull GuiGraphics graphics, int mouseX, int mouseY) {
+        DynamicMinecraftGraphics2D g = new DynamicMinecraftGraphics2D(nexo, graphics.pose(), graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+        try {
+            nexo.screenToUnit(screen, feature).mouse().set(mouseX, mouseY);
+            nexo.screenToUnit(screen, feature).render(g);
+        } catch (Throwable t) {
+            NexoMinecraft.LOGGER.error("Failed to render Nexo screen {}", feature.location(), t);
+            throw t;
+        } finally {
+            g.finish();
+        }
+    }
+
+    protected abstract <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> void registerMenuScreen(@NotNull ScreenBase<D> screen, @NotNull Supplier<T> type);
 
     private static <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> @NotNull T menuType(@NotNull ScreenBase<?> screen) {
         MenuType<?> menuType = MinecraftScreen.menuHolder(screen).value();
