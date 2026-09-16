@@ -21,6 +21,7 @@ import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.test.feature.TestCauldronScreen;
 import dev.lucaargolo.test.feature.TestInventoryScreen;
 import dev.lucaargolo.test.feature.TestScreen;
 import dev.lucaargolo.test.util.TestTankFluidVault;
@@ -106,8 +107,25 @@ public class NexoTestMod {
             throw new IllegalStateException("Screen unit did not retain its registered feature");
         }
 
+        TestCauldronScreen testCauldronScreen = nexo.registerFeature(new TestCauldronScreen(), NexoTestMod.id("test_cauldron_screen"));
+        ScreenUnit<Text> testCauldronScreenUnit = requireNonNull(nexo.unit(testCauldronScreen), "Missing test cauldron screen unit");
+        if (testCauldronScreenUnit.feature() != testCauldronScreen) {
+            throw new IllegalStateException("Screen unit did not retain its registered feature");
+        }
+
+        nexo.on(PlayerBlockInteractEvent.class, event -> {
+            BlockUnit block = event.block();
+            if (block.feature().location().path().endsWith("cauldron")) {
+                if (event.player().side().isServer()) {
+                    testCauldronScreenUnit.open(event.player(), block);
+                }
+                return false;
+            }
+            return true;
+        });
+
         Location fluidLocation = id("test_fluid");
-        FluidBase fluid = nexo.registerFeature(new SimpleFluid(), fluidLocation);
+        FluidBase fluid = nexo.registerFeature(new SimpleFluid(fluidLocation, 0xFF00FF), fluidLocation);
         BlockTest.register(nexo, category, testScreen, testInventoryScreen);
         PacketTest.register(nexo, category);
         WorldTest.register(nexo);

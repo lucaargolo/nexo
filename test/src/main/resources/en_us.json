@@ -1,6 +1,7 @@
 {
   "item_category.nexo_test.test": "Nexo Test Category",
   "screen.nexo_test.test_screen": "Nexo Test Screen",
+  "screen.nexo_test.test_cauldron_screen": "Cauldron Screen",
   "screen.nexo_test.previous": "Previous",
   "screen.nexo_test.next": "Next",
   "screen.nexo_test.texture": "Texture: {0} ({1}/{2})",

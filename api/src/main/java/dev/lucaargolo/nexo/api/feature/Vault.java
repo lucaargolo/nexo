@@ -32,6 +32,10 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
 
     interface Slotted<U extends Unit<?>> extends Vault<U> {
 
+        default @NotNull Vault.Slot<U> slot(int slot) {
+            return new Vault.Slot<>(this, slot);
+        }
+
         int slots();
 
         @NotNull U get(int slot);
@@ -280,5 +284,163 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
             }
             return Math.min(this.maxStackAmount(slot), 1);
         }
+    }
+
+    record Slot<U extends Unit<?>>(@NotNull Vault.Slotted<U> vault, int slot) implements Vault.Slotted<U> {
+
+        public Slot {
+            Objects.requireNonNull(vault, "vault");
+            Objects.checkIndex(slot, vault.slots());
+        }
+
+        @Override
+        public int slots() {
+            return 1;
+        }
+
+        public @NotNull U get() {
+            return this.vault.get(this.slot);
+        }
+
+        @Override
+        public @NotNull U get(int slot) {
+            Objects.checkIndex(slot, 1);
+            return this.vault.get(this.slot);
+        }
+
+        public @NotNull U set(@NotNull U value) {
+            return this.vault.set(this.slot, value);
+        }
+
+        @Override
+        public @NotNull U set(int slot, @NotNull U value) {
+            Objects.checkIndex(slot, 1);
+            return this.vault.set(this.slot, value);
+        }
+
+        @Override
+        public int maxStackAmount(int slot) {
+            Objects.checkIndex(slot, 1);
+            return this.vault.maxStackAmount(this.slot);
+        }
+
+        @Override
+        public int maxStackAmount(int slot, @NotNull U resource) {
+            Objects.checkIndex(slot, 1);
+            return this.vault.maxStackAmount(this.slot, resource);
+        }
+
+        public int maxStackAmount(@NotNull U resource) {
+            return this.vault.maxStackAmount(this.slot, resource);
+        }
+
+        @Override
+        public int maxStackAmount() {
+            return this.vault.maxStackAmount(this.slot);
+        }
+
+        @Override
+        public boolean canInsert(int slot) {
+            Objects.checkIndex(slot, 1);
+            return this.vault.canInsert(this.slot);
+        }
+
+        @Override
+        public boolean canInsert(int slot, @NotNull U resource) {
+            Objects.checkIndex(slot, 1);
+            return this.vault.canInsert(this.slot, resource);
+        }
+
+        @Override
+        public boolean canInsert(@NotNull U resource) {
+            return this.vault.canInsert(this.slot, resource);
+        }
+
+        @Override
+        public boolean canInsert() {
+            return this.vault.canInsert(this.slot);
+        }
+
+        @Override
+        public boolean canExtract(int slot) {
+            Objects.checkIndex(slot, 1);
+            return this.vault.canExtract(this.slot);
+        }
+
+        @Override
+        public boolean canExtract() {
+            return this.vault.canExtract(this.slot);
+        }
+
+        @Override
+        public int insert(int slot, @NotNull U value, int max, boolean simulate) {
+            Objects.checkIndex(slot, 1);
+            return this.vault.insert(this.slot, value, max, simulate);
+        }
+
+        @Override
+        public int insert(@NotNull U value, int max, boolean simulate) {
+            return this.vault.insert(this.slot, value, max, simulate);
+        }
+
+        @Override
+        public int extract(int slot, @NotNull U value, int max, boolean simulate) {
+            Objects.checkIndex(slot, 1);
+            return this.vault.extract(this.slot, value, max, simulate);
+        }
+
+        @Override
+        public int extract(@NotNull U value, int max, boolean simulate) {
+            return this.vault.extract(this.slot, value, max, simulate);
+        }
+
+        @Override
+        public @NotNull U remove(int slot, int amount) {
+            Objects.checkIndex(slot, 1);
+            return this.vault.remove(this.slot, amount);
+        }
+
+        @Override
+        public @NotNull U remove(int slot) {
+            Objects.checkIndex(slot, 1);
+            return this.vault.remove(this.slot);
+        }
+
+        public @NotNull U remove() {
+            return this.vault.remove(this.slot);
+        }
+
+        @Override
+        public @NotNull U clear(int slot) {
+            Objects.checkIndex(slot, 1);
+            return this.vault.clear(this.slot);
+        }
+
+        @Override
+        public void clear() {
+            this.vault.clear(this.slot);
+        }
+
+        @Override
+        public boolean isEmpty(int slot) {
+            Objects.checkIndex(slot, 1);
+            return this.vault.isEmpty(this.slot);
+        }
+
+        @Override
+        public boolean isEmpty() {
+            return this.vault.isEmpty(this.slot);
+        }
+
+        @Override
+        public @NotNull U empty() {
+            return this.vault.empty();
+        }
+
+        @Override
+        public void changed() {
+            this.vault.changed();
+        }
+
     }
 }

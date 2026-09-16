@@ -4,7 +4,9 @@ import dev.lucaargolo.nexo.api.feature.DataInitializer;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
+import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Supplier;
 
@@ -22,5 +24,9 @@ public abstract class FluidBase extends Feature<FluidBase, FluidUnit> implements
     public final @NotNull Type<FluidBase, FluidUnit> type() {
         return Type.FLUID;
     }
+
+    public abstract @NotNull Location sprite();
+
+    public abstract int color(@NotNull FluidUnit unit);
 
 }

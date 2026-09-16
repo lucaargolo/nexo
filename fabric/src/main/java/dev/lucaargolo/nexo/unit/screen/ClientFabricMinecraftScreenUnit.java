@@ -49,6 +49,9 @@ public final class ClientFabricMinecraftScreenUnit<D> extends FabricMinecraftScr
         if (entity.side().isServer()) {
             return super.open(entity, data, owner);
         }
+        if (MinecraftScreen.isDynamicScreen(feature)) {
+            return true;
+        }
         if (this.screen == null) {
             if (this.crafter == null) {
                 throw new IllegalStateException("Screen and ScreenCrafter are both null");

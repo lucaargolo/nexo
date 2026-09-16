@@ -52,7 +52,7 @@ public class MinecraftScreenUnit<D> extends ScreenUnit<D> implements MinecraftUn
 
     @Override
     public boolean open(@NotNull EntityUnit entity, @NotNull D data, @Nullable Unit<?> owner) {
-        throw new UnsupportedOperationException("Opening a static Minecraft screen from the server is not supported");
+        return false;
     }
 
     @Override

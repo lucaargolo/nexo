@@ -3,10 +3,12 @@ package dev.lucaargolo.nexo.feature.fluid;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
+import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.data.MinecraftPropertyData;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
+import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -29,6 +31,7 @@ import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.PushReaction;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -36,17 +39,21 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class MinecraftFluid extends FluidBase {
+public class MinecraftFluid extends FluidBase {
 
     @NotNull
-    private final NexoMinecraft nexo;
+    protected final NexoMinecraft nexo;
+
+    @NotNull
+    private final Holder<Fluid> holder;
 
     private final @NotNull List<@NotNull DataBase<?>> initialData;
 
-    private MinecraftFluid(@NotNull NexoMinecraft nexo, @NotNull Holder<Fluid> holder) {
+    public MinecraftFluid(@NotNull NexoMinecraft nexo, @NotNull Holder<Fluid> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.FLUID, holder));
         this.identify(nexo, MinecraftFeature.FLUID.identity(nexo, holder));
         this.nexo = nexo;
+        this.holder = holder;
         Fluid fluid = holder.value();
         FluidState defaultState = fluid.defaultFluidState();
         List<@NotNull DataBase<?>> initialData = new ArrayList<>();
@@ -57,6 +64,27 @@ public final class MinecraftFluid extends FluidBase {
             initialData.add(data);
         }
         this.initialData = List.copyOf(initialData);
+    }
+
+    public @NotNull Holder<Fluid> holder() {
+        return this.holder;
+    }
+
+    public @NotNull Fluid fluid() {
+        return this.holder.value();
+    }
+
+    @Override
+    public @NotNull Location sprite() {
+        ResourceLocation spriteId = this.fluid().isSame(Fluids.LAVA)
+                ? ResourceLocation.withDefaultNamespace("block/lava_still")
+                : ResourceLocation.withDefaultNamespace("block/water_still");
+        return NexoMinecraft.id(spriteId);
+    }
+
+    @Override
+    public int color(@Nullable FluidUnit unit) {
+        return this.fluid().isSame(Fluids.LAVA) ? 0xFFFFFFFF : 0xFF3F76E4;
     }
 
     @Override
@@ -83,7 +111,7 @@ public final class MinecraftFluid extends FluidBase {
     }
 
     public static FluidBase index(NexoMinecraft nexo, Holder<Fluid> holder) {
-        return new MinecraftFluid(nexo, holder);
+        return Utils.loadPlatformClass(nexo, MinecraftFluid.class, nexo, holder);
     }
 
     public static Fluid craft(NexoMinecraft nexo, FluidBase fluid) {

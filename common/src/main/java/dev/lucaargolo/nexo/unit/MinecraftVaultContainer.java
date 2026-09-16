@@ -2,12 +2,15 @@ package dev.lucaargolo.nexo.unit;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.Vault;
+import dev.lucaargolo.nexo.api.render.Graphics2D;
+import dev.lucaargolo.nexo.api.render.Renderer;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
 
@@ -103,28 +106,6 @@ public final class MinecraftVaultContainer implements Container {
     @Override
     public boolean stillValid(@NotNull Player pPlayer) {
         return true;
-    }
-
-    public static final class Slot extends net.minecraft.world.inventory.Slot {
-
-        private final @NotNull MinecraftVaultContainer container;
-        private final int vaultSlot;
-
-        public Slot(@NotNull MinecraftVaultContainer container, int slot, int x, int y) {
-            super(container, slot, x, y);
-            this.container = container;
-            this.vaultSlot = slot;
-        }
-
-        @Override
-        public boolean mayPlace(@NotNull ItemStack stack) {
-            return !stack.isEmpty() && this.container.vault.canInsert(this.vaultSlot, this.container.nexo.stackToUnit(stack.copy()));
-        }
-
-        @Override
-        public boolean mayPickup(@NotNull Player player) {
-            return this.container.vault.canExtract(this.vaultSlot);
-        }
     }
 
     private @NotNull ItemStack stack(@NotNull ItemUnit value) {

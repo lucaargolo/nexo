@@ -14,10 +14,10 @@ import java.util.Map;
 public final class TestInventoryScreen extends ScreenBase<Text> {
 
     public TestInventoryScreen() {
-        super(() -> new InventoryRole(List.of(new InventoryRole.Config(
+        super(() -> new InventoryRole(List.of(new InventoryRole.ItemInventory(
             InventoryRole.Target.OWNER, "inventory",
             InventoryRole.SlotDistribution.grid(9).margin(8, 18)
-        ), new InventoryRole.Config(
+        ), new InventoryRole.ItemInventory(
             InventoryRole.Target.ENTITY, "inventory",
             ((InventoryRole.SlotDistribution) (index, slotCount, slotWidth, slotHeight) -> {
                 int column = index % 9;

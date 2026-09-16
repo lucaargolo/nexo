@@ -118,11 +118,8 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
         }
         FluidUnit full = this.nexo.unit(MinecraftFeature.FLUID.convert(this.nexo, fluid));
         int level = this.currentLevel(fluid);
-        long numerator = (long) level * full.amount();
-        if (numerator % full.divisor() != 0) {
-            throw new IllegalStateException("Cauldron fluid cannot be represented by " + full.getClass().getSimpleName());
-        }
-        int amount = Math.toIntExact(numerator / full.divisor());
+        int levelsPerBucket = this.levelsPerBucket(fluid);
+        int amount = (int) Math.round((double) level * full.amount() / levelsPerBucket);
         return full.decrement(full.amount() - amount, full.divisor());
     }
 
@@ -173,9 +170,11 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
         int levelsPerBucket = this.levelsPerBucket(fluid);
         int currentLevel = this.currentFluid() == null ? 0 : this.currentLevel(fluid);
         int availableLevels = this.maxLevel(fluid) - currentLevel;
-        int levels = (int) Math.min(availableLevels, (long) max * levelsPerBucket / value.divisor());
-        levels -= levels % (levelsPerBucket / Stackable.greatestCommonDivisor(levelsPerBucket, value.divisor()));
-        int inserted = (int) ((long) levels * value.divisor() / levelsPerBucket);
+        int levels = (int) Math.min(availableLevels, Math.round((double) max * levelsPerBucket / value.divisor()));
+        if (levels <= 0) {
+            return 0;
+        }
+        int inserted = (int) Math.round((double) levels * value.divisor() / levelsPerBucket);
         if (inserted <= 0) {
             return 0;
         }
@@ -196,14 +195,16 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
         }
 
         Fluid fluid = this.currentFluid();
-        if(fluid == null) {
+        if (fluid == null) {
             return 0;
         }
         int levelsPerBucket = this.levelsPerBucket(fluid);
         int currentLevel = this.currentLevel(fluid);
-        int levels = (int) Math.min(currentLevel, (long) max * levelsPerBucket / value.divisor());
-        levels -= levels % (levelsPerBucket / Stackable.greatestCommonDivisor(levelsPerBucket, value.divisor()));
-        int extracted = (int) ((long) levels * value.divisor() / levelsPerBucket);
+        int levels = (int) Math.min(currentLevel, Math.round((double) max * levelsPerBucket / value.divisor()));
+        if (levels <= 0) {
+            return 0;
+        }
+        int extracted = (int) Math.round((double) levels * value.divisor() / levelsPerBucket);
         if (extracted <= 0) {
             return 0;
         }
@@ -284,13 +285,16 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
     }
 
     private void set(@NotNull Fluid fluid, int currentLevel, int change) {
-        int level = currentLevel + change;
+        if (this.level.isClientSide()) {
+            return;
+        }
+        int level = Math.max(0, currentLevel + change);
         if (level == 0) {
             this.level.setBlockAndUpdate(this.position, Blocks.CAULDRON.defaultBlockState());
             return;
         }
         BlockState state = fluid.isSame(Fluids.WATER)
-                ? Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, level)
+                ? Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, Math.min(WATER_LEVELS, level))
                 : Blocks.LAVA_CAULDRON.defaultBlockState();
         this.level.setBlockAndUpdate(this.position, state);
     }
@@ -305,13 +309,6 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
         Block block = level.getBlockState(position).getBlock();
         if (block != Blocks.CAULDRON && block != Blocks.WATER_CAULDRON && block != Blocks.LAVA_CAULDRON) {
             return null;
-        }
-        if (block == Blocks.WATER_CAULDRON) {
-            int levelAmount = level.getBlockState(position).getValue(LayeredCauldronBlock.LEVEL);
-            FluidUnit full = nexo.unit(MinecraftFeature.FLUID.convert(nexo, Fluids.WATER));
-            if ((long) levelAmount * full.amount() % full.divisor() != 0) {
-                return null;
-            }
         }
         return Nexo.<Vault<U>>type(Vault.class).cast(new MinecraftCauldronFluidVault(nexo, level, position));
     }

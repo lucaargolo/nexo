@@ -236,7 +236,7 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
         menuScreensToRegister.add(event -> {
             T menuType = supplier.get();
             MinecraftScreen.ScreenCrafter<D> crafter = MinecraftScreen.crafter(screen);
-            event.register(menuType, (menu, inventory, title) -> {
+            event.<MinecraftScreen.ExtendedMenu<D>, AbstractContainerScreen<MinecraftScreen.ExtendedMenu<D>>>register(menuType, (menu, inventory, title) -> {
                 Class<AbstractContainerScreen<MinecraftScreen.ExtendedMenu<D>>> screenType = Nexo.type(AbstractContainerScreen.class);
                 return screenType.cast(crafter.craft(new MinecraftScreen.ScreenParameters<>(menu, inventory, title, menu.data())));
             });

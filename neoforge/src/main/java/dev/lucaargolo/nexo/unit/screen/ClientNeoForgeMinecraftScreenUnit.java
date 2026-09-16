@@ -49,6 +49,9 @@ public final class ClientNeoForgeMinecraftScreenUnit<D> extends NeoForgeMinecraf
         if (entity.side().isServer()) {
             return super.open(entity, data, owner);
         }
+        if (MinecraftScreen.isDynamicScreen(feature)) {
+            return true;
+        }
         if (this.screen == null) {
             if (this.crafter == null) {
                 throw new IllegalStateException("Screen and ScreenCrafter are both null");

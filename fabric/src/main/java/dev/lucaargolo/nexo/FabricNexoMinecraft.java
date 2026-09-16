@@ -54,7 +54,7 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
                 return InteractionResult.PASS;
             }
             BlockUnit block = this.blockToUnit(level, hitResult.getBlockPos(), level.getBlockState(hitResult.getBlockPos()));
-            return this.emit(new PlayerBlockInteractEvent(block, this.entityToUnit(player))) == null ? InteractionResult.FAIL : InteractionResult.PASS;
+            return this.emit(new PlayerBlockInteractEvent(block, this.entityToUnit(player))) == null ? InteractionResult.SUCCESS : InteractionResult.PASS;
         });
         if (this.getSide() == Side.CLIENT) {
             ClientPlayNetworking.registerGlobalReceiver(MinecraftPacketPayload.TYPE, (payload, context) -> this.handleMinecraftPacket(payload, PacketReceiver.client()));

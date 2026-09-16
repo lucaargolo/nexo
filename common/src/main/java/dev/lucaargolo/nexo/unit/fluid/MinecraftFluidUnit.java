@@ -34,6 +34,14 @@ public abstract class MinecraftFluidUnit extends FluidUnit {
 
     protected abstract @NotNull MinecraftFluidUnit setState(@NotNull FluidState state);
 
+    public @Nullable Level level() {
+        return this.level;
+    }
+
+    public @Nullable BlockPos blockPos() {
+        return this.position;
+    }
+
     @Override
     public @Nullable WorldUnit world() {
         return this.level != null ? this.nexo.levelToUnit(this.level) : null;

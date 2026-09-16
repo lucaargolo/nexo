@@ -12,7 +12,7 @@ import java.util.List;
 public interface InjectOnAtlasStitchCallback {
 
     Event<InjectOnAtlasStitchCallback> EVENT = EventFactory.createArrayBacked(InjectOnAtlasStitchCallback.class, callbacks -> (atlas) -> {
-        List<@NotNull SpriteContents> list = new ArrayList<>();
+        List<SpriteContents> list = new ArrayList<>();
         for (InjectOnAtlasStitchCallback callback : callbacks) {
             list.addAll(callback.onStitch(atlas));
         }

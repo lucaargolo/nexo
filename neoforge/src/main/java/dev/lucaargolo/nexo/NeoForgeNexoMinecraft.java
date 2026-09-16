@@ -14,6 +14,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.IEventBus;
@@ -51,6 +52,7 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
             BlockUnit block = this.blockToUnit(level, event.getPos(), level.getBlockState(event.getPos()));
             if (this.emit(new PlayerBlockInteractEvent(block, this.entityToUnit(event.getEntity()))) == null) {
                 event.setCanceled(true);
+                event.setCancellationResult(InteractionResult.SUCCESS);
             }
         });
         NeoForge.EVENT_BUS.addListener(LevelTickEvent.Post.class, event -> this.tickWorld(event.getLevel()));

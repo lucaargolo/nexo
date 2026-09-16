@@ -40,7 +40,7 @@ public class FabricMinecraftScreenUnit<D> extends MinecraftScreenUnit<D> {
             return super.open(entity, data, owner);
         }
         if (entity.side().isClient()) {
-            throw new UnsupportedOperationException("Dynamic screens must be opened server-side");
+            return true;
         }
         if (!(entity instanceof MinecraftEntityUnit<?> minecraftEntity) || !(minecraftEntity.get() instanceof ServerPlayer player)) {
             throw new IllegalArgumentException("Minecraft dynamic screens can only be opened by minecraft server players");
