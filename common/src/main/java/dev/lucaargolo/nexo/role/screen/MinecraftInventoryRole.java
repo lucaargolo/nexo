@@ -8,7 +8,6 @@ import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.role.screen.InventoryRole;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
-import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
 import dev.lucaargolo.nexo.render.DynamicMinecraftGraphics2D;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
@@ -39,7 +38,7 @@ import java.util.List;
 public class MinecraftInventoryRole {
 
     public static @Nullable MinecraftRoleType.Info<Screen, MinecraftScreen.ScreenParameters<?>> craftScreen(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<?> base) {
-        if (base.role() instanceof InventoryRole(@NotNull List<InventoryRole.Inventory> inventories)) {
+        if (base.role() instanceof InventoryRole) {
             Utils.Extender<Screen> extender = Utils.extend(nexo, AbstractContainerScreen.class);
             extender.override("renderBg", void.class, GuiGraphics.class, float.class, int.class, int.class, (screen, superCall, graphics, partial, mouseX, mouseY) -> {
                 AbstractContainerScreen<?> containerScreen = (AbstractContainerScreen<?>) screen;
@@ -59,6 +58,17 @@ public class MinecraftInventoryRole {
                 } finally {
                     g.finish();
                 }
+                for (Slot slot : containerScreen.getMenu().slots) {
+                    if (slot instanceof MinecraftVaultFluidSlot fluidSlot && fluidSlot.isActive()) {
+                        int x = leftPos + fluidSlot.renderX() + 1;
+                        int y = topPos + fluidSlot.renderY() + 1;
+                        int w = fluidSlot.width() - 2;
+                        int h = fluidSlot.height() - 2;
+                        if (mouseX >= x && mouseX < x + w && mouseY >= y && mouseY < y + h) {
+                            graphics.fill(x, y, x + w, y + h, 0x80FFFFFF);
+                        }
+                    }
+                }
                 return null;
             });
             extender.override("renderSlot", void.class, GuiGraphics.class, Slot.class, (screen, superCall, graphics, slot) -> {
@@ -67,53 +77,16 @@ public class MinecraftInventoryRole {
                 }
                 return superCall.apply(screen, graphics, slot);
             });
-            extender.override("isHovering", boolean.class, int.class, int.class, int.class, int.class, double.class, double.class, (screen, superCall, x, y, width, height, mouseX, mouseY) -> {
+            extender.override("isHovering", boolean.class, Slot.class, double.class, double.class, (screen, superCall, slot, mouseX, mouseY) -> {
                 AbstractContainerScreen<?> containerScreen = (AbstractContainerScreen<?>) screen;
-                for (Slot slot : containerScreen.getMenu().slots) {
-                    if (slot instanceof MinecraftVaultFluidSlot fluidSlot && fluidSlot.x == x && fluidSlot.y == y) {
-                        int leftPos = containerScreen.leftPos;
-                        int topPos = containerScreen.topPos;
-                        double relX = mouseX - leftPos;
-                        double relY = mouseY - topPos;
-                        return relX >= fluidSlot.x && relX < fluidSlot.x + fluidSlot.width()
-                                && relY >= fluidSlot.y && relY < fluidSlot.y + fluidSlot.height();
-                    }
+                if (slot instanceof MinecraftVaultFluidSlot fluidSlot) {
+                    int leftPos = containerScreen.leftPos;
+                    int topPos = containerScreen.topPos;
+                    double relX = mouseX - leftPos;
+                    double relY = mouseY - topPos;
+                    return relX >= fluidSlot.x && relX < fluidSlot.x + fluidSlot.width() && relY >= fluidSlot.y && relY < fluidSlot.y + fluidSlot.height();
                 }
-                return superCall.apply(screen, x, y, width, height, mouseX, mouseY);
-            });
-            extender.override("renderTooltip", void.class, GuiGraphics.class, int.class, int.class, (screen, superCall, graphics, mouseX, mouseY) -> {
-                superCall.apply(screen, graphics, mouseX, mouseY);
-                AbstractContainerScreen<?> containerScreen = (AbstractContainerScreen<?>) screen;
-                int leftPos = containerScreen.leftPos;
-                int topPos = containerScreen.topPos;
-                for (Slot slot : containerScreen.getMenu().slots) {
-                    if (slot instanceof MinecraftVaultFluidSlot fluidSlot) {
-                        double relX = mouseX - leftPos;
-                        double relY = mouseY - topPos;
-                        if (relX >= fluidSlot.x && relX < fluidSlot.x + fluidSlot.width()
-                                && relY >= fluidSlot.y && relY < fluidSlot.y + fluidSlot.height()) {
-                            AbstractContainerMenu menu = containerScreen.getMenu();
-                            if (menu.getCarried().isEmpty()) {
-                                FluidUnit unit = fluidSlot.vaultSlot().get();
-                                int capacity = fluidSlot.vaultSlot().maxStackAmount(unit);
-                                if (capacity <= 0) {
-                                    capacity = unit.divisor();
-                                }
-                                if (unit.amount() > 0 && capacity > 0) {
-                                    Fluid fluid = MinecraftFeature.FLUID.convert(unit.feature());
-                                    Component name = fluid.defaultFluidState().createLegacyBlock().getBlock().getName();
-                                    Component amount = Component.literal(unit.amount() + " / " + capacity + " mB").withStyle(ChatFormatting.GRAY);
-                                    graphics.renderComponentTooltip(Minecraft.getInstance().font, List.of(name, amount), mouseX, mouseY);
-                                } else {
-                                    Component empty = Component.literal("Empty").withStyle(ChatFormatting.GRAY);
-                                    graphics.renderTooltip(Minecraft.getInstance().font, empty, mouseX, mouseY);
-                                }
-                            }
-                            break;
-                        }
-                    }
-                }
-                return null;
+                return superCall.apply(screen, slot, mouseX, mouseY);
             });
             return new MinecraftRoleType.Info<>(extender, parameters -> extender.instantiate(parameters.menu(), parameters.inventory(), parameters.title()));
         }

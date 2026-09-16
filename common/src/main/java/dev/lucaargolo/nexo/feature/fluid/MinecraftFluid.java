@@ -83,7 +83,7 @@ public class MinecraftFluid extends FluidBase {
     }
 
     @Override
-    public int color(@Nullable FluidUnit unit) {
+    public int color(@NotNull FluidUnit unit) {
         return this.fluid().isSame(Fluids.LAVA) ? 0xFFFFFFFF : 0xFF3F76E4;
     }
 
