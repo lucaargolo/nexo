@@ -9,9 +9,8 @@ import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.material.FluidState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -39,17 +38,17 @@ public final class ClientFabricMinecraftFluid extends FabricMinecraftFluid {
         Fluid fluid = this.fluid();
         FluidRenderHandler handler = FluidRenderHandlerRegistry.INSTANCE.get(fluid);
         if (handler != null) {
-            BlockAndTintGetter view = null;
-            BlockPos pos = null;
-            FluidState state = fluid.defaultFluidState();
             if (unit instanceof MinecraftFluidUnit minecraftFluidUnit) {
-                if (unit.amount() > 0) {
-                    state = minecraftFluidUnit.getState();
+                Level level = minecraftFluidUnit.level();
+                BlockPos blockPos = minecraftFluidUnit.blockPos();
+                if (level != null && blockPos != null) {
+                    int color = handler.getFluidColor(level, blockPos, level.getFluidState(blockPos));
+                    if (color != -1) {
+                        return 0xFF000000 | color;
+                    }
                 }
-                view = minecraftFluidUnit.level();
-                pos = minecraftFluidUnit.blockPos();
             }
-            int color = handler.getFluidColor(view, pos, state);
+            int color = handler.getFluidColor(null, null, fluid.defaultFluidState());
             if (color != -1) {
                 return 0xFF000000 | color;
             }
