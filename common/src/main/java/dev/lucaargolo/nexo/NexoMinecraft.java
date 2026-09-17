@@ -4,7 +4,6 @@ import com.google.gson.JsonParser;
 import com.mojang.serialization.Codec;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.event.Event;
-import dev.lucaargolo.nexo.api.event.FeatureRegisteredEvent;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Ticker;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
@@ -105,8 +104,6 @@ public abstract class NexoMinecraft implements Nexo {
 
     private final Map<Class<?>, Map<Event.Priority, CopyOnWriteArrayList<Predicate<?>>>> listeners = new ConcurrentHashMap<>();
 
-    private final List<FeatureRegisteredEvent> pendingFeatureEvents = new ArrayList<>();
-
     public NexoMinecraft() {
         this.discoveryHandler = Utils.loadPlatformClass(this, NexoModDiscoveryHandler.class, this);
         this.registryHandler = Utils.loadPlatformClass(this, MinecraftRegistryHandler.class, this);
@@ -123,18 +120,12 @@ public abstract class NexoMinecraft implements Nexo {
         this.discoveryHandler.init();
         this.registryHandler.init();
         this.registryHandler.run(() -> {
-            this.registryHandler.begin();
             try {
                 this.registerFeature(TextData.TEXT, Location.of(MOD_ID, "text"));
                 this.discoveryHandler.initializeMods();
                 this.discoveryHandler.getMods().forEach(this.languageHandler::load);
             } finally {
-                this.registryHandler.end();
-                Iterator<FeatureRegisteredEvent> iterator = this.pendingFeatureEvents.iterator();
-                while(iterator.hasNext()) {
-                    this.emit(iterator.next());
-                    iterator.remove();
-                }
+                this.registryHandler.finish();
             }
 
             Feature.validateAll();
@@ -260,7 +251,7 @@ public abstract class NexoMinecraft implements Nexo {
                 t.identify(this, feature, location, false);
                 Feature<?, ?> registered = t.register(this, feature);
                 if (t.registryType() == MinecraftFeature.RegistryType.DIRECT) {
-                    this.pendingFeatureEvents.add(new FeatureRegisteredEvent(registered.location(), registered));
+                    this.registryHandler.emitFeatureRegistered(registered);
                 }
                 return feature;
             }

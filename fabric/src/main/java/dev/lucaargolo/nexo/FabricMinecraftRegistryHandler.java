@@ -92,7 +92,7 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
                 MinecraftFeature.Type<?, Object> typedType = featureTypeClass.cast(type);
                 view.registerEntryAdded(typedType.registry(), (raw, id, value) -> {
                     Holder.Reference<Object> holder = view.getOptional(typedType.registry()).flatMap(registry -> registry.getHolder(raw)).orElseThrow();
-                    emitFeatureRegistered(NexoMinecraft.id(id), typedType.index(this.nexo(), holder));
+                    emitFeatureRegistered(typedType.index(this.nexo(), holder));
                     dynamicHolders.put(holder.key(), holder);
                 });
             });
@@ -127,7 +127,7 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
     protected <M> void addBuiltinRegistryListener(@NotNull MinecraftFeature.Type<?, M> type) {
         RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY).registry(type.registry()).ifPresent(registry -> {
             RegistryEntryAddedCallback.allEntries(registry, holder -> {
-                emitFeatureRegistered(NexoMinecraft.id(holder), type.index(this.nexo(), holder));
+                emitFeatureRegistered(type.index(this.nexo(), holder));
             });
         });
     }

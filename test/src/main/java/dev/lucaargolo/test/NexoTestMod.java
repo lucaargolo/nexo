@@ -138,7 +138,7 @@ public class NexoTestMod {
             return true;
         };
         nexo.on(FeatureRegisteredEvent.class, listener);
-        nexo.emit(new FeatureRegisteredEvent(NexoTestMod.id("test_event"), category));
+        nexo.emit(new FeatureRegisteredEvent(category));
         nexo.off(FeatureRegisteredEvent.class, listener);
         if (!eventReceived.get()) {
             throw new IllegalStateException("FeatureRegisteredEvent was not delivered to listeners");
@@ -156,8 +156,8 @@ public class NexoTestMod {
             throw new IllegalStateException("Biome feature round trip failed");
         }
         nexo.on(FeatureRegisteredEvent.class, event -> {
-            if (event.location().equals(fluidLocation) && event.value() instanceof BlockBase block) {
-                if (nexo.getFeature(Feature.Type.BLOCK, event.location()) != block) {
+            if (event.value().location().equals(fluidLocation) && event.value() instanceof BlockBase block) {
+                if (nexo.getFeature(Feature.Type.BLOCK, event.value().location()) != block) {
                     throw new IllegalStateException("Fluid block feature round trip failed");
                 }
                 BlockUnit unit = requireNonNull(nexo.unit(block), "Missing fluid block unit");

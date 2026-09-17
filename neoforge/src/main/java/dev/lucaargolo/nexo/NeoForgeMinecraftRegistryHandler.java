@@ -130,7 +130,7 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
     private <M> void addDynamicRegistryListener(DynamicRegistryView view, MinecraftFeature.Type<?, M> type) {
         view.registerEntryAdded(type.registry(), (r, raw, id, value) -> {
             Holder.Reference<M> holder = view.getOptional(type.registry()).flatMap(registry -> registry.getHolder(raw)).orElseThrow();
-            emitFeatureRegistered(NexoMinecraft.id(holder), type.index(this.nexo(), holder));
+            emitFeatureRegistered(type.index(this.nexo(), holder));
             dynamicHolders.put(holder.key(), holder);
         });
     }
@@ -163,9 +163,9 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
 
     @Override
     protected <M> void addBuiltinRegistryListener(MinecraftFeature.Type<?, M> type) {
-        RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY).registry(type.registry()).ifPresent(registry -> {
+        Consumer<Registry<M>> listener = registry -> {
             Consumer<Holder<M>> consumer = (holder) -> {
-                emitFeatureRegistered(NexoMinecraft.id(holder), type.index(this.nexo(), holder));
+                emitFeatureRegistered(type.index(this.nexo(), holder));
             };
             registry.addCallback((AddCallback<M>) (r, raw, id, value) -> {
                 // Look the holder up by key: the raw id only matches the appended byId index during
@@ -173,7 +173,12 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
                 consumer.accept(r.getHolder(id).orElseThrow());
             });
             registry.holders().toList().forEach(consumer);
-        });
+        };
+        if (type.registryType() == MinecraftFeature.RegistryType.CUSTOM) {
+            listener.accept(this.getOrCreateRegistry(Objects.requireNonNull(type.registry(), "Custom feature type has no registry")));
+        } else {
+            RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY).registry(type.registry()).ifPresent(listener);
+        }
     }
 
     @Override

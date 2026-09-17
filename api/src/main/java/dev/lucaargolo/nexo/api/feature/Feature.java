@@ -80,6 +80,13 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
         return identity;
     }
 
+    @Override
+    public final int hashCode() {
+        int result = type().hashCode();
+        result = 31 * result + identity().hashCode();
+        return result;
+    }
+
     public final @NotNull String languageKey() {
         return type().identifier + "." + location().namespace() + "." + location().path().replace("/", ".");
     }

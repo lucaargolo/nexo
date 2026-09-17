@@ -36,7 +36,9 @@ public abstract class MinecraftRegistryHandler {
     protected final Map<ResourceKey<?>, Consumer<Registry<?>>> dynamicRegistrars = new LinkedHashMap<>();
     protected final Map<ResourceKey<?>, Holder<?>> dynamicHolders = new LinkedHashMap<>();
 
-    private final List<FeatureRegisteredEvent> pendingFeatureEvents = new ArrayList<>();
+    private final Set<Feature<?, ?>> pendingFeatures = new HashSet<>();
+    private final Set<Feature<?, ?>> emittedFeatures = new HashSet<>();
+
     private boolean active = false;
 
     private final @NotNull NexoMinecraft nexo;
@@ -50,6 +52,7 @@ public abstract class MinecraftRegistryHandler {
     }
 
     public void init() {
+        this.active = true;
         for (Feature.Type<?, ?> featureType : Feature.Type.values()) {
             MinecraftFeature.Type<?, ?> type = MinecraftFeature.of(featureType);
             if (type.registryType() == MinecraftFeature.RegistryType.CUSTOM) {
@@ -63,24 +66,24 @@ public abstract class MinecraftRegistryHandler {
 
     public abstract void run(@NotNull Runnable registration);
 
-    public void begin() {
-        this.active = true;
-    }
-
-    public void end() {
+    public void finish() {
         this.active = false;
-        Iterator<FeatureRegisteredEvent> iterator = this.pendingFeatureEvents.iterator();
+        Iterator<Feature<?, ?>> iterator = this.pendingFeatures.iterator();
         while(iterator.hasNext()) {
-            this.nexo.emit(iterator.next());
+            FeatureRegisteredEvent event = new FeatureRegisteredEvent(iterator.next());
+            this.nexo.emit(event);
             iterator.remove();
         }
     }
 
-    protected void emitFeatureRegistered(@NotNull Location location, @NotNull Feature<?, ?> value) {
-        FeatureRegisteredEvent event = new FeatureRegisteredEvent(location, value);
+    protected void emitFeatureRegistered(@NotNull Feature<?, ?> value) {
+        if (!this.emittedFeatures.add(value)) {
+            return;
+        }
         if (this.active) {
-            this.pendingFeatureEvents.add(event);
+            this.pendingFeatures.add(value);
         } else {
+            FeatureRegisteredEvent event = new FeatureRegisteredEvent(value);
             this.nexo().emit(event);
         }
     }

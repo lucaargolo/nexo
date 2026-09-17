@@ -82,7 +82,7 @@ public abstract class MinecraftRenderingHandler {
             switch (feature) {
                 case BlockBase block -> {
                     Renderer<Graphics3D, BlockUnit> renderer = block.renderer();
-                    ResourceLocation modelId = modelId(event.location(), feature);
+                    ResourceLocation modelId = modelId(feature);
                     if (renderer != null && renderer.resolved()) {
                         this.registerMaterials(nexo, MinecraftAtlasHandler.BLOCK_ATLAS, renderer.materials().values());
                     }
@@ -97,13 +97,13 @@ public abstract class MinecraftRenderingHandler {
                     } else if (renderer != null) {
                         this.collectModel(feature, modelId, () -> NexoUnbakedModel.builtin(renderer));
                         this.registerBlockRenderer(block);
-                    } else if (MinecraftFluid.entry(nexo, event.location()) != null) {
+                    } else if (MinecraftFluid.entry(nexo, feature.location()) != null) {
                         this.registerFluidBlock(block);
                     }
                 }
                 case ItemBase item -> {
                     Renderer<Graphics3D, ItemUnit> renderer = item.renderer();
-                    ResourceLocation modelId = modelId(event.location(), feature);
+                    ResourceLocation modelId = modelId(feature);
                     if (renderer != null && renderer.resolved()) {
                         this.registerMaterials(nexo, MinecraftAtlasHandler.BLOCK_ATLAS, renderer.materials().values());
                     }
@@ -242,13 +242,13 @@ public abstract class MinecraftRenderingHandler {
         return type.cast(menuType);
     }
 
-    private static ResourceLocation modelId(Location location, Feature<?, ?> feature) {
+    private static ResourceLocation modelId(Feature<?, ?> feature) {
         String prefix = switch (feature) {
             case BlockBase ignored -> "block/";
             case ItemBase ignored -> "item/";
             default -> "";
         };
-        return NexoMinecraft.rl(location).withPrefix(prefix);
+        return NexoMinecraft.rl(feature.location()).withPrefix(prefix);
     }
 
     private void registerMaterials(Nexo nexo, Location atlas, Collection<Material<?>> materials) {
