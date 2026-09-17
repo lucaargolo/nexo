@@ -21,7 +21,7 @@ public class MinecraftItemCategory extends ItemCategoryBase {
 
     private MinecraftItemCategory(@NotNull NexoMinecraft nexo, @NotNull Holder<CreativeModeTab> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.ITEM_CATEGORY, holder));
-        this.identify(nexo, MinecraftFeature.ITEM_CATEGORY.identity(nexo, holder));
+        MinecraftFeature.ITEM_CATEGORY.identifyMinecraft(nexo, this, holder);
     }
 
     @Override
@@ -54,7 +54,7 @@ public class MinecraftItemCategory extends ItemCategoryBase {
 
     private static @NotNull Identity identity(@NotNull ItemCategoryBase category) {
         if (!(category.identity() instanceof Identity identity)) {
-            throw new IllegalStateException("Item category " + category.location() + " does not have a Minecraft item-category identity");
+            throw new IllegalStateException("Item category " + category.location() + " does not have a valid item-category identity");
         }
         return identity;
     }

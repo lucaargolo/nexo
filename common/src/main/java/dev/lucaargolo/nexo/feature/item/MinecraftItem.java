@@ -45,7 +45,7 @@ public class MinecraftItem extends ItemBase {
 
     private MinecraftItem(@NotNull NexoMinecraft nexo, @NotNull Holder<Item> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.ITEM, holder));
-        this.identify(nexo, MinecraftFeature.ITEM.identity(nexo, holder));
+        MinecraftFeature.ITEM.identifyMinecraft(nexo, this, holder);
         this.nexo = nexo;
         Item item = holder.value();
         List<@NotNull DataBase<?>> initialData = new ArrayList<>();
@@ -145,7 +145,7 @@ public class MinecraftItem extends ItemBase {
 
     private static @NotNull MinecraftFeature.Identity<Item> identity(@NotNull ItemBase item) {
         if (!(item.identity() instanceof MinecraftFeature.Identity<?> identity)) {
-            throw new IllegalStateException("Item " + item.location() + " does not have a Minecraft item identity");
+            throw new IllegalStateException("Item " + item.location() + " does not have a valid item identity");
         }
         Class<MinecraftFeature.Identity<Item>> identityType = Nexo.type(MinecraftFeature.Identity.class);
         return identityType.cast(identity);

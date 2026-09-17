@@ -257,7 +257,7 @@ public abstract class NexoMinecraft implements Nexo {
         for (Feature.Type<?, ?> type : Feature.Type.values()) {
             MinecraftFeature.Type<?, ?> t = MinecraftFeature.of(type);
             if (t.isInstance(feature)) {
-                feature.identify(this, t.identity(this, location));
+                t.identify(this, feature, location, false);
                 Feature<?, ?> registered = t.register(this, feature);
                 if (t.registryType() == MinecraftFeature.RegistryType.DIRECT) {
                     this.pendingFeatureEvents.add(new FeatureRegisteredEvent(registered.location(), registered));

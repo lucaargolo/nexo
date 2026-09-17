@@ -51,7 +51,7 @@ public class MinecraftFluid extends FluidBase {
 
     public MinecraftFluid(@NotNull NexoMinecraft nexo, @NotNull Holder<Fluid> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.FLUID, holder));
-        this.identify(nexo, MinecraftFeature.FLUID.identity(nexo, holder));
+        MinecraftFeature.FLUID.identifyMinecraft(nexo, this, holder);
         this.nexo = nexo;
         this.holder = holder;
         Fluid fluid = holder.value();
@@ -133,7 +133,7 @@ public class MinecraftFluid extends FluidBase {
 
     private static @NotNull Identity identity(@NotNull FluidBase fluid) {
         if (!(fluid.identity() instanceof Identity identity)) {
-            throw new IllegalStateException("Fluid " + fluid.location() + " does not have a Minecraft fluid identity");
+            throw new IllegalStateException("Fluid " + fluid.location() + " does not have a valid fluid identity");
         }
         return identity;
     }

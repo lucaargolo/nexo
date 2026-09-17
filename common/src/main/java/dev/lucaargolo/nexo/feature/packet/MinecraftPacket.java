@@ -28,7 +28,7 @@ public final class MinecraftPacket {
 
     public static @NotNull Packet<?, ?> index(@NotNull NexoMinecraft nexo, @NotNull Holder<Packet<?, ?>> holder) {
         Packet<?, ?> packet = holder.value();
-        packet.identify(nexo, MinecraftFeature.PACKET.identity(nexo, holder));
+        MinecraftFeature.PACKET.identifyMinecraft(nexo, packet, holder);
         return packet;
     }
 
@@ -38,7 +38,7 @@ public final class MinecraftPacket {
 
     private static @NotNull MinecraftFeature.Identity<Packet<?, ?>> identity(@NotNull Packet<?, ?> packet) {
         if (!(packet.identity() instanceof MinecraftFeature.Identity<?> identity)) {
-            throw new IllegalStateException("Packet " + packet.location() + " does not have a Minecraft packet identity");
+            throw new IllegalStateException("Packet " + packet.location() + " does not have a valid packet identity");
         }
         Class<MinecraftFeature.Identity<Packet<?, ?>>> identityType = Nexo.type(MinecraftFeature.Identity.class);
         return identityType.cast(identity);

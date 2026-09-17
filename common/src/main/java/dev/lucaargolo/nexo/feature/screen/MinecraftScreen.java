@@ -39,7 +39,7 @@ public final class MinecraftScreen extends ScreenBase<Text> {
 
     public MinecraftScreen(@NotNull NexoMinecraft nexo, @NotNull Screen screen) {
         super(MinecraftRoleType.uncraft(nexo, Type.SCREEN, screen), TextData.TEXT);
-        this.identify(nexo, MinecraftFeature.SCREEN.identity(nexo, location(nexo, screen)));
+        MinecraftFeature.SCREEN.identify(nexo, this, location(nexo, screen), true);
         this.screen = screen;
     }
 
@@ -187,7 +187,7 @@ public final class MinecraftScreen extends ScreenBase<Text> {
 
     private static @NotNull Identity identity(@NotNull ScreenBase<?> screen) {
         if (!(screen.identity() instanceof Identity identity)) {
-            throw new IllegalStateException("Screen " + screen.location() + " does not have a Minecraft screen identity");
+            throw new IllegalStateException("Screen " + screen.location() + " does not have a valid screen identity");
         }
         return identity;
     }

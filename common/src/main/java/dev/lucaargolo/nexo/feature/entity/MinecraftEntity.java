@@ -28,7 +28,7 @@ public final class MinecraftEntity extends EntityBase {
 
     private MinecraftEntity(@NotNull NexoMinecraft nexo, @NotNull Holder<EntityType<?>> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.ENTITY, holder));
-        this.identify(nexo, MinecraftFeature.ENTITY.identity(nexo, holder));
+        MinecraftFeature.ENTITY.identifyMinecraft(nexo, this, holder);
     }
 
     @Override
@@ -77,7 +77,7 @@ public final class MinecraftEntity extends EntityBase {
 
     private static @NotNull MinecraftFeature.Identity<EntityType<?>> identity(@NotNull EntityBase entity) {
         if (!(entity.identity() instanceof MinecraftFeature.Identity<?> identity)) {
-            throw new IllegalStateException("Entity " + entity.location() + " does not have a Minecraft entity identity");
+            throw new IllegalStateException("Entity " + entity.location() + " does not have a valid entity identity");
         }
         Class<MinecraftFeature.Identity<EntityType<?>>> identityType = Nexo.type(MinecraftFeature.Identity.class);
         return identityType.cast(identity);

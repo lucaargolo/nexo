@@ -76,6 +76,9 @@ public abstract class MinecraftRenderingHandler {
     public void init() {
         nexo.on(FeatureRegisteredEvent.class, Event.Priority.NORMAL, event -> {
             Feature<?, ?> feature = event.value();
+            if (MinecraftFeature.isMinecraft(feature)) {
+                return true;
+            }
             switch (feature) {
                 case BlockBase block -> {
                     Renderer<Graphics3D, BlockUnit> renderer = block.renderer();

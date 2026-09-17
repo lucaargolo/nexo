@@ -30,7 +30,7 @@ public class MinecraftWorld extends WorldBase {
 
     private MinecraftWorld(@NotNull NexoMinecraft nexo, @NotNull Holder<LevelStem> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.WORLD, holder));
-        this.identify(nexo, MinecraftFeature.WORLD.identity(nexo, holder));
+        MinecraftFeature.WORLD.identifyMinecraft(nexo, this, holder);
     }
 
     @Override
@@ -86,7 +86,7 @@ public class MinecraftWorld extends WorldBase {
 
     private static @NotNull MinecraftFeature.Identity<LevelStem> identity(@NotNull WorldBase world) {
         if (!(world.identity() instanceof MinecraftFeature.Identity<?> identity)) {
-            throw new IllegalStateException("World " + world.location() + " does not have a Minecraft world identity");
+            throw new IllegalStateException("World " + world.location() + " does not have a valid world identity");
         }
         Class<MinecraftFeature.Identity<LevelStem>> identityType = Nexo.type(MinecraftFeature.Identity.class);
         return identityType.cast(identity);

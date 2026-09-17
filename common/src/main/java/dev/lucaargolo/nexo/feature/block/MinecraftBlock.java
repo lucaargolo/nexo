@@ -62,7 +62,7 @@ public class MinecraftBlock extends BlockBase {
 
     private MinecraftBlock(@NotNull NexoMinecraft nexo, @NotNull Holder<Block> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.BLOCK, holder));
-        this.identify(nexo, MinecraftFeature.BLOCK.identity(nexo, holder));
+        MinecraftFeature.BLOCK.identifyMinecraft(nexo, this, holder);
         this.nexo = nexo;
         Block block = holder.value();
         BlockState defaultState = block.defaultBlockState();
@@ -229,7 +229,7 @@ public class MinecraftBlock extends BlockBase {
 
     private static @NotNull Identity identity(@NotNull BlockBase block) {
         if (!(block.identity() instanceof Identity identity)) {
-            throw new IllegalStateException("Block " + block.location() + " does not have a Minecraft block identity");
+            throw new IllegalStateException("Block " + block.location() + " does not have a valid block identity");
         }
         return identity;
     }

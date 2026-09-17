@@ -33,7 +33,7 @@ public class MinecraftData<D> extends DataBase<D> {
     private MinecraftData(@NotNull NexoMinecraft nexo, @NotNull Holder<?> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.DATA, holder));
         Class<Holder<DataComponentType<?>>> holderType = Nexo.type(Holder.class);
-        this.identify(nexo, MinecraftFeature.DATA.identity(nexo, holderType.cast(holder)));
+        MinecraftFeature.DATA.identifyMinecraft(nexo, this, holderType.cast(holder));
         this.nexo = nexo;
     }
 
@@ -136,7 +136,7 @@ public class MinecraftData<D> extends DataBase<D> {
 
     private static @NotNull Identity identity(@NotNull DataBase<?> data) {
         if (!(data.identity() instanceof Identity identity)) {
-            throw new IllegalStateException("Data " + data.location() + " does not have a Minecraft data identity");
+            throw new IllegalStateException("Data " + data.location() + " does not have a valid data identity");
         }
         return identity;
     }

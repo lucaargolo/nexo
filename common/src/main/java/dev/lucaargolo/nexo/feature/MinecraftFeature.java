@@ -214,6 +214,10 @@ public final class MinecraftFeature {
         return VALID.remove(identity);
     }
 
+    public static boolean isMinecraft(@NotNull Feature<?, ?> feature) {
+        return feature.identity() instanceof Identity<?> identity && identity.minecraft;
+    }
+
     public enum RegistryType {
         BUILTIN,
         CUSTOM,
@@ -272,16 +276,16 @@ public final class MinecraftFeature {
             return registryType;
         }
 
-        public @NotNull Identity<M> identity(@NotNull NexoMinecraft nexo, @NotNull Location location) {
+        public void identify(@NotNull NexoMinecraft nexo, @NotNull Feature<?, ?> feature, @NotNull Location location, boolean minecraft) {
             Identity<M> identity = this.identityFactory.apply(nexo, location);
+            identity.minecraft = minecraft;
             VALID.add(identity);
-            return identity;
+            feature.identify(nexo, identity);
         }
 
-        public @NotNull Identity<M> identity(@NotNull NexoMinecraft nexo, @NotNull Holder<M> holder) {
-            Identity<M> identity = identity(nexo, NexoMinecraft.id(holder));
-            identity.bind(holder);
-            return identity;
+        public void identifyMinecraft(@NotNull NexoMinecraft nexo, @NotNull T feature, @NotNull Holder<M> holder) {
+            identify(nexo, feature, NexoMinecraft.id(holder), true);
+            identity(feature).bind(holder);
         }
 
         public @NotNull T register(NexoMinecraft nexo, Feature<?, ?> feature) {
@@ -340,11 +344,11 @@ public final class MinecraftFeature {
 
         private @NotNull Identity<M> identity(@NotNull T feature) {
             Feature.Identity identity = feature.identity();
-            if (!(identity instanceof Identity<?> minecraftIdentity) || minecraftIdentity.nexo() != feature.nexo()) {
-                throw new IllegalStateException("Feature " + feature.location() + " does not have a Minecraft identity");
+            if (!(identity instanceof Identity<?> valid) || valid.nexo() != feature.nexo()) {
+                throw new IllegalStateException("Feature " + feature.location() + " does not have a valid identity");
             }
             Class<Identity<M>> identityType = Nexo.type(Identity.class);
-            return identityType.cast(minecraftIdentity);
+            return identityType.cast(valid);
         }
 
         public @NotNull Supplier<M> craft(NexoMinecraft nexo, T feature) {
@@ -372,6 +376,7 @@ public final class MinecraftFeature {
 
         private final @NotNull NexoMinecraft nexo;
         private final @NotNull Location location;
+        private boolean minecraft;
         private volatile @Nullable Holder<M> holder;
 
         public Identity(@NotNull NexoMinecraft nexo, @NotNull Location location) {

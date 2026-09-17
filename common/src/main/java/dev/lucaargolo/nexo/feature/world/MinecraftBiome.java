@@ -21,7 +21,7 @@ public class MinecraftBiome extends BiomeBase {
 
     private MinecraftBiome(@NotNull NexoMinecraft nexo, @NotNull Holder<Biome> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.BIOME, holder));
-        this.identify(nexo, MinecraftFeature.BIOME.identity(nexo, holder));
+        MinecraftFeature.BIOME.identifyMinecraft(nexo, this, holder);
     }
 
     @Override
@@ -57,7 +57,7 @@ public class MinecraftBiome extends BiomeBase {
 
     private static @NotNull MinecraftFeature.Identity<Biome> identity(@NotNull BiomeBase biome) {
         if (!(biome.identity() instanceof MinecraftFeature.Identity<?> identity)) {
-            throw new IllegalStateException("Biome " + biome.location() + " does not have a Minecraft biome identity");
+            throw new IllegalStateException("Biome " + biome.location() + " does not have a valid biome identity");
         }
         Class<MinecraftFeature.Identity<Biome>> identityType = Nexo.type(MinecraftFeature.Identity.class);
         return identityType.cast(identity);
