@@ -1,6 +1,8 @@
 package dev.lucaargolo.nexo.api.feature.data;
 
 import com.google.gson.JsonElement;
+import com.google.gson.JsonParser;
+import com.google.gson.JsonPrimitive;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
@@ -12,6 +14,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.IntFunction;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 public abstract class DataBase<T> extends Feature<DataBase<?>, Unit<DataBase<?>>> {
 
@@ -38,6 +41,22 @@ public abstract class DataBase<T> extends Feature<DataBase<?>, Unit<DataBase<?>>
 
     public abstract @NotNull T deserialize(@NotNull JsonElement element);
 
+    public @NotNull String toString(@NotNull T value) {
+        return serialize(value).toString();
+    }
+
+    public @NotNull Optional<T> fromString(@NotNull String string) {
+        try {
+            return Optional.of(deserialize(JsonParser.parseString(string)));
+        } catch (RuntimeException ignored) {
+            try {
+                return Optional.of(deserialize(new JsonPrimitive(string)));
+            } catch (RuntimeException invalid) {
+                return Optional.empty();
+            }
+        }
+    }
+
     public boolean persistent() {
         return true;
     }
@@ -60,9 +79,15 @@ public abstract class DataBase<T> extends Feature<DataBase<?>, Unit<DataBase<?>>
 
         public abstract @NotNull Collection<T> values();
 
+        @Override
         public abstract @NotNull String toString(@NotNull T value);
 
+        @Override
         public abstract @NotNull Optional<T> fromString(@NotNull String string);
+
+        public @NotNull Stream<String> stringValues() {
+            return this.values().stream().map(this::toString);
+        };
 
         @Override
         public @NotNull T cast(@NotNull Object value) {
@@ -99,7 +124,5 @@ public abstract class DataBase<T> extends Feature<DataBase<?>, Unit<DataBase<?>>
     public static <D> @NotNull ArrayData<@NotNull D> array(@NotNull DataBase<@NotNull D> data, @NotNull Class<@NotNull D> componentType) {
         return new ArrayData<>(data, componentType);
     }
-
-
 
 }

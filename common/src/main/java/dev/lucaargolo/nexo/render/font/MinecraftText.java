@@ -1,13 +1,11 @@
 package dev.lucaargolo.nexo.render.font;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.render.Graphics2D;
 import dev.lucaargolo.nexo.api.render.Text;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
-import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -18,17 +16,19 @@ public final class MinecraftText {
     private MinecraftText() {
     }
 
+    public static @NotNull MutableComponent component(@NotNull String text, @NotNull Text.Style style) {
+        Style s = minecraftStyle(style);
+        return Component.literal(text).withStyle(s);
+    }
+
     public static @NotNull MutableComponent component(@NotNull NexoMinecraft nexo, @NotNull Text text) {
         MutableComponent component = Component.empty();
         for(Text.Run run : runs(nexo, text)) {
-            component.append(component(run.text(), run.style()));
+            Style style = minecraftStyle(run.style());
+            Component c = Component.literal(run.text()).withStyle(style);
+            component.append(c);
         }
         return component;
-    }
-
-
-    public static @NotNull MutableComponent component(@NotNull String text, @NotNull Text.Style style) {
-        return Component.literal(text).withStyle(minecraftStyle(style));
     }
 
     public static @NotNull List<Text.Run> runs(@NotNull NexoMinecraft nexo, @NotNull Text text) {
@@ -116,13 +116,14 @@ public final class MinecraftText {
     }
 
     private static @NotNull Style minecraftStyle(@NotNull Text.Style style) {
-        ResourceLocation font = style.font() != null ? NexoMinecraft.rl(style.font()) : NexoMinecraft.rl(Graphics2D.DEFAULT_FONT);
-        Style result = Style.EMPTY.withFont(font)
-                .withBold(style.bold())
+        Style result = Style.EMPTY.withBold(style.bold())
                 .withItalic(style.italic())
                 .withUnderlined(style.underlined())
                 .withStrikethrough(style.strikethrough())
                 .withObfuscated(style.obfuscated());
+        if (style.font() != null) {
+            result = result.withFont(NexoMinecraft.rl(style.font()));
+        }
         if (style.color() != null) {
             result = result.withColor(TextColor.fromRgb(style.color()));
         }

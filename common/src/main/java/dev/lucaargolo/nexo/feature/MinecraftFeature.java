@@ -4,6 +4,7 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
+import dev.lucaargolo.nexo.api.feature.command.CommandBase;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
@@ -45,6 +46,10 @@ import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -74,6 +79,14 @@ public final class MinecraftFeature {
             MinecraftPacket::register,
             MinecraftPacket::index,
             Map.of(Packet.class, CraftStrategy.direct(Nexo.type(Packet.class), MinecraftPacket::craft))
+    );
+
+    public static final Type<CommandBase, CommandBase> COMMAND = MinecraftFeature.direct(
+            CommandBase.class,
+            Feature.Type.COMMAND,
+            Identity::new,
+            (nexo, command) -> command,
+            Map.of()
     );
 
     public static final Type<BlockBase, Block> BLOCK = MinecraftFeature.base(
@@ -196,6 +209,7 @@ public final class MinecraftFeature {
         Class<Type<T, ?>> clazz = Nexo.type(Type.class);
         if (DATA.type.equals(type)) return clazz.cast(DATA);
         if (PACKET.type.equals(type)) return clazz.cast(PACKET);
+        if (COMMAND.type.equals(type)) return clazz.cast(COMMAND);
         if (BLOCK.type.equals(type)) return clazz.cast(BLOCK);
         if (FLUID.type.equals(type)) return clazz.cast(FLUID);
         if (ITEM.type.equals(type)) return clazz.cast(ITEM);
@@ -310,12 +324,22 @@ public final class MinecraftFeature {
             return feature;
         }
 
+        public @NotNull T index(@NotNull T feature) {
+            return this.indexed(feature);
+        }
+
         public void bind(@NotNull T feature, @NotNull Holder<M> holder) {
             identity(feature).bind(holder);
         }
 
         public @Nullable T lookup(Location location) {
             return this.indexed.get(location);
+        }
+
+        public @NotNull Collection<@NotNull T> values() {
+            List<T> values = new ArrayList<>(indexed.values());
+            values.sort(Comparator.comparing(feature -> feature.location().toString()));
+            return List.copyOf(values);
         }
 
         public @NotNull M convert(T feature) {

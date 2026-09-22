@@ -75,7 +75,7 @@ public final class Location {
         Objects.requireNonNull(namespace, "namespace");
         Objects.requireNonNull(path, "path");
         if (!valid(namespace, false) || !valid(path, true)) {
-            throw invalid(namespace + ":" + path);
+            throw new IllegalArgumentException("Invalid location: " + namespace + ":" + path);
         }
         return CACHE
                 .computeIfAbsent(namespace, ns -> new ConcurrentHashMap<>())
@@ -86,7 +86,7 @@ public final class Location {
         Objects.requireNonNull(value, "value");
         int separator = value.indexOf(':');
         if (separator <= 0 || separator == value.length() - 1 || separator != value.lastIndexOf(':')) {
-            throw invalid(value);
+            throw new IllegalArgumentException("Invalid location: " + value);
         }
         return Location.of(value.substring(0, separator), value.substring(separator + 1));
     }
@@ -115,10 +115,6 @@ public final class Location {
             segment = true;
         }
         return segment;
-    }
-
-    private static @NotNull IllegalArgumentException invalid(@NotNull String value) {
-        return new IllegalArgumentException("Invalid location: " + value);
     }
 
     @Override

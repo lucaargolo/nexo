@@ -130,6 +130,7 @@ public class NexoTestMod {
         PacketTest.register(nexo, category);
         WorldTest.register(nexo);
         EntityTest.register(nexo);
+        CommandTest.register(nexo);
 
         // API round trips: events, mod lookup, resource loading, data-backed resource registration, biomes, fluids.
         AtomicBoolean eventReceived = new AtomicBoolean();

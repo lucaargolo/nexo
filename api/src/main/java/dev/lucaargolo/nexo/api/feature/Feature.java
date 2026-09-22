@@ -2,6 +2,8 @@ package dev.lucaargolo.nexo.api.feature;
 
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
+import dev.lucaargolo.nexo.api.feature.command.CommandBase;
+import dev.lucaargolo.nexo.api.unit.command.CommandUnit;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
@@ -126,6 +128,7 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
 
         public static final @NotNull Type<?, ?> DATA = new Type<>("data", DataBase.class);
         public static final @NotNull Type<?, ?> PACKET = new Type<>("packet", Packet.class);
+        public static final @NotNull Type<CommandBase, CommandUnit> COMMAND = new Type<>("command", CommandBase.class, CommandUnit.class);
         public static final @NotNull Type<BlockBase, BlockUnit> BLOCK = new Type<>("block", BlockBase.class, Nexo.type(BlockUnit.class));
         public static final @NotNull Type<FluidBase, FluidUnit> FLUID = new Type<>("fluid", FluidBase.class, Nexo.type(FluidUnit.class));
         public static final @NotNull Type<ItemBase, ItemUnit> ITEM = new Type<>("item", ItemBase.class, Nexo.type(ItemUnit.class));

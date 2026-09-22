@@ -11,9 +11,11 @@ import dev.lucaargolo.nexo.feature.packet.MinecraftPacketPayload;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.entity.FakePlayer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
@@ -43,6 +45,7 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
         LanguageLookupCallback.EVENT.register(this.getLanguageHandler()::translateNexo);
         LanguageReloadCallback.EVENT.register(this.getLanguageHandler()::select);
         this.init();
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> this.getCommandHandler().registerServer(dispatcher));
         PayloadTypeRegistry.playC2S().register(MinecraftPacketPayload.TYPE, MinecraftPacketPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(MinecraftPacketPayload.TYPE, MinecraftPacketPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(MinecraftPacketPayload.TYPE, (payload, context) -> this.handleMinecraftPacket(payload, this.entityToUnit(context.player())));
@@ -57,6 +60,7 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
             return this.emit(new PlayerBlockInteractEvent(block, this.entityToUnit(player))) == null ? InteractionResult.SUCCESS : InteractionResult.PASS;
         });
         if (this.getSide() == Side.CLIENT) {
+            ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> this.getCommandHandler().registerClient(dispatcher));
             ClientPlayNetworking.registerGlobalReceiver(MinecraftPacketPayload.TYPE, (payload, context) -> this.handleMinecraftPacket(payload, PacketReceiver.client()));
             ClientTickEvents.END_WORLD_TICK.register(this::tickWorld);
         }

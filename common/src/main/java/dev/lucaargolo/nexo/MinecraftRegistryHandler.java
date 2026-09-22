@@ -76,7 +76,7 @@ public abstract class MinecraftRegistryHandler {
         }
     }
 
-    protected void emitFeatureRegistered(@NotNull Feature<?, ?> value) {
+    public void emitFeatureRegistered(@NotNull Feature<?, ?> value) {
         if (!this.emittedFeatures.add(value)) {
             return;
         }

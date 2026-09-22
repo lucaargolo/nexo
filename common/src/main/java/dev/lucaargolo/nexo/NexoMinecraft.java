@@ -7,6 +7,7 @@ import dev.lucaargolo.nexo.api.event.Event;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Ticker;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
+import dev.lucaargolo.nexo.api.feature.command.CommandBase;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.data.TextData;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
@@ -41,6 +42,7 @@ import dev.lucaargolo.nexo.render.MinecraftRenderingHandler;
 import dev.lucaargolo.nexo.resource.MinecraftResourceType;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import dev.lucaargolo.nexo.unit.block.MinecraftBlockUnit;
+import dev.lucaargolo.nexo.unit.command.MinecraftCommandUnit;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
 import dev.lucaargolo.nexo.unit.fluid.MinecraftFluidUnit;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemCategoryUnit;
@@ -99,6 +101,7 @@ public abstract class NexoMinecraft implements Nexo {
 
     protected final NexoModDiscoveryHandler discoveryHandler;
     protected final MinecraftRegistryHandler registryHandler;
+    protected final MinecraftCommandHandler commandHandler;
     protected @Nullable MinecraftRenderingHandler renderingHandler;
     protected final MinecraftLanguageHandler languageHandler;
 
@@ -107,6 +110,7 @@ public abstract class NexoMinecraft implements Nexo {
     public NexoMinecraft() {
         this.discoveryHandler = Utils.loadPlatformClass(this, NexoModDiscoveryHandler.class, this);
         this.registryHandler = Utils.loadPlatformClass(this, MinecraftRegistryHandler.class, this);
+        this.commandHandler = Utils.loadPlatformClass(this, MinecraftCommandHandler.class, this);
         this.languageHandler = new MinecraftLanguageHandler(this);
     }
 
@@ -138,6 +142,10 @@ public abstract class NexoMinecraft implements Nexo {
 
     public MinecraftRegistryHandler getRegistryHandler() {
         return registryHandler;
+    }
+
+    public MinecraftCommandHandler getCommandHandler() {
+        return commandHandler;
     }
 
     public MinecraftRenderingHandler getRenderingHandler() {
@@ -481,6 +489,14 @@ public abstract class NexoMinecraft implements Nexo {
         MinecraftScreenUnit<D> unit = Utils.loadPlatformClass(this, MinecraftScreenUnit.class, this, feature, feature.role(), screen);
         cache.nexo$setUnit(unit);
         return unit;
+    }
+
+    public <S> @NotNull MinecraftCommandUnit<S> commandToUnit(@NotNull CommandBase command, @Nullable CommandBase.Node node, @NotNull S source, @NotNull String input) {
+        return commandToUnit(command, node, source, input, Map.of());
+    }
+
+    public <S> @NotNull MinecraftCommandUnit<S> commandToUnit(@NotNull CommandBase command, @Nullable CommandBase.Node node, @NotNull S source, @NotNull String input, @NotNull Map<@NotNull String, ?> arguments) {
+        return Utils.loadPlatformClass(this, MinecraftCommandUnit.class, this, command, node, source, input, arguments);
     }
 
     public void tickWorld(@NotNull Level level) {

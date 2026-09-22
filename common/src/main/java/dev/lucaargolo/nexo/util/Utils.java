@@ -67,6 +67,36 @@ public final class Utils {
         }
     }
 
+
+    public static <T> T loadSidedClass(NexoMinecraft nexo, Class<? super T> clazz, Object... parameters) {
+        String originalName = clazz.getName();
+
+        String clientClassPrefix = "Client";
+        String clientClassName = originalName.substring(0, originalName.lastIndexOf('.')) + "." + clientClassPrefix + originalName.substring(originalName.lastIndexOf('.') + 1);
+
+        if (nexo.getSide().isClient()) {
+            Class<?> clientClass;
+            try {
+                clientClass = clazz.getClassLoader().loadClass(clientClassName);
+            } catch (ClassNotFoundException exception) {
+                clientClass = null;
+            }
+            if (clientClass != null) {
+                try {
+                    return instantiate(clientClass.asSubclass(clazz), parameters);
+                } catch (ReflectiveOperationException | RuntimeException exception) {
+                    throw new NexoException("Failed to load client platform class for " + clazz.getName(), exception);
+                }
+            }
+        }
+        try {
+            Class<?> commonClass = clazz.getClassLoader().loadClass(originalName).asSubclass(clazz);
+            return instantiate(commonClass, parameters);
+        } catch (Exception exception) {
+            throw new NexoException("Failed to load platform class for " + clazz.getName(), exception);
+        }
+    }
+
     public static <T> T loadPlatformClass(NexoMinecraft nexo, Class<? super T> clazz, Object... parameters) {
         return loadPlatformClass(nexo, null, clazz, parameters);
     }
