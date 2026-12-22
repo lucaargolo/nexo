@@ -60,6 +60,10 @@ public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftU
         return this.state;
     }
 
+    public @Nullable BlockEntity blockEntity() {
+        return this.entity;
+    }
+
     @Override
     public @NotNull <U extends Unit<?>> Set<String> vaults(@NotNull Class<U> type) {
         Map<String, Function<BlockUnit, Vault.Slotted<U>>> featureVaults = this.feature.vaults(type);

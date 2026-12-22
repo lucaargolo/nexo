@@ -6,6 +6,7 @@ import dev.lucaargolo.nexo.api.feature.Ticker;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
+import dev.lucaargolo.nexo.api.feature.loot.LootBase;
 import dev.lucaargolo.nexo.api.render.Graphics3D;
 import dev.lucaargolo.nexo.api.render.Renderer;
 import dev.lucaargolo.nexo.api.render.StaticRenderer;
@@ -19,6 +20,7 @@ import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 
 import dev.lucaargolo.nexo.feature.data.MinecraftPropertyData;
+import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
 import dev.lucaargolo.nexo.unit.block.MinecraftBlockUnit;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
@@ -28,10 +30,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -43,6 +47,9 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
@@ -108,6 +115,15 @@ public class MinecraftBlock extends BlockBase {
     }
 
     @Override
+    public @Nullable LootBase loot() {
+        ResourceKey<LootTable> key = identity(this).value().getLootTable();
+        if (key.equals(BuiltInLootTables.EMPTY)) {
+            return null;
+        }
+        return MinecraftLoot.wrap(this.nexo, key, null);
+    }
+
+    @Override
     public @Nullable Renderer<Graphics3D, BlockUnit> renderer() {
         // Minecraft-backed features are created from vanilla holders and carry no user-supplied renderer.
         return null;
@@ -169,6 +185,13 @@ public class MinecraftBlock extends BlockBase {
             }
             superCall.apply(feature, state, level, pos, newState, isMoving);
             return null;
+        });
+        extender.override("getDrops", Nexo.<List<ItemStack>>type(List.class), BlockState.class, LootParams.Builder.class, (feature, superCall, state, builder) -> {
+            LootBase loot = block.loot();
+            if (loot == null) {
+                return superCall.apply(feature, state, builder);
+            }
+            return MinecraftLoot.generateBlockDrops(nexo, loot, state, builder);
         });
         if (MinecraftBlock.isDynamicBlock(block)) {
             extender.implement(EntityBlock.class, feature -> new EntityBlock() {

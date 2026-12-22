@@ -1,0 +1,47 @@
+package dev.lucaargolo.nexo.api.unit.loot;
+
+import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.event.LootGenerateEvent;
+import dev.lucaargolo.nexo.api.feature.DataProvider;
+import dev.lucaargolo.nexo.api.feature.VaultProvider;
+import dev.lucaargolo.nexo.api.feature.loot.LootBase;
+import dev.lucaargolo.nexo.api.role.Role;
+import dev.lucaargolo.nexo.api.unit.Unit;
+import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Objects;
+import java.util.random.RandomGenerator;
+
+public abstract class LootUnit extends Unit<LootBase> implements DataProvider<LootUnit>, VaultProvider {
+
+    protected LootUnit(@NotNull Nexo nexo, @NotNull LootBase feature, @Nullable Role role) {
+        super(nexo, feature, role);
+    }
+
+    public abstract @Nullable WorldUnit world();
+
+    public boolean canGenerate(@NotNull RandomGenerator random) {
+        Objects.requireNonNull(random, "random");
+        return this.feature.canGenerate(this, this.world(), random);
+    }
+
+    public boolean generate(@NotNull RandomGenerator random, boolean simulate) {
+        Objects.requireNonNull(random, "random");
+        boolean generated = this.feature.generate(this, this.world(), random, simulate);
+        if (simulate) {
+            return generated;
+        }
+        return this.nexo.emit(new LootGenerateEvent(this, this.world(), random)) != null && generated;
+    }
+
+    public boolean generate(@NotNull RandomGenerator random) {
+        return this.generate(random, false);
+    }
+
+    public boolean generate() {
+        return this.generate(RandomGenerator.getDefault(), false);
+    }
+
+}

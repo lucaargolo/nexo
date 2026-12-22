@@ -5,13 +5,16 @@ import dev.lucaargolo.nexo.api.feature.DataProvider;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.SideProvider;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
+import dev.lucaargolo.nexo.api.feature.loot.LootBase;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
+import dev.lucaargolo.nexo.api.unit.loot.LootUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
+import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3i;
@@ -47,5 +50,19 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
     public abstract @NotNull Optional<@NotNull RecipeUnit> findRecipe(@NotNull Class<? extends Role> role, @NotNull VaultProvider vaults);
 
     public abstract @NotNull List<@NotNull RecipeUnit> findRecipes(@NotNull Class<? extends Role> role, @NotNull VaultProvider vaults);
+
+    public abstract @NotNull Collection<@NotNull LootBase> loots();
+
+    public abstract @NotNull Collection<@NotNull LootBase> loots(@NotNull Feature.Tag tag);
+
+    public abstract @NotNull Collection<@NotNull LootBase> loots(@NotNull Class<? extends Role> role);
+
+    public abstract @NotNull Optional<@NotNull LootBase> loot(@NotNull Location location);
+
+    public abstract @NotNull LootUnit loot(@NotNull LootBase loot, @NotNull VaultProvider vaults, @Nullable Role role);
+
+    public @NotNull LootUnit loot(@NotNull LootBase loot, @NotNull VaultProvider vaults) {
+        return this.loot(loot, vaults, loot.role());
+    }
 
 }

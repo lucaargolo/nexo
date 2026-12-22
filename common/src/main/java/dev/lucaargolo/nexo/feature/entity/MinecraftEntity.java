@@ -4,20 +4,25 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
+import dev.lucaargolo.nexo.api.feature.loot.LootBase;
 import dev.lucaargolo.nexo.api.render.Graphics3D;
 import dev.lucaargolo.nexo.api.render.Renderer;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
+import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
 
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
 import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+import net.minecraft.world.level.storage.loot.LootTable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -26,9 +31,21 @@ import java.util.function.Function;
 
 public final class MinecraftEntity extends EntityBase {
 
+    private final @NotNull NexoMinecraft nexo;
+
     private MinecraftEntity(@NotNull NexoMinecraft nexo, @NotNull Holder<EntityType<?>> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.ENTITY, holder));
+        this.nexo = nexo;
         MinecraftFeature.ENTITY.identifyMinecraft(nexo, this, holder);
+    }
+
+    @Override
+    public @Nullable LootBase loot() {
+        ResourceKey<LootTable> key = identity(this).value().getDefaultLootTable();
+        if (key.equals(BuiltInLootTables.EMPTY)) {
+            return null;
+        }
+        return MinecraftLoot.wrap(this.nexo, key, null);
     }
 
     @Override

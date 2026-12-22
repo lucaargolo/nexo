@@ -3,22 +3,29 @@ package dev.lucaargolo.nexo.unit.world;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
+import dev.lucaargolo.nexo.api.feature.loot.LootBase;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
+import dev.lucaargolo.nexo.api.unit.loot.LootUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
+import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
 import dev.lucaargolo.nexo.feature.recipe.MinecraftRecipe;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import dev.lucaargolo.nexo.unit.block.MinecraftBlockUnit;
 import dev.lucaargolo.nexo.unit.fluid.MinecraftFluidUnit;
+import dev.lucaargolo.nexo.unit.loot.MinecraftLootUnit;
 import dev.lucaargolo.nexo.unit.recipe.MinecraftRecipeUnit;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
@@ -27,6 +34,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.storage.loot.LootTable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3i;
@@ -209,6 +217,70 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
             }
         }
         return List.copyOf(matches);
+    }
+
+    @Override
+    public @NotNull Collection<@NotNull LootBase> loots() {
+        Map<Location, LootBase> all = new LinkedHashMap<>();
+        if (this.level instanceof ServerLevel serverLevel) {
+            Registry<LootTable> registry = serverLevel.getServer().reloadableRegistries().get().registryOrThrow(Registries.LOOT_TABLE);
+            for (Map.Entry<ResourceKey<LootTable>, LootTable> entry : registry.entrySet()) {
+                LootBase loot = MinecraftLoot.wrap(this.nexo, entry.getKey(), entry.getValue());
+                all.put(loot.location(), loot);
+            }
+        }
+        for (LootBase loot : MinecraftFeature.LOOT.values()) {
+            all.putIfAbsent(loot.location(), loot);
+        }
+        return List.copyOf(all.values());
+    }
+
+    @Override
+    public @NotNull Collection<@NotNull LootBase> loots(@NotNull Feature.Tag tag) {
+        Objects.requireNonNull(tag, "tag");
+        List<LootBase> filtered = new ArrayList<>();
+        for (LootBase loot : this.loots()) {
+            if (loot.is(tag)) {
+                filtered.add(loot);
+            }
+        }
+        return List.copyOf(filtered);
+    }
+
+    @Override
+    public @NotNull Collection<@NotNull LootBase> loots(@NotNull Class<? extends Role> role) {
+        Objects.requireNonNull(role, "role");
+        List<LootBase> filtered = new ArrayList<>();
+        for (LootBase loot : this.loots()) {
+            if (loot.has(role)) {
+                filtered.add(loot);
+            }
+        }
+        return List.copyOf(filtered);
+    }
+
+    @Override
+    public @NotNull Optional<@NotNull LootBase> loot(@NotNull Location location) {
+        Objects.requireNonNull(location, "location");
+        LootBase registered = MinecraftFeature.LOOT.lookup(location);
+        if (registered != null) {
+            return Optional.of(registered);
+        }
+        if (this.level instanceof ServerLevel serverLevel) {
+            ResourceKey<LootTable> key = ResourceKey.create(Registries.LOOT_TABLE, NexoMinecraft.rl(location));
+            LootTable table = serverLevel.getServer().reloadableRegistries().getLootTable(key);
+            if (table != LootTable.EMPTY) {
+                return Optional.of(MinecraftLoot.wrap(this.nexo, key, table));
+            }
+        }
+        return Optional.empty();
+    }
+
+    @Override
+    public @NotNull LootUnit loot(@NotNull LootBase loot, @NotNull VaultProvider vaults, @Nullable Role role) {
+        Objects.requireNonNull(loot, "loot");
+        Objects.requireNonNull(vaults, "vaults");
+        return new MinecraftLootUnit(this.nexo, loot, role, this, vaults);
     }
 
     public static boolean setFluid(Level level, BlockPos pos, FluidState fluidState) {

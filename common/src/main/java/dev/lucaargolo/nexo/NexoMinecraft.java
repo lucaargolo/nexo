@@ -15,6 +15,7 @@ import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
+import dev.lucaargolo.nexo.api.feature.loot.LootBase;
 import dev.lucaargolo.nexo.api.feature.packet.Packet;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
@@ -23,12 +24,14 @@ import dev.lucaargolo.nexo.api.feature.world.WorldBase;
 import dev.lucaargolo.nexo.api.language.Language;
 import dev.lucaargolo.nexo.api.render.Graphics2D;
 import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemCategoryUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
+import dev.lucaargolo.nexo.api.unit.loot.LootUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
@@ -37,6 +40,7 @@ import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
+import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacketPayload;
 import dev.lucaargolo.nexo.feature.recipe.MinecraftRecipe;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
@@ -52,6 +56,7 @@ import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
 import dev.lucaargolo.nexo.unit.fluid.MinecraftFluidUnit;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemCategoryUnit;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
+import dev.lucaargolo.nexo.unit.loot.MinecraftLootUnit;
 import dev.lucaargolo.nexo.unit.recipe.MinecraftRecipeUnit;
 import dev.lucaargolo.nexo.unit.screen.MinecraftScreenUnit;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
@@ -137,6 +142,7 @@ public abstract class NexoMinecraft implements Nexo {
             try {
                 this.registerFeature(TextData.TEXT, Location.of(MOD_ID, "text"));
                 MinecraftRecipe.init(this);
+                MinecraftLoot.init(this);
                 this.discoveryHandler.initializeMods();
                 this.discoveryHandler.getMods().forEach(this.languageHandler::load);
             } finally {
@@ -428,6 +434,26 @@ public abstract class NexoMinecraft implements Nexo {
     public @NotNull RecipeUnit unit(@NotNull RecipeBase recipe, @NotNull VaultProvider vaults) {
         Objects.requireNonNull(vaults, "vaults");
         return new MinecraftRecipeUnit(this, recipe, recipe.role(), null, vaults);
+    }
+
+    @Override
+    public @NotNull LootUnit unit(@NotNull LootBase loot) {
+        Objects.requireNonNull(loot, "loot");
+        return new MinecraftLootUnit(this, loot, loot.role(), null, null);
+    }
+
+    @Override
+    public @NotNull LootUnit unit(@NotNull LootBase loot, @NotNull VaultProvider vaults) {
+        Objects.requireNonNull(loot, "loot");
+        Objects.requireNonNull(vaults, "vaults");
+        return new MinecraftLootUnit(this, loot, loot.role(), null, vaults);
+    }
+
+    @Override
+    public @NotNull LootUnit unit(@NotNull LootBase loot, @NotNull VaultProvider vaults, @Nullable Role role) {
+        Objects.requireNonNull(loot, "loot");
+        Objects.requireNonNull(vaults, "vaults");
+        return new MinecraftLootUnit(this, loot, role, null, vaults);
     }
 
     public @NotNull BlockUnit stateToUnit(@NotNull BlockState state) {

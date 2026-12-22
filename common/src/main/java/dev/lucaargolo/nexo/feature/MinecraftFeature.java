@@ -10,6 +10,7 @@ import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
+import dev.lucaargolo.nexo.api.feature.loot.LootBase;
 import dev.lucaargolo.nexo.api.feature.packet.Packet;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
@@ -23,6 +24,7 @@ import dev.lucaargolo.nexo.feature.entity.MinecraftEntity;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.item.MinecraftItem;
 import dev.lucaargolo.nexo.feature.item.MinecraftItemCategory;
+import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacket;
 import dev.lucaargolo.nexo.feature.recipe.MinecraftRecipe;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
@@ -190,6 +192,14 @@ public final class MinecraftFeature {
             Map.of()
     );
 
+    public static final Type<LootBase, LootBase> LOOT = MinecraftFeature.direct(
+            LootBase.class,
+            Feature.Type.LOOT,
+            Identity::new,
+            MinecraftLoot::register,
+            Map.of()
+    );
+
     private MinecraftFeature() {
     }
 
@@ -241,6 +251,7 @@ public final class MinecraftFeature {
         if (BIOME.type.equals(type)) return clazz.cast(BIOME);
         if (SCREEN.type.equals(type)) return clazz.cast(SCREEN);
         if (RECIPE.type.equals(type)) return clazz.cast(RECIPE);
+        if (LOOT.type.equals(type)) return clazz.cast(LOOT);
         if (TEST.type.equals(type)) return clazz.cast(TEST);
         throw new UnsupportedOperationException("Unsupported feature type: " + type);
     }

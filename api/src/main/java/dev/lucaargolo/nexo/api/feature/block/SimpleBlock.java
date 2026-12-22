@@ -2,6 +2,7 @@ package dev.lucaargolo.nexo.api.feature.block;
 
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
+import dev.lucaargolo.nexo.api.feature.loot.LootBase;
 import dev.lucaargolo.nexo.api.render.Graphics3D;
 import dev.lucaargolo.nexo.api.render.StaticRenderer;
 import dev.lucaargolo.nexo.api.render.model.ModelRenderer;
@@ -22,6 +23,8 @@ public class SimpleBlock extends BlockBase {
 
     private boolean computedItem = false;
     private @Nullable ItemBase item = null;
+    private boolean computedLoot = false;
+    private @Nullable LootBase loot = null;
 
     public SimpleBlock(@Nullable ModelResource resource) {
         this.renderer = resource != null ? new ModelRenderer<>(resource) : null;
@@ -44,6 +47,15 @@ public class SimpleBlock extends BlockBase {
             this.item = this.nexo().getFeature(Type.ITEM, this.location());
         }
         return this.item;
+    }
+
+    @Override
+    public @Nullable LootBase loot() {
+        if (!this.computedLoot) {
+            this.computedLoot = true;
+            this.loot = this.nexo().getFeature(Type.LOOT, this.location());
+        }
+        return this.loot;
     }
 
     @Override

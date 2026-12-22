@@ -6,6 +6,7 @@ import dev.lucaargolo.nexo.api.feature.item.SimpleItemCategory;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.test.test.GltfModelTest;
+import dev.lucaargolo.test.test.LootTest;
 import dev.lucaargolo.test.test.MinecraftModelTest;
 import dev.lucaargolo.test.test.ObjModelTest;
 import dev.lucaargolo.test.test.RecipeTest;
@@ -25,6 +26,7 @@ public class NexoTestMod {
         ObjModelTest.register(nexo, category);
         GltfModelTest.register(nexo, category);
         RecipeTest.register(nexo, category);
+        LootTest.register(nexo, category);
     }
 
     public static @NotNull Location id(@NotNull String path) {
