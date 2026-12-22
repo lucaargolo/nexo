@@ -1,12 +1,15 @@
 package dev.lucaargolo.nexo.unit.entity;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
+import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
+import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.mixin.unit.AbstractHorseAccessor;
@@ -85,6 +88,11 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
     @Override
     public @Nullable WorldUnit world() {
         return nexo.levelToUnit(this.entity.level());
+    }
+
+    @Override
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull SoundChannel channel, float volume, float pitch, boolean looping) {
+        return this.nexo.getAudioHandler().playEntity(this.entity, this, sound, channel, volume, pitch, looping);
     }
 
     private @Nullable Container container() {

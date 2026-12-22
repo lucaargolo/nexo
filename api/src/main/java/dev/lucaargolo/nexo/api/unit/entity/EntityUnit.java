@@ -1,13 +1,16 @@
 package dev.lucaargolo.nexo.api.unit.entity;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.DataProvider;
 import dev.lucaargolo.nexo.api.feature.SideProvider;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
+import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
+import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -19,5 +22,31 @@ public abstract class EntityUnit extends Unit<EntityBase> implements SideProvide
     }
 
     public abstract @Nullable WorldUnit world();
+
+    public abstract @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull SoundChannel channel, float volume, float pitch, boolean looping);
+
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull SoundChannel channel, float volume, float pitch) {
+        return playSound(sound, channel, volume, pitch, false);
+    }
+
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, float volume, float pitch) {
+        return playSound(sound, sound.channel(), volume, pitch, false);
+    }
+
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound) {
+        return playSound(sound, sound.channel(), 1.0F, 1.0F, false);
+    }
+
+    public @Nullable SoundUnit sendSound(@NotNull SoundBase sound, @NotNull SoundChannel channel, float volume, float pitch, boolean looping) {
+        return nexo.playSound(this, sound, channel, volume, pitch, looping);
+    }
+
+    public @Nullable SoundUnit sendSound(@NotNull SoundBase sound, float volume, float pitch) {
+        return sendSound(sound, sound.channel(), volume, pitch, false);
+    }
+
+    public @Nullable SoundUnit sendSound(@NotNull SoundBase sound) {
+        return sendSound(sound, sound.channel(), 1.0F, 1.0F, false);
+    }
 
 }

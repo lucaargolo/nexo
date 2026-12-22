@@ -1,0 +1,61 @@
+package dev.lucaargolo.nexo.api.event;
+
+import dev.lucaargolo.nexo.api.audio.SoundChannel;
+import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.Objects;
+
+public final class SoundPlayEvent implements Event<SoundUnit> {
+
+    private final @NotNull SoundUnit sound;
+    private @NotNull SoundChannel channel;
+    private float volume;
+    private float pitch;
+
+    public SoundPlayEvent(@NotNull SoundUnit sound) {
+        this.sound = Objects.requireNonNull(sound, "sound");
+        this.channel = sound.channel();
+        this.volume = sound.volume();
+        this.pitch = sound.pitch();
+    }
+
+    public @NotNull SoundUnit sound() {
+        return sound;
+    }
+
+    public @NotNull SoundChannel channel() {
+        return channel;
+    }
+
+    public void channel(@NotNull SoundChannel channel) {
+        this.channel = Objects.requireNonNull(channel, "channel");
+    }
+
+    public float volume() {
+        return volume;
+    }
+
+    public void volume(float volume) {
+        this.volume = Math.max(0.0F, volume);
+    }
+
+    public float pitch() {
+        return pitch;
+    }
+
+    public void pitch(float pitch) {
+        this.pitch = Math.max(0.01F, pitch);
+    }
+
+    @Override
+    public @NotNull SoundUnit value() {
+        return sound;
+    }
+
+    @Override
+    public boolean cancelable() {
+        return true;
+    }
+
+}

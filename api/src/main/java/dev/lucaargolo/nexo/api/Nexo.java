@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.api;
 
+import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.event.Event;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
@@ -11,6 +12,7 @@ import dev.lucaargolo.nexo.api.feature.packet.Packet;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
+import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.language.Language;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.role.Role;
@@ -21,6 +23,7 @@ import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.loot.LootUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
+import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -86,6 +89,48 @@ public interface Nexo {
     @NotNull LootUnit unit(@NotNull LootBase loot, @NotNull VaultProvider vaults);
 
     @NotNull LootUnit unit(@NotNull LootBase loot, @NotNull VaultProvider vaults, @Nullable Role role);
+
+    @NotNull SoundUnit unit(@NotNull SoundBase sound);
+
+    @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull SoundChannel channel, float volume, float pitch, boolean looping);
+
+    default @Nullable SoundUnit playSound(@NotNull SoundBase sound, float volume, float pitch) {
+        return playSound(sound, sound.channel(), volume, pitch, false);
+    }
+
+    default @Nullable SoundUnit playSound(@NotNull SoundBase sound) {
+        return playSound(sound, sound.channel(), 1.0F, 1.0F, false);
+    }
+
+    @Nullable SoundUnit playSound(@NotNull PacketReceiver receiver, @NotNull SoundBase sound, @NotNull SoundChannel channel, float volume, float pitch, boolean looping);
+
+    default @Nullable SoundUnit playSound(@NotNull PacketReceiver receiver, @NotNull SoundBase sound, float volume, float pitch) {
+        return playSound(receiver, sound, sound.channel(), volume, pitch, false);
+    }
+
+    default @Nullable SoundUnit playSound(@NotNull PacketReceiver receiver, @NotNull SoundBase sound) {
+        return playSound(receiver, sound, sound.channel(), 1.0F, 1.0F, false);
+    }
+
+    void stopSound(@Nullable SoundBase sound, @Nullable SoundChannel channel);
+
+    default void stopSound(@Nullable SoundBase sound) {
+        stopSound(sound, null);
+    }
+
+    default void stopSound() {
+        stopSound((SoundBase) null, null);
+    }
+
+    void stopSound(@NotNull PacketReceiver receiver, @Nullable SoundBase sound, @Nullable SoundChannel channel);
+
+    default void stopSound(@NotNull PacketReceiver receiver, @Nullable SoundBase sound) {
+        stopSound(receiver, sound, null);
+    }
+
+    default void stopSound(@NotNull PacketReceiver receiver) {
+        stopSound(receiver, null, null);
+    }
 
     @SuppressWarnings("unchecked")
     static <T> @NotNull Class<T> type(@NotNull Class<?> type) {

@@ -1,29 +1,35 @@
 package dev.lucaargolo.nexo.api.unit.world;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.DataProvider;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.SideProvider;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
 import dev.lucaargolo.nexo.api.feature.loot.LootBase;
+import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
+import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
+import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.loot.LootUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
+import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3d;
 import org.joml.Vector3i;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
-public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider, DataProvider<WorldUnit> {
+public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider, DataProvider<WorldUnit>, PacketReceiver {
 
     protected WorldUnit(@NotNull Nexo nexo, @NotNull WorldBase feature, @Nullable Role role) {
         super(nexo, feature, role);
@@ -63,6 +69,32 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
 
     public @NotNull LootUnit loot(@NotNull LootBase loot, @NotNull VaultProvider vaults) {
         return this.loot(loot, vaults, loot.role());
+    }
+
+    public abstract @Nullable SoundUnit playSound(@Nullable EntityUnit except, @NotNull SoundBase sound, @NotNull Vector3d pos, @NotNull SoundChannel channel, float volume, float pitch, boolean looping);
+
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull Vector3d pos, @NotNull SoundChannel channel, float volume, float pitch) {
+        return playSound(null, sound, pos, channel, volume, pitch, false);
+    }
+
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull Vector3d pos, float volume, float pitch) {
+        return playSound(null, sound, pos, sound.channel(), volume, pitch, false);
+    }
+
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull Vector3d pos) {
+        return playSound(null, sound, pos, sound.channel(), 1.0F, 1.0F, false);
+    }
+
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull Vector3i pos, @NotNull SoundChannel channel, float volume, float pitch) {
+        return playSound(null, sound, new Vector3d(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5), channel, volume, pitch, false);
+    }
+
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull Vector3i pos, float volume, float pitch) {
+        return playSound(sound, pos, sound.channel(), volume, pitch);
+    }
+
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull Vector3i pos) {
+        return playSound(sound, pos, sound.channel(), 1.0F, 1.0F);
     }
 
 }

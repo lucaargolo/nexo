@@ -3,12 +3,14 @@ package dev.lucaargolo.nexo.resource;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.audio.AudioResource;
 import dev.lucaargolo.nexo.api.resource.font.FontResource;
 import dev.lucaargolo.nexo.api.resource.image.ImageResource;
 import dev.lucaargolo.nexo.api.resource.language.LanguageResource;
 import dev.lucaargolo.nexo.api.resource.model.ModelResource;
 import dev.lucaargolo.nexo.api.resource.shader.ShaderResource;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.resource.audio.MinecraftAudioResource;
 import dev.lucaargolo.nexo.resource.font.MinecraftFontResource;
 import dev.lucaargolo.nexo.resource.image.MinecraftImageResource;
 import dev.lucaargolo.nexo.resource.language.MinecraftLanguageResource;
@@ -58,6 +60,13 @@ public class MinecraftResourceType<T extends Resource<T>> {
             MinecraftLanguageResource::lookup,
             MinecraftLanguageResource::register,
             MinecraftLanguageResource::register
+    );
+
+    public static final @NotNull MinecraftResourceType<AudioResource> AUDIO = new MinecraftResourceType<>(
+            Resource.Type.AUDIO,
+            MinecraftAudioResource::lookup,
+            MinecraftAudioResource::register,
+            MinecraftAudioResource::register
     );
 
     private final @NotNull BiFunction<@NotNull NexoMinecraft, @NotNull Location, @Nullable T> lookup;

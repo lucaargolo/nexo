@@ -1,16 +1,20 @@
 package dev.lucaargolo.nexo.unit.world;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
 import dev.lucaargolo.nexo.api.feature.loot.LootBase;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
+import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
+import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.loot.LootUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
+import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
@@ -37,6 +41,7 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.storage.loot.LootTable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3d;
 import org.joml.Vector3i;
 
 import java.util.ArrayList;
@@ -281,6 +286,11 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
         Objects.requireNonNull(loot, "loot");
         Objects.requireNonNull(vaults, "vaults");
         return new MinecraftLootUnit(this.nexo, loot, role, this, vaults);
+    }
+
+    @Override
+    public @Nullable SoundUnit playSound(@Nullable EntityUnit except, @NotNull SoundBase sound, @NotNull Vector3d pos, @NotNull SoundChannel channel, float volume, float pitch, boolean looping) {
+        return this.nexo.getAudioHandler().playWorld(this.level, except, sound, pos, channel, volume, pitch, looping);
     }
 
     public static boolean setFluid(Level level, BlockPos pos, FluidState fluidState) {

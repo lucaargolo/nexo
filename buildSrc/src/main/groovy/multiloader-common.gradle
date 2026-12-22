@@ -15,6 +15,8 @@ ext.nexoRuntimeLibraries = [
         'com.twelvemonkeys.common:common-lang:3.13.1',
         'com.twelvemonkeys.common:common-io:3.13.1',
         'com.twelvemonkeys.common:common-image:3.13.1',
+        'org.jcraft:jorbis:0.0.17',
+        'javazoom:jlayer:1.0.1',
 ]
 
 base {

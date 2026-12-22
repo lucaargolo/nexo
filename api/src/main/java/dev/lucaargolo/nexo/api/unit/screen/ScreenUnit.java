@@ -1,13 +1,16 @@
 package dev.lucaargolo.nexo.api.unit.screen;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.feature.screen.widget.Widget;
+import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.input.Input;
 import dev.lucaargolo.nexo.api.render.Graphics2D;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
+import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2f;
@@ -93,6 +96,14 @@ public abstract class ScreenUnit<D> extends Unit<ScreenBase<D>> {
 
     public void removeWidget(@NotNull Widget widget) {
         widgets.remove(widget);
+    }
+
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, float volume, float pitch) {
+        return nexo.playSound(sound, SoundChannel.UI, volume, pitch, false);
+    }
+
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound) {
+        return playSound(sound, 1.0F, 1.0F);
     }
 
 }

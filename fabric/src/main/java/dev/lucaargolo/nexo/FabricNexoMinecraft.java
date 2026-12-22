@@ -5,11 +5,13 @@ import dev.lucaargolo.nexo.api.event.PlayerBlockInteractEvent;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.event.LanguageLookupCallback;
 import dev.lucaargolo.nexo.event.LanguageReloadCallback;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacketPayload;
 import dev.lucaargolo.nexo.feature.world.MinecraftWorld;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
+import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
@@ -63,13 +65,18 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
             return this.emit(new PlayerBlockInteractEvent(block, this.entityToUnit(player))) == null ? InteractionResult.SUCCESS : InteractionResult.PASS;
         });
         if (this.getSide() == Side.CLIENT) {
-            ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> this.getCommandHandler().registerClient(dispatcher));
-            ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> MinecraftWorld.syncClient(this, handler.levels()));
-            ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> MinecraftWorld.clearClient());
-            ClientPlayNetworking.registerGlobalReceiver(MinecraftPacketPayload.TYPE, (payload, context) -> this.handleMinecraftPacket(payload, PacketReceiver.client()));
-            ClientTickEvents.END_WORLD_TICK.register(this::tickWorld);
-            ClientTickEvents.END_CLIENT_TICK.register(client -> this.getTestHandler().onClientTick());
+            this.initClient();
         }
+    }
+
+    @SideExclusive(Side.CLIENT)
+    private void initClient() {
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> this.getCommandHandler().registerClient(dispatcher));
+        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> MinecraftWorld.syncClient(this, handler.levels()));
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> MinecraftWorld.clearClient());
+        ClientPlayNetworking.registerGlobalReceiver(MinecraftPacketPayload.TYPE, (payload, context) -> this.handleMinecraftPacket(payload, this.entityToUnit(context.player())));
+        ClientTickEvents.END_WORLD_TICK.register(this::tickWorld);
+        ClientTickEvents.END_CLIENT_TICK.register(client -> this.getTestHandler().onClientTick());
     }
 
     @Override
@@ -127,10 +134,22 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
     protected void sendMinecraftPacket(@NotNull PacketReceiver receiver, @NotNull MinecraftPacketPayload payload) {
         if (receiver == PacketReceiver.server()) {
             ClientPlayNetworking.send(payload);
-        } else if (receiver instanceof MinecraftEntityUnit<?> unit && unit.get() instanceof ServerPlayer player) {
-            ServerPlayNetworking.send(player, payload);
+        } else if (receiver instanceof MinecraftEntityUnit<?> unit) {
+            if (unit.get() instanceof ServerPlayer player) {
+                ServerPlayNetworking.send(player, payload);
+            } else {
+                LOGGER.error("Cannot send packet {} to non-player entity {}", payload.packet().location(), unit.feature().location());
+            }
+        } else if (receiver instanceof MinecraftWorldUnit world) {
+            if (world.get() instanceof ServerLevel serverLevel) {
+                for (ServerPlayer player : serverLevel.players()) {
+                    ServerPlayNetworking.send(player, payload);
+                }
+            } else {
+                LOGGER.error("Cannot send packet {} to client world {}", payload.packet().location(), world.feature().location());
+            }
         } else {
-            throw new IllegalArgumentException("Minecraft packets can only be sent to the server or a server player");
+            LOGGER.error("Cannot send packet {} to unsupported receiver {}", payload.packet().location(), receiver);
         }
     }
 

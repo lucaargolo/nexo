@@ -3,6 +3,7 @@ package dev.lucaargolo.nexo;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.Codec;
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.event.Event;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Ticker;
@@ -20,6 +21,7 @@ import dev.lucaargolo.nexo.api.feature.packet.Packet;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
+import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
 import dev.lucaargolo.nexo.api.language.Language;
 import dev.lucaargolo.nexo.api.render.Graphics2D;
@@ -34,10 +36,12 @@ import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.loot.LootUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
+import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
+import dev.lucaargolo.nexo.audio.MinecraftAudioHandler;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
@@ -117,6 +121,7 @@ public abstract class NexoMinecraft implements Nexo {
     @SideExclusive(Side.CLIENT)
     protected @Nullable MinecraftRenderingHandler renderingHandler;
     protected final MinecraftLanguageHandler languageHandler;
+    protected final MinecraftAudioHandler audioHandler;
     protected final MinecraftTestHandler testHandler;
 
     private final Map<Class<?>, Map<Event.Priority, CopyOnWriteArrayList<Predicate<?>>>> listeners = new ConcurrentHashMap<>();
@@ -126,6 +131,7 @@ public abstract class NexoMinecraft implements Nexo {
         this.registryHandler = Utils.loadPlatformClass(this, MinecraftRegistryHandler.class, this);
         this.commandHandler = Utils.loadPlatformClass(this, MinecraftCommandHandler.class, this);
         this.languageHandler = new MinecraftLanguageHandler(this);
+        this.audioHandler = new MinecraftAudioHandler(this);
         this.testHandler = Utils.loadPlatformClass(this, MinecraftTestHandler.class, this);
     }
 
@@ -141,6 +147,7 @@ public abstract class NexoMinecraft implements Nexo {
         this.registryHandler.run(() -> {
             try {
                 this.registerFeature(TextData.TEXT, Location.of(MOD_ID, "text"));
+                this.audioHandler.init();
                 MinecraftRecipe.init(this);
                 MinecraftLoot.init(this);
                 this.discoveryHandler.initializeMods();
@@ -176,6 +183,10 @@ public abstract class NexoMinecraft implements Nexo {
 
     public MinecraftLanguageHandler getLanguageHandler() {
         return languageHandler;
+    }
+
+    public MinecraftAudioHandler getAudioHandler() {
+        return audioHandler;
     }
 
     public MinecraftTestHandler getTestHandler() {
@@ -454,6 +465,32 @@ public abstract class NexoMinecraft implements Nexo {
         Objects.requireNonNull(loot, "loot");
         Objects.requireNonNull(vaults, "vaults");
         return new MinecraftLootUnit(this, loot, role, null, vaults);
+    }
+
+    @Override
+    public @NotNull SoundUnit unit(@NotNull SoundBase sound) {
+        Objects.requireNonNull(sound, "sound");
+        return this.audioHandler.createUnit(sound);
+    }
+
+    @Override
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull SoundChannel channel, float volume, float pitch, boolean looping) {
+        return this.audioHandler.playLocal(sound, channel, volume, pitch, looping);
+    }
+
+    @Override
+    public @Nullable SoundUnit playSound(@NotNull PacketReceiver receiver, @NotNull SoundBase sound, @NotNull SoundChannel channel, float volume, float pitch, boolean looping) {
+        return this.audioHandler.playReceiver(receiver, sound, channel, volume, pitch, looping);
+    }
+
+    @Override
+    public void stopSound(@Nullable SoundBase sound, @Nullable SoundChannel channel) {
+        this.audioHandler.stopLocal(sound, channel);
+    }
+
+    @Override
+    public void stopSound(@NotNull PacketReceiver receiver, @Nullable SoundBase sound, @Nullable SoundChannel channel) {
+        this.audioHandler.stopReceiver(receiver, sound, channel);
     }
 
     public @NotNull BlockUnit stateToUnit(@NotNull BlockState state) {

@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.api.resource;
 
+import dev.lucaargolo.nexo.api.resource.audio.AudioResource;
 import dev.lucaargolo.nexo.api.resource.font.FontResource;
 import dev.lucaargolo.nexo.api.resource.image.ImageResource;
 import dev.lucaargolo.nexo.api.resource.language.LanguageResource;
@@ -35,6 +36,7 @@ public abstract class Resource<T extends Resource<T>> {
         public static final @NotNull Type<ShaderResource> SHADER = new Type<>(ShaderResource.class);
         public static final @NotNull Type<FontResource> FONT = new Type<>(FontResource.class);
         public static final @NotNull Type<LanguageResource> LANGUAGE = new Type<>(LanguageResource.class);
+        public static final @NotNull Type<AudioResource> AUDIO = new Type<>(AudioResource.class);
 
         private final @NotNull Class<T> type;
 

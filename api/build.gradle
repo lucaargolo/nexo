@@ -9,4 +9,6 @@ dependencies {
     api "de.javagl:obj:0.4.0"
     api "de.javagl:jgltf-model:2.0.4"
     api "com.twelvemonkeys.imageio:imageio-webp:3.13.1"
+    api "org.jcraft:jorbis:0.0.17"
+    api "javazoom:jlayer:1.0.1"
 }

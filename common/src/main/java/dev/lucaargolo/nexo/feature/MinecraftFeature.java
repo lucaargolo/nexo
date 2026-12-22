@@ -14,6 +14,7 @@ import dev.lucaargolo.nexo.api.feature.loot.LootBase;
 import dev.lucaargolo.nexo.api.feature.packet.Packet;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
+import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.feature.test.TestBase;
 import dev.lucaargolo.nexo.api.feature.world.BiomeBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
@@ -28,6 +29,7 @@ import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacket;
 import dev.lucaargolo.nexo.feature.recipe.MinecraftRecipe;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
+import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
 import dev.lucaargolo.nexo.feature.world.MinecraftBiome;
 import dev.lucaargolo.nexo.feature.world.MinecraftWorld;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
@@ -38,6 +40,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.CreativeModeTab;
@@ -200,6 +203,16 @@ public final class MinecraftFeature {
             Map.of()
     );
 
+    public static final Type<SoundBase, SoundEvent> SOUND = MinecraftFeature.base(
+            SoundEvent.class,
+            Feature.Type.SOUND,
+            Registries.SOUND_EVENT,
+            Identity::new,
+            MinecraftSound::register,
+            MinecraftSound::index,
+            Map.of(SoundEvent.class, CraftStrategy.direct(SoundEvent.class, MinecraftSound::craft))
+    );
+
     private MinecraftFeature() {
     }
 
@@ -252,6 +265,7 @@ public final class MinecraftFeature {
         if (SCREEN.type.equals(type)) return clazz.cast(SCREEN);
         if (RECIPE.type.equals(type)) return clazz.cast(RECIPE);
         if (LOOT.type.equals(type)) return clazz.cast(LOOT);
+        if (SOUND.type.equals(type)) return clazz.cast(SOUND);
         if (TEST.type.equals(type)) return clazz.cast(TEST);
         throw new UnsupportedOperationException("Unsupported feature type: " + type);
     }

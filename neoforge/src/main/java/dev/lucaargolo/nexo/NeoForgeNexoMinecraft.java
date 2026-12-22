@@ -10,6 +10,7 @@ import dev.lucaargolo.nexo.event.LanguageReloadEvent;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacketPayload;
 import dev.lucaargolo.nexo.feature.world.MinecraftWorld;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
+import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -73,10 +74,9 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
     }
 
     private void registerPackets(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playBidirectional(MinecraftPacketPayload.TYPE, MinecraftPacketPayload.CODEC, (payload, context) -> {
-            PacketReceiver receiver = context.flow() == PacketFlow.SERVERBOUND ? this.entityToUnit((ServerPlayer) context.player()) : PacketReceiver.client();
-            this.handleMinecraftPacket(payload, receiver);
-        });
+        event.registrar("1").playBidirectional(MinecraftPacketPayload.TYPE, MinecraftPacketPayload.CODEC, (payload, context) ->
+                this.handleMinecraftPacket(payload, this.entityToUnit(context.player()))
+        );
     }
 
     @Override
@@ -129,10 +129,22 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
     protected void sendMinecraftPacket(@NotNull PacketReceiver receiver, @NotNull MinecraftPacketPayload payload) {
         if (receiver == PacketReceiver.server()) {
             PacketDistributor.sendToServer(payload);
-        } else if (receiver instanceof MinecraftEntityUnit<?> unit && unit.get() instanceof ServerPlayer player) {
-            PacketDistributor.sendToPlayer(player, payload);
+        } else if (receiver instanceof MinecraftEntityUnit<?> unit) {
+            if (unit.get() instanceof ServerPlayer player) {
+                PacketDistributor.sendToPlayer(player, payload);
+            } else {
+                LOGGER.error("Cannot send packet {} to non-player entity {}", payload.packet().location(), unit.feature().location());
+            }
+        } else if (receiver instanceof MinecraftWorldUnit world) {
+            if (world.get() instanceof ServerLevel serverLevel) {
+                for (ServerPlayer player : serverLevel.players()) {
+                    PacketDistributor.sendToPlayer(player, payload);
+                }
+            } else {
+                LOGGER.error("Cannot send packet {} to client world {}", payload.packet().location(), world.feature().location());
+            }
         } else {
-            throw new IllegalArgumentException("Minecraft packets can only be sent to the server or a server player");
+            LOGGER.error("Cannot send packet {} to unsupported receiver {}", payload.packet().location(), receiver);
         }
     }
 

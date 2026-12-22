@@ -12,6 +12,8 @@
     "unit.UnitCacheMixin"
   ],
   "client": [
+    "audio.SoundBufferLibraryMixin",
+    "audio.SoundManagerMixin",
     "render.BlockElementRotationMixin",
     "render.FaceBakeryMixin",
     "render.FontManagerMixin",

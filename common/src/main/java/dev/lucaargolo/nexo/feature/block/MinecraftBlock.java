@@ -7,6 +7,7 @@ import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.loot.LootBase;
+import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.render.Graphics3D;
 import dev.lucaargolo.nexo.api.render.Renderer;
 import dev.lucaargolo.nexo.api.render.StaticRenderer;
@@ -21,6 +22,7 @@ import dev.lucaargolo.nexo.feature.MinecraftFeature;
 
 import dev.lucaargolo.nexo.feature.data.MinecraftPropertyData;
 import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
+import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
 import dev.lucaargolo.nexo.unit.block.MinecraftBlockUnit;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
@@ -40,6 +42,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -129,6 +132,41 @@ public class MinecraftBlock extends BlockBase {
         return null;
     }
 
+    @Override
+    public @Nullable SoundBase breakSound(@NotNull BlockUnit block) {
+        return MinecraftFeature.SOUND.convert(this.nexo, ((MinecraftBlockUnit) block).get().getSoundType().getBreakSound());
+    }
+
+    @Override
+    public @Nullable SoundBase placeSound(@NotNull BlockUnit block) {
+        return MinecraftFeature.SOUND.convert(this.nexo, ((MinecraftBlockUnit) block).get().getSoundType().getPlaceSound());
+    }
+
+    @Override
+    public @Nullable SoundBase hitSound(@NotNull BlockUnit block) {
+        return MinecraftFeature.SOUND.convert(this.nexo, ((MinecraftBlockUnit) block).get().getSoundType().getHitSound());
+    }
+
+    @Override
+    public @Nullable SoundBase stepSound(@NotNull BlockUnit block) {
+        return MinecraftFeature.SOUND.convert(this.nexo, ((MinecraftBlockUnit) block).get().getSoundType().getStepSound());
+    }
+
+    @Override
+    public @Nullable SoundBase fallSound(@NotNull BlockUnit block) {
+        return MinecraftFeature.SOUND.convert(this.nexo, ((MinecraftBlockUnit) block).get().getSoundType().getFallSound());
+    }
+
+    @Override
+    public float soundVolume(@NotNull BlockUnit block) {
+        return ((MinecraftBlockUnit) block).get().getSoundType().getVolume();
+    }
+
+    @Override
+    public float soundPitch(@NotNull BlockUnit block) {
+        return ((MinecraftBlockUnit) block).get().getSoundType().getPitch();
+    }
+
     public static BlockBase register(NexoMinecraft nexo, BlockBase block) {
         ResourceLocation id = NexoMinecraft.rl(block.location());
         Holder<Block> blockHolder = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.BLOCK, id, MinecraftFeature.BLOCK.craft(nexo, block));
@@ -192,6 +230,30 @@ public class MinecraftBlock extends BlockBase {
                 return superCall.apply(feature, state, builder);
             }
             return MinecraftLoot.generateBlockDrops(nexo, loot, state, builder);
+        });
+        extender.override("getSoundType", SoundType.class, BlockState.class, (feature, superCall, state) -> {
+            SoundType base = superCall.apply(feature, state);
+            BlockUnit unit = nexo.stateToUnit(state);
+            SoundBase breakSound = block.breakSound(unit);
+            SoundBase stepSound = block.stepSound(unit);
+            SoundBase placeSound = block.placeSound(unit);
+            SoundBase hitSound = block.hitSound(unit);
+            SoundBase fallSound = block.fallSound(unit);
+            float volume = block.soundVolume(unit);
+            float pitch = block.soundPitch(unit);
+            if (breakSound == null && stepSound == null && placeSound == null && hitSound == null && fallSound == null
+                    && volume == 1.0F && pitch == 1.0F) {
+                return base;
+            }
+            return new SoundType(
+                    volume,
+                    pitch,
+                    breakSound != null ? MinecraftSound.event(breakSound) : base.getBreakSound(),
+                    stepSound != null ? MinecraftSound.event(stepSound) : base.getStepSound(),
+                    placeSound != null ? MinecraftSound.event(placeSound) : base.getPlaceSound(),
+                    hitSound != null ? MinecraftSound.event(hitSound) : base.getHitSound(),
+                    fallSound != null ? MinecraftSound.event(fallSound) : base.getFallSound()
+            );
         });
         if (MinecraftBlock.isDynamicBlock(block)) {
             extender.implement(EntityBlock.class, feature -> new EntityBlock() {
