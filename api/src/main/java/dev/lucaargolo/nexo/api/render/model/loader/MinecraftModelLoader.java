@@ -70,6 +70,8 @@ public final class MinecraftModelLoader implements ModelLoader {
                         String material;
                         if (reference.startsWith("#")) {
                             material = reference.substring(1);
+                        } else if (materials.containsKey(reference)) {
+                            material = reference;
                         } else {
                             Location texture = parseResourceLocation(reference);
                             material = "direct_" + directTextureIndex++;
@@ -85,6 +87,9 @@ public final class MinecraftModelLoader implements ModelLoader {
                 meshes = List.copyOf(loadedMeshes);
                 break;
             }
+        }
+        if (meshes.isEmpty() && isBuiltinGenerated(chain)) {
+            meshes = buildGeneratedMeshes(materials);
         }
 
         Map<Location, Transform> transforms = new LinkedHashMap<>();
@@ -114,6 +119,51 @@ public final class MinecraftModelLoader implements ModelLoader {
         return new Model(data, meshes, materials, transforms, shade);
     }
 
+    private static boolean isBuiltinGenerated(@NotNull List<JsonObject> chain) {
+        for (JsonObject model : chain) {
+            if (model.has("parent")) {
+                String parent = model.get("parent").getAsString();
+                if (parent.equals("builtin/generated") || parent.equals("minecraft:builtin/generated")) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static @NotNull List<Mesh> buildGeneratedMeshes(@NotNull Map<String, Material<?>> materials) {
+        List<Mesh> result = new ArrayList<>();
+        Matrix4f identity = new Matrix4f();
+        JsonObject frontFace = new JsonObject();
+        JsonArray frontUv = new JsonArray();
+        frontUv.add(0);
+        frontUv.add(0);
+        frontUv.add(16);
+        frontUv.add(16);
+        frontFace.add("uv", frontUv);
+        JsonObject backFace = new JsonObject();
+        JsonArray backUv = new JsonArray();
+        backUv.add(16);
+        backUv.add(0);
+        backUv.add(0);
+        backUv.add(16);
+        backFace.add("uv", backUv);
+        for (int layer = 0; layer < 8; layer++) {
+            String key = "layer" + layer;
+            if (!materials.containsKey(key)) {
+                continue;
+            }
+            float zOffset = layer * 0.02F;
+            Vector3f from = new Vector3f(0.0F, 0.0F, 7.5F - zOffset);
+            Vector3f to = new Vector3f(16.0F, 16.0F, 8.5F + zOffset);
+            FloatBuilder builder = new FloatBuilder();
+            appendFace(builder, from, to, Orientation.SOUTH, frontFace, identity);
+            appendFace(builder, from, to, Orientation.NORTH, backFace, identity);
+            result.add(new Mesh(PrimitiveType.QUADS, key, builder.toArray()));
+        }
+        return List.copyOf(result);
+    }
+
     private static @NotNull List<JsonObject> loadParentChain(
             @NotNull Nexo nexo,
             @NotNull Location path,
@@ -126,13 +176,17 @@ public final class MinecraftModelLoader implements ModelLoader {
 
         JsonObject current = root;
         while (current.has("parent")) {
-            Location parentPath = normalizeModelPath(parseResourceLocation(current.get("parent").getAsString()));
+            String rawParent = current.get("parent").getAsString();
+            if (rawParent.equals("builtin/generated") || rawParent.equals("minecraft:builtin/generated")) {
+                break;
+            }
+            Location parentPath = normalizeModelPath(parseResourceLocation(rawParent));
             if (!visited.add(parentPath)) {
                 throw new JsonParseException("Cyclic model parent chain: " + String.join(" -> ", visited.stream().map(Location::toString).toList()) + " -> " + parentPath);
             }
             byte[] parentData = nexo.loadResource(parentPath);
             if (parentData == null) {
-                break;
+                throw new JsonParseException("Missing parent model: " + parentPath);
             }
             current = JsonParser.parseString(new String(parentData, StandardCharsets.UTF_8)).getAsJsonObject();
             chain.add(current);

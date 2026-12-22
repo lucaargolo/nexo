@@ -1,5 +1,7 @@
 package dev.lucaargolo.nexo.render.atlas;
 
+import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import com.google.common.collect.Sets;
 import com.mojang.blaze3d.platform.NativeImage;
 import dev.lucaargolo.nexo.NexoMinecraft;
@@ -20,7 +22,10 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.*;
@@ -29,6 +34,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Executor;
 
+@SideExclusive(Side.CLIENT)
 public final class MinecraftAtlasHandler implements PreparableReloadListener {
 
     public static final Location BLOCK_ATLAS = Location.of("minecraft", "textures/atlas/blocks.png");
@@ -79,6 +85,9 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
 
                 reloads.add(loader);
             }
+        }
+        if (reloads.isEmpty()) {
+            return barrier.wait(net.minecraft.util.Unit.INSTANCE).thenRun(() -> {});
         }
         return CompletableFuture.allOf(reloads.toArray(CompletableFuture[]::new));
     }
@@ -133,6 +142,16 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
     public @NotNull List<SpriteContents> getSpriteContents(@NotNull Location atlas) {
         List<SpriteContents> list = new ArrayList<>();
 
+        if (BLOCK_ATLAS.equals(atlas)) {
+            NativeImage white = new NativeImage(16, 16, false);
+            for (int y = 0; y < 16; y++) {
+                for (int x = 0; x < 16; x++) {
+                    white.setPixelRGBA(x, y, 0xFFFFFFFF);
+                }
+            }
+            list.add(new SpriteContents(NexoMinecraft.rl(Location.of("nexo", "white")), new FrameSize(16, 16), white, ResourceMetadata.EMPTY));
+        }
+
         for (Material<?> material : atlasRegistry.getOrDefault(atlas, List.of())) {
             Pair<Location, ?> texture = material.texture();
             if (texture == null || !(texture.right() instanceof Location)) {
@@ -168,8 +187,11 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
             }
             ResourceLocation id = NexoMinecraft.rl(texture.left().withoutExtension());
             NativeImage image = null;
-            try (InputStream in = new ByteArrayInputStream(data)) {
-                image = NativeImage.read(in);
+            try {
+                byte[] pngData = toPngBytes(data);
+                try (InputStream in = new ByteArrayInputStream(pngData)) {
+                    image = NativeImage.read(in);
+                }
                 classify(material, image);
                 FrameSize dimensions = new FrameSize(image.getWidth(), image.getHeight());
                 list.add(new SpriteContents(id, dimensions, image, ResourceMetadata.EMPTY));
@@ -214,6 +236,20 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
 
         if (inferred.ordinal() > material.layerMode().ordinal()) {
             material.withLayerMode(inferred);
+        }
+    }
+
+    private static byte @NotNull [] toPngBytes(byte @NotNull [] data) throws IOException {
+        if (data.length >= 8 && data[0] == (byte) 0x89 && data[1] == 0x50 && data[2] == 0x4E && data[3] == 0x47) {
+            return data;
+        }
+        BufferedImage decoded = ImageIO.read(new ByteArrayInputStream(data));
+        if (decoded == null) {
+            throw new IOException("Unsupported embedded image format (" + data.length + " bytes)");
+        }
+        try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            ImageIO.write(decoded, "png", out);
+            return out.toByteArray();
         }
     }
 

@@ -1,0 +1,15 @@
+{
+  "parent": "nexo_test:item_parent_custom",
+  "textures": {
+    "particle": "nexo_test:custom_jpeg",
+    "handle": "nexo_test:custom_jpeg",
+    "head": "nexo_test:custom_webp"
+  },
+  "display": {
+    "gui": {
+      "rotation": [20, 225, -15],
+      "translation": [0, -1, 0],
+      "scale": [0.95, 0.95, 0.95]
+    }
+  }
+}

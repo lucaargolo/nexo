@@ -1,0 +1,232 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "nexo-test-gen"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "mesh": 0
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2,
+            "COLOR_0": 3
+          },
+          "indices": 4,
+          "material": 0
+        },
+        {
+          "attributes": {
+            "POSITION": 5,
+            "NORMAL": 6,
+            "TEXCOORD_0": 7
+          },
+          "indices": 8,
+          "material": 1
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "vertex_colored",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0
+      }
+    },
+    {
+      "name": "translucent_shell",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.25,
+          0.85,
+          1.0,
+          0.55
+        ],
+        "metallicFactor": 0.0,
+        "roughnessFactor": 1.0
+      },
+      "doubleSided": true,
+      "alphaMode": "BLEND"
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        0.22,
+        0.22,
+        0.22
+      ],
+      "max": [
+        0.78,
+        0.78,
+        0.78
+      ]
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC4"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        0.06,
+        0.06,
+        0.06
+      ],
+      "max": [
+        0.94,
+        0.94,
+        0.94
+      ]
+    },
+    {
+      "bufferView": 6,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC3",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5126,
+      "count": 24,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 8,
+      "componentType": 5123,
+      "count": 36,
+      "type": "SCALAR"
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteOffset": 0,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 288,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 576,
+      "byteLength": 192,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 768,
+      "byteLength": 384,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1152,
+      "byteLength": 72,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1224,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1512,
+      "byteLength": 288,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1800,
+      "byteLength": 192,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteOffset": 1992,
+      "byteLength": 72,
+      "target": 34963
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 2064,
+      "uri": "data:application/octet-stream;base64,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"
+    }
+  ]
+}

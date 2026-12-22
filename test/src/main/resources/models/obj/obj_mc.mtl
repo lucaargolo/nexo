@@ -1,0 +1,18 @@
+newmtl mc_diamond
+Kd 1.0 1.0 1.0
+map_Kd minecraft:block/diamond_block
+
+newmtl mc_gold
+Kd 1.0 1.0 1.0
+map_Kd minecraft:block/gold_block
+
+newmtl mc_emerald
+Kd 1.0 1.0 1.0
+map_Kd minecraft:block/emerald_block
+
+newmtl custom_png
+Kd 1.0 1.0 1.0
+map_Kd nexo_test:custom_png
+
+newmtl solid_purple
+Kd 0.65 0.2 0.9

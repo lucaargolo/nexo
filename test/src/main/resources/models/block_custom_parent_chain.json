@@ -1,0 +1,6 @@
+{
+  "parent": "nexo_test:block_parent_custom_mid",
+  "textures": {
+    "top": "nexo_test:custom_webp"
+  }
+}

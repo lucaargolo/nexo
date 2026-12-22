@@ -1,5 +1,7 @@
 package dev.lucaargolo.nexo.render.model;
 
+import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.render.BakedMinecraftGraphics3D;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
@@ -19,6 +21,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
+@SideExclusive(Side.CLIENT)
 public abstract class NexoBakedModel<M, U> implements BakedModel {
 
     protected final @NotNull NexoUnbakedModel<M, U> model;

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "nexo_test:custom_webp",
+    "side": "nexo_test:custom_jpeg"
+  }
+}

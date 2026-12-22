@@ -1,5 +1,7 @@
 package dev.lucaargolo.nexo.render;
 
+import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
@@ -30,6 +32,7 @@ import org.joml.Vector3f;
 
 import java.util.ArrayDeque;
 
+@SideExclusive(Side.CLIENT)
 public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoCloseable {
 
     private static final int CURVE_SEGMENTS = 32;

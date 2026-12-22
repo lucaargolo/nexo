@@ -31,6 +31,7 @@ import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacketPayload;
@@ -50,6 +51,7 @@ import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
 import dev.lucaargolo.nexo.unit.screen.MinecraftScreenUnit;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import dev.lucaargolo.nexo.util.Utils;
+import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
@@ -102,8 +104,10 @@ public abstract class NexoMinecraft implements Nexo {
     protected final NexoModDiscoveryHandler discoveryHandler;
     protected final MinecraftRegistryHandler registryHandler;
     protected final MinecraftCommandHandler commandHandler;
+    @SideExclusive(Side.CLIENT)
     protected @Nullable MinecraftRenderingHandler renderingHandler;
     protected final MinecraftLanguageHandler languageHandler;
+    protected final MinecraftTestHandler testHandler;
 
     private final Map<Class<?>, Map<Event.Priority, CopyOnWriteArrayList<Predicate<?>>>> listeners = new ConcurrentHashMap<>();
 
@@ -112,6 +116,7 @@ public abstract class NexoMinecraft implements Nexo {
         this.registryHandler = Utils.loadPlatformClass(this, MinecraftRegistryHandler.class, this);
         this.commandHandler = Utils.loadPlatformClass(this, MinecraftCommandHandler.class, this);
         this.languageHandler = new MinecraftLanguageHandler(this);
+        this.testHandler = Utils.loadPlatformClass(this, MinecraftTestHandler.class, this);
     }
 
     protected final void init() {
@@ -133,6 +138,10 @@ public abstract class NexoMinecraft implements Nexo {
             }
 
             Feature.validateAll();
+            if (MinecraftTestHandler.isEnabled()) {
+                this.testHandler.runOrchestratorIfActive();
+                this.testHandler.onLoadingComplete();
+            }
         });
     }
 
@@ -148,6 +157,7 @@ public abstract class NexoMinecraft implements Nexo {
         return commandHandler;
     }
 
+    @SideExclusive(Side.CLIENT)
     public MinecraftRenderingHandler getRenderingHandler() {
         return Objects.requireNonNull(renderingHandler, "Rendering is unavailable on a dedicated server");
     }
@@ -156,9 +166,20 @@ public abstract class NexoMinecraft implements Nexo {
         return languageHandler;
     }
 
+    public MinecraftTestHandler getTestHandler() {
+        return testHandler;
+    }
+
     public abstract @NotNull Side getSide();
 
-    public abstract @NotNull String getPlatform();
+    public abstract @NotNull String getLoader();
+
+    public abstract @NotNull String getLoaderVersion();
+
+    @Override
+    public @NotNull Platform getPlatform() {
+        return new Platform(SharedConstants.getCurrentVersion().getName(), getLoader(), getLoaderVersion());
+    }
 
     public abstract String getMapping(@NotNull Class<?> ownerType, @NotNull String memberName, @NotNull Class<?> returnType, Class<?>... parameterTypes);
 
@@ -446,7 +467,7 @@ public abstract class NexoMinecraft implements Nexo {
         Location location = NexoMinecraft.id(key.location());
         WorldBase world = MinecraftFeature.WORLD.lookup(location);
         if (world == null) {
-            throw new IllegalStateException("Couldn't find world from level");
+            throw new IllegalStateException("Couldn't find world from level " + location);
         }
         MinecraftWorldUnit unit = Utils.loadPlatformClass(this, MinecraftWorldUnit.class, this, world, world.role(), level);
         cache.nexo$setUnit(unit);
@@ -479,6 +500,7 @@ public abstract class NexoMinecraft implements Nexo {
         return unit;
     }
 
+    @SideExclusive(Side.CLIENT)
     public <D> @NotNull MinecraftScreenUnit<D> screenToUnit(@NotNull Screen screen, @NotNull ScreenBase<D> feature) {
         UnitCacheMixed cache = (UnitCacheMixed) screen;
         MinecraftScreenUnit<?> cached = (MinecraftScreenUnit<?>) cache.nexo$getUnit();
@@ -556,6 +578,35 @@ public abstract class NexoMinecraft implements Nexo {
                 return data.read(ByteBuffer.wrap(bytes));
             }
         };
+    }
+
+    public record Platform(@NotNull String version, @NotNull String loader, @NotNull String loaderVersion) implements Nexo.Platform {
+
+        public Platform {
+            Objects.requireNonNull(version, "version");
+            Objects.requireNonNull(loader, "loader");
+            Objects.requireNonNull(loaderVersion, "loaderVersion");
+        }
+
+        @Override
+        public @NotNull String id() {
+            return "minecraft";
+        }
+
+        @Override
+        public @NotNull String name() {
+            return "Minecraft";
+        }
+
+        public boolean isLoader(@NotNull String loader) {
+            return this.loader.equalsIgnoreCase(loader);
+        }
+
+        @Override
+        public @NotNull String toString() {
+            return name() + " " + version + " (" + loader + " " + loaderVersion + ")";
+        }
+
     }
 
 }

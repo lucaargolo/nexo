@@ -5,6 +5,8 @@ import dev.lucaargolo.nexo.api.feature.command.CommandBase;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.render.font.MinecraftText;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.world.entity.Entity;
@@ -13,6 +15,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 
+@SideExclusive(Side.CLIENT)
 public class ClientFabricMinecraftCommandUnit<S> extends FabricMinecraftCommandUnit<S> {
 
     public ClientFabricMinecraftCommandUnit(@NotNull NexoMinecraft nexo, @NotNull CommandBase feature, @Nullable CommandBase.Node node, @NotNull S source, @NotNull String input, @NotNull Map<@NotNull String, ?> arguments) {

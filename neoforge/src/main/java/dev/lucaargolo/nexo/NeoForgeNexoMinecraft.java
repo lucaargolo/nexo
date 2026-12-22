@@ -8,6 +8,7 @@ import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.event.LanguageLookupEvent;
 import dev.lucaargolo.nexo.event.LanguageReloadEvent;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacketPayload;
+import dev.lucaargolo.nexo.feature.world.MinecraftWorld;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.MinecraftServer;
@@ -23,9 +24,12 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -47,8 +51,12 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
         NeoForge.EVENT_BUS.addListener(LanguageReloadEvent.class, event -> this.getLanguageHandler().select(event.locale()));
         this.init();
         NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, event -> this.getCommandHandler().registerServer(event.getDispatcher()));
+        NeoForge.EVENT_BUS.addListener(ServerStartedEvent.class, event -> this.getTestHandler().onServerStarted(event.getServer()));
         if (this.getSide().isClient()) {
             NeoForge.EVENT_BUS.addListener(RegisterClientCommandsEvent.class, event -> this.getCommandHandler().registerClient(event.getDispatcher()));
+            NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingIn.class, event -> MinecraftWorld.syncClient(this, event.getPlayer().connection.levels()));
+            NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, event -> MinecraftWorld.clearClient());
+            NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> this.getTestHandler().onClientTick());
         }
         NeoForge.EVENT_BUS.addListener((PlayerInteractEvent.RightClickBlock event) -> {
             if (event.getHand() != InteractionHand.MAIN_HAND) {
@@ -86,8 +94,15 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
     }
 
     @Override
-    public @NotNull String getPlatform() {
+    public @NotNull String getLoader() {
         return "NeoForge";
+    }
+
+    @Override
+    public @NotNull String getLoaderVersion() {
+        return ModList.get().getModContainerById("neoforge")
+                .map(container -> container.getModInfo().getVersion().toString())
+                .orElse("unknown");
     }
 
     @Override

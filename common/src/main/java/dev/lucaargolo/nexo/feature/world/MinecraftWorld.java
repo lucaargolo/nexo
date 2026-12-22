@@ -4,6 +4,7 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
+import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
@@ -13,6 +14,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
@@ -22,15 +24,25 @@ import net.minecraft.world.level.levelgen.FlatLevelSource;
 import net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorSettings;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalLong;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class MinecraftWorld extends WorldBase {
+
+    private static final Map<Location, WorldBase> CLIENT_WORLDS = new ConcurrentHashMap<>();
 
     private MinecraftWorld(@NotNull NexoMinecraft nexo, @NotNull Holder<LevelStem> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.WORLD, holder));
         MinecraftFeature.WORLD.identifyMinecraft(nexo, this, holder);
+    }
+
+    private MinecraftWorld(@NotNull NexoMinecraft nexo, @NotNull Location location) {
+        super(() -> null);
+        MinecraftFeature.WORLD.identify(nexo, this, location, true);
     }
 
     @Override
@@ -40,7 +52,8 @@ public class MinecraftWorld extends WorldBase {
 
     @Override
     public @NotNull List<@NotNull Tag> tags() {
-        return identity(this).holder().tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
+        Holder<LevelStem> holder = identity(this).holder();
+        return holder == null ? List.of() : holder.tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
     }
 
     public static WorldBase register(NexoMinecraft nexo, WorldBase world) {
@@ -52,6 +65,24 @@ public class MinecraftWorld extends WorldBase {
 
     public static WorldBase index(NexoMinecraft nexo, Holder<LevelStem> holder) {
         return new MinecraftWorld(nexo, holder);
+    }
+
+    public static void syncClient(@NotNull NexoMinecraft nexo, @NotNull Collection<ResourceKey<Level>> levels) {
+        clearClient();
+        for (ResourceKey<Level> key : levels) {
+            Location location = NexoMinecraft.id(key.location());
+            if (MinecraftFeature.WORLD.lookup(location) == null) {
+                MinecraftWorld world = new MinecraftWorld(nexo, location);
+                if (MinecraftFeature.WORLD.index(world) == world) {
+                    CLIENT_WORLDS.put(location, world);
+                }
+            }
+        }
+    }
+
+    public static void clearClient() {
+        CLIENT_WORLDS.forEach(MinecraftFeature.WORLD::unindex);
+        CLIENT_WORLDS.clear();
     }
 
     public static DimensionType craftType(NexoMinecraft nexo, WorldBase world) {

@@ -1,12 +1,33 @@
 package dev.lucaargolo.nexo.input;
 
+import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.api.input.Input;
 import org.jetbrains.annotations.NotNull;
 import org.lwjgl.glfw.GLFW;
 
+import java.util.EnumMap;
+import java.util.Map;
+
+@SideExclusive(Side.CLIENT)
 public final class GlfwKeyConversions {
 
+    private static final Map<Input.Key, Integer> REVERSE = new EnumMap<>(Input.Key.class);
+
+    static {
+        for (int code = 0; code <= GLFW.GLFW_KEY_LAST; code++) {
+            Input.Key mapped = key(code);
+            if (mapped != Input.Key.UNKNOWN) {
+                REVERSE.putIfAbsent(mapped, code);
+            }
+        }
+    }
+
     private GlfwKeyConversions() {
+    }
+
+    public static int code(@NotNull Input.Key key) {
+        return REVERSE.getOrDefault(key, GLFW.GLFW_KEY_UNKNOWN);
     }
 
     public static @NotNull Input.Key key(int code) {

@@ -1,5 +1,7 @@
 package dev.lucaargolo.nexo.render.shader;
 
+import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.platform.GlConst;
@@ -20,6 +22,7 @@ import org.joml.Matrix4f;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
+@SideExclusive(Side.CLIENT)
 public final class MinecraftShaderHandler {
 
     private final @NotNull Deque<Draw> draws = new ArrayDeque<>();

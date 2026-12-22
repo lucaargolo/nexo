@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "nexo_test:custom_png",
+    "north": "nexo_test:custom_png",
+    "south": "nexo_test:custom_jpeg",
+    "east": "nexo_test:custom_webp",
+    "west": "minecraft:block/lapis_block",
+    "up": "nexo_test:custom_webp",
+    "down": "minecraft:block/gold_block"
+  }
+}

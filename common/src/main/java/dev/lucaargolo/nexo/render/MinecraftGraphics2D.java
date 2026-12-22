@@ -1,5 +1,7 @@
 package dev.lucaargolo.nexo.render;
 
+import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.api.render.Graphics2D;
 import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.shader.Shader;
@@ -10,6 +12,7 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
+@SideExclusive(Side.CLIENT)
 public interface MinecraftGraphics2D extends Graphics2D {
 
     int NO_LIGHT_OVERRIDE = Integer.MIN_VALUE;

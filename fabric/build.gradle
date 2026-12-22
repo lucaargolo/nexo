@@ -50,6 +50,13 @@ loom {
             ideConfigGenerated(true)
             runDir('runs/server')
         }
+        test {
+            client()
+            setConfigName('Fabric Test')
+            ideConfigGenerated(true)
+            runDir('runs/test')
+            vmArg("-Dnexo.test=${System.getProperty('nexo.test', 'true')}")
+        }
     }
 }
 

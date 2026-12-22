@@ -1,5 +1,7 @@
 package dev.lucaargolo.nexo.render.model;
 
+import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.api.render.util.LayerMode;
 import dev.lucaargolo.nexo.render.BakedMinecraftGraphics3D;
 import net.fabricmc.fabric.api.renderer.v1.Renderer;
@@ -26,6 +28,7 @@ import java.util.EnumMap;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+@SideExclusive(Side.CLIENT)
 public final class FabricNexoBakedModel<M, U> extends NexoBakedModel<M, U> implements FabricBakedModel {
 
     private final @NotNull EnumMap<LayerMode, RenderMaterial> materials = new EnumMap<>(LayerMode.class);

@@ -27,6 +27,8 @@ import java.util.function.Predicate;
 
 public interface Nexo {
 
+    @NotNull Platform getPlatform();
+
     @NotNull Logger getLogger();
 
     @NotNull Language language();
@@ -72,6 +74,20 @@ public interface Nexo {
     @SuppressWarnings("unchecked")
     static <T> @NotNull Class<T> type(@NotNull Class<?> type) {
         return (Class<T>) type;
+    }
+
+    interface Platform {
+
+        @NotNull String id();
+
+        @NotNull String name();
+
+        @NotNull String version();
+
+        default boolean is(@NotNull String id) {
+            return id().equals(id);
+        }
+
     }
 
     record Mod(

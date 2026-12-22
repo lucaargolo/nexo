@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.render;
 
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.FabricNexoMinecraft;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
@@ -50,6 +51,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Supplier;
 
+@SideExclusive(Side.CLIENT)
 public class FabricMinecraftRenderingHandler extends MinecraftRenderingHandler {
 
     private final Map<Block, ResourceLocation> blockToModel = new HashMap<>();

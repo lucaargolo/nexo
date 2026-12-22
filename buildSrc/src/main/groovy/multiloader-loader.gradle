@@ -31,6 +31,9 @@ dependencies {
 tasks.named('compileJava', JavaCompile) {
     dependsOn(configurations.apiJava, configurations.commonJava)
     source(configurations.apiJava, configurations.commonJava)
+    doLast {
+        dev.lucaargolo.nexo.buildsrc.SideExclusiveTransformer.transform(destinationDirectory.get().asFile, project.name)
+    }
 }
 
 processResources {

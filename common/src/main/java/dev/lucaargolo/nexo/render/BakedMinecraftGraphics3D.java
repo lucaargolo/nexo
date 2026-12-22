@@ -1,5 +1,7 @@
 package dev.lucaargolo.nexo.render;
 
+import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.render.Graphics3D;
 import dev.lucaargolo.nexo.api.render.StaticRenderer;
@@ -24,9 +26,10 @@ import org.joml.Vector4f;
 import java.util.*;
 import java.util.function.Function;
 
+@SideExclusive(Side.CLIENT)
 public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
 
-    private static final Location MISSING_TEXTURE = Location.of("minecraft", "missingno");
+    private static final Location WHITE_TEXTURE = Location.of("nexo", "white");
 
     private final @NotNull Function<Material, TextureAtlasSprite> textureGetter;
 
@@ -271,10 +274,15 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
         }
 
         float[] color = colorOffset >= 0
-                ? new float[]{data[colorOffset], data[colorOffset + 1], data[colorOffset + 2], data[colorOffset + 3]}
+                ? new float[]{
+                        data[colorOffset] * state.color[0],
+                        data[colorOffset + 1] * state.color[1],
+                        data[colorOffset + 2] * state.color[2],
+                        data[colorOffset + 3] * state.color[3]
+                }
                 : state.color.clone();
-        float u = textureOffset >= 0 ? data[textureOffset] : 0.0F;
-        float v = textureOffset >= 0 ? data[textureOffset + 1] : 0.0F;
+        float u = texture() == null ? 0.5F : (textureOffset >= 0 ? data[textureOffset] : 0.0F);
+        float v = texture() == null ? 0.5F : (textureOffset >= 0 ? data[textureOffset + 1] : 0.0F);
         Vector3f normal = normalOffset >= 0
                 ? new Vector3f(data[normalOffset], data[normalOffset + 1], data[normalOffset + 2])
                 : new Vector3f(state.normal);
@@ -417,7 +425,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
     }
 
     private @NotNull TextureAtlasSprite sprite(@Nullable Location texture) {
-        Location actual = texture != null ? texture.withoutExtension() : MISSING_TEXTURE;
+        Location actual = texture != null ? texture.withoutExtension() : WHITE_TEXTURE;
         ResourceLocation location = NexoMinecraft.rl(actual);
         Material material = new Material(InventoryMenu.BLOCK_ATLAS, location);
         return Objects.requireNonNull(textureGetter.apply(material), "Texture getter returned null for " + location);

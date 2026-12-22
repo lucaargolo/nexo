@@ -1,0 +1,28 @@
+{
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 8, 16],
+      "faces": {
+        "north": {"texture": "#base"},
+        "south": {"texture": "#base"},
+        "east": {"texture": "#base"},
+        "west": {"texture": "#base"},
+        "up": {"texture": "#base"},
+        "down": {"texture": "#base"}
+      }
+    },
+    {
+      "from": [3, 8, 3],
+      "to": [13, 16, 13],
+      "faces": {
+        "north": {"texture": "#top"},
+        "south": {"texture": "#top"},
+        "east": {"texture": "#top"},
+        "west": {"texture": "#top"},
+        "up": {"texture": "#top"},
+        "down": {"texture": "#top"}
+      }
+    }
+  ]
+}

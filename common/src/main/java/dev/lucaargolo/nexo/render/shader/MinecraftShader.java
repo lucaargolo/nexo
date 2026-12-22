@@ -1,5 +1,7 @@
 package dev.lucaargolo.nexo.render.shader;
 
+import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.mojang.blaze3d.shaders.Uniform;
@@ -31,6 +33,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+@SideExclusive(Side.CLIENT)
 public final class MinecraftShader implements Shader {
 
     private static final AtomicLong NEXT_ID = new AtomicLong();

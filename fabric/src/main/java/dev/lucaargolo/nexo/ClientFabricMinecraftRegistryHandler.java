@@ -1,10 +1,13 @@
 package dev.lucaargolo.nexo;
 
+import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.Level;
 
+@SideExclusive(Side.CLIENT)
 public class ClientFabricMinecraftRegistryHandler extends FabricMinecraftRegistryHandler {
 
     public ClientFabricMinecraftRegistryHandler(FabricNexoMinecraft nexo) {

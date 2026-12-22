@@ -1,5 +1,7 @@
 package dev.lucaargolo.nexo.render.font;
 
+import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import com.mojang.blaze3d.font.GlyphInfo;
 import com.mojang.blaze3d.font.GlyphProvider;
 import com.mojang.blaze3d.font.SheetGlyphInfo;
@@ -41,6 +43,7 @@ import java.util.function.Function;
 
 import static org.lwjgl.opengl.GL11.*;
 
+@SideExclusive(Side.CLIENT)
 public final class MinecraftFont {
 
     private static final float MINECRAFT_FONT_SIZE = 9.0F;

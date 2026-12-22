@@ -6,11 +6,13 @@ import dev.lucaargolo.nexo.api.feature.command.CommandBase;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.unit.command.CommandUnit;
 import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.unit.command.ClientNeoForgeMinecraftCommandUnit;
 import dev.lucaargolo.nexo.unit.command.MinecraftCommandUnit;
 import net.minecraft.commands.CommandSourceStack;
 import org.jetbrains.annotations.NotNull;
 
+@SideExclusive(Side.CLIENT)
 public class ClientNeoForgeMinecraftCommandHandler extends NeoForgeMinecraftCommandHandler {
 
     private CommandDispatcher<CommandSourceStack> dispatcher;

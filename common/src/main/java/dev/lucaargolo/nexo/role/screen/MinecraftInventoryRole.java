@@ -8,6 +8,8 @@ import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.role.screen.InventoryRole;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
+import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
 import dev.lucaargolo.nexo.render.DynamicMinecraftGraphics2D;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
@@ -16,19 +18,14 @@ import dev.lucaargolo.nexo.unit.MinecraftVaultFluidSlot;
 import dev.lucaargolo.nexo.unit.MinecraftVaultItemSlot;
 import dev.lucaargolo.nexo.unit.MinecraftVaultSlot;
 import dev.lucaargolo.nexo.util.Utils;
-import net.minecraft.ChatFormatting;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2i;
@@ -37,6 +34,7 @@ import java.util.List;
 
 public class MinecraftInventoryRole {
 
+    @SideExclusive(Side.CLIENT)
     public static @Nullable MinecraftRoleType.Info<Screen, MinecraftScreen.ScreenParameters<?>> craftScreen(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<?> base) {
         if (base.role() instanceof InventoryRole) {
             Utils.Extender<Screen> extender = Utils.extend(nexo, AbstractContainerScreen.class);
@@ -147,4 +145,3 @@ public class MinecraftInventoryRole {
     }
 
 }
-

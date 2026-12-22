@@ -2,6 +2,8 @@ package dev.lucaargolo.nexo.input;
 
 import dev.lucaargolo.nexo.api.input.Input;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
+import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import org.jetbrains.annotations.NotNull;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.glfw.GLFWGamepadState;
@@ -9,6 +11,7 @@ import org.lwjgl.glfw.GLFWGamepadState;
 import java.nio.ByteBuffer;
 import java.nio.FloatBuffer;
 
+@SideExclusive(Side.CLIENT)
 public final class GlfwGamepad {
 
     private static final Input.Axis[] AXIS_BY_INDEX = {

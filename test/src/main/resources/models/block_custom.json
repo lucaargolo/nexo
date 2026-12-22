@@ -1,0 +1,46 @@
+{
+  "textures": {
+    "particle": "nexo_test:custom_png",
+    "base": "nexo_test:custom_png",
+    "pillar": "nexo_test:custom_jpeg",
+    "cap": "nexo_test:custom_webp"
+  },
+  "elements": [
+    {
+      "from": [1, 0, 1],
+      "to": [15, 4, 15],
+      "faces": {
+        "north": {"texture": "#base"},
+        "south": {"texture": "#base"},
+        "east": {"texture": "#base"},
+        "west": {"texture": "#base"},
+        "up": {"texture": "#base"},
+        "down": {"texture": "#base"}
+      }
+    },
+    {
+      "from": [4, 4, 4],
+      "to": [12, 12, 12],
+      "faces": {
+        "north": {"texture": "#pillar"},
+        "south": {"texture": "#pillar"},
+        "east": {"texture": "#pillar"},
+        "west": {"texture": "#pillar"},
+        "up": {"texture": "#pillar"},
+        "down": {"texture": "#pillar"}
+      }
+    },
+    {
+      "from": [2, 12, 2],
+      "to": [14, 16, 14],
+      "faces": {
+        "north": {"texture": "#cap"},
+        "south": {"texture": "#cap"},
+        "east": {"texture": "#cap"},
+        "west": {"texture": "#cap"},
+        "up": {"texture": "#cap"},
+        "down": {"texture": "#cap"}
+      }
+    }
+  ]
+}

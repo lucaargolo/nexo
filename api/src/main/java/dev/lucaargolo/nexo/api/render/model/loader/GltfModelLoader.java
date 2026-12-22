@@ -50,10 +50,16 @@ public final class GltfModelLoader implements ModelLoader {
         if (!(asset instanceof GltfAssetV2)) {
             throw new IllegalArgumentException("Only glTF 2.0 assets are supported");
         }
+        Set<String> externalImageUris = new HashSet<>();
         for (GltfReference reference : asset.getReferences()) {
             Location resource = ModelResources.resolve(path, reference.getUri());
             byte[] referencedData = nexo.loadResource(resource);
             if (referencedData == null) {
+                if (reference.getName().startsWith("image")) {
+                    externalImageUris.add(reference.getUri());
+                    reference.getTarget().accept(ByteBuffer.allocate(0));
+                    continue;
+                }
                 throw new IllegalArgumentException("Missing glTF " + reference.getName() + ": " + resource);
             }
             reference.getTarget().accept(ByteBuffer.wrap(referencedData).order(ByteOrder.LITTLE_ENDIAN));
@@ -63,7 +69,7 @@ public final class GltfModelLoader implements ModelLoader {
         IdentityHashMap<MaterialModel, String> materialKeys = new IdentityHashMap<>();
         IdentityHashMap<ImageModel, Pair<Location, ?>> imageLocations = new IdentityHashMap<>();
         Map<String, Material<?>> materials = createMaterials(
-                path, gltf, materialKeys, imageLocations
+                path, gltf, materialKeys, imageLocations, externalImageUris
         );
 
         List<Mesh> meshes = new ArrayList<>();
@@ -111,7 +117,8 @@ public final class GltfModelLoader implements ModelLoader {
             @NotNull Location modelPath,
             @NotNull GltfModel gltf,
             @NotNull Map<MaterialModel, String> materialKeys,
-            @NotNull Map<ImageModel, Pair<Location, ?>> imageLocations
+            @NotNull Map<ImageModel, Pair<Location, ?>> imageLocations,
+            @NotNull Set<String> externalImageUris
     ) {
         Map<String, Material<?>> result = new LinkedHashMap<>();
         List<MaterialModel> source = gltf.getMaterialModels();
@@ -129,7 +136,7 @@ public final class GltfModelLoader implements ModelLoader {
             }
             materialKeys.put(material, name);
             if (material instanceof MaterialModelV2 pbr) {
-                Pair<Location, ?> texture = textureLocation(modelPath, pbr.getBaseColorTexture(), gltf, imageLocations);
+                Pair<Location, ?> texture = textureLocation(modelPath, pbr.getBaseColorTexture(), gltf, imageLocations, externalImageUris);
                 float[] factor = pbr.getBaseColorFactor().clone();
                 CullMode cull = pbr.isDoubleSided() ? CullMode.DISABLED : CullMode.BACK;
                 LayerMode layer = switch (pbr.getAlphaMode()) {
@@ -155,7 +162,8 @@ public final class GltfModelLoader implements ModelLoader {
             @NotNull Location modelPath,
             @Nullable TextureModel texture,
             @NotNull GltfModel gltf,
-            @NotNull Map<ImageModel, Pair<Location, ?>> locations
+            @NotNull Map<ImageModel, Pair<Location, ?>> locations,
+            @NotNull Set<String> externalImageUris
     ) {
         if (texture == null) {
             return null;
@@ -165,9 +173,19 @@ public final class GltfModelLoader implements ModelLoader {
         if (existing != null) {
             return existing;
         }
+        String uri = image.getUri();
         ByteBuffer imageData = image.getImageData();
-        if (imageData == null) {
-            throw new IllegalArgumentException("glTF texture has no image data");
+        if ((uri != null && externalImageUris.contains(uri)) || imageData == null || !imageData.hasRemaining()) {
+            if (uri == null || uri.isBlank()) {
+                throw new IllegalArgumentException("glTF texture has no image data");
+            }
+            Location resolved = ModelResources.resolve(modelPath, uri).withoutExtension();
+            if (resolved.path().startsWith("textures/")) {
+                resolved = Location.of(resolved.namespace(), resolved.path().substring("textures/".length()));
+            }
+            Pair<Location, Location> external = new Pair<>(resolved, resolved);
+            locations.put(image, external);
+            return external;
         }
         byte[] bytes = new byte[imageData.remaining()];
         imageData.get(bytes);

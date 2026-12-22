@@ -1,5 +1,7 @@
 package dev.lucaargolo.nexo.unit.screen;
 
+import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.role.Role;
@@ -12,6 +14,7 @@ import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+@SideExclusive(Side.CLIENT)
 public final class ClientNeoForgeMinecraftScreenUnit<D> extends NeoForgeMinecraftScreenUnit<D> {
 
     private final @Nullable MinecraftScreen.ScreenCrafter<D> crafter;

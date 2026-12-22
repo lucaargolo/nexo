@@ -1,0 +1,8 @@
+{
+  "parent": "nexo_test:block_parent_custom",
+  "textures": {
+    "particle": "nexo_test:custom_webp",
+    "base": "nexo_test:custom_webp",
+    "top": "nexo_test:custom_png"
+  }
+}

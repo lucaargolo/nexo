@@ -1,5 +1,7 @@
 package dev.lucaargolo.nexo.render;
 
+import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.render.util.CullMode;
@@ -11,6 +13,7 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 
+@SideExclusive(Side.CLIENT)
 public final class DynamicMinecraftGraphics3D extends DynamicMinecraftGraphics2D implements MinecraftGraphics3D {
 
     public DynamicMinecraftGraphics3D(@NotNull NexoMinecraft nexo, @NotNull PoseStack poses, @NotNull MultiBufferSource buffers, int packedLight, int packedOverlay) {

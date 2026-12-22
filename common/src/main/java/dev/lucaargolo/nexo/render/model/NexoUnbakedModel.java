@@ -1,5 +1,7 @@
 package dev.lucaargolo.nexo.render.model;
 
+import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import com.mojang.math.Transformation;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.render.Graphics3D;
@@ -26,6 +28,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Function;
 
+@SideExclusive(Side.CLIENT)
 public final class NexoUnbakedModel<M, U> implements UnbakedModel {
 
     private final @NotNull NexoMinecraft nexo;

@@ -10,6 +10,7 @@ repositories {
 dependencies {
     implementation 'net.ltgt.errorprone:net.ltgt.errorprone.gradle.plugin:4.4.0'
     api 'org.ow2.asm:asm:9.7.1'
+    api 'org.ow2.asm:asm-tree:9.7.1'
 }
 
 gradlePlugin {

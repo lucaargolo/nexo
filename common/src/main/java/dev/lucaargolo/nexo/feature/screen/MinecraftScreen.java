@@ -9,6 +9,8 @@ import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.input.GlfwKeyConversions;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
@@ -35,14 +37,17 @@ import java.util.function.Function;
 
 public final class MinecraftScreen extends ScreenBase<Text> {
 
+    @SideExclusive(Side.CLIENT)
     private final @NotNull Screen screen;
 
+    @SideExclusive(Side.CLIENT)
     public MinecraftScreen(@NotNull NexoMinecraft nexo, @NotNull Screen screen) {
         super(MinecraftRoleType.uncraft(nexo, Type.SCREEN, screen), TextData.TEXT);
         MinecraftFeature.SCREEN.identify(nexo, this, location(nexo, screen), true);
         this.screen = screen;
     }
 
+    @SideExclusive(Side.CLIENT)
     public @NotNull Screen screen() {
         return this.screen;
     }
@@ -83,6 +88,7 @@ public final class MinecraftScreen extends ScreenBase<Text> {
         return parameters -> Nexo.<ExtendedMenu<Object>>type(ExtendedMenu.class).cast(menuFactory.apply(parameters));
     }
 
+    @SideExclusive(Side.CLIENT)
     public static @NotNull <M extends Screen> MinecraftScreen.ScreenCrafter<?> craftScreen(@NotNull NexoMinecraft nexo, @NotNull Utils.Extender<M> extender, @Nullable Function<ScreenParameters<?>, M> factory, @NotNull ScreenBase<?> feature) {
         extender.override("init", void.class, (screen, superCall) -> {
             superCall.apply(screen);
@@ -129,6 +135,7 @@ public final class MinecraftScreen extends ScreenBase<Text> {
         return screenFactory::apply;
     }
 
+    @SideExclusive(Side.CLIENT)
     private static @NotNull Location location(@NotNull NexoMinecraft nexo, @NotNull Screen screen) {
         if (screen instanceof AbstractContainerScreen<?> container) {
             return NexoMinecraft.id(BuiltInRegistries.MENU.getKey(container.getMenu().getType()));

@@ -104,7 +104,7 @@ public final class Utils {
     public static <T> T loadPlatformClass(NexoMinecraft nexo, String mod, Class<? super T> clazz, Object... parameters) {
         String originalName = clazz.getName();
 
-        String commonClassPrefix = mod == null ? nexo.getPlatform() : nexo.isModLoaded(mod) ? nexo.getPlatform() : "Empty";
+        String commonClassPrefix = mod == null ? nexo.getLoader() : nexo.isModLoaded(mod) ? nexo.getLoader() : "Empty";
         String commonClassName = originalName.substring(0, originalName.lastIndexOf('.')) + "." + commonClassPrefix + originalName.substring(originalName.lastIndexOf('.') + 1);
         String clientClassPrefix = "Client" + commonClassPrefix;
         String clientClassName = originalName.substring(0, originalName.lastIndexOf('.')) + "." + clientClassPrefix + originalName.substring(originalName.lastIndexOf('.') + 1);

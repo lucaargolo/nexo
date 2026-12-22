@@ -1,0 +1,6 @@
+{
+  "parent": "nexo_test:item_parent_custom_mid",
+  "textures": {
+    "head": "nexo_test:custom_jpeg"
+  }
+}

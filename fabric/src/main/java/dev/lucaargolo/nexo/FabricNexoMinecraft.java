@@ -8,11 +8,13 @@ import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.event.LanguageLookupCallback;
 import dev.lucaargolo.nexo.event.LanguageReloadCallback;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacketPayload;
+import dev.lucaargolo.nexo.feature.world.MinecraftWorld;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -50,6 +52,7 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
         PayloadTypeRegistry.playS2C().register(MinecraftPacketPayload.TYPE, MinecraftPacketPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(MinecraftPacketPayload.TYPE, (payload, context) -> this.handleMinecraftPacket(payload, this.entityToUnit(context.player())));
         ServerLifecycleEvents.SERVER_STARTING.register(server -> currentServer = server);
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> this.getTestHandler().onServerStarted(server));
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> currentServer = null);
         ServerTickEvents.END_WORLD_TICK.register(this::tickWorld);
         UseBlockCallback.EVENT.register((player, level, hand, hitResult) -> {
@@ -61,8 +64,11 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
         });
         if (this.getSide() == Side.CLIENT) {
             ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> this.getCommandHandler().registerClient(dispatcher));
+            ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> MinecraftWorld.syncClient(this, handler.levels()));
+            ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> MinecraftWorld.clearClient());
             ClientPlayNetworking.registerGlobalReceiver(MinecraftPacketPayload.TYPE, (payload, context) -> this.handleMinecraftPacket(payload, PacketReceiver.client()));
             ClientTickEvents.END_WORLD_TICK.register(this::tickWorld);
+            ClientTickEvents.END_CLIENT_TICK.register(client -> this.getTestHandler().onClientTick());
         }
     }
 
@@ -77,8 +83,15 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
     }
 
     @Override
-    public @NotNull String getPlatform() {
+    public @NotNull String getLoader() {
         return "Fabric";
+    }
+
+    @Override
+    public @NotNull String getLoaderVersion() {
+        return FabricLoader.getInstance().getModContainer("fabricloader")
+                .map(container -> container.getMetadata().getVersion().getFriendlyString())
+                .orElse("unknown");
     }
 
     @Override

@@ -1,0 +1,45 @@
+# Mixed OBJ combining a Minecraft texture, a custom Nexo texture, and an untextured Kd material
+mtllib nexo_test:models/obj/obj_mc.mtl
+
+# Lower cube: [0.1..0.9, 0.0..0.45, 0.1..0.9]
+v 0.1 0.0 0.1
+v 0.9 0.0 0.1
+v 0.9 0.45 0.1
+v 0.1 0.45 0.1
+v 0.1 0.0 0.9
+v 0.9 0.0 0.9
+v 0.9 0.45 0.9
+v 0.1 0.45 0.9
+
+# Upper prism: [0.25..0.75, 0.45..0.95, 0.25..0.75]
+v 0.25 0.45 0.25
+v 0.75 0.45 0.25
+v 0.75 0.95 0.25
+v 0.25 0.95 0.25
+v 0.25 0.45 0.75
+v 0.75 0.45 0.75
+v 0.75 0.95 0.75
+v 0.25 0.95 0.75
+
+vt 0.0 0.0
+vt 1.0 0.0
+vt 1.0 1.0
+vt 0.0 1.0
+
+usemtl mc_emerald
+f 1/1 4/4 3/3 2/2
+f 5/1 6/2 7/3 8/4
+f 1/1 5/2 8/3 4/4
+f 2/1 3/4 7/3 6/2
+
+usemtl custom_png
+f 4/1 8/4 7/3 3/2
+f 1/1 2/2 6/3 5/4
+
+usemtl solid_purple
+f 9 12 11 10
+f 13 14 15 16
+f 9 13 16 12
+f 10 11 15 14
+f 12 16 15 11
+f 9 10 14 13

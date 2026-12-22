@@ -1,5 +1,7 @@
 package dev.lucaargolo.nexo.render.model;
 
+import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.api.render.util.LayerMode;
 import dev.lucaargolo.nexo.render.BakedMinecraftGraphics3D;
 import net.minecraft.client.renderer.RenderType;
@@ -27,6 +29,7 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
+@SideExclusive(Side.CLIENT)
 public final class NeoForgeNexoBakedModel<M, U> extends NexoBakedModel<M, U> {
 
     private final Map<BlockState, BakedMinecraftGraphics3D> bakedByState = Collections.synchronizedMap(new IdentityHashMap<>());

@@ -2,18 +2,35 @@
   "required": true,
   "minVersion": "0.8",
   "package": "dev.lucaargolo.nexo.mixin",
+  "plugin": "dev.lucaargolo.nexo.mixin.NexoMixinPlugin",
   "refmap": "${mod_id}.refmap.json",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "AbstractHorseAccessor",
-    "UnitCacheMixin"
+    "unit.AbstractHorseAccessor",
+    "unit.UnitCacheMixin"
   ],
   "client": [
-    "BlockElementRotationMixin",
-    "ClientUnitCacheMixin",
-    "FaceBakeryMixin",
-    "FontManagerMixin",
-    "GlyphRenderTypesMixin"
+    "render.BlockElementRotationMixin",
+    "render.FaceBakeryMixin",
+    "render.FontManagerMixin",
+    "render.GlyphRenderTypesMixin",
+    "test.AbstractContainerScreenMixin",
+    "test.CameraMixin",
+    "test.ClientLevelMixin",
+    "test.FogRendererMixin",
+    "test.GameRendererMixin",
+    "test.GuiMixin",
+    "test.LevelRendererMixin",
+    "test.LightTextureMixin",
+    "test.LivingEntityRendererMixin",
+    "test.MinecraftMixin",
+    "test.MouseHandlerMixin",
+    "test.OptionsMixin",
+    "test.RenderSystemMixin",
+    "test.ScreenMixin",
+    "test.SoundEngineMixin",
+    "test.WindowMixin",
+    "unit.ClientUnitCacheMixin"
   ],
   "server": [],
   "injectors": {

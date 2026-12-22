@@ -21,12 +21,19 @@ neoForge {
         }
         client {
             client()
+            gameDirectory = file('runs/client')
         }
         data {
             data()
         }
         server {
             server()
+            gameDirectory = file('runs/server')
+        }
+        test {
+            client()
+            gameDirectory = file('runs/test')
+            systemProperty('nexo.test', System.getProperty('nexo.test', 'true'))
         }
     }
     mods {
@@ -46,9 +53,18 @@ dependencies {
         clientAdditionalRuntimeClasspath it
         dataAdditionalRuntimeClasspath it
         serverAdditionalRuntimeClasspath it
+        testAdditionalRuntimeClasspath it
     }
 
     runtimeOnly(project(':test'))
 }
 sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+tasks.matching { it.name == 'runTest' }.configureEach {
+    doFirst {
+        def fmlConfig = file('runs/test/config/fml.toml')
+        fmlConfig.parentFile.mkdirs()
+        fmlConfig.text = 'earlyWindowControl = false\n'
+    }
+}
 

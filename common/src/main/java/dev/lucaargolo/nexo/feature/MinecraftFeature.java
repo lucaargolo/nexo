@@ -12,6 +12,7 @@ import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.packet.Packet;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
+import dev.lucaargolo.nexo.api.feature.test.TestBase;
 import dev.lucaargolo.nexo.api.feature.world.BiomeBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -86,6 +87,17 @@ public final class MinecraftFeature {
             Feature.Type.COMMAND,
             Identity::new,
             (nexo, command) -> command,
+            Map.of()
+    );
+
+    public static final Type<TestBase, TestBase> TEST = MinecraftFeature.direct(
+            TestBase.class,
+            Feature.Type.TEST,
+            Identity::new,
+            (nexo, test) -> {
+                nexo.getTestHandler().register(test.location(), test);
+                return test;
+            },
             Map.of()
     );
 
@@ -218,6 +230,7 @@ public final class MinecraftFeature {
         if (WORLD.type.equals(type)) return clazz.cast(WORLD);
         if (BIOME.type.equals(type)) return clazz.cast(BIOME);
         if (SCREEN.type.equals(type)) return clazz.cast(SCREEN);
+        if (TEST.type.equals(type)) return clazz.cast(TEST);
         throw new UnsupportedOperationException("Unsupported feature type: " + type);
     }
 
@@ -326,6 +339,10 @@ public final class MinecraftFeature {
 
         public @NotNull T index(@NotNull T feature) {
             return this.indexed(feature);
+        }
+
+        public boolean unindex(@NotNull Location location, @NotNull T expected) {
+            return this.indexed.remove(location, expected);
         }
 
         public void bind(@NotNull T feature, @NotNull Holder<M> holder) {
