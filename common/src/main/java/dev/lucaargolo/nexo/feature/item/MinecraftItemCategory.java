@@ -24,11 +24,6 @@ public class MinecraftItemCategory extends ItemCategoryBase {
         MinecraftFeature.ITEM_CATEGORY.identifyMinecraft(nexo, this, holder);
     }
 
-    @Override
-    public @NotNull List<@NotNull Tag> tags() {
-        return identity(this).holder().tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
-    }
-
     public static ItemCategoryBase register(NexoMinecraft nexo, ItemCategoryBase category) {
         ResourceLocation id = NexoMinecraft.rl(category.location());
         Holder<CreativeModeTab> holder = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.CREATIVE_MODE_TAB, id, MinecraftFeature.ITEM_CATEGORY.craft(nexo, category));

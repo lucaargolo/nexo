@@ -11,6 +11,7 @@ import dev.lucaargolo.test.test.MinecraftModelTest;
 import dev.lucaargolo.test.test.ObjModelTest;
 import dev.lucaargolo.test.test.RecipeTest;
 import dev.lucaargolo.test.test.SoundTest;
+import dev.lucaargolo.test.test.TagTest;
 import org.jetbrains.annotations.NotNull;
 
 public class NexoTestMod {
@@ -29,6 +30,7 @@ public class NexoTestMod {
         RecipeTest.register(nexo, category);
         LootTest.register(nexo, category);
         SoundTest.register(nexo, category);
+        TagTest.register(nexo, category);
     }
 
     public static @NotNull Location id(@NotNull String path) {

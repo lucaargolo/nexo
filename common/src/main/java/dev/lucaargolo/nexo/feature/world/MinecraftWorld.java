@@ -50,12 +50,6 @@ public class MinecraftWorld extends WorldBase {
         return List.of();
     }
 
-    @Override
-    public @NotNull List<@NotNull Tag> tags() {
-        Holder<LevelStem> holder = identity(this).holder();
-        return holder == null ? List.of() : holder.tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
-    }
-
     public static WorldBase register(NexoMinecraft nexo, WorldBase world) {
         ResourceLocation id = NexoMinecraft.rl(world.location());
         nexo.getRegistryHandler().registerDynamicFeature(Registries.DIMENSION_TYPE, id, MinecraftFeature.WORLD.craft(nexo, DimensionType.class, world));

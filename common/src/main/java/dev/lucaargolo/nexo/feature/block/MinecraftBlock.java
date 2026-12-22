@@ -107,11 +107,6 @@ public class MinecraftBlock extends BlockBase {
     }
 
     @Override
-    public @NotNull List<@NotNull Tag> tags() {
-        return identity(this).holder().tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
-    }
-
-    @Override
     public @Nullable ItemBase item() {
         Item item = identity(this).value().asItem();
         return item != Items.AIR ? MinecraftFeature.ITEM.convert(nexo, item) : null;

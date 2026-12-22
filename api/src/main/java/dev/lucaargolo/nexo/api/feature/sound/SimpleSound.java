@@ -57,7 +57,7 @@ public class SimpleSound extends SoundBase {
     }
 
     @Override
-    public @NotNull List<@NotNull Tag> tags() {
+    public @NotNull List<@NotNull Tag> initialTags() {
         return tags;
     }
 

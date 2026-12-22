@@ -54,11 +54,6 @@ public final class MinecraftEntity extends EntityBase {
     }
 
     @Override
-    public @NotNull List<@NotNull Tag> tags() {
-        return identity(this).holder().tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
-    }
-
-    @Override
     public @Nullable Renderer<Graphics3D, EntityUnit> renderer() {
         // Minecraft-backed features are created from vanilla holders and carry no user-supplied renderer.
         return null;

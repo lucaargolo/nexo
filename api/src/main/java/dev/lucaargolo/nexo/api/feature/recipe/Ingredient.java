@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.api.feature.recipe;
 
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
@@ -80,8 +81,51 @@ public interface Ingredient<U extends Unit<?>> extends Predicate<U> {
         return tag(ItemUnit.class, tag, amount);
     }
 
+    static @NotNull Ingredient<ItemUnit> itemTag(@NotNull Nexo nexo, @NotNull Feature.Tag tag) {
+        return itemTag(nexo, tag, 1);
+    }
+
+    static @NotNull Ingredient<ItemUnit> itemTag(@NotNull Nexo nexo, @NotNull Feature.Tag tag, int amount) {
+        Objects.requireNonNull(nexo, "nexo");
+        Objects.requireNonNull(tag, "tag");
+        validateAmount(amount);
+        return custom(
+                ItemUnit.class,
+                amount,
+                true,
+                candidate -> candidate.feature().is(tag) && hasEnough(candidate, amount),
+                () -> nexo.getFeatures(Feature.Type.ITEM, tag).stream()
+                        .map(item -> nexo.unit(item, amount))
+                        .toList()
+        );
+    }
+
     static @NotNull Ingredient<FluidUnit> fluidTag(@NotNull Feature.Tag tag, int amount) {
         return tag(FluidUnit.class, tag, amount);
+    }
+
+    static @NotNull Ingredient<FluidUnit> fluidTag(@NotNull Nexo nexo, @NotNull Feature.Tag tag, int amount) {
+        Objects.requireNonNull(nexo, "nexo");
+        Objects.requireNonNull(tag, "tag");
+        validateAmount(amount);
+        return custom(
+                FluidUnit.class,
+                amount,
+                true,
+                candidate -> candidate.feature().is(tag) && hasEnough(candidate, amount),
+                () -> nexo.getFeatures(Feature.Type.FLUID, tag).stream()
+                        .map(fluid -> {
+                            FluidUnit unit = nexo.unit(fluid);
+                            int diff = amount - unit.amount();
+                            if (diff > 0) {
+                                return unit.increment(diff, unit.divisor());
+                            } else if (diff < 0) {
+                                return unit.decrement(-diff, unit.divisor());
+                            }
+                            return unit;
+                        })
+                        .toList()
+        );
     }
 
     @SafeVarargs

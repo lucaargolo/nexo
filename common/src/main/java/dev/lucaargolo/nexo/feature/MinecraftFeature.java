@@ -250,6 +250,13 @@ public final class MinecraftFeature {
         return new Type<>(minecraftType, type, null, RegistryType.DIRECT, identityFactory, registrar, null, crafters);
     }
 
+    public static @NotNull Collection<@NotNull Type<?, ?>> values() {
+        return List.of(
+                DATA, PACKET, COMMAND, BLOCK, FLUID, ITEM, ITEM_CATEGORY,
+                ENTITY, WORLD, BIOME, SCREEN, RECIPE, LOOT, SOUND, TEST
+        );
+    }
+
     public static <T extends Feature<?, ?>> @NotNull Type<T, ?> of(Feature.Type<T, ?> type) {
         Class<Type<T, ?>> clazz = Nexo.type(Type.class);
         if (DATA.type.equals(type)) return clazz.cast(DATA);
@@ -327,6 +334,10 @@ public final class MinecraftFeature {
             return this.type.isInstance(feature);
         }
 
+        public @NotNull Feature.Type<T, ?> featureType() {
+            return this.type;
+        }
+
         public @Nullable ResourceKey<Registry<M>> registry() {
             return registry;
         }
@@ -401,6 +412,10 @@ public final class MinecraftFeature {
 
         public @NotNull Holder<M> holder(T feature) {
             return identity(feature).holder();
+        }
+
+        public @Nullable Holder<M> holderOrNull(T feature) {
+            return identity(feature).holderOrNull();
         }
 
         public @NotNull T convert(NexoMinecraft nexo, M feature) {
@@ -482,6 +497,10 @@ public final class MinecraftFeature {
                 throw new IllegalArgumentException("Cannot bind holder " + holderLocation + " to feature " + this.location);
             }
             this.holder = holder;
+        }
+
+        public final @Nullable Holder<M> holderOrNull() {
+            return this.holder;
         }
 
         public final @NotNull Holder<M> holder() {

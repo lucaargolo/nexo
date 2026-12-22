@@ -79,11 +79,6 @@ public class MinecraftData<D> extends DataBase<D> {
         return this.read(ByteBuffer.wrap(decoded));
     }
 
-    @Override
-    public @NotNull List<@NotNull Tag> tags() {
-        return identity(this).holder().tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
-    }
-
     private @NotNull DataComponentType<D> componentType() {
         Class<DataComponentType<D>> clazz = Nexo.type(DataComponentType.class);
         return clazz.cast(identity(this).value());

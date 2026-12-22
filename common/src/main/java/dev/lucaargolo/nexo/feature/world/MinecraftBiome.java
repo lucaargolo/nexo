@@ -24,11 +24,6 @@ public class MinecraftBiome extends BiomeBase {
         MinecraftFeature.BIOME.identifyMinecraft(nexo, this, holder);
     }
 
-    @Override
-    public @NotNull List<@NotNull Tag> tags() {
-        return identity(this).holder().tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
-    }
-
     public static BiomeBase register(NexoMinecraft nexo, BiomeBase biome) {
         ResourceLocation id = NexoMinecraft.rl(biome.location());
         nexo.getRegistryHandler().registerDynamicFeature(Registries.BIOME, id, MinecraftFeature.BIOME.craft(nexo, biome));

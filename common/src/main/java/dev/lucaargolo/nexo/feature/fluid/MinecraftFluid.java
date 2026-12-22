@@ -92,11 +92,6 @@ public class MinecraftFluid extends FluidBase {
         return this.initialData;
     }
 
-    @Override
-    public @NotNull List<@NotNull Tag> tags() {
-        return identity(this).holder().tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
-    }
-
     public static FluidBase register(NexoMinecraft nexo, FluidBase fluid) {
         ResourceLocation id = NexoMinecraft.rl(fluid.location());
         ResourceLocation flowingId = ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "flowing_" + id.getPath());

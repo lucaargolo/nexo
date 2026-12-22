@@ -38,6 +38,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Supplier;
 
@@ -120,15 +121,59 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
         throw new IllegalArgumentException("Feature " + location() + " does not have role type " + type.getName() + ", found " + role.getClass().getName());
     }
 
-    public @NotNull List<@NotNull Tag> tags() {
+    public @NotNull List<@NotNull Tag> initialTags() {
         return List.of();
     }
 
-    public boolean is(@NotNull Tag tag) {
-        return tags().contains(tag);
+    public final @NotNull Set<@NotNull Tag> tags() {
+        return nexo().getTags(this);
     }
 
-    public record Tag(@NotNull Location location) {}
+    public final boolean is(@NotNull Tag tag) {
+        return nexo().isTagged(this, tag);
+    }
+
+    public record Tag(@NotNull Location location) {
+
+        public Tag {
+            Objects.requireNonNull(location, "location");
+        }
+
+        public static @NotNull Tag of(@NotNull Location location) {
+            return new Tag(location);
+        }
+
+        public static @NotNull Tag of(@NotNull String namespace, @NotNull String path) {
+            return new Tag(Location.of(namespace, path));
+        }
+
+        public static @NotNull Tag of(@NotNull String location) {
+            return new Tag(Location.parse(location));
+        }
+
+        public interface Builder<T extends Feature<T, ?>> {
+
+            @NotNull Builder<T> add(@NotNull T feature);
+
+            @NotNull Builder<T> add(@NotNull Location location);
+
+            @NotNull Builder<T> addOptional(@NotNull Location location);
+
+            @NotNull Builder<T> addTag(@NotNull Tag tag);
+
+            @NotNull Builder<T> addOptionalTag(@NotNull Tag tag);
+
+            @NotNull Builder<T> remove(@NotNull T feature);
+
+            @NotNull Builder<T> remove(@NotNull Location location);
+
+            @NotNull Builder<T> removeTag(@NotNull Tag tag);
+
+            @NotNull Builder<T> replace();
+
+        }
+
+    }
 
     public static final class Type<T extends Feature<?, ?>, U extends Unit<?>> {
 

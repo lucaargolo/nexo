@@ -31,11 +31,6 @@ public final class MinecraftSound extends SoundBase {
         return Float.compare(r1, r2) == 0 ? r1 : null;
     }
 
-    @Override
-    public @NotNull List<@NotNull Tag> tags() {
-        return identity(this).holder().tags().map(key -> new Tag(NexoMinecraft.id(key.location()))).toList();
-    }
-
     public static SoundBase register(NexoMinecraft nexo, SoundBase sound) {
         ResourceLocation id = NexoMinecraft.rl(sound.location());
         Holder<SoundEvent> holder = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.SOUND_EVENT, id, MinecraftFeature.SOUND.craft(nexo, sound));

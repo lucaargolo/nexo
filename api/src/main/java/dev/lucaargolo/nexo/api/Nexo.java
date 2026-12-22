@@ -30,8 +30,11 @@ import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
 import java.nio.file.Path;
+import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
+import java.util.function.Consumer;
 import java.util.function.Predicate;
 
 public interface Nexo {
@@ -49,6 +52,37 @@ public interface Nexo {
     boolean validate(@NotNull Feature.Identity identity);
 
     @Nullable <T extends Feature<T, U>, U extends Unit<T>> T getFeature(@NotNull Feature.Type<T, U> type, @NotNull Location location);
+
+    @NotNull <T extends Feature<T, U>, U extends Unit<T>> Collection<@NotNull T> getFeatures(@NotNull Feature.Type<T, U> type);
+
+    @NotNull <T extends Feature<T, U>, U extends Unit<T>> Collection<@NotNull T> getFeatures(@NotNull Feature.Type<T, U> type, Feature.@NotNull Tag tag);
+
+    @NotNull Set<Feature.@NotNull Tag> getTags(@NotNull Feature<?, ?> feature);
+
+    boolean isTagged(@NotNull Feature<?, ?> feature, Feature.@NotNull Tag tag);
+
+    @NotNull <T extends Feature<T, U>, U extends Unit<T>> Set<Feature.@NotNull Tag> getTags(@NotNull Feature.Type<T, U> type);
+
+    <T extends Feature<T, U>, U extends Unit<T>> void tag(@NotNull Feature.Type<T, U> type, Feature.@NotNull Tag tag, @NotNull Consumer<Feature.Tag.@NotNull Builder<T>> builder);
+
+    default <T extends Feature<T, U>, U extends Unit<T>> void tag(@NotNull T feature, Feature.@NotNull Tag... tags) {
+        Objects.requireNonNull(feature, "feature");
+        Objects.requireNonNull(tags, "tags");
+        for (Feature.Tag tag : tags) {
+            tag(feature.type(), tag, b -> b.add(feature));
+        }
+    }
+
+    default <T extends Feature<T, U>, U extends Unit<T>> void tag(@NotNull Feature.Type<T, U> type, Feature.@NotNull Tag parent, Feature.@NotNull Tag... children) {
+        Objects.requireNonNull(type, "type");
+        Objects.requireNonNull(parent, "parent");
+        Objects.requireNonNull(children, "children");
+        tag(type, parent, b -> {
+            for (Feature.Tag child : children) {
+                b.addTag(child);
+            }
+        });
+    }
 
     @NotNull <T extends Feature<T, U>, U extends Unit<T>, F extends T> F registerFeature(@NotNull F feature, @NotNull Location location);
 

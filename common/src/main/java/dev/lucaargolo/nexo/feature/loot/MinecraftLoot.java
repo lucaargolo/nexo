@@ -124,7 +124,7 @@ public final class MinecraftLoot extends LootBase {
     }
 
     @Override
-    public @NotNull List<@NotNull Tag> tags() {
+    public @NotNull List<@NotNull Tag> initialTags() {
         LootContextParamSet set = this.resolveParamSet();
         if (set != null) {
             ResourceLocation id = LootContextParamSets.CODEC.encodeStart(JsonOps.INSTANCE, set)

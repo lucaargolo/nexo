@@ -103,6 +103,7 @@ import java.nio.file.Path;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Consumer;
 import java.util.function.Predicate;
 
 public abstract class NexoMinecraft implements Nexo {
@@ -122,6 +123,7 @@ public abstract class NexoMinecraft implements Nexo {
     protected @Nullable MinecraftRenderingHandler renderingHandler;
     protected final MinecraftLanguageHandler languageHandler;
     protected final MinecraftAudioHandler audioHandler;
+    protected final MinecraftTagHandler tagHandler;
     protected final MinecraftTestHandler testHandler;
 
     private final Map<Class<?>, Map<Event.Priority, CopyOnWriteArrayList<Predicate<?>>>> listeners = new ConcurrentHashMap<>();
@@ -132,6 +134,7 @@ public abstract class NexoMinecraft implements Nexo {
         this.commandHandler = Utils.loadPlatformClass(this, MinecraftCommandHandler.class, this);
         this.languageHandler = new MinecraftLanguageHandler(this);
         this.audioHandler = new MinecraftAudioHandler(this);
+        this.tagHandler = new MinecraftTagHandler(this);
         this.testHandler = Utils.loadPlatformClass(this, MinecraftTestHandler.class, this);
     }
 
@@ -187,6 +190,10 @@ public abstract class NexoMinecraft implements Nexo {
 
     public MinecraftAudioHandler getAudioHandler() {
         return audioHandler;
+    }
+
+    public MinecraftTagHandler getTagHandler() {
+        return tagHandler;
     }
 
     public MinecraftTestHandler getTestHandler() {
@@ -314,12 +321,47 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     @Override
+    public @NotNull <T extends Feature<T, U>, U extends Unit<T>> Collection<@NotNull T> getFeatures(@NotNull Feature.Type<T, U> type) {
+        return MinecraftFeature.of(type).values();
+    }
+
+    @Override
+    public @NotNull <T extends Feature<T, U>, U extends Unit<T>> Collection<@NotNull T> getFeatures(@NotNull Feature.Type<T, U> type, Feature.@NotNull Tag tag) {
+        return this.tagHandler.getFeatures(type, tag);
+    }
+
+    @Override
+    public @NotNull Set<Feature.@NotNull Tag> getTags(@NotNull Feature<?, ?> feature) {
+        return this.tagHandler.getTags(feature);
+    }
+
+    @Override
+    public boolean isTagged(@NotNull Feature<?, ?> feature, Feature.@NotNull Tag tag) {
+        return this.tagHandler.isTagged(feature, tag);
+    }
+
+    @Override
+    public @NotNull <T extends Feature<T, U>, U extends Unit<T>> Set<Feature.@NotNull Tag> getTags(@NotNull Feature.Type<T, U> type) {
+        return this.tagHandler.getTags(type);
+    }
+
+    @Override
+    public <T extends Feature<T, U>, U extends Unit<T>> void tag(
+            @NotNull Feature.Type<T, U> type,
+            Feature.@NotNull Tag tag,
+            @NotNull Consumer<Feature.Tag.@NotNull Builder<T>> builder
+    ) {
+        this.tagHandler.tag(type, tag, builder);
+    }
+
+    @Override
     public @NotNull <T extends Feature<T, U>, U extends Unit<T>, F extends T> F registerFeature(@NotNull F feature, @NotNull Location location) {
         for (Feature.Type<?, ?> type : Feature.Type.values()) {
             MinecraftFeature.Type<?, ?> t = MinecraftFeature.of(type);
             if (t.isInstance(feature)) {
                 t.identify(this, feature, location, false);
                 Feature<?, ?> registered = t.register(this, feature);
+                this.tagHandler.recordInitialTags(registered);
                 if (t.registryType() == MinecraftFeature.RegistryType.DIRECT) {
                     this.registryHandler.emitFeatureRegistered(registered);
                 }

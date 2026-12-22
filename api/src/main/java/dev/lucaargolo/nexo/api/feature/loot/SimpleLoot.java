@@ -56,7 +56,7 @@ public class SimpleLoot extends LootBase {
     }
 
     @Override
-    public @NotNull List<@NotNull Tag> tags() {
+    public @NotNull List<@NotNull Tag> initialTags() {
         return this.tags;
     }
 
