@@ -11,6 +11,7 @@ import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.packet.Packet;
+import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.feature.test.TestBase;
 import dev.lucaargolo.nexo.api.feature.world.BiomeBase;
@@ -23,6 +24,7 @@ import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.item.MinecraftItem;
 import dev.lucaargolo.nexo.feature.item.MinecraftItemCategory;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacket;
+import dev.lucaargolo.nexo.feature.recipe.MinecraftRecipe;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
 import dev.lucaargolo.nexo.feature.world.MinecraftBiome;
 import dev.lucaargolo.nexo.feature.world.MinecraftWorld;
@@ -180,6 +182,14 @@ public final class MinecraftFeature {
                     MinecraftScreen.MenuCrafter.class, CraftStrategy.extensible(Nexo.type(MinecraftScreen.MenuCrafter.class), MinecraftScreen.ExtendedMenu.class, Nexo.<MinecraftScreen.MenuParameters<?>>type(MinecraftScreen.MenuParameters.class), MinecraftScreen::craftMenu))
     );
 
+    public static final Type<RecipeBase, RecipeBase> RECIPE = MinecraftFeature.direct(
+            RecipeBase.class,
+            Feature.Type.RECIPE,
+            Identity::new,
+            MinecraftRecipe::register,
+            Map.of()
+    );
+
     private MinecraftFeature() {
     }
 
@@ -230,6 +240,7 @@ public final class MinecraftFeature {
         if (WORLD.type.equals(type)) return clazz.cast(WORLD);
         if (BIOME.type.equals(type)) return clazz.cast(BIOME);
         if (SCREEN.type.equals(type)) return clazz.cast(SCREEN);
+        if (RECIPE.type.equals(type)) return clazz.cast(RECIPE);
         if (TEST.type.equals(type)) return clazz.cast(TEST);
         throw new UnsupportedOperationException("Unsupported feature type: " + type);
     }

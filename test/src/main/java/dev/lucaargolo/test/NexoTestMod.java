@@ -8,6 +8,7 @@ import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.test.test.GltfModelTest;
 import dev.lucaargolo.test.test.MinecraftModelTest;
 import dev.lucaargolo.test.test.ObjModelTest;
+import dev.lucaargolo.test.test.RecipeTest;
 import org.jetbrains.annotations.NotNull;
 
 public class NexoTestMod {
@@ -23,6 +24,7 @@ public class NexoTestMod {
         MinecraftModelTest.register(nexo, category);
         ObjModelTest.register(nexo, category);
         GltfModelTest.register(nexo, category);
+        RecipeTest.register(nexo, category);
     }
 
     public static @NotNull Location id(@NotNull String path) {

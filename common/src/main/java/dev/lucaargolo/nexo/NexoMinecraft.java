@@ -6,6 +6,7 @@ import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.event.Event;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Ticker;
+import dev.lucaargolo.nexo.api.feature.VaultProvider;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.command.CommandBase;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
@@ -16,6 +17,7 @@ import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.packet.Packet;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
+import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
 import dev.lucaargolo.nexo.api.language.Language;
@@ -27,6 +29,7 @@ import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemCategoryUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
+import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -35,6 +38,7 @@ import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacketPayload;
+import dev.lucaargolo.nexo.feature.recipe.MinecraftRecipe;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
 
 import dev.lucaargolo.nexo.language.MinecraftLanguageHandler;
@@ -48,6 +52,7 @@ import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
 import dev.lucaargolo.nexo.unit.fluid.MinecraftFluidUnit;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemCategoryUnit;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
+import dev.lucaargolo.nexo.unit.recipe.MinecraftRecipeUnit;
 import dev.lucaargolo.nexo.unit.screen.MinecraftScreenUnit;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import dev.lucaargolo.nexo.util.Utils;
@@ -131,6 +136,7 @@ public abstract class NexoMinecraft implements Nexo {
         this.registryHandler.run(() -> {
             try {
                 this.registerFeature(TextData.TEXT, Location.of(MOD_ID, "text"));
+                MinecraftRecipe.init(this);
                 this.discoveryHandler.initializeMods();
                 this.discoveryHandler.getMods().forEach(this.languageHandler::load);
             } finally {
@@ -393,6 +399,17 @@ public abstract class NexoMinecraft implements Nexo {
         }
         MinecraftScreen.ScreenCrafter<D> crafter = this.getSide().isClient() ? Nexo.<MinecraftScreen.ScreenCrafter<D>>type(MinecraftScreen.ScreenCrafter.class).cast(MinecraftScreen.crafter(screen)) : null;
         return Utils.<MinecraftScreenUnit<D>>loadPlatformClass(this, MinecraftScreenUnit.class, this, screen, screen.role(), crafter);
+    }
+
+    @Override
+    public @NotNull RecipeUnit unit(@NotNull RecipeBase recipe) {
+        return new MinecraftRecipeUnit(this, recipe, recipe.role(), null, null);
+    }
+
+    @Override
+    public @NotNull RecipeUnit unit(@NotNull RecipeBase recipe, @NotNull VaultProvider vaults) {
+        Objects.requireNonNull(vaults, "vaults");
+        return new MinecraftRecipeUnit(this, recipe, recipe.role(), null, vaults);
     }
 
     public @NotNull BlockUnit stateToUnit(@NotNull BlockState state) {

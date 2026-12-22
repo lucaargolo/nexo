@@ -25,7 +25,11 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3i;
 
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 
 public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftUnit<BlockState> {
 
@@ -58,6 +62,17 @@ public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftU
 
     @Override
     public @NotNull <U extends Unit<?>> Set<String> vaults(@NotNull Class<U> type) {
+        Map<String, Function<BlockUnit, Vault.Slotted<U>>> featureVaults = this.feature.vaults(type);
+        if (!featureVaults.isEmpty()) {
+            Set<String> keys = new LinkedHashSet<>(featureVaults.keySet());
+            if (type == ItemUnit.class && this.container() != null) {
+                keys.add("inventory");
+            }
+            if (type == FluidUnit.class && MinecraftCauldronFluidVault.create(this.nexo, type, this.level, this.position) != null) {
+                keys.add("fluid");
+            }
+            return Collections.unmodifiableSet(keys);
+        }
         if(type == ItemUnit.class) {
             if (this.container() != null) {
                 return Set.of("inventory");
@@ -71,6 +86,10 @@ public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftU
 
     @Override
     public @Nullable <U extends Unit<?>> Vault<U> vault(@NotNull Class<U> type, @NotNull String key) {
+        Function<BlockUnit, Vault.Slotted<U>> factory = this.feature.vaults(type).get(key);
+        if (factory != null) {
+            return factory.apply(this);
+        }
         if(type == ItemUnit.class) {
             if (key.equals("inventory")) {
                 return MinecraftContainerVault.create(this.nexo, type, this.container());

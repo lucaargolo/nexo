@@ -33,4 +33,19 @@ public abstract class Unit<F extends Feature<?, ?>> {
         return role;
     }
 
+    public <C extends Role> boolean has(@NotNull Class<C> type) {
+        return type.isInstance(role());
+    }
+
+    public @NotNull <C extends Role> C get(@NotNull Class<C> type) {
+        Role role = role();
+        if (type.isInstance(role)) {
+            return type.cast(role);
+        }
+        if (role == null) {
+            throw new IllegalArgumentException("Unit for feature " + feature.location() + " has no role configured");
+        }
+        throw new IllegalArgumentException("Unit for feature " + feature.location() + " does not have role type " + type.getName() + ", found " + role.getClass().getName());
+    }
+
 }

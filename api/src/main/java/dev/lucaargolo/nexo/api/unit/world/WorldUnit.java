@@ -2,15 +2,23 @@ package dev.lucaargolo.nexo.api.unit.world;
 
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.DataProvider;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.SideProvider;
+import dev.lucaargolo.nexo.api.feature.VaultProvider;
+import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
+import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3i;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.Optional;
 
 public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider, DataProvider<WorldUnit> {
 
@@ -25,5 +33,19 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
     public abstract @Nullable FluidUnit getFluid(@NotNull Vector3i pos);
 
     public abstract boolean setFluid(@NotNull Vector3i pos, @NotNull FluidUnit fluid);
+
+    public abstract @NotNull Collection<@NotNull RecipeBase> recipes();
+
+    public abstract @NotNull Collection<@NotNull RecipeBase> recipes(@NotNull Feature.Tag tag);
+
+    public abstract @NotNull Collection<@NotNull RecipeBase> recipes(@NotNull Class<? extends Role> role);
+
+    public abstract @NotNull Optional<@NotNull RecipeUnit> findRecipe(@NotNull Feature.Tag tag, @NotNull VaultProvider vaults);
+
+    public abstract @NotNull List<@NotNull RecipeUnit> findRecipes(@NotNull Feature.Tag tag, @NotNull VaultProvider vaults);
+
+    public abstract @NotNull Optional<@NotNull RecipeUnit> findRecipe(@NotNull Class<? extends Role> role, @NotNull VaultProvider vaults);
+
+    public abstract @NotNull List<@NotNull RecipeUnit> findRecipes(@NotNull Class<? extends Role> role, @NotNull VaultProvider vaults);
 
 }

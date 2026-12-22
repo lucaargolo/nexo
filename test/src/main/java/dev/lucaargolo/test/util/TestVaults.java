@@ -1,0 +1,270 @@
+package dev.lucaargolo.test.util;
+
+import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.feature.DataProvider;
+import dev.lucaargolo.nexo.api.feature.Vault;
+import dev.lucaargolo.nexo.api.feature.VaultProvider;
+import dev.lucaargolo.nexo.api.feature.data.DataBase;
+import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
+import dev.lucaargolo.nexo.api.feature.item.ItemBase;
+import dev.lucaargolo.nexo.api.unit.Unit;
+import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
+import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
+import dev.lucaargolo.nexo.api.util.Location;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+
+public final class TestVaults {
+
+    private TestVaults() {
+    }
+
+    public static @NotNull ItemUnit emptyItem(@NotNull Nexo nexo) {
+        ItemBase air = Objects.requireNonNull(nexo.getFeature(dev.lucaargolo.nexo.api.feature.Feature.Type.ITEM, Location.of("minecraft", "air")), "Missing air item");
+        return nexo.unit(air, 0);
+    }
+
+    public static @NotNull FluidUnit emptyFluid(@NotNull Nexo nexo) {
+        FluidBase empty = Objects.requireNonNull(nexo.getFeature(dev.lucaargolo.nexo.api.feature.Feature.Type.FLUID, Location.of("minecraft", "empty")), "Missing empty fluid");
+        return nexo.unit(empty);
+    }
+
+    public static final class DataItemGridVault implements Vault.Grid<ItemUnit> {
+
+        private final @NotNull DataProvider<?> provider;
+        private final @NotNull DataBase<List<ItemUnit>> data;
+        private final @NotNull ItemUnit empty;
+        private final int width;
+        private final int height;
+        private final boolean allowInsert;
+        private final boolean allowExtract;
+
+        public DataItemGridVault(@NotNull Nexo nexo, @NotNull DataProvider<?> provider, @NotNull DataBase<List<ItemUnit>> data, int width, int height) {
+            this(nexo, provider, data, width, height, true, true);
+        }
+
+        public DataItemGridVault(@NotNull Nexo nexo, @NotNull DataProvider<?> provider, @NotNull DataBase<List<ItemUnit>> data, int width, int height, boolean allowInsert, boolean allowExtract) {
+            this.provider = provider;
+            this.data = data;
+            this.empty = emptyItem(nexo);
+            this.width = width;
+            this.height = height;
+            this.allowInsert = allowInsert;
+            this.allowExtract = allowExtract;
+        }
+
+        private @NotNull List<ItemUnit> backingList() {
+            List<ItemUnit> stored = this.provider.getData(this.data);
+            int size = this.slots();
+            List<ItemUnit> list = new ArrayList<>(size);
+            if (stored != null) {
+                for (int i = 0; i < Math.min(size, stored.size()); i++) {
+                    ItemUnit item = stored.get(i);
+                    list.add(item != null ? item : this.empty);
+                }
+            }
+            while (list.size() < size) {
+                list.add(this.empty);
+            }
+            return list;
+        }
+
+        @Override
+        public int width() {
+            return this.width;
+        }
+
+        @Override
+        public int height() {
+            return this.height;
+        }
+
+        @Override
+        public @NotNull ItemUnit empty() {
+            return this.empty;
+        }
+
+        @Override
+        public boolean canInsert() {
+            return this.allowInsert;
+        }
+
+        @Override
+        public boolean canExtract() {
+            return this.allowExtract;
+        }
+
+        @Override
+        public int maxStackAmount() {
+            return 64;
+        }
+
+        @Override
+        public @NotNull ItemUnit get(int slot) {
+            Objects.checkIndex(slot, this.slots());
+            return this.backingList().get(slot);
+        }
+
+        @Override
+        public @NotNull ItemUnit set(int slot, @NotNull ItemUnit value) {
+            Objects.checkIndex(slot, this.slots());
+            List<ItemUnit> list = this.backingList();
+            ItemUnit previous = list.set(slot, value);
+            this.provider.setData(this.data, list);
+            return previous;
+        }
+
+    }
+
+    public static final class MemoryItemGridVault implements Vault.Grid<ItemUnit> {
+
+        private final @NotNull ItemUnit empty;
+        private final @NotNull ItemUnit[] slots;
+        private final int width;
+        private final int height;
+        private final boolean allowInsert;
+        private final boolean allowExtract;
+        private final int maxStack;
+
+        public MemoryItemGridVault(@NotNull Nexo nexo, int width, int height) {
+            this(nexo, width, height, true, true, 64);
+        }
+
+        public MemoryItemGridVault(@NotNull Nexo nexo, int width, int height, boolean allowInsert, boolean allowExtract, int maxStack) {
+            this.empty = emptyItem(nexo);
+            this.width = width;
+            this.height = height;
+            this.allowInsert = allowInsert;
+            this.allowExtract = allowExtract;
+            this.maxStack = maxStack;
+            this.slots = new ItemUnit[width * height];
+            for (int i = 0; i < this.slots.length; i++) {
+                this.slots[i] = this.empty;
+            }
+        }
+
+        @Override
+        public int width() {
+            return this.width;
+        }
+
+        @Override
+        public int height() {
+            return this.height;
+        }
+
+        @Override
+        public @NotNull ItemUnit empty() {
+            return this.empty;
+        }
+
+        @Override
+        public boolean canInsert() {
+            return this.allowInsert;
+        }
+
+        @Override
+        public boolean canExtract() {
+            return this.allowExtract;
+        }
+
+        @Override
+        public int maxStackAmount() {
+            return this.maxStack;
+        }
+
+        @Override
+        public @NotNull ItemUnit get(int slot) {
+            Objects.checkIndex(slot, this.slots.length);
+            return this.slots[slot];
+        }
+
+        @Override
+        public @NotNull ItemUnit set(int slot, @NotNull ItemUnit value) {
+            Objects.checkIndex(slot, this.slots.length);
+            ItemUnit previous = this.slots[slot];
+            this.slots[slot] = value;
+            return previous;
+        }
+
+    }
+
+    public static final class MemoryFluidVault implements Vault.Slotted<FluidUnit> {
+
+        private final @NotNull FluidUnit empty;
+        private final @NotNull FluidUnit[] slots;
+        private final int capacity;
+
+        public MemoryFluidVault(@NotNull Nexo nexo, int slotCount, int capacity) {
+            this.empty = emptyFluid(nexo);
+            this.capacity = capacity;
+            this.slots = new FluidUnit[slotCount];
+            for (int i = 0; i < slotCount; i++) {
+                this.slots[i] = this.empty;
+            }
+        }
+
+        @Override
+        public @NotNull FluidUnit empty() {
+            return this.empty;
+        }
+
+        @Override
+        public int maxStackAmount() {
+            return this.capacity;
+        }
+
+        @Override
+        public int slots() {
+            return this.slots.length;
+        }
+
+        @Override
+        public @NotNull FluidUnit get(int slot) {
+            Objects.checkIndex(slot, this.slots.length);
+            return this.slots[slot];
+        }
+
+        @Override
+        public @NotNull FluidUnit set(int slot, @NotNull FluidUnit value) {
+            Objects.checkIndex(slot, this.slots.length);
+            FluidUnit previous = this.slots[slot];
+            this.slots[slot] = value;
+            return previous;
+        }
+
+    }
+
+    public static final class MapVaultProvider implements VaultProvider {
+
+        private final @NotNull Map<@NotNull Class<?>, @NotNull Map<@NotNull String, Vault<?>>> map = new LinkedHashMap<>();
+
+        public <U extends Unit<?>> @NotNull MapVaultProvider put(@NotNull Class<U> type, @NotNull String key, @NotNull Vault<U> vault) {
+            this.map.computeIfAbsent(type, ignored -> new LinkedHashMap<>()).put(key, vault);
+            return this;
+        }
+
+        @Override
+        public @NotNull <U extends Unit<?>> Set<String> vaults(@NotNull Class<U> type) {
+            Map<String, Vault<?>> typed = this.map.get(type);
+            return typed != null ? Collections.unmodifiableSet(typed.keySet()) : Set.of();
+        }
+
+        @Override
+        @SuppressWarnings("unchecked")
+        public @Nullable <U extends Unit<?>> Vault<U> vault(@NotNull Class<U> type, @NotNull String key) {
+            Map<String, Vault<?>> typed = this.map.get(type);
+            return typed != null ? (Vault<U>) typed.get(key) : null;
+        }
+
+    }
+
+}

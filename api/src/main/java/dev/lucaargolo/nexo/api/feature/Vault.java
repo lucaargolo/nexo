@@ -286,6 +286,69 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
         }
     }
 
+    interface Grid<U extends Unit<?>> extends Slotted<U> {
+
+        int width();
+
+        int height();
+
+        @Override
+        default int slots() {
+            return this.width() * this.height();
+        }
+
+        default int index(int x, int y) {
+            Objects.checkIndex(x, this.width());
+            Objects.checkIndex(y, this.height());
+            return y * this.width() + x;
+        }
+
+        default @NotNull U get(int x, int y) {
+            return this.get(this.index(x, y));
+        }
+
+        default @NotNull U set(int x, int y, @NotNull U value) {
+            return this.set(this.index(x, y), value);
+        }
+
+        default @NotNull Vault.Slot<U> slot(int x, int y) {
+            return this.slot(this.index(x, y));
+        }
+
+        default boolean canInsert(int x, int y) {
+            return this.canInsert(this.index(x, y));
+        }
+
+        default boolean canInsert(int x, int y, @NotNull U resource) {
+            return this.canInsert(this.index(x, y), resource);
+        }
+
+        default boolean canExtract(int x, int y) {
+            return this.canExtract(this.index(x, y));
+        }
+
+        default int insert(int x, int y, @NotNull U value, int max, boolean simulate) {
+            return this.insert(this.index(x, y), value, max, simulate);
+        }
+
+        default int extract(int x, int y, @NotNull U value, int max, boolean simulate) {
+            return this.extract(this.index(x, y), value, max, simulate);
+        }
+
+        default @NotNull U remove(int x, int y, int amount) {
+            return this.remove(this.index(x, y), amount);
+        }
+
+        default @NotNull U clear(int x, int y) {
+            return this.clear(this.index(x, y));
+        }
+
+        default boolean isEmpty(int x, int y) {
+            return this.isEmpty(this.index(x, y));
+        }
+
+    }
+
     record Slot<U extends Unit<?>>(@NotNull Vault.Slotted<U> vault, int slot) implements Vault.Slotted<U> {
 
         public Slot {

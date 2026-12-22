@@ -426,6 +426,7 @@ public class MinecraftTestUnit extends TestUnit {
     private void clientSetBackgroundColor(float r, float g, float b) {
         onClientThread(() -> {
             MinecraftTestHandler.setBackgroundColor(r, g, b);
+            Minecraft.getInstance().getToasts().clear();
             return null;
         });
     }

@@ -90,21 +90,19 @@ public class FabricMinecraftBlockUnit extends MinecraftBlockUnit{
 
     @Override
     public @NotNull <U extends Unit<?>> Set<String> vaults(@NotNull Class<U> type) {
+        Set<String> base = super.vaults(type);
+        if (!base.isEmpty()) {
+            return base;
+        }
         if(type == ItemUnit.class) {
             if (this.itemStorage() != null) {
-                return ImmutableSet.<String>builder()
-                        .addAll(super.vaults(type))
-                        .add("inventory")
-                        .build();
+                return Set.of("inventory");
             }
         }
         if (type == FluidUnit.class && this.fluidStorage() != null) {
-            return ImmutableSet.<String>builder()
-                    .addAll(super.vaults(type))
-                    .add("fluid")
-                    .build();
+            return Set.of("fluid");
         }
-        return super.vaults(type);
+        return base;
     }
 
     @Override

@@ -56,6 +56,7 @@ import java.io.BufferedWriter;
 import java.io.FileDescriptor;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.io.PrintStream;
@@ -104,6 +105,7 @@ public abstract class MinecraftTestHandler {
     private static final String IPC_PREFIX = "@@NEXO_TEST_IPC@@";
     private static final Gson GSON = new Gson();
     private static final PrintStream RAW_STDOUT = new PrintStream(new FileOutputStream(FileDescriptor.out), true, StandardCharsets.UTF_8);
+    private static final InputStream RAW_STDIN = System.in;
     private static final Object STDOUT_LOCK = new Object();
     private static final BlockPos SPAWN_POS = new BlockPos(0, 64, 0);
     private static final long FIXED_TIME = 6000L;
@@ -320,8 +322,9 @@ public abstract class MinecraftTestHandler {
         if (!stdinStarted.compareAndSet(false, true)) {
             return;
         }
+        System.setIn(InputStream.nullInputStream());
         Thread thread = new Thread(() -> {
-            try (BufferedReader reader = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8))) {
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(RAW_STDIN, StandardCharsets.UTF_8))) {
                 String line;
                 while ((line = reader.readLine()) != null) {
                     if (!line.isBlank()) {

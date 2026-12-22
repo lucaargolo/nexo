@@ -2,11 +2,13 @@ package dev.lucaargolo.nexo.api;
 
 import dev.lucaargolo.nexo.api.event.Event;
 import dev.lucaargolo.nexo.api.feature.Feature;
+import dev.lucaargolo.nexo.api.feature.VaultProvider;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.packet.Packet;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
+import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.language.Language;
 import dev.lucaargolo.nexo.api.resource.Resource;
@@ -14,6 +16,7 @@ import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
+import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
@@ -70,6 +73,10 @@ public interface Nexo {
     @NotNull ItemUnit unit(@NotNull ItemBase item, int amount);
 
     @NotNull <D> ScreenUnit<D> unit(@NotNull ScreenBase<D> screen);
+
+    @NotNull RecipeUnit unit(@NotNull RecipeBase recipe);
+
+    @NotNull RecipeUnit unit(@NotNull RecipeBase recipe, @NotNull VaultProvider vaults);
 
     @SuppressWarnings("unchecked")
     static <T> @NotNull Class<T> type(@NotNull Class<?> type) {
