@@ -9,6 +9,7 @@ import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3f;
 
 import java.util.List;
 import java.util.Map;
@@ -84,6 +85,11 @@ public class BlockItem extends ItemBase {
         @Override
         public boolean shaded() {
             return delegate.shaded();
+        }
+
+        @Override
+        public @Nullable Vector3f light(@NotNull Location location) {
+            return delegate.light(location);
         }
 
         protected static @Nullable BlockUnit block(@NotNull ItemUnit unit) {

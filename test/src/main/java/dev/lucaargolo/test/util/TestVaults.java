@@ -7,9 +7,14 @@ import dev.lucaargolo.nexo.api.feature.VaultProvider;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
+import dev.lucaargolo.nexo.api.role.recipe.ShapedCraftingRole;
+import dev.lucaargolo.nexo.api.role.recipe.ShapelessCraftingRole;
 import dev.lucaargolo.nexo.api.unit.Unit;
+import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
+import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
+import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -20,6 +25,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 
 public final class TestVaults {
@@ -239,6 +245,142 @@ public final class TestVaults {
             FluidUnit previous = this.slots[slot];
             this.slots[slot] = value;
             return previous;
+        }
+
+    }
+
+    public static final class CraftingResultVault implements Vault.Slotted<ItemUnit> {
+
+        private final @NotNull Nexo nexo;
+        private final @NotNull BlockUnit block;
+        private final Vault.@NotNull Grid<ItemUnit> grid;
+        private final @NotNull ItemUnit empty;
+
+        public CraftingResultVault(@NotNull Nexo nexo, @NotNull BlockUnit block, Vault.@NotNull Grid<ItemUnit> grid) {
+            this.nexo = nexo;
+            this.block = block;
+            this.grid = grid;
+            this.empty = emptyItem(nexo);
+        }
+
+        private static @NotNull Optional<RecipeUnit> findMatch(@NotNull WorldUnit world, @NotNull VaultProvider provider) {
+            Optional<RecipeUnit> shaped = world.findRecipe(ShapedCraftingRole.class, provider);
+            return shaped.isPresent() ? shaped : world.findRecipe(ShapelessCraftingRole.class, provider);
+        }
+
+        @Override
+        public int slots() {
+            return 1;
+        }
+
+        @Override
+        public @NotNull ItemUnit empty() {
+            return this.empty;
+        }
+
+        @Override
+        public int maxStackAmount() {
+            return 64;
+        }
+
+        @Override
+        public boolean canInsert() {
+            return false;
+        }
+
+        @Override
+        public boolean canInsert(int slot, @NotNull ItemUnit resource) {
+            return false;
+        }
+
+        @Override
+        public boolean canExtract() {
+            return !this.isEmpty(0);
+        }
+
+        @Override
+        public boolean canExtract(int slot) {
+            Objects.checkIndex(slot, 1);
+            return !this.isEmpty(0);
+        }
+
+        @Override
+        public @NotNull ItemUnit get(int slot) {
+            Objects.checkIndex(slot, 1);
+            WorldUnit world = this.block.world();
+            if (world == null) {
+                return this.empty;
+            }
+            MemoryItemGridVault gridCopy = new MemoryItemGridVault(this.nexo, this.grid.width(), this.grid.height());
+            for (int i = 0; i < this.grid.slots(); i++) {
+                if (!this.grid.isEmpty(i)) {
+                    gridCopy.set(i, this.grid.get(i).copy());
+                }
+            }
+            MemoryItemGridVault previewOut = new MemoryItemGridVault(this.nexo, 1, 1);
+            MapVaultProvider provider = new MapVaultProvider()
+                    .put(ItemUnit.class, "grid", gridCopy)
+                    .put(ItemUnit.class, "output", previewOut);
+            Optional<RecipeUnit> match = findMatch(world, provider);
+            if (match.isPresent() && match.get().craft(false)) {
+                return previewOut.get(0);
+            }
+            return this.empty;
+        }
+
+        @Override
+        public @NotNull ItemUnit set(int slot, @NotNull ItemUnit value) {
+            Objects.checkIndex(slot, 1);
+            return this.empty;
+        }
+
+        @Override
+        public @NotNull ItemUnit clear(int slot) {
+            Objects.checkIndex(slot, 1);
+            return this.empty;
+        }
+
+        @Override
+        public @NotNull ItemUnit remove(int slot) {
+            return this.remove(slot, Integer.MAX_VALUE);
+        }
+
+        @Override
+        public @NotNull ItemUnit remove(int slot, int amount) {
+            Objects.checkIndex(slot, 1);
+            if (amount <= 0) {
+                return this.empty;
+            }
+            WorldUnit world = this.block.world();
+            if (world == null) {
+                return this.empty;
+            }
+            MemoryItemGridVault craftOut = new MemoryItemGridVault(this.nexo, 1, 1);
+            MapVaultProvider provider = new MapVaultProvider()
+                    .put(ItemUnit.class, "grid", this.grid)
+                    .put(ItemUnit.class, "output", craftOut);
+            Optional<RecipeUnit> match = findMatch(world, provider);
+            if (match.isPresent() && match.get().craft(false)) {
+                return craftOut.get(0);
+            }
+            return this.empty;
+        }
+
+        @Override
+        public int extract(int slot, @NotNull ItemUnit value, int max, boolean simulate) {
+            Objects.checkIndex(slot, 1);
+            if (max <= 0 || Objects.equals(value, this.empty)) {
+                return 0;
+            }
+            ItemUnit preview = this.get(0);
+            if (Objects.equals(preview, this.empty) || !Objects.equals(preview, value)) {
+                return 0;
+            }
+            if (simulate) {
+                return Math.min(max, preview.amount());
+            }
+            ItemUnit crafted = this.remove(0, max);
+            return Objects.equals(crafted, this.empty) ? 0 : crafted.amount();
         }
 
     }

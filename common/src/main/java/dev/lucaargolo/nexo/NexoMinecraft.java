@@ -249,19 +249,37 @@ public abstract class NexoMinecraft implements Nexo {
             }
         }
 
-        // 3. Try the client resource manager (any namespace, any resource type)
+        // 3. Try the client resource manager, vanilla pack, or classpath assets (any namespace, any resource type)
         if (this.getSide().isClient()) {
+            ResourceLocation rl = NexoMinecraft.rl(location);
             try {
-                ResourceLocation rl = NexoMinecraft.rl(location);
                 Minecraft minecraft = Minecraft.getInstance();
-                var optResource = minecraft.getResourceManager().getResource(rl);
-                if (optResource.isPresent()) {
-                    try (InputStream is = optResource.get().open()) {
-                        return is.readAllBytes();
+                if (minecraft != null) {
+                    var optResource = minecraft.getResourceManager().getResource(rl);
+                    if (optResource.isPresent()) {
+                        try (InputStream is = optResource.get().open()) {
+                            return is.readAllBytes();
+                        }
+                    }
+                    var vanillaPack = minecraft.getVanillaPackResources();
+                    if (vanillaPack != null) {
+                        var supplier = vanillaPack.getResource(net.minecraft.server.packs.PackType.CLIENT_RESOURCES, rl);
+                        if (supplier != null) {
+                            try (InputStream is = supplier.get()) {
+                                return is.readAllBytes();
+                            }
+                        }
                     }
                 }
             } catch (Exception e) {
                 LOGGER.debug("Failed to read resource {} from Minecraft resource manager", location);
+            }
+            try (InputStream is = NexoMinecraft.class.getResourceAsStream("/assets/" + rl.getNamespace() + "/" + rl.getPath())) {
+                if (is != null) {
+                    return is.readAllBytes();
+                }
+            } catch (Exception e) {
+                LOGGER.debug("Failed to read asset {} from classpath", location);
             }
         }
 

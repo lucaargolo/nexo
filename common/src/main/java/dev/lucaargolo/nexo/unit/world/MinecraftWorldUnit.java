@@ -149,6 +149,9 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     public @NotNull Optional<@NotNull RecipeUnit> findRecipe(@NotNull Feature.Tag tag, @NotNull VaultProvider vaults) {
         Objects.requireNonNull(tag, "tag");
         Objects.requireNonNull(vaults, "vaults");
+        if (this.level instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+            return serverLevel.getServer().submit(() -> findRecipe(tag, vaults)).join();
+        }
         for (RecipeBase recipe : this.recipes(tag)) {
             RecipeUnit unit = new MinecraftRecipeUnit(this.nexo, recipe, recipe.role(), this, vaults);
             if (unit.matches()) {
@@ -162,6 +165,9 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     public @NotNull List<@NotNull RecipeUnit> findRecipes(@NotNull Feature.Tag tag, @NotNull VaultProvider vaults) {
         Objects.requireNonNull(tag, "tag");
         Objects.requireNonNull(vaults, "vaults");
+        if (this.level instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+            return serverLevel.getServer().submit(() -> findRecipes(tag, vaults)).join();
+        }
         List<RecipeUnit> matches = new ArrayList<>();
         for (RecipeBase recipe : this.recipes(tag)) {
             RecipeUnit unit = new MinecraftRecipeUnit(this.nexo, recipe, recipe.role(), this, vaults);
@@ -176,6 +182,9 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     public @NotNull Optional<@NotNull RecipeUnit> findRecipe(@NotNull Class<? extends Role> role, @NotNull VaultProvider vaults) {
         Objects.requireNonNull(role, "role");
         Objects.requireNonNull(vaults, "vaults");
+        if (this.level instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+            return serverLevel.getServer().submit(() -> findRecipe(role, vaults)).join();
+        }
         for (RecipeBase recipe : this.recipes(role)) {
             RecipeUnit unit = new MinecraftRecipeUnit(this.nexo, recipe, recipe.role(), this, vaults);
             if (unit.matches()) {
@@ -189,6 +198,9 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     public @NotNull List<@NotNull RecipeUnit> findRecipes(@NotNull Class<? extends Role> role, @NotNull VaultProvider vaults) {
         Objects.requireNonNull(role, "role");
         Objects.requireNonNull(vaults, "vaults");
+        if (this.level instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+            return serverLevel.getServer().submit(() -> findRecipes(role, vaults)).join();
+        }
         List<RecipeUnit> matches = new ArrayList<>();
         for (RecipeBase recipe : this.recipes(role)) {
             RecipeUnit unit = new MinecraftRecipeUnit(this.nexo, recipe, recipe.role(), this, vaults);

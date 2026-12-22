@@ -4,9 +4,11 @@ import com.google.gson.*;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Transform;
+import dev.lucaargolo.nexo.api.render.image.Image;
 import dev.lucaargolo.nexo.api.render.model.Mesh;
 import dev.lucaargolo.nexo.api.render.model.Model;
 import dev.lucaargolo.nexo.api.render.util.FloatBuilder;
+import dev.lucaargolo.nexo.api.render.util.LayerMode;
 import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Orientation;
@@ -16,6 +18,10 @@ import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
@@ -89,7 +95,7 @@ public final class MinecraftModelLoader implements ModelLoader {
             }
         }
         if (meshes.isEmpty() && isBuiltinGenerated(chain)) {
-            meshes = buildGeneratedMeshes(materials);
+            meshes = buildGeneratedMeshes(nexo, materials);
         }
 
         Map<Location, Transform> transforms = new LinkedHashMap<>();
@@ -116,7 +122,19 @@ public final class MinecraftModelLoader implements ModelLoader {
                 break;
             }
         }
-        return new Model(data, meshes, materials, transforms, shade);
+        Map<Location, Vector3f> lights = new LinkedHashMap<>();
+        Vector3f guiLightDirection = isBuiltinGenerated(chain) ? new Vector3f(0.0F, 0.0F, 1.0F) : null;
+        for (JsonObject model : chain) {
+            if (model.has("gui_light")) {
+                String guiLight = model.get("gui_light").getAsString().toLowerCase(Locale.ROOT);
+                guiLightDirection = guiLight.equals("front") ? new Vector3f(0.0F, 0.0F, 1.0F) : null;
+                break;
+            }
+        }
+        if (guiLightDirection != null) {
+            lights.put(Location.of("minecraft", "gui"), guiLightDirection);
+        }
+        return new Model(data, meshes, materials, transforms, shade, lights);
     }
 
     private static boolean isBuiltinGenerated(@NotNull List<JsonObject> chain) {
@@ -131,37 +149,132 @@ public final class MinecraftModelLoader implements ModelLoader {
         return false;
     }
 
-    private static @NotNull List<Mesh> buildGeneratedMeshes(@NotNull Map<String, Material<?>> materials) {
+    private static @NotNull List<Mesh> buildGeneratedMeshes(@NotNull Nexo nexo, @NotNull Map<String, Material<?>> materials) {
         List<Mesh> result = new ArrayList<>();
         Matrix4f identity = new Matrix4f();
-        JsonObject frontFace = new JsonObject();
-        JsonArray frontUv = new JsonArray();
-        frontUv.add(0);
-        frontUv.add(0);
-        frontUv.add(16);
-        frontUv.add(16);
-        frontFace.add("uv", frontUv);
-        JsonObject backFace = new JsonObject();
-        JsonArray backUv = new JsonArray();
-        backUv.add(16);
-        backUv.add(0);
-        backUv.add(0);
-        backUv.add(16);
-        backFace.add("uv", backUv);
+        JsonObject frontFace = uvFace(0, 0, 16, 16);
+        JsonObject backFace = uvFace(16, 0, 0, 16);
         for (int layer = 0; layer < 8; layer++) {
             String key = "layer" + layer;
-            if (!materials.containsKey(key)) {
+            Material<?> material = materials.get(key);
+            if (material == null) {
                 continue;
             }
+            material.withLayerMode(LayerMode.CUTOUT);
             float zOffset = layer * 0.02F;
-            Vector3f from = new Vector3f(0.0F, 0.0F, 7.5F - zOffset);
-            Vector3f to = new Vector3f(16.0F, 16.0F, 8.5F + zOffset);
+            float zMin = 7.5F - zOffset;
+            float zMax = 8.5F + zOffset;
+            Vector3f from = new Vector3f(0.0F, 0.0F, zMin);
+            Vector3f to = new Vector3f(16.0F, 16.0F, zMax);
             FloatBuilder builder = new FloatBuilder();
             appendFace(builder, from, to, Orientation.SOUTH, frontFace, identity);
             appendFace(builder, from, to, Orientation.NORTH, backFace, identity);
+            Location textureLocation = material.location();
+            if (textureLocation != null) {
+                appendExtrudedLayerEdges(nexo, textureLocation, builder, zMin, zMax, identity);
+            }
             result.add(new Mesh(PrimitiveType.QUADS, key, builder.toArray()));
         }
         return List.copyOf(result);
+    }
+
+    private static void appendExtrudedLayerEdges(
+            @NotNull Nexo nexo,
+            @NotNull Location textureLocation,
+            @NotNull FloatBuilder builder,
+            float zMin,
+            float zMax,
+            @NotNull Matrix4f identity
+    ) {
+        Image image = Image.load(nexo, textureLocation);
+        if (image == null) {
+            return;
+        }
+        BufferedImage buffered;
+        try {
+            buffered = ImageIO.read(new ByteArrayInputStream(image.data()));
+        } catch (IOException ignored) {
+            return;
+        }
+        if (buffered == null || buffered.getWidth() <= 0 || buffered.getHeight() <= 0) {
+            return;
+        }
+        int width = buffered.getWidth();
+        int rawHeight = buffered.getHeight();
+        int height = (rawHeight > width && rawHeight % width == 0) ? width : rawHeight;
+        boolean[][] opaque = new boolean[height][width];
+        for (int py = 0; py < height; py++) {
+            for (int px = 0; px < width; px++) {
+                opaque[py][px] = ((buffered.getRGB(px, py) >>> 24) & 0xFF) > 0;
+            }
+        }
+        float sx = 16.0F / width;
+        float sy = 16.0F / height;
+
+        // Horizontal edge spans: UP and DOWN faces
+        for (int py = 0; py < height; py++) {
+            int upStart = -1;
+            int downStart = -1;
+            for (int px = 0; px <= width; px++) {
+                boolean hasUp = px < width && opaque[py][px] && (py == 0 || !opaque[py - 1][px]);
+                if (hasUp && upStart < 0) {
+                    upStart = px;
+                } else if (!hasUp && upStart >= 0) {
+                    Vector3f from = new Vector3f(upStart * sx, (height - 1 - py) * sy, zMin);
+                    Vector3f to = new Vector3f(px * sx, (height - py) * sy, zMax);
+                    appendFace(builder, from, to, Orientation.UP, uvFace(upStart * sx, py * sy, px * sx, (py + 1) * sy), identity);
+                    upStart = -1;
+                }
+
+                boolean hasDown = px < width && opaque[py][px] && (py == height - 1 || !opaque[py + 1][px]);
+                if (hasDown && downStart < 0) {
+                    downStart = px;
+                } else if (!hasDown && downStart >= 0) {
+                    Vector3f from = new Vector3f(downStart * sx, (height - 1 - py) * sy, zMin);
+                    Vector3f to = new Vector3f(px * sx, (height - py) * sy, zMax);
+                    appendFace(builder, from, to, Orientation.DOWN, uvFace(downStart * sx, (py + 1) * sy, px * sx, py * sy), identity);
+                    downStart = -1;
+                }
+            }
+        }
+
+        // Vertical edge spans: WEST and EAST faces
+        for (int px = 0; px < width; px++) {
+            int westStart = -1;
+            int eastStart = -1;
+            for (int py = 0; py <= height; py++) {
+                boolean hasWest = py < height && opaque[py][px] && (px == 0 || !opaque[py][px - 1]);
+                if (hasWest && westStart < 0) {
+                    westStart = py;
+                } else if (!hasWest && westStart >= 0) {
+                    Vector3f from = new Vector3f(px * sx, (height - py) * sy, zMin);
+                    Vector3f to = new Vector3f((px + 1) * sx, (height - westStart) * sy, zMax);
+                    appendFace(builder, from, to, Orientation.WEST, uvFace(px * sx, westStart * sy, (px + 1) * sx, py * sy), identity);
+                    westStart = -1;
+                }
+
+                boolean hasEast = py < height && opaque[py][px] && (px == width - 1 || !opaque[py][px + 1]);
+                if (hasEast && eastStart < 0) {
+                    eastStart = py;
+                } else if (!hasEast && eastStart >= 0) {
+                    Vector3f from = new Vector3f(px * sx, (height - py) * sy, zMin);
+                    Vector3f to = new Vector3f((px + 1) * sx, (height - eastStart) * sy, zMax);
+                    appendFace(builder, from, to, Orientation.EAST, uvFace((px + 1) * sx, eastStart * sy, px * sx, py * sy), identity);
+                    eastStart = -1;
+                }
+            }
+        }
+    }
+
+    private static @NotNull JsonObject uvFace(float u0, float v0, float u1, float v1) {
+        JsonObject face = new JsonObject();
+        JsonArray uv = new JsonArray();
+        uv.add(u0);
+        uv.add(v0);
+        uv.add(u1);
+        uv.add(v1);
+        face.add("uv", uv);
+        return face;
     }
 
     private static @NotNull List<JsonObject> loadParentChain(

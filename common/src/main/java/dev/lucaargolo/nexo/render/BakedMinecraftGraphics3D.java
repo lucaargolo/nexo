@@ -32,6 +32,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
     private static final Location WHITE_TEXTURE = Location.of("nexo", "white");
 
     private final @NotNull Function<Material, TextureAtlasSprite> textureGetter;
+    private final @Nullable Vector3f light;
 
     private final Deque<Matrix4f> matrices = new ArrayDeque<>();
 
@@ -50,12 +51,23 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
     private Matrix4f matrix = new Matrix4f();
     private @Nullable TextureAtlasSprite particle;
 
-    private BakedMinecraftGraphics3D(@NotNull Function<Material, TextureAtlasSprite> textureGetter) {
+    private BakedMinecraftGraphics3D(@NotNull Function<Material, TextureAtlasSprite> textureGetter, @Nullable Vector3f light) {
         this.textureGetter = textureGetter;
+        if (light == null) {
+            this.light = null;
+        } else if (light.lengthSquared() > 1.0E-6F) {
+            this.light = new Vector3f(light).normalize();
+        } else {
+            this.light = new Vector3f();
+        }
     }
 
     public static <U> @NotNull BakedMinecraftGraphics3D bake(@NotNull StaticRenderer<Graphics3D, U> renderer, @NotNull U unit, @NotNull Function<Material, TextureAtlasSprite> textureGetter, @NotNull Matrix4f modelTransform) {
-        BakedMinecraftGraphics3D graphics = new BakedMinecraftGraphics3D(textureGetter);
+        return bake(renderer, unit, textureGetter, modelTransform, null);
+    }
+
+    public static <U> @NotNull BakedMinecraftGraphics3D bake(@NotNull StaticRenderer<Graphics3D, U> renderer, @NotNull U unit, @NotNull Function<Material, TextureAtlasSprite> textureGetter, @NotNull Matrix4f modelTransform, @Nullable Vector3f light) {
+        BakedMinecraftGraphics3D graphics = new BakedMinecraftGraphics3D(textureGetter, light);
         graphics.matrix.translate(0.5F, 0.5F, 0.5F)
                 .mul(modelTransform)
                 .translate(-0.5F, -0.5F, -0.5F);
@@ -444,9 +456,9 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
         Direction direction = Direction.getNearest(normal.x(), normal.y(), normal.z());
         int[] packed = new int[32];
         for (int i = 0; i < face.length; i++) {
-            packVertex(packed, i * 8, face[i], sprite, normal);
+            packVertex(packed, i * 8, face[i], sprite, normal, light);
         }
-        BakedQuad quad = new BakedQuad(packed, -1, direction, sprite, true);
+        BakedQuad quad = new BakedQuad(packed, -1, direction, sprite, light == null);
         quads.add(new Quad(quad, layerMode, isFaceCullable(face, direction) ? direction : null));
     }
 
@@ -484,17 +496,25 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
             int offset,
             @NotNull Vertex vertex,
             @NotNull TextureAtlasSprite sprite,
-            @NotNull Vector3f fallbackNormal
+            @NotNull Vector3f fallbackNormal,
+            @Nullable Vector3f light
     ) {
         target[offset] = Float.floatToRawIntBits(vertex.position().x());
         target[offset + 1] = Float.floatToRawIntBits(vertex.position().y());
         target[offset + 2] = Float.floatToRawIntBits(vertex.position().z());
-        target[offset + 3] = packColor(vertex.color());
+        Vector3f normal = vertex.normal().lengthSquared() > 0.0F ? vertex.normal() : fallbackNormal;
+        float[] color = vertex.color();
+        if (light != null) {
+            float factor = light.lengthSquared() > 1.0E-6F
+                    ? 0.4F + 0.6F * Math.max(0.0F, normal.dot(light))
+                    : 0.4F;
+            color = new float[]{color[0] * factor, color[1] * factor, color[2] * factor, color[3]};
+        }
+        target[offset + 3] = packColor(color);
         target[offset + 4] = Float.floatToRawIntBits(sprite.getU(vertex.u()));
         target[offset + 5] = Float.floatToRawIntBits(sprite.getV(vertex.v()));
         // Lightmap (UV2) is zero here, matching vanilla model quads; the chunk and item pipelines supply per-position light.
         target[offset + 6] = 0;
-        Vector3f normal = vertex.normal().lengthSquared() > 0.0F ? vertex.normal() : fallbackNormal;
         target[offset + 7] = packNormal(normal);
     }
 

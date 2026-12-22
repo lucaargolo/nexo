@@ -53,6 +53,12 @@ public final class ModelRenderer<U> implements StaticRenderer<Graphics3D, U> {
         return compiled().shade();
     }
 
+    @Override
+    public @Nullable Vector3f light(@NotNull Location location) {
+        Vector3f light = compiled().light(location);
+        return light == null ? null : new Vector3f(light);
+    }
+
     private @NotNull CompiledModel compiled() {
         if (compiled == null) {
             Model model = this.resource.model();
@@ -84,7 +90,7 @@ public final class ModelRenderer<U> implements StaticRenderer<Graphics3D, U> {
                     graphics.popState();
                 });
             }
-            compiled = new CompiledModel(calls, model.materials(), model.transforms(), model.shade());
+            compiled = new CompiledModel(calls, model.materials(), model.transforms(), model.shade(), model.lights());
         }
         return compiled;
     }
@@ -102,11 +108,16 @@ public final class ModelRenderer<U> implements StaticRenderer<Graphics3D, U> {
             @NotNull List<@NotNull DrawCall<Graphics3D>> calls,
             @NotNull Map<@NotNull String, @NotNull Material<?>> materials,
             @NotNull Map<@NotNull Location, @NotNull Transform> transforms,
-            boolean shade
+            boolean shade,
+            @NotNull Map<@NotNull Location, @NotNull Vector3f> lights
     ) {
 
         public @Nullable Transform transform(@NotNull Location location) {
             return transforms.get(location);
+        }
+
+        public @Nullable Vector3f light(@NotNull Location location) {
+            return lights.get(location);
         }
     }
 }

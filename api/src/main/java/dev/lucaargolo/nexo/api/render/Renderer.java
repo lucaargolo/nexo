@@ -33,4 +33,8 @@ public interface Renderer<G extends Graphics2D, U> {
         return true;
     }
 
+    default @Nullable Vector3f light(@NotNull Location location) {
+        return null;
+    }
+
 }

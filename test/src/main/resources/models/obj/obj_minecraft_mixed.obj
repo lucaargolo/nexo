@@ -1,5 +1,5 @@
 # Mixed OBJ combining a Minecraft texture, a custom Nexo texture, and an untextured Kd material
-mtllib nexo_test:models/obj/obj_mc.mtl
+mtllib nexo_test:models/obj/obj_minecraft.mtl
 
 # Lower cube: [0.1..0.9, 0.0..0.45, 0.1..0.9]
 v 0.1 0.0 0.1

@@ -20,6 +20,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemDisplayContext;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
@@ -102,9 +103,30 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
 
             @Override
             public BakedModel bake(@NotNull ModelBaker pBaker, @NotNull Function<Material, TextureAtlasSprite> pSpriteGetter, @NotNull ModelState pState) {
-                return new BuiltInModel(getItemTransforms(renderer::transform), ItemOverrides.EMPTY, getParticleSprite(renderer, pSpriteGetter), true);
+                return new NexoBuiltInModel(getItemTransforms(renderer::transform), ItemOverrides.EMPTY, getParticleSprite(renderer, pSpriteGetter), renderer::light);
             }
         };
+    }
+
+    public static final class NexoBuiltInModel extends BuiltInModel {
+
+        private static final @NotNull Location GUI_LOCATION = Location.of("minecraft", "gui");
+
+        private final @NotNull Function<Location, @Nullable Vector3f> light;
+
+        private NexoBuiltInModel(
+                @NotNull ItemTransforms transforms,
+                @NotNull ItemOverrides overrides,
+                @NotNull TextureAtlasSprite particle,
+                @NotNull Function<Location, @Nullable Vector3f> light
+        ) {
+            super(transforms, overrides, particle, light.apply(GUI_LOCATION) == null);
+            this.light = light;
+        }
+
+        public @Nullable Vector3f light(@NotNull Location location) {
+            return light.apply(location);
+        }
     }
 
     public static @NotNull ItemTransforms getItemTransforms(@NotNull Function<Location, Transform> function) {

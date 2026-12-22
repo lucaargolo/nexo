@@ -69,6 +69,7 @@ public class MinecraftInventoryRole {
                 }
                 return null;
             });
+            extender.override("renderLabels", void.class, GuiGraphics.class, int.class, int.class, (screen, superCall, graphics, mouseX, mouseY) -> null);
             extender.override("renderSlot", void.class, GuiGraphics.class, Slot.class, (screen, superCall, graphics, slot) -> {
                 if (slot instanceof MinecraftVaultFluidSlot) {
                     return null;

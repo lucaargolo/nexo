@@ -10,6 +10,7 @@ import dev.lucaargolo.nexo.api.render.model.loader.ObjModelLoader;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3f;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -23,7 +24,8 @@ public record Model(
         @NotNull List<@NotNull Mesh> meshes,
         @NotNull Map<@NotNull String, @NotNull Material<?>> materials,
         @NotNull Map<@NotNull Location, @NotNull Transform> transforms,
-        boolean shade
+        boolean shade,
+        @NotNull Map<@NotNull Location, @NotNull Vector3f> lights
 ) {
 
     private static final @NotNull List<ModelLoader> LOADERS = new CopyOnWriteArrayList<>();
@@ -34,6 +36,17 @@ public record Model(
             @NotNull Map<@NotNull String, @NotNull Material<?>> materials,
             @NotNull Map<@NotNull Location, @NotNull Transform> transforms,
             boolean shade
+    ) {
+        this(data, meshes, materials, transforms, shade, Map.of());
+    }
+
+    public Model(
+            byte @NotNull [] data,
+            @NotNull List<@NotNull Mesh> meshes,
+            @NotNull Map<@NotNull String, @NotNull Material<?>> materials,
+            @NotNull Map<@NotNull Location, @NotNull Transform> transforms,
+            boolean shade,
+            @NotNull Map<@NotNull Location, @NotNull Vector3f> lights
     ) {
         this.data = Objects.requireNonNull(data, "data").clone();
         this.meshes = List.copyOf(Objects.requireNonNull(meshes, "meshes"));
@@ -59,6 +72,14 @@ public record Model(
         }
         this.transforms = Collections.unmodifiableMap(transformCopy);
         this.shade = shade;
+        Map<Location, Vector3f> lightCopy = new LinkedHashMap<>();
+        for (Map.Entry<Location, Vector3f> entry : Objects.requireNonNull(lights, "lights").entrySet()) {
+            lightCopy.put(
+                    Objects.requireNonNull(entry.getKey(), "light key"),
+                    new Vector3f(Objects.requireNonNull(entry.getValue(), "light value"))
+            );
+        }
+        this.lights = Collections.unmodifiableMap(lightCopy);
     }
 
     @Override
@@ -66,8 +87,22 @@ public record Model(
         return data.clone();
     }
 
+    @Override
+    public @NotNull Map<@NotNull Location, @NotNull Vector3f> lights() {
+        Map<Location, Vector3f> copy = new LinkedHashMap<>();
+        for (Map.Entry<Location, Vector3f> entry : lights.entrySet()) {
+            copy.put(entry.getKey(), new Vector3f(entry.getValue()));
+        }
+        return Collections.unmodifiableMap(copy);
+    }
+
     public @Nullable Transform transform(@NotNull Location location) {
         return transforms.get(location);
+    }
+
+    public @Nullable Vector3f light(@NotNull Location location) {
+        Vector3f light = lights.get(location);
+        return light == null ? null : new Vector3f(light);
     }
 
     public static @Nullable Model load(@NotNull Nexo nexo, @NotNull Location path) {

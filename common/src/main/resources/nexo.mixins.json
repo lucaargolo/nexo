@@ -15,7 +15,7 @@
     "render.FaceBakeryMixin",
     "render.FontManagerMixin",
     "render.GlyphRenderTypesMixin",
-    "test.AbstractContainerScreenMixin",
+    "render.GuiGraphicsMixin",
     "test.CameraMixin",
     "test.ClientLevelMixin",
     "test.FogRendererMixin",

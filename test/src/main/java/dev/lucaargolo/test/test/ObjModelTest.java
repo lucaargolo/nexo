@@ -17,27 +17,18 @@ import java.util.List;
 
 import static dev.lucaargolo.test.util.ModelTestHelper.model;
 import static dev.lucaargolo.test.util.ModelTestHelper.registerBlock;
-import static dev.lucaargolo.test.util.ModelTestHelper.registerItem;
 
 public final class ObjModelTest {
 
-    // Portable (game-independent) OBJ models
+    // Portable (game-independent) OBJ models (each BlockItem doubles as the item under the same id)
     public static final Location BLOCK_OBJ_TEXTURED = NexoTestMod.id("block_obj_textured");
     public static final Location BLOCK_OBJ_VERTEX_COLORS = NexoTestMod.id("block_obj_vertex_colors");
     public static final Location BLOCK_OBJ_UNTEXTURED_MTL = NexoTestMod.id("block_obj_untextured_mtl");
     public static final Location BLOCK_OBJ_CUSTOM_JPEG = NexoTestMod.id("block_obj_custom_jpeg");
 
-    public static final Location ITEM_OBJ_TEXTURED = NexoTestMod.id("item_obj_textured");
-    public static final Location ITEM_OBJ_VERTEX_COLORS = NexoTestMod.id("item_obj_vertex_colors");
-    public static final Location ITEM_OBJ_UNTEXTURED_MTL = NexoTestMod.id("item_obj_untextured_mtl");
-    public static final Location ITEM_OBJ_CUSTOM_JPEG = NexoTestMod.id("item_obj_custom_jpeg");
-
     // Minecraft-specific OBJ models (reference minecraft:* textures in MTL)
-    public static final Location BLOCK_OBJ_MC_TEXTURES = NexoTestMod.id("block_obj_mc_textures");
-    public static final Location BLOCK_OBJ_MC_MIXED = NexoTestMod.id("block_obj_mc_mixed");
-
-    public static final Location ITEM_OBJ_MC_TEXTURES = NexoTestMod.id("item_obj_mc_textures");
-    public static final Location ITEM_OBJ_MC_MIXED = NexoTestMod.id("item_obj_mc_mixed");
+    public static final Location BLOCK_OBJ_MINECRAFT_TEXTURES = NexoTestMod.id("block_obj_minecraft_textures");
+    public static final Location BLOCK_OBJ_MINECRAFT_MIXED = NexoTestMod.id("block_obj_minecraft_mixed");
 
     public static final List<Location> PORTABLE_BLOCKS = List.of(
             BLOCK_OBJ_TEXTURED,
@@ -46,44 +37,24 @@ public final class ObjModelTest {
             BLOCK_OBJ_CUSTOM_JPEG
     );
 
-    public static final List<Location> PORTABLE_ITEMS = List.of(
-            ITEM_OBJ_TEXTURED,
-            ITEM_OBJ_VERTEX_COLORS,
-            ITEM_OBJ_UNTEXTURED_MTL,
-            ITEM_OBJ_CUSTOM_JPEG
-    );
-
     public static final List<Location> MINECRAFT_BLOCKS = List.of(
-            BLOCK_OBJ_MC_TEXTURES,
-            BLOCK_OBJ_MC_MIXED
-    );
-
-    public static final List<Location> MINECRAFT_ITEMS = List.of(
-            ITEM_OBJ_MC_TEXTURES,
-            ITEM_OBJ_MC_MIXED
+            BLOCK_OBJ_MINECRAFT_TEXTURES,
+            BLOCK_OBJ_MINECRAFT_MIXED
     );
 
     private ObjModelTest() {
     }
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
-        // Portable OBJ blocks & items
+        // Portable OBJ blocks (BlockItem reuses the block model)
         registerBlock(nexo, category, BLOCK_OBJ_TEXTURED, model(nexo, NexoTestMod.id("models/obj/obj_textured.obj")));
         registerBlock(nexo, category, BLOCK_OBJ_VERTEX_COLORS, model(nexo, NexoTestMod.id("models/obj/obj_vertex_colors.obj")));
         registerBlock(nexo, category, BLOCK_OBJ_UNTEXTURED_MTL, model(nexo, NexoTestMod.id("models/obj/obj_untextured_mtl.obj")));
         registerBlock(nexo, category, BLOCK_OBJ_CUSTOM_JPEG, model(nexo, NexoTestMod.id("models/obj/obj_custom_jpeg.obj")));
 
-        registerItem(nexo, category, ITEM_OBJ_TEXTURED, model(nexo, NexoTestMod.id("models/obj/obj_textured.obj")));
-        registerItem(nexo, category, ITEM_OBJ_VERTEX_COLORS, model(nexo, NexoTestMod.id("models/obj/obj_vertex_colors.obj")));
-        registerItem(nexo, category, ITEM_OBJ_UNTEXTURED_MTL, model(nexo, NexoTestMod.id("models/obj/obj_untextured_mtl.obj")));
-        registerItem(nexo, category, ITEM_OBJ_CUSTOM_JPEG, model(nexo, NexoTestMod.id("models/obj/obj_custom_jpeg.obj")));
-
         if (nexo.getPlatform().is("minecraft")) {
-            registerBlock(nexo, category, BLOCK_OBJ_MC_TEXTURES, model(nexo, NexoTestMod.id("models/obj/obj_mc_textures.obj")));
-            registerBlock(nexo, category, BLOCK_OBJ_MC_MIXED, model(nexo, NexoTestMod.id("models/obj/obj_mc_mixed.obj")));
-
-            registerItem(nexo, category, ITEM_OBJ_MC_TEXTURES, model(nexo, NexoTestMod.id("models/obj/obj_mc_textures.obj")));
-            registerItem(nexo, category, ITEM_OBJ_MC_MIXED, model(nexo, NexoTestMod.id("models/obj/obj_mc_mixed.obj")));
+            registerBlock(nexo, category, BLOCK_OBJ_MINECRAFT_TEXTURES, model(nexo, NexoTestMod.id("models/obj/obj_minecraft_textures.obj")));
+            registerBlock(nexo, category, BLOCK_OBJ_MINECRAFT_MIXED, model(nexo, NexoTestMod.id("models/obj/obj_minecraft_mixed.obj")));
         }
 
         ScreenBase<Text> portableItemsScreen = ModelTestHelper.registerItemsScreen(nexo, NexoTestMod.id("obj_items_screen"), 4);
@@ -118,8 +89,8 @@ public final class ObjModelTest {
                     ctx.setRenderHand(false);
                     ctx.setBackgroundColor(0.0F, 0.0F, 0.0F);
                     ctx.setCamera(0.5, 66.62, 0.5, 0.0F, 0.0F, 0.0F);
-                    for (int i = 0; i < PORTABLE_ITEMS.size(); i++) {
-                        ctx.runCommand("item replace entity @p hotbar." + i + " with " + PORTABLE_ITEMS.get(i));
+                    for (int i = 0; i < PORTABLE_BLOCKS.size(); i++) {
+                        ctx.runCommand("item replace entity @p hotbar." + i + " with " + PORTABLE_BLOCKS.get(i));
                     }
                     ctx.waitTicks(10);
                     ctx.openScreen(ctx.nexo().unit(portableItemsScreen));
@@ -134,7 +105,7 @@ public final class ObjModelTest {
 
         // Minecraft-specific OBJ tests
         if (nexo.getPlatform().is("minecraft")) {
-            ScreenBase<Text> mcItemsScreen = ModelTestHelper.registerItemsScreen(nexo, NexoTestMod.id("obj_mc_items_screen"), 2);
+            ScreenBase<Text> minecraftItemsScreen = ModelTestHelper.registerItemsScreen(nexo, NexoTestMod.id("obj_minecraft_items_screen"), 2);
 
             nexo.registerFeature(SimpleTest.client()
                     .resolution(240, 160)
@@ -155,7 +126,7 @@ public final class ObjModelTest {
                         ImageAssertions.assertNotBlank(shot, "Minecraft OBJ block models screenshot must not be blank");
                         ImageAssertions.assertMatchesGolden(ctx.nexo(), "obj_model/minecraft_blocks", shot);
                     })
-                    .build(), NexoTestMod.id("obj_model_vanilla_blocks"));
+                    .build(), NexoTestMod.id("obj_model_minecraft_blocks"));
 
             nexo.registerFeature(SimpleTest.client()
                     .resolution(128, 64)
@@ -165,11 +136,11 @@ public final class ObjModelTest {
                         ctx.setRenderHand(false);
                         ctx.setBackgroundColor(0.0F, 0.0F, 0.0F);
                         ctx.setCamera(0.5, 66.62, 0.5, 0.0F, 0.0F, 0.0F);
-                        for (int i = 0; i < MINECRAFT_ITEMS.size(); i++) {
-                            ctx.runCommand("item replace entity @p hotbar." + i + " with " + MINECRAFT_ITEMS.get(i));
+                        for (int i = 0; i < MINECRAFT_BLOCKS.size(); i++) {
+                            ctx.runCommand("item replace entity @p hotbar." + i + " with " + MINECRAFT_BLOCKS.get(i));
                         }
                         ctx.waitTicks(10);
-                        ctx.openScreen(ctx.nexo().unit(mcItemsScreen));
+                        ctx.openScreen(ctx.nexo().unit(minecraftItemsScreen));
                         ctx.waitTicks(10);
                         ctx.waitFrames(8);
 
@@ -177,7 +148,7 @@ public final class ObjModelTest {
                         ImageAssertions.assertNotBlank(shot, "Minecraft OBJ item models GUI screenshot must not be blank");
                         ImageAssertions.assertMatchesGolden(ctx.nexo(), "obj_model/minecraft_items_ui", shot);
                     })
-                    .build(), NexoTestMod.id("obj_model_vanilla_items_ui"));
+                    .build(), NexoTestMod.id("obj_model_minecraft_items_ui"));
         }
     }
 

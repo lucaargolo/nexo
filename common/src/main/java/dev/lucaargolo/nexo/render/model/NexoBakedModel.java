@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.render.model;
 
+import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.render.BakedMinecraftGraphics3D;
@@ -15,6 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
+import org.joml.Vector3f;
 
 import java.util.List;
 import java.util.Map;
@@ -23,6 +25,9 @@ import java.util.function.Function;
 
 @SideExclusive(Side.CLIENT)
 public abstract class NexoBakedModel<M, U> implements BakedModel {
+
+    private static final @NotNull Location GUI_LOCATION = Location.of("minecraft", "gui");
+    private static final @NotNull Location BLOCK_LOCATION = Location.of("minecraft", "block");
 
     protected final @NotNull NexoUnbakedModel<M, U> model;
     protected final @NotNull Function<Material, TextureAtlasSprite> textureGetter;
@@ -75,11 +80,13 @@ public abstract class NexoBakedModel<M, U> implements BakedModel {
     }
 
     private @NotNull BakedMinecraftGraphics3D bakeUncached(@NotNull M value) {
+        Vector3f blockLight = model.type == BlockState.class ? model.renderer.light(BLOCK_LOCATION) : null;
         return BakedMinecraftGraphics3D.bake(
                 model.renderer,
                 model.factory.apply(value),
                 textureGetter,
-                modelTransform
+                modelTransform,
+                blockLight
         );
     }
 
@@ -93,9 +100,13 @@ public abstract class NexoBakedModel<M, U> implements BakedModel {
         return true;
     }
 
+    public final @Nullable Vector3f light(@NotNull Location location) {
+        return model.renderer.light(location);
+    }
+
     @Override
     public final boolean usesBlockLight() {
-        return true;
+        return model.renderer.light(GUI_LOCATION) == null;
     }
 
     @Override

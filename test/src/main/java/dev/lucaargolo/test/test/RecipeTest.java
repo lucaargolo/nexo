@@ -6,6 +6,7 @@ import dev.lucaargolo.nexo.api.feature.Ticker;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.block.SimpleBlock;
+import dev.lucaargolo.nexo.api.feature.data.BooleanData;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.data.IntegerData;
 import dev.lucaargolo.nexo.api.feature.data.ItemData;
@@ -20,12 +21,14 @@ import dev.lucaargolo.nexo.api.feature.recipe.Ingredient;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.recipe.SimpleRecipe;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
+import dev.lucaargolo.nexo.api.render.DrawCall;
 import dev.lucaargolo.nexo.api.render.Graphics2D;
 import dev.lucaargolo.nexo.api.render.Graphics3D;
 import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Renderer;
 import dev.lucaargolo.nexo.api.render.StaticRenderer;
 import dev.lucaargolo.nexo.api.render.Text;
+import dev.lucaargolo.nexo.api.render.Transform;
 import dev.lucaargolo.nexo.api.render.image.Image;
 import dev.lucaargolo.nexo.api.render.model.ModelRenderer;
 import dev.lucaargolo.nexo.api.render.util.BlendMode;
@@ -59,6 +62,7 @@ import dev.lucaargolo.test.util.TestAssertions;
 import dev.lucaargolo.test.util.TestVaults;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3f;
 import org.joml.Vector2i;
 import org.joml.Vector3i;
 
@@ -119,11 +123,11 @@ public final class RecipeTest {
         // Data definitions for our custom crafting station & fast furnace
         ItemData itemData = nexo.registerFeature(new ItemData(nexo), NexoTestMod.id("recipe_item_data"));
         ListData<ItemUnit> stationGridData = nexo.registerFeature(DataBase.list(itemData), NexoTestMod.id("station_grid"));
-        ListData<ItemUnit> stationOutputData = nexo.registerFeature(DataBase.list(itemData), NexoTestMod.id("station_output"));
         ListData<ItemUnit> furnaceInputData = nexo.registerFeature(DataBase.list(itemData), NexoTestMod.id("furnace_input"));
         ListData<ItemUnit> furnaceOutputData = nexo.registerFeature(DataBase.list(itemData), NexoTestMod.id("furnace_output"));
         IntegerData furnaceProgressData = nexo.registerFeature(new IntegerData(0), NexoTestMod.id("furnace_progress"));
         IntegerData furnaceDurationData = nexo.registerFeature(new IntegerData(0), NexoTestMod.id("furnace_duration"));
+        BooleanData furnaceLitData = nexo.registerFeature(new BooleanData(false), NexoTestMod.id("furnace_lit"));
         IntegerData recipeCounterData = nexo.registerFeature(new IntegerData(42), NexoTestMod.id("recipe_counter"));
 
         // Portable test items reusing existing test models
@@ -131,6 +135,15 @@ public final class RecipeTest {
         ModelResource itemModelB = ModelTestHelper.model(nexo, NexoTestMod.id("models/item_custom_rotated.json"));
         ModelResource blockModelA = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom.json"));
         ModelResource blockModelB = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom_rotated.json"));
+        ModelResource craftingStationModel = nexo.getPlatform().is("minecraft")
+                ? ModelTestHelper.model(nexo, Location.of("minecraft", "block/crafting_table"))
+                : blockModelA;
+        ModelResource furnaceOffModel = nexo.getPlatform().is("minecraft")
+                ? ModelTestHelper.model(nexo, Location.of("minecraft", "block/furnace"))
+                : blockModelB;
+        ModelResource furnaceOnModel = nexo.getPlatform().is("minecraft")
+                ? ModelTestHelper.model(nexo, Location.of("minecraft", "block/furnace_on"))
+                : blockModelA;
 
         ItemBase testIngot = nexo.registerFeature(new SimpleItem(itemModelA, category), TEST_INGOT);
         ItemBase testNugget = nexo.registerFeature(new SimpleItem(itemModelB, category), TEST_NUGGET);
@@ -368,29 +381,19 @@ public final class RecipeTest {
         // =========================================================================
         // Custom Block 1: Persistent Crafting Station (stores 3x3 grid + output)
         // =========================================================================
-        BlockBase craftingStationBlock = nexo.registerFeature(new SimpleBlock(blockModelA) {
-            @Override
-            public @NotNull List<@NotNull DataBase<?>> initialData() {
-                return List.of(stationGridData, stationOutputData);
+        InventoryRole.SlotDistribution playerInventoryDistribution = (index, slotCount, slotWidth, slotHeight) -> {
+            if (index < 9) {
+                return new Vector2i(8 + index * 18, 198);
             }
-
-            @Override
-            @SuppressWarnings("unchecked")
-            public <U extends Unit<?>> @NotNull Map<String, Function<BlockUnit, Vault.Slotted<U>>> vaults(@NotNull Class<U> type) {
-                if (type == ItemUnit.class) {
-                    Map<String, Function<BlockUnit, Vault.Slotted<U>>> map = new LinkedHashMap<>();
-                    map.put("grid", unit -> (Vault.Slotted<U>) new TestVaults.DataItemGridVault(nexo, unit, stationGridData, 3, 3));
-                    map.put("output", unit -> (Vault.Slotted<U>) new TestVaults.DataItemGridVault(nexo, unit, stationOutputData, 1, 1));
-                    return Collections.unmodifiableMap(map);
-                }
-                return Map.of();
-            }
-        }, CRAFTING_STATION);
-        nexo.registerFeature(new BlockItem(craftingStationBlock, category), CRAFTING_STATION);
+            int invIndex = index - 9;
+            return new Vector2i(8 + (invIndex % 9) * 18, 140 + (invIndex / 9) * 18);
+        };
+        Renderer<Graphics2D, Vault.Slot<?>> noSlotRenderer = (slot, graphics) -> {};
 
         ScreenBase<Text> craftingStationScreen = nexo.registerFeature(new ScreenBase<>(() -> new InventoryRole(
                 new InventoryRole.ItemInventory(InventoryRole.Target.OWNER, "grid", InventoryRole.SlotDistribution.grid(3).margin(25, 57), 18, 18, customSlotRenderer),
-                new InventoryRole.ItemInventory(InventoryRole.Target.OWNER, "output", InventoryRole.SlotDistribution.row().margin(127, 75), 18, 18, customSlotRenderer)
+                new InventoryRole.ItemInventory(InventoryRole.Target.OWNER, "output", InventoryRole.SlotDistribution.row().margin(127, 75), 18, 18, customSlotRenderer),
+                new InventoryRole.ItemInventory(InventoryRole.Target.ENTITY, "inventory", playerInventoryDistribution, 18, 18, noSlotRenderer)
         ), TextData.TEXT) {
             @Override
             public @NotNull Map<String, Material<?>> materials() {
@@ -412,15 +415,18 @@ public final class RecipeTest {
             }
         }, NexoTestMod.id("crafting_station_screen"));
 
-        // =========================================================================
-        // Custom Block 2: Fast Furnace (10x faster smelting with live progress bar)
-        // =========================================================================
-        AtomicReference<BlockUnit> activeFurnaceView = new AtomicReference<>();
-        AtomicBoolean pauseFurnaceTick = new AtomicBoolean(false);
-        BlockBase fastFurnaceBlock = nexo.registerFeature(new SimpleBlock(blockModelB) {
+        BlockBase craftingStationBlock = nexo.registerFeature(new SimpleBlock(craftingStationModel) {
             @Override
             public @NotNull List<@NotNull DataBase<?>> initialData() {
-                return List.of(furnaceInputData, furnaceOutputData, furnaceProgressData, furnaceDurationData);
+                return List.of(stationGridData);
+            }
+
+            @Override
+            public @NotNull Interaction onInteract(@NotNull BlockUnit block, @NotNull WorldUnit world, @NotNull EntityUnit entity, @NotNull Vector3i pos) {
+                if (world.side().isServer()) {
+                    nexo.unit(craftingStationScreen).open(entity, Text.literal("Crafting Station"), block);
+                }
+                return Interaction.SUCCESS;
             }
 
             @Override
@@ -428,46 +434,28 @@ public final class RecipeTest {
             public <U extends Unit<?>> @NotNull Map<String, Function<BlockUnit, Vault.Slotted<U>>> vaults(@NotNull Class<U> type) {
                 if (type == ItemUnit.class) {
                     Map<String, Function<BlockUnit, Vault.Slotted<U>>> map = new LinkedHashMap<>();
-                    map.put("input", unit -> (Vault.Slotted<U>) new TestVaults.DataItemGridVault(nexo, unit, furnaceInputData, 1, 1));
-                    map.put("output", unit -> (Vault.Slotted<U>) new TestVaults.DataItemGridVault(nexo, unit, furnaceOutputData, 1, 1));
+                    map.put("grid", unit -> (Vault.Slotted<U>) new TestVaults.DataItemGridVault(nexo, unit, stationGridData, 3, 3));
+                    map.put("output", unit -> (Vault.Slotted<U>) new TestVaults.CraftingResultVault(
+                            nexo,
+                            unit,
+                            new TestVaults.DataItemGridVault(nexo, unit, stationGridData, 3, 3)
+                    ));
                     return Collections.unmodifiableMap(map);
                 }
                 return Map.of();
             }
+        }, CRAFTING_STATION);
+        nexo.registerFeature(new BlockItem(craftingStationBlock, category), CRAFTING_STATION);
 
-            @Override
-            public @NotNull Ticker<BlockUnit> ticker() {
-                return block -> {
-                    WorldUnit world = block.world();
-                    if (world == null || !world.side().isServer() || pauseFurnaceTick.get()) {
-                        return;
-                    }
-                    Optional<RecipeUnit> found = world.findRecipe(SmeltingRole.class, block);
-                    if (found.isEmpty() || !found.get().canCraft()) {
-                        block.setData(furnaceProgressData, 0);
-                        block.setData(furnaceDurationData, 0);
-                        return;
-                    }
-                    RecipeUnit recipeUnit = found.get();
-                    SmeltingRole smelting = recipeUnit.get(SmeltingRole.class);
-                    int fastDuration = Math.max(1, smelting.duration() / 2);
-                    int currentProgress = Objects.requireNonNullElse(block.getData(furnaceProgressData), 0) + 1;
-                    SmeltingRole liveRole = new SmeltingRole(fastDuration, currentProgress);
-                    block.setData(furnaceDurationData, fastDuration);
-                    if (liveRole.isComplete()) {
-                        recipeUnit.craft(false);
-                        block.setData(furnaceProgressData, 0);
-                    } else {
-                        block.setData(furnaceProgressData, currentProgress);
-                    }
-                };
-            }
-        }, FAST_FURNACE);
-        nexo.registerFeature(new BlockItem(fastFurnaceBlock, category), FAST_FURNACE);
-
+        // =========================================================================
+        // Custom Block 2: Fast Furnace (2x faster smelting with live progress & lit model)
+        // =========================================================================
+        AtomicReference<BlockUnit> activeFurnaceView = new AtomicReference<>();
+        AtomicBoolean pauseFurnaceTick = new AtomicBoolean(false);
         ScreenBase<Text> fastFurnaceScreen = nexo.registerFeature(new ScreenBase<>(() -> new InventoryRole(
                 new InventoryRole.ItemInventory(InventoryRole.Target.OWNER, "input", InventoryRole.SlotDistribution.row().margin(39, 75), 18, 18, customSlotRenderer),
-                new InventoryRole.ItemInventory(InventoryRole.Target.OWNER, "output", InventoryRole.SlotDistribution.row().margin(121, 75), 18, 18, customSlotRenderer)
+                new InventoryRole.ItemInventory(InventoryRole.Target.OWNER, "output", InventoryRole.SlotDistribution.row().margin(121, 75), 18, 18, customSlotRenderer),
+                new InventoryRole.ItemInventory(InventoryRole.Target.ENTITY, "inventory", playerInventoryDistribution, 18, 18, noSlotRenderer)
         ), TextData.TEXT) {
             @Override
             public @NotNull Map<String, Material<?>> materials() {
@@ -506,6 +494,117 @@ public final class RecipeTest {
                 }
             }
         }, NexoTestMod.id("fast_furnace_screen"));
+
+        ModelRenderer<BlockUnit> furnaceOffRenderer = new ModelRenderer<>(furnaceOffModel);
+        ModelRenderer<BlockUnit> furnaceOnRenderer = new ModelRenderer<>(furnaceOnModel);
+        StaticRenderer<Graphics3D, BlockUnit> fastFurnaceRenderer = new StaticRenderer<>() {
+            @Override
+            public @NotNull List<@NotNull DrawCall<Graphics3D>> calls(@NotNull BlockUnit unit) {
+                return Boolean.TRUE.equals(unit.getData(furnaceLitData))
+                        ? furnaceOnRenderer.calls(unit)
+                        : furnaceOffRenderer.calls(unit);
+            }
+
+            @Override
+            public @NotNull Map<@NotNull String, @NotNull Material<?>> materials() {
+                Map<String, Material<?>> merged = new LinkedHashMap<>();
+                furnaceOffRenderer.materials().forEach((k, v) -> merged.put("off_" + k, v));
+                furnaceOnRenderer.materials().forEach((k, v) -> merged.put("on_" + k, v));
+                return Collections.unmodifiableMap(merged);
+            }
+
+            @Override
+            public @NotNull Transform transform(@NotNull Location location) {
+                return furnaceOffRenderer.transform(location);
+            }
+
+            @Override
+            public @Nullable Vector3f light(@NotNull Location location) {
+                return furnaceOffRenderer.light(location);
+            }
+
+            @Override
+            public boolean resolved() {
+                return furnaceOffRenderer.resolved() && furnaceOnRenderer.resolved();
+            }
+
+            @Override
+            public boolean shaded() {
+                return furnaceOffRenderer.shaded();
+            }
+        };
+
+        BlockBase fastFurnaceBlock = nexo.registerFeature(new SimpleBlock(furnaceOffModel) {
+            @Override
+            public @NotNull StaticRenderer<Graphics3D, BlockUnit> renderer() {
+                return fastFurnaceRenderer;
+            }
+
+            @Override
+            public @NotNull List<@NotNull DataBase<?>> initialData() {
+                return List.of(furnaceInputData, furnaceOutputData, furnaceProgressData, furnaceDurationData, furnaceLitData);
+            }
+
+            @Override
+            public @NotNull Interaction onInteract(@NotNull BlockUnit block, @NotNull WorldUnit world, @NotNull EntityUnit entity, @NotNull Vector3i pos) {
+                if (world.side().isClient()) {
+                    activeFurnaceView.set(block);
+                } else {
+                    nexo.unit(fastFurnaceScreen).open(entity, Text.literal("Fast Furnace"), block);
+                }
+                return Interaction.SUCCESS;
+            }
+
+            @Override
+            @SuppressWarnings("unchecked")
+            public <U extends Unit<?>> @NotNull Map<String, Function<BlockUnit, Vault.Slotted<U>>> vaults(@NotNull Class<U> type) {
+                if (type == ItemUnit.class) {
+                    Map<String, Function<BlockUnit, Vault.Slotted<U>>> map = new LinkedHashMap<>();
+                    map.put("input", unit -> (Vault.Slotted<U>) new TestVaults.DataItemGridVault(nexo, unit, furnaceInputData, 1, 1));
+                    map.put("output", unit -> (Vault.Slotted<U>) new TestVaults.DataItemGridVault(nexo, unit, furnaceOutputData, 1, 1));
+                    return Collections.unmodifiableMap(map);
+                }
+                return Map.of();
+            }
+
+            @Override
+            public @NotNull Ticker<BlockUnit> ticker() {
+                return block -> {
+                    WorldUnit world = block.world();
+                    if (world == null || !world.side().isServer() || pauseFurnaceTick.get()) {
+                        return;
+                    }
+                    Optional<RecipeUnit> found = world.findRecipe(SmeltingRole.class, block);
+                    if (found.isEmpty() || !found.get().canCraft()) {
+                        block.setData(furnaceProgressData, 0);
+                        block.setData(furnaceDurationData, 0);
+                        if (Boolean.TRUE.equals(block.getData(furnaceLitData))) {
+                            block.setData(furnaceLitData, false);
+                        }
+                        return;
+                    }
+                    if (!Boolean.TRUE.equals(block.getData(furnaceLitData))) {
+                        block.setData(furnaceLitData, true);
+                    }
+                    RecipeUnit recipeUnit = found.get();
+                    SmeltingRole smelting = recipeUnit.get(SmeltingRole.class);
+                    int fastDuration = Math.max(1, smelting.duration() / 2);
+                    int currentProgress = Objects.requireNonNullElse(block.getData(furnaceProgressData), 0) + 1;
+                    SmeltingRole liveRole = new SmeltingRole(fastDuration, currentProgress);
+                    block.setData(furnaceDurationData, fastDuration);
+                    if (liveRole.isComplete()) {
+                        recipeUnit.craft(false);
+                        block.setData(furnaceProgressData, 0);
+                        if (!recipeUnit.canCraft()) {
+                            block.setData(furnaceLitData, false);
+                        }
+                    } else {
+                        block.setData(furnaceProgressData, currentProgress);
+                    }
+                };
+            }
+        }, FAST_FURNACE);
+        nexo.registerFeature(new BlockItem(fastFurnaceBlock, category), FAST_FURNACE);
 
         // =========================================================================
         // Test 1: Portable Recipe API & Edge Cases (Server)
@@ -761,7 +860,7 @@ public final class RecipeTest {
                         TestAssertions.assertTrue(afterReload.stream().anyMatch(r -> r.location().equals(customCuttingId)), "Cutting Nexo recipe must survive /reload");
                         TestAssertions.assertTrue(afterReload.stream().anyMatch(r -> r.location().equals(customSmithingId)), "Smithing Nexo recipe must survive /reload");
                     })
-                    .build(), NexoTestMod.id("recipe_vanilla"));
+                    .build(), NexoTestMod.id("recipe_minecraft"));
 
             // =========================================================================
             // Test 3: Multiplayer Server-to-Client Recipe Sync
@@ -801,11 +900,13 @@ public final class RecipeTest {
                     Vault.Grid<ItemUnit> grid = (Vault.Grid<ItemUnit>) TestAssertions.assertNotNull(station.vault(ItemUnit.class, "grid"), "Station must have grid vault");
                     Vault.Slotted<ItemUnit> output = (Vault.Slotted<ItemUnit>) TestAssertions.assertNotNull(station.vault(ItemUnit.class, "output"), "Station must have output vault");
 
-                    // Populate persistent 3x3 grid inside the block on the server
+                    // Populate persistent 3x3 grid — output slot immediately previews the crafted result!
                     grid.set(0, 0, api.unit(testFilledContainer, 1));
                     grid.set(1, 0, api.unit(testIngot, 1));
                     TestAssertions.assertEquals(testFilledContainer, grid.get(0, 0).feature(), "Grid must persist item at (0,0)");
                     TestAssertions.assertEquals(testIngot, grid.get(1, 0).feature(), "Grid must persist item at (1,0)");
+                    TestAssertions.assertEquals(testNugget, output.get(0).feature(), "Output slot must preview crafted nugget");
+                    TestAssertions.assertEquals(1, output.get(0).amount(), "Output preview must have amount 1");
 
                     // Open the inventory-backed screen from the server so slots sync natively
                     ctx.waitUntil(() -> !ctx.players().isEmpty());
@@ -816,13 +917,13 @@ public final class RecipeTest {
                     ctx.signal("station_ready");
                     ctx.await("before_captured", Duration.ofSeconds(30));
 
-                    // Execute recipe directly on the block's vaults!
-                    RecipeUnit match = world.findRecipe(ShapedCraftingRole.class, station).orElseThrow();
-                    TestAssertions.assertTrue(match.craft(false), "Crafting station craft must succeed");
+                    // Taking from the output slot crafts the recipe, consuming inputs and leaving the remainder!
+                    ItemUnit crafted = output.remove(0);
+                    TestAssertions.assertEquals(testNugget, crafted.feature(), "Taken output must be crafted nugget");
+                    TestAssertions.assertEquals(1, crafted.amount(), "Taken output must have amount 1");
                     TestAssertions.assertEquals(testContainer, grid.get(0, 0).feature(), "Crafting station must hold remainder container");
                     TestAssertions.assertTrue(grid.isEmpty(1, 0), "Crafting station slot (1,0) must be empty");
-                    TestAssertions.assertEquals(testNugget, output.get(0).feature(), "Crafting station output must hold crafted nugget");
-                    TestAssertions.assertEquals(1, output.get(0).amount(), "Crafting station output must hold 1 nugget");
+                    TestAssertions.assertTrue(output.isEmpty(0), "Output slot must be empty after ingredients are consumed");
 
                     ctx.signal("station_crafted");
                     ctx.await("after_captured");
@@ -873,6 +974,7 @@ public final class RecipeTest {
                     Vault.Slotted<ItemUnit> output = (Vault.Slotted<ItemUnit>) TestAssertions.assertNotNull(furnace.vault(ItemUnit.class, "output"), "Fast furnace must have output vault");
 
                     // Open the inventory-backed screen from the server so slots sync natively
+                    TestAssertions.assertEquals(Boolean.FALSE, world.getBlock(pos).getData(furnaceLitData), "Fast furnace must start unlit");
                     ctx.waitUntil(() -> !ctx.players().isEmpty());
                     ctx.waitTicks(5);
                     EntityUnit serverPlayer = ctx.player(0);
@@ -894,6 +996,7 @@ public final class RecipeTest {
                         }
                         return false;
                     });
+                    TestAssertions.assertEquals(Boolean.TRUE, world.getBlock(pos).getData(furnaceLitData), "Fast furnace must be lit while smelting");
                     ctx.signal("furnace_mid");
                     ctx.await("mid_captured");
                     pauseFurnaceTick.set(false);
@@ -902,6 +1005,7 @@ public final class RecipeTest {
                     ctx.waitUntil(() -> !output.isEmpty(0));
                     TestAssertions.assertTrue(input.isEmpty(0), "Fast furnace input must be empty after smelting");
                     TestAssertions.assertEquals(testIngot, output.get(0).feature(), "Fast furnace output must be testIngot");
+                    TestAssertions.assertEquals(Boolean.FALSE, world.getBlock(pos).getData(furnaceLitData), "Fast furnace must return to unlit after smelting");
                     ctx.signal("furnace_done");
                     ctx.await("done_captured");
                 })
@@ -976,29 +1080,30 @@ public final class RecipeTest {
                         grid.set(0, 2, api.unit(wheat, 1));
                         grid.set(1, 2, api.unit(wheat, 1));
                         grid.set(2, 2, api.unit(wheat, 1));
+                        TestAssertions.assertEquals(cake, output.get(0).feature(), "Output slot must preview vanilla cake");
 
                         ctx.waitUntil(() -> !ctx.players().isEmpty());
                         ctx.waitTicks(5);
                         EntityUnit serverPlayer = ctx.player(0);
                         api.unit(craftingStationScreen).open(serverPlayer, Text.literal("Crafting Station"), station);
 
-                        ctx.signal("mc_station_ready");
-                        ctx.await("mc_before_captured", Duration.ofSeconds(30));
+                        ctx.signal("minecraft_station_ready");
+                        ctx.await("minecraft_before_captured", Duration.ofSeconds(30));
 
-                        RecipeUnit match = world.findRecipe(ShapedCraftingRole.class, station).orElseThrow();
-                        TestAssertions.assertTrue(match.craft(false), "Vanilla cake craft in crafting station must succeed");
-                        TestAssertions.assertEquals(cake, output.get(0).feature(), "Crafting station output must hold vanilla cake");
-                        TestAssertions.assertEquals(1, output.get(0).amount(), "Crafting station output must hold 1 cake");
+                        ItemUnit crafted = output.remove(0);
+                        TestAssertions.assertEquals(cake, crafted.feature(), "Taken output must be vanilla cake");
+                        TestAssertions.assertEquals(1, crafted.amount(), "Taken output must hold 1 cake");
+                        TestAssertions.assertTrue(output.isEmpty(0), "Output slot must be empty after cake is taken");
                         TestAssertions.assertEquals(bucket, grid.get(0, 0).feature(), "Grid (0,0) must hold empty bucket remainder");
                         TestAssertions.assertEquals(bucket, grid.get(1, 0).feature(), "Grid (1,0) must hold empty bucket remainder");
                         TestAssertions.assertEquals(bucket, grid.get(2, 0).feature(), "Grid (2,0) must hold empty bucket remainder");
                         TestAssertions.assertTrue(grid.isEmpty(1, 1), "Grid (1,1) egg must be consumed");
 
-                        ctx.signal("mc_station_crafted");
-                        ctx.await("mc_after_captured");
+                        ctx.signal("minecraft_station_crafted");
+                        ctx.await("minecraft_after_captured");
                     })
                     .onClient(0, ctx -> {
-                        ctx.await("mc_station_ready");
+                        ctx.await("minecraft_station_ready");
                         ctx.setFov(70.0F);
                         ctx.setPerspective(TestUnit.Perspective.FIRST_PERSON);
                         ctx.setRenderHand(false);
@@ -1009,20 +1114,20 @@ public final class RecipeTest {
                         ctx.waitFrames(6);
 
                         Image beforeShot = ctx.screenshot();
-                        ImageAssertions.assertNotBlank(beforeShot, "Vanilla crafting station before-craft screenshot must not be blank");
+                        ImageAssertions.assertNotBlank(beforeShot, "Minecraft crafting station before-craft screenshot must not be blank");
                         ImageAssertions.assertMatchesGolden(ctx.nexo(), "recipe/crafting_station_minecraft_before", beforeShot);
-                        ctx.signal("mc_before_captured");
+                        ctx.signal("minecraft_before_captured");
 
-                        ctx.await("mc_station_crafted");
+                        ctx.await("minecraft_station_crafted");
                         ctx.waitTicks(5);
                         ctx.waitFrames(6);
 
                         Image afterShot = ctx.screenshot();
-                        ImageAssertions.assertNotBlank(afterShot, "Vanilla crafting station after-craft screenshot must not be blank");
+                        ImageAssertions.assertNotBlank(afterShot, "Minecraft crafting station after-craft screenshot must not be blank");
                         ImageAssertions.assertMatchesGolden(ctx.nexo(), "recipe/crafting_station_minecraft_after", afterShot);
                         ImageAssertions.Diff diff = ImageAssertions.compare(beforeShot, afterShot, 10);
-                        TestAssertions.assertTrue(diff.differentPixels() > 0, "Vanilla crafting station UI must visually update after crafting");
-                        ctx.signal("mc_after_captured");
+                        TestAssertions.assertTrue(diff.differentPixels() > 0, "Minecraft crafting station UI must visually update after crafting");
+                        ctx.signal("minecraft_after_captured");
                     })
                     .build(), NexoTestMod.id("recipe_crafting_station_minecraft_visual"));
 
@@ -1050,8 +1155,8 @@ public final class RecipeTest {
                         EntityUnit serverPlayer = ctx.player(0);
                         api.unit(fastFurnaceScreen).open(serverPlayer, Text.literal("Fast Furnace"), furnace);
 
-                        ctx.signal("mc_furnace_idle");
-                        ctx.await("mc_idle_captured", Duration.ofSeconds(30));
+                        ctx.signal("minecraft_furnace_idle");
+                        ctx.await("minecraft_idle_captured", Duration.ofSeconds(30));
 
                         pauseFurnaceTick.set(false);
                         input.set(0, api.unit(rawIron, 1));
@@ -1065,19 +1170,19 @@ public final class RecipeTest {
                             }
                             return false;
                         });
-                        ctx.signal("mc_furnace_mid");
-                        ctx.await("mc_mid_captured");
+                        ctx.signal("minecraft_furnace_mid");
+                        ctx.await("minecraft_mid_captured");
                         pauseFurnaceTick.set(false);
 
                         ctx.waitUntil(() -> !output.isEmpty(0));
-                        TestAssertions.assertTrue(input.isEmpty(0), "Fast furnace input must be empty after vanilla smelting");
-                        TestAssertions.assertEquals(ironIngot, output.get(0).feature(), "Fast furnace output must be vanilla iron_ingot");
+                        TestAssertions.assertTrue(input.isEmpty(0), "Fast furnace input must be empty after Minecraft smelting");
+                        TestAssertions.assertEquals(ironIngot, output.get(0).feature(), "Fast furnace output must be Minecraft iron_ingot");
                         TestAssertions.assertEquals(1, output.get(0).amount(), "Fast furnace output must hold 1 iron_ingot");
-                        ctx.signal("mc_furnace_done");
-                        ctx.await("mc_done_captured");
+                        ctx.signal("minecraft_furnace_done");
+                        ctx.await("minecraft_done_captured");
                     })
                     .onClient(0, ctx -> {
-                        ctx.await("mc_furnace_idle");
+                        ctx.await("minecraft_furnace_idle");
                         ctx.setFov(70.0F);
                         ctx.setPerspective(TestUnit.Perspective.FIRST_PERSON);
                         ctx.setRenderHand(false);
@@ -1090,27 +1195,27 @@ public final class RecipeTest {
                         activeFurnaceView.set(furnace);
                         ctx.waitFrames(4);
                         Image idleShot = ctx.screenshot();
-                        ImageAssertions.assertNotBlank(idleShot, "Vanilla fast furnace idle screenshot must not be blank");
+                        ImageAssertions.assertNotBlank(idleShot, "Minecraft fast furnace idle screenshot must not be blank");
                         ImageAssertions.assertMatchesGolden(ctx.nexo(), "recipe/fast_furnace_minecraft_idle", idleShot);
-                        ctx.signal("mc_idle_captured");
+                        ctx.signal("minecraft_idle_captured");
 
-                        ctx.await("mc_furnace_mid");
+                        ctx.await("minecraft_furnace_mid");
                         ctx.waitTicks(3);
                         ctx.waitFrames(4);
                         Image midShot = ctx.screenshot();
-                        ImageAssertions.assertNotBlank(midShot, "Vanilla fast furnace mid-smelt screenshot must not be blank");
+                        ImageAssertions.assertNotBlank(midShot, "Minecraft fast furnace mid-smelt screenshot must not be blank");
                         ImageAssertions.assertMatchesGolden(ctx.nexo(), "recipe/fast_furnace_minecraft_mid", midShot);
-                        TestAssertions.assertTrue(ImageAssertions.compare(idleShot, midShot, 10).differentPixels() > 0, "Vanilla fast furnace UI must show raw_iron & smelting progress bar");
-                        ctx.signal("mc_mid_captured");
+                        TestAssertions.assertTrue(ImageAssertions.compare(idleShot, midShot, 10).differentPixels() > 0, "Minecraft fast furnace UI must show raw_iron & smelting progress bar");
+                        ctx.signal("minecraft_mid_captured");
 
-                        ctx.await("mc_furnace_done");
+                        ctx.await("minecraft_furnace_done");
                         ctx.waitTicks(3);
                         ctx.waitFrames(4);
                         Image doneShot = ctx.screenshot();
-                        ImageAssertions.assertNotBlank(doneShot, "Vanilla fast furnace completed screenshot must not be blank");
+                        ImageAssertions.assertNotBlank(doneShot, "Minecraft fast furnace completed screenshot must not be blank");
                         ImageAssertions.assertMatchesGolden(ctx.nexo(), "recipe/fast_furnace_minecraft_done", doneShot);
-                        TestAssertions.assertTrue(ImageAssertions.compare(midShot, doneShot, 10).differentPixels() > 0, "Vanilla fast furnace UI must update when smelting finishes");
-                        ctx.signal("mc_done_captured");
+                        TestAssertions.assertTrue(ImageAssertions.compare(midShot, doneShot, 10).differentPixels() > 0, "Minecraft fast furnace UI must update when smelting finishes");
+                        ctx.signal("minecraft_done_captured");
                     })
                     .build(), NexoTestMod.id("recipe_fast_furnace_minecraft_visual"));
         }

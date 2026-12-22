@@ -17,27 +17,18 @@ import java.util.List;
 
 import static dev.lucaargolo.test.util.ModelTestHelper.model;
 import static dev.lucaargolo.test.util.ModelTestHelper.registerBlock;
-import static dev.lucaargolo.test.util.ModelTestHelper.registerItem;
 
 public final class GltfModelTest {
 
-    // Portable (game-independent) glTF/GLB models
+    // Portable (game-independent) glTF/GLB models (each BlockItem doubles as the item under the same id)
     public static final Location BLOCK_GLTF_EMBEDDED = NexoTestMod.id("block_gltf_embedded");
     public static final Location BLOCK_GLTF_EXTERNAL = NexoTestMod.id("block_gltf_external");
     public static final Location BLOCK_GLTF_VERTEX_COLORS = NexoTestMod.id("block_gltf_vertex_colors");
     public static final Location BLOCK_GLTF_BINARY = NexoTestMod.id("block_gltf_binary");
 
-    public static final Location ITEM_GLTF_EMBEDDED = NexoTestMod.id("item_gltf_embedded");
-    public static final Location ITEM_GLTF_EXTERNAL = NexoTestMod.id("item_gltf_external");
-    public static final Location ITEM_GLTF_VERTEX_COLORS = NexoTestMod.id("item_gltf_vertex_colors");
-    public static final Location ITEM_GLTF_BINARY = NexoTestMod.id("item_gltf_binary");
-
     // Minecraft-specific glTF models (reference minecraft:* textures)
-    public static final Location BLOCK_GLTF_MC_TEXTURE = NexoTestMod.id("block_gltf_mc_texture");
-    public static final Location BLOCK_GLTF_MC_MIXED = NexoTestMod.id("block_gltf_mc_mixed");
-
-    public static final Location ITEM_GLTF_MC_TEXTURE = NexoTestMod.id("item_gltf_mc_texture");
-    public static final Location ITEM_GLTF_MC_MIXED = NexoTestMod.id("item_gltf_mc_mixed");
+    public static final Location BLOCK_GLTF_MINECRAFT_TEXTURE = NexoTestMod.id("block_gltf_minecraft_texture");
+    public static final Location BLOCK_GLTF_MINECRAFT_MIXED = NexoTestMod.id("block_gltf_minecraft_mixed");
 
     public static final List<Location> PORTABLE_BLOCKS = List.of(
             BLOCK_GLTF_EMBEDDED,
@@ -46,44 +37,24 @@ public final class GltfModelTest {
             BLOCK_GLTF_BINARY
     );
 
-    public static final List<Location> PORTABLE_ITEMS = List.of(
-            ITEM_GLTF_EMBEDDED,
-            ITEM_GLTF_EXTERNAL,
-            ITEM_GLTF_VERTEX_COLORS,
-            ITEM_GLTF_BINARY
-    );
-
     public static final List<Location> MINECRAFT_BLOCKS = List.of(
-            BLOCK_GLTF_MC_TEXTURE,
-            BLOCK_GLTF_MC_MIXED
-    );
-
-    public static final List<Location> MINECRAFT_ITEMS = List.of(
-            ITEM_GLTF_MC_TEXTURE,
-            ITEM_GLTF_MC_MIXED
+            BLOCK_GLTF_MINECRAFT_TEXTURE,
+            BLOCK_GLTF_MINECRAFT_MIXED
     );
 
     private GltfModelTest() {
     }
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
-        // Portable glTF/GLB blocks & items
+        // Portable glTF/GLB blocks (BlockItem reuses the block model)
         registerBlock(nexo, category, BLOCK_GLTF_EMBEDDED, model(nexo, NexoTestMod.id("models/gltf/gltf_embedded_texture.gltf")));
         registerBlock(nexo, category, BLOCK_GLTF_EXTERNAL, model(nexo, NexoTestMod.id("models/gltf/gltf_external_refs.gltf")));
         registerBlock(nexo, category, BLOCK_GLTF_VERTEX_COLORS, model(nexo, NexoTestMod.id("models/gltf/gltf_vertex_colors.gltf")));
         registerBlock(nexo, category, BLOCK_GLTF_BINARY, model(nexo, NexoTestMod.id("models/gltf/gltf_binary.glb")));
 
-        registerItem(nexo, category, ITEM_GLTF_EMBEDDED, model(nexo, NexoTestMod.id("models/gltf/gltf_embedded_texture.gltf")));
-        registerItem(nexo, category, ITEM_GLTF_EXTERNAL, model(nexo, NexoTestMod.id("models/gltf/gltf_external_refs.gltf")));
-        registerItem(nexo, category, ITEM_GLTF_VERTEX_COLORS, model(nexo, NexoTestMod.id("models/gltf/gltf_vertex_colors.gltf")));
-        registerItem(nexo, category, ITEM_GLTF_BINARY, model(nexo, NexoTestMod.id("models/gltf/gltf_binary.glb")));
-
         if (nexo.getPlatform().is("minecraft")) {
-            registerBlock(nexo, category, BLOCK_GLTF_MC_TEXTURE, model(nexo, NexoTestMod.id("models/gltf/gltf_mc_texture.gltf")));
-            registerBlock(nexo, category, BLOCK_GLTF_MC_MIXED, model(nexo, NexoTestMod.id("models/gltf/gltf_mc_mixed.gltf")));
-
-            registerItem(nexo, category, ITEM_GLTF_MC_TEXTURE, model(nexo, NexoTestMod.id("models/gltf/gltf_mc_texture.gltf")));
-            registerItem(nexo, category, ITEM_GLTF_MC_MIXED, model(nexo, NexoTestMod.id("models/gltf/gltf_mc_mixed.gltf")));
+            registerBlock(nexo, category, BLOCK_GLTF_MINECRAFT_TEXTURE, model(nexo, NexoTestMod.id("models/gltf/gltf_minecraft_texture.gltf")));
+            registerBlock(nexo, category, BLOCK_GLTF_MINECRAFT_MIXED, model(nexo, NexoTestMod.id("models/gltf/gltf_minecraft_mixed.gltf")));
         }
 
         ScreenBase<Text> portableItemsScreen = ModelTestHelper.registerItemsScreen(nexo, NexoTestMod.id("gltf_items_screen"), 4);
@@ -118,8 +89,8 @@ public final class GltfModelTest {
                     ctx.setRenderHand(false);
                     ctx.setBackgroundColor(0.0F, 0.0F, 0.0F);
                     ctx.setCamera(0.5, 66.62, 0.5, 0.0F, 0.0F, 0.0F);
-                    for (int i = 0; i < PORTABLE_ITEMS.size(); i++) {
-                        ctx.runCommand("item replace entity @p hotbar." + i + " with " + PORTABLE_ITEMS.get(i));
+                    for (int i = 0; i < PORTABLE_BLOCKS.size(); i++) {
+                        ctx.runCommand("item replace entity @p hotbar." + i + " with " + PORTABLE_BLOCKS.get(i));
                     }
                     ctx.waitTicks(10);
                     ctx.openScreen(ctx.nexo().unit(portableItemsScreen));
@@ -134,7 +105,7 @@ public final class GltfModelTest {
 
         // Minecraft-specific glTF tests
         if (nexo.getPlatform().is("minecraft")) {
-            ScreenBase<Text> mcItemsScreen = ModelTestHelper.registerItemsScreen(nexo, NexoTestMod.id("gltf_mc_items_screen"), 2);
+            ScreenBase<Text> minecraftItemsScreen = ModelTestHelper.registerItemsScreen(nexo, NexoTestMod.id("gltf_minecraft_items_screen"), 2);
 
             nexo.registerFeature(SimpleTest.client()
                     .resolution(240, 160)
@@ -155,7 +126,7 @@ public final class GltfModelTest {
                         ImageAssertions.assertNotBlank(shot, "Minecraft glTF block models screenshot must not be blank");
                         ImageAssertions.assertMatchesGolden(ctx.nexo(), "gltf_model/minecraft_blocks", shot);
                     })
-                    .build(), NexoTestMod.id("gltf_model_vanilla_blocks"));
+                    .build(), NexoTestMod.id("gltf_model_minecraft_blocks"));
 
             nexo.registerFeature(SimpleTest.client()
                     .resolution(128, 64)
@@ -165,11 +136,11 @@ public final class GltfModelTest {
                         ctx.setRenderHand(false);
                         ctx.setBackgroundColor(0.0F, 0.0F, 0.0F);
                         ctx.setCamera(0.5, 66.62, 0.5, 0.0F, 0.0F, 0.0F);
-                        for (int i = 0; i < MINECRAFT_ITEMS.size(); i++) {
-                            ctx.runCommand("item replace entity @p hotbar." + i + " with " + MINECRAFT_ITEMS.get(i));
+                        for (int i = 0; i < MINECRAFT_BLOCKS.size(); i++) {
+                            ctx.runCommand("item replace entity @p hotbar." + i + " with " + MINECRAFT_BLOCKS.get(i));
                         }
                         ctx.waitTicks(10);
-                        ctx.openScreen(ctx.nexo().unit(mcItemsScreen));
+                        ctx.openScreen(ctx.nexo().unit(minecraftItemsScreen));
                         ctx.waitTicks(10);
                         ctx.waitFrames(8);
 
@@ -177,7 +148,7 @@ public final class GltfModelTest {
                         ImageAssertions.assertNotBlank(shot, "Minecraft glTF item models GUI screenshot must not be blank");
                         ImageAssertions.assertMatchesGolden(ctx.nexo(), "gltf_model/minecraft_items_ui", shot);
                     })
-                    .build(), NexoTestMod.id("gltf_model_vanilla_items_ui"));
+                    .build(), NexoTestMod.id("gltf_model_minecraft_items_ui"));
         }
     }
 

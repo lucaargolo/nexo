@@ -39,17 +39,17 @@ public final class MinecraftModelTest {
     public static final Location ITEM_CUSTOM_PARENT_CUSTOM = NexoTestMod.id("item_custom_parent_custom");
     public static final Location ITEM_CUSTOM_PARENT_CHAIN = NexoTestMod.id("item_custom_parent_chain");
 
-    // Minecraft-specific block models: reference vanilla textures or vanilla parent models
-    public static final Location BLOCK_MC_PARENT = NexoTestMod.id("block_mc_parent");
-    public static final Location BLOCK_MC_PARENT_CHAIN = NexoTestMod.id("block_mc_parent_chain");
-    public static final Location BLOCK_MC_VANILLA = NexoTestMod.id("block_mc_vanilla");
-    public static final Location BLOCK_MC_VANILLA_CHAIN = NexoTestMod.id("block_mc_vanilla_chain");
+    // Minecraft-specific block models: reference Minecraft textures or Minecraft parent models
+    public static final Location BLOCK_MINECRAFT_PARENT = NexoTestMod.id("block_minecraft_parent");
+    public static final Location BLOCK_MINECRAFT_PARENT_CHAIN = NexoTestMod.id("block_minecraft_parent_chain");
+    public static final Location BLOCK_MINECRAFT_BUILTIN = NexoTestMod.id("block_minecraft_builtin");
+    public static final Location BLOCK_MINECRAFT_BUILTIN_CHAIN = NexoTestMod.id("block_minecraft_builtin_chain");
 
-    // Minecraft-specific item models: reference vanilla textures or vanilla parent models
-    public static final Location ITEM_MC_PARENT = NexoTestMod.id("item_mc_parent");
-    public static final Location ITEM_MC_PARENT_CHAIN = NexoTestMod.id("item_mc_parent_chain");
-    public static final Location ITEM_MC_VANILLA = NexoTestMod.id("item_mc_vanilla");
-    public static final Location ITEM_MC_VANILLA_CHAIN = NexoTestMod.id("item_mc_vanilla_chain");
+    // Minecraft-specific item models: reference Minecraft textures or Minecraft parent models
+    public static final Location ITEM_MINECRAFT_PARENT = NexoTestMod.id("item_minecraft_parent");
+    public static final Location ITEM_MINECRAFT_PARENT_CHAIN = NexoTestMod.id("item_minecraft_parent_chain");
+    public static final Location ITEM_MINECRAFT_BUILTIN = NexoTestMod.id("item_minecraft_builtin");
+    public static final Location ITEM_MINECRAFT_BUILTIN_CHAIN = NexoTestMod.id("item_minecraft_builtin_chain");
 
     public static final List<Location> PORTABLE_BLOCKS = List.of(
             BLOCK_CUSTOM,
@@ -66,17 +66,17 @@ public final class MinecraftModelTest {
     );
 
     public static final List<Location> MINECRAFT_BLOCKS = List.of(
-            BLOCK_MC_PARENT,
-            BLOCK_MC_PARENT_CHAIN,
-            BLOCK_MC_VANILLA,
-            BLOCK_MC_VANILLA_CHAIN
+            BLOCK_MINECRAFT_PARENT,
+            BLOCK_MINECRAFT_PARENT_CHAIN,
+            BLOCK_MINECRAFT_BUILTIN,
+            BLOCK_MINECRAFT_BUILTIN_CHAIN
     );
 
     public static final List<Location> MINECRAFT_ITEMS = List.of(
-            ITEM_MC_PARENT,
-            ITEM_MC_PARENT_CHAIN,
-            ITEM_MC_VANILLA,
-            ITEM_MC_VANILLA_CHAIN
+            ITEM_MINECRAFT_PARENT,
+            ITEM_MINECRAFT_PARENT_CHAIN,
+            ITEM_MINECRAFT_BUILTIN,
+            ITEM_MINECRAFT_BUILTIN_CHAIN
     );
 
     private MinecraftModelTest() {
@@ -96,15 +96,15 @@ public final class MinecraftModelTest {
 
         // Minecraft-specific blocks & items
         if (nexo.getPlatform().is("minecraft")) {
-            registerBlock(nexo, category, BLOCK_MC_PARENT, model(nexo, NexoTestMod.id("models/block_custom_parent_vanilla.json")));
-            registerBlock(nexo, category, BLOCK_MC_PARENT_CHAIN, model(nexo, NexoTestMod.id("models/block_custom_parent_vanilla_chain.json")));
-            registerBlock(nexo, category, BLOCK_MC_VANILLA, model(nexo, Location.of("minecraft", "block/heavy_core")));
-            registerBlock(nexo, category, BLOCK_MC_VANILLA_CHAIN, model(nexo, Location.of("minecraft", "block/diamond_block")));
+            registerBlock(nexo, category, BLOCK_MINECRAFT_PARENT, model(nexo, NexoTestMod.id("models/block_custom_parent_minecraft.json")));
+            registerBlock(nexo, category, BLOCK_MINECRAFT_PARENT_CHAIN, model(nexo, NexoTestMod.id("models/block_custom_parent_minecraft_chain.json")));
+            registerBlock(nexo, category, BLOCK_MINECRAFT_BUILTIN, model(nexo, Location.of("minecraft", "block/heavy_core")));
+            registerBlock(nexo, category, BLOCK_MINECRAFT_BUILTIN_CHAIN, model(nexo, Location.of("minecraft", "block/diamond_block")));
 
-            registerItem(nexo, category, ITEM_MC_PARENT, model(nexo, NexoTestMod.id("models/item_custom_parent_vanilla.json")));
-            registerItem(nexo, category, ITEM_MC_PARENT_CHAIN, model(nexo, NexoTestMod.id("models/item_custom_parent_vanilla_chain.json")));
-            registerItem(nexo, category, ITEM_MC_VANILLA, model(nexo, Location.of("minecraft", "item/spyglass_in_hand")));
-            registerItem(nexo, category, ITEM_MC_VANILLA_CHAIN, model(nexo, Location.of("minecraft", "item/diamond_sword")));
+            registerItem(nexo, category, ITEM_MINECRAFT_PARENT, model(nexo, NexoTestMod.id("models/item_custom_parent_minecraft.json")));
+            registerItem(nexo, category, ITEM_MINECRAFT_PARENT_CHAIN, model(nexo, NexoTestMod.id("models/item_custom_parent_minecraft_chain.json")));
+            registerItem(nexo, category, ITEM_MINECRAFT_BUILTIN, model(nexo, Location.of("minecraft", "item/spyglass_in_hand")));
+            registerItem(nexo, category, ITEM_MINECRAFT_BUILTIN_CHAIN, model(nexo, Location.of("minecraft", "item/diamond_sword")));
         }
 
         ScreenBase<Text> itemsScreen = ModelTestHelper.registerItemsScreen(nexo, NexoTestMod.id("model_items_screen"), 4);
@@ -227,7 +227,7 @@ public final class MinecraftModelTest {
                         ImageAssertions.assertNotBlank(shot, "Minecraft block models screenshot must not be blank");
                         ImageAssertions.assertMatchesGolden(ctx.nexo(), "minecraft_model/minecraft_blocks", shot);
                     })
-                    .build(), NexoTestMod.id("minecraft_model_vanilla_blocks"));
+                    .build(), NexoTestMod.id("minecraft_model_minecraft_blocks"));
 
             nexo.registerFeature(SimpleTest.client()
                     .resolution(192, 64)
@@ -251,7 +251,7 @@ public final class MinecraftModelTest {
                         ImageAssertions.assertNotBlank(shot, "Minecraft item models GUI screenshot must not be blank");
                         ImageAssertions.assertMatchesGolden(ctx.nexo(), "minecraft_model/minecraft_items_ui", shot);
                     })
-                    .build(), NexoTestMod.id("minecraft_model_vanilla_items_ui"));
+                    .build(), NexoTestMod.id("minecraft_model_minecraft_items_ui"));
         }
     }
 
@@ -275,13 +275,13 @@ public final class MinecraftModelTest {
     }
 
     private static void assertMinecraftItemTransforms(@NotNull Nexo nexo) {
-        Model vanillaParent = loadModel(nexo, NexoTestMod.id("models/item_custom_parent_vanilla.json"));
-        TestAssertions.assertNotNull(vanillaParent.transform(Location.of("minecraft", "thirdperson_righthand")), "item_custom_parent_vanilla must inherit vanilla thirdperson_righthand");
-        TestAssertions.assertNotNull(vanillaParent.transform(Location.of("minecraft", "firstperson_righthand")), "item_custom_parent_vanilla must inherit vanilla firstperson_righthand");
+        Model minecraftParent = loadModel(nexo, NexoTestMod.id("models/item_custom_parent_minecraft.json"));
+        TestAssertions.assertNotNull(minecraftParent.transform(Location.of("minecraft", "thirdperson_righthand")), "item_custom_parent_minecraft must inherit Minecraft thirdperson_righthand");
+        TestAssertions.assertNotNull(minecraftParent.transform(Location.of("minecraft", "firstperson_righthand")), "item_custom_parent_minecraft must inherit Minecraft firstperson_righthand");
 
-        Model vanillaChain = loadModel(nexo, NexoTestMod.id("models/item_custom_parent_vanilla_chain.json"));
-        TestAssertions.assertNotNull(vanillaChain.transform(Location.of("minecraft", "thirdperson_righthand")), "item_custom_parent_vanilla_chain must inherit handheld thirdperson_righthand");
-        TestAssertions.assertNotNull(vanillaChain.transform(Location.of("minecraft", "firstperson_righthand")), "item_custom_parent_vanilla_chain must inherit handheld firstperson_righthand");
+        Model minecraftChain = loadModel(nexo, NexoTestMod.id("models/item_custom_parent_minecraft_chain.json"));
+        TestAssertions.assertNotNull(minecraftChain.transform(Location.of("minecraft", "thirdperson_righthand")), "item_custom_parent_minecraft_chain must inherit handheld thirdperson_righthand");
+        TestAssertions.assertNotNull(minecraftChain.transform(Location.of("minecraft", "firstperson_righthand")), "item_custom_parent_minecraft_chain must inherit handheld firstperson_righthand");
     }
 
     private static @NotNull Model loadModel(@NotNull Nexo nexo, @NotNull Location location) {
