@@ -62,6 +62,7 @@ public abstract class MinecraftRegistryHandler {
                 this.addBuiltinRegistryListener(type);
             }
         }
+        this.addAttributeRegistryListener();
     }
 
     public abstract void run(@NotNull Runnable registration);
@@ -135,6 +136,8 @@ public abstract class MinecraftRegistryHandler {
     protected abstract <T> @NotNull Registry<T> createRegistry(@NotNull ResourceKey<Registry<T>> registryKey);
 
     protected abstract <M> void addBuiltinRegistryListener(@NotNull MinecraftFeature.Type<?, M> type);
+
+    protected abstract void addAttributeRegistryListener();
 
     public abstract <D> void registerDataAttachment(@NotNull DataBase<D> data);
 

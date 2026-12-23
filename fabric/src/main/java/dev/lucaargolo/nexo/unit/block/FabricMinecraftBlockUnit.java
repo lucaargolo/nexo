@@ -5,15 +5,18 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
+import dev.lucaargolo.nexo.api.feature.data.DataModifier;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
+import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.unit.FabricAttachmentData;
 import dev.lucaargolo.nexo.unit.FabricFluidStorageVault;
 import dev.lucaargolo.nexo.unit.FabricItemStorageVault;
+import dev.lucaargolo.nexo.unit.MinecraftDataModifiers;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
@@ -31,6 +34,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 
@@ -57,7 +61,7 @@ public class FabricMinecraftBlockUnit extends MinecraftBlockUnit{
     }
 
     @Override
-    public <D> D getData(@NotNull DataBase<D> data) {
+    public <D> D getBaseData(@NotNull DataBase<D> data) {
         if (data instanceof DataBase.Constrained<?> constrained && this.feature.initialData().contains(constrained)) {
             return data.cast(MinecraftUnit.getStateData(this.state, constrained));
         } else if (this.entity != null) {
@@ -67,6 +71,15 @@ public class FabricMinecraftBlockUnit extends MinecraftBlockUnit{
         } else {
             throw new IllegalArgumentException("Tried to get non-constrained data " + data + " from non-dynamic MinecraftBlockUnit");
         }
+    }
+
+    @Override
+    public <D> D getData(@NotNull DataBase<D> data) {
+        D base = this.getBaseData(data);
+        if (this.entity != null) {
+            return FabricAttachmentData.applyModifiers(this.nexo, this.entity, data, base);
+        }
+        return MinecraftDataModifiers.apply(this, null, data, base);
     }
 
     @NotNull
@@ -86,6 +99,47 @@ public class FabricMinecraftBlockUnit extends MinecraftBlockUnit{
         } else {
             throw new IllegalArgumentException("Tried to set non-constrained data " + data + " to non-dynamic MinecraftBlockUnit");
         }
+    }
+
+    @Override
+    public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull DataBase<D> data) {
+        if (this.entity != null) {
+            return FabricAttachmentData.getModifiers(this.nexo, this.entity, data);
+        }
+        return MinecraftDataModifiers.getModifiers(this, null, data);
+    }
+
+    @Override
+    public <D> @NotNull BlockUnit addModifier(@NotNull DataBase<D> data, @NotNull DataModifier<D> modifier) {
+        if (this.entity != null) {
+            FabricAttachmentData.addModifier(this.nexo, this.entity, data, modifier);
+            return this;
+        }
+        if (modifier.persistent()) {
+            throw new IllegalArgumentException("Cannot add persistent modifier to non-dynamic MinecraftBlockUnit");
+        }
+        MinecraftDataModifiers.addTransient(this, data, modifier);
+        return this;
+    }
+
+    @Override
+    public <D> @NotNull BlockUnit removeModifier(@NotNull DataBase<D> data, @NotNull Location id) {
+        if (this.entity != null) {
+            FabricAttachmentData.removeModifier(this.nexo, this.entity, data, id);
+        } else {
+            MinecraftDataModifiers.removeTransient(this, data, id);
+        }
+        return this;
+    }
+
+    @Override
+    public <D> @NotNull BlockUnit clearModifiers(@NotNull DataBase<D> data) {
+        if (this.entity != null) {
+            FabricAttachmentData.clearModifiers(this.nexo, this.entity, data);
+        } else {
+            MinecraftDataModifiers.clearTransient(this, data);
+        }
+        return this;
     }
 
     @Override

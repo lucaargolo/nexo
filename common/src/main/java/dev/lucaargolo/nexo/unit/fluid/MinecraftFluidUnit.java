@@ -2,10 +2,13 @@ package dev.lucaargolo.nexo.unit.fluid;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
+import dev.lucaargolo.nexo.api.feature.data.DataModifier;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.unit.MinecraftDataModifiers;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import net.minecraft.core.BlockPos;
@@ -15,6 +18,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3i;
 
+import java.util.Collection;
 import java.util.List;
 
 public abstract class MinecraftFluidUnit extends FluidUnit {
@@ -58,7 +62,7 @@ public abstract class MinecraftFluidUnit extends FluidUnit {
     }
 
     @Override
-    public <D> @Nullable D getData(@NotNull DataBase<D> data) {
+    public <D> @Nullable D getBaseData(@NotNull DataBase<D> data) {
         if (data instanceof DataBase.Constrained<?> constrained && this.feature.initialData().contains(constrained)) {
             return data.cast(MinecraftUnit.getStateData(this.getState(), constrained));
         } else if (data instanceof DataBase.Constrained<?>) {
@@ -66,6 +70,11 @@ public abstract class MinecraftFluidUnit extends FluidUnit {
         } else {
             throw new IllegalArgumentException("Tried to get non-constrained data " + data + " from MinecraftFluidUnit");
         }
+    }
+
+    @Override
+    public <D> @Nullable D getData(@NotNull DataBase<D> data) {
+        return MinecraftDataModifiers.apply(this, null, data, this.getBaseData(data));
     }
 
     @NotNull
@@ -85,6 +94,32 @@ public abstract class MinecraftFluidUnit extends FluidUnit {
         } else {
             throw new IllegalArgumentException("Tried to set non-constrained data " + data + " to MinecraftFluidUnit");
         }
+    }
+
+    @Override
+    public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull DataBase<D> data) {
+        return MinecraftDataModifiers.getModifiers(this, null, data);
+    }
+
+    @Override
+    public <D> @NotNull FluidUnit addModifier(@NotNull DataBase<D> data, @NotNull DataModifier<D> modifier) {
+        if (modifier.persistent()) {
+            throw new IllegalArgumentException("Cannot add persistent modifier to MinecraftFluidUnit");
+        }
+        MinecraftDataModifiers.addTransient(this, data, modifier);
+        return this;
+    }
+
+    @Override
+    public <D> @NotNull FluidUnit removeModifier(@NotNull DataBase<D> data, @NotNull Location id) {
+        MinecraftDataModifiers.removeTransient(this, data, id);
+        return this;
+    }
+
+    @Override
+    public <D> @NotNull FluidUnit clearModifiers(@NotNull DataBase<D> data) {
+        MinecraftDataModifiers.clearTransient(this, data);
+        return this;
     }
 
 

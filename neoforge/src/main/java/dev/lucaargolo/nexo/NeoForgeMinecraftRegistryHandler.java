@@ -15,6 +15,7 @@ import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.event.DynamicRegistrySetupEvent;
 import dev.lucaargolo.nexo.event.WorldDimensionsBakeEvent;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
+import dev.lucaargolo.nexo.feature.data.MinecraftAttributeData;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.item.MinecraftItemCategory;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
@@ -32,6 +33,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -179,6 +181,15 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
         } else {
             RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY).registry(type.registry()).ifPresent(listener);
         }
+    }
+
+    @Override
+    protected void addAttributeRegistryListener() {
+        Consumer<Holder<Attribute>> consumer = holder -> emitFeatureRegistered(MinecraftAttributeData.index(this.nexo(), holder));
+        BuiltInRegistries.ATTRIBUTE.addCallback((AddCallback<Attribute>) (r, raw, id, value) -> {
+            consumer.accept(r.getHolder(id).orElseThrow());
+        });
+        BuiltInRegistries.ATTRIBUTE.holders().toList().forEach(consumer);
     }
 
     @Override

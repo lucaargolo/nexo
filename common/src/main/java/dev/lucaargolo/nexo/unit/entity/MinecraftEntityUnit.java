@@ -3,6 +3,8 @@ package dev.lucaargolo.nexo.unit.entity;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.Vault;
+import dev.lucaargolo.nexo.api.feature.data.DataBase;
+import dev.lucaargolo.nexo.api.feature.data.DataModifier;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.role.Role;
@@ -11,21 +13,33 @@ import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.feature.data.MinecraftAttributeData;
 import dev.lucaargolo.nexo.mixin.unit.AbstractHorseAccessor;
+import dev.lucaargolo.nexo.mixin.unit.AttributeInstanceAccessor;
 import dev.lucaargolo.nexo.unit.MinecraftContainerVault;
 import dev.lucaargolo.nexo.unit.MinecraftEquipmentVault;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit implements MinecraftUnit<E> {
@@ -103,6 +117,73 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
             return container;
         }
         return this.entity instanceof AbstractHorse horse ? ((AbstractHorseAccessor) horse).nexo$getInventory() : null;
+    }
+
+    protected @NotNull List<@NotNull DataBase<?>> attributeData() {
+        if (!(this.entity instanceof LivingEntity living)) {
+            return List.of();
+        }
+        List<@NotNull DataBase<?>> list = new ArrayList<>();
+        BuiltInRegistries.ATTRIBUTE.holders().forEach(holder -> {
+            if (living.getAttributes().hasAttribute(holder)) {
+                list.add(MinecraftAttributeData.index(this.nexo, holder));
+            }
+        });
+        return list;
+    }
+
+    protected @Nullable AttributeInstance attributeInstance(@NotNull DataBase<?> data) {
+        if (data instanceof MinecraftAttributeData attributeData && this.entity instanceof LivingEntity living) {
+            return living.getAttribute(attributeData.attribute());
+        }
+        return null;
+    }
+
+    protected @Nullable Double getAttributeData(@NotNull MinecraftAttributeData data, @NotNull AttributeInstance instance, @NotNull Collection<@NotNull DataModifier<Double>> extraModifiers) {
+        double value = instance.getValue();
+        if (extraModifiers.isEmpty()) {
+            return value;
+        }
+        Double modified = DataModifier.apply(value, extraModifiers);
+        return modified != null ? data.sanitize(modified) : null;
+    }
+
+    protected @NotNull Collection<@NotNull DataModifier<Double>> getAttributeModifiers(@NotNull AttributeInstance instance, @NotNull Collection<@NotNull DataModifier<Double>> extraModifiers) {
+        Map<Location, DataModifier<Double>> result = new LinkedHashMap<>();
+        Map<ResourceLocation, AttributeModifier> permanent = ((AttributeInstanceAccessor) instance).nexo$getPermanentModifiers();
+        for (AttributeModifier modifier : instance.getModifiers()) {
+            DataModifier.Numeric<Double> converted = MinecraftAttributeData.fromMinecraft(modifier, permanent.containsKey(modifier.id()));
+            result.put(converted.id(), converted);
+        }
+        for (DataModifier<Double> extra : extraModifiers) {
+            result.put(extra.id(), extra);
+        }
+        return List.copyOf(result.values());
+    }
+
+    protected boolean addNativeAttributeModifier(@NotNull AttributeInstance instance, @NotNull DataModifier<?> modifier) {
+        ResourceLocation id = NexoMinecraft.rl(modifier.id());
+        instance.removeModifier(id);
+        if (modifier instanceof DataModifier.Numeric<?> numeric) {
+            AttributeModifier mcModifier = MinecraftAttributeData.toMinecraft(numeric);
+            if (numeric.persistent()) {
+                instance.addPermanentModifier(mcModifier);
+            } else {
+                instance.addTransientModifier(mcModifier);
+            }
+            return true;
+        }
+        return false;
+    }
+
+    protected void removeNativeAttributeModifier(@NotNull AttributeInstance instance, @NotNull Location id) {
+        instance.removeModifier(NexoMinecraft.rl(id));
+    }
+
+    protected void clearNativeAttributeModifiers(@NotNull AttributeInstance instance) {
+        for (AttributeModifier modifier : List.copyOf(instance.getModifiers())) {
+            instance.removeModifier(modifier.id());
+        }
     }
 
 }

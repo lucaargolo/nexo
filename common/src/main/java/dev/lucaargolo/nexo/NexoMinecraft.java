@@ -53,6 +53,7 @@ import dev.lucaargolo.nexo.language.MinecraftLanguageHandler;
 import dev.lucaargolo.nexo.mixed.UnitCacheMixed;
 import dev.lucaargolo.nexo.render.MinecraftRenderingHandler;
 import dev.lucaargolo.nexo.resource.MinecraftResourceType;
+import dev.lucaargolo.nexo.unit.MinecraftDataModifiers;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import dev.lucaargolo.nexo.unit.block.MinecraftBlockUnit;
 import dev.lucaargolo.nexo.unit.command.MinecraftCommandUnit;
@@ -150,6 +151,7 @@ public abstract class NexoMinecraft implements Nexo {
         this.registryHandler.run(() -> {
             try {
                 this.registerFeature(TextData.TEXT, Location.of(MOD_ID, "text"));
+                this.registerFeature(MinecraftDataModifiers.DATA, MinecraftDataModifiers.LOCATION);
                 this.audioHandler.init();
                 MinecraftRecipe.init(this);
                 MinecraftLoot.init(this);

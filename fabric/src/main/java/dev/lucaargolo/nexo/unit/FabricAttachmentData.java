@@ -3,6 +3,8 @@ package dev.lucaargolo.nexo.unit;
 import dev.lucaargolo.nexo.FabricMinecraftRegistryHandler;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
+import dev.lucaargolo.nexo.api.feature.data.DataModifier;
+import dev.lucaargolo.nexo.api.util.Location;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.impl.attachment.AttachmentTargetImpl;
@@ -11,6 +13,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 
@@ -28,7 +31,9 @@ public final class FabricAttachmentData {
             for (AttachmentType<?> type : attachments.keySet()) {
                 DataBase<?> data = ((FabricMinecraftRegistryHandler) nexo.getRegistryHandler()).getAttachmentData(type);
                 if (data != null) {
-                    list.add(data);
+                    if (!MinecraftDataModifiers.isInternal(data)) {
+                        list.add(data);
+                    }
                     if (attachmentTag != null) {
                         attachmentTag.remove(type.identifier().toString());
                     }
@@ -53,6 +58,54 @@ public final class FabricAttachmentData {
     public static <D> void setData(@NotNull NexoMinecraft nexo, @NotNull AttachmentTarget target, @NotNull DataBase<D> data, @Nullable D value) {
         AttachmentType<D> type = ((FabricMinecraftRegistryHandler) nexo.getRegistryHandler()).getDataAttachment(data);
         target.setAttached(type, value);
+    }
+
+    public static @Nullable MinecraftDataModifiers.Store getModifierStore(@NotNull NexoMinecraft nexo, @NotNull AttachmentTarget target) {
+        AttachmentType<MinecraftDataModifiers.Store> type = ((FabricMinecraftRegistryHandler) nexo.getRegistryHandler()).getDataAttachment(MinecraftDataModifiers.DATA);
+        return target.getAttached(type);
+    }
+
+    public static void setModifierStore(@NotNull NexoMinecraft nexo, @NotNull AttachmentTarget target, @NotNull MinecraftDataModifiers.Store store) {
+        AttachmentType<MinecraftDataModifiers.Store> type = ((FabricMinecraftRegistryHandler) nexo.getRegistryHandler()).getDataAttachment(MinecraftDataModifiers.DATA);
+        target.setAttached(type, store.isEmpty() ? null : store);
+    }
+
+    public static <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull NexoMinecraft nexo, @NotNull AttachmentTarget target, @NotNull DataBase<D> data) {
+        return MinecraftDataModifiers.getModifiers(target, getModifierStore(nexo, target), data);
+    }
+
+    public static <D> @Nullable D applyModifiers(@NotNull NexoMinecraft nexo, @NotNull AttachmentTarget target, @NotNull DataBase<D> data, @Nullable D base) {
+        return MinecraftDataModifiers.apply(target, getModifierStore(nexo, target), data, base);
+    }
+
+    public static <D> void addModifier(@NotNull NexoMinecraft nexo, @NotNull AttachmentTarget target, @NotNull DataBase<D> data, @NotNull DataModifier<D> modifier) {
+        MinecraftDataModifiers.Store store = getModifierStore(nexo, target);
+        if (modifier.persistent()) {
+            MinecraftDataModifiers.removeTransient(target, data, modifier.id());
+            MinecraftDataModifiers.Store next = (store != null ? store : MinecraftDataModifiers.Store.EMPTY).with(data.location(), modifier);
+            setModifierStore(nexo, target, next);
+        } else {
+            if (store != null) {
+                setModifierStore(nexo, target, store.without(data.location(), modifier.id()));
+            }
+            MinecraftDataModifiers.addTransient(target, data, modifier);
+        }
+    }
+
+    public static <D> void removeModifier(@NotNull NexoMinecraft nexo, @NotNull AttachmentTarget target, @NotNull DataBase<D> data, @NotNull Location id) {
+        MinecraftDataModifiers.removeTransient(target, data, id);
+        MinecraftDataModifiers.Store store = getModifierStore(nexo, target);
+        if (store != null) {
+            setModifierStore(nexo, target, store.without(data.location(), id));
+        }
+    }
+
+    public static <D> void clearModifiers(@NotNull NexoMinecraft nexo, @NotNull AttachmentTarget target, @NotNull DataBase<D> data) {
+        MinecraftDataModifiers.clearTransient(target, data);
+        MinecraftDataModifiers.Store store = getModifierStore(nexo, target);
+        if (store != null) {
+            setModifierStore(nexo, target, store.withoutAll(data.location()));
+        }
     }
 
 }

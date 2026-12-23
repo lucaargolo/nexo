@@ -10,6 +10,7 @@
     "recipe.RecipeManagerMixin",
     "tag.TagLoaderMixin",
     "unit.AbstractHorseAccessor",
+    "unit.AttributeInstanceAccessor",
     "unit.UnitCacheMixin"
   ],
   "client": [

@@ -5,14 +5,17 @@ import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
+import dev.lucaargolo.nexo.api.feature.data.DataModifier;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -26,6 +29,7 @@ public class MinecraftRecipeUnit extends RecipeUnit {
     private final @Nullable WorldUnit world;
     private final @Nullable VaultProvider backingVaults;
     private final @NotNull Map<@NotNull DataBase<?>, @Nullable Object> dataValues = new LinkedHashMap<>();
+    private final @NotNull Map<@NotNull DataBase<?>, @NotNull Map<@NotNull Location, @NotNull DataModifier<?>>> dataModifiers = new LinkedHashMap<>();
     private final @NotNull Map<@NotNull Class<?>, @NotNull Map<@NotNull String, Vault.@NotNull Slotted<?>>> ownedVaults = new LinkedHashMap<>();
 
     public MinecraftRecipeUnit(@NotNull NexoMinecraft nexo, @NotNull RecipeBase feature, @Nullable Role role, @Nullable WorldUnit world, @Nullable VaultProvider backingVaults) {
@@ -49,7 +53,7 @@ public class MinecraftRecipeUnit extends RecipeUnit {
 
     @Override
     @SuppressWarnings("unchecked")
-    public @Nullable <D> D getData(@NotNull DataBase<D> data) {
+    public @Nullable <D> D getBaseData(@NotNull DataBase<D> data) {
         Objects.requireNonNull(data, "data");
         if (this.dataValues.containsKey(data)) {
             return (D) this.dataValues.get(data);
@@ -63,6 +67,11 @@ public class MinecraftRecipeUnit extends RecipeUnit {
     }
 
     @Override
+    public @Nullable <D> D getData(@NotNull DataBase<D> data) {
+        return DataModifier.apply(this.getBaseData(data), this.getModifiers(data));
+    }
+
+    @Override
     public @NotNull <D> RecipeUnit setData(@NotNull DataBase<D> data, @Nullable D value) {
         Objects.requireNonNull(data, "data");
         if (value == null) {
@@ -70,6 +79,46 @@ public class MinecraftRecipeUnit extends RecipeUnit {
         } else {
             this.dataValues.put(data, value);
         }
+        return this;
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull DataBase<D> data) {
+        Objects.requireNonNull(data, "data");
+        Map<Location, DataModifier<?>> mods = this.dataModifiers.get(data);
+        if (mods == null || mods.isEmpty()) {
+            return List.of();
+        }
+        return (Collection<DataModifier<D>>) (Collection<?>) List.copyOf(mods.values());
+    }
+
+    @Override
+    public <D> @NotNull RecipeUnit addModifier(@NotNull DataBase<D> data, @NotNull DataModifier<D> modifier) {
+        Objects.requireNonNull(data, "data");
+        Objects.requireNonNull(modifier, "modifier");
+        this.dataModifiers.computeIfAbsent(data, ignored -> new LinkedHashMap<>()).put(modifier.id(), modifier);
+        return this;
+    }
+
+    @Override
+    public <D> @NotNull RecipeUnit removeModifier(@NotNull DataBase<D> data, @NotNull Location id) {
+        Objects.requireNonNull(data, "data");
+        Objects.requireNonNull(id, "id");
+        Map<Location, DataModifier<?>> mods = this.dataModifiers.get(data);
+        if (mods != null) {
+            mods.remove(id);
+            if (mods.isEmpty()) {
+                this.dataModifiers.remove(data);
+            }
+        }
+        return this;
+    }
+
+    @Override
+    public <D> @NotNull RecipeUnit clearModifiers(@NotNull DataBase<D> data) {
+        Objects.requireNonNull(data, "data");
+        this.dataModifiers.remove(data);
         return this;
     }
 

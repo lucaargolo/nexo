@@ -15,6 +15,7 @@ import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.event.WorldDimensionsBakeCallback;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
+import dev.lucaargolo.nexo.feature.data.MinecraftAttributeData;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.item.MinecraftItemCategory;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
@@ -129,6 +130,13 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
             RegistryEntryAddedCallback.allEntries(registry, holder -> {
                 emitFeatureRegistered(type.index(this.nexo(), holder));
             });
+        });
+    }
+
+    @Override
+    protected void addAttributeRegistryListener() {
+        RegistryEntryAddedCallback.allEntries(BuiltInRegistries.ATTRIBUTE, holder -> {
+            emitFeatureRegistered(MinecraftAttributeData.index(this.nexo(), holder));
         });
     }
 
