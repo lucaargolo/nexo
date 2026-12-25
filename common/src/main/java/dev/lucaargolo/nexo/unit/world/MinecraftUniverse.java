@@ -1,0 +1,257 @@
+package dev.lucaargolo.nexo.unit.world;
+
+import com.mojang.serialization.Codec;
+import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.Universe;
+import dev.lucaargolo.nexo.api.feature.Feature;
+import dev.lucaargolo.nexo.api.feature.data.DataBase;
+import dev.lucaargolo.nexo.api.feature.data.DataModifier;
+import dev.lucaargolo.nexo.api.feature.world.WorldBase;
+import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
+import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.unit.MinecraftDataModifiers;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.RegistryOps;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.datafix.DataFixTypes;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.saveddata.SavedData;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
+public final class MinecraftUniverse implements Universe {
+
+    private static final String STORAGE_NAME = "nexo_universe";
+
+    private final @NotNull NexoMinecraft nexo;
+    private final @NotNull MinecraftServer server;
+
+    public MinecraftUniverse(@NotNull NexoMinecraft nexo, @NotNull MinecraftServer server) {
+        this.nexo = nexo;
+        this.server = server;
+    }
+
+    public @NotNull MinecraftServer server() {
+        return this.server;
+    }
+
+    @Override
+    public @NotNull Nexo nexo() {
+        return this.nexo;
+    }
+
+    @Override
+    public @NotNull Side side() {
+        return Side.SERVER;
+    }
+
+    @Override
+    public @NotNull WorldUnit primary() {
+        return this.nexo.levelToUnit(this.server.overworld());
+    }
+
+    @Override
+    public @Nullable WorldUnit world(@NotNull WorldBase world) {
+        ResourceKey<Level> key = ResourceKey.create(Registries.DIMENSION, NexoMinecraft.rl(world.location()));
+        ServerLevel level = this.server.getLevel(key);
+        return level != null ? this.nexo.levelToUnit(level) : null;
+    }
+
+    @Override
+    public @NotNull Collection<@NotNull WorldUnit> worlds() {
+        List<@NotNull WorldUnit> result = new ArrayList<>();
+        for (ServerLevel level : this.server.getAllLevels()) {
+            result.add(this.nexo.levelToUnit(level));
+        }
+        return Collections.unmodifiableList(result);
+    }
+
+    @Override
+    public @NotNull Collection<@NotNull EntityUnit> players() {
+        List<@NotNull EntityUnit> result = new ArrayList<>();
+        for (ServerPlayer player : this.server.getPlayerList().getPlayers()) {
+            result.add(this.nexo.entityToUnit(player));
+        }
+        return Collections.unmodifiableList(result);
+    }
+
+    @Override
+    public @Nullable EntityUnit player(@NotNull UUID uuid) {
+        ServerPlayer player = this.server.getPlayerList().getPlayer(Objects.requireNonNull(uuid, "uuid"));
+        return player != null ? this.nexo.entityToUnit(player) : null;
+    }
+
+    @Override
+    public @NotNull List<@NotNull DataBase<?>> data() {
+        List<@NotNull DataBase<?>> list = new ArrayList<>();
+        for (Location location : this.storage().values.keySet()) {
+            DataBase<?> data = this.nexo.getFeature(Feature.Type.data(), location);
+            if (data != null && !MinecraftDataModifiers.isInternal(data)) {
+                list.add(data);
+            }
+        }
+        return list;
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public <D> @Nullable D getBaseData(@NotNull DataBase<D> data) {
+        return (D) this.storage().values.get(data.location());
+    }
+
+    @Override
+    public <D> @Nullable D getData(@NotNull DataBase<D> data) {
+        return MinecraftDataModifiers.apply(this.server, this.getBaseData(MinecraftDataModifiers.DATA), data, this.getBaseData(data));
+    }
+
+    @Override
+    public <D> @NotNull Universe setData(@NotNull DataBase<D> data, @Nullable D value) {
+        Storage storage = this.storage();
+        if (value == null) {
+            storage.values.remove(data.location());
+        } else {
+            storage.values.put(data.location(), value);
+        }
+        if (data.persistent()) {
+            storage.setDirty();
+        }
+        if (data.synced()) {
+            this.nexo.syncUniverseData(this, data, value);
+        }
+        return this;
+    }
+
+    @Override
+    public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull DataBase<D> data) {
+        return MinecraftDataModifiers.getModifiers(this.server, this.getBaseData(MinecraftDataModifiers.DATA), data);
+    }
+
+    @Override
+    public <D> @NotNull Universe addModifier(@NotNull DataBase<D> data, @NotNull DataModifier<D> modifier) {
+        MinecraftDataModifiers.Store store = this.getBaseData(MinecraftDataModifiers.DATA);
+        if (modifier.persistent()) {
+            MinecraftDataModifiers.removeTransient(this.server, data, modifier.id());
+            MinecraftDataModifiers.Store next = (store != null ? store : MinecraftDataModifiers.Store.EMPTY).with(data.location(), modifier);
+            this.setData(MinecraftDataModifiers.DATA, next.isEmpty() ? null : next);
+        } else {
+            if (store != null) {
+                MinecraftDataModifiers.Store next = store.without(data.location(), modifier.id());
+                this.setData(MinecraftDataModifiers.DATA, next.isEmpty() ? null : next);
+            }
+            MinecraftDataModifiers.addTransient(this.server, data, modifier);
+        }
+        return this;
+    }
+
+    @Override
+    public <D> @NotNull Universe removeModifier(@NotNull DataBase<D> data, @NotNull Location id) {
+        MinecraftDataModifiers.removeTransient(this.server, data, id);
+        MinecraftDataModifiers.Store store = this.getBaseData(MinecraftDataModifiers.DATA);
+        if (store != null) {
+            MinecraftDataModifiers.Store next = store.without(data.location(), id);
+            this.setData(MinecraftDataModifiers.DATA, next.isEmpty() ? null : next);
+        }
+        return this;
+    }
+
+    @Override
+    public <D> @NotNull Universe clearModifiers(@NotNull DataBase<D> data) {
+        MinecraftDataModifiers.clearTransient(this.server, data);
+        MinecraftDataModifiers.Store store = this.getBaseData(MinecraftDataModifiers.DATA);
+        if (store != null) {
+            MinecraftDataModifiers.Store next = store.withoutAll(data.location());
+            this.setData(MinecraftDataModifiers.DATA, next.isEmpty() ? null : next);
+        }
+        return this;
+    }
+
+    public void sync(@NotNull ServerPlayer player) {
+        EntityUnit target = this.nexo.entityToUnit(player);
+        for (Map.Entry<Location, Object> entry : this.storage().values.entrySet()) {
+            DataBase<?> data = this.nexo.getFeature(Feature.Type.data(), entry.getKey());
+            if (data != null && data.synced()) {
+                this.nexo.syncUniverseData(target, data, entry.getValue());
+            }
+        }
+    }
+
+    private @NotNull Storage storage() {
+        return this.server.overworld().getDataStorage().computeIfAbsent(Storage.factory(this.nexo), STORAGE_NAME);
+    }
+
+    private static final class Storage extends SavedData {
+
+        private final @NotNull NexoMinecraft nexo;
+        private final @NotNull Map<Location, Object> values = new ConcurrentHashMap<>();
+
+        private Storage(@NotNull NexoMinecraft nexo) {
+            this.nexo = nexo;
+        }
+
+        private static @NotNull Factory<Storage> factory(@NotNull NexoMinecraft nexo) {
+            return new Factory<>(() -> new Storage(nexo), (tag, lookup) -> load(nexo, tag, lookup), DataFixTypes.LEVEL);
+        }
+
+        private static @NotNull Storage load(@NotNull NexoMinecraft nexo, @NotNull CompoundTag tag, HolderLookup.@NotNull Provider lookup) {
+            Storage storage = new Storage(nexo);
+            RegistryOps<Tag> ops = lookup.createSerializationContext(NbtOps.INSTANCE);
+            for (String key : tag.getAllKeys()) {
+                Location location = Location.parse(key);
+                DataBase<?> data = nexo.getFeature(Feature.Type.data(), location);
+                Tag element = tag.get(key);
+                if (data != null && data.persistent() && element != null) {
+                    decode(storage, location, data, ops, element);
+                }
+            }
+            return storage;
+        }
+
+        private static <D> void decode(@NotNull Storage storage, @NotNull Location location, @NotNull DataBase<D> data, @NotNull RegistryOps<Tag> ops, @NotNull Tag element) {
+            Codec<D> codec = NexoMinecraft.codec(data);
+            codec.parse(ops, element)
+                    .resultOrPartial(err -> NexoMinecraft.LOGGER.error("Failed to decode universe data {}: {}", location, err))
+                    .ifPresent(value -> storage.values.put(location, value));
+        }
+
+        @Override
+        public @NotNull CompoundTag save(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider lookup) {
+            RegistryOps<Tag> ops = lookup.createSerializationContext(NbtOps.INSTANCE);
+            for (Map.Entry<Location, Object> entry : this.values.entrySet()) {
+                DataBase<?> data = this.nexo.getFeature(Feature.Type.data(), entry.getKey());
+                if (data != null && data.persistent()) {
+                    encode(tag, entry.getKey(), data, entry.getValue(), ops);
+                }
+            }
+            return tag;
+        }
+
+        @SuppressWarnings("unchecked")
+        private static <D> void encode(@NotNull CompoundTag tag, @NotNull Location location, @NotNull DataBase<D> data, @NotNull Object value, @NotNull RegistryOps<Tag> ops) {
+            Codec<D> codec = NexoMinecraft.codec(data);
+            codec.encodeStart(ops, (D) value)
+                    .resultOrPartial(err -> NexoMinecraft.LOGGER.error("Failed to encode universe data {}: {}", location, err))
+                    .ifPresent(encoded -> tag.put(location.toString(), encoded));
+        }
+
+    }
+
+}

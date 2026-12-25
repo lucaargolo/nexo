@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.api.unit.entity;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.Universe;
 import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.DataProvider;
 import dev.lucaargolo.nexo.api.feature.SideProvider;
@@ -29,6 +30,11 @@ public abstract class EntityUnit extends Unit<EntityBase> implements SideProvide
     }
 
     public abstract @Nullable WorldUnit world();
+
+    public @Nullable Universe universe() {
+        WorldUnit world = this.world();
+        return world != null ? world.universe() : null;
+    }
 
     public abstract @NotNull Vector3d position();
 

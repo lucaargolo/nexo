@@ -118,8 +118,7 @@ public class MinecraftRoleType<F extends Feature<?, ?>, M, E, P> {
         return () -> innerUncraft(nexo, crafted, registered(type));
     }
 
-    @Nullable
-    private static <M> Role innerUncraft(@NotNull NexoMinecraft nexo, @NotNull M crafted, @NotNull List<@NotNull MinecraftRoleType<?, ?, ?, ?>> list) {
+    private static <M> @Nullable Role innerUncraft(@NotNull NexoMinecraft nexo, @NotNull M crafted, @NotNull List<@NotNull MinecraftRoleType<?, ?, ?, ?>> list) {
         for (MinecraftRoleType<?, ?, ?, ?> roleType : list) {
             Role role = roleType.innerUncraft(nexo, crafted);
             if (role != null) {

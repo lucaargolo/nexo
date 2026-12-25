@@ -19,7 +19,8 @@ import java.util.List;
 @Mixin(SpriteLoader.class)
 public class SpriteLoaderMixin {
 
-    @Final @Shadow
+    @Final
+    @Shadow
     private @NotNull ResourceLocation location;
 
     @ModifyVariable(method = "stitch", at = @At("HEAD"), argsOnly = true)

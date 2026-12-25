@@ -97,9 +97,8 @@ public abstract class MinecraftItemUnit extends ItemUnit implements MinecraftUni
         return MinecraftDataModifiers.apply(this.stack, store, data, base);
     }
 
-    @NotNull
     @Override
-    public <D> ItemUnit setData(@NotNull DataBase<D> data, @Nullable D value) {
+    public <D> @NotNull ItemUnit setData(@NotNull DataBase<D> data, @Nullable D value) {
         DataComponentType<D> component = find(data);
         if (value == null) {
             stack.remove(component);

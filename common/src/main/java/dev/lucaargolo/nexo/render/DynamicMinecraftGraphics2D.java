@@ -31,6 +31,7 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 import java.util.ArrayDeque;
+import java.util.Objects;
 
 @SideExclusive(Side.CLIENT)
 public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoCloseable {
@@ -609,7 +610,7 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
     }
 
     private @NotNull RenderType renderType(@NotNull PrimitiveType type) {
-        VertexLayout layout = java.util.Objects.requireNonNull(format);
+        VertexLayout layout = Objects.requireNonNull(format);
         Location texture = texture();
         Location stitchedLocation = texture == null ? null : stitchedAtlas(texture);
         Location textureLocation = stitchedLocation != null ? stitchedLocation : texture;

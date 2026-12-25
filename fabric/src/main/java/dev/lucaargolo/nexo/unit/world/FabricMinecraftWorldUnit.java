@@ -46,9 +46,8 @@ public class FabricMinecraftWorldUnit extends MinecraftWorldUnit {
         return FabricAttachmentData.applyModifiers(this.nexo, this.level, data, this.getBaseData(data));
     }
 
-    @NotNull
     @Override
-    public <D> WorldUnit setData(@NotNull DataBase<D> data, @Nullable D d) {
+    public <D> @NotNull WorldUnit setData(@NotNull DataBase<D> data, @Nullable D d) {
         FabricAttachmentData.setData(this.nexo, writableLevel(), data, d);
         return this;
     }

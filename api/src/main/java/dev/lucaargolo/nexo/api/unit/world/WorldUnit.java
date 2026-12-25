@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.api.unit.world;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.Universe;
 import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.DataProvider;
 import dev.lucaargolo.nexo.api.feature.Feature;
@@ -47,6 +48,10 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
     protected WorldUnit(@NotNull Nexo nexo, @NotNull WorldBase feature, @Nullable Role role) {
         super(nexo, feature, role);
     }
+
+    public abstract @NotNull Universe universe();
+
+    public abstract @NotNull Collection<@NotNull EntityUnit> players();
 
     public abstract @Nullable BiomeBase getBiome(@NotNull Vector3i pos);
 

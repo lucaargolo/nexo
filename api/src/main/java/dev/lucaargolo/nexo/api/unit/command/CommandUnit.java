@@ -24,15 +24,11 @@ import java.util.Objects;
 @ApiStatus.NonExtendable
 public abstract class CommandUnit extends Unit<CommandBase> implements SideProvider {
 
-    @Nullable
-    private final Node node;
-    @NotNull
-    private final List<@NotNull Node> path = new ArrayList<>();
-    @NotNull
-    private final String input;
+    private final @Nullable Node node;
+    private final @NotNull List<@NotNull Node> path = new ArrayList<>();
+    private final @NotNull String input;
 
-    @NotNull
-    private final Map<@NotNull String, @NotNull Object> arguments = new LinkedHashMap<>();
+    private final @NotNull Map<@NotNull String, @NotNull Object> arguments = new LinkedHashMap<>();
 
     @ApiStatus.Internal
     protected CommandUnit(@NotNull Nexo nexo, @NotNull CommandBase feature, @Nullable Node node, @NotNull String input, @NotNull Map<@NotNull String, ?> arguments) {

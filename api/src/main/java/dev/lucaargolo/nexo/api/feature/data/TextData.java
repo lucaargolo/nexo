@@ -10,11 +10,9 @@ import java.nio.charset.StandardCharsets;
 
 public final class TextData extends DataBase<Text> {
 
-    @NotNull
-    public static final TextData TEXT = new TextData(Text.literal(""));
+    public static final @NotNull TextData TEXT = new TextData(Text.literal(""));
 
-    @NotNull
-    private final Text initial;
+    private final @NotNull Text initial;
 
     public TextData(@NotNull Text initial) {
         this.initial = initial;

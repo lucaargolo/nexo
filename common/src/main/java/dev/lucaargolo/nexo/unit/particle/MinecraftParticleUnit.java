@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.SplittableRandom;
+import java.util.function.Consumer;
 
 public final class MinecraftParticleUnit extends ParticleUnit {
 
@@ -134,7 +135,7 @@ public final class MinecraftParticleUnit extends ParticleUnit {
         this.emitterOrigin.add(delta);
     }
 
-    public void triggerSubEmitters(ParticleBase.SubEmitter.@NotNull Trigger trigger, @NotNull java.util.function.Consumer<@NotNull MinecraftParticleUnit> spawner) {
+    public void triggerSubEmitters(ParticleBase.SubEmitter.@NotNull Trigger trigger, @NotNull Consumer<@NotNull MinecraftParticleUnit> spawner) {
         List<ParticleBase.@NotNull SubEmitter> subEmitters = feature.subEmitters();
         if (subEmitters.isEmpty()) {
             return;
@@ -183,7 +184,7 @@ public final class MinecraftParticleUnit extends ParticleUnit {
         }
     }
 
-    public void tick(@Nullable Level level, @NotNull java.util.function.Consumer<@NotNull MinecraftParticleUnit> subSpawner) {
+    public void tick(@Nullable Level level, @NotNull Consumer<@NotNull MinecraftParticleUnit> subSpawner) {
         if (!alive) {
             return;
         }

@@ -49,6 +49,7 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -497,7 +498,7 @@ public final class MinecraftFeature {
                 throw new IllegalStateException("Feature type has no registry");
             }
             Registry<M> registry = nexo.getRegistryHandler().access().registryOrThrow(this.registry);
-            net.minecraft.resources.ResourceLocation location = registry.getKey(feature);
+            ResourceLocation location = registry.getKey(feature);
             if (location == null) {
                 throw new IllegalArgumentException("Minecraft value is not registered in " + this.registry.location());
             }

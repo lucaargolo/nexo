@@ -11,10 +11,8 @@ import java.util.Map;
 
 public abstract class MinecraftCommandUnit<S> extends CommandUnit implements MinecraftUnit<S> {
 
-    @NotNull
-    protected final NexoMinecraft nexo;
-    @NotNull
-    protected final S source;
+    protected final @NotNull NexoMinecraft nexo;
+    protected final @NotNull S source;
 
     public MinecraftCommandUnit(@NotNull NexoMinecraft nexo, @NotNull CommandBase feature, @Nullable CommandBase.Node node, @NotNull S source, @NotNull String input, @NotNull Map<@NotNull String, ?> arguments) {
         super(nexo, feature, node, input, arguments);

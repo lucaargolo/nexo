@@ -13,8 +13,7 @@ import java.util.List;
 
 public class MinecraftCommand extends CommandBase {
 
-    @NotNull
-    private final NexoMinecraft nexo;
+    private final @NotNull NexoMinecraft nexo;
 
     public MinecraftCommand(@NotNull NexoMinecraft nexo, @NotNull Location location, @NotNull CommandNode<?> commandNode, @NotNull Side side) {
         super(new Node(commandNode.getName(), null, null, null, null, List.of()), side);

@@ -8,8 +8,7 @@ import java.nio.ByteBuffer;
 
 public final class LongData extends DataBase<Long> {
 
-    @NotNull
-    private final Long initial;
+    private final @NotNull Long initial;
 
     public LongData(@NotNull Long initial) {
         this.initial = initial;

@@ -35,6 +35,7 @@ import org.lwjgl.util.freetype.FreeType;
 import java.nio.ByteBuffer;
 import java.nio.IntBuffer;
 import java.util.List;
+import com.mojang.blaze3d.font.TrueTypeGlyphProvider;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -227,7 +228,7 @@ public final class MinecraftFont {
                             "Finding Unicode charmap"
                     );
                     float fontSize = normalizedFreeTypeFontSize(face);
-                    return new com.mojang.blaze3d.font.TrueTypeGlyphProvider(
+                    return new TrueTypeGlyphProvider(
                             nativeData,
                             face,
                             fontSize,

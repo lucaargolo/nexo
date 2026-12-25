@@ -596,8 +596,7 @@ public final class Utils {
             return null;
         }
 
-        @Nullable
-        private Method getFoundMethod(Class<?> type, String memberName, Class<?> returnType, Class<?>[] parameterTypes) {
+        private @Nullable Method getFoundMethod(Class<?> type, String memberName, Class<?> returnType, Class<?>[] parameterTypes) {
             Method method = findDeclaredMethod(type, memberName, returnType, parameterTypes);
             if (method != null) {
                 return method;

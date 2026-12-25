@@ -52,11 +52,9 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
 
     private static final @NotNull List<@NotNull Feature<?, ?>> INVALID = new CopyOnWriteArrayList<>();
 
-    @NotNull
-    private final Supplier<Role> role;
+    private final @NotNull Supplier<Role> role;
 
-    @Nullable
-    private Nexo.Identity identity = null;
+    private @Nullable Nexo.Identity identity = null;
 
     public Feature(@NotNull Supplier<Role> role) {
         this.role = role;

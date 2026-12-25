@@ -10,13 +10,10 @@ import java.util.function.Function;
 
 public final class Location {
 
-    @NotNull
-    private static final Map<String, Map<String, Location>> CACHE = new ConcurrentHashMap<>();
+    private static final @NotNull Map<String, Map<String, Location>> CACHE = new ConcurrentHashMap<>();
 
-    @NotNull
-    private final String namespace;
-    @NotNull
-    private final String path;
+    private final @NotNull String namespace;
+    private final @NotNull String path;
 
     private Location(@NotNull String namespace, @NotNull String path) {
         this.namespace = namespace;

@@ -76,9 +76,8 @@ public abstract class MinecraftFluidUnit extends FluidUnit {
         return MinecraftDataModifiers.apply(this, null, data, this.getBaseData(data));
     }
 
-    @NotNull
     @Override
-    public <D> FluidUnit setData(@NotNull DataBase<D> data, @Nullable D value) {
+    public <D> @NotNull FluidUnit setData(@NotNull DataBase<D> data, @Nullable D value) {
         if (data instanceof DataBase.Constrained<?> constrained && this.feature.initialData().contains(constrained)) {
             if (value == null) {
                 throw new IllegalArgumentException("Constrained state data cannot be null: " + data);

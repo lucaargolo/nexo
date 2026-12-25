@@ -20,10 +20,8 @@ import java.util.function.Supplier;
 
 public abstract class CommandBase extends Feature<CommandBase, CommandUnit> implements SideProvider, Command {
 
-    @NotNull
-    private final Node root;
-    @NotNull
-    private final Side side;
+    private final @NotNull Node root;
+    private final @NotNull Side side;
 
     protected CommandBase(@NotNull Supplier<Role> role, @NotNull Node root, @NotNull Side side) {
         super(role);

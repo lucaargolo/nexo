@@ -10,6 +10,7 @@ import dev.lucaargolo.nexo.event.LanguageReloadEvent;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacketPayload;
 import dev.lucaargolo.nexo.feature.world.MinecraftWorld;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
+import dev.lucaargolo.nexo.unit.world.MinecraftUniverse;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.MinecraftServer;
@@ -29,6 +30,7 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
@@ -53,6 +55,11 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
         this.init();
         NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, event -> this.getCommandHandler().registerServer(event.getDispatcher()));
         NeoForge.EVENT_BUS.addListener(ServerStartedEvent.class, event -> this.getTestHandler().onServerStarted(event.getServer()));
+        NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedInEvent.class, event -> {
+            if (event.getEntity() instanceof ServerPlayer player && player.getServer() != null) {
+                this.serverToUniverse(player.getServer()).sync(player);
+            }
+        });
         if (this.getSide().isClient()) {
             NeoForge.EVENT_BUS.addListener(RegisterClientCommandsEvent.class, event -> this.getCommandHandler().registerClient(event.getDispatcher()));
             NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingIn.class, event -> MinecraftWorld.syncClient(this, event.getPlayer().connection.levels()));
@@ -142,6 +149,15 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
                 }
             } else {
                 LOGGER.error("Cannot send packet {} to client world {}", payload.packet().location(), world.feature().location());
+            }
+        } else if (receiver instanceof MinecraftUniverse universe) {
+            MinecraftServer server = universe.server();
+            if (server != null) {
+                for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                    PacketDistributor.sendToPlayer(player, payload);
+                }
+            } else {
+                LOGGER.error("Cannot send packet {} to client universe", payload.packet().location());
             }
         } else {
             LOGGER.error("Cannot send packet {} to unsupported receiver {}", payload.packet().location(), receiver);

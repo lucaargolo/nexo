@@ -83,6 +83,7 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
             @NotNull Renderer<?, ?> renderer,
             @NotNull Function<Material, TextureAtlasSprite> textureGetter
     ) {
+        @SuppressWarnings("checkstyle:NoFullyQualifiedClassName")
         dev.lucaargolo.nexo.api.render.Material<?> particle = renderer.material("particle");
         Location location = particle == null ? null : particle.location();
         return textureGetter.apply(new Material(InventoryMenu.BLOCK_ATLAS, location == null ? MissingTextureAtlasSprite.getLocation() : NexoMinecraft.rl(location)));

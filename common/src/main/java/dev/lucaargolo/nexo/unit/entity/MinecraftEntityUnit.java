@@ -52,10 +52,8 @@ import java.util.Set;
 
 public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit implements MinecraftUnit<E> {
 
-    @NotNull
-    protected final NexoMinecraft nexo;
-    @NotNull
-    protected final E entity;
+    protected final @NotNull NexoMinecraft nexo;
+    protected final @NotNull E entity;
 
     public MinecraftEntityUnit(@NotNull NexoMinecraft nexo, @NotNull EntityBase feature, @Nullable Role role, @NotNull E entity) {
         super(nexo, feature, role);

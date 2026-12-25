@@ -14,8 +14,7 @@ import org.jetbrains.annotations.Nullable;
 @ApiStatus.NonExtendable
 public abstract class Resource<T extends Resource<T>> {
 
-    @NotNull
-    private final Location location;
+    private final @NotNull Location location;
 
     @ApiStatus.Internal
     public Resource(@NotNull Location location) {

@@ -78,9 +78,8 @@ public class FabricMinecraftBlockUnit extends MinecraftBlockUnit{
         return MinecraftDataModifiers.apply(this, null, data, base);
     }
 
-    @NotNull
     @Override
-    public <D> BlockUnit setData(@NotNull DataBase<D> data, @Nullable D d) {
+    public <D> @NotNull BlockUnit setData(@NotNull DataBase<D> data, @Nullable D d) {
         if (data instanceof DataBase.Constrained<?> constrained && this.feature.initialData().contains(constrained)) {
             BlockState state = MinecraftUnit.setStateData(this.state, constrained, d);
             return this.applyState(state);

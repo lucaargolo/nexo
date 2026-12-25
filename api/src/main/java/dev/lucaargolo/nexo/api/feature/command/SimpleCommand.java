@@ -36,25 +36,16 @@ public final class SimpleCommand extends CommandBase {
 
     public static final class Builder {
 
-        @Nullable
-        private final String literal;
-        @Nullable
-        private final String argumentName;
-        @Nullable
-        private final DataBase<?> argument;
-        @Nullable
-        private final Side side;
-        @Nullable
-        private Builder parent;
-        @NotNull
-        private final List<@NotNull Builder> children = new ArrayList<>();
+        private final @Nullable String literal;
+        private final @Nullable String argumentName;
+        private final @Nullable DataBase<?> argument;
+        private final @Nullable Side side;
+        private @Nullable Builder parent;
+        private final @NotNull List<@NotNull Builder> children = new ArrayList<>();
 
-        @Nullable
-        private Predicate<@Nullable EntityUnit> requirement;
-        @Nullable
-        private Function<@NotNull CommandUnit, @NotNull Integer> executor;
-        @NotNull
-        private Supplier<Role> role = () -> null;
+        private @Nullable Predicate<@Nullable EntityUnit> requirement;
+        private @Nullable Function<@NotNull CommandUnit, @NotNull Integer> executor;
+        private @NotNull Supplier<Role> role = () -> null;
 
         private Builder(@Nullable String literal, @Nullable String argumentName, @Nullable DataBase<?> argument, @Nullable Side side) {
             this.literal = literal;

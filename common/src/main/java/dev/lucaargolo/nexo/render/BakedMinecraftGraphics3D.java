@@ -141,6 +141,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
     }
 
     @Override
+    @SuppressWarnings("checkstyle:NoFullyQualifiedClassName")
     public void bindMaterial(@NotNull dev.lucaargolo.nexo.api.render.Material<?> material) {
         if (material.shader() != null) {
             throw unsupported("shaders while baking a model");

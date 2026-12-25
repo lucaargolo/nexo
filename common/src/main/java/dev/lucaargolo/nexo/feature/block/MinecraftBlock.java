@@ -71,8 +71,7 @@ import java.util.function.Function;
 
 public class MinecraftBlock extends BlockBase {
 
-    @NotNull
-    private final NexoMinecraft nexo;
+    private final @NotNull NexoMinecraft nexo;
 
     private final @NotNull List<@NotNull DataBase<?>> initialData;
 
@@ -300,8 +299,7 @@ public class MinecraftBlock extends BlockBase {
         });
         if (MinecraftBlock.isDynamicBlock(block)) {
             extender.implement(EntityBlock.class, feature -> new EntityBlock() {
-                @Nullable
-                private BlockEntityType<?> blockEntityType;
+                private @Nullable BlockEntityType<?> blockEntityType;
 
                 {
                     identity(block).bindEntitySupplier(this::newBlockEntity);

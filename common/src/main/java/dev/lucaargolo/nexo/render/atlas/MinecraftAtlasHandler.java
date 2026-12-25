@@ -27,6 +27,7 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import net.minecraft.util.Unit;
 import java.io.InputStream;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
@@ -87,7 +88,7 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
             }
         }
         if (reloads.isEmpty()) {
-            return barrier.wait(net.minecraft.util.Unit.INSTANCE).thenRun(() -> {});
+            return barrier.wait(Unit.INSTANCE).thenRun(() -> {});
         }
         return CompletableFuture.allOf(reloads.toArray(CompletableFuture[]::new));
     }

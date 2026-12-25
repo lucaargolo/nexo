@@ -41,11 +41,9 @@ import java.util.List;
 
 public class MinecraftFluid extends FluidBase {
 
-    @NotNull
-    protected final NexoMinecraft nexo;
+    protected final @NotNull NexoMinecraft nexo;
 
-    @NotNull
-    private final Holder<Fluid> holder;
+    private final @NotNull Holder<Fluid> holder;
 
     private final @NotNull List<@NotNull DataBase<?>> initialData;
 

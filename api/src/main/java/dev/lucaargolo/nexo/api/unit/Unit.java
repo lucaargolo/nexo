@@ -10,12 +10,9 @@ import org.jetbrains.annotations.Nullable;
 @ApiStatus.NonExtendable
 public abstract class Unit<F extends Feature<?, ?>> {
 
-    @NotNull
-    protected final Nexo nexo;
-    @NotNull
-    protected final F feature;
-    @Nullable
-    protected final Role role;
+    protected final @NotNull Nexo nexo;
+    protected final @NotNull F feature;
+    protected final @Nullable Role role;
 
     @ApiStatus.Internal
     protected Unit(@NotNull Nexo nexo, @NotNull F feature, @Nullable Role role) {

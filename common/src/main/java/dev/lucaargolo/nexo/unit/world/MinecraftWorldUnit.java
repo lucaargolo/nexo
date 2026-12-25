@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.unit.world;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.Universe;
 import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
@@ -41,10 +42,12 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -67,14 +70,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.Consumer;
 import java.util.random.RandomGenerator;
 
 public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftUnit<Level> {
 
-    @NotNull
-    protected final NexoMinecraft nexo;
-    @NotNull
-    protected final Level level;
+    protected final @NotNull NexoMinecraft nexo;
+    protected final @NotNull Level level;
     private final LevelAccessor accessor;
     private final @Nullable BoundingBox bounds;
     private final boolean generating;
@@ -110,6 +112,23 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     }
 
     @Override
+    public @NotNull Universe universe() {
+        if (this.level instanceof ServerLevel serverLevel) {
+            return this.nexo.serverToUniverse(serverLevel.getServer());
+        }
+        return this.nexo.clientToUniverse();
+    }
+
+    @Override
+    public @NotNull Collection<@NotNull EntityUnit> players() {
+        List<@NotNull EntityUnit> result = new ArrayList<>();
+        for (Player player : this.level.players()) {
+            result.add(this.nexo.entityToUnit(player));
+        }
+        return List.copyOf(result);
+    }
+
+    @Override
     public @Nullable BiomeBase getBiome(@NotNull Vector3i pos) {
         if (liveLevel() instanceof ServerLevel server && !server.getServer().isSameThread()) {
             return server.getServer().submit(() -> getBiome(pos)).join();
@@ -128,7 +147,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
         if (!server.getServer().isSameThread()) {
             return server.getServer().submit(() -> findBiome(biome, origin, radius)).join();
         }
-        ResourceKey<net.minecraft.world.level.biome.Biome> key = ResourceKey.create(Registries.BIOME, NexoMinecraft.rl(biome.location()));
+        ResourceKey<Biome> key = ResourceKey.create(Registries.BIOME, NexoMinecraft.rl(biome.location()));
         var found = server.findClosestBiome3d(holder -> holder.is(key), new BlockPos(origin.x, origin.y, origin.z), radius, 32, 64);
         if (found == null) {
             return null;
@@ -448,7 +467,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
             int count,
             @NotNull Vector3d spread,
             boolean force,
-            @Nullable java.util.function.Consumer<ParticleUnit> configurator
+            @Nullable Consumer<ParticleUnit> configurator
     ) {
         if (generating) {
             throw new UnsupportedOperationException("Cannot spawn particles during generation");

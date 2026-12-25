@@ -206,6 +206,7 @@ public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
         });
     }
 
+    @SuppressWarnings("checkstyle:NoFullyQualifiedClassName")
     public @Nullable CompletableFuture<net.minecraft.client.sounds.AudioStream> resolveAudioStream(@NotNull ResourceLocation path, boolean loop) {
         AudioResource resource = resolveAudioResource(path);
         if (resource == null) {
@@ -233,6 +234,7 @@ public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
         return new AudioFormat(format.sampleRate(), format.bitsPerSample(), format.channels(), true, false);
     }
 
+    @SuppressWarnings("checkstyle:NoFullyQualifiedClassName")
     private static final class MinecraftAudioStream implements net.minecraft.client.sounds.AudioStream {
 
         private final @NotNull Audio audio;

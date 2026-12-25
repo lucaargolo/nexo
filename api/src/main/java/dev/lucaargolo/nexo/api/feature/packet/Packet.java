@@ -12,12 +12,9 @@ import java.util.Deque;
 
 public abstract class Packet<D, R extends PacketReceiver> extends Feature<Packet<?, ?>, Unit<Packet<?, ?>>> {
 
-    @NotNull
-    private final DataBase<D> data;
-    @NotNull
-    private final Class<R> receiverType;
-    @NotNull
-    private final ThreadLocal<Deque<D>> receivedValues = ThreadLocal.withInitial(ArrayDeque::new);
+    private final @NotNull DataBase<D> data;
+    private final @NotNull Class<R> receiverType;
+    private final @NotNull ThreadLocal<Deque<D>> receivedValues = ThreadLocal.withInitial(ArrayDeque::new);
 
     protected Packet(@NotNull DataBase<D> data, @NotNull Class<R> receiverType) {
         this.data = data;

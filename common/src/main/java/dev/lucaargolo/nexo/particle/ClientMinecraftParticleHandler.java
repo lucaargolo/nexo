@@ -51,6 +51,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.SplittableRandom;
 import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -179,7 +180,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
                 level != null ? nexo.levelToUnit(level) : null,
                 new Vector3d(x, y, z),
                 new Vector3d(vx, vy, vz),
-                java.util.concurrent.ThreadLocalRandom.current().nextLong()
+                ThreadLocalRandom.current().nextLong()
         );
         addClientParticle(unit, false);
     }

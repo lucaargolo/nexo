@@ -28,6 +28,7 @@ import org.joml.Vector3i;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.Function;
 
@@ -130,7 +131,7 @@ public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftU
         if (world != null && position != null) {
             world.setBlock(position, updated);
             if (level == null) {
-                return java.util.Objects.requireNonNull(world.getBlock(position()));
+                return Objects.requireNonNull(world.getBlock(position()));
             }
         }
         return nexo.stateToUnit(updated);

@@ -42,14 +42,12 @@ public final class MinecraftFontResource extends FontResource {
         ));
     }
 
-    @NotNull
-    public static FontResource register(@NotNull NexoMinecraft nexo, @NotNull Location location) {
+    public static @NotNull FontResource register(@NotNull NexoMinecraft nexo, @NotNull Location location) {
         Font loaded = Font.load(nexo, location);
         return register(nexo, location, loaded);
     }
 
-    @NotNull
-    public static FontResource register(@NotNull NexoMinecraft nexo, @NotNull Location location, byte @NotNull [] data) {
+    public static @NotNull FontResource register(@NotNull NexoMinecraft nexo, @NotNull Location location, byte @NotNull [] data) {
         Font loaded = Font.load(nexo, location, data);
         return register(nexo, location, loaded);
     }

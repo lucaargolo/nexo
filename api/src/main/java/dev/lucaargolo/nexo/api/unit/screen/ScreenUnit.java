@@ -22,8 +22,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 @ApiStatus.NonExtendable
 public abstract class ScreenUnit<D> extends Unit<ScreenBase<D>> {
 
-    @NotNull
-    private final CopyOnWriteArrayList<@NotNull Widget> widgets = new CopyOnWriteArrayList<>();
+    private final @NotNull CopyOnWriteArrayList<@NotNull Widget> widgets = new CopyOnWriteArrayList<>();
 
     @ApiStatus.Internal
     protected ScreenUnit(@NotNull Nexo nexo, @NotNull ScreenBase<D> feature, @Nullable Role role) {

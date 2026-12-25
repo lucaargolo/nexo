@@ -8,8 +8,7 @@ import java.nio.ByteBuffer;
 
 public final class FloatData extends DataBase<Float> {
 
-    @NotNull
-    private final Float initial;
+    private final @NotNull Float initial;
 
     public FloatData(@NotNull Float initial) {
         this.initial = initial;

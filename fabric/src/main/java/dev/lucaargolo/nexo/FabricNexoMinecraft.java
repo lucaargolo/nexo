@@ -11,6 +11,7 @@ import dev.lucaargolo.nexo.event.LanguageReloadCallback;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacketPayload;
 import dev.lucaargolo.nexo.feature.world.MinecraftWorld;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
+import dev.lucaargolo.nexo.unit.world.MinecraftUniverse;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.ModInitializer;
@@ -24,6 +25,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.MappingResolver;
@@ -41,8 +43,7 @@ import java.util.UUID;
 
 public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer {
 
-    @Nullable
-    private MinecraftServer currentServer;
+    private @Nullable MinecraftServer currentServer;
 
     @Override
     public void onInitialize() {
@@ -53,6 +54,7 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
         PayloadTypeRegistry.playC2S().register(MinecraftPacketPayload.TYPE, MinecraftPacketPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(MinecraftPacketPayload.TYPE, MinecraftPacketPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(MinecraftPacketPayload.TYPE, (payload, context) -> this.handleMinecraftPacket(payload, this.entityToUnit(context.player())));
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> this.serverToUniverse(server).sync(handler.player));
         ServerLifecycleEvents.SERVER_STARTING.register(server -> currentServer = server);
         ServerLifecycleEvents.SERVER_STARTED.register(server -> this.getTestHandler().onServerStarted(server));
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> currentServer = null);
@@ -147,6 +149,15 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
                 }
             } else {
                 LOGGER.error("Cannot send packet {} to client world {}", payload.packet().location(), world.feature().location());
+            }
+        } else if (receiver instanceof MinecraftUniverse universe) {
+            MinecraftServer server = universe.server();
+            if (server != null) {
+                for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                    ServerPlayNetworking.send(player, payload);
+                }
+            } else {
+                LOGGER.error("Cannot send packet {} to client universe", payload.packet().location());
             }
         } else {
             LOGGER.error("Cannot send packet {} to unsupported receiver {}", payload.packet().location(), receiver);

@@ -8,8 +8,7 @@ import java.nio.ByteBuffer;
 
 public final class ShortData extends DataBase<Short> {
 
-    @NotNull
-    private final Short initial;
+    private final @NotNull Short initial;
 
     public ShortData(@NotNull Short initial) {
         this.initial = initial;

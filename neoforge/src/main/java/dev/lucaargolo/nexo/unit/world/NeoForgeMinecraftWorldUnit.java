@@ -47,9 +47,8 @@ public class NeoForgeMinecraftWorldUnit extends MinecraftWorldUnit {
         return NeoForgeAttachmentData.applyModifiers(this.nexo, this.level, data, this.getBaseData(data));
     }
 
-    @NotNull
     @Override
-    public <D> WorldUnit setData(@NotNull DataBase<D> data, @Nullable D d) {
+    public <D> @NotNull WorldUnit setData(@NotNull DataBase<D> data, @Nullable D d) {
         NeoForgeAttachmentData.setData(this.nexo, writableLevel(), data, d);
         return this;
     }

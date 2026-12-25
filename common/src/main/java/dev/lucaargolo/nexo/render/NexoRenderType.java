@@ -5,6 +5,7 @@ import dev.lucaargolo.nexo.api.util.SideExclusive;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat.Mode;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.render.Material;
@@ -23,6 +24,7 @@ import org.lwjgl.opengl.GL14;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
 
 @SideExclusive(Side.CLIENT)
@@ -81,7 +83,7 @@ final class NexoRenderType extends RenderType {
         states.add(writeMask(depthMode));
         if (textured) {
             states.add(new TextureStateShard(
-                    NexoMinecraft.rl(java.util.Objects.requireNonNull(texture)),
+                    NexoMinecraft.rl(Objects.requireNonNull(texture)),
                     blurred(minFilter, magFilter),
                     mipmapped(minFilter)
             ));
@@ -97,7 +99,7 @@ final class NexoRenderType extends RenderType {
         );
     }
 
-    static com.mojang.blaze3d.vertex.@NotNull VertexFormat customVertexFormat(@NotNull VertexLayout layout) {
+    static @NotNull VertexFormat customVertexFormat(@NotNull VertexLayout layout) {
         return switch (layout) {
             case POSITION, POSITION_COLOR -> DefaultVertexFormat.POSITION_COLOR;
             case POSITION_TEX, POSITION_COLOR_TEX -> DefaultVertexFormat.POSITION_TEX_COLOR;
@@ -105,7 +107,7 @@ final class NexoRenderType extends RenderType {
         };
     }
 
-    private static com.mojang.blaze3d.vertex.@NotNull VertexFormat minecraftFormat(
+    private static @NotNull VertexFormat minecraftFormat(
             boolean textured,
             @Nullable MinecraftShader shader,
             @NotNull VertexLayout layout

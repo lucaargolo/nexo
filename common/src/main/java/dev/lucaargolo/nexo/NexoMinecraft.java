@@ -68,13 +68,20 @@ import dev.lucaargolo.nexo.unit.fluid.MinecraftFluidUnit;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemCategoryUnit;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
 import dev.lucaargolo.nexo.unit.loot.MinecraftLootUnit;
+import dev.lucaargolo.nexo.unit.particle.MinecraftEmitterUnit;
+import dev.lucaargolo.nexo.unit.particle.MinecraftParticleUnit;
 import dev.lucaargolo.nexo.unit.recipe.MinecraftRecipeUnit;
 import dev.lucaargolo.nexo.unit.screen.MinecraftScreenUnit;
+import dev.lucaargolo.nexo.unit.test.MinecraftTestUnit;
+import dev.lucaargolo.nexo.unit.world.ClientMinecraftUniverse;
+import dev.lucaargolo.nexo.unit.world.MinecraftUniverse;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
+import dev.lucaargolo.nexo.unit.world.UniverseSyncPacket;
 import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -84,6 +91,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.packs.PackType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
@@ -128,7 +136,7 @@ public abstract class NexoMinecraft implements Nexo {
 
     protected final NexoModDiscoveryHandler discoveryHandler;
     protected final MinecraftRegistryHandler registryHandler;
-    protected final MinecraftCommandHandler commandHandler;
+    protected final MinecraftCommandHandler<?> commandHandler;
     @SideExclusive(Side.CLIENT)
     protected @Nullable MinecraftRenderingHandler renderingHandler;
     protected final MinecraftLanguageHandler languageHandler;
@@ -136,6 +144,9 @@ public abstract class NexoMinecraft implements Nexo {
     protected final MinecraftParticleHandler particleHandler;
     protected final MinecraftTagHandler tagHandler;
     protected final MinecraftTestHandler testHandler;
+    protected @Nullable UniverseSyncPacket universeSyncPacket;
+    @SideExclusive(Side.CLIENT)
+    private @Nullable ClientMinecraftUniverse clientUniverse;
 
     private final Map<Class<?>, Map<Event.Priority, CopyOnWriteArrayList<Predicate<?>>>> listeners = new ConcurrentHashMap<>();
 
@@ -165,6 +176,8 @@ public abstract class NexoMinecraft implements Nexo {
                 this.registerFeature(MinecraftDataModifiers.DATA, MinecraftDataModifiers.LOCATION);
                 this.audioHandler.init();
                 this.particleHandler.init();
+                UniverseSyncPacket.PayloadData universeSyncData = this.registerFeature(new UniverseSyncPacket.PayloadData(), Location.of(MOD_ID, "universe_sync_data"));
+                this.universeSyncPacket = this.registerFeature(new UniverseSyncPacket(this, universeSyncData), Location.of(MOD_ID, "universe_sync"));
                 MinecraftRecipe.init(this);
                 MinecraftLoot.init(this);
                 MinecraftWorldGen.init(this);
@@ -209,6 +222,32 @@ public abstract class NexoMinecraft implements Nexo {
 
     public MinecraftParticleHandler getParticleHandler() {
         return particleHandler;
+    }
+
+    public @NotNull MinecraftUniverse serverToUniverse(@NotNull MinecraftServer server) {
+        return new MinecraftUniverse(this, server);
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public @NotNull ClientMinecraftUniverse clientToUniverse() {
+        ClientPacketListener connection = Objects.requireNonNull(Minecraft.getInstance().getConnection(), "No active client connection");
+        if (this.clientUniverse == null || this.clientUniverse.connection() != connection) {
+            this.clientUniverse = new ClientMinecraftUniverse(this, connection);
+        }
+        return this.clientUniverse;
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public void applyClientUniverseSync(@NotNull Location location, @Nullable Object value) {
+        if (Minecraft.getInstance().getConnection() != null) {
+            this.clientToUniverse().applySync(location, value);
+        }
+    }
+
+    public void syncUniverseData(@NotNull PacketReceiver receiver, @NotNull DataBase<?> data, @Nullable Object value) {
+        if (this.universeSyncPacket != null) {
+            this.universeSyncPacket.send(receiver, data, value);
+        }
     }
 
     public MinecraftTagHandler getTagHandler() {
@@ -306,7 +345,7 @@ public abstract class NexoMinecraft implements Nexo {
                     }
                     var vanillaPack = minecraft.getVanillaPackResources();
                     if (vanillaPack != null) {
-                        var supplier = vanillaPack.getResource(net.minecraft.server.packs.PackType.CLIENT_RESOURCES, rl);
+                        var supplier = vanillaPack.getResource(PackType.CLIENT_RESOURCES, rl);
                         if (supplier != null) {
                             try (InputStream is = supplier.get()) {
                                 return is.readAllBytes();
@@ -337,11 +376,11 @@ public abstract class NexoMinecraft implements Nexo {
     @Override
     public boolean validate(@NotNull Unit<?> unit) {
         return unit instanceof MinecraftUnit<?>
-                || unit instanceof dev.lucaargolo.nexo.unit.loot.MinecraftLootUnit
-                || unit instanceof dev.lucaargolo.nexo.unit.particle.MinecraftEmitterUnit
-                || unit instanceof dev.lucaargolo.nexo.unit.particle.MinecraftParticleUnit
-                || unit instanceof dev.lucaargolo.nexo.unit.recipe.MinecraftRecipeUnit
-                || unit instanceof dev.lucaargolo.nexo.unit.test.MinecraftTestUnit;
+                || unit instanceof MinecraftLootUnit
+                || unit instanceof MinecraftEmitterUnit
+                || unit instanceof MinecraftParticleUnit
+                || unit instanceof MinecraftRecipeUnit
+                || unit instanceof MinecraftTestUnit;
     }
 
     @Override

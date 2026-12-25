@@ -49,6 +49,7 @@ import org.joml.Vector3i;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.SplittableRandom;
 
 import static dev.lucaargolo.test.NexoTestMod.id;
 import static dev.lucaargolo.test.util.TestAssertions.*;
@@ -247,7 +248,7 @@ public final class WorldGenerationTest {
             assertEquals(grass, requireNonNull(world.getBlock(new Vector3i(0, 20, 0))).feature(), "Heightmap surface");
             assertEquals(dirt, requireNonNull(plain.getBlock(new Vector3i(-1, -1, -1))).feature(), "Flat top layer");
             assertTrue(cavernsWorld.surfaceY(0, 0) > -32, "3D density world generated empty column");
-            assertTrue(plain.place(rubyTree, new Vector3i(-4, 0, -4), new java.util.SplittableRandom(77)), "Runtime tree placement failed");
+            assertTrue(plain.place(rubyTree, new Vector3i(-4, 0, -4), new SplittableRandom(77)), "Runtime tree placement failed");
             assertTrue(plain.surfaceY(8, 8) >= 0, "Missing structure above flat surface");
             BlockUnit container = assertNotNull(plain.getBlock(new Vector3i(8, 0, 8)), "Missing generated container");
             assertEquals(chest, container.feature(), "Incorrect structure origin");
@@ -289,7 +290,7 @@ public final class WorldGenerationTest {
     private static void placeChest(WorldUnit world, Vector3i pos, BlockBase chest, LootBase loot) {
         if (world.setBlock(pos, world.nexo().unit(chest))) {
             BlockUnit container = requireNonNull(world.getBlock(pos));
-            world.loot(loot, container, new ContainerLootRole(pos, null)).generate(new java.util.SplittableRandom(world.seed() ^ pos.hashCode()));
+            world.loot(loot, container, new ContainerLootRole(pos, null)).generate(new SplittableRandom(world.seed() ^ pos.hashCode()));
         }
     }
 
