@@ -10,8 +10,8 @@ import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.loot.LootBase;
 import dev.lucaargolo.nexo.api.feature.packet.Packet;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
+import dev.lucaargolo.nexo.api.feature.particle.EmitterBase;
 import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
-import dev.lucaargolo.nexo.api.feature.particle.ParticleEmitter;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
@@ -23,6 +23,7 @@ import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.loot.LootUnit;
+import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
@@ -173,9 +174,9 @@ public interface Nexo {
         return spawnParticle(receiver, particle, pos, new Vector3d(), 1, new Vector3d(), false, null);
     }
 
-    @Nullable ParticleEmitter.Handle spawnEmitter(@NotNull ParticleEmitter emitter, @NotNull Vector3d pos);
+    @Nullable EmitterUnit spawnEmitter(@NotNull EmitterBase emitter, @NotNull Vector3d pos);
 
-    @Nullable ParticleEmitter.Handle spawnEmitter(@NotNull PacketReceiver receiver, @NotNull ParticleEmitter emitter, @NotNull Vector3d pos, boolean force);
+    @Nullable EmitterUnit spawnEmitter(@NotNull PacketReceiver receiver, @NotNull EmitterBase emitter, @NotNull Vector3d pos, boolean force);
 
     void clearParticles();
 

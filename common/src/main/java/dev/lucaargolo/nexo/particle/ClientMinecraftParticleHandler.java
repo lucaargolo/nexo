@@ -3,8 +3,8 @@ package dev.lucaargolo.nexo.particle;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.Feature;
+import dev.lucaargolo.nexo.api.feature.particle.EmitterBase;
 import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
-import dev.lucaargolo.nexo.api.feature.particle.ParticleEmitter;
 import dev.lucaargolo.nexo.api.render.Graphics3D;
 import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Renderer;
@@ -120,14 +120,14 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
     @Override
     protected void addClientEmitter(
             @NotNull UUID id,
-            @NotNull ParticleEmitter emitter,
+            @NotNull EmitterBase emitter,
             @NotNull Vector3d pos,
             int attachedEntityId,
             boolean force
     ) {
         ClientEmitterInstance emitterInstance = new ClientEmitterInstance(id, emitter, new Vector3d(pos), attachedEntityId, force);
         activeEmitters.put(id, emitterInstance);
-        for (ParticleEmitter child : emitter.children()) {
+        for (EmitterBase child : emitter.children()) {
             UUID childId = UUID.randomUUID();
             emitterInstance.childIds.add(childId);
             addClientEmitter(childId, child, pos, attachedEntityId, force);
@@ -609,8 +609,8 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
         return Gradient.multiply(base, gradient.sample(t));
     }
 
-    private void sampleShape(ParticleEmitter.@NotNull Shape shape, @NotNull SplittableRandom random, @NotNull Vector3d outOffset, @NotNull Vector3d outDir) {
-        if (shape instanceof ParticleEmitter.Shape.MeshSurface meshSurface) {
+    private void sampleShape(EmitterBase.@NotNull Shape shape, @NotNull SplittableRandom random, @NotNull Vector3d outOffset, @NotNull Vector3d outDir) {
+        if (shape instanceof EmitterBase.Shape.MeshSurface meshSurface) {
             ModelResource resource = nexo.getResource(Resource.Type.MODEL, meshSurface.model());
             if (resource != null) {
                 Model model = resource.model();
@@ -645,7 +645,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
     private final class ClientEmitterInstance {
 
         private final @NotNull UUID id;
-        private final @NotNull ParticleEmitter config;
+        private final @NotNull EmitterBase config;
         private final @NotNull Vector3d position;
         private final @NotNull Vector3d lastPosition;
         private final int attachedEntityId;
@@ -661,7 +661,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
 
         private ClientEmitterInstance(
                 @NotNull UUID id,
-                @NotNull ParticleEmitter config,
+                @NotNull EmitterBase config,
                 @NotNull Vector3d position,
                 int attachedEntityId,
                 boolean force
@@ -726,7 +726,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
                     distanceAccumulator -= whole;
                     toSpawn += whole;
                 }
-                for (ParticleEmitter.Burst burst : config.bursts()) {
+                for (EmitterBase.Burst burst : config.bursts()) {
                     if (shouldFireBurst(burst, cycleTick)) {
                         if (burst.probability() >= 1.0F || random.nextFloat() <= burst.probability()) {
                             int span = burst.maxCount() - burst.minCount();
@@ -743,7 +743,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
             return true;
         }
 
-        private static boolean shouldFireBurst(ParticleEmitter.@NotNull Burst burst, int cycleTick) {
+        private static boolean shouldFireBurst(EmitterBase.@NotNull Burst burst, int cycleTick) {
             if (cycleTick < burst.delayTicks()) {
                 return false;
             }

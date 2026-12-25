@@ -8,8 +8,8 @@ import dev.lucaargolo.nexo.api.feature.SideProvider;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
 import dev.lucaargolo.nexo.api.feature.loot.LootBase;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
+import dev.lucaargolo.nexo.api.feature.particle.EmitterBase;
 import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
-import dev.lucaargolo.nexo.api.feature.particle.ParticleEmitter;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
@@ -22,6 +22,7 @@ import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.loot.LootUnit;
+import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
@@ -169,18 +170,18 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
         return spawnParticle(null, particle, new Vector3d(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5), new Vector3d(), 1, new Vector3d(), false, null);
     }
 
-    public abstract @Nullable ParticleEmitter.Handle spawnEmitter(
+    public abstract @Nullable EmitterUnit spawnEmitter(
             @Nullable EntityUnit except,
-            @NotNull ParticleEmitter emitter,
+            @NotNull EmitterBase emitter,
             @NotNull Vector3d pos,
             boolean force
     );
 
-    public @Nullable ParticleEmitter.Handle spawnEmitter(@NotNull ParticleEmitter emitter, @NotNull Vector3d pos) {
+    public @Nullable EmitterUnit spawnEmitter(@NotNull EmitterBase emitter, @NotNull Vector3d pos) {
         return spawnEmitter(null, emitter, pos, false);
     }
 
-    public @Nullable ParticleEmitter.Handle spawnEmitter(@NotNull ParticleEmitter emitter, @NotNull Vector3i pos) {
+    public @Nullable EmitterUnit spawnEmitter(@NotNull EmitterBase emitter, @NotNull Vector3i pos) {
         return spawnEmitter(null, emitter, new Vector3d(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5), false);
     }
 

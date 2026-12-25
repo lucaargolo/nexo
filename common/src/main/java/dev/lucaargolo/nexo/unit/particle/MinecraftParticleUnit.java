@@ -5,8 +5,8 @@ import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Ticker;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.data.DataModifier;
+import dev.lucaargolo.nexo.api.feature.particle.EmitterBase;
 import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
-import dev.lucaargolo.nexo.api.feature.particle.ParticleEmitter;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
@@ -45,7 +45,7 @@ public final class MinecraftParticleUnit extends ParticleUnit {
     private final @NotNull Vector3f baseScale;
     private final @NotNull Vector3f scale;
     private final @NotNull Vector3d emitterOrigin;
-    private final @NotNull List<ParticleEmitter.@NotNull ForceField> forceFields;
+    private final @NotNull List<EmitterBase.@NotNull ForceField> forceFields;
     private final @NotNull Deque<@NotNull TrailPoint> trailPoints = new ArrayDeque<>();
     private final @NotNull Map<@NotNull DataBase<?>, @Nullable Object> dataValues = new LinkedHashMap<>();
     private final @NotNull Map<@NotNull DataBase<?>, Map<@NotNull Location, @NotNull DataModifier<?>>> dataModifiers = new LinkedHashMap<>();
@@ -108,7 +108,7 @@ public final class MinecraftParticleUnit extends ParticleUnit {
         return emitterOrigin;
     }
 
-    public void addForceFields(@NotNull List<ParticleEmitter.@NotNull ForceField> fields) {
+    public void addForceFields(@NotNull List<EmitterBase.@NotNull ForceField> fields) {
         this.forceFields.addAll(fields);
     }
 
@@ -209,7 +209,7 @@ public final class MinecraftParticleUnit extends ParticleUnit {
         // External force fields
         if (!this.forceFields.isEmpty()) {
             Vector3d accel = new Vector3d();
-            for (ParticleEmitter.ForceField field : this.forceFields) {
+            for (EmitterBase.ForceField field : this.forceFields) {
                 field.apply(this.position, this.emitterOrigin, accel);
             }
             this.velocity.add(accel);

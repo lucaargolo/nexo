@@ -7,13 +7,14 @@ import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.data.DataModifier;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
-import dev.lucaargolo.nexo.api.feature.particle.ParticleEmitter;
+import dev.lucaargolo.nexo.api.feature.particle.EmitterBase;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.role.entity.PlayerRole;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
+import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -162,7 +163,7 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
     }
 
     @Override
-    public @Nullable ParticleEmitter.Handle spawnEmitter(@NotNull ParticleEmitter emitter, boolean force) {
+    public @Nullable EmitterUnit spawnEmitter(@NotNull EmitterBase emitter, boolean force) {
         return this.nexo.getParticleHandler().spawnEmitterEntity(this.entity, emitter, force);
     }
 

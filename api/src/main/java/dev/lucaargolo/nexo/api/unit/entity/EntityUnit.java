@@ -8,10 +8,11 @@ import dev.lucaargolo.nexo.api.feature.VaultProvider;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
-import dev.lucaargolo.nexo.api.feature.particle.ParticleEmitter;
+import dev.lucaargolo.nexo.api.feature.particle.EmitterBase;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
+import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import org.jetbrains.annotations.ApiStatus;
@@ -69,9 +70,9 @@ public abstract class EntityUnit extends Unit<EntityBase> implements SideProvide
         return sendSound(sound, sound.channel(), 1.0F, 1.0F, false);
     }
 
-    public abstract @Nullable ParticleEmitter.Handle spawnEmitter(@NotNull ParticleEmitter emitter, boolean force);
+    public abstract @Nullable EmitterUnit spawnEmitter(@NotNull EmitterBase emitter, boolean force);
 
-    public @Nullable ParticleEmitter.Handle spawnEmitter(@NotNull ParticleEmitter emitter) {
+    public @Nullable EmitterUnit spawnEmitter(@NotNull EmitterBase emitter) {
         return spawnEmitter(emitter, false);
     }
 

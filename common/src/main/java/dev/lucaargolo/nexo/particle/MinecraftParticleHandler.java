@@ -8,13 +8,15 @@ import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.packet.Packet;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
+import dev.lucaargolo.nexo.api.feature.particle.EmitterBase;
 import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
-import dev.lucaargolo.nexo.api.feature.particle.ParticleEmitter;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
+import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.particle.MinecraftParticle;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
+import dev.lucaargolo.nexo.unit.particle.MinecraftEmitterUnit;
 import dev.lucaargolo.nexo.unit.particle.MinecraftParticleUnit;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import net.minecraft.core.particles.ParticleOptions;
@@ -49,6 +51,7 @@ public class MinecraftParticleHandler {
 
     protected final @NotNull NexoMinecraft nexo;
     private final Map<Location, ParticleBase> registeredParticles = new ConcurrentHashMap<>();
+    private final Map<Location, EmitterBase> registeredEmitters = new ConcurrentHashMap<>();
 
     private @Nullable SpawnParticlePacket spawnPacket;
     private @Nullable SpawnEmitterPacket emitterPacket;
@@ -73,6 +76,14 @@ public class MinecraftParticleHandler {
 
     public @NotNull Collection<@NotNull ParticleBase> registeredParticles() {
         return Collections.unmodifiableCollection(registeredParticles.values());
+    }
+
+    public void registerEmitter(@NotNull EmitterBase emitter) {
+        registeredEmitters.put(emitter.location(), emitter);
+    }
+
+    public @NotNull Collection<@NotNull EmitterBase> registeredEmitters() {
+        return Collections.unmodifiableCollection(registeredEmitters.values());
     }
 
     public @NotNull ParticleUnit createUnit(@NotNull ParticleBase particle) {
@@ -232,7 +243,7 @@ public class MinecraftParticleHandler {
         return null;
     }
 
-    public @Nullable ParticleEmitter.Handle spawnEmitterLocal(@NotNull ParticleEmitter emitter, @NotNull Vector3d pos) {
+    public @Nullable EmitterUnit spawnEmitterLocal(@NotNull EmitterBase emitter, @NotNull Vector3d pos) {
         Objects.requireNonNull(emitter, "emitter");
         Objects.requireNonNull(pos, "pos");
         if (!nexo.getSide().isClient()) {
@@ -240,13 +251,13 @@ public class MinecraftParticleHandler {
         }
         UUID id = UUID.randomUUID();
         addClientEmitter(id, emitter, pos, -1, false);
-        return new ClientEmitterHandle(id);
+        return new ClientEmitterUnit(emitter, id);
     }
 
-    public @Nullable ParticleEmitter.Handle spawnEmitterWorld(
+    public @Nullable EmitterUnit spawnEmitterWorld(
             @NotNull Level level,
             @Nullable EntityUnit except,
-            @NotNull ParticleEmitter emitter,
+            @NotNull EmitterBase emitter,
             @NotNull Vector3d pos,
             boolean force
     ) {
@@ -258,7 +269,7 @@ public class MinecraftParticleHandler {
             Entity excluded = except instanceof MinecraftEntityUnit<?> mcEntity ? mcEntity.get() : null;
             double maxDist = force ? FORCE_RANGE : NORMAL_RANGE;
             double maxDistSq = maxDist * maxDist;
-            EmitterPayload payload = new EmitterPayload(id, emitter, new Vector3d(pos), -1, force);
+            EmitterPayload payload = new EmitterPayload(id, emitter.location(), new Vector3d(pos), -1, force);
             List<PacketReceiver> recipients = new ArrayList<>();
             for (ServerPlayer player : serverLevel.players()) {
                 if (player == excluded) {
@@ -270,18 +281,18 @@ public class MinecraftParticleHandler {
                     recipients.add(playerUnit);
                 }
             }
-            return new ServerEmitterHandle(id, recipients);
+            return new ServerEmitterUnit(emitter, id, recipients);
         }
         if (nexo.getSide().isClient()) {
             addClientEmitter(id, emitter, pos, -1, force);
-            return new ClientEmitterHandle(id);
+            return new ClientEmitterUnit(emitter, id);
         }
         return null;
     }
 
-    public @Nullable ParticleEmitter.Handle spawnEmitterEntity(
+    public @Nullable EmitterUnit spawnEmitterEntity(
             @NotNull Entity entity,
-            @NotNull ParticleEmitter emitter,
+            @NotNull EmitterBase emitter,
             boolean force
     ) {
         Objects.requireNonNull(entity, "entity");
@@ -292,7 +303,7 @@ public class MinecraftParticleHandler {
         if (!level.isClientSide() && level instanceof ServerLevel serverLevel) {
             double maxDist = force ? FORCE_RANGE : NORMAL_RANGE;
             double maxDistSq = maxDist * maxDist;
-            EmitterPayload payload = new EmitterPayload(id, emitter, pos, entity.getId(), force);
+            EmitterPayload payload = new EmitterPayload(id, emitter.location(), pos, entity.getId(), force);
             List<PacketReceiver> recipients = new ArrayList<>();
             for (ServerPlayer player : serverLevel.players()) {
                 if (player.distanceToSqr(pos.x, pos.y, pos.z) <= maxDistSq) {
@@ -301,18 +312,18 @@ public class MinecraftParticleHandler {
                     recipients.add(playerUnit);
                 }
             }
-            return new ServerEmitterHandle(id, recipients);
+            return new ServerEmitterUnit(emitter, id, recipients);
         }
         if (nexo.getSide().isClient()) {
             addClientEmitter(id, emitter, pos, entity.getId(), force);
-            return new ClientEmitterHandle(id);
+            return new ClientEmitterUnit(emitter, id);
         }
         return null;
     }
 
-    public @Nullable ParticleEmitter.Handle spawnEmitterReceiver(
+    public @Nullable EmitterUnit spawnEmitterReceiver(
             @NotNull PacketReceiver receiver,
-            @NotNull ParticleEmitter emitter,
+            @NotNull EmitterBase emitter,
             @NotNull Vector3d pos,
             boolean force
     ) {
@@ -325,16 +336,16 @@ public class MinecraftParticleHandler {
         }
         UUID id = UUID.randomUUID();
         if (receiver instanceof MinecraftEntityUnit<?> entityUnit && entityUnit.get() instanceof ServerPlayer) {
-            sendEmitterPacket(entityUnit, new EmitterPayload(id, emitter, new Vector3d(pos), -1, force));
-            return new ServerEmitterHandle(id, List.of(entityUnit));
+            sendEmitterPacket(entityUnit, new EmitterPayload(id, emitter.location(), new Vector3d(pos), -1, force));
+            return new ServerEmitterUnit(emitter, id, List.of(entityUnit));
         }
         if (receiver instanceof MinecraftWorldUnit worldUnit && worldUnit.liveLevel() instanceof ServerLevel) {
-            sendEmitterPacket(worldUnit, new EmitterPayload(id, emitter, new Vector3d(pos), -1, force));
-            return new ServerEmitterHandle(id, List.of(worldUnit));
+            sendEmitterPacket(worldUnit, new EmitterPayload(id, emitter.location(), new Vector3d(pos), -1, force));
+            return new ServerEmitterUnit(emitter, id, List.of(worldUnit));
         }
         if (nexo.getSide().isClient()) {
             addClientEmitter(id, emitter, pos, -1, force);
-            return new ClientEmitterHandle(id);
+            return new ClientEmitterUnit(emitter, id);
         }
         return null;
     }
@@ -353,7 +364,7 @@ public class MinecraftParticleHandler {
 
     protected void addClientEmitter(
             @NotNull UUID id,
-            @NotNull ParticleEmitter emitter,
+            @NotNull EmitterBase emitter,
             @NotNull Vector3d pos,
             int attachedEntityId,
             boolean force
@@ -472,17 +483,10 @@ public class MinecraftParticleHandler {
         }
     }
 
-    private final class ClientEmitterHandle implements ParticleEmitter.Handle {
+    private final class ClientEmitterUnit extends MinecraftEmitterUnit {
 
-        private final @NotNull UUID id;
-
-        private ClientEmitterHandle(@NotNull UUID id) {
-            this.id = id;
-        }
-
-        @Override
-        public @NotNull UUID id() {
-            return id;
+        private ClientEmitterUnit(@NotNull EmitterBase feature, @NotNull UUID id) {
+            super(MinecraftParticleHandler.this.nexo, feature, feature.role(), id);
         }
 
         @Override
@@ -497,20 +501,14 @@ public class MinecraftParticleHandler {
 
     }
 
-    private final class ServerEmitterHandle implements ParticleEmitter.Handle {
+    private final class ServerEmitterUnit extends MinecraftEmitterUnit {
 
-        private final @NotNull UUID id;
         private final @NotNull List<@NotNull PacketReceiver> recipients;
         private boolean active = true;
 
-        private ServerEmitterHandle(@NotNull UUID id, @NotNull List<@NotNull PacketReceiver> recipients) {
-            this.id = id;
+        private ServerEmitterUnit(@NotNull EmitterBase feature, @NotNull UUID id, @NotNull List<@NotNull PacketReceiver> recipients) {
+            super(MinecraftParticleHandler.this.nexo, feature, feature.role(), id);
             this.recipients = List.copyOf(recipients);
-        }
-
-        @Override
-        public @NotNull UUID id() {
-            return id;
         }
 
         @Override
@@ -574,7 +572,7 @@ public class MinecraftParticleHandler {
 
     private record EmitterPayload(
             @NotNull UUID id,
-            @NotNull ParticleEmitter emitter,
+            @NotNull Location emitter,
             @NotNull Vector3d pos,
             int attachedEntityId,
             boolean force
@@ -653,9 +651,14 @@ public class MinecraftParticleHandler {
                 return;
             }
             EmitterPayload payload = value();
+            EmitterBase emitter = nexo.getFeature(Feature.Type.EMITTER, payload.emitter());
+            if (emitter == null) {
+                nexo.getLogger().warn("Received unknown particle emitter {}", payload.emitter());
+                return;
+            }
             addClientEmitter(
                     payload.id(),
-                    payload.emitter(),
+                    emitter,
                     payload.pos(),
                     payload.attachedEntityId(),
                     payload.force()
@@ -772,7 +775,7 @@ public class MinecraftParticleHandler {
 
         private static final EmitterPayload EMPTY = new EmitterPayload(
                 new UUID(0L, 0L),
-                ParticleEmitter.builder(Location.of(NexoMinecraft.MOD_ID, "empty")).build(),
+                Location.of(NexoMinecraft.MOD_ID, "empty"),
                 new Vector3d(),
                 -1,
                 false
@@ -797,7 +800,7 @@ public class MinecraftParticleHandler {
         @Override
         public @NotNull EmitterPayload read(@NotNull ByteBuffer buffer) {
             UUID id = new UUID(buffer.getLong(), buffer.getLong());
-            ParticleEmitter emitter = readEmitter(buffer);
+            Location emitter = readLocation(buffer);
             Vector3d pos = new Vector3d(buffer.getDouble(), buffer.getDouble(), buffer.getDouble());
             int entityId = buffer.getInt();
             boolean force = buffer.get() != 0;
@@ -806,9 +809,10 @@ public class MinecraftParticleHandler {
 
         @Override
         public @NotNull ByteBuffer write(@NotNull EmitterPayload value) {
-            ByteBuffer buffer = ByteBuffer.allocate(65536);
+            byte[] locBytes = value.emitter().toString().getBytes(StandardCharsets.UTF_8);
+            ByteBuffer buffer = ByteBuffer.allocate(16 + 4 + locBytes.length + 24 + 4 + 1);
             buffer.putLong(value.id().getMostSignificantBits()).putLong(value.id().getLeastSignificantBits());
-            writeEmitter(buffer, value.emitter());
+            buffer.putInt(locBytes.length).put(locBytes);
             buffer.putDouble(value.pos().x).putDouble(value.pos().y).putDouble(value.pos().z);
             buffer.putInt(value.attachedEntityId());
             buffer.put((byte) (value.force() ? 1 : 0));
@@ -871,164 +875,6 @@ public class MinecraftParticleHandler {
             return new JsonObject();
         }
 
-    }
-
-    private static void writeEmitter(@NotNull ByteBuffer buffer, @NotNull ParticleEmitter emitter) {
-        writeLocation(buffer, emitter.particle());
-        buffer.putInt(emitter.durationTicks());
-        buffer.put((byte) (emitter.looping() ? 1 : 0));
-        buffer.putInt(emitter.startDelayTicks());
-        buffer.putFloat(emitter.rateOverTime());
-        buffer.putFloat(emitter.rateOverDistance());
-        buffer.putInt(emitter.bursts().size());
-        for (ParticleEmitter.Burst burst : emitter.bursts()) {
-            buffer.putInt(burst.delayTicks());
-            buffer.putInt(burst.minCount());
-            buffer.putInt(burst.maxCount());
-            buffer.putInt(burst.cycles());
-            buffer.putInt(burst.intervalTicks());
-            buffer.putFloat(burst.probability());
-        }
-        writeShape(buffer, emitter.shape());
-        buffer.put((byte) emitter.simulationSpace().ordinal());
-        buffer.putInt(emitter.maxParticles());
-        buffer.putInt(emitter.forceFields().size());
-        for (ParticleEmitter.ForceField field : emitter.forceFields()) {
-            writeForceField(buffer, field);
-        }
-        buffer.putInt(emitter.children().size());
-        for (ParticleEmitter child : emitter.children()) {
-            writeEmitter(buffer, child);
-        }
-    }
-
-    private static @NotNull ParticleEmitter readEmitter(@NotNull ByteBuffer buffer) {
-        Location particle = readLocation(buffer);
-        ParticleEmitter.Builder builder = ParticleEmitter.builder(particle)
-                .duration(buffer.getInt())
-                .looping(buffer.get() != 0)
-                .startDelay(buffer.getInt())
-                .rateOverTime(buffer.getFloat())
-                .rateOverDistance(buffer.getFloat());
-        int burstCount = buffer.getInt();
-        for (int i = 0; i < burstCount; i++) {
-            builder.burst(new ParticleEmitter.Burst(
-                    buffer.getInt(),
-                    buffer.getInt(),
-                    buffer.getInt(),
-                    buffer.getInt(),
-                    buffer.getInt(),
-                    buffer.getFloat()
-            ));
-        }
-        builder.shape(readShape(buffer));
-        ParticleBase.Space[] spaces = ParticleBase.Space.values();
-        int spaceOrd = buffer.get() & 0xFF;
-        builder.simulationSpace(spaceOrd < spaces.length ? spaces[spaceOrd] : ParticleBase.Space.WORLD);
-        builder.maxParticles(buffer.getInt());
-        int forceCount = buffer.getInt();
-        for (int i = 0; i < forceCount; i++) {
-            builder.forceField(readForceField(buffer));
-        }
-        int childCount = buffer.getInt();
-        for (int i = 0; i < childCount; i++) {
-            builder.child(readEmitter(buffer));
-        }
-        return builder.build();
-    }
-
-    private static void writeShape(@NotNull ByteBuffer buffer, ParticleEmitter.@NotNull Shape shape) {
-        switch (shape) {
-            case ParticleEmitter.Shape.Point ignored -> buffer.put((byte) 0);
-            case ParticleEmitter.Shape.Sphere s -> {
-                buffer.put((byte) 1);
-                buffer.putFloat(s.radius()).putFloat(s.radiusThickness());
-            }
-            case ParticleEmitter.Shape.Hemisphere h -> {
-                buffer.put((byte) 2);
-                buffer.putFloat(h.radius()).putFloat(h.radiusThickness());
-            }
-            case ParticleEmitter.Shape.Cone c -> {
-                buffer.put((byte) 3);
-                buffer.putFloat(c.angleDegrees()).putFloat(c.radius()).putFloat(c.length());
-                buffer.put((byte) (c.emitFromVolume() ? 1 : 0));
-            }
-            case ParticleEmitter.Shape.Box b -> {
-                buffer.put((byte) 4);
-                buffer.putFloat(b.halfExtents().x).putFloat(b.halfExtents().y).putFloat(b.halfExtents().z);
-                buffer.put((byte) (b.shellOnly() ? 1 : 0));
-            }
-            case ParticleEmitter.Shape.Circle c -> {
-                buffer.put((byte) 5);
-                buffer.putFloat(c.radius()).putFloat(c.radiusThickness()).putFloat(c.arcDegrees());
-            }
-            case ParticleEmitter.Shape.Line l -> {
-                buffer.put((byte) 6);
-                buffer.putFloat(l.start().x).putFloat(l.start().y).putFloat(l.start().z);
-                buffer.putFloat(l.end().x).putFloat(l.end().y).putFloat(l.end().z);
-            }
-            case ParticleEmitter.Shape.MeshSurface m -> {
-                buffer.put((byte) 7);
-                writeLocation(buffer, m.model());
-            }
-        }
-    }
-
-    private static ParticleEmitter.@NotNull Shape readShape(@NotNull ByteBuffer buffer) {
-        int kind = buffer.get() & 0xFF;
-        return switch (kind) {
-            case 1 -> new ParticleEmitter.Shape.Sphere(buffer.getFloat(), buffer.getFloat());
-            case 2 -> new ParticleEmitter.Shape.Hemisphere(buffer.getFloat(), buffer.getFloat());
-            case 3 -> new ParticleEmitter.Shape.Cone(buffer.getFloat(), buffer.getFloat(), buffer.getFloat(), buffer.get() != 0);
-            case 4 -> new ParticleEmitter.Shape.Box(new Vector3f(buffer.getFloat(), buffer.getFloat(), buffer.getFloat()), buffer.get() != 0);
-            case 5 -> new ParticleEmitter.Shape.Circle(buffer.getFloat(), buffer.getFloat(), buffer.getFloat());
-            case 6 -> new ParticleEmitter.Shape.Line(
-                    new Vector3f(buffer.getFloat(), buffer.getFloat(), buffer.getFloat()),
-                    new Vector3f(buffer.getFloat(), buffer.getFloat(), buffer.getFloat())
-            );
-            case 7 -> new ParticleEmitter.Shape.MeshSurface(readLocation(buffer));
-            default -> ParticleEmitter.Shape.point();
-        };
-    }
-
-    private static void writeForceField(@NotNull ByteBuffer buffer, ParticleEmitter.@NotNull ForceField field) {
-        switch (field) {
-            case ParticleEmitter.ForceField.Directional d -> {
-                buffer.put((byte) 0);
-                buffer.putFloat(d.force().x).putFloat(d.force().y).putFloat(d.force().z);
-            }
-            case ParticleEmitter.ForceField.Point p -> {
-                buffer.put((byte) 1);
-                buffer.putDouble(p.offset().x).putDouble(p.offset().y).putDouble(p.offset().z);
-                buffer.putFloat(p.strength()).putFloat(p.radius());
-            }
-            case ParticleEmitter.ForceField.Vortex v -> {
-                buffer.put((byte) 2);
-                buffer.putDouble(v.offset().x).putDouble(v.offset().y).putDouble(v.offset().z);
-                buffer.putFloat(v.axis().x).putFloat(v.axis().y).putFloat(v.axis().z);
-                buffer.putFloat(v.strength()).putFloat(v.radius());
-            }
-        }
-    }
-
-    private static ParticleEmitter.@NotNull ForceField readForceField(@NotNull ByteBuffer buffer) {
-        int kind = buffer.get() & 0xFF;
-        return switch (kind) {
-            case 1 -> new ParticleEmitter.ForceField.Point(new Vector3d(buffer.getDouble(), buffer.getDouble(), buffer.getDouble()), buffer.getFloat(), buffer.getFloat());
-            case 2 -> new ParticleEmitter.ForceField.Vortex(
-                    new Vector3d(buffer.getDouble(), buffer.getDouble(), buffer.getDouble()),
-                    new Vector3f(buffer.getFloat(), buffer.getFloat(), buffer.getFloat()),
-                    buffer.getFloat(),
-                    buffer.getFloat()
-            );
-            default -> new ParticleEmitter.ForceField.Directional(new Vector3f(buffer.getFloat(), buffer.getFloat(), buffer.getFloat()));
-        };
-    }
-
-    private static void writeLocation(@NotNull ByteBuffer buffer, @NotNull Location location) {
-        byte[] bytes = location.toString().getBytes(StandardCharsets.UTF_8);
-        buffer.putInt(bytes.length);
-        buffer.put(bytes);
     }
 
     private static @NotNull Location readLocation(@NotNull ByteBuffer buffer) {

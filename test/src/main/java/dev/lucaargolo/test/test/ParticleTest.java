@@ -6,13 +6,15 @@ import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.data.IntegerData;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
+import dev.lucaargolo.nexo.api.feature.particle.EmitterBase;
 import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
-import dev.lucaargolo.nexo.api.feature.particle.ParticleEmitter;
+import dev.lucaargolo.nexo.api.feature.particle.SimpleEmitter;
 import dev.lucaargolo.nexo.api.feature.particle.SimpleParticle;
 import dev.lucaargolo.nexo.api.feature.test.SimpleTest;
 import dev.lucaargolo.nexo.api.render.image.Image;
 import dev.lucaargolo.nexo.api.render.util.BlendMode;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
+import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
 import dev.lucaargolo.nexo.api.unit.test.TestUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
@@ -208,13 +210,13 @@ public final class ParticleTest {
                     SplittableRandom rng = new SplittableRandom(42L);
                     Vector3d offset = new Vector3d();
                     Vector3d dir = new Vector3d();
-                    ParticleEmitter.Shape.sphere(2.0F, 0.0F).sample(rng, offset, dir);
+                    EmitterBase.Shape.sphere(2.0F, 0.0F).sample(rng, offset, dir);
                     TestAssertions.assertTrue(Math.abs(offset.length() - 2.0) < 0.01, "Sphere shell offset must lie on radius");
-                    ParticleEmitter.Shape.hemisphere(1.0F).sample(rng, offset, dir);
+                    EmitterBase.Shape.hemisphere(1.0F).sample(rng, offset, dir);
                     TestAssertions.assertTrue(offset.y >= 0.0 && dir.y >= 0.0, "Hemisphere must emit in +Y");
 
                     Vector3d accel = new Vector3d();
-                    ParticleEmitter.ForceField.point(new Vector3d(0, 0, 0), 1.0F, 5.0F).apply(new Vector3d(2, 0, 0), new Vector3d(0, 0, 0), accel);
+                    EmitterBase.ForceField.point(new Vector3d(0, 0, 0), 1.0F, 5.0F).apply(new Vector3d(2, 0, 0), new Vector3d(0, 0, 0), accel);
                     TestAssertions.assertTrue(accel.x < 0.0, "Positive point force must attract toward origin");
 
                     // ParticleUnit data
@@ -224,6 +226,29 @@ public final class ParticleTest {
                     TestAssertions.assertEquals(7, unit.getData(chargeData), "Updated particle data value");
                 })
                 .build(), NexoTestMod.id("particle_loading"));
+
+        EmitterBase childEmitter = nexo.registerFeature(SimpleEmitter.builder(trailParticle)
+                .duration(20)
+                .burst(2)
+                .shape(EmitterBase.Shape.sphere(0.5F))
+                .build(), NexoTestMod.id("test_child_emitter"));
+
+        EmitterBase compoundEmitter = nexo.registerFeature(SimpleEmitter.builder(sparkParticle)
+                .duration(40)
+                .looping(false)
+                .rateOverTime(2.0F)
+                .burst(EmitterBase.Burst.of(0, 5))
+                .shape(EmitterBase.Shape.cone(25.0F, 0.2F, 0.5F, true))
+                .simulationSpace(ParticleBase.Space.WORLD)
+                .forceField(EmitterBase.ForceField.vortex(new Vector3d(), new Vector3f(0, 1, 0), 0.05F, 4.0F))
+                .child(childEmitter)
+                .build(), NexoTestMod.id("test_compound_emitter"));
+
+        EmitterBase localEmitter = nexo.registerFeature(SimpleEmitter.builder(trailParticle)
+                .duration(10)
+                .burst(2)
+                .shape(EmitterBase.Shape.circle(1.0F, 0.2F, 360.0F))
+                .build(), NexoTestMod.id("test_local_emitter"));
 
         // 2. Runtime spawning, events, vanilla interop, and Shuriken emitters
         nexo.registerFeature(SimpleTest.multiplayer(1)
@@ -281,30 +306,15 @@ public final class ParticleTest {
                         TestAssertions.assertEquals(8, seen.get(), "All 8 valid particle spawns must emit ParticleSpawnEvent");
 
                         // Shuriken emitter (world + entity-attached + child + force field)
-                        ParticleEmitter compoundEmitter = ParticleEmitter.builder(sparkParticle)
-                                .duration(40)
-                                .looping(false)
-                                .rateOverTime(2.0F)
-                                .burst(ParticleEmitter.Burst.of(0, 5))
-                                .shape(ParticleEmitter.Shape.cone(25.0F, 0.2F, 0.5F, true))
-                                .simulationSpace(ParticleBase.Space.WORLD)
-                                .forceField(ParticleEmitter.ForceField.vortex(new Vector3d(), new Vector3f(0, 1, 0), 0.05F, 4.0F))
-                                .child(ParticleEmitter.builder(trailParticle)
-                                        .duration(20)
-                                        .burst(2)
-                                        .shape(ParticleEmitter.Shape.sphere(0.5F))
-                                        .build())
-                                .build();
+                        EmitterUnit worldEmitter = world.spawnEmitter(compoundEmitter, pos);
+                        TestAssertions.assertNotNull(worldEmitter, "WorldUnit.spawnEmitter must return EmitterUnit");
+                        TestAssertions.assertTrue(worldEmitter.isActive(), "Emitter unit must start active");
+                        worldEmitter.stop();
+                        TestAssertions.assertTrue(!worldEmitter.isActive(), "Stopped emitter unit must be inactive");
 
-                        ParticleEmitter.Handle worldHandle = world.spawnEmitter(compoundEmitter, pos);
-                        TestAssertions.assertNotNull(worldHandle, "WorldUnit.spawnEmitter must return Handle");
-                        TestAssertions.assertTrue(worldHandle.isActive(), "Emitter handle must start active");
-                        worldHandle.stop();
-                        TestAssertions.assertTrue(!worldHandle.isActive(), "Stopped emitter handle must be inactive");
-
-                        ParticleEmitter.Handle entityHandle = player.spawnEmitter(compoundEmitter);
-                        TestAssertions.assertNotNull(entityHandle, "EntityUnit.spawnEmitter must return Handle");
-                        entityHandle.stop();
+                        EmitterUnit entityEmitter = player.spawnEmitter(compoundEmitter);
+                        TestAssertions.assertNotNull(entityEmitter, "EntityUnit.spawnEmitter must return EmitterUnit");
+                        entityEmitter.stop();
                     } finally {
                         nexo.off(ParticleSpawnEvent.class, listener);
                     }
@@ -312,16 +322,11 @@ public final class ParticleTest {
                 .onClient(ctx -> {
                     ParticleUnit local = nexo.spawnParticle(sparkParticle, new Vector3d(0.0, 65.0, 0.0), new Vector3d(0.0, 0.1, 0.0));
                     TestAssertions.assertNotNull(local, "Client local spawnParticle must return ParticleUnit");
-                    ParticleEmitter localEmitter = ParticleEmitter.builder(trailParticle)
-                            .duration(10)
-                            .burst(2)
-                            .shape(ParticleEmitter.Shape.circle(1.0F, 0.2F, 360.0F))
-                            .build();
-                    ParticleEmitter.Handle handle = nexo.spawnEmitter(localEmitter, new Vector3d(0.0, 65.0, 0.0));
-                    TestAssertions.assertNotNull(handle, "Client local spawnEmitter must return Handle");
-                    TestAssertions.assertTrue(handle.isActive(), "Client emitter handle must be active");
-                    handle.stop();
-                    TestAssertions.assertTrue(!handle.isActive(), "Stopped client emitter handle must be inactive");
+                    EmitterUnit emitterUnit = nexo.spawnEmitter(localEmitter, new Vector3d(0.0, 65.0, 0.0));
+                    TestAssertions.assertNotNull(emitterUnit, "Client local spawnEmitter must return EmitterUnit");
+                    TestAssertions.assertTrue(emitterUnit.isActive(), "Client emitter unit must be active");
+                    emitterUnit.stop();
+                    TestAssertions.assertTrue(!emitterUnit.isActive(), "Stopped client emitter unit must be inactive");
                     nexo.clearParticles();
                 })
                 .build(), NexoTestMod.id("particle_runtime"));

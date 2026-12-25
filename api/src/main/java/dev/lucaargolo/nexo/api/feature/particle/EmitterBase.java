@@ -1,139 +1,77 @@
 package dev.lucaargolo.nexo.api.feature.particle;
 
+import dev.lucaargolo.nexo.api.feature.Feature;
+import dev.lucaargolo.nexo.api.role.Role;
+import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
 import org.joml.Vector3f;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.UUID;
+import java.util.function.Supplier;
 import java.util.random.RandomGenerator;
 
-public final class ParticleEmitter {
+public abstract class EmitterBase extends Feature<EmitterBase, EmitterUnit> {
 
-    private final @NotNull Location particle;
-    private final int durationTicks;
-    private final boolean looping;
-    private final int startDelayTicks;
-    private final float rateOverTime;
-    private final float rateOverDistance;
-    private final @NotNull List<@NotNull Burst> bursts;
-    private final @NotNull Shape shape;
-    private final ParticleBase.@NotNull Space simulationSpace;
-    private final int maxParticles;
-    private final @NotNull List<@NotNull ForceField> forceFields;
-    private final @NotNull List<@NotNull ParticleEmitter> children;
+    public EmitterBase() {
 
-    private ParticleEmitter(
-            @NotNull Location particle,
-            int durationTicks,
-            boolean looping,
-            int startDelayTicks,
-            float rateOverTime,
-            float rateOverDistance,
-            @NotNull List<@NotNull Burst> bursts,
-            @NotNull Shape shape,
-            ParticleBase.@NotNull Space simulationSpace,
-            int maxParticles,
-            @NotNull List<@NotNull ForceField> forceFields,
-            @NotNull List<@NotNull ParticleEmitter> children
-    ) {
-        this.particle = Objects.requireNonNull(particle, "particle");
-        if (durationTicks <= 0) {
-            throw new IllegalArgumentException("durationTicks must be positive: " + durationTicks);
-        }
-        if (startDelayTicks < 0) {
-            throw new IllegalArgumentException("startDelayTicks cannot be negative: " + startDelayTicks);
-        }
-        if (rateOverTime < 0.0F) {
-            throw new IllegalArgumentException("rateOverTime cannot be negative: " + rateOverTime);
-        }
-        if (rateOverDistance < 0.0F) {
-            throw new IllegalArgumentException("rateOverDistance cannot be negative: " + rateOverDistance);
-        }
-        if (maxParticles <= 0) {
-            throw new IllegalArgumentException("maxParticles must be positive: " + maxParticles);
-        }
-        this.durationTicks = durationTicks;
-        this.looping = looping;
-        this.startDelayTicks = startDelayTicks;
-        this.rateOverTime = rateOverTime;
-        this.rateOverDistance = rateOverDistance;
-        this.bursts = List.copyOf(Objects.requireNonNull(bursts, "bursts"));
-        this.shape = Objects.requireNonNull(shape, "shape");
-        this.simulationSpace = Objects.requireNonNull(simulationSpace, "simulationSpace");
-        this.maxParticles = maxParticles;
-        this.forceFields = List.copyOf(Objects.requireNonNull(forceFields, "forceFields"));
-        this.children = List.copyOf(Objects.requireNonNull(children, "children"));
     }
 
-    public @NotNull Location particle() {
-        return particle;
+    public EmitterBase(@NotNull Supplier<Role> role) {
+        super(role);
     }
+
+    @Override
+    public final @NotNull Type<EmitterBase, EmitterUnit> type() {
+        return Type.EMITTER;
+    }
+
+    public abstract @NotNull Location particle();
 
     public int durationTicks() {
-        return durationTicks;
+        return 100;
     }
 
     public boolean looping() {
-        return looping;
+        return false;
     }
 
     public int startDelayTicks() {
-        return startDelayTicks;
+        return 0;
     }
 
     public float rateOverTime() {
-        return rateOverTime;
+        return 0.0F;
     }
 
     public float rateOverDistance() {
-        return rateOverDistance;
+        return 0.0F;
     }
 
     public @NotNull List<@NotNull Burst> bursts() {
-        return bursts;
+        return List.of();
     }
 
     public @NotNull Shape shape() {
-        return shape;
+        return Shape.point();
     }
 
     public ParticleBase.@NotNull Space simulationSpace() {
-        return simulationSpace;
+        return ParticleBase.Space.WORLD;
     }
 
     public int maxParticles() {
-        return maxParticles;
+        return 1000;
     }
 
     public @NotNull List<@NotNull ForceField> forceFields() {
-        return forceFields;
+        return List.of();
     }
 
-    public @NotNull List<@NotNull ParticleEmitter> children() {
-        return children;
-    }
-
-    public static @NotNull Builder builder(@NotNull ParticleBase particle) {
-        Objects.requireNonNull(particle, "particle");
-        return new Builder(particle.location());
-    }
-
-    public static @NotNull Builder builder(@NotNull Location particle) {
-        return new Builder(particle);
-    }
-
-    public interface Handle {
-
-        @NotNull UUID id();
-
-        boolean isActive();
-
-        void stop();
-
+    public @NotNull List<@NotNull EmitterBase> children() {
+        return List.of();
     }
 
     public record Burst(
@@ -518,103 +456,6 @@ public final class ParticleEmitter {
                 }
             }
 
-        }
-
-    }
-
-    public static final class Builder {
-
-        private final @NotNull Location particle;
-        private int durationTicks = 100;
-        private boolean looping = false;
-        private int startDelayTicks = 0;
-        private float rateOverTime = 0.0F;
-        private float rateOverDistance = 0.0F;
-        private final List<@NotNull Burst> bursts = new ArrayList<>();
-        private @NotNull Shape shape = Shape.point();
-        private ParticleBase.@NotNull Space simulationSpace = ParticleBase.Space.WORLD;
-        private int maxParticles = 1000;
-        private final List<@NotNull ForceField> forceFields = new ArrayList<>();
-        private final List<@NotNull ParticleEmitter> children = new ArrayList<>();
-
-        private Builder(@NotNull Location particle) {
-            this.particle = Objects.requireNonNull(particle, "particle");
-        }
-
-        public @NotNull Builder duration(int durationTicks) {
-            this.durationTicks = durationTicks;
-            return this;
-        }
-
-        public @NotNull Builder looping(boolean looping) {
-            this.looping = looping;
-            return this;
-        }
-
-        public @NotNull Builder startDelay(int startDelayTicks) {
-            this.startDelayTicks = startDelayTicks;
-            return this;
-        }
-
-        public @NotNull Builder rateOverTime(float particlesPerTick) {
-            this.rateOverTime = particlesPerTick;
-            return this;
-        }
-
-        public @NotNull Builder rateOverDistance(float particlesPerBlock) {
-            this.rateOverDistance = particlesPerBlock;
-            return this;
-        }
-
-        public @NotNull Builder burst(@NotNull Burst burst) {
-            this.bursts.add(Objects.requireNonNull(burst, "burst"));
-            return this;
-        }
-
-        public @NotNull Builder burst(int count) {
-            return burst(Burst.of(count));
-        }
-
-        public @NotNull Builder shape(@NotNull Shape shape) {
-            this.shape = Objects.requireNonNull(shape, "shape");
-            return this;
-        }
-
-        public @NotNull Builder simulationSpace(ParticleBase.@NotNull Space simulationSpace) {
-            this.simulationSpace = Objects.requireNonNull(simulationSpace, "simulationSpace");
-            return this;
-        }
-
-        public @NotNull Builder maxParticles(int maxParticles) {
-            this.maxParticles = maxParticles;
-            return this;
-        }
-
-        public @NotNull Builder forceField(@NotNull ForceField forceField) {
-            this.forceFields.add(Objects.requireNonNull(forceField, "forceField"));
-            return this;
-        }
-
-        public @NotNull Builder child(@NotNull ParticleEmitter child) {
-            this.children.add(Objects.requireNonNull(child, "child"));
-            return this;
-        }
-
-        public @NotNull ParticleEmitter build() {
-            return new ParticleEmitter(
-                    particle,
-                    durationTicks,
-                    looping,
-                    startDelayTicks,
-                    rateOverTime,
-                    rateOverDistance,
-                    bursts,
-                    shape,
-                    simulationSpace,
-                    maxParticles,
-                    forceFields,
-                    children
-            );
         }
 
     }

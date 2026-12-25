@@ -19,8 +19,8 @@ import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.loot.LootBase;
 import dev.lucaargolo.nexo.api.feature.packet.Packet;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
+import dev.lucaargolo.nexo.api.feature.particle.EmitterBase;
 import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
-import dev.lucaargolo.nexo.api.feature.particle.ParticleEmitter;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
@@ -36,6 +36,7 @@ import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemCategoryUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.loot.LootUnit;
+import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
@@ -337,6 +338,7 @@ public abstract class NexoMinecraft implements Nexo {
     public boolean validate(@NotNull Unit<?> unit) {
         return unit instanceof MinecraftUnit<?>
                 || unit instanceof dev.lucaargolo.nexo.unit.loot.MinecraftLootUnit
+                || unit instanceof dev.lucaargolo.nexo.unit.particle.MinecraftEmitterUnit
                 || unit instanceof dev.lucaargolo.nexo.unit.particle.MinecraftParticleUnit
                 || unit instanceof dev.lucaargolo.nexo.unit.recipe.MinecraftRecipeUnit
                 || unit instanceof dev.lucaargolo.nexo.unit.test.MinecraftTestUnit;
@@ -596,12 +598,12 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     @Override
-    public @Nullable ParticleEmitter.Handle spawnEmitter(@NotNull ParticleEmitter emitter, @NotNull Vector3d pos) {
+    public @Nullable EmitterUnit spawnEmitter(@NotNull EmitterBase emitter, @NotNull Vector3d pos) {
         return this.particleHandler.spawnEmitterLocal(emitter, pos);
     }
 
     @Override
-    public @Nullable ParticleEmitter.Handle spawnEmitter(@NotNull PacketReceiver receiver, @NotNull ParticleEmitter emitter, @NotNull Vector3d pos, boolean force) {
+    public @Nullable EmitterUnit spawnEmitter(@NotNull PacketReceiver receiver, @NotNull EmitterBase emitter, @NotNull Vector3d pos, boolean force) {
         return this.particleHandler.spawnEmitterReceiver(receiver, emitter, pos, force);
     }
 
