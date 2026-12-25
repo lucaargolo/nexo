@@ -35,7 +35,7 @@ public record InventoryRole(@NotNull List<@NotNull Inventory> inventories) imple
         OWNER
     }
 
-    public interface Inventory {
+    public sealed interface Inventory permits ItemInventory, FluidInventory {
 
         @NotNull Target target();
 

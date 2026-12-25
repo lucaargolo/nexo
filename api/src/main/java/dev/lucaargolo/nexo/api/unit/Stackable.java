@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.api.unit;
 
+import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import org.jetbrains.annotations.NotNull;
 
 public interface Stackable<S extends Stackable<S>> extends Copyable<S> {
@@ -18,6 +19,34 @@ public interface Stackable<S extends Stackable<S>> extends Copyable<S> {
 
     default @NotNull S decrement(int amount) {
         return this.decrement(amount, 1);
+    }
+
+    default boolean consume(@NotNull EntityUnit entity, int amount, int divisor) {
+        if (amount < 0) {
+            throw new IllegalArgumentException("Consume amount cannot be negative");
+        }
+        if (divisor <= 0) {
+            throw new IllegalArgumentException("Consume divisor must be positive");
+        }
+        if (entity.infiniteResources()) {
+            return true;
+        }
+        int gcd = greatestCommonDivisor(this.divisor(), divisor);
+        long required = (long) amount * (this.divisor() / gcd);
+        long available = (long) this.amount() * (divisor / gcd);
+        if (available < required) {
+            return false;
+        }
+        this.decrement(amount, divisor);
+        return true;
+    }
+
+    default boolean consume(@NotNull EntityUnit entity, int amount) {
+        return this.consume(entity, amount, 1);
+    }
+
+    default boolean consume(@NotNull EntityUnit entity) {
+        return this.consume(entity, 1, 1);
     }
 
     default int divisor() {

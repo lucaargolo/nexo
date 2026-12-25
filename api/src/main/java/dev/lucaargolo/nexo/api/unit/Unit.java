@@ -3,9 +3,11 @@ package dev.lucaargolo.nexo.api.unit;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.role.Role;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+@ApiStatus.NonExtendable
 public abstract class Unit<F extends Feature<?, ?>> {
 
     @NotNull
@@ -15,7 +17,11 @@ public abstract class Unit<F extends Feature<?, ?>> {
     @Nullable
     protected final Role role;
 
+    @ApiStatus.Internal
     protected Unit(@NotNull Nexo nexo, @NotNull F feature, @Nullable Role role) {
+        if (!nexo.validate(this)) {
+            throw new IllegalStateException("Unit " + getClass().getName() + " is not valid for current platform");
+        }
         this.nexo = nexo;
         this.feature = feature;
         this.role = role;

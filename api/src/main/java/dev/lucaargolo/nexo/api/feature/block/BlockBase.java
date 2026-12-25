@@ -6,11 +6,11 @@ import dev.lucaargolo.nexo.api.render.Graphics3D;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
-import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.util.Interaction;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.joml.Vector3i;
+import org.joml.Vector3d;
 
 import java.util.function.Supplier;
 
@@ -29,7 +29,12 @@ public abstract class BlockBase extends Feature<BlockBase, BlockUnit> implements
         return Type.BLOCK;
     }
 
-    public abstract @NotNull Interaction onInteract(@NotNull BlockUnit block, @NotNull WorldUnit world, @NotNull EntityUnit entity, @NotNull Vector3i pos);
+    public @NotNull Interaction onInteract(@NotNull BlockUnit block, @NotNull EntityUnit entity, @NotNull Vector3d location, @NotNull ItemUnit item) {
+        return Interaction.PASS;
+    }
+
+    public void onPlace(@NotNull BlockUnit block, @Nullable EntityUnit entity, @NotNull ItemUnit item) {
+    }
 
     public void onBreak(@NotNull BlockUnit block) {
     }

@@ -10,6 +10,7 @@ import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Side;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -20,6 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+@ApiStatus.NonExtendable
 public abstract class CommandUnit extends Unit<CommandBase> implements SideProvider {
 
     @Nullable
@@ -32,6 +34,7 @@ public abstract class CommandUnit extends Unit<CommandBase> implements SideProvi
     @NotNull
     private final Map<@NotNull String, @NotNull Object> arguments = new LinkedHashMap<>();
 
+    @ApiStatus.Internal
     protected CommandUnit(@NotNull Nexo nexo, @NotNull CommandBase feature, @Nullable Node node, @NotNull String input, @NotNull Map<@NotNull String, ?> arguments) {
         super(nexo, feature, feature.role());
         this.node = node;

@@ -7,11 +7,14 @@ import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+@ApiStatus.NonExtendable
 public abstract class RecipeUnit extends Unit<RecipeBase> implements DataProvider<RecipeUnit>, VaultProvider {
 
+    @ApiStatus.Internal
     protected RecipeUnit(@NotNull Nexo nexo, @NotNull RecipeBase feature, @Nullable Role role) {
         super(nexo, feature, role);
     }

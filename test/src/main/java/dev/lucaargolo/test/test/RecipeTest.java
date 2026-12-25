@@ -62,6 +62,7 @@ import dev.lucaargolo.test.util.TestAssertions;
 import dev.lucaargolo.test.util.TestVaults;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3d;
 import org.joml.Vector3f;
 import org.joml.Vector2i;
 import org.joml.Vector3i;
@@ -422,8 +423,8 @@ public final class RecipeTest {
             }
 
             @Override
-            public @NotNull Interaction onInteract(@NotNull BlockUnit block, @NotNull WorldUnit world, @NotNull EntityUnit entity, @NotNull Vector3i pos) {
-                if (world.side().isServer()) {
+            public @NotNull Interaction onInteract(@NotNull BlockUnit block, @NotNull EntityUnit entity, @NotNull Vector3d location, @NotNull ItemUnit item) {
+                if (entity.side().isServer()) {
                     nexo.unit(craftingStationScreen).open(entity, Text.literal("Crafting Station"), block);
                 }
                 return Interaction.SUCCESS;
@@ -546,8 +547,8 @@ public final class RecipeTest {
             }
 
             @Override
-            public @NotNull Interaction onInteract(@NotNull BlockUnit block, @NotNull WorldUnit world, @NotNull EntityUnit entity, @NotNull Vector3i pos) {
-                if (world.side().isClient()) {
+            public @NotNull Interaction onInteract(@NotNull BlockUnit block, @NotNull EntityUnit entity, @NotNull Vector3d location, @NotNull ItemUnit item) {
+                if (entity.side().isClient()) {
                     activeFurnaceView.set(block);
                 } else {
                     nexo.unit(fastFurnaceScreen).open(entity, Text.literal("Fast Furnace"), block);

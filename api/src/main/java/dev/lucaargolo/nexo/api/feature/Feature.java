@@ -54,7 +54,7 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
     private final Supplier<Role> role;
 
     @Nullable
-    private Feature.Identity identity = null;
+    private Nexo.Identity identity = null;
 
     public Feature(@NotNull Supplier<Role> role) {
         this.role = role;
@@ -65,7 +65,7 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
         this(() -> null);
     }
 
-    public void identify(@NotNull Nexo nexo, @NotNull Feature.Identity identity) {
+    public void identify(@NotNull Nexo nexo, @NotNull Nexo.Identity identity) {
         if(this.identity == null) {
             if(nexo.validate(identity)) {
                 INVALID.remove(this);
@@ -88,7 +88,7 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
         return identity().location();
     }
 
-    public final @NotNull Feature.Identity identity() {
+    public final @NotNull Nexo.Identity identity() {
         if (identity == null) {
             throw new IllegalStateException("Feature has not been registered");
         }
@@ -273,14 +273,6 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
             Class<Feature.Type<ScreenBase<D>, ScreenUnit<D>>> clazz = Nexo.type(Type.class);
             return clazz.cast(SCREEN);
         }
-
-    }
-
-    public interface Identity {
-
-        @NotNull Nexo nexo();
-
-        @NotNull Location location();
 
     }
 

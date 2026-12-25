@@ -8,27 +8,42 @@ import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.render.Graphics3D;
 import dev.lucaargolo.nexo.api.render.StaticRenderer;
+import dev.lucaargolo.nexo.api.render.Text;
+import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
+import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Interaction;
 
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 
 import dev.lucaargolo.nexo.feature.data.MinecraftData;
+import dev.lucaargolo.nexo.render.font.MinecraftText;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
 import dev.lucaargolo.nexo.util.Utils;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.TypedDataComponent;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3d;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -116,6 +131,46 @@ public class MinecraftItem extends ItemBase {
             Ticker<ItemUnit> ticker = item.ticker();
             if (ticker != null) {
                 ticker.tick(nexo.stackToUnit(stack));
+            }
+            return null;
+        });
+        extender.override("use", Nexo.<InteractionResultHolder<ItemStack>>type(InteractionResultHolder.class), Level.class, Player.class, InteractionHand.class, (feature, superCall, level, player, hand) -> {
+            ItemStack stack = player.getItemInHand(hand);
+            Interaction interaction = item.onUse(nexo.stackToUnit(stack), nexo.levelToUnit(level), nexo.entityToUnit(player));
+            return switch (interaction) {
+                case PASS -> superCall.apply(feature, level, player, hand);
+                case FAIL -> InteractionResultHolder.fail(stack);
+                case SUCCESS -> InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+            };
+        });
+        extender.override("useOn", InteractionResult.class, UseOnContext.class, (feature, superCall, context) -> {
+            Player player = context.getPlayer();
+            if (player != null) {
+                Level level = context.getLevel();
+                BlockPos pos = context.getClickedPos();
+                Vec3 hit = context.getClickLocation();
+                BlockUnit block = nexo.blockToUnit(level, pos);
+                Interaction interaction = item.onUseOnBlock(
+                        nexo.stackToUnit(context.getItemInHand()),
+                        block,
+                        nexo.entityToUnit(player),
+                        new Vector3d(hit.x, hit.y, hit.z)
+                );
+                if (interaction == Interaction.SUCCESS) {
+                    return InteractionResult.sidedSuccess(level.isClientSide);
+                }
+                if (interaction == Interaction.FAIL) {
+                    return InteractionResult.FAIL;
+                }
+            }
+            return superCall.apply(feature, context);
+        });
+        extender.override("appendHoverText", void.class, ItemStack.class, Item.TooltipContext.class, Nexo.<List<Component>>type(List.class), TooltipFlag.class, (feature, superCall, stack, context, tooltip, flag) -> {
+            superCall.apply(feature, stack, context, tooltip, flag);
+            List<@NotNull Text> lines = new ArrayList<>();
+            item.appendTooltip(nexo.stackToUnit(stack), lines);
+            for (Text line : lines) {
+                tooltip.add(MinecraftText.component(nexo, line));
             }
             return null;
         });

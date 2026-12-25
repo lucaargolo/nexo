@@ -8,14 +8,17 @@ import dev.lucaargolo.nexo.api.feature.loot.LootBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
 import java.util.random.RandomGenerator;
 
+@ApiStatus.NonExtendable
 public abstract class LootUnit extends Unit<LootBase> implements DataProvider<LootUnit>, VaultProvider {
 
+    @ApiStatus.Internal
     protected LootUnit(@NotNull Nexo nexo, @NotNull LootBase feature, @Nullable Role role) {
         super(nexo, feature, role);
     }

@@ -26,6 +26,7 @@ import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.util.Location;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
@@ -37,9 +38,11 @@ import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.random.RandomGenerator;
 
+@ApiStatus.NonExtendable
 public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider, DataProvider<WorldUnit>, PacketReceiver {
 
 
+    @ApiStatus.Internal
     protected WorldUnit(@NotNull Nexo nexo, @NotNull WorldBase feature, @Nullable Role role) {
         super(nexo, feature, role);
     }

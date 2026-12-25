@@ -9,16 +9,20 @@ import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.feature.particle.ParticleEmitter;
+import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 
+@ApiStatus.NonExtendable
 public abstract class EntityUnit extends Unit<EntityBase> implements SideProvider, DataProvider<EntityUnit>, VaultProvider, PacketReceiver {
 
+    @ApiStatus.Internal
     protected EntityUnit(@NotNull Nexo nexo, @NotNull EntityBase feature, @Nullable Role role) {
         super(nexo, feature, role);
     }
@@ -26,6 +30,16 @@ public abstract class EntityUnit extends Unit<EntityBase> implements SideProvide
     public abstract @Nullable WorldUnit world();
 
     public abstract @NotNull Vector3d position();
+
+    public abstract boolean crouching();
+
+    public abstract boolean infiniteResources();
+
+    public abstract void sendMessage(@NotNull Text message, boolean overlay);
+
+    public void sendMessage(@NotNull Text message) {
+        this.sendMessage(message, false);
+    }
 
     public abstract boolean teleport(@NotNull WorldUnit world, @NotNull Vector3d position);
 

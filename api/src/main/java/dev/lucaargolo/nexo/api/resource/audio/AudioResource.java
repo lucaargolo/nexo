@@ -3,17 +3,20 @@ package dev.lucaargolo.nexo.api.resource.audio;
 import dev.lucaargolo.nexo.api.audio.Audio;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.util.Location;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
 import java.util.function.Supplier;
 
+@ApiStatus.NonExtendable
 public abstract class AudioResource extends Resource<AudioResource> {
 
     private final @NotNull Supplier<Audio> supplier;
     protected @Nullable Audio audio;
 
+    @ApiStatus.Internal
     public AudioResource(@NotNull Location location, @NotNull Supplier<Audio> supplier) {
         super(location);
         this.supplier = Objects.requireNonNull(supplier, "supplier");

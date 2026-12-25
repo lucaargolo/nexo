@@ -11,6 +11,7 @@ import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2f;
@@ -18,11 +19,13 @@ import org.joml.Vector2f;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+@ApiStatus.NonExtendable
 public abstract class ScreenUnit<D> extends Unit<ScreenBase<D>> {
 
     @NotNull
     private final CopyOnWriteArrayList<@NotNull Widget> widgets = new CopyOnWriteArrayList<>();
 
+    @ApiStatus.Internal
     protected ScreenUnit(@NotNull Nexo nexo, @NotNull ScreenBase<D> feature, @Nullable Role role) {
         super(nexo, feature, role);
     }

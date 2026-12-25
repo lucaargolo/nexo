@@ -8,12 +8,15 @@ import dev.lucaargolo.nexo.api.unit.Stackable;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3i;
 
+@ApiStatus.NonExtendable
 public abstract class FluidUnit extends Unit<FluidBase>  implements DataProvider<FluidUnit>, Stackable<FluidUnit> {
 
+    @ApiStatus.Internal
     protected FluidUnit(@NotNull Nexo nexo, @NotNull FluidBase feature, @Nullable Role role) {
         super(nexo, feature, role);
     }

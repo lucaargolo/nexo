@@ -7,14 +7,17 @@ import dev.lucaargolo.nexo.api.resource.language.LanguageResource;
 import dev.lucaargolo.nexo.api.resource.model.ModelResource;
 import dev.lucaargolo.nexo.api.resource.shader.ShaderResource;
 import dev.lucaargolo.nexo.api.util.Location;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+@ApiStatus.NonExtendable
 public abstract class Resource<T extends Resource<T>> {
 
     @NotNull
     private final Location location;
 
+    @ApiStatus.Internal
     public Resource(@NotNull Location location) {
         this.location = location;
     }

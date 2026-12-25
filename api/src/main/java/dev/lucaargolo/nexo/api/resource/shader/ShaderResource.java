@@ -2,6 +2,7 @@ package dev.lucaargolo.nexo.api.resource.shader;
 
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.util.Location;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -9,11 +10,13 @@ import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 import java.util.function.Supplier;
 
+@ApiStatus.NonExtendable
 public abstract class ShaderResource extends Resource<ShaderResource> {
 
     private final @NotNull Supplier<String> supplier;
     protected @Nullable String source;
 
+    @ApiStatus.Internal
     public ShaderResource(@NotNull Location location, @NotNull Supplier<String> supplier) {
         super(location);
         this.supplier = Objects.requireNonNull(supplier, "supplier");

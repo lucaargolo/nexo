@@ -74,7 +74,7 @@ import java.util.function.Supplier;
 
 public final class MinecraftFeature {
 
-    private static final Set<Feature.Identity> VALID = ConcurrentHashMap.newKeySet();
+    private static final Set<Nexo.Identity> VALID = ConcurrentHashMap.newKeySet();
 
     public static final Type<DataBase<?>, DataComponentType<?>> DATA = MinecraftFeature.base(
             Nexo.type(DataComponentType.class),
@@ -341,7 +341,7 @@ public final class MinecraftFeature {
         throw new UnsupportedOperationException("Unsupported feature type: " + type);
     }
 
-    public static boolean validate(@NotNull NexoMinecraft nexo, @NotNull Feature.Identity identity) {
+    public static boolean validate(@NotNull NexoMinecraft nexo, @NotNull Nexo.Identity identity) {
         if (!(identity instanceof Identity<?> minecraftIdentity) || minecraftIdentity.nexo != nexo) {
             return false;
         }
@@ -499,7 +499,7 @@ public final class MinecraftFeature {
         }
 
         private @NotNull Identity<M> identity(@NotNull T feature) {
-            Feature.Identity identity = feature.identity();
+            Nexo.Identity identity = feature.identity();
             if (!(identity instanceof Identity<?> valid) || valid.nexo() != feature.nexo()) {
                 throw new IllegalStateException("Feature " + feature.location() + " does not have a valid identity");
             }
@@ -528,7 +528,7 @@ public final class MinecraftFeature {
 
     }
 
-    public static class Identity<M> implements Feature.Identity {
+    public static class Identity<M> implements Nexo.Identity {
 
         private final @NotNull NexoMinecraft nexo;
         private final @NotNull Location location;

@@ -28,6 +28,7 @@ import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.util.Location;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
@@ -41,6 +42,7 @@ import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
+@ApiStatus.NonExtendable
 public interface Nexo {
 
     @NotNull Platform getPlatform();
@@ -53,7 +55,9 @@ public interface Nexo {
 
     byte @Nullable [] loadResource(@NotNull Location location);
 
-    boolean validate(@NotNull Feature.Identity identity);
+    boolean validate(@NotNull Identity identity);
+
+    boolean validate(@NotNull Unit<?> unit);
 
     @Nullable <T extends Feature<T, U>, U extends Unit<T>> T getFeature(@NotNull Feature.Type<T, U> type, @NotNull Location location);
 
@@ -220,6 +224,16 @@ public interface Nexo {
         return (Class<T>) type;
     }
 
+    @ApiStatus.NonExtendable
+    interface Identity {
+
+        @NotNull Nexo nexo();
+
+        @NotNull Location location();
+
+    }
+
+    @ApiStatus.NonExtendable
     interface Platform {
 
         @NotNull String id();

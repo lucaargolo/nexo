@@ -3,6 +3,7 @@ package dev.lucaargolo.nexo.api.resource.language;
 import com.google.gson.Gson;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.util.Location;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -12,11 +13,13 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 
+@ApiStatus.NonExtendable
 public abstract class LanguageResource extends Resource<LanguageResource> {
 
     private final @NotNull String locale;
     private final @NotNull Map<String, String> entries;
 
+    @ApiStatus.Internal
     protected LanguageResource(
             @NotNull Location location,
             @NotNull String locale,

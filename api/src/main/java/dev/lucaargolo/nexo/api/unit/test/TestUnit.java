@@ -10,6 +10,7 @@ import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3i;
@@ -18,8 +19,10 @@ import java.time.Duration;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 
+@ApiStatus.NonExtendable
 public abstract class TestUnit extends Unit<TestBase> implements SideProvider {
 
+    @ApiStatus.Internal
     protected TestUnit(@NotNull Nexo nexo, @NotNull TestBase feature) {
         super(nexo, feature, feature.role());
     }

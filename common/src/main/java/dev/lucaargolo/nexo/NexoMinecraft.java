@@ -329,8 +329,17 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     @Override
-    public boolean validate(@NotNull Feature.Identity identity) {
+    public boolean validate(@NotNull Nexo.Identity identity) {
         return MinecraftFeature.validate(this, identity);
+    }
+
+    @Override
+    public boolean validate(@NotNull Unit<?> unit) {
+        return unit instanceof MinecraftUnit<?>
+                || unit instanceof dev.lucaargolo.nexo.unit.loot.MinecraftLootUnit
+                || unit instanceof dev.lucaargolo.nexo.unit.particle.MinecraftParticleUnit
+                || unit instanceof dev.lucaargolo.nexo.unit.recipe.MinecraftRecipeUnit
+                || unit instanceof dev.lucaargolo.nexo.unit.test.MinecraftTestUnit;
     }
 
     @Override

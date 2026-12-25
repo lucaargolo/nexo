@@ -18,6 +18,7 @@ import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Interaction;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Orientation;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 
 import dev.lucaargolo.nexo.feature.data.MinecraftPropertyData;
@@ -26,6 +27,7 @@ import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
 import dev.lucaargolo.nexo.unit.block.MinecraftBlockUnit;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
+import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.core.BlockPos;
@@ -34,7 +36,10 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -57,6 +62,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3d;
 import org.joml.Vector3i;
 
 import java.util.ArrayList;
@@ -92,17 +98,46 @@ public class MinecraftBlock extends BlockBase {
     }
 
     @Override
-    public @NotNull Interaction onInteract(@NotNull BlockUnit block, @NotNull WorldUnit world, @NotNull EntityUnit entity, @NotNull Vector3i pos) {
-        BlockState state = ((MinecraftBlockUnit) block).get();
-        Level level = ((MinecraftWorldUnit) world).get();
+    public @NotNull Interaction onInteract(@NotNull BlockUnit block, @NotNull EntityUnit entity, @NotNull Vector3d location, @NotNull ItemUnit item) {
+        MinecraftBlockUnit minecraftBlock = (MinecraftBlockUnit) block;
+        MinecraftWorldUnit world = minecraftBlock.world();
+        Vector3i pos = minecraftBlock.position();
+        if (world == null || pos == null) {
+            return Interaction.PASS;
+        }
+        BlockState state = minecraftBlock.get();
+        Level level = world.get();
         Player player = (Player) ((MinecraftEntityUnit<?>) entity).get();
-        Vec3 position = new Vec3(pos.x() + 0.5, pos.y() + 0.5, pos.z() + 0.5);
-        BlockHitResult hitResult = new BlockHitResult(position, Direction.UP, BlockPos.containing(position), true);
-        InteractionResult result = state.useWithoutItem(level, player, hitResult);
-        return switch (result) {
-            case SUCCESS, SUCCESS_NO_ITEM_USED, CONSUME, CONSUME_PARTIAL -> Interaction.SUCCESS;
-            case PASS -> Interaction.PASS;
-            case FAIL -> Interaction.FAIL;
+        ItemStack stack = ((MinecraftItemUnit) item).get();
+        Vec3 hitPos = new Vec3(location.x(), location.y(), location.z());
+        Direction direction = toDirection(Interaction.face(pos, location));
+        BlockHitResult hitResult = new BlockHitResult(hitPos, direction, new BlockPos(pos.x(), pos.y(), pos.z()), false);
+        ItemInteractionResult itemResult = state.useItemOn(stack, level, player, InteractionHand.MAIN_HAND, hitResult);
+        if (itemResult.consumesAction()) {
+            return Interaction.SUCCESS;
+        }
+        if (itemResult == ItemInteractionResult.FAIL) {
+            return Interaction.FAIL;
+        }
+        if (itemResult == ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
+            InteractionResult result = state.useWithoutItem(level, player, hitResult);
+            return switch (result) {
+                case SUCCESS, SUCCESS_NO_ITEM_USED, CONSUME, CONSUME_PARTIAL -> Interaction.SUCCESS;
+                case PASS -> Interaction.PASS;
+                case FAIL -> Interaction.FAIL;
+            };
+        }
+        return Interaction.PASS;
+    }
+
+    private static @NotNull Direction toDirection(@NotNull Orientation orientation) {
+        return switch (orientation) {
+            case UP -> Direction.UP;
+            case DOWN -> Direction.DOWN;
+            case NORTH -> Direction.NORTH;
+            case SOUTH -> Direction.SOUTH;
+            case EAST -> Direction.EAST;
+            case WEST -> Direction.WEST;
         };
     }
 
@@ -201,16 +236,29 @@ public class MinecraftBlock extends BlockBase {
             }
             return null;
         });
-        extender.override("useWithoutItem", InteractionResult.class, BlockState.class, Level.class, BlockPos.class, Player.class, BlockHitResult.class, (feature, superCall, state, level, pos, player, hitResult) -> {
-            InteractionResult result = superCall.apply(feature, state, level, pos, player, hitResult);
+        extender.override("useItemOn", ItemInteractionResult.class, ItemStack.class, BlockState.class, Level.class, BlockPos.class, Player.class, InteractionHand.class, BlockHitResult.class, (feature, superCall, stack, state, level, pos, player, hand, hitResult) -> {
             BlockUnit unit = nexo.blockToUnit(level, pos, state);
-            WorldUnit world = nexo.levelToUnit(level);
-            Interaction interaction = block.onInteract(unit, world, nexo.entityToUnit(player), new Vector3i(pos.getX(), pos.getY(), pos.getZ()));
+            Vec3 hit = hitResult.getLocation();
+            Interaction interaction = block.onInteract(
+                    unit,
+                    nexo.entityToUnit(player),
+                    new Vector3d(hit.x, hit.y, hit.z),
+                    nexo.stackToUnit(stack)
+            );
             return switch (interaction) {
-                case PASS -> result;
-                case FAIL -> InteractionResult.FAIL;
-                case SUCCESS -> InteractionResult.SUCCESS;
+                case PASS -> superCall.apply(feature, stack, state, level, pos, player, hand, hitResult);
+                case FAIL -> ItemInteractionResult.FAIL;
+                case SUCCESS -> ItemInteractionResult.sidedSuccess(level.isClientSide);
             };
+        });
+        extender.override("setPlacedBy", void.class, Level.class, BlockPos.class, BlockState.class, LivingEntity.class, ItemStack.class, (feature, superCall, level, pos, state, placer, stack) -> {
+            superCall.apply(feature, level, pos, state, placer, stack);
+            BlockUnit unit = nexo.blockToUnit(level, pos, state);
+            EntityUnit entity = placer != null ? nexo.entityToUnit(placer) : null;
+            ItemUnit item = nexo.stackToUnit(stack);
+            unit = copySharedData(item, unit);
+            block.onPlace(unit, entity, item);
+            return null;
         });
         extender.override("onRemove", void.class, BlockState.class, Level.class, BlockPos.class, BlockState.class, boolean.class, (feature, superCall, state, level, pos, newState, isMoving) -> {
             if (state.getBlock() != newState.getBlock() && !level.isClientSide) {
@@ -292,6 +340,32 @@ public class MinecraftBlock extends BlockBase {
             return factory.apply(properties);
         }
         return extender.instantiate(properties);
+    }
+
+    private static @NotNull BlockUnit copySharedData(@NotNull ItemUnit item, @NotNull BlockUnit block) {
+        List<@NotNull DataBase<?>> blockData = block.feature().initialData();
+        if (blockData.isEmpty()) {
+            return block;
+        }
+        List<@NotNull DataBase<?>> itemData = item.feature().initialData();
+        if (itemData.isEmpty()) {
+            return block;
+        }
+        BlockUnit current = block;
+        for (DataBase<?> data : blockData) {
+            if (itemData.contains(data)) {
+                current = copyData(item, current, data);
+            }
+        }
+        return current;
+    }
+
+    private static <D> @NotNull BlockUnit copyData(@NotNull ItemUnit item, @NotNull BlockUnit block, @NotNull DataBase<D> data) {
+        D value = item.getBaseData(data);
+        if (value != null) {
+            return block.setData(data, value);
+        }
+        return block;
     }
 
     private static boolean isDynamicBlock(@NotNull BlockBase block) {

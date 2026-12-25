@@ -8,6 +8,7 @@ import dev.lucaargolo.nexo.api.render.model.loader.MinecraftModelLoader;
 import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.util.Location;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
@@ -17,11 +18,13 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.function.Supplier;
 
+@ApiStatus.NonExtendable
 public abstract class ModelResource extends Resource<ModelResource> {
 
     private final @NotNull Supplier<Model> supplier;
     protected @Nullable Model model;
 
+    @ApiStatus.Internal
     public ModelResource(@NotNull Location location, @NotNull Supplier<Model> supplier) {
         super(location);
         this.supplier = Objects.requireNonNull(supplier, "supplier");

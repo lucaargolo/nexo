@@ -6,6 +6,7 @@ import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
@@ -13,8 +14,10 @@ import org.joml.Vector3f;
 
 import java.util.List;
 
+@ApiStatus.NonExtendable
 public abstract class ParticleUnit extends Unit<ParticleBase> implements DataProvider<ParticleUnit> {
 
+    @ApiStatus.Internal
     protected ParticleUnit(@NotNull Nexo nexo, @NotNull ParticleBase feature, @Nullable Role role) {
         super(nexo, feature, role);
     }

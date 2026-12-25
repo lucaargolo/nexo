@@ -8,7 +8,9 @@ import dev.lucaargolo.nexo.api.feature.data.DataModifier;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.feature.particle.ParticleEmitter;
+import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.role.Role;
+import dev.lucaargolo.nexo.api.role.entity.PlayerRole;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
@@ -19,6 +21,7 @@ import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.feature.data.MinecraftAttributeData;
 import dev.lucaargolo.nexo.mixin.unit.AbstractHorseAccessor;
 import dev.lucaargolo.nexo.mixin.unit.AttributeInstanceAccessor;
+import dev.lucaargolo.nexo.render.font.MinecraftText;
 import dev.lucaargolo.nexo.unit.MinecraftContainerVault;
 import dev.lucaargolo.nexo.unit.MinecraftEquipmentVault;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
@@ -62,6 +65,18 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
     @Override
     public @NotNull E get() {
         return this.entity;
+    }
+
+    @Override
+    public @Nullable Role role() {
+        Role base = super.role();
+        if (base != null) {
+            return base;
+        }
+        if (this.entity instanceof Player player) {
+            return new PlayerRole(player.getUUID(), player.getGameProfile().getName());
+        }
+        return null;
     }
 
     @Override
@@ -111,6 +126,23 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
     @Override
     public @NotNull Vector3d position() {
         return new Vector3d(this.entity.getX(), this.entity.getY(), this.entity.getZ());
+    }
+
+    @Override
+    public boolean crouching() {
+        return this.entity.isShiftKeyDown();
+    }
+
+    @Override
+    public boolean infiniteResources() {
+        return this.entity instanceof Player player && player.hasInfiniteMaterials();
+    }
+
+    @Override
+    public void sendMessage(@NotNull Text message, boolean overlay) {
+        if (this.entity instanceof Player player) {
+            player.displayClientMessage(MinecraftText.component(this.nexo, message), overlay);
+        }
     }
 
     @Override

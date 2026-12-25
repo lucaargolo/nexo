@@ -7,14 +7,17 @@ import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 
 import java.util.UUID;
 
+@ApiStatus.NonExtendable
 public abstract class SoundUnit extends Unit<SoundBase> {
 
+    @ApiStatus.Internal
     protected SoundUnit(@NotNull Nexo nexo, @NotNull SoundBase feature, @Nullable Role role) {
         super(nexo, feature, role);
     }

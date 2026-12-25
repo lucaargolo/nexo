@@ -8,12 +8,15 @@ import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3i;
 
+@ApiStatus.NonExtendable
 public abstract class BlockUnit extends Unit<BlockBase> implements DataProvider<BlockUnit>, VaultProvider {
 
+    @ApiStatus.Internal
     protected BlockUnit(@NotNull Nexo nexo, @NotNull BlockBase feature, @Nullable Role role) {
         super(nexo, feature, role);
     }
