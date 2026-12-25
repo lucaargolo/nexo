@@ -16,8 +16,10 @@ import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.feature.test.TestBase;
-import dev.lucaargolo.nexo.api.feature.world.BiomeBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
+import dev.lucaargolo.nexo.api.feature.world.biome.BiomeBase;
+import dev.lucaargolo.nexo.api.feature.world.decoration.DecorationBase;
+import dev.lucaargolo.nexo.api.feature.world.structure.StructureBase;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.block.MinecraftBlock;
 import dev.lucaargolo.nexo.feature.data.MinecraftData;
@@ -30,8 +32,10 @@ import dev.lucaargolo.nexo.feature.packet.MinecraftPacket;
 import dev.lucaargolo.nexo.feature.recipe.MinecraftRecipe;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
 import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
-import dev.lucaargolo.nexo.feature.world.MinecraftBiome;
 import dev.lucaargolo.nexo.feature.world.MinecraftWorld;
+import dev.lucaargolo.nexo.feature.world.biome.MinecraftBiome;
+import dev.lucaargolo.nexo.feature.world.decoration.MinecraftDecoration;
+import dev.lucaargolo.nexo.feature.world.structure.MinecraftStructure;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
 import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.client.gui.screens.Screen;
@@ -178,6 +182,14 @@ public final class MinecraftFeature {
             Map.of(Biome.class, CraftStrategy.direct(Biome.class, MinecraftBiome::craft))
     );
 
+    public static final Type<DecorationBase, DecorationBase> DECORATION = MinecraftFeature.direct(
+            DecorationBase.class, Feature.Type.DECORATION, Identity::new, MinecraftDecoration::register, Map.of()
+    );
+
+    public static final Type<StructureBase, StructureBase> STRUCTURE = MinecraftFeature.direct(
+            StructureBase.class, Feature.Type.STRUCTURE, Identity::new, MinecraftStructure::register, Map.of()
+    );
+
     public static final Type<ScreenBase<?>, MinecraftScreen.ScreenCrafter<?>> SCREEN = MinecraftFeature.direct(
             Nexo.type(MinecraftScreen.ScreenCrafter.class),
             Feature.Type.SCREEN,
@@ -253,27 +265,63 @@ public final class MinecraftFeature {
     public static @NotNull Collection<@NotNull Type<?, ?>> values() {
         return List.of(
                 DATA, PACKET, COMMAND, BLOCK, FLUID, ITEM, ITEM_CATEGORY,
-                ENTITY, WORLD, BIOME, SCREEN, RECIPE, LOOT, SOUND, TEST
+                ENTITY, WORLD, BIOME, DECORATION, STRUCTURE, SCREEN, RECIPE, LOOT, SOUND, TEST
         );
     }
 
     public static <T extends Feature<?, ?>> @NotNull Type<T, ?> of(Feature.Type<T, ?> type) {
         Class<Type<T, ?>> clazz = Nexo.type(Type.class);
-        if (DATA.type.equals(type)) return clazz.cast(DATA);
-        if (PACKET.type.equals(type)) return clazz.cast(PACKET);
-        if (COMMAND.type.equals(type)) return clazz.cast(COMMAND);
-        if (BLOCK.type.equals(type)) return clazz.cast(BLOCK);
-        if (FLUID.type.equals(type)) return clazz.cast(FLUID);
-        if (ITEM.type.equals(type)) return clazz.cast(ITEM);
-        if (ITEM_CATEGORY.type.equals(type)) return clazz.cast(ITEM_CATEGORY);
-        if (ENTITY.type.equals(type)) return clazz.cast(ENTITY);
-        if (WORLD.type.equals(type)) return clazz.cast(WORLD);
-        if (BIOME.type.equals(type)) return clazz.cast(BIOME);
-        if (SCREEN.type.equals(type)) return clazz.cast(SCREEN);
-        if (RECIPE.type.equals(type)) return clazz.cast(RECIPE);
-        if (LOOT.type.equals(type)) return clazz.cast(LOOT);
-        if (SOUND.type.equals(type)) return clazz.cast(SOUND);
-        if (TEST.type.equals(type)) return clazz.cast(TEST);
+        if (DATA.type.equals(type)) {
+            return clazz.cast(DATA);
+        }
+        if (PACKET.type.equals(type)) {
+            return clazz.cast(PACKET);
+        }
+        if (COMMAND.type.equals(type)) {
+            return clazz.cast(COMMAND);
+        }
+        if (BLOCK.type.equals(type)) {
+            return clazz.cast(BLOCK);
+        }
+        if (FLUID.type.equals(type)) {
+            return clazz.cast(FLUID);
+        }
+        if (ITEM.type.equals(type)) {
+            return clazz.cast(ITEM);
+        }
+        if (ITEM_CATEGORY.type.equals(type)) {
+            return clazz.cast(ITEM_CATEGORY);
+        }
+        if (ENTITY.type.equals(type)) {
+            return clazz.cast(ENTITY);
+        }
+        if (WORLD.type.equals(type)) {
+            return clazz.cast(WORLD);
+        }
+        if (BIOME.type.equals(type)) {
+            return clazz.cast(BIOME);
+        }
+        if (DECORATION.type.equals(type)) {
+            return clazz.cast(DECORATION);
+        }
+        if (STRUCTURE.type.equals(type)) {
+            return clazz.cast(STRUCTURE);
+        }
+        if (SCREEN.type.equals(type)) {
+            return clazz.cast(SCREEN);
+        }
+        if (RECIPE.type.equals(type)) {
+            return clazz.cast(RECIPE);
+        }
+        if (LOOT.type.equals(type)) {
+            return clazz.cast(LOOT);
+        }
+        if (SOUND.type.equals(type)) {
+            return clazz.cast(SOUND);
+        }
+        if (TEST.type.equals(type)) {
+            return clazz.cast(TEST);
+        }
         throw new UnsupportedOperationException("Unsupported feature type: " + type);
     }
 

@@ -1,0 +1,228 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.ltgt.errorprone'
+    id 'multiloader-checkstyle'
+}
+
+import net.ltgt.gradle.errorprone.CheckSeverity
+import org.objectweb.asm.ClassReader
+import org.objectweb.asm.Opcodes
+import org.objectweb.asm.Type
+import org.objectweb.asm.TypeReference
+import org.objectweb.asm.tree.ClassNode
+
+base {
+    archivesName = "${mod_id}-${project.name}-${minecraft_version}"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
+    withSourcesJar()
+    withJavadocJar()
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly 'org.jetbrains:annotations:24.1.0'
+    errorprone 'com.google.errorprone:error_prone_core:2.36.0'
+    errorprone 'com.uber.nullaway:nullaway:0.12.7'
+}
+
+// Declare capabilities on the outgoing configurations
+['apiElements', 'runtimeElements', 'sourcesElements', 'javadocElements'].each { variant ->
+    configurations."$variant".outgoing {
+        capability("${group}:${project.name}:${version}")
+        capability("${group}:${base.archivesName.get()}:${version}")
+        capability("${group}:${mod_id}-${project.name}-${minecraft_version}:${version}")
+    }
+    publishing.publications.configureEach {
+        suppressPomMetadataWarningsFor(variant)
+    }
+}
+
+sourcesJar {
+    from(rootProject.file('LICENSE')) {
+        rename { "${it}_${mod_name}" }
+    }
+}
+
+jar {
+    from(rootProject.file('LICENSE')) {
+        rename { "${it}_${mod_name}" }
+    }
+    manifest {
+        attributes([
+            'Specification-Title'    : mod_name,
+            'Specification-Vendor'   : mod_author,
+            'Specification-Version'  : project.jar.archiveVersion,
+            'Implementation-Title'   : project.name,
+            'Implementation-Version' : project.jar.archiveVersion,
+            'Implementation-Vendor'  : mod_author
+        ])
+    }
+}
+
+configurations {
+    apiJava {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+    apiResources {
+        canBeResolved = false
+        canBeConsumed = true
+    }
+}
+
+artifacts {
+    apiJava sourceSets.main.java.sourceDirectories.singleFile
+    apiResources sourceSets.main.resources.sourceDirectories.singleFile
+}
+
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            artifactId = base.archivesName.get()
+            from components.java
+        }
+    }
+    repositories {
+        maven {
+            url = System.getenv('local_maven_url')
+        }
+    }
+}
+
+// Error Prone NullAway configuration
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs << '-Xlint:-deprecation' << '-Xlint:-unchecked'
+    options.errorprone {
+        check('NullAway', CheckSeverity.ERROR)
+        option('NullAway:AnnotatedPackages', 'dev.lucaargolo.nexo')
+    }
+}
+
+// @Nullable/@NotNull annotation presence checker (ASM bytecode scan)
+tasks.named('compileJava').configure {
+    doLast {
+        def dir = destinationDirectory.get().asFile
+        if (!dir.exists()) {
+            return
+        }
+        def nullableDesc = 'Lorg/jetbrains/annotations/Nullable;'
+        def notNullDesc = 'Lorg/jetbrains/annotations/NotNull;'
+        def isNullAnn = { String d -> d == nullableDesc || d == notNullDesc }
+        def isRef = { String d -> (d.startsWith('[') || d.startsWith('L')) && !d.startsWith('T') }
+        def errors = []
+
+        dir.eachFileRecurse { File f ->
+            if (!f.name.endsWith('.class') || f.name.matches('.*\\$\\d+.*')) {
+                return
+            }
+            try {
+                ClassNode node = new ClassNode()
+                new ClassReader(f.bytes).accept(node, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG)
+                if ((node.access & Opcodes.ACC_ANNOTATION) != 0) {
+                    return
+                }
+                String cn = node.name.replace('/', '.')
+                boolean isEnum = (node.access & Opcodes.ACC_ENUM) != 0
+                boolean isRecord = node.superName == 'java/lang/Record'
+
+                node.fields?.each { field ->
+                    if (field.name.contains('$') || (isEnum && (field.access & Opcodes.ACC_ENUM) != 0) || !isRef(field.desc)) {
+                        return
+                    }
+                    boolean ok = (field.visibleAnnotations?.any { isNullAnn(it.desc) } ?: false) ||
+                            (field.invisibleAnnotations?.any { isNullAnn(it.desc) } ?: false) ||
+                            (field.visibleTypeAnnotations?.any { isNullAnn(it.desc) } ?: false) ||
+                            (field.invisibleTypeAnnotations?.any { isNullAnn(it.desc) } ?: false)
+                    if (!ok) {
+                        errors << "${cn}: field '${field.name}' missing @Nullable/@NotNull"
+                    }
+                }
+
+                node.methods?.each { method ->
+                    if (method.name.contains('$') || method.name == '<clinit>') {
+                        return
+                    }
+                    if (isEnum && ((method.name == 'values' && method.desc == "()[L${node.name};") ||
+                            (method.name == 'valueOf' && method.desc == "(Ljava/lang/String;)L${node.name};") ||
+                            (method.name == '<init>' && method.desc == '(Ljava/lang/String;I)V'))) {
+                        return
+                    }
+                    if (isRecord && ((method.name == 'equals' && method.desc == '(Ljava/lang/Object;)Z') ||
+                            (method.name == 'hashCode' && method.desc == '()I') ||
+                            (method.name == 'toString' && method.desc == '()Ljava/lang/String;'))) {
+                        return
+                    }
+                    boolean isCtor = method.name == '<init>'
+                    Type[] argTypes = Type.getArgumentTypes(method.desc)
+                    boolean[] paramOk = new boolean[argTypes.length]
+                    boolean retOk = (method.visibleAnnotations?.any { isNullAnn(it.desc) } ?: false) ||
+                            (method.invisibleAnnotations?.any { isNullAnn(it.desc) } ?: false)
+
+                    def checkTypeAnns = { list ->
+                        list?.each { ta ->
+                            if (!isNullAnn(ta.desc)) {
+                                return
+                            }
+                            int sort = ta.typeRef >>> 24
+                            if (sort == TypeReference.METHOD_RETURN) {
+                                retOk = true
+                            } else if (sort == TypeReference.METHOD_FORMAL_PARAMETER) {
+                                int idx = (ta.typeRef & 0x00FF0000) >> 16
+                                if (idx < paramOk.length) {
+                                    paramOk[idx] = true
+                                }
+                            }
+                        }
+                    }
+                    checkTypeAnns(method.visibleTypeAnnotations)
+                    checkTypeAnns(method.invisibleTypeAnnotations)
+
+                    def checkParamAnns = { lists ->
+                        if (lists == null) {
+                            return
+                        }
+                        for (int i = 0; i < lists.length && i < paramOk.length; i++) {
+                            if (lists[i]?.any { isNullAnn(it.desc) }) {
+                                paramOk[i] = true
+                            }
+                        }
+                    }
+                    checkParamAnns(method.visibleParameterAnnotations)
+                    checkParamAnns(method.invisibleParameterAnnotations)
+
+                    if (!isCtor) {
+                        String retDesc = method.desc.substring(method.desc.indexOf(')') + 1)
+                        if (isRef(retDesc) && retDesc != 'V' && !retOk) {
+                            errors << "${cn}: return type of '${method.name}' missing @Nullable/@NotNull"
+                        }
+                    }
+                    int startIdx = (isEnum && isCtor && argTypes.length >= 2 &&
+                            argTypes[0].descriptor == 'Ljava/lang/String;' &&
+                            argTypes[1].descriptor == 'I') ? 2 : 0
+                    for (int i = startIdx; i < argTypes.length; i++) {
+                        if (isRef(argTypes[i].descriptor) && !paramOk[i]) {
+                            errors << "${cn}: parameter ${i} of '${method.name}' missing @Nullable/@NotNull"
+                        }
+                    }
+                }
+            } catch (Exception x) {
+                errors << "${f.name}: ${x.message}"
+            }
+        }
+
+        if (!errors.isEmpty()) {
+            throw new GradleException("Missing @Nullable/@NotNull annotations:\n" + errors.join('\n'))
+        }
+    }
+}
+
+tasks.withType(Javadoc).configureEach {
+    options.addStringOption('Xdoclint:none', '-quiet')
+}

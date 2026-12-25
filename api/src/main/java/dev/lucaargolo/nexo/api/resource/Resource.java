@@ -58,8 +58,12 @@ public abstract class Resource<T extends Resource<T>> {
 
         @Override
         public boolean equals(@Nullable Object o) {
-            if (this == o) return true;
-            if (o == null || !(o instanceof Type<?> that)) return false;
+            if (this == o) {
+                return true;
+            }
+            if (o == null || !(o instanceof Type<?> that)) {
+                return false;
+            }
             return type.equals(that.type);
         }
 

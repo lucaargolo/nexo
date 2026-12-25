@@ -738,9 +738,15 @@ public final class MinecraftAudioHandler {
         @Override
         public @NotNull JsonElement serialize(@NotNull StopPayload value) {
             JsonObject obj = new JsonObject();
-            if (value.playbackId() != null) obj.addProperty("id", value.playbackId().toString());
-            if (value.sound() != null) obj.addProperty("sound", value.sound().toString());
-            if (value.channel() != null) obj.addProperty("channel", value.channel().name());
+            if (value.playbackId() != null) {
+                obj.addProperty("id", value.playbackId().toString());
+            }
+            if (value.sound() != null) {
+                obj.addProperty("sound", value.sound().toString());
+            }
+            if (value.channel() != null) {
+                obj.addProperty("channel", value.channel().name());
+            }
             return obj;
         }
 

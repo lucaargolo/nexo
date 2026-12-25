@@ -11,6 +11,7 @@ import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
 import dev.lucaargolo.nexo.api.unit.test.TestUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
@@ -22,6 +23,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -103,6 +107,18 @@ public class MinecraftTestUnit extends TestUnit {
             return clientWorld();
         }
         return null;
+    }
+
+    @Override
+    public @Nullable WorldUnit world(@NotNull Location location) {
+        if (server == null) {
+            WorldUnit current = world();
+            return current != null && current.feature().location().equals(location) ? current : null;
+        }
+        return onServerThread(server, () -> {
+            ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION, NexoMinecraft.rl(location)));
+            return level == null ? null : minecraftNexo.levelToUnit(level);
+        });
     }
 
     @Override

@@ -6,7 +6,6 @@ import dev.lucaargolo.nexo.api.feature.data.DataModifier;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
-import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.unit.MinecraftDataModifiers;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
@@ -24,13 +23,13 @@ import java.util.List;
 public abstract class MinecraftFluidUnit extends FluidUnit {
 
     protected final @NotNull NexoMinecraft nexo;
-    protected final @Nullable Level level;
+    protected final @Nullable MinecraftWorldUnit world;
     protected final @Nullable BlockPos position;
 
-    protected MinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable Level level, @Nullable BlockPos position) {
+    protected MinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position) {
         super(nexo, feature, role);
         this.nexo = nexo;
-        this.level = level;
+        this.world = world;
         this.position = position;
     }
 
@@ -39,7 +38,7 @@ public abstract class MinecraftFluidUnit extends FluidUnit {
     protected abstract @NotNull MinecraftFluidUnit setState(@NotNull FluidState state);
 
     public @Nullable Level level() {
-        return this.level;
+        return world != null ? world.liveLevel() : null;
     }
 
     public @Nullable BlockPos blockPos() {
@@ -47,8 +46,8 @@ public abstract class MinecraftFluidUnit extends FluidUnit {
     }
 
     @Override
-    public @Nullable WorldUnit world() {
-        return this.level != null ? this.nexo.levelToUnit(this.level) : null;
+    public @Nullable MinecraftWorldUnit world() {
+        return world;
     }
 
     @Override
@@ -85,8 +84,8 @@ public abstract class MinecraftFluidUnit extends FluidUnit {
                 throw new IllegalArgumentException("Constrained state data cannot be null: " + data);
             }
             FluidState state = MinecraftUnit.setStateData(this.getState(), constrained, value);
-            if (this.level != null && this.position != null) {
-                MinecraftWorldUnit.setFluid(this.level, this.position, state);
+            if (world != null && position != null) {
+                world.setFluid(position, state);
             }
             return this.setState(state);
         } else if (data instanceof DataBase.Constrained<?>) {

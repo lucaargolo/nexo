@@ -6,10 +6,10 @@ import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
+import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.FlowingFluid;
@@ -24,12 +24,12 @@ public final class FabricMinecraftFluidUnit extends MinecraftFluidUnit implement
     private final @NotNull FluidVariant variant;
     private final int amount;
 
-    public FabricMinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable Level level, @Nullable BlockPos position, @NotNull FluidState state) {
-        this(nexo, feature, role, level, position, variant(state), amount(state));
+    public FabricMinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull FluidState state) {
+        this(nexo, feature, role, world, position, variant(state), amount(state));
     }
 
-    public FabricMinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable Level level, @Nullable BlockPos position, @NotNull FluidVariant variant, long amount) {
-        super(nexo, feature, role, level, position);
+    public FabricMinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull FluidVariant variant, long amount) {
+        super(nexo, feature, role, world, position);
         if (amount < 0 || amount > Integer.MAX_VALUE) {
             throw new IllegalArgumentException("Fluid amount exceeds Fabric droplet range");
         }
@@ -77,7 +77,7 @@ public final class FabricMinecraftFluidUnit extends MinecraftFluidUnit implement
 
     @Override
     public @NotNull FluidUnit copy() {
-        return new FabricMinecraftFluidUnit(this.nexo, this.feature, this.role, this.level, this.position, this.variant, this.amount);
+        return new FabricMinecraftFluidUnit(this.nexo, this.feature, this.role, this.world, this.position, this.variant, this.amount);
     }
 
     @Override
@@ -102,7 +102,7 @@ public final class FabricMinecraftFluidUnit extends MinecraftFluidUnit implement
 
     @Override
     protected @NotNull MinecraftFluidUnit setState(@NotNull FluidState state) {
-        return new FabricMinecraftFluidUnit(this.nexo, this.feature, this.role, this.level, this.position, state);
+        return new FabricMinecraftFluidUnit(this.nexo, this.feature, this.role, this.world, this.position, state);
     }
 
     @Override
@@ -137,7 +137,7 @@ public final class FabricMinecraftFluidUnit extends MinecraftFluidUnit implement
         if (result == this.amount) {
             return this;
         }
-        return new FabricMinecraftFluidUnit(this.nexo, this.feature, this.role, this.level, this.position, this.variant, result);
+        return new FabricMinecraftFluidUnit(this.nexo, this.feature, this.role, this.world, this.position, this.variant, result);
     }
 
     private static @NotNull FluidVariant variant(@NotNull FluidState state) {

@@ -341,8 +341,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
                     Vertex c = vertices.get(i + 2);
                     if ((i & 1) == 0) {
                         addQuad(layerMode, sprite, a, b, c, c);
-                    }
-                    else {
+                    } else {
                         addQuad(layerMode, sprite, b, a, c, c);
                     }
                 }

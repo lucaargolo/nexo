@@ -1,0 +1,4 @@
+{
+  "parent": "nexo_test:ruby_cube",
+  "textures": {"particle": "nexo_test:ruby_leaves", "side": "nexo_test:ruby_leaves", "end": "nexo_test:ruby_leaves"}
+}

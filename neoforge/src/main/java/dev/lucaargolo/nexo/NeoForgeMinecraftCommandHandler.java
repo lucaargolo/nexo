@@ -14,10 +14,10 @@ public class NeoForgeMinecraftCommandHandler extends MinecraftCommandHandler<Com
 
     public void registerClient(@NotNull CommandDispatcher<CommandSourceStack> dispatcher) {
         register(dispatcher, Side.CLIENT);
-    };
+    }
 
     public int executeClient(@NotNull CommandUnit unit, @NotNull String input) {
         throw new IllegalStateException("Cannot execute client Minecraft command '" + input + "' without a running client");
-    };
+    }
 
 }

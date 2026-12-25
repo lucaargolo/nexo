@@ -40,6 +40,8 @@ public abstract class TestUnit extends Unit<TestBase> implements SideProvider {
 
     public abstract @Nullable WorldUnit world();
 
+    public abstract @Nullable WorldUnit world(@NotNull Location location);
+
     public abstract @NotNull List<@NotNull EntityUnit> players();
 
     public abstract @Nullable EntityUnit player();

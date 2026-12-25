@@ -6,8 +6,8 @@ import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
+import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.FlowingFluid;
@@ -23,12 +23,12 @@ public final class NeoForgeMinecraftFluidUnit extends MinecraftFluidUnit impleme
 
     private final @NotNull FluidStack stack;
 
-    public NeoForgeMinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable Level level, @Nullable BlockPos position, @NotNull FluidState state) {
-        this(nexo, feature, role, level, position, stack(state));
+    public NeoForgeMinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull FluidState state) {
+        this(nexo, feature, role, world, position, stack(state));
     }
 
-    public NeoForgeMinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable Level level, @Nullable BlockPos position, @NotNull FluidStack stack) {
-        super(nexo, feature, role, level, position);
+    public NeoForgeMinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull FluidStack stack) {
+        super(nexo, feature, role, world, position);
         this.stack = stack.isEmpty() ? FluidStack.EMPTY : stack.copy();
     }
 
@@ -69,7 +69,7 @@ public final class NeoForgeMinecraftFluidUnit extends MinecraftFluidUnit impleme
 
     @Override
     public @NotNull FluidUnit copy() {
-        return new NeoForgeMinecraftFluidUnit(this.nexo, this.feature, this.role, this.level, this.position, this.stack);
+        return new NeoForgeMinecraftFluidUnit(this.nexo, this.feature, this.role, this.world, this.position, this.stack);
     }
 
     @Override
@@ -94,7 +94,7 @@ public final class NeoForgeMinecraftFluidUnit extends MinecraftFluidUnit impleme
 
     @Override
     protected @NotNull MinecraftFluidUnit setState(@NotNull FluidState state) {
-        return new NeoForgeMinecraftFluidUnit(this.nexo, this.feature, this.role, this.level, this.position, state);
+        return new NeoForgeMinecraftFluidUnit(this.nexo, this.feature, this.role, this.world, this.position, state);
     }
 
     @Override
@@ -131,7 +131,7 @@ public final class NeoForgeMinecraftFluidUnit extends MinecraftFluidUnit impleme
         }
         FluidStack stack = this.stack.copy();
         stack.setAmount(Math.toIntExact(result));
-        return new NeoForgeMinecraftFluidUnit(this.nexo, this.feature, this.role, this.level, this.position, stack);
+        return new NeoForgeMinecraftFluidUnit(this.nexo, this.feature, this.role, this.world, this.position, stack);
     }
 
     private static @NotNull FluidStack stack(@NotNull FluidState state) {

@@ -1,0 +1,16 @@
+plugins {
+    id 'checkstyle'
+}
+
+checkstyle {
+    toolVersion = '10.21.4'
+    maxWarnings = 0
+    ignoreFailures = false
+    config = resources.text.fromString(
+            getClass().classLoader.getResourceAsStream('checkstyle.xml').getText('UTF-8')
+    )
+}
+
+tasks.named('compileJava') {
+    finalizedBy 'checkstyleMain'
+}

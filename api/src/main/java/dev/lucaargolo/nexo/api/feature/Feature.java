@@ -3,6 +3,9 @@ package dev.lucaargolo.nexo.api.feature;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.command.CommandBase;
+import dev.lucaargolo.nexo.api.feature.world.biome.BiomeBase;
+import dev.lucaargolo.nexo.api.feature.world.decoration.DecorationBase;
+import dev.lucaargolo.nexo.api.feature.world.structure.StructureBase;
 import dev.lucaargolo.nexo.api.unit.command.CommandUnit;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
@@ -15,7 +18,6 @@ import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.feature.test.TestBase;
-import dev.lucaargolo.nexo.api.feature.world.BiomeBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
@@ -189,6 +191,8 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
         public static final @NotNull Type<EntityBase, EntityUnit> ENTITY = new Type<>("entity", EntityBase.class, Nexo.type(EntityUnit.class));
         public static final @NotNull Type<WorldBase, WorldUnit> WORLD = new Type<>("world", WorldBase.class, Nexo.type(WorldUnit.class));
         public static final @NotNull Type<BiomeBase, Unit<BiomeBase>> BIOME = new Type<>("biome", BiomeBase.class);
+        public static final @NotNull Type<DecorationBase, Unit<DecorationBase>> DECORATION = new Type<>("decoration", DecorationBase.class);
+        public static final @NotNull Type<StructureBase, Unit<StructureBase>> STRUCTURE = new Type<>("structure", StructureBase.class);
         public static final @NotNull Type<ScreenBase<?>, ScreenUnit<?>> SCREEN = new Type<>("screen", Nexo.type(ScreenBase.class), Nexo.type(ScreenUnit.class));
         public static final @NotNull Type<RecipeBase, RecipeUnit> RECIPE = new Type<>("recipe", RecipeBase.class, Nexo.type(RecipeUnit.class));
         public static final @NotNull Type<LootBase, LootUnit> LOOT = new Type<>("loot", LootBase.class, Nexo.type(LootUnit.class));
@@ -236,7 +240,9 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
 
         @Override
         public boolean equals(@Nullable Object o) {
-            if (o == null || getClass() != o.getClass()) return false;
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
             Type<?, ?> type = (Type<?, ?>) o;
             return Objects.equals(identifier, type.identifier) && Objects.equals(featureType, type.featureType) && Objects.equals(unitType, type.unitType);
         }

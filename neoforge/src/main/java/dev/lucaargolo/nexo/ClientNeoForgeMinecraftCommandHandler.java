@@ -24,7 +24,7 @@ public class ClientNeoForgeMinecraftCommandHandler extends NeoForgeMinecraftComm
     public void registerClient(@NotNull CommandDispatcher<CommandSourceStack> dispatcher) {
         this.dispatcher = dispatcher;
         super.registerClient(dispatcher);
-    };
+    }
 
     public int executeClient(@NotNull CommandUnit unit, @NotNull String input) {
         CommandSourceStack source = ((ClientNeoForgeMinecraftCommandUnit) unit).get();
@@ -33,6 +33,6 @@ public class ClientNeoForgeMinecraftCommandHandler extends NeoForgeMinecraftComm
         } catch (CommandSyntaxException e) {
             throw new RuntimeException(e);
         }
-    };
+    }
 
 }

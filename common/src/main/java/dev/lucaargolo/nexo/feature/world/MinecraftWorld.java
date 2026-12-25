@@ -1,11 +1,11 @@
 package dev.lucaargolo.nexo.feature.world;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
+import dev.lucaargolo.nexo.feature.world.biome.NexoBiomeSource;
 
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
 import net.minecraft.core.Holder;
@@ -15,19 +15,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.dimension.LevelStem;
-import net.minecraft.world.level.levelgen.FlatLevelSource;
-import net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorSettings;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.OptionalLong;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -80,21 +75,31 @@ public class MinecraftWorld extends WorldBase {
     }
 
     public static DimensionType craftType(NexoMinecraft nexo, WorldBase world) {
+        int height = world.maxY() - world.minY();
+        if (world.minY() % 16 != 0 || height % 16 != 0 || height < 16 || height > 4064 || world.minY() < -2032 || world.maxY() > 2032) {
+            throw new IllegalArgumentException("World " + world.location() + " requires 16-aligned bounds within [-2032, 2032]");
+        }
+        ResourceLocation effects = switch (world.skyType()) {
+            case NORMAL -> BuiltinDimensionTypes.OVERWORLD_EFFECTS;
+            case DARK -> BuiltinDimensionTypes.NETHER_EFFECTS;
+            case VOID -> BuiltinDimensionTypes.END_EFFECTS;
+        };
+        OptionalLong fixedTime = world.fixedTime() != null ? OptionalLong.of(world.fixedTime()) : OptionalLong.empty();
         return new DimensionType(
-                OptionalLong.empty(),
+                fixedTime,
+                world.hasSkyLight(),
+                world.hasCeiling(),
+                false,
+                true,
+                world.coordinateScale(),
                 true,
                 false,
-                false,
-                true,
-                1.0,
-                true,
-                false,
-                -64,
-                384,
-                384,
+                world.minY(),
+                height,
+                height,
                 BlockTags.INFINIBURN_OVERWORLD,
-                BuiltinDimensionTypes.OVERWORLD_EFFECTS,
-                0.0F,
+                effects,
+                world.ambientLight(),
                 new DimensionType.MonsterSettings(false, true, UniformInt.of(0, 7), 0)
         );
     }
@@ -103,18 +108,8 @@ public class MinecraftWorld extends WorldBase {
         ResourceLocation id = NexoMinecraft.rl(world.location());
         ResourceKey<DimensionType> key = ResourceKey.create(Registries.DIMENSION_TYPE, id);
         Holder<DimensionType> type = nexo.getRegistryHandler().getDynamicFeature(key);
-        Holder<Biome> biomeHolder = nexo.getRegistryHandler().getDynamicFeature(Biomes.THE_VOID);
-        FlatLevelGeneratorSettings settings = new FlatLevelGeneratorSettings(Optional.empty(), biomeHolder, List.of());
-        FlatLevelSource source = new FlatLevelSource(settings);
-        return new LevelStem(type, source);
-    }
-
-    private static @NotNull MinecraftFeature.Identity<LevelStem> identity(@NotNull WorldBase world) {
-        if (!(world.identity() instanceof MinecraftFeature.Identity<?> identity)) {
-            throw new IllegalStateException("World " + world.location() + " does not have a valid world identity");
-        }
-        Class<MinecraftFeature.Identity<LevelStem>> identityType = Nexo.type(MinecraftFeature.Identity.class);
-        return identityType.cast(identity);
+        NexoBiomeSource source = new NexoBiomeSource(id, nexo.getRegistryHandler().lookup(Registries.BIOME));
+        return new LevelStem(type, new NexoChunkGenerator(source));
     }
 
 }

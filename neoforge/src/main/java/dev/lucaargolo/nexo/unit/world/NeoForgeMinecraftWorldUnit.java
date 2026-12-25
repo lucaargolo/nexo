@@ -12,6 +12,8 @@ import dev.lucaargolo.nexo.unit.NeoForgeAttachmentData;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.neoforged.neoforge.attachment.AttachmentHolder;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -21,8 +23,8 @@ import java.util.List;
 
 public class NeoForgeMinecraftWorldUnit extends MinecraftWorldUnit {
 
-    public NeoForgeMinecraftWorldUnit(@NotNull NexoMinecraft nexo, @NotNull WorldBase feature, @Nullable Role role, @NotNull Level level) {
-        super(nexo, feature, role, level);
+    public NeoForgeMinecraftWorldUnit(@NotNull NexoMinecraft nexo, @NotNull WorldBase feature, @Nullable Role role, @NotNull Level level, @Nullable WorldGenLevel region, @Nullable BoundingBox bounds) {
+        super(nexo, feature, role, level, region, bounds);
     }
 
     @Override
@@ -48,7 +50,7 @@ public class NeoForgeMinecraftWorldUnit extends MinecraftWorldUnit {
     @NotNull
     @Override
     public <D> WorldUnit setData(@NotNull DataBase<D> data, @Nullable D d) {
-        NeoForgeAttachmentData.setData(this.nexo, this.level, data, d);
+        NeoForgeAttachmentData.setData(this.nexo, writableLevel(), data, d);
         return this;
     }
 
@@ -59,19 +61,19 @@ public class NeoForgeMinecraftWorldUnit extends MinecraftWorldUnit {
 
     @Override
     public <D> @NotNull WorldUnit addModifier(@NotNull DataBase<D> data, @NotNull DataModifier<D> modifier) {
-        NeoForgeAttachmentData.addModifier(this.nexo, this.level, data, modifier);
+        NeoForgeAttachmentData.addModifier(this.nexo, writableLevel(), data, modifier);
         return this;
     }
 
     @Override
     public <D> @NotNull WorldUnit removeModifier(@NotNull DataBase<D> data, @NotNull Location id) {
-        NeoForgeAttachmentData.removeModifier(this.nexo, this.level, data, id);
+        NeoForgeAttachmentData.removeModifier(this.nexo, writableLevel(), data, id);
         return this;
     }
 
     @Override
     public <D> @NotNull WorldUnit clearModifiers(@NotNull DataBase<D> data) {
-        NeoForgeAttachmentData.clearModifiers(this.nexo, this.level, data);
+        NeoForgeAttachmentData.clearModifiers(this.nexo, writableLevel(), data);
         return this;
     }
 

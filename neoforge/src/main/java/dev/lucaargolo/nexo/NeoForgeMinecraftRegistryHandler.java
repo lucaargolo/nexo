@@ -9,6 +9,7 @@ import dev.lucaargolo.nexo.api.feature.VaultProvider;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
+import dev.lucaargolo.nexo.api.feature.world.decoration.DecorationBase;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
@@ -24,9 +25,13 @@ import dev.lucaargolo.nexo.unit.NeoForgeVaultItemHandler;
 import dev.lucaargolo.nexo.unit.screen.MinecraftScreenUnit;
 import dev.lucaargolo.nexo.util.DynamicRegistryView;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
@@ -44,6 +49,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.dimension.LevelStem;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.neoforged.neoforge.common.world.BiomeModifiers;
+import net.neoforged.neoforge.registries.holdersets.AnyHolderSet;
+import net.neoforged.neoforge.registries.holdersets.OrHolderSet;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.attachment.IAttachmentHolder;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -100,15 +111,29 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
                     this.addDynamicRegistryListener(event.view(), type);
                 }
             }
-            dynamicRegistrars.forEach((key, registrar) -> {
-                event.view().getOptional(key.registryKey()).ifPresent(registrar);
-            });
+            registerLayer(event.view().asDynamicRegistryManager());
         });
         NeoForge.EVENT_BUS.addListener(WorldDimensionsBakeEvent.class, event -> {
             event.dimensions().forEach((key, stem) -> {
                 Holder<LevelStem> holder = event.registry().getHolderOrThrow(key);
                 MinecraftFeature.WORLD.index(this.nexo(), holder);
             });
+        });
+    }
+
+    @Override
+    public void registerBiomeDecoration(@NotNull DecorationBase decoration, @NotNull ResourceKey<PlacedFeature> feature, GenerationStep.@NotNull Decoration step) {
+        registerDynamicFeature(NeoForgeRegistries.Keys.BIOME_MODIFIERS, feature.location(), () -> {
+            HolderGetter<Biome> lookup = lookup(Registries.BIOME);
+            List<HolderSet<Biome>> targets = new ArrayList<>();
+            if (!decoration.biomes().isEmpty()) {
+                targets.add(HolderSet.direct(id -> lookup.getOrThrow(ResourceKey.create(Registries.BIOME, NexoMinecraft.rl(id))), List.copyOf(decoration.biomes())));
+            }
+            for (Feature.Tag tag : decoration.biomeTags()) {
+                targets.add(lookup.getOrThrow(TagKey.create(Registries.BIOME, NexoMinecraft.rl(tag.location()))));
+            }
+            HolderSet<Biome> biomes = targets.isEmpty() ? new AnyHolderSet<>(registry(Registries.BIOME).asLookup()) : new OrHolderSet<>(targets);
+            return new BiomeModifiers.AddFeaturesBiomeModifier(biomes, HolderSet.direct(getDynamicFeature(feature)), step);
         });
     }
 
@@ -133,7 +158,6 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
         view.registerEntryAdded(type.registry(), (r, raw, id, value) -> {
             Holder.Reference<M> holder = view.getOptional(type.registry()).flatMap(registry -> registry.getHolder(raw)).orElseThrow();
             emitFeatureRegistered(type.index(this.nexo(), holder));
-            dynamicHolders.put(holder.key(), holder);
         });
     }
 

@@ -110,8 +110,7 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
         NeoForge.EVENT_BUS.addListener(RenderLevelStageEvent.class, event -> {
             if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
                 shaderHandler.beginFrame();
-            }
-            else if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
+            } else if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
                 shaderHandler.endFrame();
             }
         });
@@ -151,12 +150,18 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
             Supplier<UnbakedModel> supplier = customModels.get(event.id());
             if (supplier != null) {
                 model = supplier.get();
-                if (model != null) { event.setResult(model); return; }
+                if (model != null) {
+                    event.setResult(model);
+                    return;
+                }
             }
             supplier = blockModels.get(event.id());
             if (supplier != null) {
                 model = supplier.get();
-                if (model != null) { event.setResult(model); return; }
+                if (model != null) {
+                    event.setResult(model);
+                    return;
+                }
             }
         });
         nexo.modBus().addListener(InjectOnAtlasStitchEvent.class, event -> {

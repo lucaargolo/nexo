@@ -21,8 +21,10 @@ import dev.lucaargolo.nexo.mixin.unit.AttributeInstanceAccessor;
 import dev.lucaargolo.nexo.unit.MinecraftContainerVault;
 import dev.lucaargolo.nexo.unit.MinecraftEquipmentVault;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
+import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -33,6 +35,7 @@ import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3d;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -102,6 +105,22 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
     @Override
     public @Nullable WorldUnit world() {
         return nexo.levelToUnit(this.entity.level());
+    }
+
+    @Override
+    public @NotNull Vector3d position() {
+        return new Vector3d(this.entity.getX(), this.entity.getY(), this.entity.getZ());
+    }
+
+    @Override
+    public boolean teleport(@NotNull WorldUnit world, @NotNull Vector3d position) {
+        if (!(world instanceof MinecraftWorldUnit targetWorld) || !(targetWorld.liveLevel() instanceof ServerLevel targetLevel)) {
+            return false;
+        }
+        if (!targetLevel.getServer().isSameThread()) {
+            return targetLevel.getServer().submit(() -> teleport(world, position)).join();
+        }
+        return this.entity.teleportTo(targetLevel, position.x, position.y, position.z, Set.of(), this.entity.getYRot(), this.entity.getXRot());
     }
 
     @Override

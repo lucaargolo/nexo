@@ -18,11 +18,12 @@ import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import dev.lucaargolo.nexo.unit.NeoForgeAttachmentData;
 import dev.lucaargolo.nexo.unit.NeoForgeFluidHandlerVault;
 import dev.lucaargolo.nexo.unit.NeoForgeItemHandlerVault;
+import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.Level;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -38,12 +39,8 @@ import java.util.Set;
 
 public class NeoForgeMinecraftBlockUnit extends MinecraftBlockUnit {
 
-    public NeoForgeMinecraftBlockUnit(@NotNull NexoMinecraft nexo, @NotNull BlockBase feature, @Nullable Role role, @Nullable Level level, @Nullable BlockPos position, @NotNull BlockState state, @Nullable BlockEntity entity) {
-        this(nexo, feature, role, level, position, state, entity, null);
-    }
-
-    public NeoForgeMinecraftBlockUnit(@NotNull NexoMinecraft nexo, @NotNull BlockBase feature, @Nullable Role role, @Nullable Level level, @Nullable BlockPos position, @NotNull BlockState state, @Nullable BlockEntity entity, @Nullable Direction direction) {
-        super(nexo, feature, role, level, position, state, entity, direction);
+    public NeoForgeMinecraftBlockUnit(@NotNull NexoMinecraft nexo, @NotNull BlockBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull BlockState state, @Nullable BlockEntity entity, @Nullable Direction direction) {
+        super(nexo, feature, role, world, position, state, entity, direction);
     }
 
     @Override
@@ -85,10 +82,7 @@ public class NeoForgeMinecraftBlockUnit extends MinecraftBlockUnit {
     public <D> BlockUnit setData(@NotNull DataBase<D> data, @Nullable D d) {
         if (data instanceof DataBase.Constrained<?> constrained && this.feature.initialData().contains(constrained)) {
             BlockState state = MinecraftUnit.setStateData(this.state, constrained, d);
-            if (this.level != null && this.position != null) {
-                this.level.setBlockAndUpdate(this.position, state);
-            }
-            return this.nexo.stateToUnit(state);
+            return this.applyState(state);
         } else if (this.entity != null) {
             NeoForgeAttachmentData.setData(this.nexo, this.entity, data, d);
             return this;
@@ -180,12 +174,18 @@ public class NeoForgeMinecraftBlockUnit extends MinecraftBlockUnit {
         if (this.level == null || this.position == null) {
             return null;
         }
+        if (level instanceof ServerLevel server && !server.getServer().isSameThread()) {
+            return server.getServer().submit(this::itemHandler).join();
+        }
         return this.level.getCapability(Capabilities.ItemHandler.BLOCK, this.position, this.state, this.entity, this.direction);
     }
 
     private @Nullable IFluidHandler fluidHandler() {
         if (this.level == null || this.position == null) {
             return null;
+        }
+        if (level instanceof ServerLevel server && !server.getServer().isSameThread()) {
+            return server.getServer().submit(this::fluidHandler).join();
         }
         return this.level.getCapability(Capabilities.FluidHandler.BLOCK, this.position, this.state, this.entity, this.direction);
     }

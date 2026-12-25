@@ -11,7 +11,9 @@
     "tag.TagLoaderMixin",
     "unit.AbstractHorseAccessor",
     "unit.AttributeInstanceAccessor",
-    "unit.UnitCacheMixin"
+    "unit.UnitCacheMixin",
+    "world.BiomeAccessor",
+    "world.RegistryLayerMixin"
   ],
   "client": [
     "audio.SoundBufferLibraryMixin",

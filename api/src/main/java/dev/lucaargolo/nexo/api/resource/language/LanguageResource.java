@@ -48,6 +48,7 @@ public abstract class LanguageResource extends Resource<LanguageResource> {
         Objects.requireNonNull(key, "key");
         return entries.get(key);
     }
+
     public final void entry(@NotNull String key, @NotNull String value) {
         Objects.requireNonNull(key, "key");
         validateKey(key, location());

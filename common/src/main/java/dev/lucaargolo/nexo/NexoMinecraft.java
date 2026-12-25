@@ -46,6 +46,7 @@ import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacketPayload;
+import dev.lucaargolo.nexo.feature.world.MinecraftWorldGen;
 import dev.lucaargolo.nexo.feature.recipe.MinecraftRecipe;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
 
@@ -83,9 +84,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.dimension.LevelStem;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import org.jetbrains.annotations.NotNull;
@@ -155,6 +158,7 @@ public abstract class NexoMinecraft implements Nexo {
                 this.audioHandler.init();
                 MinecraftRecipe.init(this);
                 MinecraftLoot.init(this);
+                MinecraftWorldGen.init(this);
                 this.discoveryHandler.initializeMods();
                 this.discoveryHandler.getMods().forEach(this.languageHandler::load);
             } finally {
@@ -538,7 +542,7 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     public @NotNull BlockUnit stateToUnit(@NotNull BlockState state) {
-        return blockToUnit(null, null, state, null);
+        return createBlockUnit(null, null, state, null, null);
     }
 
     public @NotNull FluidUnit stateToUnit(@NotNull FluidState state) {
@@ -558,8 +562,12 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     public @NotNull BlockUnit blockToUnit(@Nullable Level level, @Nullable BlockPos pos, @NotNull BlockState state, @Nullable BlockEntity blockEntity, @Nullable Direction direction) {
+        return createBlockUnit(level != null ? levelToUnit(level) : null, pos, state, blockEntity, direction);
+    }
+
+    public @NotNull BlockUnit createBlockUnit(@Nullable MinecraftWorldUnit world, @Nullable BlockPos pos, @NotNull BlockState state, @Nullable BlockEntity blockEntity, @Nullable Direction direction) {
         BlockBase block = MinecraftFeature.BLOCK.convert(this, state.getBlock());
-        if (level == null && pos == null && blockEntity == null && direction == null) {
+        if (world == null && pos == null && blockEntity == null && direction == null) {
             UnitCacheMixed cache = (UnitCacheMixed) state;
             MinecraftBlockUnit cached = (MinecraftBlockUnit) cache.nexo$getUnit();
             if (cached != null) {
@@ -569,12 +577,12 @@ public abstract class NexoMinecraft implements Nexo {
             cache.nexo$setUnit(unit);
             return unit;
         }
-        return Utils.loadPlatformClass(this, MinecraftBlockUnit.class, this, block, block.role(), level, pos, state, blockEntity, direction);
+        return Utils.loadPlatformClass(this, MinecraftBlockUnit.class, this, block, block.role(), world, pos, state, blockEntity, direction);
     }
 
-    public @NotNull FluidUnit fluidToUnit(@Nullable Level level, @Nullable BlockPos pos, @NotNull FluidState state) {
+    public @NotNull FluidUnit fluidToUnit(@Nullable MinecraftWorldUnit world, @Nullable BlockPos pos, @NotNull FluidState state) {
         FluidBase fluid = MinecraftFeature.FLUID.convert(this, state.getType());
-        if (level == null && pos == null) {
+        if (world == null && pos == null) {
             UnitCacheMixed cache = (UnitCacheMixed) (Object) state;
             MinecraftFluidUnit cached = (MinecraftFluidUnit) cache.nexo$getUnit();
             if (cached != null) {
@@ -584,7 +592,7 @@ public abstract class NexoMinecraft implements Nexo {
             cache.nexo$setUnit((MinecraftUnit<?>) unit);
             return unit;
         }
-        return Utils.loadPlatformClass(this, MinecraftFluidUnit.class, this, fluid, fluid.role(), level, pos, state);
+        return Utils.loadPlatformClass(this, MinecraftFluidUnit.class, this, fluid, fluid.role(), world, pos, state);
     }
 
     public @NotNull ItemUnit stackToUnit(@NotNull ItemStack stack) {
@@ -599,21 +607,29 @@ public abstract class NexoMinecraft implements Nexo {
         return unit;
     }
 
-    public @NotNull WorldUnit levelToUnit(@NotNull Level level) {
+    public @NotNull MinecraftWorldUnit levelToUnit(@NotNull Level level) {
         UnitCacheMixed cache = (UnitCacheMixed) level;
         MinecraftWorldUnit cached = (MinecraftWorldUnit) cache.nexo$getUnit();
         if (cached != null) {
             return cached;
         }
+        MinecraftWorldUnit unit = createWorldUnit(level, null, null);
+        cache.nexo$setUnit(unit);
+        return unit;
+    }
+
+    public @NotNull MinecraftWorldUnit generationToUnit(@NotNull WorldGenLevel region, @Nullable BoundingBox bounds) {
+        return createWorldUnit(region.getLevel(), region, bounds);
+    }
+
+    private @NotNull MinecraftWorldUnit createWorldUnit(@NotNull Level level, @Nullable WorldGenLevel region, @Nullable BoundingBox bounds) {
         ResourceKey<LevelStem> key = Registries.levelToLevelStem(level.dimension());
         Location location = NexoMinecraft.id(key.location());
         WorldBase world = MinecraftFeature.WORLD.lookup(location);
         if (world == null) {
             throw new IllegalStateException("Couldn't find world from level " + location);
         }
-        MinecraftWorldUnit unit = Utils.loadPlatformClass(this, MinecraftWorldUnit.class, this, world, world.role(), level);
-        cache.nexo$setUnit(unit);
-        return unit;
+        return Utils.loadPlatformClass(this, MinecraftWorldUnit.class, this, world, world.role(), level, region, bounds);
     }
 
     public @NotNull <E extends Entity> MinecraftEntityUnit<E> entityToUnit(@NotNull E entity) {

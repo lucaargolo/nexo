@@ -8,11 +8,11 @@ import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
-import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.unit.MinecraftContainerVault;
 import dev.lucaargolo.nexo.unit.MinecraftCauldronFluidVault;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
+import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.Container;
@@ -36,20 +36,18 @@ public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftU
     protected final @NotNull NexoMinecraft nexo;
 
     protected final @Nullable Level level;
+    protected final @Nullable MinecraftWorldUnit world;
     protected final @Nullable BlockPos position;
     protected final @Nullable BlockEntity entity;
     protected final @Nullable Direction direction;
 
     protected final @NotNull BlockState state;
 
-    public MinecraftBlockUnit(@NotNull NexoMinecraft nexo, @NotNull BlockBase feature, @Nullable Role role, @Nullable Level level, @Nullable BlockPos position, @NotNull BlockState state, @Nullable BlockEntity entity) {
-        this(nexo, feature, role, level, position, state, entity, null);
-    }
-
-    public MinecraftBlockUnit(@NotNull NexoMinecraft nexo, @NotNull BlockBase feature, @Nullable Role role, @Nullable Level level, @Nullable BlockPos position, @NotNull BlockState state, @Nullable BlockEntity entity, @Nullable Direction direction) {
+    public MinecraftBlockUnit(@NotNull NexoMinecraft nexo, @NotNull BlockBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull BlockState state, @Nullable BlockEntity entity, @Nullable Direction direction) {
         super(nexo, feature, role);
         this.nexo = nexo;
-        this.level = level;
+        this.world = world;
+        this.level = world != null ? world.liveLevel() : null;
         this.position = position;
         this.state = state;
         this.entity = entity;
@@ -106,8 +104,8 @@ public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftU
     }
 
     @Override
-    public @Nullable WorldUnit world() {
-        return this.level != null ? this.nexo.levelToUnit(this.level) : null;
+    public @Nullable MinecraftWorldUnit world() {
+        return world;
     }
 
     @Override
@@ -126,6 +124,16 @@ public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftU
                 Block.popResource(this.level, this.position, stack.copy());
             }
         }
+    }
+
+    protected final @NotNull BlockUnit applyState(@NotNull BlockState updated) {
+        if (world != null && position != null) {
+            world.setBlock(position, updated);
+            if (level == null) {
+                return java.util.Objects.requireNonNull(world.getBlock(position()));
+            }
+        }
+        return nexo.stateToUnit(updated);
     }
 
     private @Nullable Container container() {

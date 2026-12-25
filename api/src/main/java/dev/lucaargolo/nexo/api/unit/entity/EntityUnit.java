@@ -14,6 +14,7 @@ import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3d;
 
 public abstract class EntityUnit extends Unit<EntityBase> implements SideProvider, DataProvider<EntityUnit>, VaultProvider, PacketReceiver {
 
@@ -22,6 +23,10 @@ public abstract class EntityUnit extends Unit<EntityBase> implements SideProvide
     }
 
     public abstract @Nullable WorldUnit world();
+
+    public abstract @NotNull Vector3d position();
+
+    public abstract boolean teleport(@NotNull WorldUnit world, @NotNull Vector3d position);
 
     public abstract @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull SoundChannel channel, float volume, float pitch, boolean looping);
 

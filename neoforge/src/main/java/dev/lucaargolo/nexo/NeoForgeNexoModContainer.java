@@ -116,14 +116,17 @@ public class NeoForgeNexoModContainer extends ModContainer {
 
     private static class Loader implements IModLanguageLoader {
         static final Loader INSTANCE = new Loader();
+
         @Override
         public String name() {
             return "nexo";
         }
+
         @Override
         public String version() {
             return "1.0";
         }
+
         @Override
         public ModContainer loadMod(IModInfo info, ModFileScanData scanData, ModuleLayer layer) {
             throw new UnsupportedOperationException("Nexo synthetic mod containers are injected into ModList and cannot be loaded through the language loader");
@@ -132,10 +135,12 @@ public class NeoForgeNexoModContainer extends ModContainer {
 
     private static class Config implements IConfigurable {
         static final Config INSTANCE = new Config();
+
         @Override
         public <T> Optional<T> getConfigElement(String... keys) {
             return Optional.empty();
         }
+
         @Override
         public List<? extends IConfigurable> getConfigList(String... keys) {
             return List.of();

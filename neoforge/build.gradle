@@ -46,7 +46,7 @@ neoForge {
 
 dependencies {
     implementation "net.bytebuddy:byte-buddy:1.18.11"
-
+    implementation "com.terraformersmc:biolith-neoforge:${biolith_version}"
 
     nexoRuntimeLibraries.each {
         jarJar it

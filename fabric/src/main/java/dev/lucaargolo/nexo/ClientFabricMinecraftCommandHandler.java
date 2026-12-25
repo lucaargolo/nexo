@@ -21,7 +21,7 @@ public class ClientFabricMinecraftCommandHandler extends FabricMinecraftCommandH
     public void registerClient(@NotNull CommandDispatcher<FabricClientCommandSource> dispatcher) {
         this.dispatcher = dispatcher;
         super.registerClient(dispatcher);
-    };
+    }
 
     public int executeClient(@NotNull CommandUnit unit, @NotNull String input) {
         FabricClientCommandSource source = ((FabricClientCommandSource) ((ClientFabricMinecraftCommandUnit<?>) unit).get());
@@ -30,6 +30,6 @@ public class ClientFabricMinecraftCommandHandler extends FabricMinecraftCommandH
         } catch (CommandSyntaxException e) {
             throw new RuntimeException(e);
         }
-    };
+    }
 
 }

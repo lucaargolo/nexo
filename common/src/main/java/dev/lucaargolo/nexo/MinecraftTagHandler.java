@@ -355,15 +355,55 @@ public final class MinecraftTagHandler {
             this.entries = entries;
         }
 
-        @Override public Feature.Tag.@NotNull Builder<T> add(@NotNull T feature) { return add(feature.location()); }
-        @Override public Feature.Tag.@NotNull Builder<T> add(@NotNull Location location) { return addEntry(location, false); }
-        @Override public Feature.Tag.@NotNull Builder<T> addOptional(@NotNull Location location) { return addEntry(location, true); }
-        @Override public Feature.Tag.@NotNull Builder<T> addTag(Feature.@NotNull Tag tag) { return addTagEntry(tag, false); }
-        @Override public Feature.Tag.@NotNull Builder<T> addOptionalTag(Feature.@NotNull Tag tag) { return addTagEntry(tag, true); }
-        @Override public Feature.Tag.@NotNull Builder<T> remove(@NotNull T feature) { return remove(feature.location()); }
-        @Override public Feature.Tag.@NotNull Builder<T> remove(@NotNull Location location) { removedElements.add(NexoMinecraft.rl(location)); return this; }
-        @Override public Feature.Tag.@NotNull Builder<T> removeTag(Feature.@NotNull Tag tag) { removedTags.add(NexoMinecraft.rl(tag.location())); return this; }
-        @Override public Feature.Tag.@NotNull Builder<T> replace() { entries.clear(); removedElements.clear(); removedTags.clear(); return this; }
+        @Override
+        public Feature.Tag.@NotNull Builder<T> add(@NotNull T feature) {
+            return add(feature.location());
+        }
+
+        @Override
+        public Feature.Tag.@NotNull Builder<T> add(@NotNull Location location) {
+            return addEntry(location, false);
+        }
+
+        @Override
+        public Feature.Tag.@NotNull Builder<T> addOptional(@NotNull Location location) {
+            return addEntry(location, true);
+        }
+
+        @Override
+        public Feature.Tag.@NotNull Builder<T> addTag(Feature.@NotNull Tag tag) {
+            return addTagEntry(tag, false);
+        }
+
+        @Override
+        public Feature.Tag.@NotNull Builder<T> addOptionalTag(Feature.@NotNull Tag tag) {
+            return addTagEntry(tag, true);
+        }
+
+        @Override
+        public Feature.Tag.@NotNull Builder<T> remove(@NotNull T feature) {
+            return remove(feature.location());
+        }
+
+        @Override
+        public Feature.Tag.@NotNull Builder<T> remove(@NotNull Location location) {
+            removedElements.add(NexoMinecraft.rl(location));
+            return this;
+        }
+
+        @Override
+        public Feature.Tag.@NotNull Builder<T> removeTag(Feature.@NotNull Tag tag) {
+            removedTags.add(NexoMinecraft.rl(tag.location()));
+            return this;
+        }
+
+        @Override
+        public Feature.Tag.@NotNull Builder<T> replace() {
+            entries.clear();
+            removedElements.clear();
+            removedTags.clear();
+            return this;
+        }
 
         private Feature.Tag.@NotNull Builder<T> addEntry(@NotNull Location location, boolean optional) {
             ResourceLocation rl = NexoMinecraft.rl(location);
@@ -386,15 +426,62 @@ public final class MinecraftTagHandler {
         final Set<Location> removes = new HashSet<>();
         final Set<Feature.Tag> removedChildren = new HashSet<>();
 
-        @Override public Feature.Tag.@NotNull Builder<T> add(@NotNull T feature) { return add(feature.location()); }
-        @Override public Feature.Tag.@NotNull Builder<T> add(@NotNull Location location) { adds.add(location); removes.remove(location); return this; }
-        @Override public Feature.Tag.@NotNull Builder<T> addOptional(@NotNull Location location) { return add(location); }
-        @Override public Feature.Tag.@NotNull Builder<T> addTag(Feature.@NotNull Tag tag) { children.add(tag); removedChildren.remove(tag); return this; }
-        @Override public Feature.Tag.@NotNull Builder<T> addOptionalTag(Feature.@NotNull Tag tag) { return addTag(tag); }
-        @Override public Feature.Tag.@NotNull Builder<T> remove(@NotNull T feature) { return remove(feature.location()); }
-        @Override public Feature.Tag.@NotNull Builder<T> remove(@NotNull Location location) { adds.remove(location); removes.add(location); return this; }
-        @Override public Feature.Tag.@NotNull Builder<T> removeTag(Feature.@NotNull Tag tag) { children.remove(tag); removedChildren.add(tag); return this; }
-        @Override public Feature.Tag.@NotNull Builder<T> replace() { adds.clear(); children.clear(); removes.clear(); removedChildren.clear(); return this; }
+        @Override
+        public Feature.Tag.@NotNull Builder<T> add(@NotNull T feature) {
+            return add(feature.location());
+        }
+
+        @Override
+        public Feature.Tag.@NotNull Builder<T> add(@NotNull Location location) {
+            adds.add(location);
+            removes.remove(location);
+            return this;
+        }
+
+        @Override
+        public Feature.Tag.@NotNull Builder<T> addOptional(@NotNull Location location) {
+            return add(location);
+        }
+
+        @Override
+        public Feature.Tag.@NotNull Builder<T> addTag(Feature.@NotNull Tag tag) {
+            children.add(tag);
+            removedChildren.remove(tag);
+            return this;
+        }
+
+        @Override
+        public Feature.Tag.@NotNull Builder<T> addOptionalTag(Feature.@NotNull Tag tag) {
+            return addTag(tag);
+        }
+
+        @Override
+        public Feature.Tag.@NotNull Builder<T> remove(@NotNull T feature) {
+            return remove(feature.location());
+        }
+
+        @Override
+        public Feature.Tag.@NotNull Builder<T> remove(@NotNull Location location) {
+            adds.remove(location);
+            removes.add(location);
+            return this;
+        }
+
+        @Override
+        public Feature.Tag.@NotNull Builder<T> removeTag(Feature.@NotNull Tag tag) {
+            children.remove(tag);
+            removedChildren.add(tag);
+            return this;
+        }
+
+        @Override
+        public Feature.Tag.@NotNull Builder<T> replace() {
+            adds.clear();
+            children.clear();
+            removes.clear();
+            removedChildren.clear();
+            return this;
+        }
     }
 
 }

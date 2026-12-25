@@ -779,7 +779,9 @@ public final class RecipeTest {
                         TestVaults.MemoryItemGridVault chestOut = new TestVaults.MemoryItemGridVault(api, 1, 1);
                         for (int y = 0; y < 3; y++) {
                             for (int x = 0; x < 3; x++) {
-                                if (x == 1 && y == 1) continue;
+                                if (x == 1 && y == 1) {
+                                    continue;
+                                }
                                 chestGrid.set(x, y, api.unit(oakPlanks, 1));
                             }
                         }

@@ -18,6 +18,7 @@ import dev.lucaargolo.nexo.unit.FabricFluidStorageVault;
 import dev.lucaargolo.nexo.unit.FabricItemStorageVault;
 import dev.lucaargolo.nexo.unit.MinecraftDataModifiers;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
+import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
@@ -27,7 +28,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
@@ -40,12 +40,8 @@ import java.util.Set;
 
 public class FabricMinecraftBlockUnit extends MinecraftBlockUnit{
 
-    public FabricMinecraftBlockUnit(@NotNull NexoMinecraft nexo, @NotNull BlockBase feature, @Nullable Role role, @Nullable Level level, @Nullable BlockPos position, @NotNull BlockState state, @Nullable BlockEntity entity) {
-        this(nexo, feature, role, level, position, state, entity, null);
-    }
-
-    public FabricMinecraftBlockUnit(@NotNull NexoMinecraft nexo, @NotNull BlockBase feature, @Nullable Role role, @Nullable Level level, @Nullable BlockPos position, @NotNull BlockState state, @Nullable BlockEntity entity, @Nullable Direction direction) {
-        super(nexo, feature, role, level, position, state, entity, direction);
+    public FabricMinecraftBlockUnit(@NotNull NexoMinecraft nexo, @NotNull BlockBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull BlockState state, @Nullable BlockEntity entity, @Nullable Direction direction) {
+        super(nexo, feature, role, world, position, state, entity, direction);
     }
 
     @Override
@@ -87,10 +83,7 @@ public class FabricMinecraftBlockUnit extends MinecraftBlockUnit{
     public <D> BlockUnit setData(@NotNull DataBase<D> data, @Nullable D d) {
         if (data instanceof DataBase.Constrained<?> constrained && this.feature.initialData().contains(constrained)) {
             BlockState state = MinecraftUnit.setStateData(this.state, constrained, d);
-            if (this.level != null && this.position != null) {
-                this.level.setBlockAndUpdate(this.position, state);
-            }
-            return this.nexo.stateToUnit(state);
+            return this.applyState(state);
         } else if (this.entity != null) {
             FabricAttachmentData.setData(this.nexo, this.entity, data, d);
             return this;

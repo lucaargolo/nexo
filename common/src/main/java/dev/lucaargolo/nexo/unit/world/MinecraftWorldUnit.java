@@ -8,6 +8,9 @@ import dev.lucaargolo.nexo.api.feature.loot.LootBase;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
+import dev.lucaargolo.nexo.api.feature.world.biome.BiomeBase;
+import dev.lucaargolo.nexo.api.feature.world.decoration.DecorationBase;
+import dev.lucaargolo.nexo.api.feature.world.structure.StructureBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
@@ -27,15 +30,24 @@ import dev.lucaargolo.nexo.unit.fluid.MinecraftFluidUnit;
 import dev.lucaargolo.nexo.unit.loot.MinecraftLootUnit;
 import dev.lucaargolo.nexo.unit.recipe.MinecraftRecipeUnit;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -51,6 +63,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.random.RandomGenerator;
 
 public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftUnit<Level> {
 
@@ -58,16 +71,33 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     protected final NexoMinecraft nexo;
     @NotNull
     protected final Level level;
+    private final LevelAccessor accessor;
+    private final @Nullable BoundingBox bounds;
+    private final boolean generating;
 
-    public MinecraftWorldUnit(@NotNull NexoMinecraft nexo, @NotNull WorldBase feature, @Nullable Role role, @NotNull Level level) {
+    public MinecraftWorldUnit(@NotNull NexoMinecraft nexo, @NotNull WorldBase feature, @Nullable Role role, @NotNull Level level, @Nullable WorldGenLevel region, @Nullable BoundingBox bounds) {
         super(nexo, feature, role);
         this.nexo = nexo;
         this.level = level;
+        this.accessor = region != null ? region : level;
+        this.bounds = bounds;
+        this.generating = region != null;
     }
 
     @Override
     public @NotNull Level get() {
         return this.level;
+    }
+
+    public final @Nullable Level liveLevel() {
+        return generating ? null : level;
+    }
+
+    protected final @NotNull Level writableLevel() {
+        if (generating) {
+            throw new UnsupportedOperationException("Global world data is read-only during generation");
+        }
+        return level;
     }
 
     @Override
@@ -76,20 +106,117 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     }
 
     @Override
+    public @Nullable BiomeBase getBiome(@NotNull Vector3i pos) {
+        if (liveLevel() instanceof ServerLevel server && !server.getServer().isSameThread()) {
+            return server.getServer().submit(() -> getBiome(pos)).join();
+        }
+        if (generating && !accessor.hasChunk(pos.x >> 4, pos.z >> 4)) {
+            return null;
+        }
+        return MinecraftFeature.BIOME.index(nexo, accessor.getBiome(new BlockPos(pos.x, pos.y, pos.z)));
+    }
+
+    @Override
+    public @Nullable Vector3i findBiome(@NotNull BiomeBase biome, @NotNull Vector3i origin, int radius) {
+        if (!(liveLevel() instanceof ServerLevel server)) {
+            return null;
+        }
+        if (!server.getServer().isSameThread()) {
+            return server.getServer().submit(() -> findBiome(biome, origin, radius)).join();
+        }
+        ResourceKey<net.minecraft.world.level.biome.Biome> key = ResourceKey.create(Registries.BIOME, NexoMinecraft.rl(biome.location()));
+        var found = server.findClosestBiome3d(holder -> holder.is(key), new BlockPos(origin.x, origin.y, origin.z), radius, 32, 64);
+        if (found == null) {
+            return null;
+        }
+        BlockPos pos = found.getFirst();
+        return new Vector3i(pos.getX(), pos.getY(), pos.getZ());
+    }
+
+    @Override
+    public @Nullable Vector3i findStructure(@NotNull StructureBase structure, @NotNull Vector3i origin, int radius) {
+        if (!(liveLevel() instanceof ServerLevel server)) {
+            return null;
+        }
+        if (!server.getServer().isSameThread()) {
+            return server.getServer().submit(() -> findStructure(structure, origin, radius)).join();
+        }
+        ResourceKey<Structure> key = ResourceKey.create(Registries.STRUCTURE, NexoMinecraft.rl(structure.location()));
+        Optional<Holder.Reference<Structure>> holder = server.registryAccess().registryOrThrow(Registries.STRUCTURE).getHolder(key);
+        if (holder.isEmpty()) {
+            return null;
+        }
+        int chunkRadius = Math.max(1, Math.ceilDiv(radius, 16));
+        var found = server.getChunkSource().getGenerator().findNearestMapStructure(server, HolderSet.direct(holder.get()), new BlockPos(origin.x, origin.y, origin.z), chunkRadius, false);
+        if (found == null) {
+            return null;
+        }
+        BlockPos pos = found.getFirst();
+        return new Vector3i(pos.getX(), pos.getY(), pos.getZ());
+    }
+
+    @Override
+    public boolean place(@NotNull DecorationBase decoration, @NotNull Vector3i origin, @NotNull RandomGenerator random) {
+        if (liveLevel() instanceof ServerLevel server) {
+            if (!server.getServer().isSameThread()) {
+                return server.getServer().submit(() -> place(decoration, origin, random)).join();
+            }
+            ResourceKey<ConfiguredFeature<?, ?>> key = ResourceKey.create(Registries.CONFIGURED_FEATURE, NexoMinecraft.rl(decoration.location()));
+            Optional<Holder.Reference<ConfiguredFeature<?, ?>>> holder = server.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE).getHolder(key);
+            if (holder.isPresent()) {
+                return holder.get().value().place(server, server.getChunkSource().getGenerator(), RandomSource.create(random.nextLong()), new BlockPos(origin.x, origin.y, origin.z));
+            }
+        }
+        return decoration.generate(this, origin, random);
+    }
+
+    @Override
+    public int surfaceY(int x, int z) {
+        if (liveLevel() instanceof ServerLevel server && !server.getServer().isSameThread()) {
+            return server.getServer().submit(() -> surfaceY(x, z)).join();
+        }
+        if (generating) {
+            if (!accessor.hasChunk(x >> 4, z >> 4)) {
+                throw new IllegalArgumentException("Column outside generation region");
+            }
+            return accessor.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
+        }
+        return level.getChunk(x >> 4, z >> 4).getHeight(Heightmap.Types.WORLD_SURFACE, x & 15, z & 15);
+    }
+
+    @Override
+    public int minY() {
+        return accessor.getMinBuildHeight();
+    }
+
+    @Override
+    public int maxY() {
+        return accessor.getMaxBuildHeight();
+    }
+
+    @Override
+    public long seed() {
+        return accessor instanceof WorldGenLevel seeded ? seeded.getSeed() : 0L;
+    }
+
+    @Override
     public @Nullable BlockUnit getBlock(@NotNull Vector3i pos) {
         BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
-        if (this.level instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+        if (liveLevel() instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
             return serverLevel.getServer().submit(() -> getBlockOnThread(mcPos)).join();
         }
         return getBlockOnThread(mcPos);
     }
 
     private @Nullable BlockUnit getBlockOnThread(@NotNull BlockPos mcPos) {
-        BlockState state = level.getBlockState(mcPos);
+        if (!canRead(mcPos)) {
+            return null;
+        }
+        BlockState state = accessor.getBlockState(mcPos);
         if (state.isAir()) {
             return null;
         }
-        return this.nexo.blockToUnit(level, mcPos, state);
+        return nexo.createBlockUnit(this, mcPos, state, state.hasBlockEntity() ? accessor.getBlockEntity(mcPos) : null, null);
     }
 
     @Override
@@ -97,18 +224,24 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
         if (!(block instanceof MinecraftBlockUnit minecraftBlock)) {
             throw new IllegalArgumentException("MinecraftWorldUnit only accepts MinecraftBlockUnit instances");
         }
-        BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
-        return level.setBlockAndUpdate(mcPos, minecraftBlock.get());
+        return setBlock(new BlockPos(pos.x, pos.y, pos.z), minecraftBlock.get());
+    }
+
+    public final boolean setBlock(@NotNull BlockPos pos, @NotNull BlockState state) {
+        return generating ? canWrite(pos) && accessor.setBlock(pos, state, 2) : level.setBlockAndUpdate(pos, state);
     }
 
     @Override
     public @Nullable FluidUnit getFluid(@NotNull Vector3i pos) {
         BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
-        FluidState state = level.getFluidState(mcPos);
+        if (!canRead(mcPos)) {
+            return null;
+        }
+        FluidState state = accessor.getFluidState(mcPos);
         if (state.isEmpty()) {
             return null;
         }
-        return this.nexo.fluidToUnit(level, mcPos, state);
+        return this.nexo.fluidToUnit(this, mcPos, state);
     }
 
     @Override
@@ -116,9 +249,15 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
         if (!(fluid instanceof MinecraftFluidUnit minecraftFluid)) {
             throw new IllegalArgumentException("MinecraftWorldUnit only accepts MinecraftFluidUnit instances");
         }
-        BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
-        FluidState fluidState = minecraftFluid.getState();
-        return setFluid(level, mcPos, fluidState);
+        return setFluid(new BlockPos(pos.x, pos.y, pos.z), minecraftFluid.getState());
+    }
+
+    private boolean canRead(@NotNull BlockPos pos) {
+        return !generating || (!accessor.isOutsideBuildHeight(pos) && accessor.hasChunk(pos.getX() >> 4, pos.getZ() >> 4));
+    }
+
+    private boolean canWrite(@NotNull BlockPos pos) {
+        return canRead(pos) && (bounds == null || bounds.isInside(pos));
     }
 
     @Override
@@ -162,7 +301,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     public @NotNull Optional<@NotNull RecipeUnit> findRecipe(@NotNull Feature.Tag tag, @NotNull VaultProvider vaults) {
         Objects.requireNonNull(tag, "tag");
         Objects.requireNonNull(vaults, "vaults");
-        if (this.level instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+        if (liveLevel() instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
             return serverLevel.getServer().submit(() -> findRecipe(tag, vaults)).join();
         }
         for (RecipeBase recipe : this.recipes(tag)) {
@@ -178,7 +317,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     public @NotNull List<@NotNull RecipeUnit> findRecipes(@NotNull Feature.Tag tag, @NotNull VaultProvider vaults) {
         Objects.requireNonNull(tag, "tag");
         Objects.requireNonNull(vaults, "vaults");
-        if (this.level instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+        if (liveLevel() instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
             return serverLevel.getServer().submit(() -> findRecipes(tag, vaults)).join();
         }
         List<RecipeUnit> matches = new ArrayList<>();
@@ -195,7 +334,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     public @NotNull Optional<@NotNull RecipeUnit> findRecipe(@NotNull Class<? extends Role> role, @NotNull VaultProvider vaults) {
         Objects.requireNonNull(role, "role");
         Objects.requireNonNull(vaults, "vaults");
-        if (this.level instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+        if (liveLevel() instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
             return serverLevel.getServer().submit(() -> findRecipe(role, vaults)).join();
         }
         for (RecipeBase recipe : this.recipes(role)) {
@@ -211,7 +350,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     public @NotNull List<@NotNull RecipeUnit> findRecipes(@NotNull Class<? extends Role> role, @NotNull VaultProvider vaults) {
         Objects.requireNonNull(role, "role");
         Objects.requireNonNull(vaults, "vaults");
-        if (this.level instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+        if (liveLevel() instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
             return serverLevel.getServer().submit(() -> findRecipes(role, vaults)).join();
         }
         List<RecipeUnit> matches = new ArrayList<>();
@@ -290,10 +429,16 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
 
     @Override
     public @Nullable SoundUnit playSound(@Nullable EntityUnit except, @NotNull SoundBase sound, @NotNull Vector3d pos, @NotNull SoundChannel channel, float volume, float pitch, boolean looping) {
+        if (generating) {
+            throw new UnsupportedOperationException("Cannot play sounds during generation");
+        }
         return this.nexo.getAudioHandler().playWorld(this.level, except, sound, pos, channel, volume, pitch, looping);
     }
 
-    public static boolean setFluid(Level level, BlockPos pos, FluidState fluidState) {
+    public final boolean setFluid(@NotNull BlockPos pos, @NotNull FluidState fluidState) {
+        if (generating) {
+            return canWrite(pos) && !fluidState.isEmpty() && accessor.getBlockState(pos).canBeReplaced(fluidState.getType()) && accessor.setBlock(pos, fluidState.createLegacyBlock(), 2);
+        }
         Fluid mcFluid = fluidState.getType();
         BlockState blockState = level.getBlockState(pos);
         // Removing fluid from a waterlogged block

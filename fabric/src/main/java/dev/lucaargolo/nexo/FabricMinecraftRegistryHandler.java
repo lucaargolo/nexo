@@ -10,6 +10,7 @@ import dev.lucaargolo.nexo.api.feature.VaultProvider;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
+import dev.lucaargolo.nexo.api.feature.world.decoration.DecorationBase;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
@@ -25,6 +26,7 @@ import dev.lucaargolo.nexo.unit.screen.MinecraftScreenUnit;
 import io.netty.buffer.Unpooled;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.registry.DynamicRegistrySetupCallback;
 import net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder;
@@ -43,6 +45,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
@@ -58,6 +62,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.dimension.LevelStem;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -94,12 +100,9 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
                 view.registerEntryAdded(typedType.registry(), (raw, id, value) -> {
                     Holder.Reference<Object> holder = view.getOptional(typedType.registry()).flatMap(registry -> registry.getHolder(raw)).orElseThrow();
                     emitFeatureRegistered(typedType.index(this.nexo(), holder));
-                    dynamicHolders.put(holder.key(), holder);
                 });
             });
-            dynamicRegistrars.forEach((key, registrar) -> {
-                view.getOptional(key.registryKey()).ifPresent(registrar);
-            });
+            registerLayer(view.asDynamicRegistryManager());
         });
         WorldDimensionsBakeCallback.EVENT.register((registry, dimensions) -> {
             dimensions.forEach((key, stem) -> {
@@ -107,6 +110,14 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
                 MinecraftFeature.WORLD.index(this.nexo(), holder);
             });
         });
+    }
+
+    @Override
+    public void registerBiomeDecoration(@NotNull DecorationBase decoration, @NotNull ResourceKey<PlacedFeature> feature, GenerationStep.@NotNull Decoration step) {
+        var tags = decoration.biomeTags().stream().map(tag -> TagKey.create(Registries.BIOME, NexoMinecraft.rl(tag.location()))).toList();
+        BiomeModifications.addFeature(context -> (decoration.biomes().isEmpty() && tags.isEmpty())
+                || decoration.biomes().contains(NexoMinecraft.id(context.getBiomeKey().location()))
+                || tags.stream().anyMatch(context.getBiomeRegistryEntry()::is), step, feature);
     }
 
     @Override

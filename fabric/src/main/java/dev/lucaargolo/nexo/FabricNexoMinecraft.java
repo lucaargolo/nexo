@@ -154,19 +154,39 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
     }
 
     private String getDescriptor(MappingResolver resolver, Class<?> type) {
-        if (type.isArray()) return '[' + getDescriptor(resolver, type.getComponentType());
+        if (type.isArray()) {
+            return '[' + getDescriptor(resolver, type.getComponentType());
+        }
         if (!type.isPrimitive()) {
             return 'L' + resolver.unmapClassName("named", type.getName()).replace('.', '/') + ';';
         }
-        if (type == void.class) return "V";
-        if (type == boolean.class) return "Z";
-        if (type == byte.class) return "B";
-        if (type == char.class) return "C";
-        if (type == short.class) return "S";
-        if (type == int.class) return "I";
-        if (type == long.class) return "J";
-        if (type == float.class) return "F";
-        if (type == double.class) return "D";
+        if (type == void.class) {
+            return "V";
+        }
+        if (type == boolean.class) {
+            return "Z";
+        }
+        if (type == byte.class) {
+            return "B";
+        }
+        if (type == char.class) {
+            return "C";
+        }
+        if (type == short.class) {
+            return "S";
+        }
+        if (type == int.class) {
+            return "I";
+        }
+        if (type == long.class) {
+            return "J";
+        }
+        if (type == float.class) {
+            return "F";
+        }
+        if (type == double.class) {
+            return "D";
+        }
         throw new IllegalArgumentException("Unsupported method type: " + type.getName());
     }
 

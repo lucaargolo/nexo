@@ -11,6 +11,9 @@ import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
+import dev.lucaargolo.nexo.api.feature.world.biome.BiomeBase;
+import dev.lucaargolo.nexo.api.feature.world.decoration.DecorationBase;
+import dev.lucaargolo.nexo.api.feature.world.structure.StructureBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
@@ -28,12 +31,30 @@ import org.joml.Vector3i;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.random.RandomGenerator;
 
 public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider, DataProvider<WorldUnit>, PacketReceiver {
+
 
     protected WorldUnit(@NotNull Nexo nexo, @NotNull WorldBase feature, @Nullable Role role) {
         super(nexo, feature, role);
     }
+
+    public abstract @Nullable BiomeBase getBiome(@NotNull Vector3i pos);
+
+    public abstract @Nullable Vector3i findBiome(@NotNull BiomeBase biome, @NotNull Vector3i origin, int radius);
+
+    public abstract @Nullable Vector3i findStructure(@NotNull StructureBase structure, @NotNull Vector3i origin, int radius);
+
+    public abstract boolean place(@NotNull DecorationBase decoration, @NotNull Vector3i origin, @NotNull RandomGenerator random);
+
+    public abstract int surfaceY(int x, int z);
+
+    public abstract int minY();
+
+    public abstract int maxY();
+
+    public abstract long seed();
 
     public abstract @Nullable BlockUnit getBlock(@NotNull Vector3i pos);
 

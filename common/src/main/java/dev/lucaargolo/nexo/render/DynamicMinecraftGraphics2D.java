@@ -596,6 +596,7 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
             throw new IllegalStateException(type + " needs at least " + minimum + " vertices");
         }
     }
+
     private static void validateVertexCount(@NotNull PrimitiveType type, int count) {
         switch (type) {
             case QUADS -> requireMultiple(type, count, 4);

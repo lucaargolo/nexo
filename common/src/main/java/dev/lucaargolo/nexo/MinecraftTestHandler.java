@@ -774,7 +774,7 @@ public abstract class MinecraftTestHandler {
                 "spawn-animals=false",
                 "spawn-monsters=false",
                 "spawn-npcs=false",
-                "generate-structures=false",
+                "generate-structures=true",
                 "enable-command-block=true",
                 "view-distance=8",
                 "simulation-distance=8",

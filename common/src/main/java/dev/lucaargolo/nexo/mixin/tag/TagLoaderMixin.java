@@ -26,7 +26,7 @@ public abstract class TagLoaderMixin<T> {
     @Unique
     private @Nullable Object nexo$pendingRemovals;
 
-    @Inject(method = "build", at = @At("HEAD"))
+    @Inject(method = "build(Ljava/util/Map;)Ljava/util/Map;", at = @At("HEAD"))
     private void nexo$beforeBuild(Map<ResourceLocation, List<TagLoader.EntryWithSource>> builders, CallbackInfoReturnable<Map<ResourceLocation, Collection<T>>> cir) {
         MinecraftTagHandler handler = MinecraftTagHandler.active();
         if (handler != null) {
@@ -34,7 +34,7 @@ public abstract class TagLoaderMixin<T> {
         }
     }
 
-    @Inject(method = "build", at = @At("RETURN"), cancellable = true)
+    @Inject(method = "build(Ljava/util/Map;)Ljava/util/Map;", at = @At("RETURN"), cancellable = true)
     private void nexo$afterBuild(Map<ResourceLocation, List<TagLoader.EntryWithSource>> builders, CallbackInfoReturnable<Map<ResourceLocation, Collection<T>>> cir) {
         MinecraftTagHandler handler = MinecraftTagHandler.active();
         Object removals = this.nexo$pendingRemovals;

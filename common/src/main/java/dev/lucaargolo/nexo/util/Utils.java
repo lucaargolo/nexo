@@ -40,7 +40,25 @@ public final class Utils {
         }
     };
 
-    private Utils() {}
+    private static final @NotNull ConcurrentHashMap<PlatformClassKey, Class<?>> PLATFORM_CLASSES = new ConcurrentHashMap<>();
+    private static final @NotNull ConcurrentHashMap<SidedClassKey, Class<?>> SIDED_CLASSES = new ConcurrentHashMap<>();
+    private static final @NotNull ClassValue<Constructor<?>[]> CONSTRUCTORS = new ClassValue<>() {
+        @Override
+        protected Constructor<?> @NotNull [] computeValue(@NotNull Class<?> type) {
+            return type.getConstructors();
+        }
+    };
+
+    private record PlatformClassKey(@NotNull Class<?> base, @NotNull String loader, @Nullable String mod, boolean modLoaded, boolean client) {
+
+    }
+
+    private record SidedClassKey(@NotNull Class<?> base, boolean client) {
+
+    }
+
+    private Utils() {
+    }
 
     public static <T> Extender<T> extend(@NotNull NexoMinecraft nexo, @NotNull Class<? extends T> type) {
         return new Extender<>(nexo, type);
@@ -69,31 +87,27 @@ public final class Utils {
 
 
     public static <T> T loadSidedClass(NexoMinecraft nexo, Class<? super T> clazz, Object... parameters) {
-        String originalName = clazz.getName();
-
-        String clientClassPrefix = "Client";
-        String clientClassName = originalName.substring(0, originalName.lastIndexOf('.')) + "." + clientClassPrefix + originalName.substring(originalName.lastIndexOf('.') + 1);
-
-        if (nexo.getSide().isClient()) {
-            Class<?> clientClass;
-            try {
-                clientClass = clazz.getClassLoader().loadClass(clientClassName);
-            } catch (ClassNotFoundException exception) {
-                clientClass = null;
-            }
-            if (clientClass != null) {
+        boolean client = nexo.getSide().isClient();
+        Class<?> resolved = SIDED_CLASSES.computeIfAbsent(new SidedClassKey(clazz, client), key -> {
+            String originalName = clazz.getName();
+            if (client) {
+                String clientClassName = originalName.substring(0, originalName.lastIndexOf('.')) + ".Client" + originalName.substring(originalName.lastIndexOf('.') + 1);
                 try {
-                    return instantiate(clientClass.asSubclass(clazz), parameters);
-                } catch (ReflectiveOperationException | RuntimeException exception) {
-                    throw new NexoException("Failed to load client platform class for " + clazz.getName(), exception);
+                    return clazz.getClassLoader().loadClass(clientClassName).asSubclass(clazz);
+                } catch (ClassNotFoundException ignored) {
+                    // Fall back to common class.
                 }
             }
-        }
+            try {
+                return clazz.getClassLoader().loadClass(originalName).asSubclass(clazz);
+            } catch (ClassNotFoundException exception) {
+                throw new NexoException("Failed to load platform class for " + clazz.getName(), exception);
+            }
+        });
         try {
-            Class<?> commonClass = clazz.getClassLoader().loadClass(originalName).asSubclass(clazz);
-            return instantiate(commonClass, parameters);
-        } catch (Exception exception) {
-            throw new NexoException("Failed to load platform class for " + clazz.getName(), exception);
+            return instantiate(resolved, parameters);
+        } catch (ReflectiveOperationException | RuntimeException exception) {
+            throw new NexoException("Failed to instantiate platform class for " + clazz.getName(), exception);
         }
     }
 
@@ -102,33 +116,31 @@ public final class Utils {
     }
 
     public static <T> T loadPlatformClass(NexoMinecraft nexo, String mod, Class<? super T> clazz, Object... parameters) {
-        String originalName = clazz.getName();
-
-        String commonClassPrefix = mod == null ? nexo.getLoader() : nexo.isModLoaded(mod) ? nexo.getLoader() : "Empty";
-        String commonClassName = originalName.substring(0, originalName.lastIndexOf('.')) + "." + commonClassPrefix + originalName.substring(originalName.lastIndexOf('.') + 1);
-        String clientClassPrefix = "Client" + commonClassPrefix;
-        String clientClassName = originalName.substring(0, originalName.lastIndexOf('.')) + "." + clientClassPrefix + originalName.substring(originalName.lastIndexOf('.') + 1);
-
-        if (nexo.getSide().isClient()) {
-            Class<?> clientPlatformClass;
-            try {
-                clientPlatformClass = clazz.getClassLoader().loadClass(clientClassName);
-            } catch (ClassNotFoundException exception) {
-                clientPlatformClass = null;
-            }
-            if (clientPlatformClass != null) {
+        boolean modLoaded = mod != null && nexo.isModLoaded(mod);
+        boolean client = nexo.getSide().isClient();
+        PlatformClassKey key = new PlatformClassKey(clazz, nexo.getLoader(), mod, modLoaded, client);
+        Class<?> resolved = PLATFORM_CLASSES.computeIfAbsent(key, k -> {
+            String originalName = clazz.getName();
+            String commonClassPrefix = mod == null ? k.loader() : modLoaded ? k.loader() : "Empty";
+            String commonClassName = originalName.substring(0, originalName.lastIndexOf('.')) + "." + commonClassPrefix + originalName.substring(originalName.lastIndexOf('.') + 1);
+            if (client) {
+                String clientClassName = originalName.substring(0, originalName.lastIndexOf('.')) + ".Client" + commonClassPrefix + originalName.substring(originalName.lastIndexOf('.') + 1);
                 try {
-                    return instantiate(clientPlatformClass.asSubclass(clazz), parameters);
-                } catch (ReflectiveOperationException | RuntimeException exception) {
-                    throw new NexoException("Failed to load client platform class for " + clazz.getName(), exception);
+                    return clazz.getClassLoader().loadClass(clientClassName).asSubclass(clazz);
+                } catch (ClassNotFoundException ignored) {
+                    // Fall back to common platform class.
                 }
             }
-        }
+            try {
+                return clazz.getClassLoader().loadClass(commonClassName).asSubclass(clazz);
+            } catch (ClassNotFoundException exception) {
+                throw new NexoException("Failed to load platform class for " + clazz.getName(), exception);
+            }
+        });
         try {
-            Class<?> commonPlatformClass = clazz.getClassLoader().loadClass(commonClassName).asSubclass(clazz);
-            return instantiate(commonPlatformClass, parameters);
-        } catch (Exception exception) {
-            throw new NexoException("Failed to load platform class for " + clazz.getName(), exception);
+            return instantiate(resolved, parameters);
+        } catch (ReflectiveOperationException | RuntimeException exception) {
+            throw new NexoException("Failed to instantiate platform class for " + clazz.getName(), exception);
         }
     }
 
@@ -144,7 +156,7 @@ public final class Utils {
     private static <T> T instantiate(Class<?> type, Object[] parameters) throws ReflectiveOperationException {
         Constructor<?> selected = null;
         int selectedScore = Integer.MAX_VALUE;
-        for (Constructor<?> constructor : type.getConstructors()) {
+        for (Constructor<?> constructor : CONSTRUCTORS.get(type)) {
             Class<?>[] constructorTypes = constructor.getParameterTypes();
             if (constructorTypes.length != parameters.length) {
                 continue;
@@ -231,38 +243,78 @@ public final class Utils {
     }
 
     private static Class<?> getPrimitiveType(Class<?> type) {
-        if (type == boolean.class || type == Boolean.class) return boolean.class;
-        if (type == byte.class || type == Byte.class) return byte.class;
-        if (type == short.class || type == Short.class) return short.class;
-        if (type == char.class || type == Character.class) return char.class;
-        if (type == int.class || type == Integer.class) return int.class;
-        if (type == long.class || type == Long.class) return long.class;
-        if (type == float.class || type == Float.class) return float.class;
-        if (type == double.class || type == Double.class) return double.class;
+        if (type == boolean.class || type == Boolean.class) {
+            return boolean.class;
+        }
+        if (type == byte.class || type == Byte.class) {
+            return byte.class;
+        }
+        if (type == short.class || type == Short.class) {
+            return short.class;
+        }
+        if (type == char.class || type == Character.class) {
+            return char.class;
+        }
+        if (type == int.class || type == Integer.class) {
+            return int.class;
+        }
+        if (type == long.class || type == Long.class) {
+            return long.class;
+        }
+        if (type == float.class || type == Float.class) {
+            return float.class;
+        }
+        if (type == double.class || type == Double.class) {
+            return double.class;
+        }
         return null;
     }
 
     private static boolean canWidenPrimitive(Class<?> sourceType, Class<?> targetType) {
-        if (sourceType == byte.class) return targetType != char.class;
-        if (sourceType == short.class) return targetType == int.class || targetType == long.class || targetType == float.class || targetType == double.class;
-        if (sourceType == char.class) return targetType == int.class || targetType == long.class || targetType == float.class || targetType == double.class;
-        if (sourceType == int.class) return targetType == long.class || targetType == float.class || targetType == double.class;
-        if (sourceType == long.class) return targetType == float.class || targetType == double.class;
+        if (sourceType == byte.class) {
+            return targetType != char.class;
+        }
+        if (sourceType == short.class) {
+            return targetType == int.class || targetType == long.class || targetType == float.class || targetType == double.class;
+        }
+        if (sourceType == char.class) {
+            return targetType == int.class || targetType == long.class || targetType == float.class || targetType == double.class;
+        }
+        if (sourceType == int.class) {
+            return targetType == long.class || targetType == float.class || targetType == double.class;
+        }
+        if (sourceType == long.class) {
+            return targetType == float.class || targetType == double.class;
+        }
         return sourceType == float.class && targetType == double.class;
     }
 
     private static int primitiveRank(Class<?> type) {
-        if (type == byte.class) return 0;
-        if (type == short.class) return 1;
-        if (type == int.class || type == char.class) return 2;
-        if (type == long.class) return 3;
-        if (type == float.class) return 4;
+        if (type == byte.class) {
+            return 0;
+        }
+        if (type == short.class) {
+            return 1;
+        }
+        if (type == int.class || type == char.class) {
+            return 2;
+        }
+        if (type == long.class) {
+            return 3;
+        }
+        if (type == float.class) {
+            return 4;
+        }
         return 5;
     }
 
     private static Object convertPrimitive(Class<?> type, Object parameter) {
-        if (type == boolean.class || type == char.class && parameter instanceof Character) return parameter;
-        if (type == char.class) return (char) ((Number) parameter).intValue();
+        if (type == boolean.class || type == char.class && parameter instanceof Character) {
+            return parameter;
+        }
+        if (type == char.class) {
+            return (char) ((Number) parameter).intValue();
+        }
 
         Number number;
         if (parameter instanceof Character character) {
@@ -270,12 +322,24 @@ public final class Utils {
         } else {
             number = (Number) parameter;
         }
-        if (type == byte.class) return number.byteValue();
-        if (type == short.class) return number.shortValue();
-        if (type == int.class) return number.intValue();
-        if (type == long.class) return number.longValue();
-        if (type == float.class) return number.floatValue();
-        if (type == double.class) return number.doubleValue();
+        if (type == byte.class) {
+            return number.byteValue();
+        }
+        if (type == short.class) {
+            return number.shortValue();
+        }
+        if (type == int.class) {
+            return number.intValue();
+        }
+        if (type == long.class) {
+            return number.longValue();
+        }
+        if (type == float.class) {
+            return number.floatValue();
+        }
+        if (type == double.class) {
+            return number.doubleValue();
+        }
         throw new IllegalArgumentException("Unsupported primitive type: " + type.getName());
     }
 
@@ -548,17 +612,60 @@ public final class Utils {
         }
     }
 
-    @FunctionalInterface public interface Function0<T, R> { @Nullable R apply(@NotNull T instance) throws Throwable; }
-    @FunctionalInterface public interface Function1<T, P1, R> { @Nullable R apply(@NotNull T instance, @Nullable P1 p1) throws Throwable; }
-    @FunctionalInterface public interface Function2<T, P1, P2, R> { @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2) throws Throwable; }
-    @FunctionalInterface public interface Function3<T, P1, P2, P3, R> { @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3) throws Throwable; }
-    @FunctionalInterface public interface Function4<T, P1, P2, P3, P4, R> { @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4) throws Throwable; }
-    @FunctionalInterface public interface Function5<T, P1, P2, P3, P4, P5, R> { @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5) throws Throwable; }
-    @FunctionalInterface public interface Function6<T, P1, P2, P3, P4, P5, P6, R> { @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5, @Nullable P6 p6) throws Throwable; }
-    @FunctionalInterface public interface Function7<T, P1, P2, P3, P4, P5, P6, P7, R> { @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5, @Nullable P6 p6, @Nullable P7 p7) throws Throwable; }
-    @FunctionalInterface public interface Function8<T, P1, P2, P3, P4, P5, P6, P7, P8, R> { @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5, @Nullable P6 p6, @Nullable P7 p7, @Nullable P8 p8) throws Throwable; }
-    @FunctionalInterface public interface Function9<T, P1, P2, P3, P4, P5, P6, P7, P8, P9, R> { @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5, @Nullable P6 p6, @Nullable P7 p7, @Nullable P8 p8, @Nullable P9 p9) throws Throwable; }
-    @FunctionalInterface public interface Function10<T, P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, R> { @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5, @Nullable P6 p6, @Nullable P7 p7, @Nullable P8 p8, @Nullable P9 p9, @Nullable P10 p10) throws Throwable; }
+    @FunctionalInterface
+    public interface Function0<T, R> {
+        @Nullable R apply(@NotNull T instance) throws Throwable;
+    }
+
+    @FunctionalInterface
+    public interface Function1<T, P1, R> {
+        @Nullable R apply(@NotNull T instance, @Nullable P1 p1) throws Throwable;
+    }
+
+    @FunctionalInterface
+    public interface Function2<T, P1, P2, R> {
+        @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2) throws Throwable;
+    }
+
+    @FunctionalInterface
+    public interface Function3<T, P1, P2, P3, R> {
+        @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3) throws Throwable;
+    }
+
+    @FunctionalInterface
+    public interface Function4<T, P1, P2, P3, P4, R> {
+        @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4) throws Throwable;
+    }
+
+    @FunctionalInterface
+    public interface Function5<T, P1, P2, P3, P4, P5, R> {
+        @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5) throws Throwable;
+    }
+
+    @FunctionalInterface
+    public interface Function6<T, P1, P2, P3, P4, P5, P6, R> {
+        @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5, @Nullable P6 p6) throws Throwable;
+    }
+
+    @FunctionalInterface
+    public interface Function7<T, P1, P2, P3, P4, P5, P6, P7, R> {
+        @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5, @Nullable P6 p6, @Nullable P7 p7) throws Throwable;
+    }
+
+    @FunctionalInterface
+    public interface Function8<T, P1, P2, P3, P4, P5, P6, P7, P8, R> {
+        @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5, @Nullable P6 p6, @Nullable P7 p7, @Nullable P8 p8) throws Throwable;
+    }
+
+    @FunctionalInterface
+    public interface Function9<T, P1, P2, P3, P4, P5, P6, P7, P8, P9, R> {
+        @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5, @Nullable P6 p6, @Nullable P7 p7, @Nullable P8 p8, @Nullable P9 p9) throws Throwable;
+    }
+
+    @FunctionalInterface
+    public interface Function10<T, P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, R> {
+        @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5, @Nullable P6 p6, @Nullable P7 p7, @Nullable P8 p8, @Nullable P9 p9, @Nullable P10 p10) throws Throwable;
+    }
 
     @FunctionalInterface
     public interface Override0<T, R> {

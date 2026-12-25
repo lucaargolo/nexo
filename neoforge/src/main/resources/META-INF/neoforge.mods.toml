@@ -27,4 +27,10 @@ type = "required" #mandatory Can be one of "required", "optional", "incompatible
 versionRange = "${minecraft_version_range}"
 ordering = "NONE"
 side = "BOTH"
+[[dependencies."${mod_id}"]]
+modId = "biolith"
+type = "required"
+versionRange = "[${biolith_version},)"
+ordering = "AFTER"
+side = "BOTH"
 

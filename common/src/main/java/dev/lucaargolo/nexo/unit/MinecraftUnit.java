@@ -28,10 +28,18 @@ public interface MinecraftUnit<T> extends Supplier<T> {
 
     static @NotNull <S extends StateHolder<?, S>, T extends Comparable<T>> Property<T> find(@NotNull S state, @NotNull DataBase.Constrained<T> data) {
         for (Property<?> property : state.getProperties()) {
-            if (!property.getName().equals(data.name())) continue;
-            if (!property.getValueClass().equals(data.valueClass())) continue;
-            if (different(property.getPossibleValues(), data.values())) continue;
-            if (different(serializedValues(property), serializedValues(data))) continue;
+            if (!property.getName().equals(data.name())) {
+                continue;
+            }
+            if (!property.getValueClass().equals(data.valueClass())) {
+                continue;
+            }
+            if (different(property.getPossibleValues(), data.values())) {
+                continue;
+            }
+            if (different(serializedValues(property), serializedValues(data))) {
+                continue;
+            }
             Class<Property<T>> clazz = Nexo.type(Property.class);
             return clazz.cast(property);
         }

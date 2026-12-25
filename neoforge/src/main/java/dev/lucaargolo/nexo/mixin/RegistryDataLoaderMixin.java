@@ -1,7 +1,6 @@
 package dev.lucaargolo.nexo.mixin;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import dev.lucaargolo.nexo.MinecraftRegistryHandler;
 import com.llamalad7.mixinextras.sugar.Local;
 import dev.lucaargolo.nexo.event.DynamicRegistrySetupEvent;
 import dev.lucaargolo.nexo.util.DynamicRegistryViewImpl;
@@ -11,7 +10,6 @@ import net.minecraft.resources.RegistryDataLoader;
 import net.minecraft.resources.ResourceKey;
 import net.neoforged.neoforge.common.NeoForge;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Coerce;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -23,30 +21,6 @@ import java.util.Map;
 
 @Mixin(RegistryDataLoader.class)
 public class RegistryDataLoaderMixin {
-
-    @Unique
-    private static final ThreadLocal<Boolean> IS_SERVER = ThreadLocal.withInitial(() -> false);
-
-    @WrapOperation(
-            method = "load(Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/core/RegistryAccess;Ljava/util/List;)Lnet/minecraft/core/RegistryAccess$Frozen;",
-            at = @At(
-                    value = "INVOKE",
-                    target = "Lnet/minecraft/resources/RegistryDataLoader;load(Lnet/minecraft/resources/RegistryDataLoader$LoadingFunction;Lnet/minecraft/core/RegistryAccess;Ljava/util/List;)Lnet/minecraft/core/RegistryAccess$Frozen;"
-            )
-    )
-    private static RegistryAccess.Frozen nexo$wrapIsServerCall(
-            @Coerce Object loadingFunction,
-            RegistryAccess registryAccess,
-            List<RegistryDataLoader.RegistryData<?>> entries,
-            Operation<RegistryAccess.Frozen> original
-    ) {
-        try {
-            IS_SERVER.set(true);
-            return original.call(loadingFunction, registryAccess, entries);
-        } finally {
-            IS_SERVER.set(false);
-        }
-    }
 
     @Inject(
             method = "load(Lnet/minecraft/resources/RegistryDataLoader$LoadingFunction;Lnet/minecraft/core/RegistryAccess;Ljava/util/List;)Lnet/minecraft/core/RegistryAccess$Frozen;",
@@ -63,7 +37,9 @@ public class RegistryDataLoaderMixin {
             CallbackInfoReturnable<RegistryAccess.Frozen> cir,
             @Local(ordinal = 1) List<RegistryDataLoader.Loader<?>> loaders
     ) {
-        if (!IS_SERVER.get()) return;
+        if (!MinecraftRegistryHandler.loadingResources()) {
+            return;
+        }
 
 
         Map<ResourceKey<? extends Registry<?>>, Registry<?>> registries = new IdentityHashMap<>(loaders.size());

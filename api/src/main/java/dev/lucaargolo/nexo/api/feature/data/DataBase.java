@@ -87,7 +87,7 @@ public abstract class DataBase<T> extends Feature<DataBase<?>, Unit<DataBase<?>>
 
         public @NotNull Stream<String> stringValues() {
             return this.values().stream().map(this::toString);
-        };
+        }
 
         @Override
         public @NotNull T cast(@NotNull Object value) {
