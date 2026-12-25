@@ -21,6 +21,7 @@ dependencies {
     }
 
     runtimeOnly(project(':test'))
+    runtimeOnly(project(':kibe'))
 }
 
 loom {

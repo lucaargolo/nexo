@@ -1,0 +1,21 @@
+plugins {
+    id 'java-library'
+    id 'multiloader-checkstyle'
+}
+
+base {
+    archivesName = "${mod_id}-kibe"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(java_version)
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation(project(':api'))
+    compileOnly("org.jetbrains:annotations:24.1.0")
+}

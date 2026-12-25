@@ -57,6 +57,7 @@ dependencies {
     }
 
     runtimeOnly(project(':test'))
+    runtimeOnly(project(':kibe'))
 }
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 

@@ -1,0 +1,8 @@
+{
+    "id": "kibe",
+    "name": "Kibe",
+    "description": "Kibe Utilities ported to Nexo",
+    "version": "0.0.1",
+    "authors": ["D4rkness_King"],
+    "entrypoint": "dev.lucaargolo.kibe.KibeMod"
+}
