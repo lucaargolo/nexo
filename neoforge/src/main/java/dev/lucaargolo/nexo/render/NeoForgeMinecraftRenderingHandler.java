@@ -19,6 +19,7 @@ import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.block.MinecraftBlock;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
+import dev.lucaargolo.nexo.particle.ClientMinecraftParticleHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.model.geom.EntityModelSet;
@@ -110,6 +111,10 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
         NeoForge.EVENT_BUS.addListener(RenderLevelStageEvent.class, event -> {
             if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
                 shaderHandler.beginFrame();
+            } else if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
+                if (this.nexo.getParticleHandler() instanceof ClientMinecraftParticleHandler particleHandler) {
+                    particleHandler.render(event.getCamera(), event.getPartialTick().getGameTimeDeltaPartialTick(false));
+                }
             } else if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
                 shaderHandler.endFrame();
             }

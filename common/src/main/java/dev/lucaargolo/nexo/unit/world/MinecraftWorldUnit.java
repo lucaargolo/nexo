@@ -5,6 +5,8 @@ import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
 import dev.lucaargolo.nexo.api.feature.loot.LootBase;
+import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
+import dev.lucaargolo.nexo.api.feature.particle.ParticleEmitter;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
@@ -16,6 +18,7 @@ import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.loot.LootUnit;
+import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
@@ -433,6 +436,36 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
             throw new UnsupportedOperationException("Cannot play sounds during generation");
         }
         return this.nexo.getAudioHandler().playWorld(this.level, except, sound, pos, channel, volume, pitch, looping);
+    }
+
+    @Override
+    public @Nullable ParticleUnit spawnParticle(
+            @Nullable EntityUnit except,
+            @NotNull ParticleBase particle,
+            @NotNull Vector3d pos,
+            @NotNull Vector3d velocity,
+            int count,
+            @NotNull Vector3d spread,
+            boolean force,
+            @Nullable java.util.function.Consumer<ParticleUnit> configurator
+    ) {
+        if (generating) {
+            throw new UnsupportedOperationException("Cannot spawn particles during generation");
+        }
+        return this.nexo.getParticleHandler().spawnWorld(this.level, except, particle, pos, velocity, count, spread, force, configurator);
+    }
+
+    @Override
+    public @Nullable ParticleEmitter.Handle spawnEmitter(
+            @Nullable EntityUnit except,
+            @NotNull ParticleEmitter emitter,
+            @NotNull Vector3d pos,
+            boolean force
+    ) {
+        if (generating) {
+            throw new UnsupportedOperationException("Cannot spawn particle emitters during generation");
+        }
+        return this.nexo.getParticleHandler().spawnEmitterWorld(this.level, except, emitter, pos, force);
     }
 
     public final boolean setFluid(@NotNull BlockPos pos, @NotNull FluidState fluidState) {

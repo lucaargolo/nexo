@@ -38,11 +38,11 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 
-public final class MinecraftAudioHandler {
+public class MinecraftAudioHandler {
 
     private static final double DEFAULT_AUDIBLE_RANGE = 16.0;
 
-    private final @NotNull NexoMinecraft nexo;
+    protected final @NotNull NexoMinecraft nexo;
     private final Map<Location, SoundBase> registeredSounds = new ConcurrentHashMap<>();
     private final Map<Location, AudioResource> registeredResources = new ConcurrentHashMap<>();
 
@@ -335,10 +335,7 @@ public final class MinecraftAudioHandler {
     }
 
     public void stopLocal(@Nullable SoundBase sound, @Nullable SoundChannel channel) {
-        if (!nexo.getSide().isClient()) {
-            return;
-        }
-        ClientMinecraftAudioBridge.stop(sound != null ? sound.location() : null, channel);
+        stopClient(sound != null ? sound.location() : null, channel);
     }
 
     public void stopReceiver(@NotNull PacketReceiver receiver, @Nullable SoundBase sound, @Nullable SoundChannel channel) {
@@ -385,12 +382,28 @@ public final class MinecraftAudioHandler {
                 }
             }
         } else if (nexo.getSide().isClient()) {
-            ClientMinecraftAudioBridge.stop(unit.playbackId());
+            stopClient(unit.playbackId());
         }
     }
 
     public boolean isClientPlaying(@NotNull UUID playbackId) {
-        return nexo.getSide().isClient() && ClientMinecraftAudioBridge.isPlaying(playbackId);
+        return false;
+    }
+
+    protected void playClient(@NotNull MinecraftSoundUnit unit) {
+
+    }
+
+    protected void stopClient(@NotNull UUID playbackId) {
+
+    }
+
+    protected void stopClient(@Nullable Location soundLocation, @Nullable SoundChannel channel) {
+
+    }
+
+    protected @Nullable EntityUnit resolveClientEntity(int entityId) {
+        return null;
     }
 
     private @NotNull SoundUnit playLocalClient(@NotNull MinecraftSoundUnit soundUnit, @NotNull SoundChannel effectiveChannel) {
@@ -410,7 +423,7 @@ public final class MinecraftAudioHandler {
                 soundUnit.seed(),
                 false
         );
-        ClientMinecraftAudioBridge.play(toPlay);
+        playClient(toPlay);
         toPlay.markPlaying(true);
         return toPlay;
     }
@@ -446,7 +459,7 @@ public final class MinecraftAudioHandler {
             nexo.getLogger().debug("Received play packet for unknown sound {}", payload.sound());
             return;
         }
-        EntityUnit entityUnit = payload.entityId() >= 0 ? ClientMinecraftAudioBridge.resolveEntity(nexo, payload.entityId()) : null;
+        EntityUnit entityUnit = payload.entityId() >= 0 ? resolveClientEntity(payload.entityId()) : null;
         Vector3d pos = payload.hasPosition() ? new Vector3d(payload.x(), payload.y(), payload.z()) : null;
         SoundAttenuation attenuation = (payload.hasPosition() || payload.entityId() >= 0) ? SoundAttenuation.LINEAR : SoundAttenuation.NONE;
 
@@ -480,9 +493,9 @@ public final class MinecraftAudioHandler {
             return;
         }
         if (payload.playbackId() != null) {
-            ClientMinecraftAudioBridge.stop(payload.playbackId());
+            stopClient(payload.playbackId());
         } else {
-            ClientMinecraftAudioBridge.stop(payload.sound(), payload.channel());
+            stopClient(payload.sound(), payload.channel());
         }
     }
 

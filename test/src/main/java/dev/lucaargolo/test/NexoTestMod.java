@@ -10,6 +10,7 @@ import dev.lucaargolo.test.test.GltfModelTest;
 import dev.lucaargolo.test.test.LootTest;
 import dev.lucaargolo.test.test.MinecraftModelTest;
 import dev.lucaargolo.test.test.ObjModelTest;
+import dev.lucaargolo.test.test.ParticleTest;
 import dev.lucaargolo.test.test.RecipeTest;
 import dev.lucaargolo.test.test.SoundTest;
 import dev.lucaargolo.test.test.TagTest;
@@ -32,6 +33,7 @@ public class NexoTestMod {
         RecipeTest.register(nexo, category);
         LootTest.register(nexo, category);
         SoundTest.register(nexo, category);
+        ParticleTest.register(nexo, category);
         TagTest.register(nexo, category);
         AttributeModifierTest.register(nexo, category);
         WorldGenerationTest.register(nexo, category);

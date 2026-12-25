@@ -1,4 +1,4 @@
-package dev.lucaargolo.nexo.api.util;
+package dev.lucaargolo.nexo.api.util.math;
 
 record SimplexNoise(long seed) implements Noise {
 

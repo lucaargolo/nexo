@@ -7,6 +7,7 @@ import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.data.DataModifier;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
+import dev.lucaargolo.nexo.api.feature.particle.ParticleEmitter;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
@@ -126,6 +127,11 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
     @Override
     public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull SoundChannel channel, float volume, float pitch, boolean looping) {
         return this.nexo.getAudioHandler().playEntity(this.entity, this, sound, channel, volume, pitch, looping);
+    }
+
+    @Override
+    public @Nullable ParticleEmitter.Handle spawnEmitter(@NotNull ParticleEmitter emitter, boolean force) {
+        return this.nexo.getParticleHandler().spawnEmitterEntity(this.entity, emitter, force);
     }
 
     private @Nullable Container container() {

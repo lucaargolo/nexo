@@ -13,6 +13,7 @@ import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
 import dev.lucaargolo.nexo.resource.audio.MinecraftAudioResource;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
@@ -25,7 +26,6 @@ import net.minecraft.client.sounds.SoundEngine;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.client.sounds.WeighedSoundEvents;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.ConstantFloat;
@@ -43,47 +43,58 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 
 @SideExclusive(Side.CLIENT)
-public final class ClientMinecraftAudioBridge {
+public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
 
-    private static final Map<UUID, NexoSoundInstance> ACTIVE_SOUNDS = new ConcurrentHashMap<>();
-    private static final Map<ResourceLocation, Location> VIRTUAL_PATH_TO_RESOURCE = new ConcurrentHashMap<>();
+    private static @Nullable ClientMinecraftAudioHandler instance;
 
-    private ClientMinecraftAudioBridge() {
+    private final Map<UUID, NexoSoundInstance> activeSounds = new ConcurrentHashMap<>();
+    private final Map<ResourceLocation, Location> virtualPathToResource = new ConcurrentHashMap<>();
+
+    public ClientMinecraftAudioHandler(@NotNull NexoMinecraft nexo) {
+        super(nexo);
+        instance = this;
     }
 
-    public static void play(@NotNull MinecraftSoundUnit unit) {
+    public static @Nullable ClientMinecraftAudioHandler instance() {
+        return instance;
+    }
+
+    @Override
+    protected void playClient(@NotNull MinecraftSoundUnit unit) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft == null) {
             return;
         }
-        NexoSoundInstance instance = new NexoSoundInstance(unit);
-        ACTIVE_SOUNDS.put(unit.playbackId(), instance);
+        NexoSoundInstance soundInstance = new NexoSoundInstance(unit);
+        activeSounds.put(unit.playbackId(), soundInstance);
         minecraft.execute(() -> {
             SoundManager manager = minecraft.getSoundManager();
             if (manager != null) {
-                manager.play(instance);
+                manager.play(soundInstance);
             }
         });
     }
 
-    public static void stop(@NotNull UUID playbackId) {
-        NexoSoundInstance instance = ACTIVE_SOUNDS.remove(playbackId);
-        if (instance == null) {
+    @Override
+    protected void stopClient(@NotNull UUID playbackId) {
+        NexoSoundInstance soundInstance = activeSounds.remove(playbackId);
+        if (soundInstance == null) {
             return;
         }
-        instance.stopNow();
+        soundInstance.stopNow();
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft != null) {
             minecraft.execute(() -> {
                 SoundManager manager = minecraft.getSoundManager();
                 if (manager != null) {
-                    manager.stop(instance);
+                    manager.stop(soundInstance);
                 }
             });
         }
     }
 
-    public static void stop(@Nullable Location soundLocation, @Nullable SoundChannel channel) {
+    @Override
+    protected void stopClient(@Nullable Location soundLocation, @Nullable SoundChannel channel) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft == null) {
             return;
@@ -91,7 +102,7 @@ public final class ClientMinecraftAudioBridge {
         ResourceLocation mcSound = soundLocation != null ? NexoMinecraft.rl(soundLocation) : null;
         SoundSource mcSource = channel != null ? MinecraftSound.toMinecraftSource(channel) : null;
 
-        ACTIVE_SOUNDS.entrySet().removeIf(entry -> {
+        activeSounds.entrySet().removeIf(entry -> {
             NexoSoundInstance inst = entry.getValue();
             boolean matchesSound = mcSound == null || inst.getLocation().equals(mcSound);
             boolean matchesChannel = channel == null || inst.unit.channel() == channel;
@@ -110,23 +121,25 @@ public final class ClientMinecraftAudioBridge {
         });
     }
 
-    public static boolean isPlaying(@NotNull UUID playbackId) {
-        NexoSoundInstance instance = ACTIVE_SOUNDS.get(playbackId);
-        if (instance == null) {
+    @Override
+    public boolean isClientPlaying(@NotNull UUID playbackId) {
+        NexoSoundInstance soundInstance = activeSounds.get(playbackId);
+        if (soundInstance == null) {
             return false;
         }
-        if (instance.isStopped()) {
-            ACTIVE_SOUNDS.remove(playbackId, instance);
+        if (soundInstance.isStopped()) {
+            activeSounds.remove(playbackId, soundInstance);
             return false;
         }
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft == null || minecraft.getSoundManager() == null) {
             return false;
         }
-        return minecraft.getSoundManager().isActive(instance);
+        return minecraft.getSoundManager().isActive(soundInstance);
     }
 
-    public static @Nullable EntityUnit resolveEntity(@NotNull NexoMinecraft nexo, int entityId) {
+    @Override
+    protected @Nullable EntityUnit resolveClientEntity(int entityId) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft == null || minecraft.level == null) {
             return null;
@@ -135,16 +148,16 @@ public final class ClientMinecraftAudioBridge {
         return entity != null ? nexo.entityToUnit(entity) : null;
     }
 
-    public static void injectSounds(@NotNull Map<ResourceLocation, WeighedSoundEvents> registry, @NotNull SoundEngine soundEngine) {
-        VIRTUAL_PATH_TO_RESOURCE.clear();
+    public void injectSounds(@NotNull Map<ResourceLocation, WeighedSoundEvents> registry, @NotNull SoundEngine soundEngine) {
+        virtualPathToResource.clear();
 
         for (AudioResource resource : MinecraftAudioResource.all()) {
             ResourceLocation id = NexoMinecraft.rl(resource.location());
-            VIRTUAL_PATH_TO_RESOURCE.put(Sound.SOUND_LISTER.idToFile(id), resource.location());
-            VIRTUAL_PATH_TO_RESOURCE.put(id, resource.location());
+            virtualPathToResource.put(Sound.SOUND_LISTER.idToFile(id), resource.location());
+            virtualPathToResource.put(id, resource.location());
         }
 
-        for (SoundBase sound : dev.lucaargolo.nexo.feature.MinecraftFeature.SOUND.values()) {
+        for (SoundBase sound : MinecraftFeature.SOUND.values()) {
             if (sound instanceof MinecraftSound) {
                 continue;
             }
@@ -157,8 +170,8 @@ public final class ClientMinecraftAudioBridge {
 
             for (SoundBase.Clip clip : sound.clips()) {
                 ResourceLocation clipId = NexoMinecraft.rl(clip.audio());
-                VIRTUAL_PATH_TO_RESOURCE.put(Sound.SOUND_LISTER.idToFile(clipId), clip.audio());
-                VIRTUAL_PATH_TO_RESOURCE.put(clipId, clip.audio());
+                virtualPathToResource.put(Sound.SOUND_LISTER.idToFile(clipId), clip.audio());
+                virtualPathToResource.put(clipId, clip.audio());
 
                 Sound mcSound = new Sound(
                         clipId,
@@ -178,7 +191,7 @@ public final class ClientMinecraftAudioBridge {
         }
     }
 
-    public static @Nullable CompletableFuture<SoundBuffer> resolveCompleteBuffer(@NotNull ResourceLocation path) {
+    public @Nullable CompletableFuture<SoundBuffer> resolveCompleteBuffer(@NotNull ResourceLocation path) {
         AudioResource resource = resolveAudioResource(path);
         if (resource == null) {
             return null;
@@ -193,7 +206,7 @@ public final class ClientMinecraftAudioBridge {
         });
     }
 
-    public static @Nullable CompletableFuture<net.minecraft.client.sounds.AudioStream> resolveAudioStream(@NotNull ResourceLocation path, boolean loop) {
+    public @Nullable CompletableFuture<net.minecraft.client.sounds.AudioStream> resolveAudioStream(@NotNull ResourceLocation path, boolean loop) {
         AudioResource resource = resolveAudioResource(path);
         if (resource == null) {
             return null;
@@ -204,8 +217,8 @@ public final class ClientMinecraftAudioBridge {
         });
     }
 
-    private static @Nullable AudioResource resolveAudioResource(@NotNull ResourceLocation path) {
-        Location mapped = VIRTUAL_PATH_TO_RESOURCE.get(path);
+    private @Nullable AudioResource resolveAudioResource(@NotNull ResourceLocation path) {
+        Location mapped = virtualPathToResource.get(path);
         if (mapped != null) {
             AudioResource registered = MinecraftAudioResource.getRegistered(mapped);
             if (registered != null) {
@@ -257,7 +270,7 @@ public final class ClientMinecraftAudioBridge {
 
     }
 
-    private static final class NexoSoundInstance extends AbstractTickableSoundInstance {
+    private final class NexoSoundInstance extends AbstractTickableSoundInstance {
 
         private final @NotNull MinecraftSoundUnit unit;
         private final @Nullable Entity entity;
@@ -314,7 +327,7 @@ public final class ClientMinecraftAudioBridge {
         void stopNow() {
             this.stop();
             unit.markPlaying(false);
-            ACTIVE_SOUNDS.remove(unit.playbackId(), this);
+            activeSounds.remove(unit.playbackId(), this);
         }
 
     }

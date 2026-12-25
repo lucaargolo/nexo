@@ -18,13 +18,27 @@ import java.util.Objects;
 
 public final class ImageAssertions {
 
-    private static final Path CAPTURE_DIR = Path.of("nexo-screenshots");
+    private static final Path CAPTURE_DIR = resolveCaptureDir();
 
     private ImageAssertions() {
     }
 
+    private static @NotNull Path resolveCaptureDir() {
+        String env = System.getenv("NEXO_CAPTURE_DIR");
+        return (env != null && !env.isBlank()) ? Path.of(env) : Path.of("nexo-screenshots");
+    }
+
     public static void assertMatchesGolden(@NotNull Nexo nexo, @NotNull String relativePath, @NotNull Image actual) {
-        byte[] expectedBytes = TestAssertions.assertNotNull(nexo.loadResource(NexoTestMod.id("tests/" + relativePath + ".png")), "Missing golden screenshot tests/" + relativePath + ".png");
+        byte[] expectedBytes = nexo.loadResource(NexoTestMod.id("tests/" + relativePath + ".png"));
+        if (expectedBytes == null) {
+            try {
+                Path missingDir = CAPTURE_DIR.resolve("missing");
+                Files.createDirectories(missingDir);
+                Files.write(missingDir.resolve(relativePath.replace('/', '_') + "_actual.png"), actual.data());
+            } catch (IOException ignored) {
+            }
+            throw new AssertionError("Missing golden screenshot tests/" + relativePath + ".png");
+        }
         Image expected = new Image(expectedBytes);
         assertMatches(actual, expected, 0.02, 12, CAPTURE_DIR.resolve("diffs"), relativePath.replace('/', '_'));
     }

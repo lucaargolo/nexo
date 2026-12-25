@@ -12,6 +12,7 @@ import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.loot.LootBase;
 import dev.lucaargolo.nexo.api.feature.packet.Packet;
+import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
@@ -29,6 +30,7 @@ import dev.lucaargolo.nexo.feature.item.MinecraftItem;
 import dev.lucaargolo.nexo.feature.item.MinecraftItemCategory;
 import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacket;
+import dev.lucaargolo.nexo.feature.particle.MinecraftParticle;
 import dev.lucaargolo.nexo.feature.recipe.MinecraftRecipe;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
 import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
@@ -42,6 +44,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
@@ -225,6 +228,16 @@ public final class MinecraftFeature {
             Map.of(SoundEvent.class, CraftStrategy.direct(SoundEvent.class, MinecraftSound::craft))
     );
 
+    public static final Type<ParticleBase, ParticleType<?>> PARTICLE = MinecraftFeature.base(
+            Nexo.type(ParticleType.class),
+            Feature.Type.PARTICLE,
+            Registries.PARTICLE_TYPE,
+            Identity::new,
+            MinecraftParticle::register,
+            MinecraftParticle::index,
+            Map.of(ParticleType.class, CraftStrategy.direct(Nexo.type(ParticleType.class), MinecraftParticle::craft))
+    );
+
     private MinecraftFeature() {
     }
 
@@ -265,7 +278,7 @@ public final class MinecraftFeature {
     public static @NotNull Collection<@NotNull Type<?, ?>> values() {
         return List.of(
                 DATA, PACKET, COMMAND, BLOCK, FLUID, ITEM, ITEM_CATEGORY,
-                ENTITY, WORLD, BIOME, DECORATION, STRUCTURE, SCREEN, RECIPE, LOOT, SOUND, TEST
+                ENTITY, WORLD, BIOME, DECORATION, STRUCTURE, SCREEN, RECIPE, LOOT, SOUND, PARTICLE, TEST
         );
     }
 
@@ -318,6 +331,9 @@ public final class MinecraftFeature {
         }
         if (SOUND.type.equals(type)) {
             return clazz.cast(SOUND);
+        }
+        if (PARTICLE.type.equals(type)) {
+            return clazz.cast(PARTICLE);
         }
         if (TEST.type.equals(type)) {
             return clazz.cast(TEST);

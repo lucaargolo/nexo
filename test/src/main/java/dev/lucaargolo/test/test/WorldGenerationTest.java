@@ -39,7 +39,7 @@ import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
-import dev.lucaargolo.nexo.api.util.Noise;
+import dev.lucaargolo.nexo.api.util.math.Noise;
 import dev.lucaargolo.nexo.api.util.Orientation;
 import dev.lucaargolo.test.util.ModelTestHelper;
 import dev.lucaargolo.test.util.TestVaults;

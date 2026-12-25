@@ -10,6 +10,8 @@ import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.loot.LootBase;
 import dev.lucaargolo.nexo.api.feature.packet.Packet;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
+import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
+import dev.lucaargolo.nexo.api.feature.particle.ParticleEmitter;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
@@ -21,12 +23,14 @@ import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.loot.LootUnit;
+import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3d;
 import org.slf4j.Logger;
 
 import java.nio.file.Path;
@@ -125,6 +129,51 @@ public interface Nexo {
     @NotNull LootUnit unit(@NotNull LootBase loot, @NotNull VaultProvider vaults, @Nullable Role role);
 
     @NotNull SoundUnit unit(@NotNull SoundBase sound);
+
+    @NotNull ParticleUnit unit(@NotNull ParticleBase particle);
+
+    @Nullable ParticleUnit spawnParticle(
+            @NotNull ParticleBase particle,
+            @NotNull Vector3d pos,
+            @NotNull Vector3d velocity,
+            int count,
+            @NotNull Vector3d spread,
+            boolean force,
+            @Nullable Consumer<ParticleUnit> configurator
+    );
+
+    default @Nullable ParticleUnit spawnParticle(@NotNull ParticleBase particle, @NotNull Vector3d pos, @NotNull Vector3d velocity) {
+        return spawnParticle(particle, pos, velocity, 1, new Vector3d(), false, null);
+    }
+
+    default @Nullable ParticleUnit spawnParticle(@NotNull ParticleBase particle, @NotNull Vector3d pos) {
+        return spawnParticle(particle, pos, new Vector3d(), 1, new Vector3d(), false, null);
+    }
+
+    @Nullable ParticleUnit spawnParticle(
+            @NotNull PacketReceiver receiver,
+            @NotNull ParticleBase particle,
+            @NotNull Vector3d pos,
+            @NotNull Vector3d velocity,
+            int count,
+            @NotNull Vector3d spread,
+            boolean force,
+            @Nullable Consumer<ParticleUnit> configurator
+    );
+
+    default @Nullable ParticleUnit spawnParticle(@NotNull PacketReceiver receiver, @NotNull ParticleBase particle, @NotNull Vector3d pos, @NotNull Vector3d velocity) {
+        return spawnParticle(receiver, particle, pos, velocity, 1, new Vector3d(), false, null);
+    }
+
+    default @Nullable ParticleUnit spawnParticle(@NotNull PacketReceiver receiver, @NotNull ParticleBase particle, @NotNull Vector3d pos) {
+        return spawnParticle(receiver, particle, pos, new Vector3d(), 1, new Vector3d(), false, null);
+    }
+
+    @Nullable ParticleEmitter.Handle spawnEmitter(@NotNull ParticleEmitter emitter, @NotNull Vector3d pos);
+
+    @Nullable ParticleEmitter.Handle spawnEmitter(@NotNull PacketReceiver receiver, @NotNull ParticleEmitter emitter, @NotNull Vector3d pos, boolean force);
+
+    void clearParticles();
 
     @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull SoundChannel channel, float volume, float pitch, boolean looping);
 

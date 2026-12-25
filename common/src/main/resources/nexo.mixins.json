@@ -18,6 +18,7 @@
   "client": [
     "audio.SoundBufferLibraryMixin",
     "audio.SoundManagerMixin",
+    "particle.ParticleEngineMixin",
     "render.BlockElementRotationMixin",
     "render.FaceBakeryMixin",
     "render.FontManagerMixin",

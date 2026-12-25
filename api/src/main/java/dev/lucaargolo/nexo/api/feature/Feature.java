@@ -14,6 +14,7 @@ import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.loot.LootBase;
 import dev.lucaargolo.nexo.api.feature.packet.Packet;
+import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
@@ -27,6 +28,7 @@ import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemCategoryUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.loot.LootUnit;
+import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
@@ -197,6 +199,7 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
         public static final @NotNull Type<RecipeBase, RecipeUnit> RECIPE = new Type<>("recipe", RecipeBase.class, Nexo.type(RecipeUnit.class));
         public static final @NotNull Type<LootBase, LootUnit> LOOT = new Type<>("loot", LootBase.class, Nexo.type(LootUnit.class));
         public static final @NotNull Type<SoundBase, SoundUnit> SOUND = new Type<>("sound", SoundBase.class, Nexo.type(SoundUnit.class));
+        public static final @NotNull Type<ParticleBase, ParticleUnit> PARTICLE = new Type<>("particle", ParticleBase.class, Nexo.type(ParticleUnit.class));
         public static final @NotNull Type<TestBase, TestUnit> TEST = new Type<>("test", TestBase.class, TestUnit.class);
 
         private final @NotNull String identifier;

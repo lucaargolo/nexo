@@ -1,6 +1,6 @@
 package dev.lucaargolo.nexo.api.feature.world.biome;
 
-import dev.lucaargolo.nexo.api.util.Noise;
+import dev.lucaargolo.nexo.api.util.math.Noise;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;

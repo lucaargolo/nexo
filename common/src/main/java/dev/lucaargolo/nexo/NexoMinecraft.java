@@ -19,6 +19,8 @@ import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.loot.LootBase;
 import dev.lucaargolo.nexo.api.feature.packet.Packet;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
+import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
+import dev.lucaargolo.nexo.api.feature.particle.ParticleEmitter;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
@@ -34,6 +36,7 @@ import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemCategoryUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.loot.LootUnit;
+import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
@@ -42,6 +45,7 @@ import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.audio.MinecraftAudioHandler;
+import dev.lucaargolo.nexo.particle.MinecraftParticleHandler;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
@@ -93,6 +97,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3d;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -127,6 +132,7 @@ public abstract class NexoMinecraft implements Nexo {
     protected @Nullable MinecraftRenderingHandler renderingHandler;
     protected final MinecraftLanguageHandler languageHandler;
     protected final MinecraftAudioHandler audioHandler;
+    protected final MinecraftParticleHandler particleHandler;
     protected final MinecraftTagHandler tagHandler;
     protected final MinecraftTestHandler testHandler;
 
@@ -137,7 +143,8 @@ public abstract class NexoMinecraft implements Nexo {
         this.registryHandler = Utils.loadPlatformClass(this, MinecraftRegistryHandler.class, this);
         this.commandHandler = Utils.loadPlatformClass(this, MinecraftCommandHandler.class, this);
         this.languageHandler = new MinecraftLanguageHandler(this);
-        this.audioHandler = new MinecraftAudioHandler(this);
+        this.audioHandler = Utils.loadSidedClass(this, MinecraftAudioHandler.class, this);
+        this.particleHandler = Utils.loadSidedClass(this, MinecraftParticleHandler.class, this);
         this.tagHandler = new MinecraftTagHandler(this);
         this.testHandler = Utils.loadPlatformClass(this, MinecraftTestHandler.class, this);
     }
@@ -156,6 +163,7 @@ public abstract class NexoMinecraft implements Nexo {
                 this.registerFeature(TextData.TEXT, Location.of(MOD_ID, "text"));
                 this.registerFeature(MinecraftDataModifiers.DATA, MinecraftDataModifiers.LOCATION);
                 this.audioHandler.init();
+                this.particleHandler.init();
                 MinecraftRecipe.init(this);
                 MinecraftLoot.init(this);
                 MinecraftWorldGen.init(this);
@@ -196,6 +204,10 @@ public abstract class NexoMinecraft implements Nexo {
 
     public MinecraftAudioHandler getAudioHandler() {
         return audioHandler;
+    }
+
+    public MinecraftParticleHandler getParticleHandler() {
+        return particleHandler;
     }
 
     public MinecraftTagHandler getTagHandler() {
@@ -539,6 +551,54 @@ public abstract class NexoMinecraft implements Nexo {
     @Override
     public void stopSound(@NotNull PacketReceiver receiver, @Nullable SoundBase sound, @Nullable SoundChannel channel) {
         this.audioHandler.stopReceiver(receiver, sound, channel);
+    }
+
+    @Override
+    public @NotNull ParticleUnit unit(@NotNull ParticleBase particle) {
+        Objects.requireNonNull(particle, "particle");
+        return this.particleHandler.createUnit(particle);
+    }
+
+    @Override
+    public @Nullable ParticleUnit spawnParticle(
+            @NotNull ParticleBase particle,
+            @NotNull Vector3d pos,
+            @NotNull Vector3d velocity,
+            int count,
+            @NotNull Vector3d spread,
+            boolean force,
+            @Nullable Consumer<ParticleUnit> configurator
+    ) {
+        return this.particleHandler.spawnLocal(particle, pos, velocity, count, spread, force, configurator);
+    }
+
+    @Override
+    public @Nullable ParticleUnit spawnParticle(
+            @NotNull PacketReceiver receiver,
+            @NotNull ParticleBase particle,
+            @NotNull Vector3d pos,
+            @NotNull Vector3d velocity,
+            int count,
+            @NotNull Vector3d spread,
+            boolean force,
+            @Nullable Consumer<ParticleUnit> configurator
+    ) {
+        return this.particleHandler.spawnReceiver(receiver, particle, pos, velocity, count, spread, force, configurator);
+    }
+
+    @Override
+    public @Nullable ParticleEmitter.Handle spawnEmitter(@NotNull ParticleEmitter emitter, @NotNull Vector3d pos) {
+        return this.particleHandler.spawnEmitterLocal(emitter, pos);
+    }
+
+    @Override
+    public @Nullable ParticleEmitter.Handle spawnEmitter(@NotNull PacketReceiver receiver, @NotNull ParticleEmitter emitter, @NotNull Vector3d pos, boolean force) {
+        return this.particleHandler.spawnEmitterReceiver(receiver, emitter, pos, force);
+    }
+
+    @Override
+    public void clearParticles() {
+        this.particleHandler.clearLocal();
     }
 
     public @NotNull BlockUnit stateToUnit(@NotNull BlockState state) {

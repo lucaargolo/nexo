@@ -1,6 +1,6 @@
 package dev.lucaargolo.nexo.mixin.audio;
 
-import dev.lucaargolo.nexo.audio.ClientMinecraftAudioBridge;
+import dev.lucaargolo.nexo.audio.ClientMinecraftAudioHandler;
 import net.minecraft.client.sounds.SoundEngine;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.client.sounds.WeighedSoundEvents;
@@ -37,7 +37,10 @@ public abstract class SoundManagerMixin {
             )
     )
     private void nexo$injectSounds(@Coerce Object preparations, ResourceManager resourceManager, ProfilerFiller profiler, CallbackInfo ci) {
-        ClientMinecraftAudioBridge.injectSounds(this.registry, this.soundEngine);
+        ClientMinecraftAudioHandler handler = ClientMinecraftAudioHandler.instance();
+        if (handler != null) {
+            handler.injectSounds(this.registry, this.soundEngine);
+        }
     }
 
 }
