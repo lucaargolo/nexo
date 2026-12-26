@@ -32,8 +32,8 @@ public final class MinecraftSoundUnit extends SoundUnit implements MinecraftUnit
     private final long seed;
     private final boolean serverOwned;
 
-    private volatile boolean playing;
-    private volatile boolean paused;
+    private boolean playing;
+    private boolean paused;
 
     public MinecraftSoundUnit(
             @NotNull NexoMinecraft nexo,

@@ -60,7 +60,7 @@ public final class MinecraftShader implements Shader {
     private final @NotNull MinecraftShaderHandler handler;
     private final @NotNull ConcurrentHashMap<VertexFormat, ShaderInstance> variants = new ConcurrentHashMap<>();
     private final @NotNull ConcurrentHashMap<String, UniformValue> values = new ConcurrentHashMap<>();
-    private volatile boolean closed;
+    private boolean closed;
 
     public MinecraftShader(@NotNull ShaderSource source, @NotNull MinecraftShaderHandler handler) {
         Objects.requireNonNull(source, "source");

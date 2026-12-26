@@ -547,7 +547,7 @@ public final class MinecraftFeature {
         private final @NotNull NexoMinecraft nexo;
         private final @NotNull Location location;
         private boolean minecraft;
-        private volatile @Nullable Holder<M> holder;
+        private @Nullable Holder<M> holder;
 
         public Identity(@NotNull NexoMinecraft nexo, @NotNull Location location) {
             this.nexo = nexo;

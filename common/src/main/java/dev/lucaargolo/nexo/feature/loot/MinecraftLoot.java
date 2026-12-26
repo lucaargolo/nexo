@@ -68,7 +68,7 @@ public final class MinecraftLoot extends LootBase {
 
     private final @NotNull NexoMinecraft nexo;
     private final @NotNull ResourceKey<LootTable> key;
-    private volatile @Nullable LootContextParamSet paramSet;
+    private @Nullable LootContextParamSet paramSet;
 
     private MinecraftLoot(@NotNull NexoMinecraft nexo, @NotNull ResourceKey<LootTable> key, @Nullable LootContextParamSet paramSet) {
         super(() -> null);

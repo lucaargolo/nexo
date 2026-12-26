@@ -32,7 +32,6 @@ import java.util.function.Function;
 @SideExclusive(Side.CLIENT)
 public final class NeoForgeNexoBakedModel<M, U> extends NexoBakedModel<M, U> {
 
-    private final Map<BlockState, BakedMinecraftGraphics3D> bakedByState = Collections.synchronizedMap(new IdentityHashMap<>());
     private final Map<Item, BakedMinecraftGraphics3D> bakedByItem = new ConcurrentHashMap<>();
 
     public NeoForgeNexoBakedModel(@NotNull NexoUnbakedModel<M, U> model, @NotNull Function<Material, TextureAtlasSprite> textureGetter, @NotNull Matrix4f modelTransform, boolean ambientOcclusion, @NotNull ItemTransforms transforms, @NotNull TextureAtlasSprite particle) {
@@ -65,7 +64,7 @@ public final class NeoForgeNexoBakedModel<M, U> extends NexoBakedModel<M, U> {
         if (model.type != BlockState.class) {
             return List.of();
         }
-        BakedMinecraftGraphics3D graphics = bakedByState.computeIfAbsent(state, ignored -> bake(state != null ? model.type.cast(state) : model.base));
+        BakedMinecraftGraphics3D graphics = bake(state != null ? model.type.cast(state) : model.base);
         if (renderType == null) {
             return graphics.quads(side);
         }

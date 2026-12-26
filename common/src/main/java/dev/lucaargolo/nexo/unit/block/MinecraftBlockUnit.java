@@ -3,11 +3,14 @@ package dev.lucaargolo.nexo.unit.block;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
+import dev.lucaargolo.nexo.api.feature.data.DataModifier;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
+import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.mixed.DataModifierTargetMixed;
 import dev.lucaargolo.nexo.unit.MinecraftContainerVault;
 import dev.lucaargolo.nexo.unit.MinecraftCauldronFluidVault;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
@@ -26,13 +29,14 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3i;
 
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.function.Function;
 
-public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftUnit<BlockState> {
+public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftUnit<BlockState>, DataModifierTargetMixed {
 
     protected final @NotNull NexoMinecraft nexo;
 
@@ -43,6 +47,7 @@ public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftU
     protected final @Nullable Direction direction;
 
     protected final @NotNull BlockState state;
+    private @Nullable Map<Location, Map<Location, DataModifier<?>>> transientModifiers;
 
     public MinecraftBlockUnit(@NotNull NexoMinecraft nexo, @NotNull BlockBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull BlockState state, @Nullable BlockEntity entity, @Nullable Direction direction) {
         super(nexo, feature, role);
@@ -135,6 +140,14 @@ public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftU
             }
         }
         return nexo.stateToUnit(updated);
+    }
+
+    @Override
+    public @Nullable Map<Location, Map<Location, DataModifier<?>>> nexo$transientModifiers(boolean create) {
+        if (this.transientModifiers == null && create) {
+            this.transientModifiers = new LinkedHashMap<>();
+        }
+        return this.transientModifiers;
     }
 
     private @Nullable Container container() {

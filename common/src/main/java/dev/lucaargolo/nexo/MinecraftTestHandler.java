@@ -395,6 +395,8 @@ public abstract class MinecraftTestHandler {
 
         long start = System.nanoTime();
         String tempClientWorld = null;
+        boolean passed = true;
+        String error = null;
         try {
             if (role() == Role.SERVER) {
                 MinecraftServer server = Objects.requireNonNull(activeServer, "No active server in server test worker");
@@ -410,12 +412,27 @@ public abstract class MinecraftTestHandler {
             } else if (role() == Role.CLIENT) {
                 tempClientWorld = runClientTest(test, serverPort);
             }
-            sendResult(testId, true, null, Duration.ofNanos(System.nanoTime() - start).toMillis());
         } catch (Throwable throwable) {
-            sendResult(testId, false, stackTrace(throwable), Duration.ofNanos(System.nanoTime() - start).toMillis());
+            passed = false;
+            error = stackTrace(throwable);
         } finally {
             if (role() == Role.CLIENT) {
                 cleanupClientAfterTest(tempClientWorld);
+            } else if (role() == Role.SERVER && test.clients() > 0 && activeServer != null) {
+                waitForServerDisconnect(activeServer, Duration.ofSeconds(10));
+            }
+        }
+        sendResult(testId, passed, error, Duration.ofNanos(System.nanoTime() - start).toMillis());
+    }
+
+    private static void waitForServerDisconnect(@NotNull MinecraftServer server, @NotNull Duration timeout) {
+        long deadline = System.nanoTime() + timeout.toNanos();
+        while (!server.getPlayerList().getPlayers().isEmpty() && System.nanoTime() < deadline) {
+            try {
+                Thread.sleep(25);
+            } catch (InterruptedException exception) {
+                Thread.currentThread().interrupt();
+                return;
             }
         }
     }

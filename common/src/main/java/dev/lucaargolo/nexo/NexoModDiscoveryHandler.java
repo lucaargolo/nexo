@@ -26,7 +26,7 @@ public abstract class NexoModDiscoveryHandler {
 
     private static final String MOD_JSON = "nexo.mod.json";
 
-    private static final Map<String, URLClassLoader> LOADERS = new ConcurrentHashMap<>();
+    private final Map<String, URLClassLoader> loaders = new HashMap<>();
 
     protected final @NotNull Map<String, Nexo.Mod> mods = new ConcurrentHashMap<>();
 
@@ -168,12 +168,12 @@ public abstract class NexoModDiscoveryHandler {
         }
     }
 
-    private static Class<?> loadEntrypoint(ModDescriptor descriptor, ClassLoader parentCl) {
+    private Class<?> loadEntrypoint(ModDescriptor descriptor, ClassLoader parentCl) {
         try {
             if (Files.isRegularFile(descriptor.sourcePath)) {
                 // JAR: create a classloader for this JAR
                 URL url = descriptor.sourcePath.toUri().toURL();
-                URLClassLoader previous = LOADERS.remove(descriptor.id);
+                URLClassLoader previous = this.loaders.remove(descriptor.id);
                 if (previous != null) {
                     try {
                         previous.close();
@@ -182,7 +182,7 @@ public abstract class NexoModDiscoveryHandler {
                     }
                 }
                 URLClassLoader jarLoader = new URLClassLoader(new URL[]{url}, parentCl);
-                LOADERS.put(descriptor.id, jarLoader);
+                this.loaders.put(descriptor.id, jarLoader);
                 return jarLoader.loadClass(descriptor.entrypoint);
             } else {
                 // Directory: class should be on the system classpath

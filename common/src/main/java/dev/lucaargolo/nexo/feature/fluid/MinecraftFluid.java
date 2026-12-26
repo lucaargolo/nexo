@@ -249,9 +249,9 @@ public class MinecraftFluid extends FluidBase {
         private final @NotNull NexoMinecraft nexo;
         private final @NotNull Location location;
 
-        private volatile @Nullable ExtendedFluid source;
-        private volatile @Nullable ExtendedFluid flowing;
-        private volatile @Nullable Holder<Block> block;
+        private @Nullable ExtendedFluid source;
+        private @Nullable ExtendedFluid flowing;
+        private @Nullable Holder<Block> block;
 
         Entry(@NotNull NexoMinecraft nexo, @NotNull Location location) {
             this.nexo = nexo;
@@ -268,31 +268,17 @@ public class MinecraftFluid extends FluidBase {
          * source and the flowing fluid are built on first access instead of eagerly.
          */
         public @NotNull ExtendedFluid source() {
-            ExtendedFluid fluid = this.source;
-            if (fluid == null) {
-                synchronized (this) {
-                    fluid = this.source;
-                    if (fluid == null) {
-                        fluid = createFluid(true);
-                        this.source = fluid;
-                    }
-                }
+            if (this.source == null) {
+                this.source = createFluid(true);
             }
-            return fluid;
+            return this.source;
         }
 
         public @NotNull ExtendedFluid flowing() {
-            ExtendedFluid fluid = this.flowing;
-            if (fluid == null) {
-                synchronized (this) {
-                    fluid = this.flowing;
-                    if (fluid == null) {
-                        fluid = createFluid(false);
-                        this.flowing = fluid;
-                    }
-                }
+            if (this.flowing == null) {
+                this.flowing = createFluid(false);
             }
-            return fluid;
+            return this.flowing;
         }
 
         private @NotNull ExtendedFluid createFluid(boolean source) {
@@ -314,7 +300,7 @@ public class MinecraftFluid extends FluidBase {
 
     public static final class Identity extends MinecraftFeature.Identity<Fluid> {
 
-        private volatile @Nullable Entry entry;
+        private @Nullable Entry entry;
 
         public Identity(@NotNull NexoMinecraft nexo, @NotNull Location location) {
             super(nexo, location);
@@ -325,17 +311,10 @@ public class MinecraftFluid extends FluidBase {
         }
 
         private @NotNull Entry entry() {
-            Entry entry = this.entry;
-            if (entry == null) {
-                synchronized (this) {
-                    entry = this.entry;
-                    if (entry == null) {
-                        entry = new Entry((NexoMinecraft) nexo(), location());
-                        this.entry = entry;
-                    }
-                }
+            if (this.entry == null) {
+                this.entry = new Entry((NexoMinecraft) nexo(), location());
             }
-            return entry;
+            return this.entry;
         }
 
     }

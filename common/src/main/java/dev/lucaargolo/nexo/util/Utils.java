@@ -385,7 +385,7 @@ public final class Utils {
             return Modifier.isAbstract(findMethod(type, memberName, returnType, parameterTypes).getModifiers());
         }
 
-        public synchronized <I> Extender<T> implement(@NotNull Class<I> interfaceType, @NotNull Function0<? super T, ? extends I> implementation) {
+        public <I> Extender<T> implement(@NotNull Class<I> interfaceType, @NotNull Function0<? super T, ? extends I> implementation) {
             ensureNotBuilt();
             Objects.requireNonNull(interfaceType, "interfaceType");
             Objects.requireNonNull(implementation, "implementation");
@@ -425,7 +425,7 @@ public final class Utils {
             return this;
         }
 
-        public synchronized Extender<T> initialize(@NotNull Function0<? super T, ?> initializer) {
+        public Extender<T> initialize(@NotNull Function0<? super T, ?> initializer) {
             ensureNotBuilt();
             Objects.requireNonNull(initializer, "initializer");
             MethodCall initializerCall = (MethodCall) MethodCall.invoke(ElementMatchers.named("apply")
@@ -509,7 +509,7 @@ public final class Utils {
             return register(method, implementationCall);
         }
 
-        public synchronized Class<? extends T> build() {
+        public Class<? extends T> build() {
             if (generatedClass != null) {
                 return generatedClass;
             }
@@ -555,7 +555,7 @@ public final class Utils {
             }
         }
 
-        private synchronized Extender<T> register(Method method, Implementation implementation) {
+        private Extender<T> register(Method method, Implementation implementation) {
             ensureNotBuilt();
             Objects.requireNonNull(implementation, "implementation");
             if (!overrides.add(method)) {

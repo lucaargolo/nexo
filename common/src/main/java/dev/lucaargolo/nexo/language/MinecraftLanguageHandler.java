@@ -24,6 +24,7 @@ public final class MinecraftLanguageHandler implements Language {
 
     private final @NotNull NexoMinecraft nexo;
     private final @NotNull Map<Location, LanguageResource> registered = new LinkedHashMap<>();
+    private final @NotNull Map<String, String> packagedEntries = new LinkedHashMap<>();
     private volatile @NotNull String locale = DEFAULT_LOCALE;
     private volatile @NotNull Map<String, String> entries = Map.of();
 
@@ -47,23 +48,7 @@ public final class MinecraftLanguageHandler implements Language {
     }
 
     public @Nullable String translateNexo(@NotNull String key) {
-        String value = entries.get(key);
-        synchronized (registered) {
-            List<String> fallbacks = fallbackLocales(locale);
-            for (int index = fallbacks.size() - 1; index >= 0; index--) {
-                String fallback = fallbacks.get(index);
-                for (LanguageResource resource : registered.values()) {
-                    if (!resource.locale().equals(fallback)) {
-                        continue;
-                    }
-                    String override = resource.entry(key);
-                    if (override != null) {
-                        value = override;
-                    }
-                }
-            }
-        }
-        return value;
+        return entries.get(key);
     }
 
     public static boolean isMinecraftLookup() {
@@ -88,43 +73,45 @@ public final class MinecraftLanguageHandler implements Language {
     }
 
     public void register(@NotNull LanguageResource resource) {
-        synchronized (registered) {
-            registered.put(resource.location(), resource);
-        }
+        registered.put(resource.location(), resource);
+        rebuildEntries();
     }
 
     public void load(@NotNull Nexo.Mod mod) {
         if (Nexo.MOD_ID.equals(mod.value())) {
             return;
         }
-        Map<String, String> loaded = new LinkedHashMap<>(entries());
-        loadPackagedLocale(mod, DEFAULT_LOCALE, loaded);
-        entries = Map.copyOf(loaded);
+        loadPackagedLocale(mod, DEFAULT_LOCALE, packagedEntries);
+        rebuildEntries();
     }
 
     public void select(@NotNull String selectedLocale) {
         String selected = normalize(selectedLocale);
         List<String> fallbacks = fallbackLocales(selected);
-        Map<String, String> loaded = new LinkedHashMap<>();
+        packagedEntries.clear();
         for (int index = fallbacks.size() - 1; index >= 0; index--) {
             String fallback = fallbacks.get(index);
             for (Nexo.Mod mod : nexo.getDiscoveryHandler().getMods()) {
-                loadPackagedLocale(mod, fallback, loaded);
-            }
-        }
-        synchronized (registered) {
-            for (int index = fallbacks.size() - 1; index >= 0; index--) {
-                String fallback = fallbacks.get(index);
-                for (LanguageResource resource : registered.values()) {
-                    if (resource.locale().equals(fallback)) {
-                        loaded.putAll(resource.entries());
-                    }
-                }
+                loadPackagedLocale(mod, fallback, packagedEntries);
             }
         }
         locale = selected;
-        entries = Map.copyOf(loaded);
+        rebuildEntries();
         nexo.getLogger().debug("Selected Nexo language {} with {} translations", selected, entries.size());
+    }
+
+    private void rebuildEntries() {
+        List<String> fallbacks = fallbackLocales(locale);
+        Map<String, String> merged = new LinkedHashMap<>(packagedEntries);
+        for (int index = fallbacks.size() - 1; index >= 0; index--) {
+            String fallback = fallbacks.get(index);
+            for (LanguageResource resource : registered.values()) {
+                if (resource.locale().equals(fallback)) {
+                    merged.putAll(resource.entries());
+                }
+            }
+        }
+        entries = Map.copyOf(merged);
     }
 
     public @NotNull Map<String, String> entries() {

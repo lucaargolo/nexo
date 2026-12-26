@@ -31,6 +31,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
@@ -88,7 +89,7 @@ public final class MinecraftTagHandler {
     private void addMutation(@NotNull Feature.Type<?, ?> type, Feature.@NotNull Tag tag, @NotNull Consumer<Feature.Tag.Builder<?>> consumer) {
         this.mutations
                 .computeIfAbsent(type, k -> new ConcurrentHashMap<>())
-                .computeIfAbsent(tag, k -> Collections.synchronizedList(new ArrayList<>()))
+                .computeIfAbsent(tag, k -> new CopyOnWriteArrayList<>())
                 .add(consumer);
         this.localCache.remove(type);
     }
@@ -266,10 +267,8 @@ public final class MinecraftTagHandler {
         if (stored != null) {
             stored.forEach((tag, list) -> {
                 Feature.Tag.Builder<?> builder = builderFor.apply(tag);
-                synchronized (list) {
-                    for (Consumer<Feature.Tag.Builder<?>> consumer : list) {
-                        consumer.accept(builder);
-                    }
+                for (Consumer<Feature.Tag.Builder<?>> consumer : list) {
+                    consumer.accept(builder);
                 }
             });
         }
