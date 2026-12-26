@@ -9,6 +9,8 @@ import java.nio.charset.StandardCharsets;
 
 public final class StringData extends DataBase<String> {
 
+    public static final @NotNull StringData STRING = new StringData("");
+
     private final @NotNull String initial;
 
     public StringData(@NotNull String initial) {

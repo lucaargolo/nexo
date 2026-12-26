@@ -3,10 +3,12 @@ package dev.lucaargolo.nexo.particle;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.builtin.network.SpawnEmitterPayload;
+import dev.lucaargolo.nexo.builtin.network.SpawnParticlePayload;
 import dev.lucaargolo.nexo.api.event.ParticleSpawnEvent;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
-import dev.lucaargolo.nexo.api.feature.packet.Packet;
+import dev.lucaargolo.nexo.api.feature.packet.PacketBase;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.feature.particle.EmitterBase;
 import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
@@ -53,21 +55,11 @@ public class MinecraftParticleHandler {
     private final Map<Location, ParticleBase> registeredParticles = new ConcurrentHashMap<>();
     private final Map<Location, EmitterBase> registeredEmitters = new ConcurrentHashMap<>();
 
-    private @Nullable SpawnParticlePacket spawnPacket;
-    private @Nullable SpawnEmitterPacket emitterPacket;
-    private @Nullable StopEmitterPacket stopEmitterPacket;
-
     public MinecraftParticleHandler(@NotNull NexoMinecraft nexo) {
         this.nexo = nexo;
     }
 
     public void init() {
-        SpawnPayloadData spawnData = nexo.registerFeature(new SpawnPayloadData(), Location.of(NexoMinecraft.MOD_ID, "particle_spawn_data"));
-        EmitterPayloadData emitterData = nexo.registerFeature(new EmitterPayloadData(), Location.of(NexoMinecraft.MOD_ID, "particle_emitter_data"));
-        StopEmitterPayloadData stopData = nexo.registerFeature(new StopEmitterPayloadData(), Location.of(NexoMinecraft.MOD_ID, "particle_stop_emitter_data"));
-        this.spawnPacket = nexo.registerFeature(new SpawnParticlePacket(spawnData), Location.of(NexoMinecraft.MOD_ID, "particle_spawn"));
-        this.emitterPacket = nexo.registerFeature(new SpawnEmitterPacket(emitterData), Location.of(NexoMinecraft.MOD_ID, "particle_emitter"));
-        this.stopEmitterPacket = nexo.registerFeature(new StopEmitterPacket(stopData), Location.of(NexoMinecraft.MOD_ID, "particle_stop_emitter"));
     }
 
     public void registerParticle(@NotNull ParticleBase particle) {
@@ -152,7 +144,7 @@ public class MinecraftParticleHandler {
                 if (particle instanceof MinecraftParticle) {
                     sendVanillaToPlayer(serverPlayer, particle, sampleUnit, count, spread, force);
                 } else {
-                    sendSpawnPacket(entityUnit, SpawnPayload.from(sampleUnit, count, spread, force));
+                    sendSpawnPacket(entityUnit, SpawnParticlePayload.from(sampleUnit, count, spread, force));
                 }
                 return sampleUnit;
             }
@@ -169,7 +161,7 @@ public class MinecraftParticleHandler {
                         sendVanillaToPlayer(player, particle, sampleUnit, count, spread, force);
                     }
                 } else {
-                    sendSpawnPacket(worldUnit, SpawnPayload.from(sampleUnit, count, spread, force));
+                    sendSpawnPacket(worldUnit, SpawnParticlePayload.from(sampleUnit, count, spread, force));
                 }
                 return sampleUnit;
             }
@@ -224,7 +216,7 @@ public class MinecraftParticleHandler {
                     }
                 }
             } else {
-                SpawnPayload payload = SpawnPayload.from(sampleUnit, count, spread, force);
+                SpawnParticlePayload payload = SpawnParticlePayload.from(sampleUnit, count, spread, force);
                 for (ServerPlayer player : serverLevel.players()) {
                     if (player == excluded) {
                         continue;
@@ -269,7 +261,7 @@ public class MinecraftParticleHandler {
             Entity excluded = except instanceof MinecraftEntityUnit<?> mcEntity ? mcEntity.get() : null;
             double maxDist = force ? FORCE_RANGE : NORMAL_RANGE;
             double maxDistSq = maxDist * maxDist;
-            EmitterPayload payload = new EmitterPayload(id, emitter.location(), new Vector3d(pos), -1, force);
+            SpawnEmitterPayload payload = new SpawnEmitterPayload(id, emitter.location(), new Vector3d(pos), -1, force);
             List<PacketReceiver> recipients = new ArrayList<>();
             for (ServerPlayer player : serverLevel.players()) {
                 if (player == excluded) {
@@ -303,7 +295,7 @@ public class MinecraftParticleHandler {
         if (!level.isClientSide() && level instanceof ServerLevel serverLevel) {
             double maxDist = force ? FORCE_RANGE : NORMAL_RANGE;
             double maxDistSq = maxDist * maxDist;
-            EmitterPayload payload = new EmitterPayload(id, emitter.location(), pos, entity.getId(), force);
+            SpawnEmitterPayload payload = new SpawnEmitterPayload(id, emitter.location(), pos, entity.getId(), force);
             List<PacketReceiver> recipients = new ArrayList<>();
             for (ServerPlayer player : serverLevel.players()) {
                 if (player.distanceToSqr(pos.x, pos.y, pos.z) <= maxDistSq) {
@@ -336,11 +328,11 @@ public class MinecraftParticleHandler {
         }
         UUID id = UUID.randomUUID();
         if (receiver instanceof MinecraftEntityUnit<?> entityUnit && entityUnit.get() instanceof ServerPlayer) {
-            sendEmitterPacket(entityUnit, new EmitterPayload(id, emitter.location(), new Vector3d(pos), -1, force));
+            sendEmitterPacket(entityUnit, new SpawnEmitterPayload(id, emitter.location(), new Vector3d(pos), -1, force));
             return new ServerEmitterUnit(emitter, id, List.of(entityUnit));
         }
         if (receiver instanceof MinecraftWorldUnit worldUnit && worldUnit.liveLevel() instanceof ServerLevel) {
-            sendEmitterPacket(worldUnit, new EmitterPayload(id, emitter.location(), new Vector3d(pos), -1, force));
+            sendEmitterPacket(worldUnit, new SpawnEmitterPayload(id, emitter.location(), new Vector3d(pos), -1, force));
             return new ServerEmitterUnit(emitter, id, List.of(worldUnit));
         }
         if (nexo.getSide().isClient()) {
@@ -465,22 +457,75 @@ public class MinecraftParticleHandler {
         }
     }
 
-    private void sendSpawnPacket(@NotNull PacketReceiver receiver, @NotNull SpawnPayload payload) {
-        if (this.spawnPacket != null) {
-            this.spawnPacket.send(this.nexo, receiver, payload);
+    private void sendSpawnPacket(@NotNull PacketReceiver receiver, @NotNull SpawnParticlePayload payload) {
+        PacketBase<SpawnParticlePayload, EntityUnit> packet = this.nexo.getBuiltinHandler().spawnParticle();
+        if (packet != null) {
+            this.nexo.unit(packet, payload).send(receiver);
         }
     }
 
-    private void sendEmitterPacket(@NotNull PacketReceiver receiver, @NotNull EmitterPayload payload) {
-        if (this.emitterPacket != null) {
-            this.emitterPacket.send(this.nexo, receiver, payload);
+    private void sendEmitterPacket(@NotNull PacketReceiver receiver, @NotNull SpawnEmitterPayload payload) {
+        PacketBase<SpawnEmitterPayload, EntityUnit> packet = this.nexo.getBuiltinHandler().spawnEmitter();
+        if (packet != null) {
+            this.nexo.unit(packet, payload).send(receiver);
         }
     }
 
     private void sendStopEmitterPacket(@NotNull PacketReceiver receiver, @NotNull UUID id) {
-        if (this.stopEmitterPacket != null) {
-            this.stopEmitterPacket.send(this.nexo, receiver, id);
+        PacketBase<UUID, EntityUnit> packet = this.nexo.getBuiltinHandler().stopEmitter();
+        if (packet != null) {
+            this.nexo.unit(packet, id).send(receiver);
         }
+    }
+
+    public void handleClientSpawnParticle(@NotNull SpawnParticlePayload payload) {
+        if (!nexo.getSide().isClient()) {
+            return;
+        }
+        ParticleBase particle = nexo.getFeature(Feature.Type.PARTICLE, payload.particle());
+        if (particle == null) {
+            return;
+        }
+        spawnClientBatch(
+                null,
+                particle,
+                new Vector3d(payload.pos()),
+                new Vector3d(payload.velocity()),
+                payload.count(),
+                new Vector3d(payload.spread()),
+                payload.force(),
+                unit -> {
+                    unit.color(payload.color());
+                    unit.scale(new Vector3f(payload.scale()));
+                    unit.lifetime(payload.lifetime());
+                },
+                payload.seed()
+        );
+    }
+
+    public void handleClientSpawnEmitter(@NotNull SpawnEmitterPayload payload) {
+        if (!nexo.getSide().isClient()) {
+            return;
+        }
+        EmitterBase emitter = nexo.getFeature(Feature.Type.EMITTER, payload.emitter());
+        if (emitter == null) {
+            nexo.getLogger().warn("Received unknown particle emitter {}", payload.emitter());
+            return;
+        }
+        addClientEmitter(
+                payload.id(),
+                emitter,
+                payload.pos(),
+                payload.attachedEntityId(),
+                payload.force()
+        );
+    }
+
+    public void handleClientStopEmitter(@NotNull UUID id) {
+        if (!nexo.getSide().isClient()) {
+            return;
+        }
+        stopClientEmitter(id);
     }
 
     private final class ClientEmitterUnit extends MinecraftEmitterUnit {
@@ -527,361 +572,6 @@ public class MinecraftParticleHandler {
             }
         }
 
-    }
-
-    private record SpawnPayload(
-            @NotNull Location particle,
-            double x,
-            double y,
-            double z,
-            double vx,
-            double vy,
-            double vz,
-            int count,
-            double sx,
-            double sy,
-            double sz,
-            boolean force,
-            int color,
-            float sizeX,
-            float sizeY,
-            float sizeZ,
-            int lifetime,
-            long seed
-    ) {
-
-        private static @NotNull SpawnPayload from(@NotNull MinecraftParticleUnit unit, int count, @NotNull Vector3d spread, boolean force) {
-            Vector3d pos = unit.position();
-            Vector3d vel = unit.velocity();
-            Vector3f scale = unit.scale();
-            return new SpawnPayload(
-                    unit.feature().location(),
-                    pos.x, pos.y, pos.z,
-                    vel.x, vel.y, vel.z,
-                    count,
-                    spread.x, spread.y, spread.z,
-                    force,
-                    unit.color(),
-                    scale.x, scale.y, scale.z,
-                    unit.lifetime(),
-                    unit.seed()
-            );
-        }
-
-    }
-
-    private record EmitterPayload(
-            @NotNull UUID id,
-            @NotNull Location emitter,
-            @NotNull Vector3d pos,
-            int attachedEntityId,
-            boolean force
-    ) {
-
-    }
-
-    private final class SpawnParticlePacket extends Packet<SpawnPayload, EntityUnit> {
-
-        private final @NotNull SpawnPayloadData payloadData;
-
-        private SpawnParticlePacket(@NotNull SpawnPayloadData data) {
-            super(data, EntityUnit.class);
-            this.payloadData = data;
-        }
-
-        void send(@NotNull NexoMinecraft nexo, @NotNull PacketReceiver receiver, @NotNull SpawnPayload payload) {
-            payloadData.setOutgoing(payload);
-            try {
-                nexo.sendPacket(receiver, this);
-            } finally {
-                payloadData.clearOutgoing();
-            }
-        }
-
-        @Override
-        public void handle(@NotNull EntityUnit receiver) {
-            if (!nexo.getSide().isClient()) {
-                return;
-            }
-            SpawnPayload payload = value();
-            ParticleBase particle = nexo.getFeature(Feature.Type.PARTICLE, payload.particle());
-            if (particle == null) {
-                return;
-            }
-            spawnClientBatch(
-                    null,
-                    particle,
-                    new Vector3d(payload.x(), payload.y(), payload.z()),
-                    new Vector3d(payload.vx(), payload.vy(), payload.vz()),
-                    payload.count(),
-                    new Vector3d(payload.sx(), payload.sy(), payload.sz()),
-                    payload.force(),
-                    unit -> {
-                        unit.color(payload.color());
-                        unit.scale(new Vector3f(payload.sizeX(), payload.sizeY(), payload.sizeZ()));
-                        unit.lifetime(payload.lifetime());
-                    },
-                    payload.seed()
-            );
-        }
-
-    }
-
-    private final class SpawnEmitterPacket extends Packet<EmitterPayload, EntityUnit> {
-
-        private final @NotNull EmitterPayloadData payloadData;
-
-        private SpawnEmitterPacket(@NotNull EmitterPayloadData data) {
-            super(data, EntityUnit.class);
-            this.payloadData = data;
-        }
-
-        void send(@NotNull NexoMinecraft nexo, @NotNull PacketReceiver receiver, @NotNull EmitterPayload payload) {
-            payloadData.setOutgoing(payload);
-            try {
-                nexo.sendPacket(receiver, this);
-            } finally {
-                payloadData.clearOutgoing();
-            }
-        }
-
-        @Override
-        public void handle(@NotNull EntityUnit receiver) {
-            if (!nexo.getSide().isClient()) {
-                return;
-            }
-            EmitterPayload payload = value();
-            EmitterBase emitter = nexo.getFeature(Feature.Type.EMITTER, payload.emitter());
-            if (emitter == null) {
-                nexo.getLogger().warn("Received unknown particle emitter {}", payload.emitter());
-                return;
-            }
-            addClientEmitter(
-                    payload.id(),
-                    emitter,
-                    payload.pos(),
-                    payload.attachedEntityId(),
-                    payload.force()
-            );
-        }
-
-    }
-
-    private final class StopEmitterPacket extends Packet<UUID, EntityUnit> {
-
-        private final @NotNull StopEmitterPayloadData payloadData;
-
-        private StopEmitterPacket(@NotNull StopEmitterPayloadData data) {
-            super(data, EntityUnit.class);
-            this.payloadData = data;
-        }
-
-        void send(@NotNull NexoMinecraft nexo, @NotNull PacketReceiver receiver, @NotNull UUID id) {
-            payloadData.setOutgoing(id);
-            try {
-                nexo.sendPacket(receiver, this);
-            } finally {
-                payloadData.clearOutgoing();
-            }
-        }
-
-        @Override
-        public void handle(@NotNull EntityUnit receiver) {
-            if (!nexo.getSide().isClient()) {
-                return;
-            }
-            stopClientEmitter(value());
-        }
-
-    }
-
-    private static final class SpawnPayloadData extends DataBase<SpawnPayload> {
-
-        private static final SpawnPayload EMPTY = new SpawnPayload(
-                Location.of(NexoMinecraft.MOD_ID, "empty"),
-                0, 0, 0, 0, 0, 0, 1, 0, 0, 0, false, 0xFFFFFFFF, 0.2F, 0.2F, 0.2F, 20, 0L
-        );
-
-        private final ThreadLocal<SpawnPayload> outgoing = new ThreadLocal<>();
-
-        void setOutgoing(@NotNull SpawnPayload payload) {
-            outgoing.set(payload);
-        }
-
-        void clearOutgoing() {
-            outgoing.remove();
-        }
-
-        @Override
-        public @NotNull SpawnPayload initial() {
-            SpawnPayload pending = outgoing.get();
-            return pending != null ? pending : EMPTY;
-        }
-
-        @Override
-        public @NotNull SpawnPayload read(@NotNull ByteBuffer buffer) {
-            Location particle = readLocation(buffer);
-            double x = buffer.getDouble();
-            double y = buffer.getDouble();
-            double z = buffer.getDouble();
-            double vx = buffer.getDouble();
-            double vy = buffer.getDouble();
-            double vz = buffer.getDouble();
-            int count = buffer.getInt();
-            double sx = buffer.getDouble();
-            double sy = buffer.getDouble();
-            double sz = buffer.getDouble();
-            boolean force = buffer.get() != 0;
-            int color = buffer.getInt();
-            float sizeX = buffer.getFloat();
-            float sizeY = buffer.getFloat();
-            float sizeZ = buffer.getFloat();
-            int lifetime = buffer.getInt();
-            long seed = buffer.getLong();
-            return new SpawnPayload(particle, x, y, z, vx, vy, vz, count, sx, sy, sz, force, color, sizeX, sizeY, sizeZ, lifetime, seed);
-        }
-
-        @Override
-        public @NotNull ByteBuffer write(@NotNull SpawnPayload value) {
-            byte[] locBytes = value.particle().toString().getBytes(StandardCharsets.UTF_8);
-            ByteBuffer buffer = ByteBuffer.allocate(4 + locBytes.length + 72 + 4 + 1 + 4 + 12 + 4 + 8);
-            buffer.putInt(locBytes.length).put(locBytes);
-            buffer.putDouble(value.x()).putDouble(value.y()).putDouble(value.z());
-            buffer.putDouble(value.vx()).putDouble(value.vy()).putDouble(value.vz());
-            buffer.putInt(value.count());
-            buffer.putDouble(value.sx()).putDouble(value.sy()).putDouble(value.sz());
-            buffer.put((byte) (value.force() ? 1 : 0));
-            buffer.putInt(value.color());
-            buffer.putFloat(value.sizeX()).putFloat(value.sizeY()).putFloat(value.sizeZ());
-            buffer.putInt(value.lifetime());
-            buffer.putLong(value.seed());
-            buffer.flip();
-            return buffer;
-        }
-
-        @Override
-        public @NotNull SpawnPayload deserialize(@NotNull JsonElement element) {
-            return EMPTY;
-        }
-
-        @Override
-        public @NotNull JsonElement serialize(@NotNull SpawnPayload value) {
-            return new JsonObject();
-        }
-
-    }
-
-    private static final class EmitterPayloadData extends DataBase<EmitterPayload> {
-
-        private static final EmitterPayload EMPTY = new EmitterPayload(
-                new UUID(0L, 0L),
-                Location.of(NexoMinecraft.MOD_ID, "empty"),
-                new Vector3d(),
-                -1,
-                false
-        );
-
-        private final ThreadLocal<EmitterPayload> outgoing = new ThreadLocal<>();
-
-        void setOutgoing(@NotNull EmitterPayload payload) {
-            outgoing.set(payload);
-        }
-
-        void clearOutgoing() {
-            outgoing.remove();
-        }
-
-        @Override
-        public @NotNull EmitterPayload initial() {
-            EmitterPayload pending = outgoing.get();
-            return pending != null ? pending : EMPTY;
-        }
-
-        @Override
-        public @NotNull EmitterPayload read(@NotNull ByteBuffer buffer) {
-            UUID id = new UUID(buffer.getLong(), buffer.getLong());
-            Location emitter = readLocation(buffer);
-            Vector3d pos = new Vector3d(buffer.getDouble(), buffer.getDouble(), buffer.getDouble());
-            int entityId = buffer.getInt();
-            boolean force = buffer.get() != 0;
-            return new EmitterPayload(id, emitter, pos, entityId, force);
-        }
-
-        @Override
-        public @NotNull ByteBuffer write(@NotNull EmitterPayload value) {
-            byte[] locBytes = value.emitter().toString().getBytes(StandardCharsets.UTF_8);
-            ByteBuffer buffer = ByteBuffer.allocate(16 + 4 + locBytes.length + 24 + 4 + 1);
-            buffer.putLong(value.id().getMostSignificantBits()).putLong(value.id().getLeastSignificantBits());
-            buffer.putInt(locBytes.length).put(locBytes);
-            buffer.putDouble(value.pos().x).putDouble(value.pos().y).putDouble(value.pos().z);
-            buffer.putInt(value.attachedEntityId());
-            buffer.put((byte) (value.force() ? 1 : 0));
-            buffer.flip();
-            return buffer;
-        }
-
-        @Override
-        public @NotNull EmitterPayload deserialize(@NotNull JsonElement element) {
-            return EMPTY;
-        }
-
-        @Override
-        public @NotNull JsonElement serialize(@NotNull EmitterPayload value) {
-            return new JsonObject();
-        }
-
-    }
-
-    private static final class StopEmitterPayloadData extends DataBase<UUID> {
-
-        private static final UUID EMPTY = new UUID(0L, 0L);
-
-        private final ThreadLocal<UUID> outgoing = new ThreadLocal<>();
-
-        void setOutgoing(@NotNull UUID id) {
-            outgoing.set(id);
-        }
-
-        void clearOutgoing() {
-            outgoing.remove();
-        }
-
-        @Override
-        public @NotNull UUID initial() {
-            UUID pending = outgoing.get();
-            return pending != null ? pending : EMPTY;
-        }
-
-        @Override
-        public @NotNull UUID read(@NotNull ByteBuffer buffer) {
-            return new UUID(buffer.getLong(), buffer.getLong());
-        }
-
-        @Override
-        public @NotNull ByteBuffer write(@NotNull UUID value) {
-            ByteBuffer buffer = ByteBuffer.allocate(16);
-            buffer.putLong(value.getMostSignificantBits()).putLong(value.getLeastSignificantBits());
-            buffer.flip();
-            return buffer;
-        }
-
-        @Override
-        public @NotNull UUID deserialize(@NotNull JsonElement element) {
-            return EMPTY;
-        }
-
-        @Override
-        public @NotNull JsonElement serialize(@NotNull UUID value) {
-            return new JsonObject();
-        }
-
-    }
-
-    private static @NotNull Location readLocation(@NotNull ByteBuffer buffer) {
-        int len = buffer.getInt();
-        byte[] bytes = new byte[len];
-        buffer.get(bytes);
-        return Location.parse(new String(bytes, StandardCharsets.UTF_8));
     }
 
 }

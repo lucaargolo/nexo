@@ -39,7 +39,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-public abstract class MinecraftCommandHandler<S> {
+public abstract class MinecraftCommandHandler {
 
     private final @NotNull NexoMinecraft nexo;
 
@@ -65,11 +65,13 @@ public abstract class MinecraftCommandHandler<S> {
         }
     }
 
-    public final void registerServer(@NotNull CommandDispatcher<S> dispatcher) {
+    public final void registerServer(@NotNull CommandDispatcher<CommandSourceStack> dispatcher) {
         register(dispatcher, Side.SERVER);
     }
 
-    public abstract void registerClient(@NotNull CommandDispatcher<S> dispatcher);
+    public <S> void registerClient(@NotNull CommandDispatcher<S> dispatcher) {
+        register(dispatcher, Side.CLIENT);
+    }
 
     public final int executeServer(@NotNull CommandUnit unit, @NotNull String input) {
         MinecraftServer server = this.nexo.getServer();
@@ -87,7 +89,7 @@ public abstract class MinecraftCommandHandler<S> {
 
     public abstract int executeClient(@NotNull CommandUnit unit, @NotNull String input);
 
-    protected void register(@NotNull CommandDispatcher<S> dispatcher, @NotNull Side side) {
+    protected <S> void register(@NotNull CommandDispatcher<S> dispatcher, @NotNull Side side) {
         for (CommandNode<S> node : dispatcher.getRoot().getChildren()) {
             String name = node.getName();
             if (this.roots.contains(name)) {
@@ -148,7 +150,7 @@ public abstract class MinecraftCommandHandler<S> {
         }
     }
 
-    private @NotNull ArgumentBuilder<S, ?> compile(@NotNull CommandBase command, @NotNull CommandBase.Node node) {
+    private <S> @NotNull ArgumentBuilder<S, ?> compile(@NotNull CommandBase command, @NotNull CommandBase.Node node) {
         ArgumentBuilder<S, ?> builder;
         if (node.isLiteral()) {
             builder = LiteralArgumentBuilder.literal(Objects.requireNonNull(node.literal()));

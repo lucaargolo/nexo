@@ -1,6 +1,6 @@
 package dev.lucaargolo.nexo.render;
 
-import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.render.atlas.MinecraftAtlasHandler;
 import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.minecraft.resources.ResourceLocation;
@@ -21,7 +21,7 @@ public final class FabricMinecraftAtlasReloadListener implements IdentifiableRes
 
     @Override
     public @NotNull ResourceLocation getFabricId() {
-        return ResourceLocation.fromNamespaceAndPath(NexoMinecraft.MOD_ID, "atlas_reload");
+        return ResourceLocation.fromNamespaceAndPath(Nexo.MOD_ID, "atlas_reload");
     }
 
     @Override

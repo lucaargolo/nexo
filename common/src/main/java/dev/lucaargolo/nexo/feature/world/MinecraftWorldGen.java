@@ -2,6 +2,7 @@ package dev.lucaargolo.nexo.feature.world;
 
 import dev.lucaargolo.nexo.MinecraftRegistryHandler;
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.feature.world.biome.NexoBiomeSource;
 import dev.lucaargolo.nexo.feature.world.decoration.NexoDecorationFeature;
 import dev.lucaargolo.nexo.feature.world.decoration.NexoWorldFilter;
@@ -26,7 +27,7 @@ public final class MinecraftWorldGen {
     public static void init(@NotNull NexoMinecraft nexo) {
         instance = nexo;
         MinecraftRegistryHandler handler = nexo.getRegistryHandler();
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(NexoMinecraft.MOD_ID, "worldgen");
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Nexo.MOD_ID, "worldgen");
         handler.registerBuiltinFeature(BuiltInRegistries.BIOME_SOURCE, id, () -> NexoBiomeSource.CODEC);
         handler.registerBuiltinFeature(BuiltInRegistries.CHUNK_GENERATOR, id, () -> NexoChunkGenerator.CODEC);
         handler.registerBuiltinFeature(BuiltInRegistries.FEATURE, id, () -> NexoDecorationFeature.INSTANCE);

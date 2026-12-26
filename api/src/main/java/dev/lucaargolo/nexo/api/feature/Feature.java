@@ -13,7 +13,8 @@ import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.loot.LootBase;
-import dev.lucaargolo.nexo.api.feature.packet.Packet;
+import dev.lucaargolo.nexo.api.feature.packet.PacketBase;
+import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.feature.particle.EmitterBase;
 import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
@@ -29,6 +30,7 @@ import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemCategoryUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.loot.LootUnit;
+import dev.lucaargolo.nexo.api.unit.packet.PacketUnit;
 import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
@@ -184,7 +186,7 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
         private static final @NotNull List<@NotNull Type<?, ?>> ALL = new ArrayList<>();
 
         public static final @NotNull Type<?, ?> DATA = new Type<>("data", DataBase.class);
-        public static final @NotNull Type<?, ?> PACKET = new Type<>("packet", Packet.class);
+        public static final @NotNull Type<PacketBase<?, ?>, PacketUnit<?, ?>> PACKET = new Type<>("packet", Nexo.type(PacketBase.class), Nexo.type(PacketUnit.class));
         public static final @NotNull Type<CommandBase, CommandUnit> COMMAND = new Type<>("command", CommandBase.class, CommandUnit.class);
         public static final @NotNull Type<BlockBase, BlockUnit> BLOCK = new Type<>("block", BlockBase.class, Nexo.type(BlockUnit.class));
         public static final @NotNull Type<FluidBase, FluidUnit> FLUID = new Type<>("fluid", FluidBase.class, Nexo.type(FluidUnit.class));
@@ -265,8 +267,8 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
             return clazz.cast(DATA);
         }
 
-        public static @NotNull Feature.Type<Packet<?, ?>, Unit<Packet<?, ?>>> packet() {
-            Class<Type<Packet<?, ?>, Unit<Packet<?, ?>>>> clazz = Nexo.type(Type.class);
+        public static <D, R extends PacketReceiver> @NotNull Feature.Type<PacketBase<D, R>, PacketUnit<D, R>> packet() {
+            Class<Feature.Type<PacketBase<D, R>, PacketUnit<D, R>>> clazz = Nexo.type(Type.class);
             return clazz.cast(PACKET);
         }
 

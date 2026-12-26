@@ -73,7 +73,7 @@ public class NeoForgeNexoModDiscoveryHandler extends NexoModDiscoveryHandler {
             List<Object> sortedList = new ArrayList<>(Utils.<List<Object>>getField(ModList.class, "sortedList", modList));
             Utils.setField(ModList.class, "sortedList", modList, sortedList);
 
-            IModFileInfo owningFile = modList.getModContainerById(NexoMinecraft.MOD_ID).orElseThrow().getModInfo().getOwningFile();
+            IModFileInfo owningFile = modList.getModContainerById(Nexo.MOD_ID).orElseThrow().getModInfo().getOwningFile();
             for (Nexo.Mod mod : this.mods.values()) {
                 NeoForgeNexoModContainer container = new NeoForgeNexoModContainer(mod, owningFile);
                 modsList.add(container);

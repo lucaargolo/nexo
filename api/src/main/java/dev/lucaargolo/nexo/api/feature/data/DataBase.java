@@ -11,7 +11,9 @@ import org.jetbrains.annotations.NotNull;
 import java.nio.ByteBuffer;
 import java.util.Collection;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
+import java.util.function.Function;
 import java.util.function.IntFunction;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
@@ -69,6 +71,61 @@ public abstract class DataBase<T> extends Feature<DataBase<?>, Unit<DataBase<?>>
         throw new UnsupportedOperationException("Can't cast value for non-constrained data");
     }
 
+    public <R> @NotNull DataBase<R> map(
+            @NotNull Function<@NotNull T, @NotNull R> decode,
+            @NotNull Function<@NotNull R, @NotNull T> encode
+    ) {
+        Objects.requireNonNull(decode, "decode");
+        return map(() -> decode.apply(this.initial()), decode, encode);
+    }
+
+    public <R> @NotNull DataBase<R> map(
+            @NotNull Supplier<@NotNull R> initial,
+            @NotNull Function<@NotNull T, @NotNull R> decode,
+            @NotNull Function<@NotNull R, @NotNull T> encode
+    ) {
+        Objects.requireNonNull(initial, "initial");
+        Objects.requireNonNull(decode, "decode");
+        Objects.requireNonNull(encode, "encode");
+        DataBase<T> delegate = this;
+        return new DataBase<>() {
+            @Override
+            public @NotNull R initial() {
+                return initial.get();
+            }
+
+            @Override
+            public @NotNull ByteBuffer write(@NotNull R value) {
+                return delegate.write(encode.apply(value));
+            }
+
+            @Override
+            public @NotNull R read(@NotNull ByteBuffer buffer) {
+                return decode.apply(delegate.read(buffer));
+            }
+
+            @Override
+            public @NotNull JsonElement serialize(@NotNull R value) {
+                return delegate.serialize(encode.apply(value));
+            }
+
+            @Override
+            public @NotNull R deserialize(@NotNull JsonElement element) {
+                return decode.apply(delegate.deserialize(element));
+            }
+
+            @Override
+            public boolean persistent() {
+                return delegate.persistent();
+            }
+
+            @Override
+            public boolean synced() {
+                return delegate.synced();
+            }
+        };
+    }
+
     public abstract static class Constrained<T extends Comparable<T>> extends DataBase<T> {
 
         public Constrained() {
@@ -115,6 +172,10 @@ public abstract class DataBase<T> extends Feature<DataBase<?>, Unit<DataBase<?>>
 
     public static <D> @NotNull SetData<@NotNull D> set(@NotNull DataBase<@NotNull D> data) {
         return new SetData<>(data);
+    }
+
+    public static <K, V> @NotNull MapData<@NotNull K, @NotNull V> map(@NotNull DataBase<@NotNull K> keyData, @NotNull DataBase<@NotNull V> valueData) {
+        return new MapData<>(keyData, valueData);
     }
 
     public static <D> @NotNull ArrayData<@NotNull D> array(@NotNull DataBase<@NotNull D> data, @NotNull IntFunction<@NotNull D @NotNull []> factory) {

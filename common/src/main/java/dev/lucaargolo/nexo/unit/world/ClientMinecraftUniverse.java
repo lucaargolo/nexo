@@ -12,6 +12,7 @@ import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
+import dev.lucaargolo.nexo.builtin.network.UniverseSyncPayload;
 import dev.lucaargolo.nexo.unit.MinecraftDataModifiers;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
@@ -19,6 +20,7 @@ import net.minecraft.client.player.AbstractClientPlayer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -164,11 +166,13 @@ public final class ClientMinecraftUniverse implements Universe {
         return this;
     }
 
-    public void applySync(@NotNull Location location, @Nullable Object value) {
-        if (value == null) {
-            this.values.remove(location);
+    public void handleSync(@NotNull UniverseSyncPayload payload) {
+        DataBase<?> dataBase = this.nexo.getFeature(Feature.Type.data(), payload.location());
+        Object decoded = dataBase != null && payload.encoded() != null ? dataBase.read(ByteBuffer.wrap(payload.encoded())) : null;
+        if (decoded == null) {
+            this.values.remove(payload.location());
         } else {
-            this.values.put(location, value);
+            this.values.put(payload.location(), decoded);
         }
     }
 

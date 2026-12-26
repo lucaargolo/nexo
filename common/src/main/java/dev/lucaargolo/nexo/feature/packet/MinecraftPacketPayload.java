@@ -1,7 +1,8 @@
 package dev.lucaargolo.nexo.feature.packet;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.feature.packet.Packet;
+import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.feature.packet.PacketBase;
 import dev.lucaargolo.nexo.api.util.Location;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -11,18 +12,18 @@ import org.jetbrains.annotations.NotNull;
 
 import java.nio.ByteBuffer;
 
-public record MinecraftPacketPayload(@NotNull Packet<?, ?> packet, byte @NotNull [] data) implements CustomPacketPayload {
+public record MinecraftPacketPayload(@NotNull PacketBase<?, ?> packet, byte @NotNull [] data) implements CustomPacketPayload {
 
     private static final int MAX_DATA_SIZE = 1 << 20;
 
-    public static final Type<MinecraftPacketPayload> TYPE = new Type<>(NexoMinecraft.rl(Location.of(NexoMinecraft.MOD_ID, "packet")));
+    public static final Type<MinecraftPacketPayload> TYPE = new Type<>(NexoMinecraft.rl(Location.of(Nexo.MOD_ID, "packet")));
     public static final StreamCodec<RegistryFriendlyByteBuf, MinecraftPacketPayload> CODEC = CustomPacketPayload.codec(
             MinecraftPacketPayload::encode,
             MinecraftPacketPayload::decode
     );
 
-    public MinecraftPacketPayload(@NotNull Packet<?, ?> packet) {
-        this(packet, encode(packet));
+    public static <D> @NotNull MinecraftPacketPayload of(@NotNull PacketBase<D, ?> packet, @NotNull D value) {
+        return new MinecraftPacketPayload(packet, encode(packet, value));
     }
 
     @Override
@@ -42,7 +43,7 @@ public record MinecraftPacketPayload(@NotNull Packet<?, ?> packet, byte @NotNull
     private static @NotNull MinecraftPacketPayload decode(@NotNull RegistryFriendlyByteBuf buffer) {
         ResourceLocation id = buffer.readResourceLocation();
         Location location = NexoMinecraft.id(id);
-        Packet<?, ?> packet = buffer.registryAccess().registryOrThrow(MinecraftPacket.REGISTRY).get(id);
+        PacketBase<?, ?> packet = buffer.registryAccess().registryOrThrow(MinecraftPacket.REGISTRY).get(id);
         if (packet == null) {
             throw new IllegalArgumentException("Received unregistered packet: " + location);
         }
@@ -55,8 +56,8 @@ public record MinecraftPacketPayload(@NotNull Packet<?, ?> packet, byte @NotNull
         return new MinecraftPacketPayload(packet, data);
     }
 
-    private static byte @NotNull [] encode(@NotNull Packet<?, ?> packet) {
-        ByteBuffer encoded = packet.encode();
+    private static <D> byte @NotNull [] encode(@NotNull PacketBase<D, ?> packet, @NotNull D value) {
+        ByteBuffer encoded = packet.encode(value);
         byte[] data = new byte[encoded.remaining()];
         encoded.get(data);
         return data;

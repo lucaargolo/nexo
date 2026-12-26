@@ -178,12 +178,12 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
 
     @Override
     protected <T> Registry<T> createRegistry(ResourceKey<Registry<T>> registryKey) {
-        DeferredRegister<T> deferredRegistry = DeferredRegister.create(registryKey, NexoMinecraft.MOD_ID);
+        DeferredRegister<T> deferredRegistry = DeferredRegister.create(registryKey, Nexo.MOD_ID);
         Registry<T> registry = deferredRegistry.makeRegistry(builder -> {
         });
         NeoForgeNexoMinecraft nexo = (NeoForgeNexoMinecraft) this.nexo();
         deferredRegistry.register(nexo.modBus());
-        deferredRegistries.computeIfAbsent(registry, key -> new HashMap<>()).put(NexoMinecraft.MOD_ID, deferredRegistry);
+        deferredRegistries.computeIfAbsent(registry, key -> new HashMap<>()).put(Nexo.MOD_ID, deferredRegistry);
         return registry;
     }
 

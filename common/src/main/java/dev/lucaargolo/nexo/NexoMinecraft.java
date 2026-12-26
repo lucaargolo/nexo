@@ -11,13 +11,12 @@ import dev.lucaargolo.nexo.api.feature.VaultProvider;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.command.CommandBase;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
-import dev.lucaargolo.nexo.api.feature.data.TextData;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.loot.LootBase;
-import dev.lucaargolo.nexo.api.feature.packet.Packet;
+import dev.lucaargolo.nexo.api.feature.packet.PacketBase;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.feature.particle.EmitterBase;
 import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
@@ -32,10 +31,12 @@ import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 
+import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemCategoryUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.loot.LootUnit;
+import dev.lucaargolo.nexo.api.unit.packet.PacketUnit;
 import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
@@ -46,6 +47,7 @@ import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.audio.MinecraftAudioHandler;
+import dev.lucaargolo.nexo.builtin.NexoBuiltinHandler;
 import dev.lucaargolo.nexo.particle.MinecraftParticleHandler;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
@@ -59,7 +61,6 @@ import dev.lucaargolo.nexo.language.MinecraftLanguageHandler;
 import dev.lucaargolo.nexo.mixed.UnitCacheMixed;
 import dev.lucaargolo.nexo.render.MinecraftRenderingHandler;
 import dev.lucaargolo.nexo.resource.MinecraftResourceType;
-import dev.lucaargolo.nexo.unit.MinecraftDataModifiers;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import dev.lucaargolo.nexo.unit.block.MinecraftBlockUnit;
 import dev.lucaargolo.nexo.unit.command.MinecraftCommandUnit;
@@ -68,6 +69,7 @@ import dev.lucaargolo.nexo.unit.fluid.MinecraftFluidUnit;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemCategoryUnit;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
 import dev.lucaargolo.nexo.unit.loot.MinecraftLootUnit;
+import dev.lucaargolo.nexo.unit.packet.MinecraftPacketUnit;
 import dev.lucaargolo.nexo.unit.particle.MinecraftEmitterUnit;
 import dev.lucaargolo.nexo.unit.particle.MinecraftParticleUnit;
 import dev.lucaargolo.nexo.unit.recipe.MinecraftRecipeUnit;
@@ -76,7 +78,6 @@ import dev.lucaargolo.nexo.unit.test.MinecraftTestUnit;
 import dev.lucaargolo.nexo.unit.world.ClientMinecraftUniverse;
 import dev.lucaargolo.nexo.unit.world.MinecraftUniverse;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
-import dev.lucaargolo.nexo.unit.world.UniverseSyncPacket;
 import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
@@ -126,7 +127,7 @@ import java.util.function.Predicate;
 
 public abstract class NexoMinecraft implements Nexo {
 
-    public static final String MOD_ID = "nexo";
+    public static final String MOD_ID = "nexo_minecraft";
     public static final Logger LOGGER = LoggerFactory.getLogger("Nexo");
 
     private static final int MAX_DATA_SIZE = 1 << 20;
@@ -136,29 +137,30 @@ public abstract class NexoMinecraft implements Nexo {
 
     protected final NexoModDiscoveryHandler discoveryHandler;
     protected final MinecraftRegistryHandler registryHandler;
-    protected final MinecraftCommandHandler<?> commandHandler;
+    protected final MinecraftCommandHandler commandHandler;
     @SideExclusive(Side.CLIENT)
     protected @Nullable MinecraftRenderingHandler renderingHandler;
     protected final MinecraftLanguageHandler languageHandler;
     protected final MinecraftAudioHandler audioHandler;
     protected final MinecraftParticleHandler particleHandler;
+    protected final NexoBuiltinHandler builtinHandler;
     protected final MinecraftTagHandler tagHandler;
     protected final MinecraftTestHandler testHandler;
-    protected @Nullable UniverseSyncPacket universeSyncPacket;
     @SideExclusive(Side.CLIENT)
     private @Nullable ClientMinecraftUniverse clientUniverse;
 
     private final Map<Class<?>, Map<Event.Priority, CopyOnWriteArrayList<Predicate<?>>>> listeners = new ConcurrentHashMap<>();
 
     public NexoMinecraft() {
+        this.builtinHandler = new NexoBuiltinHandler(this);
         this.discoveryHandler = Utils.loadPlatformClass(this, NexoModDiscoveryHandler.class, this);
+        this.testHandler = Utils.loadPlatformClass(this, MinecraftTestHandler.class, this);
         this.registryHandler = Utils.loadPlatformClass(this, MinecraftRegistryHandler.class, this);
         this.commandHandler = Utils.loadPlatformClass(this, MinecraftCommandHandler.class, this);
-        this.languageHandler = new MinecraftLanguageHandler(this);
         this.audioHandler = Utils.loadSidedClass(this, MinecraftAudioHandler.class, this);
         this.particleHandler = Utils.loadSidedClass(this, MinecraftParticleHandler.class, this);
         this.tagHandler = new MinecraftTagHandler(this);
-        this.testHandler = Utils.loadPlatformClass(this, MinecraftTestHandler.class, this);
+        this.languageHandler = new MinecraftLanguageHandler(this);
     }
 
     protected final void init() {
@@ -172,12 +174,9 @@ public abstract class NexoMinecraft implements Nexo {
         this.registryHandler.init();
         this.registryHandler.run(() -> {
             try {
-                this.registerFeature(TextData.TEXT, Location.of(MOD_ID, "text"));
-                this.registerFeature(MinecraftDataModifiers.DATA, MinecraftDataModifiers.LOCATION);
+                this.builtinHandler.init();
                 this.audioHandler.init();
                 this.particleHandler.init();
-                UniverseSyncPacket.PayloadData universeSyncData = this.registerFeature(new UniverseSyncPacket.PayloadData(), Location.of(MOD_ID, "universe_sync_data"));
-                this.universeSyncPacket = this.registerFeature(new UniverseSyncPacket(this, universeSyncData), Location.of(MOD_ID, "universe_sync"));
                 MinecraftRecipe.init(this);
                 MinecraftLoot.init(this);
                 MinecraftWorldGen.init(this);
@@ -224,6 +223,10 @@ public abstract class NexoMinecraft implements Nexo {
         return particleHandler;
     }
 
+    public NexoBuiltinHandler getBuiltinHandler() {
+        return builtinHandler;
+    }
+
     public @NotNull MinecraftUniverse serverToUniverse(@NotNull MinecraftServer server) {
         return new MinecraftUniverse(this, server);
     }
@@ -235,19 +238,6 @@ public abstract class NexoMinecraft implements Nexo {
             this.clientUniverse = new ClientMinecraftUniverse(this, connection);
         }
         return this.clientUniverse;
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public void applyClientUniverseSync(@NotNull Location location, @Nullable Object value) {
-        if (Minecraft.getInstance().getConnection() != null) {
-            this.clientToUniverse().applySync(location, value);
-        }
-    }
-
-    public void syncUniverseData(@NotNull PacketReceiver receiver, @NotNull DataBase<?> data, @Nullable Object value) {
-        if (this.universeSyncPacket != null) {
-            this.universeSyncPacket.send(receiver, data, value);
-        }
     }
 
     public MinecraftTagHandler getTagHandler() {
@@ -290,7 +280,7 @@ public abstract class NexoMinecraft implements Nexo {
     @Override
     public byte @Nullable [] loadResource(@NotNull Location location) {
         // 1. Try resources bundled with the Nexo API
-        if (MOD_ID.equals(location.namespace())) {
+        if (Nexo.MOD_ID.equals(location.namespace())) {
             try (InputStream is = Nexo.class.getResourceAsStream("/" + location.path())) {
                 if (is != null) {
                     return is.readAllBytes();
@@ -378,6 +368,7 @@ public abstract class NexoMinecraft implements Nexo {
         return unit instanceof MinecraftUnit<?>
                 || unit instanceof MinecraftLootUnit
                 || unit instanceof MinecraftEmitterUnit
+                || unit instanceof MinecraftPacketUnit<?, ?>
                 || unit instanceof MinecraftParticleUnit
                 || unit instanceof MinecraftRecipeUnit
                 || unit instanceof MinecraftTestUnit;
@@ -439,19 +430,16 @@ public abstract class NexoMinecraft implements Nexo {
         throw new IllegalStateException(String.format("Cannot register %s", feature.getClass()));
     }
 
-    @Override
-    public final void sendPacket(@NotNull PacketReceiver receiver, @NotNull Packet<?, ?> packet) {
-        Packet<?, ?> registered = getFeature(Feature.Type.packet(), packet.location());
-        if (registered == null) {
-            throw new IllegalArgumentException("Cannot send unregistered packet: " + packet.location());
-        }
-        sendMinecraftPacket(receiver, new MinecraftPacketPayload(packet));
-    }
-
-    protected abstract void sendMinecraftPacket(@NotNull PacketReceiver receiver, @NotNull MinecraftPacketPayload payload);
+    public abstract void sendMinecraftPacket(@NotNull PacketReceiver receiver, @NotNull MinecraftPacketPayload payload);
 
     public final void handleMinecraftPacket(@NotNull MinecraftPacketPayload payload, @NotNull PacketReceiver receiver) {
-        payload.packet().dispatch(receiver, ByteBuffer.wrap(payload.data()));
+        this.dispatchPacket(payload.packet(), payload.data(), receiver);
+    }
+
+    private <D, R extends PacketReceiver> void dispatchPacket(@NotNull PacketBase<D, R> packet, byte @NotNull [] data, @NotNull PacketReceiver receiver) {
+        D value = packet.decode(ByteBuffer.wrap(data));
+        PacketUnit<D, R> unit = this.unit(packet, value);
+        packet.dispatch(unit, receiver);
     }
 
     @Override
@@ -535,6 +523,13 @@ public abstract class NexoMinecraft implements Nexo {
         ItemStack stack = MinecraftFeature.ITEM.convert(item).getDefaultInstance();
         stack.setCount(amount);
         return stackToUnit(stack);
+    }
+
+    @Override
+    public @NotNull <D, R extends PacketReceiver> PacketUnit<D, R> unit(@NotNull PacketBase<D, R> packet, @NotNull D value) {
+        Objects.requireNonNull(packet, "packet");
+        Objects.requireNonNull(value, "value");
+        return new MinecraftPacketUnit<>(this, packet, packet.role(), value);
     }
 
     @Override

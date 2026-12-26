@@ -2,14 +2,63 @@ package dev.lucaargolo.nexo.api.feature.data;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
+import com.google.gson.JsonPrimitive;
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.render.Text;
 import org.jetbrains.annotations.NotNull;
 
 import java.lang.reflect.Array;
 import java.nio.ByteBuffer;
+import java.util.Base64;
 import java.util.function.IntFunction;
 
 public final class ArrayData<D> extends DataBase<@NotNull D @NotNull []> {
+
+    public static final @NotNull ArrayData<Boolean> BOOLEAN = new ArrayData<>(BooleanData.BOOLEAN, Boolean[]::new);
+    public static final @NotNull DataBase<byte @NotNull []> BYTES = new DataBase<>() {
+        @Override
+        public byte @NotNull [] initial() {
+            return new byte[0];
+        }
+
+        @Override
+        public @NotNull ByteBuffer write(byte @NotNull [] value) {
+            ByteBuffer buffer = ByteBuffer.allocate(Integer.BYTES + value.length);
+            buffer.putInt(value.length);
+            buffer.put(value);
+            buffer.flip();
+            return buffer;
+        }
+
+        @Override
+        public byte @NotNull [] read(@NotNull ByteBuffer buffer) {
+            int length = buffer.getInt();
+            if (length < 0 || length > buffer.remaining()) {
+                throw new IllegalArgumentException("Invalid byte array length: " + length);
+            }
+            byte[] bytes = new byte[length];
+            buffer.get(bytes);
+            return bytes;
+        }
+
+        @Override
+        public @NotNull JsonElement serialize(byte @NotNull [] value) {
+            return new JsonPrimitive(Base64.getEncoder().encodeToString(value));
+        }
+
+        @Override
+        public byte @NotNull [] deserialize(@NotNull JsonElement element) {
+            return Base64.getDecoder().decode(element.getAsString());
+        }
+    };
+    public static final @NotNull ArrayData<Short> SHORT = new ArrayData<>(ShortData.SHORT, Short[]::new);
+    public static final @NotNull ArrayData<Integer> INT = new ArrayData<>(IntegerData.INT, Integer[]::new);
+    public static final @NotNull ArrayData<Long> LONG = new ArrayData<>(LongData.LONG, Long[]::new);
+    public static final @NotNull ArrayData<Float> FLOAT = new ArrayData<>(FloatData.FLOAT, Float[]::new);
+    public static final @NotNull ArrayData<Double> DOUBLE = new ArrayData<>(DoubleData.DOUBLE, Double[]::new);
+    public static final @NotNull ArrayData<Character> CHAR = new ArrayData<>(CharacterData.CHAR, Character[]::new);
+    public static final @NotNull ArrayData<String> STRING = new ArrayData<>(StringData.STRING, String[]::new);
+    public static final @NotNull ArrayData<Text> TEXT = new ArrayData<>(TextData.TEXT, Text[]::new);
 
     private final @NotNull DataBase<@NotNull D> data;
     private final @NotNull IntFunction<@NotNull D @NotNull []> factory;

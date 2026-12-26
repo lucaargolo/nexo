@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo;
 
 import com.mojang.authlib.GameProfile;
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.event.PlayerBlockInteractEvent;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
@@ -42,7 +43,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
 
-@Mod(NexoMinecraft.MOD_ID)
+@Mod(Nexo.MOD_ID)
 public class NeoForgeNexoMinecraft extends NexoMinecraft {
 
     private final IEventBus modBus;
@@ -133,7 +134,7 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
     }
 
     @Override
-    protected void sendMinecraftPacket(@NotNull PacketReceiver receiver, @NotNull MinecraftPacketPayload payload) {
+    public void sendMinecraftPacket(@NotNull PacketReceiver receiver, @NotNull MinecraftPacketPayload payload) {
         if (receiver == PacketReceiver.server()) {
             PacketDistributor.sendToServer(payload);
         } else if (receiver instanceof MinecraftEntityUnit<?> unit) {

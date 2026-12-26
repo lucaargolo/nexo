@@ -8,6 +8,8 @@ import java.nio.ByteBuffer;
 
 public final class ByteData extends DataBase<Byte> {
 
+    public static final @NotNull ByteData BYTE = new ByteData((byte) 0);
+
     private final @NotNull Byte initial;
 
     public ByteData(@NotNull Byte initial) {

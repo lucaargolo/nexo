@@ -74,8 +74,8 @@ import java.util.function.Supplier;
 @SuppressWarnings("UnstableApiUsage")
 public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
 
-    public static final EntityApiLookup<Storage<ItemVariant>, Void> ENTITY_ITEM_STORAGE = EntityApiLookup.get(ResourceLocation.fromNamespaceAndPath(NexoMinecraft.MOD_ID, "entity_item_storage"), Storage.asClass(), Void.class);
-    public static final EntityApiLookup<Storage<FluidVariant>, Void> ENTITY_FLUID_STORAGE = EntityApiLookup.get(ResourceLocation.fromNamespaceAndPath(NexoMinecraft.MOD_ID, "entity_fluid_storage"), Storage.asClass(), Void.class);
+    public static final EntityApiLookup<Storage<ItemVariant>, Void> ENTITY_ITEM_STORAGE = EntityApiLookup.get(ResourceLocation.fromNamespaceAndPath(Nexo.MOD_ID, "entity_item_storage"), Storage.asClass(), Void.class);
+    public static final EntityApiLookup<Storage<FluidVariant>, Void> ENTITY_FLUID_STORAGE = EntityApiLookup.get(ResourceLocation.fromNamespaceAndPath(Nexo.MOD_ID, "entity_fluid_storage"), Storage.asClass(), Void.class);
 
     private final Map<DataBase<?>, AttachmentType<?>> dataAttachmentMap = new LinkedHashMap<>();
     private final Map<AttachmentType<?>, DataBase<?>> attachmentDataMap = new IdentityHashMap<>();

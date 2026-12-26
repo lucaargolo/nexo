@@ -11,7 +11,7 @@ import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.loot.LootBase;
-import dev.lucaargolo.nexo.api.feature.packet.Packet;
+import dev.lucaargolo.nexo.api.feature.packet.PacketBase;
 import dev.lucaargolo.nexo.api.feature.particle.EmitterBase;
 import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
@@ -89,14 +89,14 @@ public final class MinecraftFeature {
             Map.of(DataComponentType.class, CraftStrategy.direct(Nexo.type(DataComponentType.class), MinecraftData::craft))
     );
 
-    public static final Type<Packet<?, ?>, Packet<?, ?>> PACKET = MinecraftFeature.custom(
-            Nexo.type(Packet.class),
-            Feature.Type.packet(),
+    public static final Type<PacketBase<?, ?>, PacketBase<?, ?>> PACKET = MinecraftFeature.custom(
+            Nexo.type(PacketBase.class),
+            Feature.Type.PACKET,
             MinecraftPacket.REGISTRY,
             Identity::new,
             MinecraftPacket::register,
             MinecraftPacket::index,
-            Map.of(Packet.class, CraftStrategy.direct(Nexo.type(Packet.class), MinecraftPacket::craft))
+            Map.of(PacketBase.class, CraftStrategy.direct(Nexo.type(PacketBase.class), MinecraftPacket::craft))
     );
 
     public static final Type<CommandBase, CommandBase> COMMAND = MinecraftFeature.direct(
@@ -289,7 +289,7 @@ public final class MinecraftFeature {
     public static @NotNull Collection<@NotNull Type<?, ?>> values() {
         return List.of(
                 DATA, PACKET, COMMAND, BLOCK, FLUID, ITEM, ITEM_CATEGORY,
-                ENTITY, WORLD, BIOME, DECORATION, STRUCTURE, SCREEN, RECIPE, LOOT, SOUND, PARTICLE, TEST
+                ENTITY, WORLD, BIOME, DECORATION, STRUCTURE, SCREEN, RECIPE, LOOT, SOUND, PARTICLE, EMITTER, TEST
         );
     }
 
@@ -345,6 +345,9 @@ public final class MinecraftFeature {
         }
         if (PARTICLE.type.equals(type)) {
             return clazz.cast(PARTICLE);
+        }
+        if (EMITTER.type.equals(type)) {
+            return clazz.cast(EMITTER);
         }
         if (TEST.type.equals(type)) {
             return clazz.cast(TEST);

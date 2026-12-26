@@ -8,7 +8,7 @@ import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.loot.LootBase;
-import dev.lucaargolo.nexo.api.feature.packet.Packet;
+import dev.lucaargolo.nexo.api.feature.packet.PacketBase;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.feature.particle.EmitterBase;
 import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
@@ -23,6 +23,7 @@ import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.loot.LootUnit;
+import dev.lucaargolo.nexo.api.unit.packet.PacketUnit;
 import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
@@ -45,6 +46,8 @@ import java.util.function.Predicate;
 
 @ApiStatus.NonExtendable
 public interface Nexo {
+
+    @NotNull String MOD_ID = "nexo";
 
     @NotNull Platform getPlatform();
 
@@ -95,8 +98,6 @@ public interface Nexo {
 
     @NotNull <T extends Feature<T, U>, U extends Unit<T>, F extends T> F registerFeature(@NotNull F feature, @NotNull Location location);
 
-    void sendPacket(@NotNull PacketReceiver receiver, @NotNull Packet<?, ?> packet);
-
     @Nullable <T extends Resource<T>> T getResource(@NotNull Resource.Type<T> type, @NotNull Location location);
 
     @NotNull <T extends Resource<T>> T registerResource(@NotNull Resource.Type<T> type, @NotNull Location location);
@@ -120,6 +121,12 @@ public interface Nexo {
     @NotNull ItemUnit unit(@NotNull ItemBase item);
 
     @NotNull ItemUnit unit(@NotNull ItemBase item, int amount);
+
+    @NotNull <D, R extends PacketReceiver> PacketUnit<D, R> unit(@NotNull PacketBase<D, R> packet, @NotNull D value);
+
+    default @NotNull <D, R extends PacketReceiver> PacketUnit<D, R> unit(@NotNull PacketBase<D, R> packet) {
+        return unit(packet, packet.data().initial());
+    }
 
     @NotNull <D> ScreenUnit<D> unit(@NotNull ScreenBase<D> screen);
 

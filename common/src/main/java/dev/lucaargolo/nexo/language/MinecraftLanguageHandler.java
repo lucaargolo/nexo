@@ -94,7 +94,7 @@ public final class MinecraftLanguageHandler implements Language {
     }
 
     public void load(@NotNull Nexo.Mod mod) {
-        if (NexoMinecraft.MOD_ID.equals(mod.value())) {
+        if (Nexo.MOD_ID.equals(mod.value())) {
             return;
         }
         Map<String, String> loaded = new LinkedHashMap<>(entries());
@@ -136,7 +136,7 @@ public final class MinecraftLanguageHandler implements Language {
             @NotNull String locale,
             @NotNull Map<String, String> loaded
     ) {
-        if (NexoMinecraft.MOD_ID.equals(mod.value())) {
+        if (Nexo.MOD_ID.equals(mod.value())) {
             return;
         }
         for (String template : PATHS) {

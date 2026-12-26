@@ -11,6 +11,8 @@ import java.util.Optional;
 
 public final class BooleanData extends DataBase.Constrained<Boolean> {
 
+    public static final @NotNull BooleanData BOOLEAN = new BooleanData(false);
+
     private final @NotNull Boolean initial;
 
     public BooleanData(@NotNull Boolean initial) {

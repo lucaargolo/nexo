@@ -1,0 +1,167 @@
+package dev.lucaargolo.nexo.builtin;
+
+import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.audio.SoundChannel;
+import dev.lucaargolo.nexo.api.feature.data.ArrayData;
+import dev.lucaargolo.nexo.api.feature.data.BooleanData;
+import dev.lucaargolo.nexo.api.feature.data.ByteData;
+import dev.lucaargolo.nexo.api.feature.data.CharacterData;
+import dev.lucaargolo.nexo.api.feature.data.DataBase;
+import dev.lucaargolo.nexo.api.feature.data.DoubleData;
+import dev.lucaargolo.nexo.api.feature.data.EnumData;
+import dev.lucaargolo.nexo.api.feature.data.FloatData;
+import dev.lucaargolo.nexo.api.feature.data.IntegerData;
+import dev.lucaargolo.nexo.api.feature.data.LongData;
+import dev.lucaargolo.nexo.api.feature.data.ShortData;
+import dev.lucaargolo.nexo.api.feature.data.SimpleData;
+import dev.lucaargolo.nexo.api.feature.data.StringData;
+import dev.lucaargolo.nexo.api.feature.data.TextData;
+import dev.lucaargolo.nexo.api.feature.packet.PacketBase;
+import dev.lucaargolo.nexo.api.feature.packet.SimplePacket;
+import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
+import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.builtin.network.PlaySoundPayload;
+import dev.lucaargolo.nexo.builtin.network.SpawnEmitterPayload;
+import dev.lucaargolo.nexo.builtin.network.SpawnParticlePayload;
+import dev.lucaargolo.nexo.builtin.network.StopSoundPayload;
+import dev.lucaargolo.nexo.builtin.network.UniverseSyncPayload;
+import dev.lucaargolo.nexo.unit.MinecraftDataModifiers;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.UUID;
+
+public final class NexoBuiltinHandler {
+
+    private final @NotNull NexoMinecraft nexo;
+
+    private @Nullable PacketBase<UniverseSyncPayload, EntityUnit> universeSync;
+    private @Nullable PacketBase<PlaySoundPayload, EntityUnit> playSound;
+    private @Nullable PacketBase<StopSoundPayload, EntityUnit> stopSound;
+    private @Nullable PacketBase<SpawnParticlePayload, EntityUnit> spawnParticle;
+    private @Nullable PacketBase<SpawnEmitterPayload, EntityUnit> spawnEmitter;
+    private @Nullable PacketBase<UUID, EntityUnit> stopEmitter;
+
+    public NexoBuiltinHandler(@NotNull NexoMinecraft nexo) {
+        this.nexo = nexo;
+    }
+
+    public void init() {
+        this.nexo.registerFeature(BooleanData.BOOLEAN, Location.of(Nexo.MOD_ID, "boolean"));
+        this.nexo.registerFeature(ByteData.BYTE, Location.of(Nexo.MOD_ID, "byte"));
+        this.nexo.registerFeature(ShortData.SHORT, Location.of(Nexo.MOD_ID, "short"));
+        this.nexo.registerFeature(IntegerData.INT, Location.of(Nexo.MOD_ID, "int"));
+        this.nexo.registerFeature(LongData.LONG, Location.of(Nexo.MOD_ID, "long"));
+        this.nexo.registerFeature(FloatData.FLOAT, Location.of(Nexo.MOD_ID, "float"));
+        this.nexo.registerFeature(DoubleData.DOUBLE, Location.of(Nexo.MOD_ID, "double"));
+        this.nexo.registerFeature(CharacterData.CHAR, Location.of(Nexo.MOD_ID, "char"));
+        this.nexo.registerFeature(StringData.STRING, Location.of(Nexo.MOD_ID, "string"));
+        this.nexo.registerFeature(TextData.TEXT, Location.of(Nexo.MOD_ID, "text"));
+        this.nexo.registerFeature(ArrayData.BOOLEAN, Location.of(Nexo.MOD_ID, "boolean_array"));
+        this.nexo.registerFeature(ArrayData.BYTES, Location.of(Nexo.MOD_ID, "byte_array"));
+        this.nexo.registerFeature(ArrayData.SHORT, Location.of(Nexo.MOD_ID, "short_array"));
+        this.nexo.registerFeature(ArrayData.INT, Location.of(Nexo.MOD_ID, "int_array"));
+        this.nexo.registerFeature(ArrayData.LONG, Location.of(Nexo.MOD_ID, "long_array"));
+        this.nexo.registerFeature(ArrayData.FLOAT, Location.of(Nexo.MOD_ID, "float_array"));
+        this.nexo.registerFeature(ArrayData.DOUBLE, Location.of(Nexo.MOD_ID, "double_array"));
+        this.nexo.registerFeature(ArrayData.CHAR, Location.of(Nexo.MOD_ID, "char_array"));
+        this.nexo.registerFeature(ArrayData.STRING, Location.of(Nexo.MOD_ID, "string_array"));
+        this.nexo.registerFeature(ArrayData.TEXT, Location.of(Nexo.MOD_ID, "text_array"));
+        this.nexo.registerFeature(SimpleData.UUID, Location.of(Nexo.MOD_ID, "uuid"));
+        this.nexo.registerFeature(SimpleData.LOCATION, Location.of(Nexo.MOD_ID, "location"));
+        this.nexo.registerFeature(SimpleData.VECTOR2I, Location.of(Nexo.MOD_ID, "vector2i"));
+        this.nexo.registerFeature(SimpleData.VECTOR3I, Location.of(Nexo.MOD_ID, "vector3i"));
+        this.nexo.registerFeature(SimpleData.VECTOR4I, Location.of(Nexo.MOD_ID, "vector4i"));
+        this.nexo.registerFeature(SimpleData.VECTOR2F, Location.of(Nexo.MOD_ID, "vector2f"));
+        this.nexo.registerFeature(SimpleData.VECTOR3F, Location.of(Nexo.MOD_ID, "vector3f"));
+        this.nexo.registerFeature(SimpleData.VECTOR4F, Location.of(Nexo.MOD_ID, "vector4f"));
+        this.nexo.registerFeature(SimpleData.VECTOR2D, Location.of(Nexo.MOD_ID, "vector2d"));
+        this.nexo.registerFeature(SimpleData.VECTOR3D, Location.of(Nexo.MOD_ID, "vector3d"));
+        this.nexo.registerFeature(SimpleData.VECTOR4D, Location.of(Nexo.MOD_ID, "vector4d"));
+        this.nexo.registerFeature(SimpleData.QUATERNIONF, Location.of(Nexo.MOD_ID, "quaternionf"));
+        this.nexo.registerFeature(SimpleData.QUATERNIOND, Location.of(Nexo.MOD_ID, "quaterniond"));
+        this.nexo.registerFeature(SimpleData.MATRIX2F, Location.of(Nexo.MOD_ID, "matrix2f"));
+        this.nexo.registerFeature(SimpleData.MATRIX3F, Location.of(Nexo.MOD_ID, "matrix3f"));
+        this.nexo.registerFeature(SimpleData.MATRIX4F, Location.of(Nexo.MOD_ID, "matrix4f"));
+        this.nexo.registerFeature(SimpleData.MATRIX2D, Location.of(Nexo.MOD_ID, "matrix2d"));
+        this.nexo.registerFeature(SimpleData.MATRIX3D, Location.of(Nexo.MOD_ID, "matrix3d"));
+        this.nexo.registerFeature(SimpleData.MATRIX4D, Location.of(Nexo.MOD_ID, "matrix4d"));
+
+        this.nexo.registerFeature(MinecraftDataModifiers.DATA, MinecraftDataModifiers.LOCATION);
+
+        EnumData<SoundChannel> soundChannel = this.nexo.registerFeature(new EnumData<>(SoundChannel.class), Location.of(NexoMinecraft.MOD_ID, "sound_channel"));
+
+        DataBase<UniverseSyncPayload> universeSyncData = this.nexo.registerFeature(UniverseSyncPayload.data(), Location.of(NexoMinecraft.MOD_ID, "universe_sync_data"));
+        this.universeSync = this.nexo.registerFeature(
+                SimplePacket.builder(universeSyncData, EntityUnit.class)
+                        .handler(UniverseSyncPayload::handle)
+                        .build(),
+                Location.of(NexoMinecraft.MOD_ID, "universe_sync")
+        );
+
+        DataBase<PlaySoundPayload> playSoundData = this.nexo.registerFeature(PlaySoundPayload.data(soundChannel), Location.of(NexoMinecraft.MOD_ID, "sound_play_data"));
+        this.playSound = this.nexo.registerFeature(
+                SimplePacket.builder(playSoundData, EntityUnit.class)
+                        .handler(PlaySoundPayload::handle)
+                        .build(),
+                Location.of(NexoMinecraft.MOD_ID, "sound_play")
+        );
+
+        DataBase<StopSoundPayload> stopSoundData = this.nexo.registerFeature(StopSoundPayload.data(soundChannel), Location.of(NexoMinecraft.MOD_ID, "sound_stop_data"));
+        this.stopSound = this.nexo.registerFeature(
+                SimplePacket.builder(stopSoundData, EntityUnit.class)
+                        .handler(StopSoundPayload::handle)
+                        .build(),
+                Location.of(NexoMinecraft.MOD_ID, "sound_stop")
+        );
+
+        DataBase<SpawnParticlePayload> spawnParticleData = this.nexo.registerFeature(SpawnParticlePayload.data(), Location.of(NexoMinecraft.MOD_ID, "particle_spawn_data"));
+        this.spawnParticle = this.nexo.registerFeature(
+                SimplePacket.builder(spawnParticleData, EntityUnit.class)
+                        .handler(SpawnParticlePayload::handle)
+                        .build(),
+                Location.of(NexoMinecraft.MOD_ID, "particle_spawn")
+        );
+
+        DataBase<SpawnEmitterPayload> spawnEmitterData = this.nexo.registerFeature(SpawnEmitterPayload.data(), Location.of(NexoMinecraft.MOD_ID, "particle_emitter_data"));
+        this.spawnEmitter = this.nexo.registerFeature(
+                SimplePacket.builder(spawnEmitterData, EntityUnit.class)
+                        .handler(SpawnEmitterPayload::handle)
+                        .build(),
+                Location.of(NexoMinecraft.MOD_ID, "particle_emitter")
+        );
+
+        this.stopEmitter = this.nexo.registerFeature(
+                SimplePacket.builder(SimpleData.UUID, EntityUnit.class)
+                        .handler((unit, receiver) -> this.nexo.getParticleHandler().handleClientStopEmitter(unit.value()))
+                        .build(),
+                Location.of(NexoMinecraft.MOD_ID, "particle_stop_emitter")
+        );
+    }
+
+    public @Nullable PacketBase<UniverseSyncPayload, EntityUnit> universeSync() {
+        return this.universeSync;
+    }
+
+    public @Nullable PacketBase<PlaySoundPayload, EntityUnit> playSound() {
+        return this.playSound;
+    }
+
+    public @Nullable PacketBase<StopSoundPayload, EntityUnit> stopSound() {
+        return this.stopSound;
+    }
+
+    public @Nullable PacketBase<SpawnParticlePayload, EntityUnit> spawnParticle() {
+        return this.spawnParticle;
+    }
+
+    public @Nullable PacketBase<SpawnEmitterPayload, EntityUnit> spawnEmitter() {
+        return this.spawnEmitter;
+    }
+
+    public @Nullable PacketBase<UUID, EntityUnit> stopEmitter() {
+        return this.stopEmitter;
+    }
+
+}

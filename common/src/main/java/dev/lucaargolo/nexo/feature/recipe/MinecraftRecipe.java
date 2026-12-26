@@ -5,6 +5,7 @@ import com.google.common.collect.Multimap;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
@@ -96,7 +97,7 @@ public final class MinecraftRecipe extends RecipeBase {
 
     public static void init(@NotNull NexoMinecraft nexo) {
         activeNexo = nexo;
-        ResourceLocation id = NexoMinecraft.rl(Location.of(NexoMinecraft.MOD_ID, "recipe"));
+        ResourceLocation id = NexoMinecraft.rl(Location.of(Nexo.MOD_ID, "recipe"));
         customRecipeType = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.RECIPE_TYPE, id, () -> new RecipeType<NexoBridgedRecipe<?>>() {
             @Override
             public String toString() {

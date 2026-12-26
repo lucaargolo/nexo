@@ -7,11 +7,14 @@ import dev.lucaargolo.nexo.api.Universe;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.data.DataModifier;
+import dev.lucaargolo.nexo.api.feature.packet.PacketBase;
+import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.builtin.network.UniverseSyncPayload;
 import dev.lucaargolo.nexo.unit.MinecraftDataModifiers;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -135,7 +138,7 @@ public final class MinecraftUniverse implements Universe {
             storage.setDirty();
         }
         if (data.synced()) {
-            this.nexo.syncUniverseData(this, data, value);
+            this.syncData(this, data, value);
         }
         return this;
     }
@@ -189,8 +192,15 @@ public final class MinecraftUniverse implements Universe {
         for (Map.Entry<Location, Object> entry : this.storage().values.entrySet()) {
             DataBase<?> data = this.nexo.getFeature(Feature.Type.data(), entry.getKey());
             if (data != null && data.synced()) {
-                this.nexo.syncUniverseData(target, data, entry.getValue());
+                this.syncData(target, data, entry.getValue());
             }
+        }
+    }
+
+    private void syncData(@NotNull PacketReceiver receiver, @NotNull DataBase<?> data, @Nullable Object value) {
+        PacketBase<UniverseSyncPayload, EntityUnit> packet = this.nexo.getBuiltinHandler().universeSync();
+        if (packet != null) {
+            this.nexo.unit(packet, UniverseSyncPayload.of(data, value)).send(receiver);
         }
     }
 
