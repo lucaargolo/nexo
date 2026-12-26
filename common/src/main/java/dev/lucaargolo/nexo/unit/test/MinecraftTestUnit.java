@@ -354,7 +354,7 @@ public class MinecraftTestUnit extends TestUnit {
                 openScreenFor(screen, player, owner, data);
             } else if (screen instanceof MinecraftScreenUnit<D> minecraftScreenUnit && minecraftScreenUnit.get() != null) {
                 D resolvedData = data != null ? data : screen.feature().data().initial();
-                mc.setScreen(minecraftScreenUnit.get().craft(new MinecraftScreen.ScreenParameters<>(null, null, Component.translatable(screen.feature().languageKey()), resolvedData)));
+                mc.setScreen(minecraftScreenUnit.get().craft(new MinecraftScreen.ScreenParameters<>(null, null, Component.translatable(screen.feature().languageKey()), resolvedData, owner)));
             } else {
                 throw new IllegalStateException("Cannot open screen " + screen.feature().location() + " without a loaded player or client screen crafter");
             }
@@ -365,7 +365,12 @@ public class MinecraftTestUnit extends TestUnit {
     @SideExclusive(Side.CLIENT)
     private void clientCloseScreen() {
         onClientThread(() -> {
-            Minecraft.getInstance().setScreen(null);
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.screen != null) {
+                mc.screen.onClose();
+            } else {
+                mc.setScreen(null);
+            }
             return null;
         });
     }

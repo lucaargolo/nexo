@@ -169,7 +169,7 @@ public class FabricMinecraftRenderingHandler extends MinecraftRenderingHandler {
         MinecraftScreen.ScreenCrafter<D> crafter = MinecraftScreen.crafter(screen);
         MenuScreens.<MinecraftScreen.ExtendedMenu<D>, AbstractContainerScreen<MinecraftScreen.ExtendedMenu<D>>>register(menuType, (menu, inventory, title) -> {
             Class<AbstractContainerScreen<MinecraftScreen.ExtendedMenu<D>>> screenType = Nexo.type(AbstractContainerScreen.class);
-            return screenType.cast(crafter.craft(new MinecraftScreen.ScreenParameters<>(menu, inventory, title, menu.data())));
+            return screenType.cast(crafter.craft(new MinecraftScreen.ScreenParameters<>(menu, inventory, title, menu.data(), menu.owner())));
         });
     }
 

@@ -413,7 +413,7 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
         private static <D> IContainerFactory<AbstractContainerMenu> createMenuFactory(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> screen, @NotNull MinecraftScreen.MenuCrafter<D> menuCrafter) {
             return (id, inventory, buf) -> {
                 D data = NexoMinecraft.packetCodec(screen.data()).decode(buf);
-                Unit<?> owner = MinecraftScreenUnit.decodeOwner(nexo, buf, inventory.player.level());
+                Unit<?> owner = MinecraftScreenUnit.decodeOwner(nexo, buf, inventory.player);
                 return menuCrafter.craft(new MinecraftScreen.MenuParameters<>(MinecraftScreen.menuHolder(screen).value(), id, inventory, data, owner));
             };
         }

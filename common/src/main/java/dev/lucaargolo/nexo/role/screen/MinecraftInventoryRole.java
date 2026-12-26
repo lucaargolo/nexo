@@ -6,6 +6,7 @@ import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.role.screen.InventoryRole;
+import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.util.Side;
@@ -17,18 +18,27 @@ import dev.lucaargolo.nexo.unit.MinecraftVaultContainer;
 import dev.lucaargolo.nexo.unit.MinecraftVaultFluidSlot;
 import dev.lucaargolo.nexo.unit.MinecraftVaultItemSlot;
 import dev.lucaargolo.nexo.unit.MinecraftVaultSlot;
+import dev.lucaargolo.nexo.unit.block.MinecraftBlockUnit;
+import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
+import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
+import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2i;
+import org.joml.Vector3i;
 
 import java.util.List;
 
@@ -108,9 +118,116 @@ public class MinecraftInventoryRole {
                 }
                 return superCall.apply(menu, slotId, button, clickType, player);
             });
+            extender.override("quickMoveStack", ItemStack.class, Player.class, int.class, (menu, superCall, player, slotIndex) -> quickMoveStack(menu, player, slotIndex));
+            extender.override("stillValid", boolean.class, Player.class, (menu, superCall, player) -> stillValid(menu, player));
             return new MinecraftRoleType.Info<>(extender, extender::instantiate);
         }
         return null;
+    }
+
+    private static @NotNull ItemStack quickMoveStack(@NotNull MinecraftScreen.ExtendedMenu<?> menu, @NotNull Player player, int slotIndex) {
+        if (slotIndex < 0 || slotIndex >= menu.slots.size()) {
+            return ItemStack.EMPTY;
+        }
+        Slot slot = menu.slots.get(slotIndex);
+        if (!(slot instanceof MinecraftVaultItemSlot sourceSlot) || !sourceSlot.hasItem() || !sourceSlot.mayPickup(player)) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack stack = sourceSlot.getItem();
+        if (stack.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack original = stack.copy();
+        InventoryRole.Target destination = sourceSlot.target() == InventoryRole.Target.OWNER
+                ? InventoryRole.Target.ENTITY
+                : InventoryRole.Target.OWNER;
+        if (!moveToTarget(menu, stack, destination)) {
+            return ItemStack.EMPTY;
+        }
+        int moved = original.getCount() - stack.getCount();
+        if (moved <= 0) {
+            return ItemStack.EMPTY;
+        }
+        sourceSlot.remove(moved);
+        sourceSlot.setChanged();
+        sourceSlot.onTake(player, original);
+        return original;
+    }
+
+    private static boolean moveToTarget(@NotNull MinecraftScreen.ExtendedMenu<?> menu, @NotNull ItemStack stack, @NotNull InventoryRole.Target destination) {
+        boolean moved = false;
+        if (stack.isStackable()) {
+            for (Slot candidate : menu.slots) {
+                if (stack.isEmpty()) {
+                    break;
+                }
+                if (candidate instanceof MinecraftVaultItemSlot dest && dest.target() == destination) {
+                    ItemStack existing = dest.getItem();
+                    if (!existing.isEmpty() && ItemStack.isSameItemSameComponents(stack, existing) && dest.mayPlace(stack)) {
+                        int max = Math.min(dest.getMaxStackSize(stack), stack.getMaxStackSize());
+                        int transferable = Math.min(stack.getCount(), max - existing.getCount());
+                        if (transferable > 0) {
+                            dest.set(existing.copyWithCount(existing.getCount() + transferable));
+                            dest.setChanged();
+                            stack.shrink(transferable);
+                            moved = true;
+                        }
+                    }
+                }
+            }
+        }
+        if (!stack.isEmpty()) {
+            for (Slot candidate : menu.slots) {
+                if (stack.isEmpty()) {
+                    break;
+                }
+                if (candidate instanceof MinecraftVaultItemSlot dest && dest.target() == destination && !dest.hasItem() && dest.mayPlace(stack)) {
+                    int max = Math.min(dest.getMaxStackSize(stack), stack.getMaxStackSize());
+                    int transferable = Math.min(stack.getCount(), max);
+                    if (transferable > 0) {
+                        dest.set(stack.split(transferable));
+                        dest.setChanged();
+                        moved = true;
+                    }
+                }
+            }
+        }
+        return moved;
+    }
+
+    private static boolean stillValid(@NotNull MinecraftScreen.ExtendedMenu<?> menu, @NotNull Player player) {
+        Unit<?> owner = menu.owner();
+        if (owner == null) {
+            return true;
+        }
+        if (owner instanceof MinecraftBlockUnit block) {
+            MinecraftWorldUnit world = block.world();
+            Vector3i pos = block.position();
+            if (world != null && pos != null) {
+                Level level = world.liveLevel();
+                if (level == null || player.level() != level) {
+                    return false;
+                }
+                BlockPos blockPos = new BlockPos(pos.x, pos.y, pos.z);
+                if (!level.getBlockState(blockPos).is(block.get().getBlock())) {
+                    return false;
+                }
+                return player.distanceToSqr(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5) <= 64.0;
+            }
+            return true;
+        }
+        if (owner instanceof MinecraftEntityUnit<?> entityUnit) {
+            Entity entity = entityUnit.get();
+            return entity.isAlive() && entity.level() == player.level() && player.distanceToSqr(entity) <= 64.0;
+        }
+        if (owner instanceof MinecraftItemUnit itemUnit) {
+            ItemStack stack = itemUnit.get();
+            if (stack.isEmpty()) {
+                return false;
+            }
+            return !menu.ownerInInventory() || MinecraftScreen.ExtendedMenu.containsStack(player.getInventory(), stack);
+        }
+        return true;
     }
 
     private static void addSlots(@NotNull NexoMinecraft nexo, @NotNull MinecraftScreen.ExtendedMenu<?> menu, @NotNull List<InventoryRole.Inventory> inventories) {
@@ -138,7 +255,7 @@ public class MinecraftInventoryRole {
                     int slotCount = container.getContainerSize();
                     for (int index = 0; index < slotCount; index++) {
                         Vector2i position = itemInventory.position(index, slotCount);
-                        menu.addSlot(new MinecraftVaultItemSlot(nexo, container, index, position.x(), position.y(), itemInventory.slotWidth(), itemInventory.slotHeight(), itemInventory.slotRenderer()));
+                        menu.addSlot(new MinecraftVaultItemSlot(nexo, container, inventory.target(), index, position.x(), position.y(), itemInventory.slotWidth(), itemInventory.slotHeight(), itemInventory.slotRenderer()));
                     }
                 }
             }

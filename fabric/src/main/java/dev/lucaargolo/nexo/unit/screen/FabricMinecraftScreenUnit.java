@@ -45,6 +45,7 @@ public class FabricMinecraftScreenUnit<D> extends MinecraftScreenUnit<D> {
         if (!(entity instanceof MinecraftEntityUnit<?> minecraftEntity) || !(minecraftEntity.get() instanceof ServerPlayer player)) {
             throw new IllegalArgumentException("Minecraft dynamic screens can only be opened by minecraft server players");
         }
+        this.setContext(data, owner);
         Class<MinecraftScreen.ExtendedMenuType<D>> type = Nexo.type(MinecraftScreen.ExtendedMenuType.class);
         MinecraftScreen.ExtendedMenuType<D> menuType = type.cast(MinecraftScreen.menuHolder(feature).value());
         return player.openMenu(new ExtendedScreenHandlerFactory<Pair<@NotNull D, byte @NotNull []>>() {
@@ -62,7 +63,7 @@ public class FabricMinecraftScreenUnit<D> extends MinecraftScreenUnit<D> {
             public @NotNull Pair<@NotNull D, byte @NotNull []> getScreenOpeningData(@NotNull ServerPlayer player) {
                 RegistryFriendlyByteBuf ownerBuffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), player.level().registryAccess());
                 try {
-                    MinecraftScreenUnit.encodeOwner(ownerBuffer, owner);
+                    MinecraftScreenUnit.encodeOwner(ownerBuffer, player, owner);
                     byte[] ownerData = new byte[ownerBuffer.readableBytes()];
                     ownerBuffer.readBytes(ownerData);
                     return Pair.of(data, ownerData);

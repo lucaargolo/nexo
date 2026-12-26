@@ -42,6 +42,7 @@ public class NeoForgeMinecraftScreenUnit<D> extends MinecraftScreenUnit<D> {
         if (!(entity instanceof MinecraftEntityUnit<?> minecraftEntity) || !(minecraftEntity.get() instanceof ServerPlayer player)) {
             throw new IllegalArgumentException("Minecraft dynamic screens can only be opened by minecraft server players");
         }
+        this.setContext(data, owner);
         Class<MinecraftScreen.ExtendedMenuType<D>> type = Nexo.type(MinecraftScreen.ExtendedMenuType.class);
         MinecraftScreen.ExtendedMenuType<D> menuType = type.cast(MinecraftScreen.menuHolder(feature).value());
         return player.openMenu(new MenuProvider() {
@@ -56,7 +57,7 @@ public class NeoForgeMinecraftScreenUnit<D> extends MinecraftScreenUnit<D> {
             }
         }, buf -> {
             NexoMinecraft.packetCodec(feature.data()).encode(buf, data);
-            MinecraftScreenUnit.encodeOwner(buf, owner);
+            MinecraftScreenUnit.encodeOwner(buf, player, owner);
         }).isPresent();
     }
 

@@ -33,6 +33,10 @@ public abstract class ScreenUnit<D> extends Unit<ScreenBase<D>> {
         return widgets;
     }
 
+    public abstract @NotNull D data();
+
+    public abstract @Nullable Unit<?> owner();
+
     public abstract @NotNull Vector2f mouse();
 
     public abstract int width();

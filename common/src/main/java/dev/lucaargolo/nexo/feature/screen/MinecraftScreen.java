@@ -14,10 +14,14 @@ import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.input.GlfwKeyConversions;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
+import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
+import dev.lucaargolo.nexo.unit.screen.MinecraftScreenUnit;
 import dev.lucaargolo.nexo.util.Utils;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -80,7 +84,19 @@ public final class MinecraftScreen extends ScreenBase<Text> {
         if (extender.isAbstract("stillValid", boolean.class, Player.class)) {
             extender.override("stillValid", boolean.class, Player.class, (menu, superCall, player) -> true);
         }
-        Function<MenuParameters<?>, M> menuFactory = factory != null ? factory : extender::instantiate;
+        Class<ScreenBase<Object>> screenType = Nexo.type(ScreenBase.class);
+        ScreenBase<Object> typedFeature = screenType.cast(feature);
+        extender.override("removed", void.class, Player.class, (menu, superCall, player) -> {
+            superCall.apply(menu, player);
+            typedFeature.onClose(nexo.entityToUnit(player), menu.data(), menu.owner());
+            return null;
+        });
+        Function<MenuParameters<?>, M> baseFactory = factory != null ? factory : extender::instantiate;
+        Function<MenuParameters<?>, M> menuFactory = parameters -> {
+            M menu = baseFactory.apply(parameters);
+            typedFeature.onOpen(nexo.entityToUnit(parameters.inventory().player), parameters.data(), parameters.owner());
+            return menu;
+        };
         return menuCrafter(menuFactory);
     }
 
@@ -127,6 +143,19 @@ public final class MinecraftScreen extends ScreenBase<Text> {
             nexo.screenToUnit(screen, feature).handleMouseMoved(mouseX, mouseY);
             return null;
         });
+        if (!MinecraftScreen.isDynamicScreen(feature)) {
+            Class<ScreenBase<Object>> screenType = Nexo.type(ScreenBase.class);
+            ScreenBase<Object> typedFeature = screenType.cast(feature);
+            extender.override("removed", void.class, (screen, superCall) -> {
+                superCall.apply(screen);
+                LocalPlayer player = Minecraft.getInstance().player;
+                if (player != null) {
+                    MinecraftScreenUnit<?> unit = nexo.screenToUnit(screen, feature);
+                    typedFeature.onClose(nexo.entityToUnit(player), unit.data(), unit.owner());
+                }
+                return null;
+            });
+        }
         Function<ScreenParameters<?>, M> screenFactory = factory != null ? factory : parameters -> extender.instantiate(parameters.title());
         return screenFactory::apply;
     }
@@ -217,7 +246,7 @@ public final class MinecraftScreen extends ScreenBase<Text> {
 
     }
 
-    public record ScreenParameters<D>(@Nullable AbstractContainerMenu menu, @Nullable Inventory inventory, @NotNull Component title, @NotNull D data) {
+    public record ScreenParameters<D>(@Nullable AbstractContainerMenu menu, @Nullable Inventory inventory, @NotNull Component title, @NotNull D data, @Nullable Unit<?> owner) {
 
     }
 
@@ -260,33 +289,48 @@ public final class MinecraftScreen extends ScreenBase<Text> {
 
     public abstract static class ExtendedMenu<D> extends AbstractContainerMenu {
 
-        @NotNull private final Inventory inventory;
-        @NotNull private final D data;
-        @Nullable private final Unit<?> owner;
+        private final @NotNull Inventory inventory;
+        private final @NotNull D data;
+        private final @Nullable Unit<?> owner;
+        private final boolean ownerInInventory;
 
         protected ExtendedMenu(@NotNull MenuType<?> type, int id, @NotNull Inventory inventory, @NotNull D data, @Nullable Unit<?> owner) {
             super(type, id);
             this.inventory = inventory;
             this.owner = owner;
             this.data = data;
+            this.ownerInInventory = owner instanceof MinecraftItemUnit item && containsStack(inventory, item.get());
         }
 
         protected ExtendedMenu(@NotNull MenuParameters<D> parameters) {
             this(parameters.type, parameters.id, parameters.inventory, parameters.data, parameters.owner);
         }
 
-        public Inventory inventory() {
+        public @NotNull Inventory inventory() {
             return inventory;
         }
 
-        public D data() {
+        public @NotNull D data() {
             return data;
         }
 
-        public Unit<?> owner() {
+        public @Nullable Unit<?> owner() {
             return owner;
         }
-        
+
+        public boolean ownerInInventory() {
+            return ownerInInventory;
+        }
+
+        public static boolean containsStack(@NotNull Inventory inventory, @NotNull ItemStack stack) {
+            for (int i = 0; i < inventory.getContainerSize(); i++) {
+                if (inventory.getItem(i) == stack) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
     }
 
 }

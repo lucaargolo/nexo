@@ -301,7 +301,7 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
                 RegistryFriendlyByteBuf ownerBuffer = new RegistryFriendlyByteBuf(Unpooled.wrappedBuffer(pair.getSecond()), level.registryAccess());
                 Unit<?> owner;
                 try {
-                    owner = MinecraftScreenUnit.decodeOwner(nexo(), ownerBuffer, level);
+                    owner = MinecraftScreenUnit.decodeOwner(nexo(), ownerBuffer, inventory.player);
                 } finally {
                     ownerBuffer.release();
                 }

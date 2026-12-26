@@ -4,6 +4,7 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.render.Graphics2D;
 import dev.lucaargolo.nexo.api.render.Renderer;
+import dev.lucaargolo.nexo.api.role.screen.InventoryRole;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
@@ -15,23 +16,29 @@ public final class MinecraftVaultItemSlot extends Slot implements MinecraftVault
 
     private final @NotNull NexoMinecraft nexo;
     private final @NotNull MinecraftVaultContainer container;
+    private final @NotNull InventoryRole.Target target;
     private final int vaultSlot;
     private final int width;
     private final int height;
     private final @Nullable Renderer<Graphics2D, Vault.Slot<?>> slotRenderer;
 
-    public MinecraftVaultItemSlot(@NotNull NexoMinecraft nexo, @NotNull MinecraftVaultContainer container, int slot, int x, int y, int width, int height, @Nullable Renderer<Graphics2D, Vault.Slot<?>> slotRenderer) {
+    public MinecraftVaultItemSlot(@NotNull NexoMinecraft nexo, @NotNull MinecraftVaultContainer container, @NotNull InventoryRole.Target target, int slot, int x, int y, int width, int height, @Nullable Renderer<Graphics2D, Vault.Slot<?>> slotRenderer) {
         super(container, slot, x, y);
         this.nexo = nexo;
         this.container = container;
+        this.target = target;
         this.vaultSlot = slot;
         this.width = width;
         this.height = height;
         this.slotRenderer = slotRenderer;
     }
 
-    public MinecraftVaultItemSlot(@NotNull NexoMinecraft nexo, @NotNull MinecraftVaultContainer container, int slot, int x, int y) {
-        this(nexo, container, slot, x, y, 18, 18, null);
+    public MinecraftVaultItemSlot(@NotNull NexoMinecraft nexo, @NotNull MinecraftVaultContainer container, @NotNull InventoryRole.Target target, int slot, int x, int y) {
+        this(nexo, container, target, slot, x, y, 18, 18, null);
+    }
+
+    public @NotNull InventoryRole.Target target() {
+        return this.target;
     }
 
     @Override

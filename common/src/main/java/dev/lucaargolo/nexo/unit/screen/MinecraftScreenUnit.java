@@ -11,9 +11,13 @@ import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import dev.lucaargolo.nexo.unit.block.MinecraftBlockUnit;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
+import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -23,16 +27,29 @@ import org.joml.Vector3i;
 public class MinecraftScreenUnit<D> extends ScreenUnit<D> implements MinecraftUnit<MinecraftScreen.ScreenCrafter<D>> {
 
     private final @NotNull Vector2f mouse = new Vector2f();
+    private @NotNull D data;
+    private @Nullable Unit<?> owner;
     private double previousMouseX = Double.NaN;
     private double previousMouseY = Double.NaN;
 
     public MinecraftScreenUnit(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> feature, @Nullable Role role) {
         super(nexo, feature, role);
+        this.data = feature.data().initial();
     }
 
     @Override
     public @NotNull Vector2f mouse() {
         return mouse;
+    }
+
+    @Override
+    public @NotNull D data() {
+        return this.data;
+    }
+
+    @Override
+    public @Nullable Unit<?> owner() {
+        return this.owner;
     }
 
     @Override
@@ -77,29 +94,65 @@ public class MinecraftScreenUnit<D> extends ScreenUnit<D> implements MinecraftUn
         return handledX || handledY;
     }
 
-    public static void encodeOwner(@NotNull RegistryFriendlyByteBuf buf, @Nullable Unit<?> owner) {
-        if(owner instanceof MinecraftBlockUnit block) {
+    protected void setContext(@NotNull D data, @Nullable Unit<?> owner) {
+        this.data = data;
+        this.owner = owner;
+    }
+
+    public static void encodeOwner(@NotNull RegistryFriendlyByteBuf buf, @NotNull Player player, @Nullable Unit<?> owner) {
+        if (owner instanceof MinecraftBlockUnit block) {
             Vector3i position = block.position();
-            if(position != null) {
+            if (position != null) {
                 buf.writeEnum(OwnerType.BLOCK);
                 buf.writeLong(BlockPos.asLong(position.x, position.y, position.z));
                 return;
             }
-        }else if(owner instanceof MinecraftEntityUnit<?> entity) {
+        } else if (owner instanceof MinecraftEntityUnit<?> entity) {
             buf.writeEnum(OwnerType.ENTITY);
             buf.writeVarInt(entity.get().getId());
+            return;
+        } else if (owner instanceof MinecraftItemUnit item) {
+            ItemStack stack = item.get();
+            Inventory inventory = player.getInventory();
+            int slot = -1;
+            for (int i = 0; i < inventory.getContainerSize(); i++) {
+                if (inventory.getItem(i) == stack) {
+                    slot = i;
+                    break;
+                }
+            }
+            buf.writeEnum(OwnerType.ITEM);
+            if (slot >= 0) {
+                buf.writeBoolean(true);
+                buf.writeVarInt(slot);
+            } else {
+                buf.writeBoolean(false);
+                ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, stack);
+            }
             return;
         }
         buf.writeEnum(OwnerType.NULL);
     }
 
-    public static @Nullable Unit<?> decodeOwner(@NotNull NexoMinecraft nexo, @NotNull RegistryFriendlyByteBuf buf, @NotNull Level level) {
+    public static @Nullable Unit<?> decodeOwner(@NotNull NexoMinecraft nexo, @NotNull RegistryFriendlyByteBuf buf, @NotNull Player player) {
+        Level level = player.level();
         OwnerType type = buf.readEnum(OwnerType.class);
         return switch (type) {
             case BLOCK -> nexo.blockToUnit(level, buf.readBlockPos());
             case ENTITY -> {
                 Entity entity = level.getEntity(buf.readVarInt());
                 yield entity != null ? nexo.entityToUnit(entity) : null;
+            }
+            case ITEM -> {
+                ItemStack stack;
+                if (buf.readBoolean()) {
+                    int slot = buf.readVarInt();
+                    Inventory inventory = player.getInventory();
+                    stack = slot >= 0 && slot < inventory.getContainerSize() ? inventory.getItem(slot) : ItemStack.EMPTY;
+                } else {
+                    stack = ItemStack.OPTIONAL_STREAM_CODEC.decode(buf);
+                }
+                yield nexo.stackToUnit(stack);
             }
             default -> null;
         };
@@ -108,7 +161,8 @@ public class MinecraftScreenUnit<D> extends ScreenUnit<D> implements MinecraftUn
     private enum OwnerType {
         NULL,
         BLOCK,
-        ENTITY
+        ENTITY,
+        ITEM
     }
 
 }

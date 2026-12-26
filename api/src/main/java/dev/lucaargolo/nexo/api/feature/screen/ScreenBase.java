@@ -7,9 +7,12 @@ import dev.lucaargolo.nexo.api.render.Graphics2D;
 import dev.lucaargolo.nexo.api.render.Renderer;
 import dev.lucaargolo.nexo.api.render.Transform;
 import dev.lucaargolo.nexo.api.role.Role;
+import dev.lucaargolo.nexo.api.unit.Unit;
+import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
 import java.util.function.Supplier;
@@ -47,6 +50,14 @@ public abstract class ScreenBase<D> extends Feature<ScreenBase<D>, ScreenUnit<D>
     }
 
     public void build(@NotNull ScreenUnit<D> unit) {
+
+    }
+
+    public void onOpen(@NotNull EntityUnit entity, @NotNull D data, @Nullable Unit<?> owner) {
+
+    }
+
+    public void onClose(@NotNull EntityUnit entity, @NotNull D data, @Nullable Unit<?> owner) {
 
     }
 
