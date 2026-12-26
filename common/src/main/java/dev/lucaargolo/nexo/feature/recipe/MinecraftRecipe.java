@@ -5,7 +5,6 @@ import com.google.common.collect.Multimap;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
@@ -23,10 +22,10 @@ import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
+import dev.lucaargolo.nexo.mixed.RecipeManagerMixed;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
 import dev.lucaargolo.nexo.unit.recipe.MinecraftRecipeUnit;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
-import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -47,6 +46,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
@@ -68,7 +68,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import java.util.WeakHashMap;
 
 public final class MinecraftRecipe extends RecipeBase {
 
@@ -77,10 +76,6 @@ public final class MinecraftRecipe extends RecipeBase {
     private static final Feature.Tag CAMPFIRE_TAG = new Feature.Tag(Location.of("minecraft", "campfire_cooking"));
 
     private static volatile @Nullable NexoMinecraft activeNexo;
-    private static volatile @Nullable Holder<RecipeType<?>> customRecipeType;
-    private static volatile @Nullable Holder<RecipeSerializer<?>> recipeSerializer;
-
-    private static final Map<RecipeHolder<?>, MinecraftRecipe> WRAPPED_CACHE = Collections.synchronizedMap(new WeakHashMap<>());
 
     private final @NotNull NexoMinecraft nexo;
     private final @NotNull RecipeHolder<?> holder;
@@ -97,33 +92,30 @@ public final class MinecraftRecipe extends RecipeBase {
 
     public static void init(@NotNull NexoMinecraft nexo) {
         activeNexo = nexo;
-        ResourceLocation id = NexoMinecraft.rl(Location.of(Nexo.MOD_ID, "recipe"));
-        customRecipeType = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.RECIPE_TYPE, id, () -> new RecipeType<NexoBridgedRecipe<?>>() {
+    }
+
+    public static @NotNull RecipeType<?> createRecipeType(@NotNull ResourceLocation id) {
+        return new RecipeType<NexoBridgedRecipe<?>>() {
             @Override
             public String toString() {
                 return id.toString();
             }
-        });
-        recipeSerializer = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.RECIPE_SERIALIZER, id, NexoRecipeSerializer::new);
+        };
     }
 
-    private static @NotNull RecipeType<?> customRecipeType() {
-        return Objects.requireNonNull(customRecipeType, "Nexo recipe type is not initialized").value();
-    }
-
-    private static @NotNull RecipeSerializer<?> recipeSerializer() {
-        return Objects.requireNonNull(recipeSerializer, "Nexo recipe serializer is not initialized").value();
+    public static @NotNull RecipeSerializer<?> createSerializer(@NotNull NexoMinecraft nexo) {
+        return new NexoRecipeSerializer(nexo);
     }
 
     public static @NotNull RecipeBase register(@NotNull NexoMinecraft nexo, @NotNull RecipeBase recipe) {
         return recipe;
     }
 
-    public static @NotNull RecipeBase wrap(@NotNull NexoMinecraft nexo, @NotNull RecipeHolder<?> holder) {
+    public static @NotNull RecipeBase wrap(@NotNull NexoMinecraft nexo, @NotNull RecipeManager manager, @NotNull RecipeHolder<?> holder) {
         if (holder.value() instanceof NexoBridgedRecipe<?> bridged) {
             return bridged.nexoRecipe();
         }
-        return WRAPPED_CACHE.computeIfAbsent(holder, h -> new MinecraftRecipe(nexo, h));
+        return ((RecipeManagerMixed) manager).nexo$wrappedRecipes().computeIfAbsent(holder, h -> new MinecraftRecipe(nexo, h));
     }
 
     public @NotNull RecipeHolder<?> holder() {
@@ -292,7 +284,7 @@ public final class MinecraftRecipe extends RecipeBase {
             @NotNull Map<ResourceLocation, RecipeHolder<?>> byName
     ) {
         NexoMinecraft nexo = activeNexo;
-        if (nexo == null || customRecipeType == null || recipeSerializer == null) {
+        if (nexo == null || !nexo.getBuiltinHandler().hasRecipeBuiltins()) {
             return new InjectionResult(byType, byName);
         }
         Collection<RecipeBase> registered = MinecraftFeature.RECIPE.values();
@@ -637,42 +629,41 @@ public final class MinecraftRecipe extends RecipeBase {
 
     private static final class NexoRecipeSerializer implements RecipeSerializer<NexoBridgedRecipe<?>> {
 
-        private static final MapCodec<NexoBridgedRecipe<?>> CODEC = ResourceLocation.CODEC.fieldOf("recipe").flatXmap(
-                id -> {
-                    NexoMinecraft nexo = activeNexo;
-                    if (nexo == null) {
-                        return DataResult.error(() -> "Nexo is not initialized");
-                    }
-                    RecipeBase recipe = MinecraftFeature.RECIPE.lookup(NexoMinecraft.id(id));
-                    if (recipe == null) {
-                        return DataResult.error(() -> "Unknown Nexo recipe: " + id);
-                    }
-                    return DataResult.success(createBridgedRecipe(nexo, recipe));
-                },
-                bridged -> DataResult.success(NexoMinecraft.rl(bridged.nexoRecipe().location()))
-        );
+        private final @NotNull MapCodec<NexoBridgedRecipe<?>> codec;
+        private final @NotNull StreamCodec<RegistryFriendlyByteBuf, NexoBridgedRecipe<?>> streamCodec;
 
-        private static final StreamCodec<RegistryFriendlyByteBuf, NexoBridgedRecipe<?>> STREAM_CODEC = StreamCodec.composite(
-                ResourceLocation.STREAM_CODEC,
-                bridged -> NexoMinecraft.rl(bridged.nexoRecipe().location()),
-                id -> {
-                    NexoMinecraft nexo = Objects.requireNonNull(activeNexo, "Nexo is not initialized");
-                    RecipeBase recipe = MinecraftFeature.RECIPE.lookup(NexoMinecraft.id(id));
-                    if (recipe == null) {
-                        throw new IllegalStateException("Unknown Nexo recipe synced from server: " + id);
+        private NexoRecipeSerializer(@NotNull NexoMinecraft nexo) {
+            this.codec = ResourceLocation.CODEC.fieldOf("recipe").flatXmap(
+                    id -> {
+                        RecipeBase recipe = MinecraftFeature.RECIPE.lookup(NexoMinecraft.id(id));
+                        if (recipe == null) {
+                            return DataResult.error(() -> "Unknown Nexo recipe: " + id);
+                        }
+                        return DataResult.success(createBridgedRecipe(nexo, recipe));
+                    },
+                    bridged -> DataResult.success(NexoMinecraft.rl(bridged.nexoRecipe().location()))
+            );
+            this.streamCodec = StreamCodec.composite(
+                    ResourceLocation.STREAM_CODEC,
+                    bridged -> NexoMinecraft.rl(bridged.nexoRecipe().location()),
+                    id -> {
+                        RecipeBase recipe = MinecraftFeature.RECIPE.lookup(NexoMinecraft.id(id));
+                        if (recipe == null) {
+                            throw new IllegalStateException("Unknown Nexo recipe synced from server: " + id);
+                        }
+                        return createBridgedRecipe(nexo, recipe);
                     }
-                    return createBridgedRecipe(nexo, recipe);
-                }
-        );
+            );
+        }
 
         @Override
         public @NotNull MapCodec<NexoBridgedRecipe<?>> codec() {
-            return CODEC;
+            return this.codec;
         }
 
         @Override
         public @NotNull StreamCodec<RegistryFriendlyByteBuf, NexoBridgedRecipe<?>> streamCodec() {
-            return STREAM_CODEC;
+            return this.streamCodec;
         }
 
     }
@@ -758,7 +749,7 @@ public final class MinecraftRecipe extends RecipeBase {
 
         @Override
         public @NotNull RecipeSerializer<?> getSerializer() {
-            return recipeSerializer();
+            return this.nexo.getBuiltinHandler().recipeSerializer();
         }
 
     }
@@ -791,7 +782,7 @@ public final class MinecraftRecipe extends RecipeBase {
 
         @Override
         public @NotNull RecipeSerializer<?> getSerializer() {
-            return recipeSerializer();
+            return this.nexo.getBuiltinHandler().recipeSerializer();
         }
 
     }
@@ -824,7 +815,7 @@ public final class MinecraftRecipe extends RecipeBase {
 
         @Override
         public @NotNull RecipeSerializer<?> getSerializer() {
-            return recipeSerializer();
+            return this.nexo.getBuiltinHandler().recipeSerializer();
         }
 
     }
@@ -857,7 +848,7 @@ public final class MinecraftRecipe extends RecipeBase {
 
         @Override
         public @NotNull RecipeSerializer<?> getSerializer() {
-            return recipeSerializer();
+            return this.nexo.getBuiltinHandler().recipeSerializer();
         }
 
     }
@@ -890,7 +881,7 @@ public final class MinecraftRecipe extends RecipeBase {
 
         @Override
         public @NotNull RecipeSerializer<?> getSerializer() {
-            return recipeSerializer();
+            return this.nexo.getBuiltinHandler().recipeSerializer();
         }
 
     }
@@ -923,7 +914,7 @@ public final class MinecraftRecipe extends RecipeBase {
 
         @Override
         public @NotNull RecipeSerializer<?> getSerializer() {
-            return recipeSerializer();
+            return this.nexo.getBuiltinHandler().recipeSerializer();
         }
 
     }
@@ -975,7 +966,7 @@ public final class MinecraftRecipe extends RecipeBase {
 
         @Override
         public @NotNull RecipeSerializer<?> getSerializer() {
-            return recipeSerializer();
+            return this.nexo.getBuiltinHandler().recipeSerializer();
         }
 
     }
@@ -1017,12 +1008,12 @@ public final class MinecraftRecipe extends RecipeBase {
 
         @Override
         public @NotNull RecipeSerializer<?> getSerializer() {
-            return recipeSerializer();
+            return this.nexo.getBuiltinHandler().recipeSerializer();
         }
 
         @Override
         public @NotNull RecipeType<?> getType() {
-            return customRecipeType();
+            return this.nexo.getBuiltinHandler().recipeType();
         }
 
     }

@@ -26,9 +26,16 @@ import dev.lucaargolo.nexo.builtin.network.SpawnEmitterPayload;
 import dev.lucaargolo.nexo.builtin.network.SpawnParticlePayload;
 import dev.lucaargolo.nexo.builtin.network.StopSoundPayload;
 import dev.lucaargolo.nexo.builtin.network.UniverseSyncPayload;
+import dev.lucaargolo.nexo.feature.recipe.MinecraftRecipe;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Objects;
 import java.util.UUID;
 
 public final class NexoBuiltinHandler {
@@ -41,6 +48,8 @@ public final class NexoBuiltinHandler {
     private @Nullable PacketBase<SpawnParticlePayload, EntityUnit> spawnParticle;
     private @Nullable PacketBase<SpawnEmitterPayload, EntityUnit> spawnEmitter;
     private @Nullable PacketBase<UUID, EntityUnit> stopEmitter;
+    private @Nullable Holder<RecipeType<?>> recipeType;
+    private @Nullable Holder<RecipeSerializer<?>> recipeSerializer;
 
     public NexoBuiltinHandler(@NotNull NexoMinecraft nexo) {
         this.nexo = nexo;
@@ -135,6 +144,10 @@ public final class NexoBuiltinHandler {
                         .build(),
                 Location.of(NexoMinecraft.MOD_ID, "particle_stop_emitter")
         );
+
+        ResourceLocation recipeId = NexoMinecraft.rl(Location.of(Nexo.MOD_ID, "recipe"));
+        this.recipeType = this.nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.RECIPE_TYPE, recipeId, () -> MinecraftRecipe.createRecipeType(recipeId));
+        this.recipeSerializer = this.nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.RECIPE_SERIALIZER, recipeId, () -> MinecraftRecipe.createSerializer(this.nexo));
     }
 
     public @Nullable PacketBase<UniverseSyncPayload, EntityUnit> universeSync() {
@@ -159,6 +172,18 @@ public final class NexoBuiltinHandler {
 
     public @Nullable PacketBase<UUID, EntityUnit> stopEmitter() {
         return this.stopEmitter;
+    }
+
+    public boolean hasRecipeBuiltins() {
+        return this.recipeType != null && this.recipeSerializer != null;
+    }
+
+    public @NotNull RecipeType<?> recipeType() {
+        return Objects.requireNonNull(this.recipeType, "Nexo recipe type is not initialized").value();
+    }
+
+    public @NotNull RecipeSerializer<?> recipeSerializer() {
+        return Objects.requireNonNull(this.recipeSerializer, "Nexo recipe serializer is not initialized").value();
     }
 
 }

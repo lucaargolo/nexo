@@ -44,6 +44,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.WorldGenLevel;
@@ -286,8 +287,9 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     @Override
     public @NotNull Collection<@NotNull RecipeBase> recipes() {
         Map<Location, RecipeBase> all = new LinkedHashMap<>();
-        for (RecipeHolder<?> holder : this.level.getRecipeManager().getRecipes()) {
-            RecipeBase recipe = MinecraftRecipe.wrap(this.nexo, holder);
+        RecipeManager manager = this.level.getRecipeManager();
+        for (RecipeHolder<?> holder : manager.getRecipes()) {
+            RecipeBase recipe = MinecraftRecipe.wrap(this.nexo, manager, holder);
             all.put(recipe.location(), recipe);
         }
         for (RecipeBase recipe : MinecraftFeature.RECIPE.values()) {

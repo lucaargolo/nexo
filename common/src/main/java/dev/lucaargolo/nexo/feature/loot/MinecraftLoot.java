@@ -56,14 +56,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.random.RandomGenerator;
 
 public final class MinecraftLoot extends LootBase {
 
     private static volatile @Nullable NexoMinecraft activeNexo;
 
-    private static final Map<ResourceKey<LootTable>, MinecraftLoot> WRAPPED_CACHE = new ConcurrentHashMap<>();
     private static final ThreadLocal<Boolean> SUPPRESS_VANILLA_EVENT = ThreadLocal.withInitial(() -> Boolean.FALSE);
 
     private final @NotNull NexoMinecraft nexo;
@@ -93,7 +91,7 @@ public final class MinecraftLoot extends LootBase {
             return registered;
         }
         LootContextParamSet set = table != null ? table.getParamSet() : null;
-        MinecraftLoot wrapped = WRAPPED_CACHE.computeIfAbsent(key, k -> new MinecraftLoot(nexo, k, set));
+        MinecraftLoot wrapped = nexo.getWrappedLoots().computeIfAbsent(key, k -> new MinecraftLoot(nexo, k, set));
         if (set != null) {
             wrapped.paramSet = set;
         }

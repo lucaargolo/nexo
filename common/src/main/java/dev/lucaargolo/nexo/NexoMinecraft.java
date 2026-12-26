@@ -105,6 +105,7 @@ import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.storage.loot.LootTable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
@@ -150,6 +151,7 @@ public abstract class NexoMinecraft implements Nexo {
     private @Nullable ClientMinecraftUniverse clientUniverse;
 
     private final Map<Class<?>, Map<Event.Priority, CopyOnWriteArrayList<Predicate<?>>>> listeners = new ConcurrentHashMap<>();
+    private final Map<ResourceKey<LootTable>, MinecraftLoot> wrappedLoots = new ConcurrentHashMap<>();
 
     public NexoMinecraft() {
         this.builtinHandler = new NexoBuiltinHandler(this);
@@ -225,6 +227,10 @@ public abstract class NexoMinecraft implements Nexo {
 
     public NexoBuiltinHandler getBuiltinHandler() {
         return builtinHandler;
+    }
+
+    public @NotNull Map<ResourceKey<LootTable>, MinecraftLoot> getWrappedLoots() {
+        return this.wrappedLoots;
     }
 
     public @NotNull MinecraftUniverse serverToUniverse(@NotNull MinecraftServer server) {
