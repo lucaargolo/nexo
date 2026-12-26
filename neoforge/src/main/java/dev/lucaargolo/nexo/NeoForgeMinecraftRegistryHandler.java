@@ -119,7 +119,7 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
                     this.addDynamicRegistryListener(event.view(), type);
                 }
             }
-            registerLayer(event.view().asDynamicRegistryManager());
+            registerLayer(event.view().asDynamicRegistryManager(), event.parent());
         });
         NeoForge.EVENT_BUS.addListener(WorldDimensionsBakeEvent.class, event -> {
             event.dimensions().forEach((key, stem) -> {
@@ -131,8 +131,8 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
 
     @Override
     public void registerBiomeDecoration(@NotNull DecorationBase decoration, @NotNull ResourceKey<PlacedFeature> feature, GenerationStep.@NotNull Decoration step) {
-        registerDynamicFeature(NeoForgeRegistries.Keys.BIOME_MODIFIERS, feature.location(), () -> {
-            HolderGetter<Biome> lookup = lookup(Registries.BIOME);
+        registerDynamicFeature(NeoForgeRegistries.Keys.BIOME_MODIFIERS, feature.location(), context -> {
+            HolderGetter<Biome> lookup = context.lookup(Registries.BIOME);
             List<HolderSet<Biome>> targets = new ArrayList<>();
             if (!decoration.biomes().isEmpty()) {
                 targets.add(HolderSet.direct(id -> lookup.getOrThrow(ResourceKey.create(Registries.BIOME, NexoMinecraft.rl(id))), List.copyOf(decoration.biomes())));
@@ -140,8 +140,8 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
             for (Feature.Tag tag : decoration.biomeTags()) {
                 targets.add(lookup.getOrThrow(TagKey.create(Registries.BIOME, NexoMinecraft.rl(tag.location()))));
             }
-            HolderSet<Biome> biomes = targets.isEmpty() ? new AnyHolderSet<>(registry(Registries.BIOME).asLookup()) : new OrHolderSet<>(targets);
-            return new BiomeModifiers.AddFeaturesBiomeModifier(biomes, HolderSet.direct(getDynamicFeature(feature)), step);
+            HolderSet<Biome> biomes = targets.isEmpty() ? new AnyHolderSet<>(context.registry(Registries.BIOME).asLookup()) : new OrHolderSet<>(targets);
+            return new BiomeModifiers.AddFeaturesBiomeModifier(biomes, HolderSet.direct(context.get(feature)), step);
         });
     }
 

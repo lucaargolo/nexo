@@ -175,7 +175,7 @@ public final class MinecraftFeature {
             Identity::new,
             MinecraftWorld::register,
             MinecraftWorld::index,
-            Map.of(DimensionType.class, CraftStrategy.direct(DimensionType.class, MinecraftWorld::craftType), LevelStem.class, CraftStrategy.direct(LevelStem.class, MinecraftWorld::craftStem))
+            Map.of(DimensionType.class, CraftStrategy.direct(DimensionType.class, MinecraftWorld::craftType))
     );
 
     public static final Type<BiomeBase, Biome> BIOME = MinecraftFeature.base(

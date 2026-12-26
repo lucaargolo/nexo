@@ -22,6 +22,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.RegistryDataLoader;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -31,7 +32,7 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
-import java.util.function.Consumer;
+import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -40,9 +41,7 @@ public abstract class MinecraftRegistryHandler {
     private final Map<ResourceKey<?>, Registry<?>> customRegistries = new LinkedHashMap<>();
 
     private static final List<ResourceKey<? extends Registry<?>>> ORDER = List.of(Registries.CONFIGURED_FEATURE, Registries.PLACED_FEATURE, Registries.BIOME, Registries.STRUCTURE, Registries.STRUCTURE_SET, Registries.DIMENSION_TYPE, Registries.LEVEL_STEM);
-    private static final ThreadLocal<RegistryAccess> PARENT = new ThreadLocal<>();
-    private final ThreadLocal<RegistryAccess> loading = new ThreadLocal<>();
-    private final Map<ResourceKey<?>, Consumer<Registry<?>>> dynamicRegistrars = new LinkedHashMap<>();
+    private final Map<ResourceKey<?>, BiConsumer<Registry<?>, DynamicContext>> dynamicRegistrars = new LinkedHashMap<>();
 
     private final Set<Feature<?, ?>> pendingFeatures = new HashSet<>();
     private final Set<Feature<?, ?>> emittedFeatures = new HashSet<>();
@@ -104,49 +103,43 @@ public abstract class MinecraftRegistryHandler {
     }
 
     public <T> void registerDynamicFeature(@NotNull ResourceKey<? extends Registry<T>> registryKey, @NotNull ResourceLocation id, @NotNull Supplier<T> feature) {
+        this.registerDynamicFeature(registryKey, id, context -> feature.get());
+    }
+
+    public <T> void registerDynamicFeature(@NotNull ResourceKey<? extends Registry<T>> registryKey, @NotNull ResourceLocation id, @NotNull Function<DynamicContext, T> feature) {
         ResourceKey<T> key = ResourceKey.create(registryKey, id);
-        dynamicRegistrars.put(key, r -> {
+        dynamicRegistrars.put(key, (r, context) -> {
             Class<Registry<T>> clazz = Nexo.type(Registry.class);
-            Registry.registerForHolder(clazz.cast(r), key.location(), feature.get());
+            Registry.registerForHolder(clazz.cast(r), key.location(), feature.apply(context));
         });
     }
 
-    public static RegistryAccess.Frozen loadLayer(RegistryAccess parent, Supplier<RegistryAccess.Frozen> load) {
-        PARENT.set(parent);
-        try {
-            return load.get();
-        } finally {
-            PARENT.remove();
+    protected final void registerLayer(@NotNull RegistryAccess layer, @NotNull RegistryAccess parent) {
+        DynamicContext context = new DynamicContext(layer, parent);
+        dynamicRegistrars.entrySet().stream().sorted(Comparator.comparingInt(entry -> {
+            int index = ORDER.indexOf(entry.getKey().registryKey());
+            return index < 0 ? ORDER.size() : index;
+        })).forEachOrdered(entry -> layer.registry(entry.getKey().registryKey()).ifPresent(registry -> entry.getValue().accept(registry, context)));
+    }
+
+    public interface ResourceLoadingFunction extends RegistryDataLoader.LoadingFunction {
+    }
+
+    public record DynamicContext(@NotNull RegistryAccess layer, @NotNull RegistryAccess parent) {
+
+        public <T> @NotNull Registry<T> registry(@NotNull ResourceKey<Registry<T>> key) {
+            return this.layer.registry(key).orElseGet(() -> this.parent.registryOrThrow(key));
         }
-    }
 
-    public static boolean loadingResources() {
-        return PARENT.get() != null;
-    }
-
-    protected final void registerLayer(RegistryAccess layer) {
-        loading.set(layer);
-        try {
-            dynamicRegistrars.entrySet().stream().sorted(Comparator.comparingInt(entry -> {
-                int index = ORDER.indexOf(entry.getKey().registryKey());
-                return index < 0 ? ORDER.size() : index;
-            })).forEachOrdered(entry -> layer.registry(entry.getKey().registryKey()).ifPresent(entry.getValue()));
-        } finally {
-            loading.remove();
+        public <T> @NotNull HolderGetter<T> lookup(@NotNull ResourceKey<Registry<T>> key) {
+            Registry<T> current = this.layer.registry(key).orElse(null);
+            return current == null ? this.parent.registryOrThrow(key).asTagAddingLookup() : ((WritableRegistry<T>) current).createRegistrationLookup();
         }
-    }
 
-    public final <T> @NotNull Registry<T> registry(@NotNull ResourceKey<Registry<T>> key) {
-        return loading.get().registry(key).orElseGet(() -> PARENT.get().registryOrThrow(key));
-    }
+        public <T> @NotNull Holder<T> get(@NotNull ResourceKey<T> key) {
+            return this.lookup(key.registryKey()).getOrThrow(key);
+        }
 
-    public final <T> @NotNull HolderGetter<T> lookup(@NotNull ResourceKey<Registry<T>> key) {
-        Registry<T> current = loading.get().registry(key).orElse(null);
-        return current == null ? PARENT.get().registryOrThrow(key).asTagAddingLookup() : ((WritableRegistry<T>) current).createRegistrationLookup();
-    }
-
-    public <T> @NotNull Holder<T> getDynamicFeature(@NotNull ResourceKey<T> key) {
-        return lookup(key.registryKey()).getOrThrow(key);
     }
 
     public abstract void registerBiomeDecoration(@NotNull DecorationBase decoration, @NotNull ResourceKey<PlacedFeature> feature, GenerationStep.@NotNull Decoration step);

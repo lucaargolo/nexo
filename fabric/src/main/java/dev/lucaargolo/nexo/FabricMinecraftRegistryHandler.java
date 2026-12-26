@@ -14,6 +14,7 @@ import dev.lucaargolo.nexo.api.feature.world.decoration.DecorationBase;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
+import dev.lucaargolo.nexo.event.DynamicRegistryLayerCallback;
 import dev.lucaargolo.nexo.event.WorldDimensionsBakeCallback;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.data.MinecraftAttributeData;
@@ -104,8 +105,8 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
                     emitFeatureRegistered(typedType.index(this.nexo(), holder));
                 });
             });
-            registerLayer(view.asDynamicRegistryManager());
         });
+        DynamicRegistryLayerCallback.EVENT.register(this::registerLayer);
         WorldDimensionsBakeCallback.EVENT.register((registry, dimensions) -> {
             dimensions.forEach((key, stem) -> {
                 Holder<LevelStem> holder = registry.getHolderOrThrow(key);

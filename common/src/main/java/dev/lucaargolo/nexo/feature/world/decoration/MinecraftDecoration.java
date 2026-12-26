@@ -73,8 +73,8 @@ public final class MinecraftDecoration {
         ResourceLocation id = NexoMinecraft.rl(decoration.location());
         var handler = nexo.getRegistryHandler();
         handler.registerDynamicFeature(Registries.CONFIGURED_FEATURE, id, () -> configured(nexo, decoration));
-        handler.registerDynamicFeature(Registries.PLACED_FEATURE, id, () -> {
-            Holder<ConfiguredFeature<?, ?>> configured = handler.getDynamicFeature(ResourceKey.create(Registries.CONFIGURED_FEATURE, id));
+        handler.registerDynamicFeature(Registries.PLACED_FEATURE, id, context -> {
+            Holder<ConfiguredFeature<?, ?>> configured = context.get(ResourceKey.create(Registries.CONFIGURED_FEATURE, id));
             return new PlacedFeature(configured, modifiers(decoration));
         });
         handler.registerBiomeDecoration(decoration, ResourceKey.create(Registries.PLACED_FEATURE, id), switch (decoration.stage()) {

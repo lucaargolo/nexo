@@ -1,6 +1,7 @@
 accessWidener v1 named
 
 accessible class net/minecraft/resources/RegistryDataLoader$Loader
+accessible class net/minecraft/resources/RegistryDataLoader$LoadingFunction
 accessible class net/minecraft/resources/RegistryDataLoader$RegistryData
 accessible class net/minecraft/world/level/biome/Biome$ClimateSettings
 

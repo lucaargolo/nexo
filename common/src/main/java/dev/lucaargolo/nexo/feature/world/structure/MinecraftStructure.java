@@ -42,8 +42,8 @@ public final class MinecraftStructure {
         if (separation < 0 || spacing <= separation || spacing > 4096) {
             throw new IllegalArgumentException("Invalid grid spacing for " + id);
         }
-        handler.registerDynamicFeature(Registries.STRUCTURE, id, () -> {
-            var biomes = handler.lookup(Registries.BIOME).getOrThrow(TagKey.create(Registries.BIOME, selector));
+        handler.registerDynamicFeature(Registries.STRUCTURE, id, context -> {
+            var biomes = context.lookup(Registries.BIOME).getOrThrow(TagKey.create(Registries.BIOME, selector));
             TerrainAdjustment adjustment = switch (structure.adaptation()) {
                 case NONE -> TerrainAdjustment.NONE;
                 case BURY -> TerrainAdjustment.BURY;
@@ -52,8 +52,8 @@ public final class MinecraftStructure {
             };
             return new NexoStructure(nexo, new Structure.StructureSettings(biomes, Map.of(), GenerationStep.Decoration.SURFACE_STRUCTURES, adjustment), id);
         });
-        handler.registerDynamicFeature(Registries.STRUCTURE_SET, id, () -> new StructureSet(
-                handler.getDynamicFeature(ResourceKey.create(Registries.STRUCTURE, id)),
+        handler.registerDynamicFeature(Registries.STRUCTURE_SET, id, context -> new StructureSet(
+                context.get(ResourceKey.create(Registries.STRUCTURE, id)),
                 new RandomSpreadStructurePlacement(spacing, separation, RandomSpreadType.LINEAR, id.hashCode() & Integer.MAX_VALUE)
         ));
         return structure;

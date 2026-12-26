@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.feature.world;
 
+import dev.lucaargolo.nexo.MinecraftRegistryHandler;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
@@ -42,7 +43,7 @@ public class MinecraftWorld extends WorldBase {
     public static WorldBase register(NexoMinecraft nexo, WorldBase world) {
         ResourceLocation id = NexoMinecraft.rl(world.location());
         nexo.getRegistryHandler().registerDynamicFeature(Registries.DIMENSION_TYPE, id, MinecraftFeature.WORLD.craft(nexo, DimensionType.class, world));
-        nexo.getRegistryHandler().registerDynamicFeature(Registries.LEVEL_STEM, id, MinecraftFeature.WORLD.craft(nexo, world));
+        nexo.getRegistryHandler().registerDynamicFeature(Registries.LEVEL_STEM, id, context -> craftStem(nexo, world, context));
         return world;
     }
 
@@ -84,11 +85,11 @@ public class MinecraftWorld extends WorldBase {
         );
     }
 
-    public static LevelStem craftStem(NexoMinecraft nexo, WorldBase world) {
+    public static LevelStem craftStem(NexoMinecraft nexo, WorldBase world, MinecraftRegistryHandler.DynamicContext context) {
         ResourceLocation id = NexoMinecraft.rl(world.location());
         ResourceKey<DimensionType> key = ResourceKey.create(Registries.DIMENSION_TYPE, id);
-        Holder<DimensionType> type = nexo.getRegistryHandler().getDynamicFeature(key);
-        NexoBiomeSource source = new NexoBiomeSource(nexo, id, nexo.getRegistryHandler().lookup(Registries.BIOME));
+        Holder<DimensionType> type = context.get(key);
+        NexoBiomeSource source = new NexoBiomeSource(nexo, id, context.lookup(Registries.BIOME));
         return new LevelStem(type, new NexoChunkGenerator(source));
     }
 

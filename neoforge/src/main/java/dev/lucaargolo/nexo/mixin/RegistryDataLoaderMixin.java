@@ -1,7 +1,7 @@
 package dev.lucaargolo.nexo.mixin;
 
-import dev.lucaargolo.nexo.MinecraftRegistryHandler;
 import com.llamalad7.mixinextras.sugar.Local;
+import dev.lucaargolo.nexo.MinecraftRegistryHandler;
 import dev.lucaargolo.nexo.event.DynamicRegistrySetupEvent;
 import dev.lucaargolo.nexo.util.DynamicRegistryViewImpl;
 import net.minecraft.core.Registry;
@@ -11,7 +11,6 @@ import net.minecraft.resources.ResourceKey;
 import net.neoforged.neoforge.common.NeoForge;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Coerce;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -31,16 +30,15 @@ public class RegistryDataLoaderMixin {
             )
     )
     private static void nexo$registerDynamicFeatures(
-            @Coerce Object loadingFunction,
+            RegistryDataLoader.LoadingFunction loadingFunction,
             RegistryAccess registryAccess,
             List<RegistryDataLoader.RegistryData<?>> registryData,
             CallbackInfoReturnable<RegistryAccess.Frozen> cir,
             @Local(ordinal = 1) List<RegistryDataLoader.Loader<?>> loaders
     ) {
-        if (!MinecraftRegistryHandler.loadingResources()) {
+        if (!(loadingFunction instanceof MinecraftRegistryHandler.ResourceLoadingFunction)) {
             return;
         }
-
 
         Map<ResourceKey<? extends Registry<?>>, Registry<?>> registries = new IdentityHashMap<>(loaders.size());
 
@@ -48,7 +46,7 @@ public class RegistryDataLoaderMixin {
             registries.put(entry.registry().key(), entry.registry());
         }
 
-        NeoForge.EVENT_BUS.post(new DynamicRegistrySetupEvent(new DynamicRegistryViewImpl(registries)));
+        NeoForge.EVENT_BUS.post(new DynamicRegistrySetupEvent(new DynamicRegistryViewImpl(registries), registryAccess));
     }
 
 }
