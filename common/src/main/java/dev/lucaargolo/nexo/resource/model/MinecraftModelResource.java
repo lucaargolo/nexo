@@ -2,6 +2,7 @@ package dev.lucaargolo.nexo.resource.model;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.render.model.Model;
+import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.model.ModelResource;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
@@ -9,12 +10,9 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
 public final class MinecraftModelResource extends ModelResource {
-
-    private static final Map<Location, ModelResource> RESOURCE_MAP = new ConcurrentHashMap<>();
 
     private final boolean resolved;
 
@@ -29,13 +27,14 @@ public final class MinecraftModelResource extends ModelResource {
     }
 
     public static @NotNull ModelResource lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
-        ModelResource registered = RESOURCE_MAP.get(location);
+        Map<Location, ModelResource> resources = nexo.getResources(Resource.Type.MODEL);
+        ModelResource registered = resources.get(location);
         if (registered != null) {
             return registered;
         }
 
         Model loaded = Model.load(nexo, location);
-        return RESOURCE_MAP.computeIfAbsent(location, key -> new MinecraftModelResource(
+        return resources.computeIfAbsent(location, key -> new MinecraftModelResource(
                 location,
                 loaded != null,
                 loaded != null ? () -> loaded : () -> Model.load(nexo, location)
@@ -64,7 +63,7 @@ public final class MinecraftModelResource extends ModelResource {
         }
 
         ModelResource resource = new MinecraftModelResource(location, true, () -> loaded);
-        RESOURCE_MAP.put(location, resource);
+        nexo.getResources(Resource.Type.MODEL).put(location, resource);
         if (nexo.getSide() == Side.CLIENT) {
             nexo.getRenderingHandler().registerModel(resource);
         }

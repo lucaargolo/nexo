@@ -2,18 +2,16 @@ package dev.lucaargolo.nexo.resource.font;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.render.font.Font;
+import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.font.FontResource;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
 public final class MinecraftFontResource extends FontResource {
-
-    private static final Map<Location, FontResource> RESOURCE_MAP = new ConcurrentHashMap<>();
 
     private final boolean resolved;
 
@@ -28,13 +26,14 @@ public final class MinecraftFontResource extends FontResource {
     }
 
     public static @NotNull FontResource lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
-        FontResource registered = RESOURCE_MAP.get(location);
+        Map<Location, FontResource> resources = nexo.getResources(Resource.Type.FONT);
+        FontResource registered = resources.get(location);
         if (registered != null) {
             return registered;
         }
 
         Font loaded = Font.load(nexo, location);
-        return RESOURCE_MAP.computeIfAbsent(location, key -> new MinecraftFontResource(
+        return resources.computeIfAbsent(location, key -> new MinecraftFontResource(
                 location,
                 loaded != null,
                 loaded != null ? () -> loaded : () -> Font.load(nexo, location)
@@ -57,7 +56,7 @@ public final class MinecraftFontResource extends FontResource {
         }
 
         FontResource resource = new MinecraftFontResource(location, true, () -> loaded);
-        RESOURCE_MAP.put(location, resource);
+        nexo.getResources(Resource.Type.FONT).put(location, resource);
         if (nexo.getSide() == Side.CLIENT) {
             nexo.getRenderingHandler().fontHandler().register(location, loaded);
         }

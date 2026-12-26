@@ -4,6 +4,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.language.LanguageResource;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
@@ -12,11 +13,8 @@ import org.jetbrains.annotations.Nullable;
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 public final class MinecraftLanguageResource extends LanguageResource {
-
-    private static final @NotNull Map<Location, LanguageResource> RESOURCE_MAP = new ConcurrentHashMap<>();
 
     private MinecraftLanguageResource(
             @NotNull Location location,
@@ -27,7 +25,8 @@ public final class MinecraftLanguageResource extends LanguageResource {
     }
 
     public static @Nullable LanguageResource lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
-        LanguageResource registered = RESOURCE_MAP.get(location);
+        Map<Location, LanguageResource> resources = nexo.getResources(Resource.Type.LANGUAGE);
+        LanguageResource registered = resources.get(location);
         if (registered != null) {
             return registered;
         }
@@ -37,7 +36,7 @@ public final class MinecraftLanguageResource extends LanguageResource {
         }
         try {
             LanguageResource parsed = parse(location, data);
-            LanguageResource cached = RESOURCE_MAP.putIfAbsent(location, parsed);
+            LanguageResource cached = resources.putIfAbsent(location, parsed);
             return cached == null ? parsed : cached;
         } catch (RuntimeException exception) {
             NexoMinecraft.LOGGER.warn("Could not parse language resource {}", location, exception);
@@ -68,7 +67,7 @@ public final class MinecraftLanguageResource extends LanguageResource {
             @NotNull NexoMinecraft nexo,
             @NotNull LanguageResource resource
     ) {
-        RESOURCE_MAP.put(resource.location(), resource);
+        nexo.getResources(Resource.Type.LANGUAGE).put(resource.location(), resource);
         nexo.getLanguageHandler().register(resource);
         return resource;
     }

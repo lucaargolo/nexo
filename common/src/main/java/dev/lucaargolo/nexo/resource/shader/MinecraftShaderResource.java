@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.resource.shader;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.shader.ShaderResource;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
@@ -8,12 +9,9 @@ import org.jetbrains.annotations.Nullable;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
 public final class MinecraftShaderResource extends ShaderResource {
-
-    private static final Map<Location, ShaderResource> RESOURCE_MAP = new ConcurrentHashMap<>();
 
     private final boolean resolved;
 
@@ -28,13 +26,14 @@ public final class MinecraftShaderResource extends ShaderResource {
     }
 
     public static @NotNull ShaderResource lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
-        ShaderResource registered = RESOURCE_MAP.get(location);
+        Map<Location, ShaderResource> resources = nexo.getResources(Resource.Type.SHADER);
+        ShaderResource registered = resources.get(location);
         if (registered != null) {
             return registered;
         }
 
         String source = lookupShader(nexo, location);
-        return RESOURCE_MAP.computeIfAbsent(location, key -> new MinecraftShaderResource(
+        return resources.computeIfAbsent(location, key -> new MinecraftShaderResource(
                 location,
                 source != null,
                 source != null ? () -> source : () -> lookupShader(nexo, location)
@@ -68,7 +67,7 @@ public final class MinecraftShaderResource extends ShaderResource {
                 true,
                 () -> new String(data, StandardCharsets.UTF_8)
         );
-        RESOURCE_MAP.put(location, shader);
+        nexo.getResources(Resource.Type.SHADER).put(location, shader);
         return shader;
     }
 

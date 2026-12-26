@@ -2,20 +2,16 @@ package dev.lucaargolo.nexo.resource.audio;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.audio.Audio;
+import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.audio.AudioResource;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Collection;
-import java.util.Collections;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
 public final class MinecraftAudioResource extends AudioResource {
-
-    private static final Map<Location, AudioResource> RESOURCE_MAP = new ConcurrentHashMap<>();
 
     private final boolean resolved;
 
@@ -30,13 +26,14 @@ public final class MinecraftAudioResource extends AudioResource {
     }
 
     public static @NotNull AudioResource lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
-        AudioResource registered = RESOURCE_MAP.get(location);
+        Map<Location, AudioResource> resources = nexo.getResources(Resource.Type.AUDIO);
+        AudioResource registered = resources.get(location);
         if (registered != null) {
             return registered;
         }
 
         Audio loaded = Audio.load(nexo, location);
-        return RESOURCE_MAP.computeIfAbsent(location, key -> new MinecraftAudioResource(
+        return resources.computeIfAbsent(location, key -> new MinecraftAudioResource(
                 location,
                 loaded != null,
                 loaded != null ? () -> loaded : () -> Audio.load(nexo, location)
@@ -65,17 +62,9 @@ public final class MinecraftAudioResource extends AudioResource {
         }
 
         AudioResource resource = new MinecraftAudioResource(location, true, () -> loaded);
-        RESOURCE_MAP.put(location, resource);
+        nexo.getResources(Resource.Type.AUDIO).put(location, resource);
         nexo.getAudioHandler().registerResource(resource);
         return resource;
-    }
-
-    public static @Nullable AudioResource getRegistered(@NotNull Location location) {
-        return RESOURCE_MAP.get(location);
-    }
-
-    public static @NotNull Collection<@NotNull AudioResource> all() {
-        return Collections.unmodifiableCollection(RESOURCE_MAP.values());
     }
 
 }

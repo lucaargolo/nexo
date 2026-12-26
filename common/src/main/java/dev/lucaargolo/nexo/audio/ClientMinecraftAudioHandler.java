@@ -8,6 +8,7 @@ import dev.lucaargolo.nexo.api.audio.SoundAttenuation;
 import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.render.Text;
+import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.audio.AudioResource;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -15,7 +16,6 @@ import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
-import dev.lucaargolo.nexo.resource.audio.MinecraftAudioResource;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
 import dev.lucaargolo.nexo.unit.sound.MinecraftSoundUnit;
 import net.minecraft.client.Minecraft;
@@ -151,7 +151,7 @@ public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
     public void injectSounds(@NotNull Map<ResourceLocation, WeighedSoundEvents> registry, @NotNull SoundEngine soundEngine) {
         virtualPathToResource.clear();
 
-        for (AudioResource resource : MinecraftAudioResource.all()) {
+        for (AudioResource resource : this.nexo.getResources(Resource.Type.AUDIO).values()) {
             ResourceLocation id = NexoMinecraft.rl(resource.location());
             virtualPathToResource.put(Sound.SOUND_LISTER.idToFile(id), resource.location());
             virtualPathToResource.put(id, resource.location());
@@ -219,15 +219,16 @@ public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
     }
 
     private @Nullable AudioResource resolveAudioResource(@NotNull ResourceLocation path) {
+        Map<Location, AudioResource> resources = this.nexo.getResources(Resource.Type.AUDIO);
         Location mapped = virtualPathToResource.get(path);
         if (mapped != null) {
-            AudioResource registered = MinecraftAudioResource.getRegistered(mapped);
+            AudioResource registered = resources.get(mapped);
             if (registered != null) {
                 return registered;
             }
         }
         Location direct = NexoMinecraft.id(path);
-        return MinecraftAudioResource.getRegistered(direct);
+        return resources.get(direct);
     }
 
     private static @NotNull AudioFormat toJavaAudioFormat(@NotNull Audio.Format format) {

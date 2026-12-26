@@ -152,6 +152,7 @@ public abstract class NexoMinecraft implements Nexo {
 
     private final Map<Class<?>, Map<Event.Priority, CopyOnWriteArrayList<Predicate<?>>>> listeners = new ConcurrentHashMap<>();
     private final Map<ResourceKey<LootTable>, MinecraftLoot> wrappedLoots = new ConcurrentHashMap<>();
+    private final Map<Resource.Type<?>, Map<Location, Resource<?>>> resources = new ConcurrentHashMap<>();
 
     public NexoMinecraft() {
         this.builtinHandler = new NexoBuiltinHandler(this);
@@ -231,6 +232,11 @@ public abstract class NexoMinecraft implements Nexo {
 
     public @NotNull Map<ResourceKey<LootTable>, MinecraftLoot> getWrappedLoots() {
         return this.wrappedLoots;
+    }
+
+    @SuppressWarnings("unchecked")
+    public <R extends Resource<R>> @NotNull Map<Location, R> getResources(@NotNull Resource.Type<R> type) {
+        return (Map<Location, R>) this.resources.computeIfAbsent(type, k -> new ConcurrentHashMap<>());
     }
 
     public @NotNull MinecraftUniverse serverToUniverse(@NotNull MinecraftServer server) {
