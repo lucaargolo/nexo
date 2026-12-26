@@ -5,7 +5,6 @@ import dev.lucaargolo.nexo.api.render.font.Font;
 import dev.lucaargolo.nexo.api.resource.font.FontResource;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
-import dev.lucaargolo.nexo.render.font.MinecraftFont;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
@@ -60,7 +59,7 @@ public final class MinecraftFontResource extends FontResource {
         FontResource resource = new MinecraftFontResource(location, true, () -> loaded);
         RESOURCE_MAP.put(location, resource);
         if (nexo.getSide() == Side.CLIENT) {
-            MinecraftFont.register(location, loaded);
+            nexo.getRenderingHandler().fontHandler().register(location, loaded);
         }
         return resource;
     }

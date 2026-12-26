@@ -28,6 +28,7 @@ import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
 import dev.lucaargolo.nexo.render.atlas.MinecraftAtlasHandler;
+import dev.lucaargolo.nexo.render.font.MinecraftFont;
 import dev.lucaargolo.nexo.render.model.NexoUnbakedModel;
 import dev.lucaargolo.nexo.render.shader.MinecraftShaderHandler;
 import net.minecraft.client.gui.GuiGraphics;
@@ -63,11 +64,13 @@ public abstract class MinecraftRenderingHandler {
 
     protected final MinecraftAtlasHandler atlasHandler;
     protected final MinecraftShaderHandler shaderHandler;
+    protected final MinecraftFont fontHandler;
 
     public MinecraftRenderingHandler(NexoMinecraft nexo) {
         this.nexo = nexo;
         this.atlasHandler = new MinecraftAtlasHandler(nexo);
         this.shaderHandler = new MinecraftShaderHandler();
+        this.fontHandler = new MinecraftFont();
     }
 
     public MinecraftAtlasHandler atlasHandler() {
@@ -76,6 +79,10 @@ public abstract class MinecraftRenderingHandler {
 
     public MinecraftShaderHandler shaderHandler() {
         return shaderHandler;
+    }
+
+    public MinecraftFont fontHandler() {
+        return fontHandler;
     }
 
     public void init() {

@@ -38,7 +38,6 @@ import java.util.List;
 import com.mojang.blaze3d.font.TrueTypeGlyphProvider;
 import java.util.Map;
 import java.util.Set;
-import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
@@ -52,27 +51,32 @@ public final class MinecraftFont {
     private static final float MINECRAFT_X_HEIGHT = 5.0F;
     private static final float OVERSAMPLE = 4.0F;
 
-    private static final Map<Location, Font> REGISTERED_FONTS = new ConcurrentHashMap<>();
-    private static final Map<Location, GlyphProvider> REGISTERED_PROVIDERS = new ConcurrentHashMap<>();
-    /* The weak key follows the GlyphRenderTypes instance owned by a FontSet/reload. */
-    private static final Map<GlyphRenderTypes, GlyphRenderTypes> LINEAR_RENDER_TYPES = new WeakHashMap<>();
+    private static @Nullable MinecraftFont instance;
 
-    private static volatile FontManager activeFontManager;
+    private final Map<Location, Font> registeredFonts = new ConcurrentHashMap<>();
+    private final Map<Location, GlyphProvider> registeredProviders = new ConcurrentHashMap<>();
 
-    private MinecraftFont() {
+    private @Nullable FontManager activeFontManager;
+
+    public MinecraftFont() {
+        instance = this;
     }
 
-    public static void register(Location location, Font font) {
-        REGISTERED_FONTS.put(location, font);
-        installInActiveFontManager(location);
+    public static @Nullable MinecraftFont instance() {
+        return instance;
     }
 
-    public static boolean useLinearFiltering(ResourceLocation fontId) {
+    public void register(Location location, Font font) {
+        this.registeredFonts.put(location, font);
+        this.installInActiveFontManager(location);
+    }
+
+    public boolean useLinearFiltering(ResourceLocation fontId) {
         // FontSet stores each registered font atlas as <font-id>/<texture-index>.
         String path = fontId.getPath();
         Font matchedFont = null;
         int matchedPathLength = -1;
-        for (Map.Entry<Location, Font> entry : REGISTERED_FONTS.entrySet()) {
+        for (Map.Entry<Location, Font> entry : this.registeredFonts.entrySet()) {
             Location location = entry.getKey();
             if (location.namespace().equals(fontId.getNamespace())
                     && (path.equals(location.path()) || path.startsWith(location.path() + "/"))
@@ -85,19 +89,11 @@ public final class MinecraftFont {
     }
 
     public static @NotNull GlyphRenderTypes linearFilteringRenderTypes(@NotNull GlyphRenderTypes renderTypes) {
-        synchronized (LINEAR_RENDER_TYPES) {
-            GlyphRenderTypes cached = LINEAR_RENDER_TYPES.get(renderTypes);
-            if (cached != null) {
-                return cached;
-            }
-            GlyphRenderTypes filtered = new GlyphRenderTypes(
-                    linearFilteringRenderType(renderTypes.normal()),
-                    linearFilteringRenderType(renderTypes.seeThrough()),
-                    linearFilteringRenderType(renderTypes.polygonOffset())
-            );
-            LINEAR_RENDER_TYPES.put(renderTypes, filtered);
-            return filtered;
-        }
+        return new GlyphRenderTypes(
+                linearFilteringRenderType(renderTypes.normal()),
+                linearFilteringRenderType(renderTypes.seeThrough()),
+                linearFilteringRenderType(renderTypes.polygonOffset())
+        );
     }
 
     private static RenderType linearFilteringRenderType(RenderType delegate) {
@@ -119,34 +115,31 @@ public final class MinecraftFont {
         };
     }
 
-    public static void reloadRegisteredFonts(@NotNull FontManager fontManager) {
-        activeFontManager = fontManager;
-        synchronized (LINEAR_RENDER_TYPES) {
-            LINEAR_RENDER_TYPES.clear();
-        }
-        REGISTERED_PROVIDERS.clear();
-        REGISTERED_FONTS.forEach((location, font) -> {
+    public void reloadRegisteredFonts(@NotNull FontManager fontManager) {
+        this.activeFontManager = fontManager;
+        this.registeredProviders.clear();
+        this.registeredFonts.forEach((location, font) -> {
             try {
-                installFont(fontManager, location, font);
+                this.installFont(fontManager, location, font);
             } catch (Exception e) {
                 NexoMinecraft.LOGGER.error("Failed to register font {} during Minecraft font reload", location, e);
             }
         });
     }
 
-    private static void installInActiveFontManager(Location location) {
-        FontManager fontManager = activeFontManager;
+    private void installInActiveFontManager(Location location) {
+        FontManager fontManager = this.activeFontManager;
         if (fontManager == null) {
             return;
         }
 
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.isSameThread()) {
-            installCurrentFont(fontManager, location);
+            this.installCurrentFont(fontManager, location);
         } else {
             minecraft.execute(() -> {
                 try {
-                    installCurrentFont(fontManager, location);
+                    this.installCurrentFont(fontManager, location);
                 } catch (Exception e) {
                     NexoMinecraft.LOGGER.error("Failed to register font {} in Minecraft", location, e);
                 }
@@ -154,15 +147,15 @@ public final class MinecraftFont {
         }
     }
 
-    private static void installCurrentFont(FontManager fontManager, Location location) {
-        Font font = REGISTERED_FONTS.get(location);
+    private void installCurrentFont(FontManager fontManager, Location location) {
+        Font font = this.registeredFonts.get(location);
         if (font == null) {
             return;
         }
-        installFont(fontManager, location, font);
+        this.installFont(fontManager, location, font);
     }
 
-    private static void installFont(FontManager fontManager, Location location, Font font) {
+    private void installFont(FontManager fontManager, Location location, Font font) {
         ResourceLocation fontId = NexoMinecraft.rl(location);
         GlyphProvider provider = createProvider(fontId, font);
         FontSet fontSet = new FontSet(fontManager.textureManager, fontId);
@@ -172,7 +165,7 @@ public final class MinecraftFont {
             fontSet.reload(List.of(new GlyphProvider.Conditional(provider, FontOption.Filter.ALWAYS_PASS)), Set.of());
 
             FontSet previousFontSet = fontManager.fontSets.put(fontId, fontSet);
-            GlyphProvider previousProvider = REGISTERED_PROVIDERS.put(location, provider);
+            GlyphProvider previousProvider = this.registeredProviders.put(location, provider);
             fontManager.providersToClose.add(provider);
             fontManager.lastFontSetCache = null;
             installed = true;

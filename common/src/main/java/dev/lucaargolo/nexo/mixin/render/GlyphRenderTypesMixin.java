@@ -16,7 +16,8 @@ public abstract class GlyphRenderTypesMixin {
             ResourceLocation fontId,
             CallbackInfoReturnable<GlyphRenderTypes> callbackInfo
     ) {
-        if (MinecraftFont.useLinearFiltering(fontId)) {
+        MinecraftFont fontHandler = MinecraftFont.instance();
+        if (fontHandler != null && fontHandler.useLinearFiltering(fontId)) {
             callbackInfo.setReturnValue(MinecraftFont.linearFilteringRenderTypes(callbackInfo.getReturnValue()));
         }
     }

@@ -12,7 +12,10 @@ public abstract class FontManagerMixin {
 
     @Inject(method = "apply", at = @At("TAIL"))
     private void reloadRegisteredFonts(CallbackInfo callbackInfo) {
-        MinecraftFont.reloadRegisteredFonts((FontManager) (Object) this);
+        MinecraftFont fontHandler = MinecraftFont.instance();
+        if (fontHandler != null) {
+            fontHandler.reloadRegisteredFonts((FontManager) (Object) this);
+        }
     }
 
 }
