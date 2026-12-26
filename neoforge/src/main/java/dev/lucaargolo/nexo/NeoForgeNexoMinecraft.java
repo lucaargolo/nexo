@@ -24,7 +24,6 @@ import dev.lucaargolo.nexo.render.font.MinecraftFont;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
 import dev.lucaargolo.nexo.unit.world.MinecraftUniverse;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
-import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -93,43 +92,13 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
         NeoForge.EVENT_BUS.addListener(LevelTickEvent.Post.class, event -> this.tickWorld(event.getLevel()));
     }
 
-    @SideExclusive(Side.CLIENT)
-    private void initClient() {
-        NeoForge.EVENT_BUS.addListener(FontEvent.Reload.class, event -> this.getRenderingHandler().fontHandler().reloadRegisteredFonts(event.fontManager()));
-        NeoForge.EVENT_BUS.addListener(FontEvent.GlyphTypes.class, event -> {
-            if (this.getRenderingHandler().fontHandler().useLinearFiltering(event.fontId())) {
-                event.renderTypes(MinecraftFont.linearFilteringRenderTypes(event.renderTypes()));
-            }
-        });
-        if (this.getAudioHandler() instanceof ClientMinecraftAudioHandler audioHandler) {
-            NeoForge.EVENT_BUS.addListener(SoundEngineEvent.CompleteBuffer.class, event -> event.resolved(audioHandler.resolveCompleteBuffer(event.soundId())));
-            NeoForge.EVENT_BUS.addListener(SoundEngineEvent.Stream.class, event -> event.resolved(audioHandler.resolveAudioStream(event.location(), event.loop())));
-            NeoForge.EVENT_BUS.addListener(SoundEngineEvent.Inject.class, event -> audioHandler.injectSounds(event.registry(), event.soundEngine()));
-        }
-        if (this.getParticleHandler() instanceof ClientMinecraftParticleHandler particleHandler) {
-            NeoForge.EVENT_BUS.addListener(ParticleEngineEvent.Create.class, event -> particleHandler.spawnFromMinecraft(event.particle(), event.x(), event.y(), event.z(), event.xSpeed(), event.ySpeed(), event.zSpeed()));
-            NeoForge.EVENT_BUS.addListener(ParticleEngineEvent.Tick.class, event -> particleHandler.tick());
-            NeoForge.EVENT_BUS.addListener(ParticleEngineEvent.Clear.class, event -> particleHandler.clear());
-        }
-        NeoForge.EVENT_BUS.addListener(RegisterClientCommandsEvent.class, event -> this.getCommandHandler().registerClient(event.getDispatcher()));
-        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingIn.class, event -> this.onClientJoin(event.getPlayer().connection));
-        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, event -> this.onClientDisconnect());
-        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> this.getTestHandler().onClientTick());
-    }
-
-    private void registerPackets(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playBidirectional(MinecraftPacketPayload.TYPE, MinecraftPacketPayload.CODEC, (payload, context) ->
-                this.handleMinecraftPacket(payload, this.entityToUnit(context.player()))
-        );
+    public IEventBus modBus() {
+        return modBus;
     }
 
     @Override
     public @Nullable Mod getMod(@NotNull String id) {
         return this.discoveryHandler.getMod(id);
-    }
-
-    public IEventBus modBus() {
-        return modBus;
     }
 
     @Override
@@ -199,6 +168,36 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
         } else {
             LOGGER.error("Cannot send packet {} to unsupported receiver {}", payload.packet().location(), receiver);
         }
+    }
+
+    @SideExclusive(Side.CLIENT)
+    private void initClient() {
+        NeoForge.EVENT_BUS.addListener(FontEvent.Reload.class, event -> this.getRenderingHandler().fontHandler().reloadRegisteredFonts(event.fontManager()));
+        NeoForge.EVENT_BUS.addListener(FontEvent.GlyphTypes.class, event -> {
+            if (this.getRenderingHandler().fontHandler().useLinearFiltering(event.fontId())) {
+                event.renderTypes(MinecraftFont.linearFilteringRenderTypes(event.renderTypes()));
+            }
+        });
+        if (this.getAudioHandler() instanceof ClientMinecraftAudioHandler audioHandler) {
+            NeoForge.EVENT_BUS.addListener(SoundEngineEvent.CompleteBuffer.class, event -> event.resolved(audioHandler.resolveCompleteBuffer(event.soundId())));
+            NeoForge.EVENT_BUS.addListener(SoundEngineEvent.Stream.class, event -> event.resolved(audioHandler.resolveAudioStream(event.location(), event.loop())));
+            NeoForge.EVENT_BUS.addListener(SoundEngineEvent.Inject.class, event -> audioHandler.injectSounds(event.registry(), event.soundEngine()));
+        }
+        if (this.getParticleHandler() instanceof ClientMinecraftParticleHandler particleHandler) {
+            NeoForge.EVENT_BUS.addListener(ParticleEngineEvent.Create.class, event -> particleHandler.spawnFromMinecraft(event.particle(), event.x(), event.y(), event.z(), event.xSpeed(), event.ySpeed(), event.zSpeed()));
+            NeoForge.EVENT_BUS.addListener(ParticleEngineEvent.Tick.class, event -> particleHandler.tick());
+            NeoForge.EVENT_BUS.addListener(ParticleEngineEvent.Clear.class, event -> particleHandler.clear());
+        }
+        NeoForge.EVENT_BUS.addListener(RegisterClientCommandsEvent.class, event -> this.getCommandHandler().registerClient(event.getDispatcher()));
+        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingIn.class, event -> this.onClientJoin(event.getPlayer().connection));
+        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, event -> this.onClientDisconnect());
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> this.getTestHandler().onClientTick());
+    }
+
+    private void registerPackets(RegisterPayloadHandlersEvent event) {
+        event.registrar("1").playBidirectional(MinecraftPacketPayload.TYPE, MinecraftPacketPayload.CODEC, (payload, context) ->
+                this.handleMinecraftPacket(payload, this.entityToUnit(context.player()))
+        );
     }
 
 }

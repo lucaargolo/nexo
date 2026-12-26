@@ -95,14 +95,6 @@ import java.util.stream.Stream;
 
 public abstract class MinecraftTestHandler {
 
-    public static final String PROPERTY = "nexo.test";
-    public static final String ROLE_PROPERTY = "nexo.test.role";
-    public static final String TARGET_PROPERTY = "nexo.test.target";
-    public static final String CLIENT_INDEX_PROPERTY = "nexo.test.clientIndex";
-    public static final String SERVER_PORT_PROPERTY = "nexo.test.serverPort";
-    public static final String WIDTH_PROPERTY = "nexo.test.width";
-    public static final String HEIGHT_PROPERTY = "nexo.test.height";
-
     private static final String IPC_PREFIX = "@@NEXO_TEST_IPC@@";
     private static final Gson GSON = new Gson();
     private static final PrintStream RAW_STDOUT = new PrintStream(new FileOutputStream(FileDescriptor.out), true, StandardCharsets.UTF_8);
@@ -111,13 +103,23 @@ public abstract class MinecraftTestHandler {
     private static final BlockPos SPAWN_POS = new BlockPos(0, 64, 0);
     private static final long FIXED_TIME = 6000L;
 
+    public static final String PROPERTY = "nexo.test";
+    public static final String ROLE_PROPERTY = "nexo.test.role";
+    public static final String TARGET_PROPERTY = "nexo.test.target";
+    public static final String CLIENT_INDEX_PROPERTY = "nexo.test.clientIndex";
+    public static final String SERVER_PORT_PROPERTY = "nexo.test.serverPort";
+    public static final String WIDTH_PROPERTY = "nexo.test.width";
+    public static final String HEIGHT_PROPERTY = "nexo.test.height";
+
     protected final @NotNull NexoMinecraft nexo;
+
     private final @NotNull Map<Location, TestBase> tests = new LinkedHashMap<>();
     private final @NotNull Map<String, CompletableFuture<Void>> signalWaiters = new ConcurrentHashMap<>();
     private final @NotNull Set<String> receivedSignals = ConcurrentHashMap.newKeySet();
     private final @NotNull AtomicLong clientTicks = new AtomicLong();
     private final @NotNull AtomicBoolean workerConnected = new AtomicBoolean();
     private final @NotNull AtomicBoolean stdinStarted = new AtomicBoolean();
+
     private final @NotNull ExecutorService workerExecutor = Executors.newSingleThreadExecutor(runnable -> {
         Thread thread = new Thread(runnable, "nexo-test-worker");
         thread.setDaemon(true);
@@ -129,80 +131,6 @@ public abstract class MinecraftTestHandler {
     protected MinecraftTestHandler(@NotNull NexoMinecraft nexo) {
         this.nexo = nexo;
     }
-
-    // -------------------------------------------------------------------------
-    // Mode / property helpers
-    // -------------------------------------------------------------------------
-
-    public static boolean isEnabled() {
-        String value = System.getProperty(PROPERTY);
-        return value != null && !value.isBlank() && !"false".equalsIgnoreCase(value.trim());
-    }
-
-    public static @Nullable String filter() {
-        String value = System.getProperty(PROPERTY);
-        if (value == null) {
-            return null;
-        }
-        String trimmed = value.trim();
-        return (trimmed.isEmpty() || "true".equalsIgnoreCase(trimmed) || "false".equalsIgnoreCase(trimmed)) ? null : trimmed;
-    }
-
-    public static boolean matchesFilter(@NotNull Location location) {
-        String filter = filter();
-        if (filter == null) {
-            return true;
-        }
-        String full = location.toString();
-        return filter.endsWith("*") ? full.startsWith(filter.substring(0, filter.length() - 1)) : full.equals(filter);
-    }
-
-    public static @NotNull Role role() {
-        String value = System.getProperty(ROLE_PROPERTY);
-        if (value == null || value.isBlank()) {
-            return Role.ORCHESTRATOR;
-        }
-        return switch (value.trim().toLowerCase()) {
-            case "server" -> Role.SERVER;
-            case "client" -> Role.CLIENT;
-            default -> Role.ORCHESTRATOR;
-        };
-    }
-
-    public static boolean isOrchestrator() {
-        return isEnabled() && role() == Role.ORCHESTRATOR;
-    }
-
-    public static boolean isWorker() {
-        return isEnabled() && role() != Role.ORCHESTRATOR;
-    }
-
-    public static @Nullable Location target() {
-        String value = System.getProperty(TARGET_PROPERTY);
-        return (value == null || value.isBlank()) ? null : Location.parse(value.trim());
-    }
-
-    public static int clientIndex() {
-        return Integer.getInteger(CLIENT_INDEX_PROPERTY, 0);
-    }
-
-    public static int configuredWidth() {
-        return Integer.getInteger(WIDTH_PROPERTY, TestBase.DEFAULT_WIDTH);
-    }
-
-    public static int configuredHeight() {
-        return Integer.getInteger(HEIGHT_PROPERTY, TestBase.DEFAULT_HEIGHT);
-    }
-
-    public enum Role {
-        ORCHESTRATOR,
-        SERVER,
-        CLIENT
-    }
-
-    // -------------------------------------------------------------------------
-    // Registration & lifecycle hooks
-    // -------------------------------------------------------------------------
 
     public final void register(@NotNull Location location, @NotNull TestBase test) {
         Objects.requireNonNull(location, "location");
@@ -279,10 +207,6 @@ public abstract class MinecraftTestHandler {
         return clientTicks.get();
     }
 
-    // -------------------------------------------------------------------------
-    // Signals & worker IPC (stdin / stdout)
-    // -------------------------------------------------------------------------
-
     public final void sendSignal(@NotNull Location test, @NotNull String key) {
         String fullKey = test + "#" + key;
         markSignalReceived(fullKey);
@@ -311,6 +235,8 @@ public abstract class MinecraftTestHandler {
         }
     }
 
+    protected abstract @NotNull ProcessBuilder createWorkerProcess(@NotNull Side side, @NotNull Path runDir, @NotNull Map<String, String> properties, int clientIndex);
+
     private void markSignalReceived(@NotNull String fullKey) {
         receivedSignals.add(fullKey);
         CompletableFuture<Void> waiter = signalWaiters.get(fullKey);
@@ -337,19 +263,6 @@ public abstract class MinecraftTestHandler {
         }, "nexo-test-ipc-in");
         thread.setDaemon(true);
         thread.start();
-    }
-
-    private static void emitWorkerIpc(@NotNull JsonObject msg) {
-        synchronized (STDOUT_LOCK) {
-            RAW_STDOUT.println(IPC_PREFIX + GSON.toJson(msg));
-            RAW_STDOUT.flush();
-        }
-    }
-
-    private static @NotNull JsonObject ipcMessage(@NotNull String type) {
-        JsonObject object = new JsonObject();
-        object.addProperty("type", type);
-        return object;
     }
 
     private void sendHello(@NotNull String role, int clientIndex) {
@@ -426,18 +339,6 @@ public abstract class MinecraftTestHandler {
         sendResult(testId, passed, error, Duration.ofNanos(System.nanoTime() - start).toMillis());
     }
 
-    private static void waitForServerDisconnect(@NotNull MinecraftServer server, @NotNull Duration timeout) {
-        long deadline = System.nanoTime() + timeout.toNanos();
-        while (!server.getPlayerList().getPlayers().isEmpty() && System.nanoTime() < deadline) {
-            try {
-                Thread.sleep(25);
-            } catch (InterruptedException exception) {
-                Thread.currentThread().interrupt();
-                return;
-            }
-        }
-    }
-
     @SideExclusive(Side.CLIENT)
     private @Nullable String runClientTest(@NotNull TestBase test, int serverPort) throws Exception {
         int clientIndex = clientIndex();
@@ -458,20 +359,6 @@ public abstract class MinecraftTestHandler {
         }
         return tempClientWorld;
     }
-
-    private static void waitForServerPlayers(@NotNull MinecraftServer server, int expectedClients, @NotNull Duration timeout) throws InterruptedException {
-        long deadline = System.nanoTime() + timeout.toNanos();
-        while (server.getPlayerList().getPlayers().size() < expectedClients) {
-            if (System.nanoTime() > deadline) {
-                throw new AssertionError("Timed out waiting for " + expectedClients + " test client(s) to join server");
-            }
-            Thread.sleep(50);
-        }
-    }
-
-    // -------------------------------------------------------------------------
-    // Orchestrator
-    // -------------------------------------------------------------------------
 
     private int executeOrchestrator() throws Exception {
         List<Map.Entry<Location, TestBase>> selected = tests.entrySet().stream()
@@ -727,6 +614,211 @@ public abstract class MinecraftTestHandler {
         return worker;
     }
 
+    public static boolean isEnabled() {
+        String value = System.getProperty(PROPERTY);
+        return value != null && !value.isBlank() && !"false".equalsIgnoreCase(value.trim());
+    }
+
+    public static @Nullable String filter() {
+        String value = System.getProperty(PROPERTY);
+        if (value == null) {
+            return null;
+        }
+        String trimmed = value.trim();
+        return (trimmed.isEmpty() || "true".equalsIgnoreCase(trimmed) || "false".equalsIgnoreCase(trimmed)) ? null : trimmed;
+    }
+
+    public static boolean matchesFilter(@NotNull Location location) {
+        String filter = filter();
+        if (filter == null) {
+            return true;
+        }
+        String full = location.toString();
+        return filter.endsWith("*") ? full.startsWith(filter.substring(0, filter.length() - 1)) : full.equals(filter);
+    }
+
+    public static @NotNull Role role() {
+        String value = System.getProperty(ROLE_PROPERTY);
+        if (value == null || value.isBlank()) {
+            return Role.ORCHESTRATOR;
+        }
+        return switch (value.trim().toLowerCase()) {
+            case "server" -> Role.SERVER;
+            case "client" -> Role.CLIENT;
+            default -> Role.ORCHESTRATOR;
+        };
+    }
+
+    public static boolean isOrchestrator() {
+        return isEnabled() && role() == Role.ORCHESTRATOR;
+    }
+
+    public static boolean isWorker() {
+        return isEnabled() && role() != Role.ORCHESTRATOR;
+    }
+
+    public static @Nullable Location target() {
+        String value = System.getProperty(TARGET_PROPERTY);
+        return (value == null || value.isBlank()) ? null : Location.parse(value.trim());
+    }
+
+    public static int clientIndex() {
+        return Integer.getInteger(CLIENT_INDEX_PROPERTY, 0);
+    }
+
+    public static int configuredWidth() {
+        return Integer.getInteger(WIDTH_PROPERTY, TestBase.DEFAULT_WIDTH);
+    }
+
+    public static int configuredHeight() {
+        return Integer.getInteger(HEIGHT_PROPERTY, TestBase.DEFAULT_HEIGHT);
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static void resetClientState(int width, int height) {
+        ClientState.STATE.set(RenderState.defaults(width, height));
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static void applyResolution(@NotNull Minecraft minecraft, int width, int height) {
+        ClientState.STATE.updateAndGet(state -> state.withResolution(width, height));
+        Window window = minecraft.getWindow();
+        if (window.getWindow() != 0L) {
+            GLFW.glfwSetWindowSize(window.getWindow(), width, height);
+        }
+        window.setWidth(width);
+        window.setHeight(height);
+        RenderTarget mainTarget = minecraft.getMainRenderTarget();
+        if (mainTarget.width != width || mainTarget.height != height) {
+            mainTarget.resize(width, height, Minecraft.ON_OSX);
+        }
+        minecraft.resizeDisplay();
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static void setCamera(double x, double y, double z, float yaw, float pitch, float roll) {
+        ClientState.STATE.updateAndGet(state -> state.withCamera(x, y, z, yaw, pitch, roll));
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static void setFov(float value) {
+        ClientState.STATE.updateAndGet(state -> state.withFov(value));
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static void setRenderHand(boolean value) {
+        ClientState.STATE.updateAndGet(state -> state.withRenderHand(value));
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static void setBackgroundColor(float r, float g, float b) {
+        ClientState.STATE.updateAndGet(state -> state.withBackground(r, g, b));
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static int targetWidth() {
+        return ClientState.STATE.get().targetWidth();
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static int targetHeight() {
+        return ClientState.STATE.get().targetHeight();
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static boolean hasCameraOverride() {
+        return ClientState.STATE.get().cameraOverride();
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static double cameraX() {
+        return ClientState.STATE.get().cameraX();
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static double cameraY() {
+        return ClientState.STATE.get().cameraY();
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static double cameraZ() {
+        return ClientState.STATE.get().cameraZ();
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static float cameraYaw() {
+        return ClientState.STATE.get().cameraYaw();
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static float cameraPitch() {
+        return ClientState.STATE.get().cameraPitch();
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static float cameraRoll() {
+        return ClientState.STATE.get().cameraRoll();
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static float fov() {
+        return ClientState.STATE.get().fov();
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static boolean renderHand() {
+        return ClientState.STATE.get().renderHand();
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static float backgroundRed() {
+        return ClientState.STATE.get().backgroundRed();
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static float backgroundGreen() {
+        return ClientState.STATE.get().backgroundGreen();
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static float backgroundBlue() {
+        return ClientState.STATE.get().backgroundBlue();
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static void onFrameRendered(@NotNull Minecraft minecraft) {
+        ClientState.FRAME_COUNT.incrementAndGet();
+        Consumer<Minecraft> task;
+        while ((task = ClientState.RENDER_TASKS.poll()) != null) {
+            task.accept(minecraft);
+        }
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static long frameCount() {
+        return ClientState.FRAME_COUNT.get();
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public static @NotNull CompletableFuture<Image> captureScreenshot() {
+        CompletableFuture<Image> future = new CompletableFuture<>();
+        ClientState.RENDER_TASKS.add(minecraft -> {
+            try {
+                RenderTarget target = minecraft.getMainRenderTarget();
+                RenderState state = ClientState.STATE.get();
+                if (target.width != state.targetWidth() || target.height != state.targetHeight()) {
+                    applyResolution(minecraft, state.targetWidth(), state.targetHeight());
+                }
+                try (NativeImage nativeImage = Screenshot.takeScreenshot(minecraft.getMainRenderTarget())) {
+                    future.complete(new Image(nativeImage.asByteArray()));
+                }
+            } catch (IOException | RuntimeException exception) {
+                future.completeExceptionally(new NexoException("Failed to capture headless client screenshot", exception));
+            }
+        });
+        return future;
+    }
+
     protected static @NotNull List<String> buildBaseWorkerCommand(@NotNull Side side, @NotNull Map<String, String> properties, @Nullable UnaryOperator<String> jvmArgMapper) {
         String javaBin = ProcessHandle.current().info().command()
                 .orElse(Path.of(System.getProperty("java.home"), "bin", "java").toString());
@@ -770,11 +862,40 @@ public abstract class MinecraftTestHandler {
         return command;
     }
 
-    protected abstract @NotNull ProcessBuilder createWorkerProcess(@NotNull Side side, @NotNull Path runDir, @NotNull Map<String, String> properties, int clientIndex);
+    private static void emitWorkerIpc(@NotNull JsonObject msg) {
+        synchronized (STDOUT_LOCK) {
+            RAW_STDOUT.println(IPC_PREFIX + GSON.toJson(msg));
+            RAW_STDOUT.flush();
+        }
+    }
 
-    // -------------------------------------------------------------------------
-    // Deterministic void-world setup & cleanup
-    // -------------------------------------------------------------------------
+    private static @NotNull JsonObject ipcMessage(@NotNull String type) {
+        JsonObject object = new JsonObject();
+        object.addProperty("type", type);
+        return object;
+    }
+
+    private static void waitForServerDisconnect(@NotNull MinecraftServer server, @NotNull Duration timeout) {
+        long deadline = System.nanoTime() + timeout.toNanos();
+        while (!server.getPlayerList().getPlayers().isEmpty() && System.nanoTime() < deadline) {
+            try {
+                Thread.sleep(25);
+            } catch (InterruptedException exception) {
+                Thread.currentThread().interrupt();
+                return;
+            }
+        }
+    }
+
+    private static void waitForServerPlayers(@NotNull MinecraftServer server, int expectedClients, @NotNull Duration timeout) throws InterruptedException {
+        long deadline = System.nanoTime() + timeout.toNanos();
+        while (server.getPlayerList().getPlayers().size() < expectedClients) {
+            if (System.nanoTime() > deadline) {
+                throw new AssertionError("Timed out waiting for " + expectedClients + " test client(s) to join server");
+            }
+            Thread.sleep(50);
+        }
+    }
 
     private static void prepareDedicatedServerDir(@NotNull Path runDir, int port) throws IOException {
         Files.createDirectories(runDir);
@@ -921,15 +1042,6 @@ public abstract class MinecraftTestHandler {
         }
     }
 
-    // -------------------------------------------------------------------------
-    // Client-side render state, hooks & lifecycle
-    // -------------------------------------------------------------------------
-
-    @SideExclusive(Side.CLIENT)
-    public static void resetClientState(int width, int height) {
-        ClientState.STATE.set(RenderState.defaults(width, height));
-    }
-
     @SideExclusive(Side.CLIENT)
     private static boolean isOnTitleScreen() {
         Minecraft mc = Minecraft.getInstance();
@@ -1018,153 +1130,22 @@ public abstract class MinecraftTestHandler {
         }
     }
 
-    @SideExclusive(Side.CLIENT)
-    public static void applyResolution(@NotNull Minecraft minecraft, int width, int height) {
-        ClientState.STATE.updateAndGet(state -> state.withResolution(width, height));
-        Window window = minecraft.getWindow();
-        if (window.getWindow() != 0L) {
-            GLFW.glfwSetWindowSize(window.getWindow(), width, height);
-        }
-        window.setWidth(width);
-        window.setHeight(height);
-        RenderTarget mainTarget = minecraft.getMainRenderTarget();
-        if (mainTarget.width != width || mainTarget.height != height) {
-            mainTarget.resize(width, height, Minecraft.ON_OSX);
-        }
-        minecraft.resizeDisplay();
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public static void setCamera(double x, double y, double z, float yaw, float pitch, float roll) {
-        ClientState.STATE.updateAndGet(state -> state.withCamera(x, y, z, yaw, pitch, roll));
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public static void setFov(float value) {
-        ClientState.STATE.updateAndGet(state -> state.withFov(value));
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public static void setRenderHand(boolean value) {
-        ClientState.STATE.updateAndGet(state -> state.withRenderHand(value));
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public static void setBackgroundColor(float r, float g, float b) {
-        ClientState.STATE.updateAndGet(state -> state.withBackground(r, g, b));
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public static int targetWidth() {
-        return ClientState.STATE.get().targetWidth();
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public static int targetHeight() {
-        return ClientState.STATE.get().targetHeight();
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public static boolean hasCameraOverride() {
-        return ClientState.STATE.get().cameraOverride();
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public static double cameraX() {
-        return ClientState.STATE.get().cameraX();
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public static double cameraY() {
-        return ClientState.STATE.get().cameraY();
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public static double cameraZ() {
-        return ClientState.STATE.get().cameraZ();
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public static float cameraYaw() {
-        return ClientState.STATE.get().cameraYaw();
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public static float cameraPitch() {
-        return ClientState.STATE.get().cameraPitch();
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public static float cameraRoll() {
-        return ClientState.STATE.get().cameraRoll();
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public static float fov() {
-        return ClientState.STATE.get().fov();
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public static boolean renderHand() {
-        return ClientState.STATE.get().renderHand();
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public static float backgroundRed() {
-        return ClientState.STATE.get().backgroundRed();
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public static float backgroundGreen() {
-        return ClientState.STATE.get().backgroundGreen();
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public static float backgroundBlue() {
-        return ClientState.STATE.get().backgroundBlue();
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public static void onFrameRendered(@NotNull Minecraft minecraft) {
-        ClientState.FRAME_COUNT.incrementAndGet();
-        Consumer<Minecraft> task;
-        while ((task = ClientState.RENDER_TASKS.poll()) != null) {
-            task.accept(minecraft);
+    private static int findFreePort() throws IOException {
+        try (ServerSocket socket = new ServerSocket(0)) {
+            return socket.getLocalPort();
         }
     }
 
-    @SideExclusive(Side.CLIENT)
-    public static long frameCount() {
-        return ClientState.FRAME_COUNT.get();
+    private static @NotNull String stackTrace(@NotNull Throwable throwable) {
+        StringWriter writer = new StringWriter();
+        throwable.printStackTrace(new PrintWriter(writer));
+        return writer.toString();
     }
 
-    @SideExclusive(Side.CLIENT)
-    public static @NotNull CompletableFuture<Image> captureScreenshot() {
-        CompletableFuture<Image> future = new CompletableFuture<>();
-        ClientState.RENDER_TASKS.add(minecraft -> {
-            try {
-                RenderTarget target = minecraft.getMainRenderTarget();
-                RenderState state = ClientState.STATE.get();
-                if (target.width != state.targetWidth() || target.height != state.targetHeight()) {
-                    applyResolution(minecraft, state.targetWidth(), state.targetHeight());
-                }
-                try (NativeImage nativeImage = Screenshot.takeScreenshot(minecraft.getMainRenderTarget())) {
-                    future.complete(new Image(nativeImage.asByteArray()));
-                }
-            } catch (IOException | RuntimeException exception) {
-                future.completeExceptionally(new NexoException("Failed to capture headless client screenshot", exception));
-            }
-        });
-        return future;
-    }
-
-    @SideExclusive(Side.CLIENT)
-    private static final class ClientState {
-
-        private static final AtomicLong FRAME_COUNT = new AtomicLong();
-        private static final Queue<Consumer<Minecraft>> RENDER_TASKS = new ConcurrentLinkedQueue<>();
-        private static final AtomicReference<RenderState> STATE = new AtomicReference<>(RenderState.defaults(configuredWidth(), configuredHeight()));
-
+    public enum Role {
+        ORCHESTRATOR,
+        SERVER,
+        CLIENT
     }
 
     @SideExclusive(Side.CLIENT)
@@ -1184,10 +1165,6 @@ public abstract class MinecraftTestHandler {
             float backgroundGreen,
             float backgroundBlue
     ) {
-
-        private static @NotNull RenderState defaults(int width, int height) {
-            return new RenderState(width, height, false, 0.0, 64.0, 0.0, 0.0F, 0.0F, 0.0F, 70.0F, false, 0.0F, 0.0F, 0.0F);
-        }
 
         private @NotNull RenderState withResolution(int width, int height) {
             return new RenderState(width, height, this.cameraOverride, this.cameraX, this.cameraY, this.cameraZ, this.cameraYaw, this.cameraPitch, this.cameraRoll, this.fov, this.renderHand, this.backgroundRed, this.backgroundGreen, this.backgroundBlue);
@@ -1209,18 +1186,25 @@ public abstract class MinecraftTestHandler {
             return new RenderState(this.targetWidth, this.targetHeight, this.cameraOverride, this.cameraX, this.cameraY, this.cameraZ, this.cameraYaw, this.cameraPitch, this.cameraRoll, this.fov, this.renderHand, r, g, b);
         }
 
-    }
-
-    private static int findFreePort() throws IOException {
-        try (ServerSocket socket = new ServerSocket(0)) {
-            return socket.getLocalPort();
+        private static @NotNull RenderState defaults(int width, int height) {
+            return new RenderState(width, height, false, 0.0, 64.0, 0.0, 0.0F, 0.0F, 0.0F, 70.0F, false, 0.0F, 0.0F, 0.0F);
         }
+
     }
 
-    private static @NotNull String stackTrace(@NotNull Throwable throwable) {
-        StringWriter writer = new StringWriter();
-        throwable.printStackTrace(new PrintWriter(writer));
-        return writer.toString();
+    private record WorkerResult(boolean passed, @Nullable String error, long durationMs) {
+    }
+
+    private record TestOutcome(@NotNull Location location, boolean passed, @Nullable String error, long durationMs) {
+    }
+
+    @SideExclusive(Side.CLIENT)
+    private static final class ClientState {
+
+        private static final AtomicLong FRAME_COUNT = new AtomicLong();
+        private static final Queue<Consumer<Minecraft>> RENDER_TASKS = new ConcurrentLinkedQueue<>();
+        private static final AtomicReference<RenderState> STATE = new AtomicReference<>(RenderState.defaults(configuredWidth(), configuredHeight()));
+
     }
 
     private static final class WorkerProcess {
@@ -1263,12 +1247,6 @@ public abstract class MinecraftTestHandler {
             }
         }
 
-    }
-
-    private record WorkerResult(boolean passed, @Nullable String error, long durationMs) {
-    }
-
-    private record TestOutcome(@NotNull Location location, boolean passed, @Nullable String error, long durationMs) {
     }
 
     private static final class OrchestratorState {

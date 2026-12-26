@@ -42,7 +42,6 @@ public final class SimpleCommand extends CommandBase {
         private final @Nullable Side side;
         private @Nullable Builder parent;
         private final @NotNull List<@NotNull Builder> children = new ArrayList<>();
-
         private @Nullable Predicate<@Nullable EntityUnit> requirement;
         private @Nullable Function<@NotNull CommandUnit, @NotNull Integer> executor;
         private @NotNull Supplier<Role> role = () -> null;
@@ -54,13 +53,17 @@ public final class SimpleCommand extends CommandBase {
             this.side = side;
         }
 
+        public @NotNull Builder literal(@NotNull String literal) {
+            return child(new Builder(Objects.requireNonNull(literal, "literal"), null, null, null));
+        }
+
+        public @Nullable Builder parent() {
+            return parent;
+        }
+
         public @NotNull Builder role(@NotNull Supplier<Role> role) {
             this.role = Objects.requireNonNull(role, "role");
             return this;
-        }
-
-        public @NotNull Builder literal(@NotNull String literal) {
-            return child(new Builder(Objects.requireNonNull(literal, "literal"), null, null, null));
         }
 
         public @NotNull Builder literal(@NotNull String literal, @NotNull Consumer<@NotNull Builder> branch) {
@@ -77,12 +80,6 @@ public final class SimpleCommand extends CommandBase {
             return this;
         }
 
-        private @NotNull Builder child(@NotNull Builder child) {
-            child.parent = this;
-            children.add(child);
-            return child;
-        }
-
         public @NotNull Builder requires(@NotNull Predicate<@Nullable EntityUnit> requirement) {
             this.requirement = Objects.requireNonNull(requirement, "requirement");
             return this;
@@ -91,10 +88,6 @@ public final class SimpleCommand extends CommandBase {
         public @NotNull Builder executes(@NotNull Function<@NotNull CommandUnit, @NotNull Integer> executor) {
             this.executor = Objects.requireNonNull(executor, "executor");
             return this;
-        }
-
-        public @Nullable Builder parent() {
-            return parent;
         }
 
         public @NotNull Builder root() {
@@ -111,6 +104,12 @@ public final class SimpleCommand extends CommandBase {
                 throw new IllegalStateException("A command root must be created with SimpleCommand.server or SimpleCommand.client");
             }
             return new SimpleCommand(root.role, root.buildNode(), root.side);
+        }
+
+        private @NotNull Builder child(@NotNull Builder child) {
+            child.parent = this;
+            children.add(child);
+            return child;
         }
 
         private @NotNull Node buildNode() {

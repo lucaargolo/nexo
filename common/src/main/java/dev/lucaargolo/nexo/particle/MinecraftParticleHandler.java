@@ -1,13 +1,10 @@
 package dev.lucaargolo.nexo.particle;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.builtin.network.SpawnEmitterPayload;
 import dev.lucaargolo.nexo.builtin.network.SpawnParticlePayload;
 import dev.lucaargolo.nexo.api.event.ParticleSpawnEvent;
 import dev.lucaargolo.nexo.api.feature.Feature;
-import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.packet.PacketBase;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.feature.particle.EmitterBase;
@@ -32,8 +29,6 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 import org.joml.Vector3f;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -52,11 +47,20 @@ public class MinecraftParticleHandler {
     private static final double FORCE_RANGE = 512.0;
 
     protected final @NotNull NexoMinecraft nexo;
+
     private final Map<Location, ParticleBase> registeredParticles = new ConcurrentHashMap<>();
     private final Map<Location, EmitterBase> registeredEmitters = new ConcurrentHashMap<>();
 
     public MinecraftParticleHandler(@NotNull NexoMinecraft nexo) {
         this.nexo = nexo;
+    }
+
+    public @NotNull Collection<@NotNull ParticleBase> registeredParticles() {
+        return Collections.unmodifiableCollection(registeredParticles.values());
+    }
+
+    public @NotNull Collection<@NotNull EmitterBase> registeredEmitters() {
+        return Collections.unmodifiableCollection(registeredEmitters.values());
     }
 
     public void init() {
@@ -66,16 +70,8 @@ public class MinecraftParticleHandler {
         registeredParticles.put(particle.location(), particle);
     }
 
-    public @NotNull Collection<@NotNull ParticleBase> registeredParticles() {
-        return Collections.unmodifiableCollection(registeredParticles.values());
-    }
-
     public void registerEmitter(@NotNull EmitterBase emitter) {
         registeredEmitters.put(emitter.location(), emitter);
-    }
-
-    public @NotNull Collection<@NotNull EmitterBase> registeredEmitters() {
-        return Collections.unmodifiableCollection(registeredEmitters.values());
     }
 
     public @NotNull ParticleUnit createUnit(@NotNull ParticleBase particle) {
@@ -346,6 +342,56 @@ public class MinecraftParticleHandler {
         clearClientParticles();
     }
 
+    public void handleClientSpawnParticle(@NotNull SpawnParticlePayload payload) {
+        if (!nexo.getSide().isClient()) {
+            return;
+        }
+        ParticleBase particle = nexo.getFeature(Feature.Type.PARTICLE, payload.particle());
+        if (particle == null) {
+            return;
+        }
+        spawnClientBatch(
+                null,
+                particle,
+                new Vector3d(payload.pos()),
+                new Vector3d(payload.velocity()),
+                payload.count(),
+                new Vector3d(payload.spread()),
+                payload.force(),
+                unit -> {
+                    unit.color(payload.color());
+                    unit.scale(new Vector3f(payload.scale()));
+                    unit.lifetime(payload.lifetime());
+                },
+                payload.seed()
+        );
+    }
+
+    public void handleClientSpawnEmitter(@NotNull SpawnEmitterPayload payload) {
+        if (!nexo.getSide().isClient()) {
+            return;
+        }
+        EmitterBase emitter = nexo.getFeature(Feature.Type.EMITTER, payload.emitter());
+        if (emitter == null) {
+            nexo.getLogger().warn("Received unknown particle emitter {}", payload.emitter());
+            return;
+        }
+        addClientEmitter(
+                payload.id(),
+                emitter,
+                payload.pos(),
+                payload.attachedEntityId(),
+                payload.force()
+        );
+    }
+
+    public void handleClientStopEmitter(@NotNull UUID id) {
+        if (!nexo.getSide().isClient()) {
+            return;
+        }
+        stopClientEmitter(id);
+    }
+
     protected void addClientParticle(@NotNull MinecraftParticleUnit unit, boolean force) {
 
     }
@@ -476,56 +522,6 @@ public class MinecraftParticleHandler {
         if (packet != null) {
             this.nexo.unit(packet, id).send(receiver);
         }
-    }
-
-    public void handleClientSpawnParticle(@NotNull SpawnParticlePayload payload) {
-        if (!nexo.getSide().isClient()) {
-            return;
-        }
-        ParticleBase particle = nexo.getFeature(Feature.Type.PARTICLE, payload.particle());
-        if (particle == null) {
-            return;
-        }
-        spawnClientBatch(
-                null,
-                particle,
-                new Vector3d(payload.pos()),
-                new Vector3d(payload.velocity()),
-                payload.count(),
-                new Vector3d(payload.spread()),
-                payload.force(),
-                unit -> {
-                    unit.color(payload.color());
-                    unit.scale(new Vector3f(payload.scale()));
-                    unit.lifetime(payload.lifetime());
-                },
-                payload.seed()
-        );
-    }
-
-    public void handleClientSpawnEmitter(@NotNull SpawnEmitterPayload payload) {
-        if (!nexo.getSide().isClient()) {
-            return;
-        }
-        EmitterBase emitter = nexo.getFeature(Feature.Type.EMITTER, payload.emitter());
-        if (emitter == null) {
-            nexo.getLogger().warn("Received unknown particle emitter {}", payload.emitter());
-            return;
-        }
-        addClientEmitter(
-                payload.id(),
-                emitter,
-                payload.pos(),
-                payload.attachedEntityId(),
-                payload.force()
-        );
-    }
-
-    public void handleClientStopEmitter(@NotNull UUID id) {
-        if (!nexo.getSide().isClient()) {
-            return;
-        }
-        stopClientEmitter(id);
     }
 
     private final class ClientEmitterUnit extends MinecraftEmitterUnit {

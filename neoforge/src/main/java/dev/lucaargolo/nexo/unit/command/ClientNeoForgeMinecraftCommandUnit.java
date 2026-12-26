@@ -8,7 +8,6 @@ import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.commands.CommandSourceStack;
-import net.neoforged.neoforge.client.ClientCommandSourceStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 

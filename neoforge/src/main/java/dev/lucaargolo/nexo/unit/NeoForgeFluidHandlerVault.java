@@ -7,13 +7,11 @@ import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.unit.fluid.NeoForgeMinecraftFluidUnit;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -36,6 +34,11 @@ public class NeoForgeFluidHandlerVault implements Vault<FluidUnit> {
     @Override
     public @NotNull FluidUnit empty() {
         return this.empty.copy();
+    }
+
+    @Override
+    public boolean isEmpty() {
+        return !this.canExtract();
     }
 
     @Override
@@ -118,11 +121,6 @@ public class NeoForgeFluidHandlerVault implements Vault<FluidUnit> {
     }
 
     @Override
-    public boolean isEmpty() {
-        return !this.canExtract();
-    }
-
-    @Override
     public int maxStackAmount() {
         return Integer.MAX_VALUE;
     }
@@ -161,6 +159,16 @@ public class NeoForgeFluidHandlerVault implements Vault<FluidUnit> {
         return new FluidStack(fluid, Math.toIntExact(millibuckets));
     }
 
+    public static @Nullable <U extends Unit<?>> Vault<U> create(@NotNull NexoMinecraft nexo, @NotNull Class<U> type, @Nullable IFluidHandler handler) {
+        if (handler == null) {
+            return null;
+        }
+        if (type != FluidUnit.class) {
+            throw new IllegalArgumentException("Tried to create non FluidUnit NeoForgeFluidHandlerVault");
+        }
+        return Nexo.<Vault<U>>type(Vault.class).cast(new NeoForgeFluidHandlerVault(nexo, handler));
+    }
+
     protected static long externalAmount(int divisor, long amount) {
         if (divisor <= 0 || amount < 0) {
             throw new IllegalArgumentException("Fluid divisor must be positive and amount cannot be negative");
@@ -178,16 +186,6 @@ public class NeoForgeFluidHandlerVault implements Vault<FluidUnit> {
             return 0;
         }
         return Math.toIntExact(numerator / FluidType.BUCKET_VOLUME);
-    }
-
-    public static @Nullable <U extends Unit<?>> Vault<U> create(@NotNull NexoMinecraft nexo, @NotNull Class<U> type, @Nullable IFluidHandler handler) {
-        if (handler == null) {
-            return null;
-        }
-        if (type != FluidUnit.class) {
-            throw new IllegalArgumentException("Tried to create non FluidUnit NeoForgeFluidHandlerVault");
-        }
-        return Nexo.<Vault<U>>type(Vault.class).cast(new NeoForgeFluidHandlerVault(nexo, handler));
     }
 
 }

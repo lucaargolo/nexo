@@ -37,11 +37,6 @@ public abstract class CommandBase extends Feature<CommandBase, CommandUnit> impl
         this(() -> null, root, side);
     }
 
-    @Override
-    public final @NotNull Type<CommandBase, CommandUnit> type() {
-        return Type.COMMAND;
-    }
-
     public @NotNull Node root() {
         return root;
     }
@@ -49,6 +44,11 @@ public abstract class CommandBase extends Feature<CommandBase, CommandUnit> impl
     @Override
     public @NotNull Side side() {
         return side;
+    }
+
+    @Override
+    public final @NotNull Type<CommandBase, CommandUnit> type() {
+        return Type.COMMAND;
     }
 
     @Override
@@ -71,6 +71,27 @@ public abstract class CommandBase extends Feature<CommandBase, CommandUnit> impl
             throw new IllegalStateException("Command node is not executable");
         }
         return executor.apply(command);
+    }
+
+    private static void validate(@NotNull Node node, @NotNull Set<@NotNull String> inheritedArguments) {
+        Set<String> arguments = inheritedArguments;
+        if (!node.isLiteral()) {
+            String name = Objects.requireNonNull(node.argumentName());
+            Set<String> extended = new HashSet<>(inheritedArguments);
+            if (!extended.add(name)) {
+                throw new IllegalArgumentException("Command argument name '" + name + "' is already used in this command path");
+            }
+            arguments = Set.copyOf(extended);
+        }
+        for (Node child : node.children()) {
+            validate(child, arguments);
+        }
+    }
+
+    private static void validateName(@NotNull String name, @NotNull String description) {
+        if (name.isBlank() || name.chars().anyMatch(Character::isWhitespace)) {
+            throw new IllegalArgumentException(description + " must be non-empty and contain no whitespace: '" + name + "'");
+        }
     }
 
     public record Node(@Nullable String literal, @Nullable String argumentName, @Nullable DataBase<?> argument, @Nullable Predicate<@Nullable EntityUnit> requirement, @Nullable Function<@NotNull CommandUnit, @NotNull Integer> executor, @NotNull List<@NotNull Node> children) {
@@ -104,27 +125,6 @@ public abstract class CommandBase extends Feature<CommandBase, CommandUnit> impl
             return literal != null;
         }
 
-    }
-
-    private static void validate(@NotNull Node node, @NotNull Set<@NotNull String> inheritedArguments) {
-        Set<String> arguments = inheritedArguments;
-        if (!node.isLiteral()) {
-            String name = Objects.requireNonNull(node.argumentName());
-            Set<String> extended = new HashSet<>(inheritedArguments);
-            if (!extended.add(name)) {
-                throw new IllegalArgumentException("Command argument name '" + name + "' is already used in this command path");
-            }
-            arguments = Set.copyOf(extended);
-        }
-        for (Node child : node.children()) {
-            validate(child, arguments);
-        }
-    }
-
-    private static void validateName(@NotNull String name, @NotNull String description) {
-        if (name.isBlank() || name.chars().anyMatch(Character::isWhitespace)) {
-            throw new IllegalArgumentException(description + " must be non-empty and contain no whitespace: '" + name + "'");
-        }
     }
 
 }

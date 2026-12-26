@@ -3,7 +3,6 @@ package dev.lucaargolo.nexo.unit;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Vault;
-import dev.lucaargolo.nexo.api.unit.Stackable;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
@@ -77,16 +76,6 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
     public boolean canExtract(int slot) {
         Objects.checkIndex(slot, this.slots());
         return this.canExtract();
-    }
-
-    public boolean canExtract(@NotNull FluidUnit value) {
-        Fluid current = this.currentFluid();
-        return this.canExtract() && current != null && current.isSame(this.fluid(value));
-    }
-
-    public boolean canExtract(int slot, @NotNull FluidUnit value) {
-        Objects.checkIndex(slot, this.slots());
-        return this.canExtract(value);
     }
 
     @Override
@@ -238,6 +227,16 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
         }
         long capacity = (long) this.maxLevel(fluid) * value.divisor() / this.levelsPerBucket(fluid);
         return (int) Math.min(Integer.MAX_VALUE, capacity);
+    }
+
+    public boolean canExtract(@NotNull FluidUnit value) {
+        Fluid current = this.currentFluid();
+        return this.canExtract() && current != null && current.isSame(this.fluid(value));
+    }
+
+    public boolean canExtract(int slot, @NotNull FluidUnit value) {
+        Objects.checkIndex(slot, this.slots());
+        return this.canExtract(value);
     }
 
     private boolean isEmptyCauldron() {

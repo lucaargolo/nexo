@@ -28,6 +28,7 @@ public abstract class MinecraftFluidUnit extends FluidUnit implements DataModifi
     protected final @NotNull NexoMinecraft nexo;
     protected final @Nullable MinecraftWorldUnit world;
     protected final @Nullable BlockPos position;
+
     private @Nullable Map<Location, Map<Location, DataModifier<?>>> transientModifiers;
 
     protected MinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position) {
@@ -35,18 +36,6 @@ public abstract class MinecraftFluidUnit extends FluidUnit implements DataModifi
         this.nexo = nexo;
         this.world = world;
         this.position = position;
-    }
-
-    public abstract @NotNull FluidState getState();
-
-    protected abstract @NotNull MinecraftFluidUnit setState(@NotNull FluidState state);
-
-    public @Nullable Level level() {
-        return world != null ? world.liveLevel() : null;
-    }
-
-    public @Nullable BlockPos blockPos() {
-        return this.position;
     }
 
     @Override
@@ -131,6 +120,18 @@ public abstract class MinecraftFluidUnit extends FluidUnit implements DataModifi
         }
         return this.transientModifiers;
     }
+
+    public abstract @NotNull FluidState getState();
+
+    public @Nullable Level level() {
+        return world != null ? world.liveLevel() : null;
+    }
+
+    public @Nullable BlockPos blockPos() {
+        return this.position;
+    }
+
+    protected abstract @NotNull MinecraftFluidUnit setState(@NotNull FluidState state);
 
 
 }

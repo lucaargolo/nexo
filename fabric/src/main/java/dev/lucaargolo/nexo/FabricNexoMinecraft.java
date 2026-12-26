@@ -85,29 +85,6 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
         }
     }
 
-    @SideExclusive(Side.CLIENT)
-    private void initClient() {
-        FontCallback.RELOAD.register(fontManager -> this.getRenderingHandler().fontHandler().reloadRegisteredFonts(fontManager));
-        FontCallback.GLYPH_TYPES.register((fontId, renderTypes) -> this.getRenderingHandler().fontHandler().useLinearFiltering(fontId) ? MinecraftFont.linearFilteringRenderTypes(renderTypes) : renderTypes);
-        if (this.getAudioHandler() instanceof ClientMinecraftAudioHandler audioHandler) {
-            SoundEngineCallback.COMPLETE_BUFFER.register(audioHandler::resolveCompleteBuffer);
-            SoundEngineCallback.STREAM.register(audioHandler::resolveAudioStream);
-            SoundEngineCallback.INJECT.register(audioHandler::injectSounds);
-        }
-        if (this.getParticleHandler() instanceof ClientMinecraftParticleHandler particleHandler) {
-            ParticleEngineCallback.CREATE.register(particleHandler::spawnFromMinecraft);
-            ParticleEngineCallback.TICK.register(particleHandler::tick);
-            ParticleEngineCallback.CLEAR.register(particleHandler::clear);
-            ParticleEngineCallback.RENDER.register(particleHandler::render);
-        }
-        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> this.getCommandHandler().registerClient(dispatcher));
-        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> this.onClientJoin(handler));
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> this.onClientDisconnect());
-        ClientPlayNetworking.registerGlobalReceiver(MinecraftPacketPayload.TYPE, (payload, context) -> this.handleMinecraftPacket(payload, this.entityToUnit(context.player())));
-        ClientTickEvents.END_WORLD_TICK.register(this::tickWorld);
-        ClientTickEvents.END_CLIENT_TICK.register(client -> this.getTestHandler().onClientTick());
-    }
-
     @Override
     public @Nullable Mod getMod(@NotNull String id) {
         return this.discoveryHandler.getMod(id);
@@ -189,6 +166,29 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
         } else {
             LOGGER.error("Cannot send packet {} to unsupported receiver {}", payload.packet().location(), receiver);
         }
+    }
+
+    @SideExclusive(Side.CLIENT)
+    private void initClient() {
+        FontCallback.RELOAD.register(fontManager -> this.getRenderingHandler().fontHandler().reloadRegisteredFonts(fontManager));
+        FontCallback.GLYPH_TYPES.register((fontId, renderTypes) -> this.getRenderingHandler().fontHandler().useLinearFiltering(fontId) ? MinecraftFont.linearFilteringRenderTypes(renderTypes) : renderTypes);
+        if (this.getAudioHandler() instanceof ClientMinecraftAudioHandler audioHandler) {
+            SoundEngineCallback.COMPLETE_BUFFER.register(audioHandler::resolveCompleteBuffer);
+            SoundEngineCallback.STREAM.register(audioHandler::resolveAudioStream);
+            SoundEngineCallback.INJECT.register(audioHandler::injectSounds);
+        }
+        if (this.getParticleHandler() instanceof ClientMinecraftParticleHandler particleHandler) {
+            ParticleEngineCallback.CREATE.register(particleHandler::spawnFromMinecraft);
+            ParticleEngineCallback.TICK.register(particleHandler::tick);
+            ParticleEngineCallback.CLEAR.register(particleHandler::clear);
+            ParticleEngineCallback.RENDER.register(particleHandler::render);
+        }
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> this.getCommandHandler().registerClient(dispatcher));
+        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> this.onClientJoin(handler));
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> this.onClientDisconnect());
+        ClientPlayNetworking.registerGlobalReceiver(MinecraftPacketPayload.TYPE, (payload, context) -> this.handleMinecraftPacket(payload, this.entityToUnit(context.player())));
+        ClientTickEvents.END_WORLD_TICK.register(this::tickWorld);
+        ClientTickEvents.END_CLIENT_TICK.register(client -> this.getTestHandler().onClientTick());
     }
 
     private String getDescriptor(MappingResolver resolver, Class<?> type) {

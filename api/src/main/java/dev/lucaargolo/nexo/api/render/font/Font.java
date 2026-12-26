@@ -17,6 +17,11 @@ public final class Font {
 
     private static final @NotNull List<FontLoader> LOADERS = new CopyOnWriteArrayList<>();
 
+    static {
+        registerLoader(new TtfFontLoader());
+        registerLoader(new OtfFontLoader());
+    }
+
     private final byte @NotNull [] vectorData;
     private final int @NotNull [] supportedGlyphs;
     private final boolean trueTypeOutlines;
@@ -59,16 +64,16 @@ public final class Font {
         return vectorData.clone();
     }
 
+    public int @NotNull [] supportedGlyphs() {
+        return supportedGlyphs.clone();
+    }
+
     public boolean trueTypeOutlines() {
         return trueTypeOutlines;
     }
 
     public boolean linearFiltering() {
         return linearFiltering;
-    }
-
-    public int @NotNull [] supportedGlyphs() {
-        return supportedGlyphs.clone();
     }
 
     public static @Nullable Font load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
@@ -101,6 +106,10 @@ public final class Font {
         return null;
     }
 
+    public static void registerLoader(@NotNull FontLoader loader) {
+        LOADERS.add(loader);
+    }
+
     private static @Nullable Font loadResource(@NotNull Nexo nexo, @NotNull Location path) {
         for (FontLoader loader : LOADERS) {
             for (Location resolvedPath : loader.resolve(path)) {
@@ -129,15 +138,6 @@ public final class Font {
             nexo.getLogger().error("Failed to parse font {} with {}", path, loader.getClass().getSimpleName(), e);
             return null;
         }
-    }
-
-    public static void registerLoader(@NotNull FontLoader loader) {
-        LOADERS.add(loader);
-    }
-
-    static {
-        registerLoader(new TtfFontLoader());
-        registerLoader(new OtfFontLoader());
     }
 
 }

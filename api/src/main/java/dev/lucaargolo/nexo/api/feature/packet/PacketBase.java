@@ -26,17 +26,17 @@ public abstract class PacketBase<D, R extends PacketReceiver> extends Feature<Pa
         this.receiverType = receiverType;
     }
 
-    @Override
-    public final @NotNull Type<PacketBase<D, R>, PacketUnit<D, R>> type() {
-        return Type.packet();
-    }
-
     public final @NotNull DataBase<D> data() {
         return data;
     }
 
     public final @NotNull Class<R> receiverType() {
         return receiverType;
+    }
+
+    @Override
+    public final @NotNull Type<PacketBase<D, R>, PacketUnit<D, R>> type() {
+        return Type.packet();
     }
 
     public abstract void handle(@NotNull PacketUnit<D, R> unit, @NotNull R receiver);

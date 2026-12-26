@@ -26,13 +26,13 @@ public class SimpleEntity extends EntityBase {
     }
 
     @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
-        return List.of();
+    public @Nullable Renderer<Graphics3D, EntityUnit> renderer() {
+        return renderer;
     }
 
     @Override
-    public @Nullable Renderer<Graphics3D, EntityUnit> renderer() {
-        return renderer;
+    public @NotNull List<@NotNull DataBase<?>> initialData() {
+        return List.of();
     }
 
 }

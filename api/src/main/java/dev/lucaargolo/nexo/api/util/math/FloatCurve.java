@@ -37,6 +37,22 @@ public final class FloatCurve implements Curve<Float> {
         return sample((float) t);
     }
 
+    @Override
+    public boolean equals(@Nullable Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof FloatCurve other)) {
+            return false;
+        }
+        return smooth == other.smooth && keys.equals(other.keys);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(keys, smooth);
+    }
+
     public float sample(float t) {
         float clamped = Math.clamp(t, 0.0F, 1.0F);
         int size = keys.size();
@@ -85,22 +101,6 @@ public final class FloatCurve implements Curve<Float> {
         return new Builder();
     }
 
-    @Override
-    public boolean equals(@Nullable Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof FloatCurve other)) {
-            return false;
-        }
-        return smooth == other.smooth && keys.equals(other.keys);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(keys, smooth);
-    }
-
     public record Key(float time, float value) {
 
         public Key {
@@ -119,13 +119,13 @@ public final class FloatCurve implements Curve<Float> {
         private final List<@NotNull Key> keys = new ArrayList<>();
         private boolean smooth = false;
 
-        public @NotNull Builder key(float time, float value) {
-            this.keys.add(new Key(time, value));
+        public @NotNull Builder smooth(boolean smooth) {
+            this.smooth = smooth;
             return this;
         }
 
-        public @NotNull Builder smooth(boolean smooth) {
-            this.smooth = smooth;
+        public @NotNull Builder key(float time, float value) {
+            this.keys.add(new Key(time, value));
             return this;
         }
 

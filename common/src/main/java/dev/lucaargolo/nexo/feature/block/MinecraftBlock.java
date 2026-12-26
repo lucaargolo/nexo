@@ -15,7 +15,6 @@ import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
-import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Interaction;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Orientation;
@@ -72,7 +71,6 @@ import java.util.function.Function;
 public class MinecraftBlock extends BlockBase {
 
     private final @NotNull NexoMinecraft nexo;
-
     private final @NotNull List<@NotNull DataBase<?>> initialData;
 
     private MinecraftBlock(@NotNull NexoMinecraft nexo, @NotNull Holder<Block> holder) {
@@ -127,17 +125,6 @@ public class MinecraftBlock extends BlockBase {
             };
         }
         return Interaction.PASS;
-    }
-
-    private static @NotNull Direction toDirection(@NotNull Orientation orientation) {
-        return switch (orientation) {
-            case UP -> Direction.UP;
-            case DOWN -> Direction.DOWN;
-            case NORTH -> Direction.NORTH;
-            case SOUTH -> Direction.SOUTH;
-            case EAST -> Direction.EAST;
-            case WEST -> Direction.WEST;
-        };
     }
 
     @Override
@@ -327,7 +314,7 @@ public class MinecraftBlock extends BlockBase {
                 }
 
                 class Entity extends BlockEntity {
-                    public Entity(BlockPos pPos, BlockState pBlockState) {
+                    Entity(BlockPos pPos, BlockState pBlockState) {
                         super(blockEntityType(), pPos, pBlockState);
                     }
                 }
@@ -338,6 +325,21 @@ public class MinecraftBlock extends BlockBase {
             return factory.apply(properties);
         }
         return extender.instantiate(properties);
+    }
+
+    public static @NotNull BlockEntityType<?> blockEntityType(@NotNull BlockBase block) {
+        return identity(block).entityHolder().value();
+    }
+
+    private static @NotNull Direction toDirection(@NotNull Orientation orientation) {
+        return switch (orientation) {
+            case UP -> Direction.UP;
+            case DOWN -> Direction.DOWN;
+            case NORTH -> Direction.NORTH;
+            case SOUTH -> Direction.SOUTH;
+            case EAST -> Direction.EAST;
+            case WEST -> Direction.WEST;
+        };
     }
 
     private static @NotNull BlockUnit copySharedData(@NotNull ItemUnit item, @NotNull BlockUnit block) {
@@ -375,10 +377,6 @@ public class MinecraftBlock extends BlockBase {
                 || !block.vaults(FluidUnit.class).isEmpty();
     }
 
-    public static @NotNull BlockEntityType<?> blockEntityType(@NotNull BlockBase block) {
-        return identity(block).entityHolder().value();
-    }
-
     private static @NotNull Identity identity(@NotNull BlockBase block) {
         if (!(block.identity() instanceof Identity identity)) {
             throw new IllegalStateException("Block " + block.location() + " does not have a valid block identity");
@@ -399,10 +397,6 @@ public class MinecraftBlock extends BlockBase {
             super(nexo, holder);
         }
 
-        private void bindEntitySupplier(@NotNull BlockEntityType.BlockEntitySupplier<?> entitySupplier) {
-            this.entitySupplier = entitySupplier;
-        }
-
         private @NotNull BlockEntityType.BlockEntitySupplier<?> entitySupplier() {
             if (this.entitySupplier == null) {
                 throw new IllegalStateException("Block " + location() + " has no block-entity supplier");
@@ -410,15 +404,19 @@ public class MinecraftBlock extends BlockBase {
             return this.entitySupplier;
         }
 
-        private void bindEntity(@NotNull Holder<BlockEntityType<?>> entityHolder) {
-            this.entityHolder = entityHolder;
-        }
-
         private @NotNull Holder<BlockEntityType<?>> entityHolder() {
             if (this.entityHolder == null) {
                 throw new IllegalStateException("Block " + location() + " has no block-entity holder");
             }
             return this.entityHolder;
+        }
+
+        private void bindEntitySupplier(@NotNull BlockEntityType.BlockEntitySupplier<?> entitySupplier) {
+            this.entitySupplier = entitySupplier;
+        }
+
+        private void bindEntity(@NotNull Holder<BlockEntityType<?>> entityHolder) {
+            this.entityHolder = entityHolder;
         }
 
     }

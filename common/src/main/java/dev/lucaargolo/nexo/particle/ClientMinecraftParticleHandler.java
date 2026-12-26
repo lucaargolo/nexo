@@ -271,6 +271,39 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
         buffers.endBatch();
     }
 
+    private void sampleShape(@NotNull EmitterBase.Shape shape, @NotNull SplittableRandom random, @NotNull Vector3d outOffset, @NotNull Vector3d outDir) {
+        if (shape instanceof EmitterBase.Shape.MeshSurface meshSurface) {
+            ModelResource resource = nexo.getResource(Resource.Type.MODEL, meshSurface.model());
+            if (resource != null) {
+                Model model = resource.model();
+                List<Mesh> meshes = model.meshes();
+                if (!meshes.isEmpty()) {
+                    Mesh mesh = meshes.get(random.nextInt(meshes.size()));
+                    float[] verts = mesh.vertices();
+                    int vertCount = verts.length / 3;
+                    if (vertCount >= 3) {
+                        int tri = random.nextInt(vertCount / 3) * 9;
+                        double r1 = random.nextDouble();
+                        double r2 = random.nextDouble();
+                        if (r1 + r2 > 1.0) {
+                            r1 = 1.0 - r1;
+                            r2 = 1.0 - r2;
+                        }
+                        double r0 = 1.0 - r1 - r2;
+                        outOffset.set(
+                                verts[tri] * r0 + verts[tri + 3] * r1 + verts[tri + 6] * r2,
+                                verts[tri + 1] * r0 + verts[tri + 4] * r1 + verts[tri + 7] * r2,
+                                verts[tri + 2] * r0 + verts[tri + 5] * r1 + verts[tri + 8] * r2
+                        );
+                        outDir.set(0.0, 1.0, 0.0);
+                        return;
+                    }
+                }
+            }
+        }
+        shape.sample(random, outOffset, outDir);
+    }
+
     private static void renderCustom(
             @NotNull MinecraftParticleUnit unit,
             @NotNull Renderer<Graphics3D, ParticleUnit> renderer,
@@ -499,7 +532,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
 
     private static void renderTrail(
             @NotNull MinecraftParticleUnit unit,
-            ParticleBase.@NotNull Trail trail,
+            @NotNull ParticleBase.Trail trail,
             @NotNull PoseStack poses,
             @NotNull MultiBufferSource buffers,
             @NotNull Vec3 camPos,
@@ -595,45 +628,12 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
         }
     }
 
-    private static int trailColor(ParticleBase.@NotNull Trail trail, int particleColor, @Nullable Gradient gradient, float t) {
+    private static int trailColor(@NotNull ParticleBase.Trail trail, int particleColor, @Nullable Gradient gradient, float t) {
         int base = trail.inheritParticleColor() ? particleColor : 0xFFFFFFFF;
         if (gradient == null) {
             return base;
         }
         return Gradient.multiply(base, gradient.sample(t));
-    }
-
-    private void sampleShape(EmitterBase.@NotNull Shape shape, @NotNull SplittableRandom random, @NotNull Vector3d outOffset, @NotNull Vector3d outDir) {
-        if (shape instanceof EmitterBase.Shape.MeshSurface meshSurface) {
-            ModelResource resource = nexo.getResource(Resource.Type.MODEL, meshSurface.model());
-            if (resource != null) {
-                Model model = resource.model();
-                List<Mesh> meshes = model.meshes();
-                if (!meshes.isEmpty()) {
-                    Mesh mesh = meshes.get(random.nextInt(meshes.size()));
-                    float[] verts = mesh.vertices();
-                    int vertCount = verts.length / 3;
-                    if (vertCount >= 3) {
-                        int tri = random.nextInt(vertCount / 3) * 9;
-                        double r1 = random.nextDouble();
-                        double r2 = random.nextDouble();
-                        if (r1 + r2 > 1.0) {
-                            r1 = 1.0 - r1;
-                            r2 = 1.0 - r2;
-                        }
-                        double r0 = 1.0 - r1 - r2;
-                        outOffset.set(
-                                verts[tri] * r0 + verts[tri + 3] * r1 + verts[tri + 6] * r2,
-                                verts[tri + 1] * r0 + verts[tri + 4] * r1 + verts[tri + 7] * r2,
-                                verts[tri + 2] * r0 + verts[tri + 5] * r1 + verts[tri + 8] * r2
-                        );
-                        outDir.set(0.0, 1.0, 0.0);
-                        return;
-                    }
-                }
-            }
-        }
-        shape.sample(random, outOffset, outDir);
     }
 
     private final class ClientEmitterInstance {
@@ -647,7 +647,6 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
         private final @NotNull SplittableRandom random;
         private final @NotNull List<@NotNull UUID> childIds = new ArrayList<>();
         private final @NotNull List<@NotNull MinecraftParticleUnit> ownedParticles = new ArrayList<>();
-
         private int elapsedTicks = 0;
         private float timeAccumulator = 0.0F;
         private float distanceAccumulator = 0.0F;
@@ -737,21 +736,6 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
             return true;
         }
 
-        private static boolean shouldFireBurst(EmitterBase.@NotNull Burst burst, int cycleTick) {
-            if (cycleTick < burst.delayTicks()) {
-                return false;
-            }
-            int offset = cycleTick - burst.delayTicks();
-            if (burst.cycles() == 1 || burst.intervalTicks() <= 0) {
-                return offset == 0;
-            }
-            if (offset % burst.intervalTicks() != 0) {
-                return false;
-            }
-            int cycleIndex = offset / burst.intervalTicks();
-            return cycleIndex < burst.cycles();
-        }
-
         private void spawnOne(@NotNull ClientLevel level, @NotNull ParticleBase feature) {
             Vector3d shapeOffset = new Vector3d();
             Vector3d shapeDir = new Vector3d();
@@ -778,6 +762,21 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
                 ownedParticles.add(unit);
                 addClientParticle(unit, force);
             }
+        }
+
+        private static boolean shouldFireBurst(@NotNull EmitterBase.Burst burst, int cycleTick) {
+            if (cycleTick < burst.delayTicks()) {
+                return false;
+            }
+            int offset = cycleTick - burst.delayTicks();
+            if (burst.cycles() == 1 || burst.intervalTicks() <= 0) {
+                return offset == 0;
+            }
+            if (offset % burst.intervalTicks() != 0) {
+                return false;
+            }
+            int cycleIndex = offset / burst.intervalTicks();
+            return cycleIndex < burst.cycles();
         }
 
     }

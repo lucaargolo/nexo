@@ -27,21 +27,26 @@ public abstract class ScreenBase<D> extends Feature<ScreenBase<D>, ScreenUnit<D>
         this.data = data;
     }
 
+    public final @NotNull DataBase<D> data() {
+        return data;
+    }
+
     @Override
     public final @NotNull Type<ScreenBase<D>, ScreenUnit<D>> type() {
         return Type.screen();
     }
 
-    public final @NotNull DataBase<D> data() {
-        return data;
-    }
-
-    public void build(@NotNull ScreenUnit<D> unit) {
+    @Override
+    public void render(@NotNull ScreenUnit<D> unit, @NotNull Graphics2D graphics2D) {
 
     }
 
     @Override
-    public void render(@NotNull ScreenUnit<D> unit, @NotNull Graphics2D graphics2D) {
+    public @NotNull Transform transform(@NotNull Location location) {
+        return new Transform(new Vector3f(), new Vector3f(), new Vector3f(1.0F, 1.0F, 1.0F));
+    }
+
+    public void build(@NotNull ScreenUnit<D> unit) {
 
     }
 
@@ -55,11 +60,6 @@ public abstract class ScreenBase<D> extends Feature<ScreenBase<D>, ScreenUnit<D>
 
     public boolean inputMove(@NotNull ScreenUnit<D> unit, @NotNull Input.Axis axis, float delta) {
         return false;
-    }
-
-    @Override
-    public @NotNull Transform transform(@NotNull Location location) {
-        return new Transform(new Vector3f(), new Vector3f(), new Vector3f(1.0F, 1.0F, 1.0F));
     }
 
 

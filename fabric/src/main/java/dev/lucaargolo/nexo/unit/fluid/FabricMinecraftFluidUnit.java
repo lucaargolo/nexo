@@ -40,9 +40,9 @@ public final class FabricMinecraftFluidUnit extends MinecraftFluidUnit implement
         this.amount = Math.toIntExact(amount);
     }
 
-    public static @NotNull FabricMinecraftFluidUnit fromVariant(@NotNull NexoMinecraft nexo, @NotNull FluidVariant variant, long amount) {
-        FluidBase feature = MinecraftFeature.FLUID.convert(nexo, variant.isBlank() ? Fluids.WATER : variant.getFluid());
-        return new FabricMinecraftFluidUnit(nexo, feature, feature.role(), null, null, variant, amount);
+    @Override
+    public int amount() {
+        return this.amount;
     }
 
     @Override
@@ -53,11 +53,6 @@ public final class FabricMinecraftFluidUnit extends MinecraftFluidUnit implement
     @Override
     public int maxAmount() {
         return Integer.MAX_VALUE;
-    }
-
-    @Override
-    public int amount() {
-        return this.amount;
     }
 
     @Override
@@ -101,11 +96,6 @@ public final class FabricMinecraftFluidUnit extends MinecraftFluidUnit implement
     }
 
     @Override
-    protected @NotNull MinecraftFluidUnit setState(@NotNull FluidState state) {
-        return new FabricMinecraftFluidUnit(this.nexo, this.feature, this.role, this.world, this.position, state);
-    }
-
-    @Override
     public boolean equals(Object object) {
         return this == object || object instanceof FabricMinecraftFluidUnit unit && this.amount == unit.amount && this.variant.equals(unit.variant);
     }
@@ -113,6 +103,11 @@ public final class FabricMinecraftFluidUnit extends MinecraftFluidUnit implement
     @Override
     public int hashCode() {
         return 31 * this.variant.hashCode() + this.amount;
+    }
+
+    @Override
+    protected @NotNull MinecraftFluidUnit setState(@NotNull FluidState state) {
+        return new FabricMinecraftFluidUnit(this.nexo, this.feature, this.role, this.world, this.position, state);
     }
 
     private @NotNull FluidUnit change(int amount, int divisor, boolean increment) {
@@ -138,6 +133,11 @@ public final class FabricMinecraftFluidUnit extends MinecraftFluidUnit implement
             return this;
         }
         return new FabricMinecraftFluidUnit(this.nexo, this.feature, this.role, this.world, this.position, this.variant, result);
+    }
+
+    public static @NotNull FabricMinecraftFluidUnit fromVariant(@NotNull NexoMinecraft nexo, @NotNull FluidVariant variant, long amount) {
+        FluidBase feature = MinecraftFeature.FLUID.convert(nexo, variant.isBlank() ? Fluids.WATER : variant.getFluid());
+        return new FabricMinecraftFluidUnit(nexo, feature, feature.role(), null, null, variant, amount);
     }
 
     private static @NotNull FluidVariant variant(@NotNull FluidState state) {

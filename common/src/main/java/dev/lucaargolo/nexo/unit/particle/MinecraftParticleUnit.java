@@ -50,7 +50,6 @@ public final class MinecraftParticleUnit extends ParticleUnit {
     private final @NotNull Deque<@NotNull TrailPoint> trailPoints = new ArrayDeque<>();
     private final @NotNull Map<@NotNull DataBase<?>, @Nullable Object> dataValues = new LinkedHashMap<>();
     private final @NotNull Map<@NotNull DataBase<?>, Map<@NotNull Location, @NotNull DataModifier<?>>> dataModifiers = new LinkedHashMap<>();
-
     private int baseColor;
     private int color;
     private int age;
@@ -101,16 +100,12 @@ public final class MinecraftParticleUnit extends ParticleUnit {
         }
     }
 
-    public void setEmitterOrigin(@NotNull Vector3d origin) {
-        this.emitterOrigin.set(origin);
-    }
-
     public @NotNull Vector3d emitterOrigin() {
         return emitterOrigin;
     }
 
-    public void addForceFields(@NotNull List<EmitterBase.@NotNull ForceField> fields) {
-        this.forceFields.addAll(fields);
+    public void setEmitterOrigin(@NotNull Vector3d origin) {
+        this.emitterOrigin.set(origin);
     }
 
     public void setPartialTick(float partialTick) {
@@ -119,6 +114,203 @@ public final class MinecraftParticleUnit extends ParticleUnit {
 
     public float random01() {
         return random01;
+    }
+
+    @Override
+    public @Nullable WorldUnit world() {
+        return world;
+    }
+
+    @Override
+    public @NotNull Vector3d position() {
+        return new Vector3d(position);
+    }
+
+    @Override
+    public void position(@NotNull Vector3d position) {
+        this.position.set(Objects.requireNonNull(position, "position"));
+    }
+
+    @Override
+    public @NotNull Vector3d prevPosition() {
+        return new Vector3d(prevPosition);
+    }
+
+    @Override
+    public @NotNull Vector3d velocity() {
+        return new Vector3d(velocity);
+    }
+
+    @Override
+    public void velocity(@NotNull Vector3d velocity) {
+        this.velocity.set(Objects.requireNonNull(velocity, "velocity"));
+    }
+
+    @Override
+    public @NotNull Vector3f rotation() {
+        return new Vector3f(rotation);
+    }
+
+    @Override
+    public void rotation(@NotNull Vector3f rotation) {
+        this.rotation.set(Objects.requireNonNull(rotation, "rotation"));
+    }
+
+    @Override
+    public @NotNull Vector3f angularVelocity() {
+        return new Vector3f(angularVelocity);
+    }
+
+    @Override
+    public void angularVelocity(@NotNull Vector3f angularVelocity) {
+        this.angularVelocity.set(Objects.requireNonNull(angularVelocity, "angularVelocity"));
+    }
+
+    @Override
+    public @NotNull Vector3f scale() {
+        return new Vector3f(scale);
+    }
+
+    @Override
+    public void scale(@NotNull Vector3f scale) {
+        Objects.requireNonNull(scale, "scale");
+        this.baseScale.set(scale);
+        this.scale.set(scale);
+    }
+
+    @Override
+    public int color() {
+        return color;
+    }
+
+    @Override
+    public void color(int argb) {
+        this.baseColor = argb;
+        this.color = argb;
+    }
+
+    @Override
+    public int age() {
+        return age;
+    }
+
+    @Override
+    public int lifetime() {
+        return lifetime;
+    }
+
+    @Override
+    public void lifetime(int lifetime) {
+        this.lifetime = Math.max(1, lifetime);
+    }
+
+    @Override
+    public float partialTick() {
+        return partialTick;
+    }
+
+    @Override
+    public long seed() {
+        return seed;
+    }
+
+    @Override
+    public boolean alive() {
+        return alive;
+    }
+
+    @Override
+    public boolean collided() {
+        return collided;
+    }
+
+    @Override
+    public void remove() {
+        this.alive = false;
+    }
+
+    @Override
+    public @NotNull List<@NotNull TrailPoint> trail() {
+        return List.copyOf(trailPoints);
+    }
+
+    @Override
+    public @NotNull List<@NotNull DataBase<?>> data() {
+        return List.copyOf(dataValues.keySet());
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public <D> @Nullable D getData(@NotNull DataBase<D> data) {
+        D base = getBaseData(data);
+        Collection<DataModifier<D>> modifiers = getModifiers(data);
+        if (modifiers.isEmpty()) {
+            return base;
+        }
+        D modified = DataModifier.apply(base, modifiers);
+        return modified;
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public <D> @Nullable D getBaseData(@NotNull DataBase<D> data) {
+        Objects.requireNonNull(data, "data");
+        return (D) dataValues.get(data);
+    }
+
+    @Override
+    public <D> @NotNull ParticleUnit setData(@NotNull DataBase<D> data, @Nullable D value) {
+        Objects.requireNonNull(data, "data");
+        if (value == null) {
+            dataValues.remove(data);
+        } else {
+            dataValues.put(data, value);
+        }
+        return this;
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull DataBase<D> data) {
+        Map<Location, DataModifier<?>> map = dataModifiers.get(data);
+        if (map == null || map.isEmpty()) {
+            return List.of();
+        }
+        List<@NotNull DataModifier<D>> list = new ArrayList<>(map.size());
+        for (DataModifier<?> mod : map.values()) {
+            list.add((DataModifier<D>) mod);
+        }
+        return List.copyOf(list);
+    }
+
+    @Override
+    public <D> @NotNull ParticleUnit addModifier(@NotNull DataBase<D> data, @NotNull DataModifier<D> modifier) {
+        Objects.requireNonNull(data, "data");
+        Objects.requireNonNull(modifier, "modifier");
+        dataModifiers.computeIfAbsent(data, ignored -> new LinkedHashMap<>()).put(modifier.id(), modifier);
+        return this;
+    }
+
+    @Override
+    public <D> @NotNull ParticleUnit removeModifier(@NotNull DataBase<D> data, @NotNull Location id) {
+        Objects.requireNonNull(data, "data");
+        Objects.requireNonNull(id, "id");
+        Map<Location, DataModifier<?>> map = dataModifiers.get(data);
+        if (map != null) {
+            map.remove(id);
+        }
+        return this;
+    }
+
+    @Override
+    public <D> @NotNull ParticleUnit clearModifiers(@NotNull DataBase<D> data) {
+        Objects.requireNonNull(data, "data");
+        dataModifiers.remove(data);
+        return this;
+    }
+
+    public void addForceFields(@NotNull List<EmitterBase.@NotNull ForceField> fields) {
+        this.forceFields.addAll(fields);
     }
 
     public @NotNull Vector3f renderRotation(float partialTick) {
@@ -135,7 +327,7 @@ public final class MinecraftParticleUnit extends ParticleUnit {
         this.emitterOrigin.add(delta);
     }
 
-    public void triggerSubEmitters(ParticleBase.SubEmitter.@NotNull Trigger trigger, @NotNull Consumer<@NotNull MinecraftParticleUnit> spawner) {
+    public void triggerSubEmitters(@NotNull ParticleBase.SubEmitter.Trigger trigger, @NotNull Consumer<@NotNull MinecraftParticleUnit> spawner) {
         List<ParticleBase.@NotNull SubEmitter> subEmitters = feature.subEmitters();
         if (subEmitters.isEmpty()) {
             return;
@@ -329,7 +521,11 @@ public final class MinecraftParticleUnit extends ParticleUnit {
         }
     }
 
-    private boolean moveWithCollision(@NotNull Level level, @NotNull Vector3d step, ParticleBase.@NotNull Collision collision) {
+    public @NotNull Map<@NotNull DataBase<?>, @Nullable Object> snapshotData() {
+        return Map.copyOf(dataValues);
+    }
+
+    private boolean moveWithCollision(@NotNull Level level, @NotNull Vector3d step, @NotNull ParticleBase.Collision collision) {
         boolean hit = false;
         double bounce = collision.bounce();
         double dampen = 1.0 - collision.dampen();
@@ -370,13 +566,7 @@ public final class MinecraftParticleUnit extends ParticleUnit {
         return hit;
     }
 
-    private static boolean isSolid(@NotNull Level level, double x, double y, double z) {
-        BlockPos blockPos = BlockPos.containing(x, y, z);
-        BlockState state = level.getBlockState(blockPos);
-        return !state.getCollisionShape(level, blockPos).isEmpty();
-    }
-
-    private void recordTrailPoint(ParticleBase.@NotNull Trail trail) {
+    private void recordTrailPoint(@NotNull ParticleBase.Trail trail) {
         TrailPoint last = this.trailPoints.peekLast();
         double minDistSq = (double) trail.minVertexDistance() * trail.minVertexDistance();
         if (last == null || last.position().distanceSquared(this.position) >= minDistSq) {
@@ -387,208 +577,17 @@ public final class MinecraftParticleUnit extends ParticleUnit {
         }
     }
 
-    @Override
-    public @Nullable WorldUnit world() {
-        return world;
-    }
-
-    @Override
-    public @NotNull Vector3d position() {
-        return new Vector3d(position);
-    }
-
-    @Override
-    public void position(@NotNull Vector3d position) {
-        this.position.set(Objects.requireNonNull(position, "position"));
-    }
-
-    @Override
-    public @NotNull Vector3d prevPosition() {
-        return new Vector3d(prevPosition);
-    }
-
-    @Override
-    public @NotNull Vector3d velocity() {
-        return new Vector3d(velocity);
-    }
-
-    @Override
-    public void velocity(@NotNull Vector3d velocity) {
-        this.velocity.set(Objects.requireNonNull(velocity, "velocity"));
-    }
-
-    @Override
-    public @NotNull Vector3f rotation() {
-        return new Vector3f(rotation);
-    }
-
-    @Override
-    public void rotation(@NotNull Vector3f rotation) {
-        this.rotation.set(Objects.requireNonNull(rotation, "rotation"));
-    }
-
-    @Override
-    public @NotNull Vector3f angularVelocity() {
-        return new Vector3f(angularVelocity);
-    }
-
-    @Override
-    public void angularVelocity(@NotNull Vector3f angularVelocity) {
-        this.angularVelocity.set(Objects.requireNonNull(angularVelocity, "angularVelocity"));
-    }
-
-    @Override
-    public @NotNull Vector3f scale() {
-        return new Vector3f(scale);
-    }
-
-    @Override
-    public void scale(@NotNull Vector3f scale) {
-        Objects.requireNonNull(scale, "scale");
-        this.baseScale.set(scale);
-        this.scale.set(scale);
-    }
-
-    @Override
-    public int color() {
-        return color;
-    }
-
-    @Override
-    public void color(int argb) {
-        this.baseColor = argb;
-        this.color = argb;
-    }
-
-    @Override
-    public int age() {
-        return age;
-    }
-
-    @Override
-    public int lifetime() {
-        return lifetime;
-    }
-
-    @Override
-    public void lifetime(int lifetime) {
-        this.lifetime = Math.max(1, lifetime);
-    }
-
-    @Override
-    public float partialTick() {
-        return partialTick;
-    }
-
-    @Override
-    public long seed() {
-        return seed;
-    }
-
-    @Override
-    public boolean alive() {
-        return alive;
-    }
-
-    @Override
-    public void remove() {
-        this.alive = false;
-    }
-
-    @Override
-    public boolean collided() {
-        return collided;
-    }
-
-    @Override
-    public @NotNull List<@NotNull TrailPoint> trail() {
-        return List.copyOf(trailPoints);
-    }
-
-    @Override
-    public @NotNull List<@NotNull DataBase<?>> data() {
-        return List.copyOf(dataValues.keySet());
-    }
-
-    @Override
-    @SuppressWarnings("unchecked")
-    public <D> @Nullable D getData(@NotNull DataBase<D> data) {
-        D base = getBaseData(data);
-        Collection<DataModifier<D>> modifiers = getModifiers(data);
-        if (modifiers.isEmpty()) {
-            return base;
-        }
-        D modified = DataModifier.apply(base, modifiers);
-        return modified;
-    }
-
-    @Override
-    @SuppressWarnings("unchecked")
-    public <D> @Nullable D getBaseData(@NotNull DataBase<D> data) {
-        Objects.requireNonNull(data, "data");
-        return (D) dataValues.get(data);
-    }
-
-    @Override
-    public <D> @NotNull ParticleUnit setData(@NotNull DataBase<D> data, @Nullable D value) {
-        Objects.requireNonNull(data, "data");
-        if (value == null) {
-            dataValues.remove(data);
-        } else {
-            dataValues.put(data, value);
-        }
-        return this;
-    }
-
-    @Override
-    @SuppressWarnings("unchecked")
-    public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull DataBase<D> data) {
-        Map<Location, DataModifier<?>> map = dataModifiers.get(data);
-        if (map == null || map.isEmpty()) {
-            return List.of();
-        }
-        List<@NotNull DataModifier<D>> list = new ArrayList<>(map.size());
-        for (DataModifier<?> mod : map.values()) {
-            list.add((DataModifier<D>) mod);
-        }
-        return List.copyOf(list);
-    }
-
-    @Override
-    public <D> @NotNull ParticleUnit addModifier(@NotNull DataBase<D> data, @NotNull DataModifier<D> modifier) {
-        Objects.requireNonNull(data, "data");
-        Objects.requireNonNull(modifier, "modifier");
-        dataModifiers.computeIfAbsent(data, ignored -> new LinkedHashMap<>()).put(modifier.id(), modifier);
-        return this;
-    }
-
-    @Override
-    public <D> @NotNull ParticleUnit removeModifier(@NotNull DataBase<D> data, @NotNull Location id) {
-        Objects.requireNonNull(data, "data");
-        Objects.requireNonNull(id, "id");
-        Map<Location, DataModifier<?>> map = dataModifiers.get(data);
-        if (map != null) {
-            map.remove(id);
-        }
-        return this;
-    }
-
-    @Override
-    public <D> @NotNull ParticleUnit clearModifiers(@NotNull DataBase<D> data) {
-        Objects.requireNonNull(data, "data");
-        dataModifiers.remove(data);
-        return this;
-    }
-
-    public @NotNull Map<@NotNull DataBase<?>, @Nullable Object> snapshotData() {
-        return Map.copyOf(dataValues);
-    }
-
     public static @Nullable Level levelOf(@Nullable WorldUnit world) {
         if (world instanceof MinecraftWorldUnit mcWorld) {
             return mcWorld.liveLevel();
         }
         return null;
+    }
+
+    private static boolean isSolid(@NotNull Level level, double x, double y, double z) {
+        BlockPos blockPos = BlockPos.containing(x, y, z);
+        BlockState state = level.getBlockState(blockPos);
+        return !state.getCollisionShape(level, blockPos).isEmpty();
     }
 
 }

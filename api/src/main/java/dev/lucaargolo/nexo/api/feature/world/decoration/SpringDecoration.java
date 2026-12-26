@@ -75,21 +75,21 @@ public final class SpringDecoration extends DecorationBase {
         return false;
     }
 
-    public static @NotNull Builder builder(@NotNull FluidBase fluid, Feature.@NotNull Tag validBlocks) {
+    public static @NotNull Builder builder(@NotNull FluidBase fluid, @NotNull Feature.Tag validBlocks) {
         return new Builder(fluid, validBlocks);
     }
 
     public static final class Builder {
 
         private final @NotNull FluidBase fluid;
-        private final Feature.@NotNull Tag validBlocks;
+        private final @NotNull Feature.Tag validBlocks;
         private boolean requiresBlockBelow = true;
         private @NotNull Placement placement = Placement.uniform(4);
         private final @NotNull Set<@NotNull Location> biomes = new LinkedHashSet<>();
         private final @NotNull Set<@NotNull Location> worlds = new LinkedHashSet<>();
         private final @NotNull Set<Feature.@NotNull Tag> biomeTags = new LinkedHashSet<>();
 
-        private Builder(@NotNull FluidBase fluid, Feature.@NotNull Tag validBlocks) {
+        private Builder(@NotNull FluidBase fluid, @NotNull Feature.Tag validBlocks) {
             this.fluid = Objects.requireNonNull(fluid, "fluid");
             this.validBlocks = Objects.requireNonNull(validBlocks, "validBlocks");
         }
@@ -104,18 +104,8 @@ public final class SpringDecoration extends DecorationBase {
             return this;
         }
 
-        public @NotNull Builder biome(@NotNull Location biome) {
-            this.biomes.add(Objects.requireNonNull(biome, "biome"));
-            return this;
-        }
-
         public @NotNull Builder biomes(@NotNull Set<@NotNull Location> biomes) {
             this.biomes.addAll(Objects.requireNonNull(biomes, "biomes"));
-            return this;
-        }
-
-        public @NotNull Builder world(@NotNull Location world) {
-            this.worlds.add(Objects.requireNonNull(world, "world"));
             return this;
         }
 
@@ -124,13 +114,23 @@ public final class SpringDecoration extends DecorationBase {
             return this;
         }
 
-        public @NotNull Builder biomeTag(Feature.@NotNull Tag tag) {
-            this.biomeTags.add(Objects.requireNonNull(tag, "tag"));
+        public @NotNull Builder biomeTags(@NotNull Set<Feature.@NotNull Tag> tags) {
+            this.biomeTags.addAll(Objects.requireNonNull(tags, "tags"));
             return this;
         }
 
-        public @NotNull Builder biomeTags(@NotNull Set<Feature.@NotNull Tag> tags) {
-            this.biomeTags.addAll(Objects.requireNonNull(tags, "tags"));
+        public @NotNull Builder biome(@NotNull Location biome) {
+            this.biomes.add(Objects.requireNonNull(biome, "biome"));
+            return this;
+        }
+
+        public @NotNull Builder world(@NotNull Location world) {
+            this.worlds.add(Objects.requireNonNull(world, "world"));
+            return this;
+        }
+
+        public @NotNull Builder biomeTag(@NotNull Feature.Tag tag) {
+            this.biomeTags.add(Objects.requireNonNull(tag, "tag"));
             return this;
         }
 

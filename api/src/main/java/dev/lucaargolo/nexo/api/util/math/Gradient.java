@@ -25,6 +25,22 @@ public final class Gradient {
         return stops;
     }
 
+    @Override
+    public boolean equals(@Nullable Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof Gradient other)) {
+            return false;
+        }
+        return stops.equals(other.stops);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(stops);
+    }
+
     public int sample(float t) {
         float clamped = Math.clamp(t, 0.0F, 1.0F);
         int size = stops.size();
@@ -99,22 +115,6 @@ public final class Gradient {
 
     public static @NotNull Builder builder() {
         return new Builder();
-    }
-
-    @Override
-    public boolean equals(@Nullable Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof Gradient other)) {
-            return false;
-        }
-        return stops.equals(other.stops);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(stops);
     }
 
     public record Stop(float time, int argb) {

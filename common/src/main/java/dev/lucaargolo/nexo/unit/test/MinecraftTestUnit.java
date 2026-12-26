@@ -84,6 +84,11 @@ public class MinecraftTestUnit extends TestUnit {
     }
 
     @Override
+    public int clientIndex() {
+        return clientIndex;
+    }
+
+    @Override
     public void signal(@NotNull String key) {
         handler.sendSignal(location(), Objects.requireNonNull(key, "key"));
     }
@@ -91,11 +96,6 @@ public class MinecraftTestUnit extends TestUnit {
     @Override
     public void await(@NotNull String key, @NotNull Duration timeout) {
         handler.awaitSignal(location(), Objects.requireNonNull(key, "key"), Objects.requireNonNull(timeout, "timeout"));
-    }
-
-    @Override
-    public int clientIndex() {
-        return clientIndex;
     }
 
     @Override

@@ -15,6 +15,7 @@ public final class MinecraftLanguageHandler implements Language {
 
     private static final @NotNull String DEFAULT_LOCALE = "en_us";
     private static final ThreadLocal<Boolean> MINECRAFT_LOOKUP = ThreadLocal.withInitial(() -> false);
+
     private static final @NotNull List<String> PATHS = List.of(
             "%s.json",
             "lang/%s.json",
@@ -32,6 +33,10 @@ public final class MinecraftLanguageHandler implements Language {
         this.nexo = nexo;
     }
 
+    public @NotNull Map<String, String> entries() {
+        return entries;
+    }
+
     @Override
     public @NotNull String locale() {
         return locale;
@@ -47,29 +52,13 @@ public final class MinecraftLanguageHandler implements Language {
         return value == null ? null : MinecraftLanguageConversions.minecraftToNexo(value);
     }
 
-    public @Nullable String translateNexo(@NotNull String key) {
-        return entries.get(key);
-    }
-
-    public static boolean isMinecraftLookup() {
-        return MINECRAFT_LOOKUP.get();
-    }
-
-    private @Nullable String minecraftTranslation(@NotNull String key) {
-        boolean previous = MINECRAFT_LOOKUP.get();
-        MINECRAFT_LOOKUP.set(true);
-        try {
-            @SuppressWarnings("checkstyle:NoFullyQualifiedClassName")
-        net.minecraft.locale.Language language = net.minecraft.locale.Language.getInstance();
-            return language.has(key) ? language.getOrDefault(key) : null;
-        } finally {
-            MINECRAFT_LOOKUP.set(previous);
-        }
-    }
-
     @Override
     public boolean contains(@NotNull String key) {
         return translate(key) != null;
+    }
+
+    public @Nullable String translateNexo(@NotNull String key) {
+        return entries.get(key);
     }
 
     public void register(@NotNull LanguageResource resource) {
@@ -100,6 +89,18 @@ public final class MinecraftLanguageHandler implements Language {
         nexo.getLogger().debug("Selected Nexo language {} with {} translations", selected, entries.size());
     }
 
+    private @Nullable String minecraftTranslation(@NotNull String key) {
+        boolean previous = MINECRAFT_LOOKUP.get();
+        MINECRAFT_LOOKUP.set(true);
+        try {
+            @SuppressWarnings("checkstyle:NoFullyQualifiedClassName")
+        net.minecraft.locale.Language language = net.minecraft.locale.Language.getInstance();
+            return language.has(key) ? language.getOrDefault(key) : null;
+        } finally {
+            MINECRAFT_LOOKUP.set(previous);
+        }
+    }
+
     private void rebuildEntries() {
         List<String> fallbacks = fallbackLocales(locale);
         Map<String, String> merged = new LinkedHashMap<>(packagedEntries);
@@ -112,10 +113,6 @@ public final class MinecraftLanguageHandler implements Language {
             }
         }
         entries = Map.copyOf(merged);
-    }
-
-    public @NotNull Map<String, String> entries() {
-        return entries;
     }
 
     private void loadPackagedLocale(
@@ -141,6 +138,10 @@ public final class MinecraftLanguageHandler implements Language {
             }
             break;
         }
+    }
+
+    public static boolean isMinecraftLookup() {
+        return MINECRAFT_LOOKUP.get();
     }
 
     private static @NotNull List<String> fallbackLocales(@NotNull String locale) {

@@ -31,7 +31,6 @@ import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 
-import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemCategoryUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
@@ -126,25 +125,27 @@ import java.util.function.Predicate;
 
 public abstract class NexoMinecraft implements Nexo {
 
-    public static final String MOD_ID = "nexo_minecraft";
-    public static final Logger LOGGER = LoggerFactory.getLogger("Nexo");
-
     private static final int MAX_DATA_SIZE = 1 << 20;
-
     private static final Map<Location, ResourceLocation> RL_CACHE = new ConcurrentHashMap<>();
     private static final Map<ResourceLocation, Location> ID_CACHE = new ConcurrentHashMap<>();
+
+    public static final String MOD_ID = "nexo_minecraft";
+    public static final Logger LOGGER = LoggerFactory.getLogger("Nexo");
 
     protected final NexoModDiscoveryHandler discoveryHandler;
     protected final MinecraftRegistryHandler registryHandler;
     protected final MinecraftCommandHandler commandHandler;
+
     @SideExclusive(Side.CLIENT)
     protected @Nullable MinecraftRenderingHandler renderingHandler;
+
     protected final MinecraftLanguageHandler languageHandler;
     protected final MinecraftAudioHandler audioHandler;
     protected final MinecraftParticleHandler particleHandler;
     protected final NexoBuiltinHandler builtinHandler;
     protected final MinecraftTagHandler tagHandler;
     protected final MinecraftTestHandler testHandler;
+
     @SideExclusive(Side.CLIENT)
     private @Nullable ClientMinecraftUniverse clientUniverse;
 
@@ -162,34 +163,6 @@ public abstract class NexoMinecraft implements Nexo {
         this.particleHandler = Utils.loadSidedClass(this, MinecraftParticleHandler.class, this);
         this.tagHandler = new MinecraftTagHandler(this);
         this.languageHandler = new MinecraftLanguageHandler(this);
-    }
-
-    protected final void init() {
-        if (this.getSide().isClient()) {
-            this.renderingHandler = Utils.loadPlatformClass(this, MinecraftRenderingHandler.class, this);
-            this.renderingHandler.init();
-        }
-        this.registerResource(Resource.Type.FONT, Graphics2D.DEFAULT_FONT);
-
-        this.discoveryHandler.init();
-        this.registryHandler.init();
-        this.registryHandler.run(() -> {
-            try {
-                this.builtinHandler.init();
-                this.audioHandler.init();
-                this.particleHandler.init();
-                this.discoveryHandler.initializeMods();
-                this.discoveryHandler.getMods().forEach(this.languageHandler::load);
-            } finally {
-                this.registryHandler.finish();
-            }
-
-            Feature.validateAll();
-            if (MinecraftTestHandler.isEnabled()) {
-                this.testHandler.runOrchestratorIfActive();
-                this.testHandler.onLoadingComplete();
-            }
-        });
     }
 
     public NexoModDiscoveryHandler getDiscoveryHandler() {
@@ -225,50 +198,6 @@ public abstract class NexoMinecraft implements Nexo {
         return builtinHandler;
     }
 
-    public @NotNull Map<ResourceKey<LootTable>, MinecraftLoot> getWrappedLoots() {
-        return this.wrappedLoots;
-    }
-
-    @SuppressWarnings("unchecked")
-    public <R extends Resource<R>> @NotNull Map<Location, R> getResources(@NotNull Resource.Type<R> type) {
-        return (Map<Location, R>) this.resources.computeIfAbsent(type, k -> new ConcurrentHashMap<>());
-    }
-
-    public @NotNull MinecraftUniverse serverToUniverse(@NotNull MinecraftServer server) {
-        return new MinecraftUniverse(this, server);
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public @NotNull ClientMinecraftUniverse clientToUniverse() {
-        ClientPacketListener connection = Objects.requireNonNull(Minecraft.getInstance().getConnection(), "No active client connection");
-        if (this.clientUniverse == null || this.clientUniverse.connection() != connection) {
-            if (this.clientUniverse != null) {
-                this.clientUniverse.clearWorlds();
-            }
-            this.clientUniverse = new ClientMinecraftUniverse(this, connection);
-        }
-        return this.clientUniverse;
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public void onClientJoin(@NotNull ClientPacketListener connection) {
-        if (this.clientUniverse == null || this.clientUniverse.connection() != connection) {
-            if (this.clientUniverse != null) {
-                this.clientUniverse.clearWorlds();
-            }
-            this.clientUniverse = new ClientMinecraftUniverse(this, connection);
-        }
-        this.clientUniverse.syncWorlds(connection.levels());
-    }
-
-    @SideExclusive(Side.CLIENT)
-    public void onClientDisconnect() {
-        if (this.clientUniverse != null) {
-            this.clientUniverse.clearWorlds();
-            this.clientUniverse = null;
-        }
-    }
-
     public MinecraftTagHandler getTagHandler() {
         return tagHandler;
     }
@@ -277,24 +206,14 @@ public abstract class NexoMinecraft implements Nexo {
         return testHandler;
     }
 
-    public abstract @NotNull Side getSide();
-
-    public abstract @NotNull String getLoader();
-
-    public abstract @NotNull String getLoaderVersion();
+    public @NotNull Map<ResourceKey<LootTable>, MinecraftLoot> getWrappedLoots() {
+        return this.wrappedLoots;
+    }
 
     @Override
     public @NotNull Platform getPlatform() {
         return new Platform(SharedConstants.getCurrentVersion().getName(), getLoader(), getLoaderVersion());
     }
-
-    public abstract String getMapping(@NotNull Class<?> ownerType, @NotNull String memberName, @NotNull Class<?> returnType, Class<?>... parameterTypes);
-
-    public abstract boolean isModLoaded(String modId);
-
-    public abstract @Nullable MinecraftServer getServer();
-
-    public abstract @NotNull Player createFakePlayer(@NotNull Level level, @NotNull UUID uuid, @NotNull String name);
 
     @Override
     public @NotNull Logger getLogger() {
@@ -414,7 +333,7 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     @Override
-    public @NotNull <T extends Feature<T, U>, U extends Unit<T>> Collection<@NotNull T> getFeatures(@NotNull Feature.Type<T, U> type, Feature.@NotNull Tag tag) {
+    public @NotNull <T extends Feature<T, U>, U extends Unit<T>> Collection<@NotNull T> getFeatures(@NotNull Feature.Type<T, U> type, @NotNull Feature.Tag tag) {
         return this.tagHandler.getFeatures(type, tag);
     }
 
@@ -424,7 +343,7 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     @Override
-    public boolean isTagged(@NotNull Feature<?, ?> feature, Feature.@NotNull Tag tag) {
+    public boolean isTagged(@NotNull Feature<?, ?> feature, @NotNull Feature.Tag tag) {
         return this.tagHandler.isTagged(feature, tag);
     }
 
@@ -436,7 +355,7 @@ public abstract class NexoMinecraft implements Nexo {
     @Override
     public <T extends Feature<T, U>, U extends Unit<T>> void tag(
             @NotNull Feature.Type<T, U> type,
-            Feature.@NotNull Tag tag,
+            @NotNull Feature.Tag tag,
             @NotNull Consumer<Feature.Tag.@NotNull Builder<T>> builder
     ) {
         this.tagHandler.tag(type, tag, builder);
@@ -459,29 +378,9 @@ public abstract class NexoMinecraft implements Nexo {
         throw new IllegalStateException(String.format("Cannot register %s", feature.getClass()));
     }
 
-    public abstract void sendMinecraftPacket(@NotNull PacketReceiver receiver, @NotNull MinecraftPacketPayload payload);
-
-    public final void handleMinecraftPacket(@NotNull MinecraftPacketPayload payload, @NotNull PacketReceiver receiver) {
-        this.dispatchPacket(payload.packet(), payload.data(), receiver);
-    }
-
-    private <D, R extends PacketReceiver> void dispatchPacket(@NotNull PacketBase<D, R> packet, byte @NotNull [] data, @NotNull PacketReceiver receiver) {
-        D value = packet.decode(ByteBuffer.wrap(data));
-        PacketUnit<D, R> unit = this.unit(packet, value);
-        packet.dispatch(unit, receiver);
-    }
-
     @Override
     public @Nullable <T extends Resource<T>> T getResource(@NotNull Resource.Type<T> type, @NotNull Location location) {
         return MinecraftResourceType.of(type).lookup(this, location);
-    }
-
-    public @NotNull <T extends Resource<T>> T registerResource(@NotNull Resource.Type<T> type, @NotNull Location location) {
-        return MinecraftResourceType.of(type).register(this, location);
-    }
-
-    public @NotNull <T extends Resource<T>> T registerResource(@NotNull Resource.Type<T> type, @NotNull Location location, byte @NotNull [] data) {
-        return MinecraftResourceType.of(type).register(this, location, data);
     }
 
     @Override
@@ -675,6 +574,74 @@ public abstract class NexoMinecraft implements Nexo {
         this.particleHandler.clearLocal();
     }
 
+    @SuppressWarnings("unchecked")
+    public <R extends Resource<R>> @NotNull Map<Location, R> getResources(@NotNull Resource.Type<R> type) {
+        return (Map<Location, R>) this.resources.computeIfAbsent(type, k -> new ConcurrentHashMap<>());
+    }
+
+    public @NotNull MinecraftUniverse serverToUniverse(@NotNull MinecraftServer server) {
+        return new MinecraftUniverse(this, server);
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public @NotNull ClientMinecraftUniverse clientToUniverse() {
+        ClientPacketListener connection = Objects.requireNonNull(Minecraft.getInstance().getConnection(), "No active client connection");
+        if (this.clientUniverse == null || this.clientUniverse.connection() != connection) {
+            if (this.clientUniverse != null) {
+                this.clientUniverse.clearWorlds();
+            }
+            this.clientUniverse = new ClientMinecraftUniverse(this, connection);
+        }
+        return this.clientUniverse;
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public void onClientJoin(@NotNull ClientPacketListener connection) {
+        if (this.clientUniverse == null || this.clientUniverse.connection() != connection) {
+            if (this.clientUniverse != null) {
+                this.clientUniverse.clearWorlds();
+            }
+            this.clientUniverse = new ClientMinecraftUniverse(this, connection);
+        }
+        this.clientUniverse.syncWorlds(connection.levels());
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public void onClientDisconnect() {
+        if (this.clientUniverse != null) {
+            this.clientUniverse.clearWorlds();
+            this.clientUniverse = null;
+        }
+    }
+
+    public abstract @NotNull Side getSide();
+
+    public abstract @NotNull String getLoader();
+
+    public abstract @NotNull String getLoaderVersion();
+
+    public abstract String getMapping(@NotNull Class<?> ownerType, @NotNull String memberName, @NotNull Class<?> returnType, Class<?>... parameterTypes);
+
+    public abstract boolean isModLoaded(String modId);
+
+    public abstract @Nullable MinecraftServer getServer();
+
+    public abstract @NotNull Player createFakePlayer(@NotNull Level level, @NotNull UUID uuid, @NotNull String name);
+
+    public abstract void sendMinecraftPacket(@NotNull PacketReceiver receiver, @NotNull MinecraftPacketPayload payload);
+
+    public final void handleMinecraftPacket(@NotNull MinecraftPacketPayload payload, @NotNull PacketReceiver receiver) {
+        this.dispatchPacket(payload.packet(), payload.data(), receiver);
+    }
+
+    public @NotNull <T extends Resource<T>> T registerResource(@NotNull Resource.Type<T> type, @NotNull Location location) {
+        return MinecraftResourceType.of(type).register(this, location);
+    }
+
+    public @NotNull <T extends Resource<T>> T registerResource(@NotNull Resource.Type<T> type, @NotNull Location location, byte @NotNull [] data) {
+        return MinecraftResourceType.of(type).register(this, location, data);
+    }
+
     public @NotNull BlockUnit stateToUnit(@NotNull BlockState state) {
         return createBlockUnit(null, null, state, null, null);
     }
@@ -756,16 +723,6 @@ public abstract class NexoMinecraft implements Nexo {
         return createWorldUnit(region.getLevel(), region, bounds);
     }
 
-    private @NotNull MinecraftWorldUnit createWorldUnit(@NotNull Level level, @Nullable WorldGenLevel region, @Nullable BoundingBox bounds) {
-        ResourceKey<LevelStem> key = Registries.levelToLevelStem(level.dimension());
-        Location location = NexoMinecraft.id(key.location());
-        WorldBase world = MinecraftFeature.WORLD.lookup(location);
-        if (world == null) {
-            throw new IllegalStateException("Couldn't find world from level " + location);
-        }
-        return Utils.loadPlatformClass(this, MinecraftWorldUnit.class, this, world, world.role(), level, region, bounds);
-    }
-
     public @NotNull <E extends Entity> MinecraftEntityUnit<E> entityToUnit(@NotNull E entity) {
         UnitCacheMixed cache = (UnitCacheMixed) entity;
         MinecraftEntityUnit<?> cached = (MinecraftEntityUnit<?>) cache.nexo$getUnit();
@@ -822,6 +779,50 @@ public abstract class NexoMinecraft implements Nexo {
         }
     }
 
+    protected final void init() {
+        if (this.getSide().isClient()) {
+            this.renderingHandler = Utils.loadPlatformClass(this, MinecraftRenderingHandler.class, this);
+            this.renderingHandler.init();
+        }
+        this.registerResource(Resource.Type.FONT, Graphics2D.DEFAULT_FONT);
+
+        this.discoveryHandler.init();
+        this.registryHandler.init();
+        this.registryHandler.run(() -> {
+            try {
+                this.builtinHandler.init();
+                this.audioHandler.init();
+                this.particleHandler.init();
+                this.discoveryHandler.initializeMods();
+                this.discoveryHandler.getMods().forEach(this.languageHandler::load);
+            } finally {
+                this.registryHandler.finish();
+            }
+
+            Feature.validateAll();
+            if (MinecraftTestHandler.isEnabled()) {
+                this.testHandler.runOrchestratorIfActive();
+                this.testHandler.onLoadingComplete();
+            }
+        });
+    }
+
+    private <D, R extends PacketReceiver> void dispatchPacket(@NotNull PacketBase<D, R> packet, byte @NotNull [] data, @NotNull PacketReceiver receiver) {
+        D value = packet.decode(ByteBuffer.wrap(data));
+        PacketUnit<D, R> unit = this.unit(packet, value);
+        packet.dispatch(unit, receiver);
+    }
+
+    private @NotNull MinecraftWorldUnit createWorldUnit(@NotNull Level level, @Nullable WorldGenLevel region, @Nullable BoundingBox bounds) {
+        ResourceKey<LevelStem> key = Registries.levelToLevelStem(level.dimension());
+        Location location = NexoMinecraft.id(key.location());
+        WorldBase world = MinecraftFeature.WORLD.lookup(location);
+        if (world == null) {
+            throw new IllegalStateException("Couldn't find world from level " + location);
+        }
+        return Utils.loadPlatformClass(this, MinecraftWorldUnit.class, this, world, world.role(), level, region, bounds);
+    }
+
     public static ResourceLocation rl(Location location) {
         return RL_CACHE.computeIfAbsent(location, k -> ResourceLocation.fromNamespaceAndPath(k.namespace(), k.path()));
     }
@@ -837,9 +838,6 @@ public abstract class NexoMinecraft implements Nexo {
     public static Location id(Holder<?> holder) {
         return id(holder.unwrapKey().orElseThrow());
     }
-
-    // Codecs are intentionally created per call: each instance closes over its data definition,
-    // and caching would retain that definition beyond the registry lifecycle that uses it.
 
     public static <D> Codec<D> codec(DataBase<D> data) {
         return Codec.STRING.xmap(
@@ -890,13 +888,13 @@ public abstract class NexoMinecraft implements Nexo {
             return "Minecraft";
         }
 
-        public boolean isLoader(@NotNull String loader) {
-            return this.loader.equalsIgnoreCase(loader);
-        }
-
         @Override
         public @NotNull String toString() {
             return name() + " " + version + " (" + loader + " " + loaderVersion + ")";
+        }
+
+        public boolean isLoader(@NotNull String loader) {
+            return this.loader.equalsIgnoreCase(loader);
         }
 
     }

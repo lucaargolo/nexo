@@ -40,6 +40,16 @@ public final class MinecraftVaultItemSlot extends Slot implements MinecraftVault
     }
 
     @Override
+    public int width() {
+        return this.width;
+    }
+
+    @Override
+    public int height() {
+        return this.height;
+    }
+
+    @Override
     public @Nullable Renderer<Graphics2D, Vault.Slot<?>> slotRenderer() {
         return this.slotRenderer;
     }
@@ -52,16 +62,6 @@ public final class MinecraftVaultItemSlot extends Slot implements MinecraftVault
     @Override
     public int renderY() {
         return this.y - 1;
-    }
-
-    @Override
-    public int width() {
-        return this.width;
-    }
-
-    @Override
-    public int height() {
-        return this.height;
     }
 
     @Override

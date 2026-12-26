@@ -21,7 +21,7 @@ public interface RecipeInjectCallback {
         return current;
     });
 
-    MinecraftRecipe.@NotNull InjectionResult onInject(
+    @NotNull MinecraftRecipe.InjectionResult onInject(
             @NotNull Multimap<RecipeType<?>, RecipeHolder<?>> byType,
             @NotNull Map<ResourceLocation, RecipeHolder<?>> byName
     );

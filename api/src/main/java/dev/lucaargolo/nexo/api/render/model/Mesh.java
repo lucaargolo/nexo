@@ -47,12 +47,12 @@ public final class Mesh {
         return material;
     }
 
-    public int vertexCount() {
-        return vertices.length / VERTEX_STRIDE;
-    }
-
     public float @NotNull [] vertices() {
         return vertices.clone();
+    }
+
+    public int vertexCount() {
+        return vertices.length / VERTEX_STRIDE;
     }
 
     float @NotNull [] vertexData() {

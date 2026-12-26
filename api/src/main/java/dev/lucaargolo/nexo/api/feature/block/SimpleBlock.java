@@ -16,7 +16,6 @@ import java.util.List;
 public class SimpleBlock extends BlockBase {
 
     private final @Nullable StaticRenderer<Graphics3D, BlockUnit> renderer;
-
     private boolean computedItem = false;
     private @Nullable ItemBase item = null;
     private boolean computedLoot = false;
@@ -27,8 +26,8 @@ public class SimpleBlock extends BlockBase {
     }
 
     @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
-        return List.of();
+    public @Nullable StaticRenderer<Graphics3D, BlockUnit> renderer() {
+        return this.renderer;
     }
 
     @Override
@@ -50,8 +49,8 @@ public class SimpleBlock extends BlockBase {
     }
 
     @Override
-    public @Nullable StaticRenderer<Graphics3D, BlockUnit> renderer() {
-        return this.renderer;
+    public @NotNull List<@NotNull DataBase<?>> initialData() {
+        return List.of();
     }
 
 }

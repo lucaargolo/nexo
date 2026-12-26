@@ -27,8 +27,8 @@ public class SimpleItem extends ItemBase {
     }
 
     @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
-        return List.of();
+    public @Nullable Renderer<Graphics3D, ItemUnit> renderer() {
+        return renderer;
     }
 
     @Override
@@ -37,8 +37,8 @@ public class SimpleItem extends ItemBase {
     }
 
     @Override
-    public @Nullable Renderer<Graphics3D, ItemUnit> renderer() {
-        return renderer;
+    public @NotNull List<@NotNull DataBase<?>> initialData() {
+        return List.of();
     }
 
 }

@@ -26,6 +26,27 @@ public interface LootEntry {
 
     boolean generate(@NotNull LootUnit loot, @Nullable WorldUnit world, @NotNull RandomGenerator random, boolean simulate);
 
+    default @NotNull LootEntry when(@NotNull BiPredicate<@NotNull LootUnit, @Nullable WorldUnit> condition) {
+        Objects.requireNonNull(condition, "condition");
+        LootEntry delegate = this;
+        return new LootEntry() {
+            @Override
+            public int weight() {
+                return delegate.weight();
+            }
+
+            @Override
+            public boolean test(@NotNull LootUnit loot, @Nullable WorldUnit world) {
+                return delegate.test(loot, world) && condition.test(loot, world);
+            }
+
+            @Override
+            public boolean generate(@NotNull LootUnit loot, @Nullable WorldUnit world, @NotNull RandomGenerator random, boolean simulate) {
+                return delegate.generate(loot, world, random, simulate);
+            }
+        };
+    }
+
     static @NotNull LootEntry empty(int weight) {
         validateWeight(weight);
         return custom(weight, (loot, world) -> true, (loot, world, random, simulate) -> false);
@@ -100,27 +121,6 @@ public interface LootEntry {
             @Override
             public boolean generate(@NotNull LootUnit loot, @Nullable WorldUnit world, @NotNull RandomGenerator random, boolean simulate) {
                 return action.generate(loot, world, random, simulate);
-            }
-        };
-    }
-
-    default @NotNull LootEntry when(@NotNull BiPredicate<@NotNull LootUnit, @Nullable WorldUnit> condition) {
-        Objects.requireNonNull(condition, "condition");
-        LootEntry delegate = this;
-        return new LootEntry() {
-            @Override
-            public int weight() {
-                return delegate.weight();
-            }
-
-            @Override
-            public boolean test(@NotNull LootUnit loot, @Nullable WorldUnit world) {
-                return delegate.test(loot, world) && condition.test(loot, world);
-            }
-
-            @Override
-            public boolean generate(@NotNull LootUnit loot, @Nullable WorldUnit world, @NotNull RandomGenerator random, boolean simulate) {
-                return delegate.generate(loot, world, random, simulate);
             }
         };
     }

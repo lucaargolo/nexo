@@ -23,12 +23,12 @@ public class ModelLoadingQueryEvent extends Event implements IModBusEvent {
         return id;
     }
 
-    public void setResult(@Nullable UnbakedModel model) {
-        this.result = model;
-    }
-
     public @Nullable UnbakedModel getResult() {
         return result;
+    }
+
+    public void setResult(@Nullable UnbakedModel model) {
+        this.result = model;
     }
 
 }

@@ -43,6 +43,10 @@ public class SimpleLoot extends LootBase {
         this.generator = generator;
     }
 
+    public @NotNull List<@NotNull LootPool> pools() {
+        return this.pools;
+    }
+
     @Override
     @SuppressWarnings("unchecked")
     public <U extends Unit<?>> @NotNull Map<String, Function<LootUnit, Vault.Slotted<U>>> vaults(@NotNull Class<U> type) {
@@ -56,17 +60,13 @@ public class SimpleLoot extends LootBase {
     }
 
     @Override
-    public @NotNull List<@NotNull Tag> initialTags() {
-        return this.tags;
-    }
-
-    @Override
     public @NotNull List<@NotNull DataBase<?>> initialData() {
         return this.initialData;
     }
 
-    public @NotNull List<@NotNull LootPool> pools() {
-        return this.pools;
+    @Override
+    public @NotNull List<@NotNull Tag> initialTags() {
+        return this.tags;
     }
 
     @Override

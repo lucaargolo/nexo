@@ -47,15 +47,27 @@ public final class NexoBiomeSource extends BiomeSource {
         }
     }
 
-    public static @NotNull MapCodec<NexoBiomeSource> codec(@NotNull NexoMinecraft nexo) {
-        return RecordCodecBuilder.mapCodec(instance -> instance.group(
-                ResourceLocation.CODEC.fieldOf("world").forGetter(source -> NexoMinecraft.rl(source.world.location())),
-                RegistryOps.retrieveGetter(Registries.BIOME)
-        ).apply(instance, (id, lookup) -> new NexoBiomeSource(nexo, id, lookup)));
-    }
-
     public @NotNull NexoMinecraft nexo() {
         return this.nexo;
+    }
+
+    public @NotNull WorldBase world() {
+        return world;
+    }
+
+    @Override
+    public Holder<Biome> getNoiseBiome(int x, int y, int z, Climate.Sampler sampler) {
+        return holders.get(biomeAt(x << 2, y << 2, z << 2));
+    }
+
+    @Override
+    protected MapCodec<NexoBiomeSource> codec() {
+        return this.nexo.getBuiltinHandler().biomeSourceCodec();
+    }
+
+    @Override
+    protected Stream<Holder<Biome>> collectPossibleBiomes() {
+        return holders.values().stream();
     }
 
     public ResourceKey<DimensionType> biolith$getDimensionType() {
@@ -70,10 +82,6 @@ public final class NexoBiomeSource extends BiomeSource {
         dimensionType = type;
     }
 
-    public @NotNull WorldBase world() {
-        return world;
-    }
-
     public void bindSeed(long seed) {
         this.seed = seed;
     }
@@ -82,19 +90,11 @@ public final class NexoBiomeSource extends BiomeSource {
         return provider.biomeAt(x, y, z, seed);
     }
 
-    @Override
-    protected MapCodec<NexoBiomeSource> codec() {
-        return this.nexo.getBuiltinHandler().biomeSourceCodec();
-    }
-
-    @Override
-    protected Stream<Holder<Biome>> collectPossibleBiomes() {
-        return holders.values().stream();
-    }
-
-    @Override
-    public Holder<Biome> getNoiseBiome(int x, int y, int z, Climate.Sampler sampler) {
-        return holders.get(biomeAt(x << 2, y << 2, z << 2));
+    public static @NotNull MapCodec<NexoBiomeSource> codec(@NotNull NexoMinecraft nexo) {
+        return RecordCodecBuilder.mapCodec(instance -> instance.group(
+                ResourceLocation.CODEC.fieldOf("world").forGetter(source -> NexoMinecraft.rl(source.world.location())),
+                RegistryOps.retrieveGetter(Registries.BIOME)
+        ).apply(instance, (id, lookup) -> new NexoBiomeSource(nexo, id, lookup)));
     }
 
 }

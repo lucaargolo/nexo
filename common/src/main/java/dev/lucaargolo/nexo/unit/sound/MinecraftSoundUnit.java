@@ -31,7 +31,6 @@ public final class MinecraftSoundUnit extends SoundUnit implements MinecraftUnit
     private final @Nullable EntityUnit entity;
     private final long seed;
     private final boolean serverOwned;
-
     private boolean playing;
     private boolean paused;
 
@@ -68,9 +67,8 @@ public final class MinecraftSoundUnit extends SoundUnit implements MinecraftUnit
         this.paused = false;
     }
 
-    @Override
-    public @NotNull SoundEvent get() {
-        return MinecraftSound.event(this.feature);
+    public boolean isPaused() {
+        return paused;
     }
 
     @Override
@@ -151,15 +149,9 @@ public final class MinecraftSoundUnit extends SoundUnit implements MinecraftUnit
         return playing && !paused;
     }
 
-    public boolean isPaused() {
-        return paused;
-    }
-
-    public void markPlaying(boolean playing) {
-        this.playing = playing;
-        if (!playing) {
-            this.paused = false;
-        }
+    @Override
+    public @NotNull SoundEvent get() {
+        return MinecraftSound.event(this.feature);
     }
 
     @Override
@@ -179,6 +171,13 @@ public final class MinecraftSoundUnit extends SoundUnit implements MinecraftUnit
     @Override
     public void resume() {
         if (playing && paused) {
+            this.paused = false;
+        }
+    }
+
+    public void markPlaying(boolean playing) {
+        this.playing = playing;
+        if (!playing) {
             this.paused = false;
         }
     }

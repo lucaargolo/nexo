@@ -56,6 +56,26 @@ public final class SimpleBiome extends BiomeBase {
     }
 
     @Override
+    public @Nullable BlockBase surface() {
+        return surface;
+    }
+
+    @Override
+    public @Nullable BlockBase subsurface() {
+        return subsurface;
+    }
+
+    @Override
+    public @NotNull List<@NotNull Spawn> spawns() {
+        return spawns;
+    }
+
+    @Override
+    public @NotNull List<@NotNull Placement> placements() {
+        return placements;
+    }
+
+    @Override
     public int fogColor() {
         return fog;
     }
@@ -91,28 +111,8 @@ public final class SimpleBiome extends BiomeBase {
     }
 
     @Override
-    public @Nullable BlockBase surface() {
-        return surface;
-    }
-
-    @Override
-    public @Nullable BlockBase subsurface() {
-        return subsurface;
-    }
-
-    @Override
     public int surfaceDepth() {
         return depth;
-    }
-
-    @Override
-    public @NotNull List<@NotNull Spawn> spawns() {
-        return spawns;
-    }
-
-    @Override
-    public @NotNull List<@NotNull Placement> placements() {
-        return placements;
     }
 
     public static @NotNull Builder builder() {

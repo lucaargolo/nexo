@@ -26,28 +26,46 @@ public abstract class NexoModDiscoveryHandler {
 
     private static final String MOD_JSON = "nexo.mod.json";
 
-    private final Map<String, URLClassLoader> loaders = new HashMap<>();
-
     protected final @NotNull Map<String, Nexo.Mod> mods = new ConcurrentHashMap<>();
+    protected final @NotNull Nexo nexo;
 
+    private final Map<String, URLClassLoader> loaders = new HashMap<>();
     private final List<ModDescriptor> discoveredMods = new ArrayList<>();
     private boolean discoveryComplete;
     private boolean modsInitialized;
-
-    protected final @NotNull Nexo nexo;
 
     public NexoModDiscoveryHandler(@NotNull Nexo nexo) {
         this.nexo = nexo;
     }
 
-    public abstract void init();
-
     public final @NotNull Collection<Nexo.Mod> getMods() {
         return List.copyOf(mods.values());
     }
 
+    public abstract void init();
+
     public final @Nullable Nexo.Mod getMod(@NotNull String id) {
         return mods.get(id);
+    }
+
+    public final void initializeMods() {
+        if (!this.discoveryComplete) {
+            throw new IllegalStateException("Nexo mods cannot be initialized before discovery completes");
+        }
+        if (this.modsInitialized) {
+            return;
+        }
+        this.modsInitialized = true;
+
+        ClassLoader parentCl = NexoModDiscoveryHandler.class.getClassLoader();
+        int initialized = 0;
+        for (ModDescriptor descriptor : this.discoveredMods) {
+            if (descriptor.entrypoint != null && !descriptor.entrypoint.isEmpty()) {
+                instantiateMod(loadEntrypoint(descriptor, parentCl), nexo);
+                initialized++;
+            }
+        }
+        NexoMinecraft.LOGGER.info("Nexo mod initialization complete: {} mods initialized", initialized);
     }
 
     protected final void init(
@@ -83,24 +101,29 @@ public abstract class NexoModDiscoveryHandler {
         NexoMinecraft.LOGGER.info("Nexo mod scan complete: {} entries, {} mods discovered", jarPaths.size() + dirPaths.size(), discovered);
     }
 
-    public final void initializeMods() {
-        if (!this.discoveryComplete) {
-            throw new IllegalStateException("Nexo mods cannot be initialized before discovery completes");
-        }
-        if (this.modsInitialized) {
-            return;
-        }
-        this.modsInitialized = true;
-
-        ClassLoader parentCl = NexoModDiscoveryHandler.class.getClassLoader();
-        int initialized = 0;
-        for (ModDescriptor descriptor : this.discoveredMods) {
-            if (descriptor.entrypoint != null && !descriptor.entrypoint.isEmpty()) {
-                instantiateMod(loadEntrypoint(descriptor, parentCl), nexo);
-                initialized++;
+    private Class<?> loadEntrypoint(ModDescriptor descriptor, ClassLoader parentCl) {
+        try {
+            if (Files.isRegularFile(descriptor.sourcePath)) {
+                // JAR: create a classloader for this JAR
+                URL url = descriptor.sourcePath.toUri().toURL();
+                URLClassLoader previous = this.loaders.remove(descriptor.id);
+                if (previous != null) {
+                    try {
+                        previous.close();
+                    } catch (IOException exception) {
+                        NexoMinecraft.LOGGER.warn("Failed to close classloader for mod {}", descriptor.id, exception);
+                    }
+                }
+                URLClassLoader jarLoader = new URLClassLoader(new URL[]{url}, parentCl);
+                this.loaders.put(descriptor.id, jarLoader);
+                return jarLoader.loadClass(descriptor.entrypoint);
+            } else {
+                // Directory: class should be on the system classpath
+                return Class.forName(descriptor.entrypoint, false, parentCl);
             }
+        } catch (Exception e) {
+            throw new NexoException("Failed to find Nexo mod entrypoint", e);
         }
-        NexoMinecraft.LOGGER.info("Nexo mod initialization complete: {} mods initialized", initialized);
     }
 
     protected static void addPath(@NotNull Path path, @NotNull Collection<@NotNull Path> jars, @NotNull Collection<@NotNull Path> dirs) {
@@ -165,31 +188,6 @@ public abstract class NexoModDiscoveryHandler {
             return new ModDescriptor(id, name, description, version, Arrays.asList(authors), entrypoint, sourcePath);
         } catch (Exception e) {
             throw new NexoException("Failed to parse Nexo mod descriptor", e);
-        }
-    }
-
-    private Class<?> loadEntrypoint(ModDescriptor descriptor, ClassLoader parentCl) {
-        try {
-            if (Files.isRegularFile(descriptor.sourcePath)) {
-                // JAR: create a classloader for this JAR
-                URL url = descriptor.sourcePath.toUri().toURL();
-                URLClassLoader previous = this.loaders.remove(descriptor.id);
-                if (previous != null) {
-                    try {
-                        previous.close();
-                    } catch (IOException exception) {
-                        NexoMinecraft.LOGGER.warn("Failed to close classloader for mod {}", descriptor.id, exception);
-                    }
-                }
-                URLClassLoader jarLoader = new URLClassLoader(new URL[]{url}, parentCl);
-                this.loaders.put(descriptor.id, jarLoader);
-                return jarLoader.loadClass(descriptor.entrypoint);
-            } else {
-                // Directory: class should be on the system classpath
-                return Class.forName(descriptor.entrypoint, false, parentCl);
-            }
-        } catch (Exception e) {
-            throw new NexoException("Failed to find Nexo mod entrypoint", e);
         }
     }
 

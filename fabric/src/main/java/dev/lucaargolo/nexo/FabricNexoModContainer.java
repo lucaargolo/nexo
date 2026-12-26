@@ -31,13 +31,13 @@ public class FabricNexoModContainer implements ModContainer {
     }
 
     @Override
-    public List<Path> getRootPaths() {
-        return List.of(mod.path());
+    public ModOrigin getOrigin() {
+        return origin;
     }
 
     @Override
-    public ModOrigin getOrigin() {
-        return origin;
+    public List<Path> getRootPaths() {
+        return List.of(mod.path());
     }
 
     @Override

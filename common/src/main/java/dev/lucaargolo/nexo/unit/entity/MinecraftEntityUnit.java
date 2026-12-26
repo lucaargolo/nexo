@@ -165,16 +165,6 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
         return this.nexo.getParticleHandler().spawnEmitterEntity(this.entity, emitter, force);
     }
 
-    private @Nullable Container container() {
-        if (this.entity instanceof Player player) {
-            return player.getInventory();
-        }
-        if (this.entity instanceof Container container) {
-            return container;
-        }
-        return this.entity instanceof AbstractHorse horse ? ((AbstractHorseAccessor) horse).nexo$getInventory() : null;
-    }
-
     protected @NotNull List<@NotNull DataBase<?>> attributeData() {
         if (!(this.entity instanceof LivingEntity living)) {
             return List.of();
@@ -235,6 +225,16 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
         for (AttributeModifier modifier : List.copyOf(instance.getModifiers())) {
             instance.removeModifier(modifier.id());
         }
+    }
+
+    private @Nullable Container container() {
+        if (this.entity instanceof Player player) {
+            return player.getInventory();
+        }
+        if (this.entity instanceof Container container) {
+            return container;
+        }
+        return this.entity instanceof AbstractHorse horse ? ((AbstractHorseAccessor) horse).nexo$getInventory() : null;
     }
 
 }

@@ -37,18 +37,17 @@ import java.util.Objects;
 public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoCloseable {
 
     private static final int CURVE_SEGMENTS = 32;
+
+    protected final @NotNull PoseStack poses;
+
     private final ArrayDeque<State> states = new ArrayDeque<>();
     private State state = new State();
     private @Nullable PrimitiveType primitive;
     private @Nullable VertexLayout format;
-
     private final @NotNull NexoMinecraft nexo;
-
-    protected final @NotNull PoseStack poses;
     private final @NotNull MultiBufferSource buffers;
     private final int packedLight;
     private final int packedOverlay;
-
     private @Nullable VertexConsumer consumer;
     private @Nullable BufferBuilder deferredBuilder;
     private @Nullable ByteBufferBuilder deferredAllocation;
@@ -74,21 +73,14 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         state.depth = DepthMode.DISABLED;
     }
 
-    public void finish() {
-        if (finished) {
-            return;
-        }
-        if (primitive != null) {
-            throw new IllegalStateException("Renderer ended with an open " + primitive + " primitive");
-        }
-        if (matrixDepth != 0) {
-            throw new IllegalStateException("Renderer ended with " + matrixDepth + " unclosed matrix states");
-        }
-        if (!states.isEmpty()) {
-            throw new IllegalStateException("Renderer ended with " + states.size() + " unclosed render states");
-        }
-        poses.popPose();
-        finished = true;
+    @Override
+    public State state() {
+        return state;
+    }
+
+    @Override
+    public @Nullable PrimitiveType primitive() {
+        return primitive;
     }
 
     @Override
@@ -150,27 +142,6 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         state().color = material.colorData().clone();
     }
 
-    private @Nullable Location stitchedAtlas(@NotNull Location texture) {
-        Location atlas = nexo.getRenderingHandler().atlasHandler().findAtlas(texture);
-        if (atlas == null) {
-            return null;
-        }
-        return Minecraft.getInstance().getTextureManager().getTexture(NexoMinecraft.rl(atlas), null) instanceof TextureAtlas
-                ? atlas
-                : null;
-    }
-
-    private @Nullable TextureAtlasSprite sprite(@NotNull Location texture) {
-        Location atlas = stitchedAtlas(texture);
-        if (atlas == null) {
-            return null;
-        }
-        if (!(Minecraft.getInstance().getTextureManager().getTexture(NexoMinecraft.rl(atlas), null) instanceof TextureAtlas textureAtlas)) {
-            return null;
-        }
-        return textureAtlas.getSprite(NexoMinecraft.rl(texture.withoutExtension()));
-    }
-
     @Override
     public void drawRect(float x, float y, float width, float height) {
         strokePolyline(new float[][]{{x, y}, {x + width, y}, {x + width, y + height}, {x, y + height}}, true);
@@ -191,37 +162,12 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         strokePolyline(ellipsePoints(x, y, width, height), true);
     }
 
-    private float @NotNull [] @NotNull [] ellipsePoints(float x, float y, float width, float height) {
-        float radiusX = width * 0.5F;
-        float radiusY = height * 0.5F;
-        float @NotNull [] @NotNull [] points = new float[CURVE_SEGMENTS][2];
-        for (int i = 0; i < CURVE_SEGMENTS; i++) {
-            double angle = Math.PI * 2.0 * i / CURVE_SEGMENTS;
-            points[i][0] = x + (float) Math.cos(angle) * radiusX;
-            points[i][1] = y + (float) Math.sin(angle) * radiusY;
-        }
-        return points;
-    }
-
     @Override
     public void fillEllipse(float x, float y, float width, float height) {
         beginShape(PrimitiveType.TRIANGLE_FAN);
         shapeVertex(x, y, x - width * 0.5F, y - height * 0.5F, x + width * 0.5F, y + height * 0.5F);
         ellipseVertices(x, y, width, height);
         end();
-    }
-
-    private void ellipseVertices(float x, float y, float width, float height) {
-        float radiusX = width * 0.5F;
-        float radiusY = height * 0.5F;
-        float minX = x - radiusX;
-        float minY = y - radiusY;
-        float maxX = x + radiusX;
-        float maxY = y + radiusY;
-        for (int i = 0; i <= CURVE_SEGMENTS; i++) {
-            double angle = Math.PI * 2.0 * i / CURVE_SEGMENTS;
-            shapeVertex(x + (float) Math.cos(angle) * radiusX, y + (float) Math.sin(angle) * radiusY, minX, minY, maxX, maxY);
-        }
     }
 
     @Override
@@ -233,37 +179,6 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
     @Override
     public void fillRoundedRect(float x, float y, float width, float height, float radius) {
         roundedRect(x, y, width, height, radius, PrimitiveType.TRIANGLE_FAN);
-    }
-
-    private void roundedRect(float x, float y, float width, float height, float radius, PrimitiveType type) {
-        float actualRadius = clampRadius(radius, width, height);
-        beginShape(type);
-        if (type == PrimitiveType.TRIANGLE_FAN) {
-            shapeVertex(x + width * 0.5F, y + height * 0.5F, x, y, x + width, y + height);
-        }
-        arcVertices(x + width - actualRadius, y + actualRadius, actualRadius, -90.0F, 0.0F, 8, x, y, x + width, y + height);
-        arcVertices(x + width - actualRadius, y + height - actualRadius, actualRadius, 0.0F, 90.0F, 8, x, y, x + width, y + height);
-        arcVertices(x + actualRadius, y + height - actualRadius, actualRadius, 90.0F, 180.0F, 8, x, y, x + width, y + height);
-        arcVertices(x + actualRadius, y + actualRadius, actualRadius, 180.0F, 270.0F, 8, x, y, x + width, y + height);
-        if (type == PrimitiveType.TRIANGLE_FAN) {
-            shapeVertex(x + width - actualRadius, y, x, y, x + width, y + height);
-        }
-        end();
-    }
-
-    private static float clampRadius(float radius, float width, float height) {
-        return Math.max(0.0F, Math.min(radius, Math.min(Math.abs(width), Math.abs(height)) * 0.5F));
-    }
-
-    private float @NotNull [] @NotNull [] roundedRectPoints(float x, float y, float width, float height, float radius) {
-        int cornerSegments = 8;
-        float @NotNull [] @NotNull [] points = new float[cornerSegments * 4 + 4][2];
-        int index = 0;
-        index = arcPoints(points, index, x + width - radius, y + radius, radius, -90.0F, 0.0F, cornerSegments);
-        index = arcPoints(points, index, x + width - radius, y + height - radius, radius, 0.0F, 90.0F, cornerSegments);
-        index = arcPoints(points, index, x + radius, y + height - radius, radius, 90.0F, 180.0F, cornerSegments);
-        index = arcPoints(points, index, x + radius, y + radius, radius, 180.0F, 270.0F, cornerSegments);
-        return points;
     }
 
     @Override
@@ -284,58 +199,9 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         polygon(x, y, PrimitiveType.TRIANGLE_FAN);
     }
 
-    private void polygon(float @NotNull [] x, float @NotNull [] y, @NotNull PrimitiveType type) {
-        if (x.length != y.length || x.length < 3) {
-            throw new IllegalArgumentException("A polygon needs matching x/y arrays with at least three points");
-        }
-        float minX = Float.MAX_VALUE;
-        float minY = Float.MAX_VALUE;
-        float maxX = -Float.MAX_VALUE;
-        float maxY = -Float.MAX_VALUE;
-        for (int i = 0; i < x.length; i++) {
-            minX = Math.min(minX, x[i]);
-            minY = Math.min(minY, y[i]);
-            maxX = Math.max(maxX, x[i]);
-            maxY = Math.max(maxY, y[i]);
-        }
-        beginShape(type);
-        for (int i = 0; i < x.length; i++) {
-            shapeVertex(x[i], y[i], minX, minY, maxX, maxY);
-        }
-        if (type == PrimitiveType.TRIANGLE_FAN) {
-            shapeVertex(x[0], y[0], minX, minY, maxX, maxY);
-        }
-        end();
-    }
-
     @Override
     public void drawArc(float x, float y, float radius, float startAngle, float endAngle) {
         strokePolyline(arcPoints(x, y, radius, startAngle, endAngle, CURVE_SEGMENTS), false);
-    }
-
-    private float @NotNull [] @NotNull [] arcPoints(float x, float y, float radius, float startAngle, float endAngle, int segments) {
-        float @NotNull [] @NotNull [] points = new float[segments + 1][2];
-        arcPoints(points, 0, x, y, radius, startAngle, endAngle, segments);
-        return points;
-    }
-
-    private static int arcPoints(
-            float @NotNull [] @NotNull [] points,
-            int index,
-            float x,
-            float y,
-            float radius,
-            float startAngle,
-            float endAngle,
-            int segments
-    ) {
-        for (int i = 0; i <= segments; i++) {
-            double angle = Math.toRadians(startAngle + (endAngle - startAngle) * i / segments);
-            points[index][0] = x + (float) Math.cos(angle) * radius;
-            points[index][1] = y + (float) Math.sin(angle) * radius;
-            index++;
-        }
-        return index;
     }
 
     @Override
@@ -345,14 +211,6 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         arcVertices(x, y, radius, startAngle, endAngle, CURVE_SEGMENTS, x - radius, y - radius, x + radius, y + radius);
         end();
     }
-
-    private void arcVertices(float x, float y, float radius, float startAngle, float endAngle, int segments, float minX, float minY, float maxX, float maxY) {
-        for (int i = 0; i <= segments; i++) {
-            double angle = Math.toRadians(startAngle + (endAngle - startAngle) * i / segments);
-            shapeVertex(x + (float) Math.cos(angle) * radius, y + (float) Math.sin(angle) * radius, minX, minY, maxX, maxY);
-        }
-    }
-
 
     @Override
     public void begin(@NotNull PrimitiveType type, @NotNull VertexLayout format) {
@@ -389,66 +247,6 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         }
         emit(data);
         vertexCount++;
-    }
-
-    private void emit(float @NotNull [] data) {
-        int colorOffset = -1;
-        int textureOffset = -1;
-        int normalOffset = -1;
-        switch (format) {
-            case POSITION -> {
-            }
-            case POSITION_COLOR -> colorOffset = 3;
-            case POSITION_TEX -> textureOffset = 3;
-            case POSITION_COLOR_TEX -> {
-                colorOffset = 3;
-                textureOffset = 7;
-            }
-            case POSITION_TEX_NORMAL -> {
-                textureOffset = 3;
-                normalOffset = 5;
-            }
-            case POSITION_COLOR_TEX_NORMAL -> {
-                colorOffset = 3;
-                textureOffset = 7;
-                normalOffset = 9;
-            }
-        }
-
-        float r = state.color[0];
-        float g = state.color[1];
-        float b = state.color[2];
-        float a = state.color[3];
-        if (colorOffset >= 0) {
-            r *= data[colorOffset];
-            g *= data[colorOffset + 1];
-            b *= data[colorOffset + 2];
-            a *= data[colorOffset + 3];
-        }
-
-        VertexConsumer actualConsumer = consumer;
-        Location texture = texture();
-        TextureAtlasSprite sprite = texture == null ? null : sprite(texture);
-        boolean textured = texture != null;
-        boolean defaultTexturedShader = shader() == null && textured;
-        actualConsumer.addVertex(poses.last(), data[0], data[1], data[2]).setColor(r, g, b, a);
-        if (textureOffset >= 0) {
-            float u = data[textureOffset];
-            float v = data[textureOffset + 1];
-            if (textured && sprite != null) {
-                u = sprite.getU(u);
-                v = sprite.getV(v);
-            }
-            actualConsumer.setUv(u, v);
-        }
-        if (defaultTexturedShader) {
-            int light = state.light != NO_LIGHT_OVERRIDE ? state.light : packedLight;
-            actualConsumer.setOverlay(packedOverlay).setLight(light);
-        }
-        if (normalOffset >= 0 || defaultTexturedShader) {
-            Vector3f normal = normalOffset >= 0 ? new Vector3f(data[normalOffset], data[normalOffset + 1], data[normalOffset + 2]) : state.normal;
-            actualConsumer.setNormal(poses.last(), normal.x(), normal.y(), normal.z());
-        }
     }
 
     @Override
@@ -547,16 +345,6 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
     }
 
     @Override
-    public State state() {
-        return state;
-    }
-
-    @Override
-    public @Nullable PrimitiveType primitive() {
-        return primitive;
-    }
-
-    @Override
     public void matrixTranslate(float x, float y, float z) {
         poses.translate(x, y, z);
     }
@@ -586,6 +374,240 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         return CullMode.DISABLED;
     }
 
+    public void finish() {
+        if (finished) {
+            return;
+        }
+        if (primitive != null) {
+            throw new IllegalStateException("Renderer ended with an open " + primitive + " primitive");
+        }
+        if (matrixDepth != 0) {
+            throw new IllegalStateException("Renderer ended with " + matrixDepth + " unclosed matrix states");
+        }
+        if (!states.isEmpty()) {
+            throw new IllegalStateException("Renderer ended with " + states.size() + " unclosed render states");
+        }
+        poses.popPose();
+        finished = true;
+    }
+
+    private @Nullable Location stitchedAtlas(@NotNull Location texture) {
+        Location atlas = nexo.getRenderingHandler().atlasHandler().findAtlas(texture);
+        if (atlas == null) {
+            return null;
+        }
+        return Minecraft.getInstance().getTextureManager().getTexture(NexoMinecraft.rl(atlas), null) instanceof TextureAtlas
+                ? atlas
+                : null;
+    }
+
+    private @Nullable TextureAtlasSprite sprite(@NotNull Location texture) {
+        Location atlas = stitchedAtlas(texture);
+        if (atlas == null) {
+            return null;
+        }
+        if (!(Minecraft.getInstance().getTextureManager().getTexture(NexoMinecraft.rl(atlas), null) instanceof TextureAtlas textureAtlas)) {
+            return null;
+        }
+        return textureAtlas.getSprite(NexoMinecraft.rl(texture.withoutExtension()));
+    }
+
+    private float @NotNull [] @NotNull [] ellipsePoints(float x, float y, float width, float height) {
+        float radiusX = width * 0.5F;
+        float radiusY = height * 0.5F;
+        float @NotNull [] @NotNull [] points = new float[CURVE_SEGMENTS][2];
+        for (int i = 0; i < CURVE_SEGMENTS; i++) {
+            double angle = Math.PI * 2.0 * i / CURVE_SEGMENTS;
+            points[i][0] = x + (float) Math.cos(angle) * radiusX;
+            points[i][1] = y + (float) Math.sin(angle) * radiusY;
+        }
+        return points;
+    }
+
+    private void ellipseVertices(float x, float y, float width, float height) {
+        float radiusX = width * 0.5F;
+        float radiusY = height * 0.5F;
+        float minX = x - radiusX;
+        float minY = y - radiusY;
+        float maxX = x + radiusX;
+        float maxY = y + radiusY;
+        for (int i = 0; i <= CURVE_SEGMENTS; i++) {
+            double angle = Math.PI * 2.0 * i / CURVE_SEGMENTS;
+            shapeVertex(x + (float) Math.cos(angle) * radiusX, y + (float) Math.sin(angle) * radiusY, minX, minY, maxX, maxY);
+        }
+    }
+
+    private void roundedRect(float x, float y, float width, float height, float radius, PrimitiveType type) {
+        float actualRadius = clampRadius(radius, width, height);
+        beginShape(type);
+        if (type == PrimitiveType.TRIANGLE_FAN) {
+            shapeVertex(x + width * 0.5F, y + height * 0.5F, x, y, x + width, y + height);
+        }
+        arcVertices(x + width - actualRadius, y + actualRadius, actualRadius, -90.0F, 0.0F, 8, x, y, x + width, y + height);
+        arcVertices(x + width - actualRadius, y + height - actualRadius, actualRadius, 0.0F, 90.0F, 8, x, y, x + width, y + height);
+        arcVertices(x + actualRadius, y + height - actualRadius, actualRadius, 90.0F, 180.0F, 8, x, y, x + width, y + height);
+        arcVertices(x + actualRadius, y + actualRadius, actualRadius, 180.0F, 270.0F, 8, x, y, x + width, y + height);
+        if (type == PrimitiveType.TRIANGLE_FAN) {
+            shapeVertex(x + width - actualRadius, y, x, y, x + width, y + height);
+        }
+        end();
+    }
+
+    private float @NotNull [] @NotNull [] roundedRectPoints(float x, float y, float width, float height, float radius) {
+        int cornerSegments = 8;
+        float @NotNull [] @NotNull [] points = new float[cornerSegments * 4 + 4][2];
+        int index = 0;
+        index = arcPoints(points, index, x + width - radius, y + radius, radius, -90.0F, 0.0F, cornerSegments);
+        index = arcPoints(points, index, x + width - radius, y + height - radius, radius, 0.0F, 90.0F, cornerSegments);
+        index = arcPoints(points, index, x + radius, y + height - radius, radius, 90.0F, 180.0F, cornerSegments);
+        index = arcPoints(points, index, x + radius, y + radius, radius, 180.0F, 270.0F, cornerSegments);
+        return points;
+    }
+
+    private void polygon(float @NotNull [] x, float @NotNull [] y, @NotNull PrimitiveType type) {
+        if (x.length != y.length || x.length < 3) {
+            throw new IllegalArgumentException("A polygon needs matching x/y arrays with at least three points");
+        }
+        float minX = Float.MAX_VALUE;
+        float minY = Float.MAX_VALUE;
+        float maxX = -Float.MAX_VALUE;
+        float maxY = -Float.MAX_VALUE;
+        for (int i = 0; i < x.length; i++) {
+            minX = Math.min(minX, x[i]);
+            minY = Math.min(minY, y[i]);
+            maxX = Math.max(maxX, x[i]);
+            maxY = Math.max(maxY, y[i]);
+        }
+        beginShape(type);
+        for (int i = 0; i < x.length; i++) {
+            shapeVertex(x[i], y[i], minX, minY, maxX, maxY);
+        }
+        if (type == PrimitiveType.TRIANGLE_FAN) {
+            shapeVertex(x[0], y[0], minX, minY, maxX, maxY);
+        }
+        end();
+    }
+
+    private float @NotNull [] @NotNull [] arcPoints(float x, float y, float radius, float startAngle, float endAngle, int segments) {
+        float @NotNull [] @NotNull [] points = new float[segments + 1][2];
+        arcPoints(points, 0, x, y, radius, startAngle, endAngle, segments);
+        return points;
+    }
+
+    private void arcVertices(float x, float y, float radius, float startAngle, float endAngle, int segments, float minX, float minY, float maxX, float maxY) {
+        for (int i = 0; i <= segments; i++) {
+            double angle = Math.toRadians(startAngle + (endAngle - startAngle) * i / segments);
+            shapeVertex(x + (float) Math.cos(angle) * radius, y + (float) Math.sin(angle) * radius, minX, minY, maxX, maxY);
+        }
+    }
+
+    private void emit(float @NotNull [] data) {
+        int colorOffset = -1;
+        int textureOffset = -1;
+        int normalOffset = -1;
+        switch (format) {
+            case POSITION -> {
+            }
+            case POSITION_COLOR -> colorOffset = 3;
+            case POSITION_TEX -> textureOffset = 3;
+            case POSITION_COLOR_TEX -> {
+                colorOffset = 3;
+                textureOffset = 7;
+            }
+            case POSITION_TEX_NORMAL -> {
+                textureOffset = 3;
+                normalOffset = 5;
+            }
+            case POSITION_COLOR_TEX_NORMAL -> {
+                colorOffset = 3;
+                textureOffset = 7;
+                normalOffset = 9;
+            }
+        }
+
+        float r = state.color[0];
+        float g = state.color[1];
+        float b = state.color[2];
+        float a = state.color[3];
+        if (colorOffset >= 0) {
+            r *= data[colorOffset];
+            g *= data[colorOffset + 1];
+            b *= data[colorOffset + 2];
+            a *= data[colorOffset + 3];
+        }
+
+        VertexConsumer actualConsumer = consumer;
+        Location texture = texture();
+        TextureAtlasSprite sprite = texture == null ? null : sprite(texture);
+        boolean textured = texture != null;
+        boolean defaultTexturedShader = shader() == null && textured;
+        actualConsumer.addVertex(poses.last(), data[0], data[1], data[2]).setColor(r, g, b, a);
+        if (textureOffset >= 0) {
+            float u = data[textureOffset];
+            float v = data[textureOffset + 1];
+            if (textured && sprite != null) {
+                u = sprite.getU(u);
+                v = sprite.getV(v);
+            }
+            actualConsumer.setUv(u, v);
+        }
+        if (defaultTexturedShader) {
+            int light = state.light != NO_LIGHT_OVERRIDE ? state.light : packedLight;
+            actualConsumer.setOverlay(packedOverlay).setLight(light);
+        }
+        if (normalOffset >= 0 || defaultTexturedShader) {
+            Vector3f normal = normalOffset >= 0 ? new Vector3f(data[normalOffset], data[normalOffset + 1], data[normalOffset + 2]) : state.normal;
+            actualConsumer.setNormal(poses.last(), normal.x(), normal.y(), normal.z());
+        }
+    }
+
+    private @NotNull RenderType renderType(@NotNull PrimitiveType type) {
+        VertexLayout layout = Objects.requireNonNull(format);
+        Location texture = texture();
+        Location stitchedLocation = texture == null ? null : stitchedAtlas(texture);
+        Location textureLocation = stitchedLocation != null ? stitchedLocation : texture;
+        return NexoRenderType.create(
+                mode(type),
+                texture != null && layout.hasTextureCoordinates(),
+                textureLocation,
+                state.material,
+                state.depth,
+                cullMode(),
+                layout
+        );
+    }
+
+    public static int packColor(float @NotNull [] color) {
+        int red = channel(color[0]);
+        int green = channel(color[1]);
+        int blue = channel(color[2]);
+        int alpha = channel(color[3]);
+        return red | green << 8 | blue << 16 | alpha << 24;
+    }
+
+    private static float clampRadius(float radius, float width, float height) {
+        return Math.max(0.0F, Math.min(radius, Math.min(Math.abs(width), Math.abs(height)) * 0.5F));
+    }
+
+    private static int arcPoints(
+            float @NotNull [] @NotNull [] points,
+            int index,
+            float x,
+            float y,
+            float radius,
+            float startAngle,
+            float endAngle,
+            int segments
+    ) {
+        for (int i = 0; i <= segments; i++) {
+            double angle = Math.toRadians(startAngle + (endAngle - startAngle) * i / segments);
+            points[index][0] = x + (float) Math.cos(angle) * radius;
+            points[index][1] = y + (float) Math.sin(angle) * radius;
+            index++;
+        }
+        return index;
+    }
+
     private static void requireMultiple(@NotNull PrimitiveType type, int count, int multiple) {
         if (count == 0 || count % multiple != 0) {
             throw new IllegalStateException(type + " needs a non-empty multiple of " + multiple + " vertices");
@@ -609,22 +631,6 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         }
     }
 
-    private @NotNull RenderType renderType(@NotNull PrimitiveType type) {
-        VertexLayout layout = Objects.requireNonNull(format);
-        Location texture = texture();
-        Location stitchedLocation = texture == null ? null : stitchedAtlas(texture);
-        Location textureLocation = stitchedLocation != null ? stitchedLocation : texture;
-        return NexoRenderType.create(
-                mode(type),
-                texture != null && layout.hasTextureCoordinates(),
-                textureLocation,
-                state.material,
-                state.depth,
-                cullMode(),
-                layout
-        );
-    }
-
     private static @NotNull Mode mode(@NotNull PrimitiveType type) {
         return switch (type) {
             case TRIANGLES -> Mode.TRIANGLES;
@@ -635,14 +641,6 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
             case QUADS -> Mode.QUADS;
             case POINTS -> throw MinecraftGraphics2D.unsupported("point primitives");
         };
-    }
-
-    public static int packColor(float @NotNull [] color) {
-        int red = channel(color[0]);
-        int green = channel(color[1]);
-        int blue = channel(color[2]);
-        int alpha = channel(color[3]);
-        return red | green << 8 | blue << 16 | alpha << 24;
     }
 
     private static int channel(float value) {

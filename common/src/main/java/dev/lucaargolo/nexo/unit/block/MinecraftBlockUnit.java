@@ -39,14 +39,13 @@ import java.util.function.Function;
 public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftUnit<BlockState>, DataModifierTargetMixed {
 
     protected final @NotNull NexoMinecraft nexo;
-
     protected final @Nullable Level level;
     protected final @Nullable MinecraftWorldUnit world;
     protected final @Nullable BlockPos position;
     protected final @Nullable BlockEntity entity;
     protected final @Nullable Direction direction;
-
     protected final @NotNull BlockState state;
+
     private @Nullable Map<Location, Map<Location, DataModifier<?>>> transientModifiers;
 
     public MinecraftBlockUnit(@NotNull NexoMinecraft nexo, @NotNull BlockBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull BlockState state, @Nullable BlockEntity entity, @Nullable Direction direction) {
@@ -60,12 +59,14 @@ public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftU
         this.direction = direction;
     }
 
-    public @NotNull BlockState get() {
-        return this.state;
+    @Override
+    public @Nullable MinecraftWorldUnit world() {
+        return world;
     }
 
-    public @Nullable BlockEntity blockEntity() {
-        return this.entity;
+    @Override
+    public @Nullable Vector3i position() {
+        return this.position != null ? new Vector3i(this.position.getX(), this.position.getY(), this.position.getZ()) : null;
     }
 
     @Override
@@ -110,16 +111,6 @@ public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftU
     }
 
     @Override
-    public @Nullable MinecraftWorldUnit world() {
-        return world;
-    }
-
-    @Override
-    public @Nullable Vector3i position() {
-        return this.position != null ? new Vector3i(this.position.getX(), this.position.getY(), this.position.getZ()) : null;
-    }
-
-    @Override
     public void drop(@NotNull ItemUnit item) {
         if (!(item instanceof MinecraftItemUnit minecraftItem)) {
             throw new IllegalArgumentException("MinecraftBlockUnit only accepts MinecraftItemUnit instances");
@@ -132,6 +123,22 @@ public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftU
         }
     }
 
+    @Override
+    public @Nullable Map<Location, Map<Location, DataModifier<?>>> nexo$transientModifiers(boolean create) {
+        if (this.transientModifiers == null && create) {
+            this.transientModifiers = new LinkedHashMap<>();
+        }
+        return this.transientModifiers;
+    }
+
+    public @NotNull BlockState get() {
+        return this.state;
+    }
+
+    public @Nullable BlockEntity blockEntity() {
+        return this.entity;
+    }
+
     protected final @NotNull BlockUnit applyState(@NotNull BlockState updated) {
         if (world != null && position != null) {
             world.setBlock(position, updated);
@@ -140,14 +147,6 @@ public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftU
             }
         }
         return nexo.stateToUnit(updated);
-    }
-
-    @Override
-    public @Nullable Map<Location, Map<Location, DataModifier<?>>> nexo$transientModifiers(boolean create) {
-        if (this.transientModifiers == null && create) {
-            this.transientModifiers = new LinkedHashMap<>();
-        }
-        return this.transientModifiers;
     }
 
     private @Nullable Container container() {

@@ -111,31 +111,6 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
         imagesToRegister.put(resource.location(), data.clone());
     }
 
-    private static void registerTexture(@NotNull TextureManager manager, @NotNull Location location, byte @NotNull [] data) {
-        NativeImage image = null;
-        DynamicTexture texture = null;
-        boolean textureOwnsImage = false;
-        try {
-            image = NativeImage.read(new ByteArrayInputStream(data));
-            texture = new DynamicTexture(image);
-            textureOwnsImage = true;
-            ResourceLocation id = NexoMinecraft.rl(location);
-            manager.release(id);
-            manager.register(id, texture);
-            texture = null;
-        } catch (IOException e) {
-            NexoMinecraft.LOGGER.error("Failed to load Nexo image '{}'", location, e);
-        } catch (RuntimeException e) {
-            NexoMinecraft.LOGGER.error("Failed to register Nexo image '{}'", location, e);
-        } finally {
-            if (texture != null) {
-                texture.close();
-            } else if (image != null && !textureOwnsImage) {
-                image.close();
-            }
-        }
-    }
-
     public @Nullable Location findAtlas(@NotNull Location texture) {
         return atlasLookup.get(texture.withoutExtension());
     }
@@ -213,6 +188,31 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
         Location atlasLocation = Location.of(atlas.location().getNamespace(), atlas.location().getPath());
         for (ResourceLocation texture : preparations.regions().keySet()) {
             atlasLookup.putIfAbsent(Location.of(texture.getNamespace(), texture.getPath()), atlasLocation);
+        }
+    }
+
+    private static void registerTexture(@NotNull TextureManager manager, @NotNull Location location, byte @NotNull [] data) {
+        NativeImage image = null;
+        DynamicTexture texture = null;
+        boolean textureOwnsImage = false;
+        try {
+            image = NativeImage.read(new ByteArrayInputStream(data));
+            texture = new DynamicTexture(image);
+            textureOwnsImage = true;
+            ResourceLocation id = NexoMinecraft.rl(location);
+            manager.release(id);
+            manager.register(id, texture);
+            texture = null;
+        } catch (IOException e) {
+            NexoMinecraft.LOGGER.error("Failed to load Nexo image '{}'", location, e);
+        } catch (RuntimeException e) {
+            NexoMinecraft.LOGGER.error("Failed to register Nexo image '{}'", location, e);
+        } finally {
+            if (texture != null) {
+                texture.close();
+            } else if (image != null && !textureOwnsImage) {
+                image.close();
+            }
         }
     }
 

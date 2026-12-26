@@ -61,6 +61,11 @@ public abstract class NexoBakedModel<M, U> implements BakedModel {
     }
 
     @Override
+    public final @NotNull ItemTransforms getTransforms() {
+        return transforms;
+    }
+
+    @Override
     public @NotNull List<BakedQuad> getQuads(
             @Nullable BlockState state,
             @Nullable Direction side,
@@ -72,24 +77,6 @@ public abstract class NexoBakedModel<M, U> implements BakedModel {
         return List.of();
     }
 
-    protected final @NotNull BakedMinecraftGraphics3D bake(@NotNull M value) {
-        if (model.type == BlockState.class && value instanceof BlockState state) {
-            return bakedByState.computeIfAbsent(state, ignored -> bakeUncached(value));
-        }
-        return bakeUncached(value);
-    }
-
-    private @NotNull BakedMinecraftGraphics3D bakeUncached(@NotNull M value) {
-        Vector3f blockLight = model.type == BlockState.class ? model.renderer.light(BLOCK_LOCATION) : null;
-        return BakedMinecraftGraphics3D.bake(
-                model.renderer,
-                model.factory.apply(value),
-                textureGetter,
-                modelTransform,
-                blockLight
-        );
-    }
-
     @Override
     public final boolean useAmbientOcclusion() {
         return ambientOcclusion;
@@ -98,10 +85,6 @@ public abstract class NexoBakedModel<M, U> implements BakedModel {
     @Override
     public final boolean isGui3d() {
         return true;
-    }
-
-    public final @Nullable Vector3f light(@NotNull Location location) {
-        return model.renderer.light(location);
     }
 
     @Override
@@ -120,12 +103,29 @@ public abstract class NexoBakedModel<M, U> implements BakedModel {
     }
 
     @Override
-    public final @NotNull ItemTransforms getTransforms() {
-        return transforms;
-    }
-
-    @Override
     public final @NotNull ItemOverrides getOverrides() {
         return ItemOverrides.EMPTY;
+    }
+
+    public final @Nullable Vector3f light(@NotNull Location location) {
+        return model.renderer.light(location);
+    }
+
+    protected final @NotNull BakedMinecraftGraphics3D bake(@NotNull M value) {
+        if (model.type == BlockState.class && value instanceof BlockState state) {
+            return bakedByState.computeIfAbsent(state, ignored -> bakeUncached(value));
+        }
+        return bakeUncached(value);
+    }
+
+    private @NotNull BakedMinecraftGraphics3D bakeUncached(@NotNull M value) {
+        Vector3f blockLight = model.type == BlockState.class ? model.renderer.light(BLOCK_LOCATION) : null;
+        return BakedMinecraftGraphics3D.bake(
+                model.renderer,
+                model.factory.apply(value),
+                textureGetter,
+                modelTransform,
+                blockLight
+        );
     }
 }

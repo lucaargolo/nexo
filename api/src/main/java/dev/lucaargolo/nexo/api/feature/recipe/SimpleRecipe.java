@@ -60,11 +60,6 @@ public class SimpleRecipe extends RecipeBase {
     }
 
     @Override
-    public @NotNull List<@NotNull Tag> initialTags() {
-        return this.tags;
-    }
-
-    @Override
     public @NotNull List<@NotNull DataBase<?>> initialData() {
         return this.initialData;
     }
@@ -72,6 +67,11 @@ public class SimpleRecipe extends RecipeBase {
     @Override
     public @Nullable Ticker<RecipeUnit> ticker() {
         return this.ticker;
+    }
+
+    @Override
+    public @NotNull List<@NotNull Tag> initialTags() {
+        return this.tags;
     }
 
     @Override
@@ -113,6 +113,11 @@ public class SimpleRecipe extends RecipeBase {
             this.role = role;
         }
 
+        public @NotNull Builder ticker(@Nullable Ticker<RecipeUnit> ticker) {
+            this.ticker = ticker;
+            return this;
+        }
+
         public <U extends Unit<?>> @NotNull Builder vault(@NotNull Class<U> type, @NotNull String key, @NotNull Function<@NotNull RecipeUnit, Vault.@NotNull Slotted<U>> factory) {
             Objects.requireNonNull(type, "type");
             Objects.requireNonNull(key, "key");
@@ -128,11 +133,6 @@ public class SimpleRecipe extends RecipeBase {
 
         public @NotNull Builder data(@NotNull DataBase<?> data) {
             this.initialData.add(Objects.requireNonNull(data, "data"));
-            return this;
-        }
-
-        public @NotNull Builder ticker(@Nullable Ticker<RecipeUnit> ticker) {
-            this.ticker = ticker;
             return this;
         }
 

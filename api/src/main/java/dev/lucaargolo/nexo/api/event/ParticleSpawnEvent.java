@@ -18,6 +18,16 @@ public final class ParticleSpawnEvent implements Event<ParticleUnit> {
         return particle;
     }
 
+    @Override
+    public @NotNull ParticleUnit value() {
+        return particle;
+    }
+
+    @Override
+    public boolean cancelable() {
+        return true;
+    }
+
     public @NotNull Vector3d position() {
         return particle.position();
     }
@@ -56,16 +66,6 @@ public final class ParticleSpawnEvent implements Event<ParticleUnit> {
 
     public void lifetime(int lifetime) {
         particle.lifetime(Math.max(1, lifetime));
-    }
-
-    @Override
-    public @NotNull ParticleUnit value() {
-        return particle;
-    }
-
-    @Override
-    public boolean cancelable() {
-        return true;
     }
 
 }

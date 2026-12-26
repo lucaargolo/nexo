@@ -43,6 +43,16 @@ public abstract class ParticleBase extends Feature<ParticleBase, ParticleUnit> i
         return Type.PARTICLE;
     }
 
+    @Override
+    public @Nullable Renderer<Graphics3D, ParticleUnit> renderer() {
+        return null;
+    }
+
+    @Override
+    public @NotNull List<@NotNull DataBase<?>> initialData() {
+        return List.of();
+    }
+
     public @NotNull FloatRange lifetime() {
         return DEFAULT_LIFETIME;
     }
@@ -151,16 +161,6 @@ public abstract class ParticleBase extends Feature<ParticleBase, ParticleUnit> i
         return Space.WORLD;
     }
 
-    @Override
-    public @Nullable Renderer<Graphics3D, ParticleUnit> renderer() {
-        return null;
-    }
-
-    @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
-        return List.of();
-    }
-
     public enum Billboard {
         CAMERA,
         AXIS_X,
@@ -207,14 +207,6 @@ public abstract class ParticleBase extends Feature<ParticleBase, ParticleUnit> i
             }
         }
 
-        public static @NotNull SpriteSheet grid(int columns, int rows) {
-            return new SpriteSheet(columns, rows, columns * rows, 1.0F, false, null);
-        }
-
-        public static @NotNull SpriteSheet grid(int columns, int rows, int frameCount, float cycles) {
-            return new SpriteSheet(columns, rows, frameCount, cycles, false, null);
-        }
-
         public int frameIndex(float progress, float random01) {
             float normalized;
             if (frameOverLifetime != null) {
@@ -239,6 +231,14 @@ public abstract class ParticleBase extends Feature<ParticleBase, ParticleUnit> i
             outUv[1] = row * dv;
             outUv[2] = (col + 1) * du;
             outUv[3] = (row + 1) * dv;
+        }
+
+        public static @NotNull SpriteSheet grid(int columns, int rows) {
+            return new SpriteSheet(columns, rows, columns * rows, 1.0F, false, null);
+        }
+
+        public static @NotNull SpriteSheet grid(int columns, int rows, int frameCount, float cycles) {
+            return new SpriteSheet(columns, rows, frameCount, cycles, false, null);
         }
 
     }

@@ -23,14 +23,6 @@ public final class MinecraftAttributeData extends DataBase<Double> {
         MinecraftFeature.DATA.identify(nexo, this, location(holder), true);
     }
 
-    public @NotNull Holder<Attribute> attribute() {
-        return this.holder;
-    }
-
-    public double sanitize(double value) {
-        return this.holder.value().sanitizeValue(value);
-    }
-
     @Override
     public @NotNull Double initial() {
         return this.holder.value().getDefaultValue();
@@ -62,6 +54,14 @@ public final class MinecraftAttributeData extends DataBase<Double> {
     @Override
     public @NotNull Double deserialize(@NotNull JsonElement element) {
         return element.getAsDouble();
+    }
+
+    public @NotNull Holder<Attribute> attribute() {
+        return this.holder;
+    }
+
+    public double sanitize(double value) {
+        return this.holder.value().sanitizeValue(value);
     }
 
     public static @NotNull Location location(@NotNull Holder<Attribute> holder) {

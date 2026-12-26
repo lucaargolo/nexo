@@ -44,71 +44,85 @@ public class SimpleData<T> extends DataBase<T> {
             a -> new UUID(a[0], a[1]),
             u -> new Long[]{u.getMostSignificantBits(), u.getLeastSignificantBits()}
     );
+
     public static final @NotNull DataBase<Location> LOCATION = ArrayData.STRING.map(
             () -> Location.of(Nexo.MOD_ID, "empty"),
             a -> Location.of(a[0], a[1]),
             l -> new String[]{l.namespace(), l.path()}
     );
+
     public static final @NotNull DataBase<Vector2i> VECTOR2I = ArrayData.INT.map(
             Vector2i::new,
             a -> new Vector2i(a[0], a[1]),
             v -> new Integer[]{v.x, v.y}
     );
+
     public static final @NotNull DataBase<Vector3i> VECTOR3I = ArrayData.INT.map(
             Vector3i::new,
             a -> new Vector3i(a[0], a[1], a[2]),
             v -> new Integer[]{v.x, v.y, v.z}
     );
+
     public static final @NotNull DataBase<Vector4i> VECTOR4I = ArrayData.INT.map(
             Vector4i::new,
             a -> new Vector4i(a[0], a[1], a[2], a[3]),
             v -> new Integer[]{v.x, v.y, v.z, v.w}
     );
+
     public static final @NotNull DataBase<Vector2f> VECTOR2F = ArrayData.FLOAT.map(
             Vector2f::new,
             a -> new Vector2f(a[0], a[1]),
             v -> new Float[]{v.x, v.y}
     );
+
     public static final @NotNull DataBase<Vector3f> VECTOR3F = ArrayData.FLOAT.map(
             Vector3f::new,
             a -> new Vector3f(a[0], a[1], a[2]),
             v -> new Float[]{v.x, v.y, v.z}
     );
+
     public static final @NotNull DataBase<Vector4f> VECTOR4F = ArrayData.FLOAT.map(
             Vector4f::new,
             a -> new Vector4f(a[0], a[1], a[2], a[3]),
             v -> new Float[]{v.x, v.y, v.z, v.w}
     );
+
     public static final @NotNull DataBase<Vector2d> VECTOR2D = ArrayData.DOUBLE.map(
             Vector2d::new,
             a -> new Vector2d(a[0], a[1]),
             v -> new Double[]{v.x, v.y}
     );
+
     public static final @NotNull DataBase<Vector3d> VECTOR3D = ArrayData.DOUBLE.map(
             Vector3d::new,
             a -> new Vector3d(a[0], a[1], a[2]),
             v -> new Double[]{v.x, v.y, v.z}
     );
+
     public static final @NotNull DataBase<Vector4d> VECTOR4D = ArrayData.DOUBLE.map(
             Vector4d::new,
             a -> new Vector4d(a[0], a[1], a[2], a[3]),
             v -> new Double[]{v.x, v.y, v.z, v.w}
     );
+
     public static final @NotNull DataBase<Quaternionf> QUATERNIONF = ArrayData.FLOAT.map(
             Quaternionf::new,
             a -> new Quaternionf(a[0], a[1], a[2], a[3]),
             q -> new Float[]{q.x, q.y, q.z, q.w}
     );
+
     public static final @NotNull DataBase<Quaterniond> QUATERNIOND = ArrayData.DOUBLE.map(
             Quaterniond::new,
             a -> new Quaterniond(a[0], a[1], a[2], a[3]),
             q -> new Double[]{q.x, q.y, q.z, q.w}
     );
+
     public static final @NotNull DataBase<Matrix2f> MATRIX2F = ArrayData.FLOAT.map(
             Matrix2f::new,
             a -> new Matrix2f(a[0], a[1], a[2], a[3]),
             m -> new Float[]{m.m00(), m.m01(), m.m10(), m.m11()}
     );
+
     public static final @NotNull DataBase<Matrix3f> MATRIX3F = ArrayData.FLOAT.map(
             Matrix3f::new,
             a -> new Matrix3f(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8]),
@@ -118,6 +132,7 @@ public class SimpleData<T> extends DataBase<T> {
                     m.m20(), m.m21(), m.m22()
             }
     );
+
     public static final @NotNull DataBase<Matrix4f> MATRIX4F = ArrayData.FLOAT.map(
             Matrix4f::new,
             a -> new Matrix4f(
@@ -133,11 +148,13 @@ public class SimpleData<T> extends DataBase<T> {
                     m.m30(), m.m31(), m.m32(), m.m33()
             }
     );
+
     public static final @NotNull DataBase<Matrix2d> MATRIX2D = ArrayData.DOUBLE.map(
             Matrix2d::new,
             a -> new Matrix2d(a[0], a[1], a[2], a[3]),
             m -> new Double[]{m.m00(), m.m01(), m.m10(), m.m11()}
     );
+
     public static final @NotNull DataBase<Matrix3d> MATRIX3D = ArrayData.DOUBLE.map(
             Matrix3d::new,
             a -> new Matrix3d(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8]),
@@ -147,6 +164,7 @@ public class SimpleData<T> extends DataBase<T> {
                     m.m20(), m.m21(), m.m22()
             }
     );
+
     public static final @NotNull DataBase<Matrix4d> MATRIX4D = ArrayData.DOUBLE.map(
             Matrix4d::new,
             a -> new Matrix4d(
@@ -191,6 +209,16 @@ public class SimpleData<T> extends DataBase<T> {
     @Override
     public @NotNull T initial() {
         return this.initial;
+    }
+
+    @Override
+    public boolean persistent() {
+        return this.persistent;
+    }
+
+    @Override
+    public boolean synced() {
+        return this.synced;
     }
 
     @Override
@@ -240,16 +268,6 @@ public class SimpleData<T> extends DataBase<T> {
     }
 
     @Override
-    public boolean persistent() {
-        return this.persistent;
-    }
-
-    @Override
-    public boolean synced() {
-        return this.synced;
-    }
-
-    @Override
     public @NotNull List<@NotNull Tag> initialTags() {
         return this.tags;
     }
@@ -261,6 +279,76 @@ public class SimpleData<T> extends DataBase<T> {
     @SuppressWarnings({"unchecked", "TypeParameterUnusedInFormals", "NullAway"})
     private static <F> @NotNull F unchecked(@Nullable Object value) {
         return (F) value;
+    }
+
+    @FunctionalInterface
+    public interface Factory3<A, B, C, R> {
+
+        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c);
+
+    }
+
+    @FunctionalInterface
+    public interface Factory4<A, B, C, D, R> {
+
+        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d);
+
+    }
+
+    @FunctionalInterface
+    public interface Factory5<A, B, C, D, E, R> {
+
+        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e);
+
+    }
+
+    @FunctionalInterface
+    public interface Factory6<A, B, C, D, E, F, R> {
+
+        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f);
+
+    }
+
+    @FunctionalInterface
+    public interface Factory7<A, B, C, D, E, F, G, R> {
+
+        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f, @NotNull G g);
+
+    }
+
+    @FunctionalInterface
+    public interface Factory8<A, B, C, D, E, F, G, H, R> {
+
+        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f, @NotNull G g, @NotNull H h);
+
+    }
+
+    @FunctionalInterface
+    public interface Factory9<A, B, C, D, E, F, G, H, I, R> {
+
+        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f, @NotNull G g, @NotNull H h, @NotNull I i);
+
+    }
+
+    @FunctionalInterface
+    public interface Factory10<A, B, C, D, E, F, G, H, I, J, R> {
+
+        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f, @NotNull G g, @NotNull H h, @NotNull I i, @NotNull J j);
+
+    }
+
+    @FunctionalInterface
+    public interface Factory11<A, B, C, D, E, F, G, H, I, J, K, R> {
+
+        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f, @NotNull G g, @NotNull H h, @NotNull I i, @NotNull J j, @NotNull K k);
+
+    }
+
+    @FunctionalInterface
+    public interface Factory12<A, B, C, D, E, F, G, H, I, J, K, L, R> {
+
+        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f, @NotNull G g, @NotNull H h, @NotNull I i, @NotNull J j, @NotNull K k, @NotNull L l);
+
     }
 
     public static final class Builder<T> {
@@ -276,31 +364,6 @@ public class SimpleData<T> extends DataBase<T> {
 
         private Builder(@NotNull T initial) {
             this.initial = Objects.requireNonNull(initial, "initial");
-        }
-
-        private <F> void add(@NotNull String name, @NotNull DataBase<F> data, @NotNull Function<@NotNull T, @Nullable F> getter, boolean nullable) {
-            Objects.requireNonNull(name, "name");
-            Objects.requireNonNull(data, "data");
-            Objects.requireNonNull(getter, "getter");
-            if (!this.names.add(name)) {
-                throw new IllegalArgumentException("Duplicate data field: " + name);
-            }
-            this.entries.add(new Entry<>(name, data, getter, nullable));
-        }
-
-        private @NotNull Builder<T> withFactory(@NotNull Function<Object[], @NotNull T> factory) {
-            this.factory = Objects.requireNonNull(factory, "factory");
-            return this;
-        }
-
-        public <A> @NotNull Step1<T, A> field(@NotNull String name, @NotNull DataBase<A> data, @NotNull Function<@NotNull T, @NotNull A> getter) {
-            this.add(name, data, getter, false);
-            return new Step1<>(this);
-        }
-
-        public <A> @NotNull Step1<T, @Nullable A> nullableField(@NotNull String name, @NotNull DataBase<A> data, @NotNull Function<@NotNull T, @Nullable A> getter) {
-            this.add(name, data, getter, true);
-            return new Step1<>(this);
         }
 
         public @NotNull Builder<T> role(@NotNull Supplier<Role> role) {
@@ -324,6 +387,16 @@ public class SimpleData<T> extends DataBase<T> {
             return this;
         }
 
+        public <A> @NotNull Step1<T, A> field(@NotNull String name, @NotNull DataBase<A> data, @NotNull Function<@NotNull T, @NotNull A> getter) {
+            this.add(name, data, getter, false);
+            return new Step1<>(this);
+        }
+
+        public <A> @NotNull Step1<T, @Nullable A> nullableField(@NotNull String name, @NotNull DataBase<A> data, @NotNull Function<@NotNull T, @Nullable A> getter) {
+            this.add(name, data, getter, true);
+            return new Step1<>(this);
+        }
+
         public @NotNull Builder<T> tag(@NotNull Tag tag) {
             this.tags.add(Objects.requireNonNull(tag, "tag"));
             return this;
@@ -334,6 +407,21 @@ public class SimpleData<T> extends DataBase<T> {
                 throw new IllegalStateException("Data factory must be configured via apply(...)");
             }
             return new SimpleData<>(this.role, this.initial, this.entries, this.factory, this.persistent, this.synced, this.tags);
+        }
+
+        private <F> void add(@NotNull String name, @NotNull DataBase<F> data, @NotNull Function<@NotNull T, @Nullable F> getter, boolean nullable) {
+            Objects.requireNonNull(name, "name");
+            Objects.requireNonNull(data, "data");
+            Objects.requireNonNull(getter, "getter");
+            if (!this.names.add(name)) {
+                throw new IllegalArgumentException("Duplicate data field: " + name);
+            }
+            this.entries.add(new Entry<>(name, data, getter, nullable));
+        }
+
+        private @NotNull Builder<T> withFactory(@NotNull Function<Object[], @NotNull T> factory) {
+            this.factory = Objects.requireNonNull(factory, "factory");
+            return this;
         }
 
     }
@@ -613,76 +701,6 @@ public class SimpleData<T> extends DataBase<T> {
         public @NotNull Builder<T> apply(@NotNull Factory12<A, B, C, D, E, F, G, H, I, J, K, L, T> factory) {
             return this.builder.withFactory(v -> factory.apply(unchecked(v[0]), unchecked(v[1]), unchecked(v[2]), unchecked(v[3]), unchecked(v[4]), unchecked(v[5]), unchecked(v[6]), unchecked(v[7]), unchecked(v[8]), unchecked(v[9]), unchecked(v[10]), unchecked(v[11])));
         }
-
-    }
-
-    @FunctionalInterface
-    public interface Factory3<A, B, C, R> {
-
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c);
-
-    }
-
-    @FunctionalInterface
-    public interface Factory4<A, B, C, D, R> {
-
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d);
-
-    }
-
-    @FunctionalInterface
-    public interface Factory5<A, B, C, D, E, R> {
-
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e);
-
-    }
-
-    @FunctionalInterface
-    public interface Factory6<A, B, C, D, E, F, R> {
-
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f);
-
-    }
-
-    @FunctionalInterface
-    public interface Factory7<A, B, C, D, E, F, G, R> {
-
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f, @NotNull G g);
-
-    }
-
-    @FunctionalInterface
-    public interface Factory8<A, B, C, D, E, F, G, H, R> {
-
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f, @NotNull G g, @NotNull H h);
-
-    }
-
-    @FunctionalInterface
-    public interface Factory9<A, B, C, D, E, F, G, H, I, R> {
-
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f, @NotNull G g, @NotNull H h, @NotNull I i);
-
-    }
-
-    @FunctionalInterface
-    public interface Factory10<A, B, C, D, E, F, G, H, I, J, R> {
-
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f, @NotNull G g, @NotNull H h, @NotNull I i, @NotNull J j);
-
-    }
-
-    @FunctionalInterface
-    public interface Factory11<A, B, C, D, E, F, G, H, I, J, K, R> {
-
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f, @NotNull G g, @NotNull H h, @NotNull I i, @NotNull J j, @NotNull K k);
-
-    }
-
-    @FunctionalInterface
-    public interface Factory12<A, B, C, D, E, F, G, H, I, J, K, L, R> {
-
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f, @NotNull G g, @NotNull H h, @NotNull I i, @NotNull J j, @NotNull K k, @NotNull L l);
 
     }
 

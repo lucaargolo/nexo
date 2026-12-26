@@ -24,7 +24,6 @@ import org.jetbrains.annotations.NotNull;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
-import java.util.List;
 
 public class MinecraftData<D> extends DataBase<D> {
 
@@ -79,29 +78,13 @@ public class MinecraftData<D> extends DataBase<D> {
         return this.read(ByteBuffer.wrap(decoded));
     }
 
-    private @NotNull DataComponentType<D> componentType() {
-        Class<DataComponentType<D>> clazz = Nexo.type(DataComponentType.class);
-        return clazz.cast(identity(this).value());
-    }
-
     public @NotNull DataComponentType<D> component() {
         return this.componentType();
     }
 
-    public static final class Initial<D> extends MinecraftData<D> {
-
-        private final @NotNull D initial;
-
-        public Initial(@NotNull NexoMinecraft nexo, @NotNull Holder<?> holder, @NotNull D initial) {
-            super(nexo, holder);
-            this.initial = initial;
-        }
-
-        @Override
-        public @NotNull D initial() {
-            return this.initial;
-        }
-
+    private @NotNull DataComponentType<D> componentType() {
+        Class<DataComponentType<D>> clazz = Nexo.type(DataComponentType.class);
+        return clazz.cast(identity(this).value());
     }
 
     public static DataBase<?> register(NexoMinecraft nexo, DataBase<?> data) {
@@ -134,6 +117,22 @@ public class MinecraftData<D> extends DataBase<D> {
             throw new IllegalStateException("Data " + data.location() + " does not have a valid data identity");
         }
         return identity;
+    }
+
+    public static final class Initial<D> extends MinecraftData<D> {
+
+        private final @NotNull D initial;
+
+        public Initial(@NotNull NexoMinecraft nexo, @NotNull Holder<?> holder, @NotNull D initial) {
+            super(nexo, holder);
+            this.initial = initial;
+        }
+
+        @Override
+        public @NotNull D initial() {
+            return this.initial;
+        }
+
     }
 
     public static final class Identity extends MinecraftFeature.Identity<DataComponentType<?>> {

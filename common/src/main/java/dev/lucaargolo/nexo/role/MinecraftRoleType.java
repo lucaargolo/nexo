@@ -55,21 +55,6 @@ public class MinecraftRoleType<F extends Feature<?, ?>, M, E, P> {
         register(this);
     }
 
-    private static void register(@NotNull MinecraftRoleType<?, ?, ?, ?> roleType) {
-        TYPES.compute(roleType.type, (type, existing) -> {
-            List<MinecraftRoleType<?, ?, ?, ?>> roles = existing == null ? new ArrayList<>() : new ArrayList<>(existing);
-            if (roles.contains(roleType)) {
-                throw new IllegalArgumentException("Role type is already registered for feature type " + type);
-            }
-            roles.add(roleType);
-            return List.copyOf(roles);
-        });
-    }
-
-    private static @NotNull List<MinecraftRoleType<?, ?, ?, ?>> registered(@NotNull Feature.Type<?, ?> type) {
-        return TYPES.getOrDefault(type, List.of());
-    }
-
     private @Nullable Info<E, P> innerCraft(@NotNull NexoMinecraft nexo, @NotNull Feature<?, ?> feature) {
         if (this.type.isInstance(feature)) {
             return this.craftSupplier.get().apply(nexo, this.type.cast(feature));
@@ -116,6 +101,21 @@ public class MinecraftRoleType<F extends Feature<?, ?>, M, E, P> {
 
     public static <F extends Feature<?, ?>, M> @NotNull Supplier<@Nullable Role> uncraft(@NotNull NexoMinecraft nexo, @NotNull Feature.Type<F, ?> type, @NotNull M crafted) {
         return () -> innerUncraft(nexo, crafted, registered(type));
+    }
+
+    private static void register(@NotNull MinecraftRoleType<?, ?, ?, ?> roleType) {
+        TYPES.compute(roleType.type, (type, existing) -> {
+            List<MinecraftRoleType<?, ?, ?, ?>> roles = existing == null ? new ArrayList<>() : new ArrayList<>(existing);
+            if (roles.contains(roleType)) {
+                throw new IllegalArgumentException("Role type is already registered for feature type " + type);
+            }
+            roles.add(roleType);
+            return List.copyOf(roles);
+        });
+    }
+
+    private static @NotNull List<MinecraftRoleType<?, ?, ?, ?>> registered(@NotNull Feature.Type<?, ?> type) {
+        return TYPES.getOrDefault(type, List.of());
     }
 
     private static <M> @Nullable Role innerUncraft(@NotNull NexoMinecraft nexo, @NotNull M crafted, @NotNull List<@NotNull MinecraftRoleType<?, ?, ?, ?>> list) {

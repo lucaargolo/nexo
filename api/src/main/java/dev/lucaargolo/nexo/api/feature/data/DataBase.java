@@ -126,46 +126,6 @@ public abstract class DataBase<T> extends Feature<DataBase<?>, Unit<DataBase<?>>
         };
     }
 
-    public abstract static class Constrained<T extends Comparable<T>> extends DataBase<T> {
-
-        public Constrained() {
-            super();
-        }
-
-        public abstract @NotNull Class<T> valueClass();
-
-        public abstract @NotNull Collection<T> values();
-
-        @Override
-        public abstract @NotNull String toString(@NotNull T value);
-
-        @Override
-        public abstract @NotNull Optional<T> fromString(@NotNull String string);
-
-        public @NotNull Stream<String> stringValues() {
-            return this.values().stream().map(this::toString);
-        }
-
-        @Override
-        public @NotNull T cast(@NotNull Object value) {
-            return valueClass().cast(value);
-        }
-
-        public @NotNull String name() {
-            return location().path();
-        }
-
-        public @NotNull T cycle(@NotNull T current) {
-            List<T> values = List.copyOf(this.values());
-            int index = values.indexOf(current);
-            if (index < 0) {
-                throw new IllegalArgumentException("Value " + current + " is not valid for data " + this.location());
-            }
-            return values.get((index + 1) % values.size());
-        }
-
-    }
-
     public static <D> @NotNull ListData<@NotNull D> list(@NotNull DataBase<@NotNull D> data) {
         return new ListData<>(data);
     }
@@ -184,6 +144,46 @@ public abstract class DataBase<T> extends Feature<DataBase<?>, Unit<DataBase<?>>
 
     public static <D> @NotNull ArrayData<@NotNull D> array(@NotNull DataBase<@NotNull D> data, @NotNull Class<@NotNull D> componentType) {
         return new ArrayData<>(data, componentType);
+    }
+
+    public abstract static class Constrained<T extends Comparable<T>> extends DataBase<T> {
+
+        public Constrained() {
+            super();
+        }
+
+        @Override
+        public abstract @NotNull String toString(@NotNull T value);
+
+        @Override
+        public abstract @NotNull Optional<T> fromString(@NotNull String string);
+
+        @Override
+        public @NotNull T cast(@NotNull Object value) {
+            return valueClass().cast(value);
+        }
+
+        public abstract @NotNull Class<T> valueClass();
+
+        public abstract @NotNull Collection<T> values();
+
+        public @NotNull Stream<String> stringValues() {
+            return this.values().stream().map(this::toString);
+        }
+
+        public @NotNull String name() {
+            return location().path();
+        }
+
+        public @NotNull T cycle(@NotNull T current) {
+            List<T> values = List.copyOf(this.values());
+            int index = values.indexOf(current);
+            if (index < 0) {
+                throw new IllegalArgumentException("Value " + current + " is not valid for data " + this.location());
+            }
+            return values.get((index + 1) % values.size());
+        }
+
     }
 
 }

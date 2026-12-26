@@ -88,30 +88,6 @@ public final class MinecraftRecipe extends RecipeBase {
         MinecraftFeature.RECIPE.identify(nexo, this, NexoMinecraft.id(holder.id()), true);
     }
 
-    public static @NotNull RecipeType<?> createRecipeType(@NotNull ResourceLocation id) {
-        return new RecipeType<NexoBridgedRecipe<?>>() {
-            @Override
-            public String toString() {
-                return id.toString();
-            }
-        };
-    }
-
-    public static @NotNull RecipeSerializer<?> createSerializer(@NotNull NexoMinecraft nexo) {
-        return new NexoRecipeSerializer(nexo);
-    }
-
-    public static @NotNull RecipeBase register(@NotNull NexoMinecraft nexo, @NotNull RecipeBase recipe) {
-        return recipe;
-    }
-
-    public static @NotNull RecipeBase wrap(@NotNull NexoMinecraft nexo, @NotNull RecipeManager manager, @NotNull RecipeHolder<?> holder) {
-        if (holder.value() instanceof NexoBridgedRecipe<?> bridged) {
-            return bridged.nexoRecipe();
-        }
-        return ((RecipeManagerMixed) manager).nexo$wrappedRecipes().computeIfAbsent(holder, h -> new MinecraftRecipe(nexo, h));
-    }
-
     public @NotNull RecipeHolder<?> holder() {
         return this.holder;
     }
@@ -271,6 +247,30 @@ public final class MinecraftRecipe extends RecipeBase {
             }
         }
         return true;
+    }
+
+    public static @NotNull RecipeType<?> createRecipeType(@NotNull ResourceLocation id) {
+        return new RecipeType<NexoBridgedRecipe<?>>() {
+            @Override
+            public String toString() {
+                return id.toString();
+            }
+        };
+    }
+
+    public static @NotNull RecipeSerializer<?> createSerializer(@NotNull NexoMinecraft nexo) {
+        return new NexoRecipeSerializer(nexo);
+    }
+
+    public static @NotNull RecipeBase register(@NotNull NexoMinecraft nexo, @NotNull RecipeBase recipe) {
+        return recipe;
+    }
+
+    public static @NotNull RecipeBase wrap(@NotNull NexoMinecraft nexo, @NotNull RecipeManager manager, @NotNull RecipeHolder<?> holder) {
+        if (holder.value() instanceof NexoBridgedRecipe<?> bridged) {
+            return bridged.nexoRecipe();
+        }
+        return ((RecipeManagerMixed) manager).nexo$wrappedRecipes().computeIfAbsent(holder, h -> new MinecraftRecipe(nexo, h));
     }
 
     public static @NotNull InjectionResult inject(
@@ -488,6 +488,57 @@ public final class MinecraftRecipe extends RecipeBase {
         return null;
     }
 
+    private static boolean evalMatches(@NotNull NexoMinecraft nexo, @NotNull RecipeBase recipe, @NotNull SimpleItemArrayVault inputVault, @Nullable Level level) {
+        SimpleItemArrayVault outputVault = SimpleItemArrayVault.single(nexo, ItemStack.EMPTY);
+        WorldUnit world = level != null ? nexo.levelToUnit(level) : null;
+        RecipeUnit unit = new MinecraftRecipeUnit(nexo, recipe, recipe.role(), world, new SimpleVaultProvider(inputVault, outputVault));
+        return recipe.matches(unit, world);
+    }
+
+    private static @NotNull ItemStack evalAssemble(@NotNull NexoMinecraft nexo, @NotNull RecipeBase recipe, @NotNull SimpleItemArrayVault inputVault, @Nullable Level level) {
+        SimpleItemArrayVault outputVault = SimpleItemArrayVault.single(nexo, ItemStack.EMPTY);
+        WorldUnit world = level != null ? nexo.levelToUnit(level) : null;
+        RecipeUnit unit = new MinecraftRecipeUnit(nexo, recipe, recipe.role(), world, new SimpleVaultProvider(inputVault, outputVault));
+        if (!recipe.craft(unit, world, false)) {
+            return ItemStack.EMPTY;
+        }
+        return outputVault.raw(0).copy();
+    }
+
+    private static @NotNull NonNullList<ItemStack> evalRemainders(@NotNull NexoMinecraft nexo, @NotNull RecipeBase recipe, @NotNull CraftingInput input) {
+        SimpleItemArrayVault inputVault = SimpleItemArrayVault.fromGrid(nexo, input);
+        SimpleItemArrayVault outputVault = SimpleItemArrayVault.single(nexo, ItemStack.EMPTY);
+        RecipeUnit unit = new MinecraftRecipeUnit(nexo, recipe, recipe.role(), null, new SimpleVaultProvider(inputVault, outputVault));
+        NonNullList<ItemStack> remainders = NonNullList.withSize(input.size(), ItemStack.EMPTY);
+        if (!recipe.craft(unit, null, false)) {
+            return remainders;
+        }
+        for (int i = 0; i < input.size(); i++) {
+            ItemStack original = input.getItem(i);
+            ItemStack after = inputVault.raw(i);
+            if (!after.isEmpty() && !ItemStack.isSameItemSameComponents(original, after)) {
+                remainders.set(i, after.copy());
+            } else if (!original.isEmpty() && !after.isEmpty()
+                    && ItemStack.isSameItemSameComponents(original, after)
+                    && after.getCount() >= original.getCount()) {
+                remainders.set(i, after.copyWithCount(1));
+            }
+        }
+        return remainders;
+    }
+
+    public interface NexoBridgedRecipe<I extends RecipeInput> extends Recipe<I> {
+
+        @NotNull RecipeBase nexoRecipe();
+
+    }
+
+    public record InjectionResult(
+            @NotNull Multimap<RecipeType<?>, RecipeHolder<?>> byType,
+            @NotNull Map<ResourceLocation, RecipeHolder<?>> byName
+    ) {
+    }
+
     private record GridExtraction(@NotNull String key, @NotNull Vault.Slotted<ItemUnit> vault, @NotNull CraftingInput input, int @NotNull [] slotIndices) {
     }
 
@@ -498,12 +549,6 @@ public final class MinecraftRecipe extends RecipeBase {
     }
 
     private record SmithingExtraction(@NotNull List<SlotRef> slots, @NotNull List<String> excludeKeys, @NotNull SmithingRecipeInput input) {
-    }
-
-    public record InjectionResult(
-            @NotNull Multimap<RecipeType<?>, RecipeHolder<?>> byType,
-            @NotNull Map<ResourceLocation, RecipeHolder<?>> byName
-    ) {
     }
 
     private static final class SimpleItemArrayVault implements Vault.Grid<ItemUnit> {
@@ -520,6 +565,45 @@ public final class MinecraftRecipe extends RecipeBase {
             this.width = width;
             this.height = height;
             this.stacks = stacks;
+        }
+
+        @Override
+        public @NotNull ItemUnit empty() {
+            return this.empty;
+        }
+
+        @Override
+        public int width() {
+            return this.width;
+        }
+
+        @Override
+        public int height() {
+            return this.height;
+        }
+
+        @Override
+        public int maxStackAmount() {
+            return 64;
+        }
+
+        @Override
+        public @NotNull ItemUnit get(int slot) {
+            Objects.checkIndex(slot, this.stacks.length);
+            ItemStack stack = this.stacks[slot];
+            return stack.isEmpty() ? this.empty : this.nexo.stackToUnit(stack.copy());
+        }
+
+        @Override
+        public @NotNull ItemUnit set(int slot, @NotNull ItemUnit value) {
+            Objects.checkIndex(slot, this.stacks.length);
+            ItemUnit previous = this.get(slot);
+            this.stacks[slot] = toStack(value);
+            return previous;
+        }
+
+        private @NotNull ItemStack raw(int slot) {
+            return this.stacks[slot];
         }
 
         private static @NotNull SimpleItemArrayVault single(@NotNull NexoMinecraft nexo, @NotNull ItemStack stack) {
@@ -545,45 +629,6 @@ public final class MinecraftRecipe extends RecipeBase {
                     input.base().copy(),
                     input.addition().copy()
             });
-        }
-
-        @Override
-        public int width() {
-            return this.width;
-        }
-
-        @Override
-        public int height() {
-            return this.height;
-        }
-
-        @Override
-        public @NotNull ItemUnit empty() {
-            return this.empty;
-        }
-
-        @Override
-        public int maxStackAmount() {
-            return 64;
-        }
-
-        @Override
-        public @NotNull ItemUnit get(int slot) {
-            Objects.checkIndex(slot, this.stacks.length);
-            ItemStack stack = this.stacks[slot];
-            return stack.isEmpty() ? this.empty : this.nexo.stackToUnit(stack.copy());
-        }
-
-        @Override
-        public @NotNull ItemUnit set(int slot, @NotNull ItemUnit value) {
-            Objects.checkIndex(slot, this.stacks.length);
-            ItemUnit previous = this.get(slot);
-            this.stacks[slot] = toStack(value);
-            return previous;
-        }
-
-        private @NotNull ItemStack raw(int slot) {
-            return this.stacks[slot];
         }
 
     }
@@ -612,12 +657,6 @@ public final class MinecraftRecipe extends RecipeBase {
             }
             return (Vault<U>) this.itemVaults.get(key);
         }
-
-    }
-
-    public interface NexoBridgedRecipe<I extends RecipeInput> extends Recipe<I> {
-
-        @NotNull RecipeBase nexoRecipe();
 
     }
 
@@ -660,45 +699,6 @@ public final class MinecraftRecipe extends RecipeBase {
             return this.streamCodec;
         }
 
-    }
-
-    private static boolean evalMatches(@NotNull NexoMinecraft nexo, @NotNull RecipeBase recipe, @NotNull SimpleItemArrayVault inputVault, @Nullable Level level) {
-        SimpleItemArrayVault outputVault = SimpleItemArrayVault.single(nexo, ItemStack.EMPTY);
-        WorldUnit world = level != null ? nexo.levelToUnit(level) : null;
-        RecipeUnit unit = new MinecraftRecipeUnit(nexo, recipe, recipe.role(), world, new SimpleVaultProvider(inputVault, outputVault));
-        return recipe.matches(unit, world);
-    }
-
-    private static @NotNull ItemStack evalAssemble(@NotNull NexoMinecraft nexo, @NotNull RecipeBase recipe, @NotNull SimpleItemArrayVault inputVault, @Nullable Level level) {
-        SimpleItemArrayVault outputVault = SimpleItemArrayVault.single(nexo, ItemStack.EMPTY);
-        WorldUnit world = level != null ? nexo.levelToUnit(level) : null;
-        RecipeUnit unit = new MinecraftRecipeUnit(nexo, recipe, recipe.role(), world, new SimpleVaultProvider(inputVault, outputVault));
-        if (!recipe.craft(unit, world, false)) {
-            return ItemStack.EMPTY;
-        }
-        return outputVault.raw(0).copy();
-    }
-
-    private static @NotNull NonNullList<ItemStack> evalRemainders(@NotNull NexoMinecraft nexo, @NotNull RecipeBase recipe, @NotNull CraftingInput input) {
-        SimpleItemArrayVault inputVault = SimpleItemArrayVault.fromGrid(nexo, input);
-        SimpleItemArrayVault outputVault = SimpleItemArrayVault.single(nexo, ItemStack.EMPTY);
-        RecipeUnit unit = new MinecraftRecipeUnit(nexo, recipe, recipe.role(), null, new SimpleVaultProvider(inputVault, outputVault));
-        NonNullList<ItemStack> remainders = NonNullList.withSize(input.size(), ItemStack.EMPTY);
-        if (!recipe.craft(unit, null, false)) {
-            return remainders;
-        }
-        for (int i = 0; i < input.size(); i++) {
-            ItemStack original = input.getItem(i);
-            ItemStack after = inputVault.raw(i);
-            if (!after.isEmpty() && !ItemStack.isSameItemSameComponents(original, after)) {
-                remainders.set(i, after.copy());
-            } else if (!original.isEmpty() && !after.isEmpty()
-                    && ItemStack.isSameItemSameComponents(original, after)
-                    && after.getCount() >= original.getCount()) {
-                remainders.set(i, after.copyWithCount(1));
-            }
-        }
-        return remainders;
     }
 
     private static final class NexoCraftingRecipe extends CustomRecipe implements NexoBridgedRecipe<CraftingInput> {

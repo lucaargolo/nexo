@@ -55,7 +55,6 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
     private static final @NotNull List<@NotNull Feature<?, ?>> INVALID = new CopyOnWriteArrayList<>();
 
     private final @NotNull Supplier<Role> role;
-
     private @Nullable Nexo.Identity identity = null;
 
     public Feature(@NotNull Supplier<Role> role) {
@@ -65,6 +64,24 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
 
     public Feature() {
         this(() -> null);
+    }
+
+    public @Nullable Role role() {
+        return role.get();
+    }
+
+    public final @NotNull Nexo.Identity identity() {
+        if (identity == null) {
+            throw new IllegalStateException("Feature has not been registered");
+        }
+        return identity;
+    }
+
+    @Override
+    public final int hashCode() {
+        int result = type().hashCode();
+        result = 31 * result + identity().hashCode();
+        return result;
     }
 
     public void identify(@NotNull Nexo nexo, @NotNull Nexo.Identity identity) {
@@ -90,26 +107,8 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
         return identity().location();
     }
 
-    public final @NotNull Nexo.Identity identity() {
-        if (identity == null) {
-            throw new IllegalStateException("Feature has not been registered");
-        }
-        return identity;
-    }
-
-    @Override
-    public final int hashCode() {
-        int result = type().hashCode();
-        result = 31 * result + identity().hashCode();
-        return result;
-    }
-
     public final @NotNull String languageKey() {
         return type().identifier + "." + location().namespace() + "." + location().path().replace("/", ".");
-    }
-
-    public @Nullable Role role() {
-        return role.get();
     }
 
     public <C extends Role> boolean has(@NotNull Class<C> type) {
@@ -137,6 +136,12 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
 
     public final boolean is(@NotNull Tag tag) {
         return nexo().isTagged(this, tag);
+    }
+
+    public static void validateAll() {
+        if(!INVALID.isEmpty()) {
+            throw new IllegalStateException("Some features were not properly identified");
+        }
     }
 
     public record Tag(@NotNull Location location) {
@@ -224,6 +229,20 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
             return identifier;
         }
 
+        @Override
+        public boolean equals(@Nullable Object o) {
+            if (o == null || getClass() != o.getClass()) {
+                return false;
+            }
+            Type<?, ?> type = (Type<?, ?>) o;
+            return Objects.equals(identifier, type.identifier) && Objects.equals(featureType, type.featureType) && Objects.equals(unitType, type.unitType);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(identifier, featureType, unitType);
+        }
+
         public boolean isInstance(@NotNull Feature<?, ?> feature) {
             return featureType.isInstance(feature);
         }
@@ -242,20 +261,6 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
                 throw new IllegalStateException("Feature type " + identifier + " does not support units");
             }
             return unitType.cast(feature);
-        }
-
-        @Override
-        public boolean equals(@Nullable Object o) {
-            if (o == null || getClass() != o.getClass()) {
-                return false;
-            }
-            Type<?, ?> type = (Type<?, ?>) o;
-            return Objects.equals(identifier, type.identifier) && Objects.equals(featureType, type.featureType) && Objects.equals(unitType, type.unitType);
-        }
-
-        @Override
-        public int hashCode() {
-            return Objects.hash(identifier, featureType, unitType);
         }
 
         public static @NotNull Iterable<@NotNull Type<?, ?>> values() {
@@ -277,12 +282,6 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
             return clazz.cast(SCREEN);
         }
 
-    }
-
-    public static void validateAll() {
-        if(!INVALID.isEmpty()) {
-            throw new IllegalStateException("Some features were not properly identified");
-        }
     }
 
 }

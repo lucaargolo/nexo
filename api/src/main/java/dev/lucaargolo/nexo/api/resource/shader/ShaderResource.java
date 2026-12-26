@@ -13,13 +13,21 @@ import java.util.function.Supplier;
 @ApiStatus.NonExtendable
 public abstract class ShaderResource extends Resource<ShaderResource> {
 
-    private final @NotNull Supplier<String> supplier;
     protected @Nullable String source;
+
+    private final @NotNull Supplier<String> supplier;
 
     @ApiStatus.Internal
     public ShaderResource(@NotNull Location location, @NotNull Supplier<String> supplier) {
         super(location);
         this.supplier = Objects.requireNonNull(supplier, "supplier");
+    }
+
+    public final @NotNull String source() {
+        if (source == null) {
+            source = Objects.requireNonNull(supplier.get());
+        }
+        return source;
     }
 
     @Override
@@ -30,13 +38,6 @@ public abstract class ShaderResource extends Resource<ShaderResource> {
     @Override
     public byte @Nullable [] data() {
         return this.source().getBytes(StandardCharsets.UTF_8);
-    }
-
-    public final @NotNull String source() {
-        if (source == null) {
-            source = Objects.requireNonNull(supplier.get());
-        }
-        return source;
     }
 
 }

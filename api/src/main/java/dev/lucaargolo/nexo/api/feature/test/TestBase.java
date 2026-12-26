@@ -49,17 +49,8 @@ public abstract class TestBase extends Feature<TestBase, TestUnit> {
         this(() -> null, phase, server, clients, freshProcess, width, height, timeout, loadAction, serverAction, clientActions);
     }
 
-    @Override
-    public final @NotNull Type<TestBase, TestUnit> type() {
-        return Type.TEST;
-    }
-
     public @NotNull Phase phase() {
         return phase;
-    }
-
-    public boolean hasServer() {
-        return server;
     }
 
     public int clients() {
@@ -90,12 +81,21 @@ public abstract class TestBase extends Feature<TestBase, TestUnit> {
         return serverAction;
     }
 
-    public @Nullable Consumer<@NotNull TestUnit> clientAction(int index) {
-        return clientActions.get(index);
-    }
-
     public @NotNull Map<@NotNull Integer, @NotNull Consumer<@NotNull TestUnit>> clientActions() {
         return clientActions;
+    }
+
+    @Override
+    public final @NotNull Type<TestBase, TestUnit> type() {
+        return Type.TEST;
+    }
+
+    public boolean hasServer() {
+        return server;
+    }
+
+    public @Nullable Consumer<@NotNull TestUnit> clientAction(int index) {
+        return clientActions.get(index);
     }
 
     public enum Phase {

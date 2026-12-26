@@ -63,15 +63,6 @@ public final class MinecraftLanguageResource extends LanguageResource {
         return register(nexo, parse(location, data));
     }
 
-    private static @NotNull LanguageResource register(
-            @NotNull NexoMinecraft nexo,
-            @NotNull LanguageResource resource
-    ) {
-        nexo.getResources(Resource.Type.LANGUAGE).put(resource.location(), resource);
-        nexo.getLanguageHandler().register(resource);
-        return resource;
-    }
-
     public static @NotNull LanguageResource parse(@NotNull Location location, byte @NotNull [] data) {
         String locale = locale(location);
         JsonObject object;
@@ -89,6 +80,15 @@ public final class MinecraftLanguageResource extends LanguageResource {
             entries.put(entry.getKey(), entry.getValue().getAsString());
         }
         return new MinecraftLanguageResource(location, locale, entries);
+    }
+
+    private static @NotNull LanguageResource register(
+            @NotNull NexoMinecraft nexo,
+            @NotNull LanguageResource resource
+    ) {
+        nexo.getResources(Resource.Type.LANGUAGE).put(resource.location(), resource);
+        nexo.getLanguageHandler().register(resource);
+        return resource;
     }
 
     private static @NotNull String locale(@NotNull Location location) {

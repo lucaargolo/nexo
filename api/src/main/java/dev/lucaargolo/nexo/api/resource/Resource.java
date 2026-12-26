@@ -21,15 +21,15 @@ public abstract class Resource<T extends Resource<T>> {
         this.location = location;
     }
 
+    public final @NotNull Location location() {
+        return location;
+    }
+
     public abstract @NotNull Type<T> type();
 
     public abstract byte @Nullable [] data();
 
     public abstract boolean resolved();
-
-    public final @NotNull Location location() {
-        return location;
-    }
 
     public static final class Type<T extends Resource<T>> {
 
@@ -50,14 +50,6 @@ public abstract class Resource<T extends Resource<T>> {
             return type;
         }
 
-        public boolean isInstance(@NotNull Resource<?> resource) {
-            return type.isInstance(resource);
-        }
-
-        public @NotNull T cast(@NotNull Resource<?> resource) {
-            return type.cast(resource);
-        }
-
         @Override
         public boolean equals(@Nullable Object o) {
             if (this == o) {
@@ -72,6 +64,14 @@ public abstract class Resource<T extends Resource<T>> {
         @Override
         public int hashCode() {
             return type.hashCode();
+        }
+
+        public boolean isInstance(@NotNull Resource<?> resource) {
+            return type.isInstance(resource);
+        }
+
+        public @NotNull T cast(@NotNull Resource<?> resource) {
+            return type.cast(resource);
         }
 
     }

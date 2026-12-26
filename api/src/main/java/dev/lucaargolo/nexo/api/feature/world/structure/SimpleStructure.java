@@ -89,11 +89,6 @@ public final class SimpleStructure extends StructureBase {
     }
 
     @Override
-    public boolean generate(@NotNull WorldUnit world, @NotNull Vector3i origin, @NotNull Orientation orientation, @NotNull RandomGenerator random) {
-        return generator.generate(world, origin, orientation, random);
-    }
-
-    @Override
     public @NotNull Vector3i size() {
         return new Vector3i(size);
     }
@@ -143,6 +138,11 @@ public final class SimpleStructure extends StructureBase {
         return biomeTags;
     }
 
+    @Override
+    public boolean generate(@NotNull WorldUnit world, @NotNull Vector3i origin, @NotNull Orientation orientation, @NotNull RandomGenerator random) {
+        return generator.generate(world, origin, orientation, random);
+    }
+
     public static @NotNull Builder builder(@NotNull Vector3i size, @NotNull Generator generator) {
         return new Builder(size, generator);
     }
@@ -185,6 +185,21 @@ public final class SimpleStructure extends StructureBase {
             return this;
         }
 
+        public @NotNull Builder biomes(@NotNull Set<@NotNull Location> biomes) {
+            this.biomes.addAll(Objects.requireNonNull(biomes, "biomes"));
+            return this;
+        }
+
+        public @NotNull Builder worlds(@NotNull Set<@NotNull Location> worlds) {
+            this.worlds.addAll(Objects.requireNonNull(worlds, "worlds"));
+            return this;
+        }
+
+        public @NotNull Builder biomeTags(@NotNull Set<Feature.@NotNull Tag> tags) {
+            this.biomeTags.addAll(Objects.requireNonNull(tags, "tags"));
+            return this;
+        }
+
         public @NotNull Builder heightRange(@Nullable Integer minY, @Nullable Integer maxY) {
             this.minY = minY;
             this.maxY = maxY;
@@ -202,28 +217,13 @@ public final class SimpleStructure extends StructureBase {
             return this;
         }
 
-        public @NotNull Builder biomes(@NotNull Set<@NotNull Location> biomes) {
-            this.biomes.addAll(Objects.requireNonNull(biomes, "biomes"));
-            return this;
-        }
-
         public @NotNull Builder world(@NotNull Location world) {
             this.worlds.add(Objects.requireNonNull(world, "world"));
             return this;
         }
 
-        public @NotNull Builder worlds(@NotNull Set<@NotNull Location> worlds) {
-            this.worlds.addAll(Objects.requireNonNull(worlds, "worlds"));
-            return this;
-        }
-
-        public @NotNull Builder biomeTag(Feature.@NotNull Tag tag) {
+        public @NotNull Builder biomeTag(@NotNull Feature.Tag tag) {
             this.biomeTags.add(Objects.requireNonNull(tag, "tag"));
-            return this;
-        }
-
-        public @NotNull Builder biomeTags(@NotNull Set<Feature.@NotNull Tag> tags) {
-            this.biomeTags.addAll(Objects.requireNonNull(tags, "tags"));
             return this;
         }
 

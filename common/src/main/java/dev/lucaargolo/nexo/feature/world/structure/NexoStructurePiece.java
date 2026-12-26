@@ -46,10 +46,6 @@ public final class NexoStructurePiece extends StructurePiece {
         this.seed = tag.getLong("Seed");
     }
 
-    public static @NotNull StructurePieceType type(@NotNull NexoMinecraft nexo) {
-        return (context, tag) -> new NexoStructurePiece(nexo, tag);
-    }
-
     @Override
     public void postProcess(WorldGenLevel level, StructureManager manager, ChunkGenerator generator, RandomSource random, BoundingBox chunkBounds, ChunkPos chunk, BlockPos pos) {
         if (!boundingBox.intersects(chunkBounds)) {
@@ -73,6 +69,10 @@ public final class NexoStructurePiece extends StructurePiece {
         tag.putLong("Origin", origin.asLong());
         tag.putString("Rotation", rotation.name());
         tag.putLong("Seed", seed);
+    }
+
+    public static @NotNull StructurePieceType type(@NotNull NexoMinecraft nexo) {
+        return (context, tag) -> new NexoStructurePiece(nexo, tag);
     }
 
     private static BoundingBox bounds(BlockPos origin, Vector3i size, Orientation rotation) {

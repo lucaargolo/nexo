@@ -100,6 +100,15 @@ public class FabricMinecraftRenderingHandler extends MinecraftRenderingHandler {
     }
 
     @Override
+    public void registerBlockRenderer(BlockBase block) {
+        if (this.nexo.getSide() != Side.CLIENT) {
+            return;
+        }
+        BlockEntityType<?> type = MinecraftBlock.blockEntityType(block);
+        this.registerBlockRenderer(type, block, BlockEntityRenderers::register);
+    }
+
+    @Override
     protected void collectModel(@NotNull Feature<?, ?> feature, @NotNull ResourceLocation modelId, @NotNull Supplier<UnbakedModel> model) {
         registerModel(modelId, model);
         if (feature instanceof BlockBase block) {
@@ -131,15 +140,6 @@ public class FabricMinecraftRenderingHandler extends MinecraftRenderingHandler {
                 return view != null && pos != null ? BiomeColors.getAverageWaterColor(view, pos) : 0x3f76e4;
             }
         });
-    }
-
-    @Override
-    public void registerBlockRenderer(BlockBase block) {
-        if (this.nexo.getSide() != Side.CLIENT) {
-            return;
-        }
-        BlockEntityType<?> type = MinecraftBlock.blockEntityType(block);
-        this.registerBlockRenderer(type, block, BlockEntityRenderers::register);
     }
 
     @Override

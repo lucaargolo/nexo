@@ -66,6 +66,10 @@ public final class PatchDecoration extends DecorationBase {
         return placed;
     }
 
+    public static @NotNull Builder builder(@NotNull BlockBase block) {
+        return new Builder(block);
+    }
+
     private static int randomOffset(@NotNull RandomGenerator random, int bound) {
         if (bound <= 1) {
             return 0;
@@ -73,10 +77,6 @@ public final class PatchDecoration extends DecorationBase {
         int positive = random.nextInt(bound);
         int negative = random.nextInt(bound);
         return positive - negative;
-    }
-
-    public static @NotNull Builder builder(@NotNull BlockBase block) {
-        return new Builder(block);
     }
 
     public static final class Builder {
@@ -100,12 +100,6 @@ public final class PatchDecoration extends DecorationBase {
             return this;
         }
 
-        public @NotNull Builder spread(int spreadXZ, int spreadY) {
-            this.spreadXZ = spreadXZ;
-            this.spreadY = spreadY;
-            return this;
-        }
-
         public @NotNull Builder groundTag(@Nullable Feature.Tag groundTag) {
             this.groundTag = groundTag;
             return this;
@@ -116,18 +110,8 @@ public final class PatchDecoration extends DecorationBase {
             return this;
         }
 
-        public @NotNull Builder biome(@NotNull Location biome) {
-            this.biomes.add(Objects.requireNonNull(biome, "biome"));
-            return this;
-        }
-
         public @NotNull Builder biomes(@NotNull Set<@NotNull Location> biomes) {
             this.biomes.addAll(Objects.requireNonNull(biomes, "biomes"));
-            return this;
-        }
-
-        public @NotNull Builder world(@NotNull Location world) {
-            this.worlds.add(Objects.requireNonNull(world, "world"));
             return this;
         }
 
@@ -136,13 +120,29 @@ public final class PatchDecoration extends DecorationBase {
             return this;
         }
 
-        public @NotNull Builder biomeTag(Feature.@NotNull Tag tag) {
-            this.biomeTags.add(Objects.requireNonNull(tag, "tag"));
+        public @NotNull Builder biomeTags(@NotNull Set<Feature.@NotNull Tag> tags) {
+            this.biomeTags.addAll(Objects.requireNonNull(tags, "tags"));
             return this;
         }
 
-        public @NotNull Builder biomeTags(@NotNull Set<Feature.@NotNull Tag> tags) {
-            this.biomeTags.addAll(Objects.requireNonNull(tags, "tags"));
+        public @NotNull Builder spread(int spreadXZ, int spreadY) {
+            this.spreadXZ = spreadXZ;
+            this.spreadY = spreadY;
+            return this;
+        }
+
+        public @NotNull Builder biome(@NotNull Location biome) {
+            this.biomes.add(Objects.requireNonNull(biome, "biome"));
+            return this;
+        }
+
+        public @NotNull Builder world(@NotNull Location world) {
+            this.worlds.add(Objects.requireNonNull(world, "world"));
+            return this;
+        }
+
+        public @NotNull Builder biomeTag(@NotNull Feature.Tag tag) {
+            this.biomeTags.add(Objects.requireNonNull(tag, "tag"));
             return this;
         }
 

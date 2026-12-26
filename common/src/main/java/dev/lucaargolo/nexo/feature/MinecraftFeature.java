@@ -252,40 +252,6 @@ public final class MinecraftFeature {
     private MinecraftFeature() {
     }
 
-    private static <T extends Feature<?, ?>, M> Type<T, M> base(
-            @NotNull Class<M> minecraftType,
-            @NotNull Feature.Type<T, ?> type,
-            @NotNull ResourceKey<Registry<M>> registry,
-            @NotNull BiFunction<NexoMinecraft, Location, ? extends Identity<M>> identityFactory,
-            @NotNull BiFunction<NexoMinecraft, T, T> registrar,
-            @NotNull BiFunction<NexoMinecraft, Holder<M>, T> holderIndex,
-            @NotNull Map<Class<?>, CraftStrategy<T, ?>> crafters
-    ) {
-        return new Type<>(minecraftType, type, registry, RegistryType.BUILTIN, identityFactory, registrar, holderIndex, crafters);
-    }
-
-    private static <T extends Feature<?, ?>, M> Type<T, M> custom(
-            @NotNull Class<M> minecraftType,
-            @NotNull Feature.Type<T, ?> type,
-            @NotNull ResourceKey<Registry<M>> registry,
-            @NotNull BiFunction<NexoMinecraft, Location, ? extends Identity<M>> identityFactory,
-            @NotNull BiFunction<NexoMinecraft, T, T> registrar,
-            @NotNull BiFunction<NexoMinecraft, Holder<M>, T> holderIndex,
-            @NotNull Map<Class<?>, CraftStrategy<T, ?>> crafters
-    ) {
-        return new Type<>(minecraftType, type, registry, RegistryType.CUSTOM, identityFactory, registrar, holderIndex, crafters);
-    }
-
-    private static <T extends Feature<?, ?>, M> Type<T, M> direct(
-            @NotNull Class<M> minecraftType,
-            @NotNull Feature.Type<T, ?> type,
-            @NotNull BiFunction<NexoMinecraft, Location, ? extends Identity<M>> identityFactory,
-            @NotNull BiFunction<NexoMinecraft, T, T> registrar,
-            @NotNull Map<Class<?>, CraftStrategy<T, ?>> crafters
-    ) {
-        return new Type<>(minecraftType, type, null, RegistryType.DIRECT, identityFactory, registrar, null, crafters);
-    }
-
     public static @NotNull Collection<@NotNull Type<?, ?>> values() {
         return List.of(
                 DATA, PACKET, COMMAND, BLOCK, FLUID, ITEM, ITEM_CATEGORY,
@@ -366,6 +332,40 @@ public final class MinecraftFeature {
         return feature.identity() instanceof Identity<?> identity && identity.minecraft;
     }
 
+    private static <T extends Feature<?, ?>, M> Type<T, M> base(
+            @NotNull Class<M> minecraftType,
+            @NotNull Feature.Type<T, ?> type,
+            @NotNull ResourceKey<Registry<M>> registry,
+            @NotNull BiFunction<NexoMinecraft, Location, ? extends Identity<M>> identityFactory,
+            @NotNull BiFunction<NexoMinecraft, T, T> registrar,
+            @NotNull BiFunction<NexoMinecraft, Holder<M>, T> holderIndex,
+            @NotNull Map<Class<?>, CraftStrategy<T, ?>> crafters
+    ) {
+        return new Type<>(minecraftType, type, registry, RegistryType.BUILTIN, identityFactory, registrar, holderIndex, crafters);
+    }
+
+    private static <T extends Feature<?, ?>, M> Type<T, M> custom(
+            @NotNull Class<M> minecraftType,
+            @NotNull Feature.Type<T, ?> type,
+            @NotNull ResourceKey<Registry<M>> registry,
+            @NotNull BiFunction<NexoMinecraft, Location, ? extends Identity<M>> identityFactory,
+            @NotNull BiFunction<NexoMinecraft, T, T> registrar,
+            @NotNull BiFunction<NexoMinecraft, Holder<M>, T> holderIndex,
+            @NotNull Map<Class<?>, CraftStrategy<T, ?>> crafters
+    ) {
+        return new Type<>(minecraftType, type, registry, RegistryType.CUSTOM, identityFactory, registrar, holderIndex, crafters);
+    }
+
+    private static <T extends Feature<?, ?>, M> Type<T, M> direct(
+            @NotNull Class<M> minecraftType,
+            @NotNull Feature.Type<T, ?> type,
+            @NotNull BiFunction<NexoMinecraft, Location, ? extends Identity<M>> identityFactory,
+            @NotNull BiFunction<NexoMinecraft, T, T> registrar,
+            @NotNull Map<Class<?>, CraftStrategy<T, ?>> crafters
+    ) {
+        return new Type<>(minecraftType, type, null, RegistryType.DIRECT, identityFactory, registrar, null, crafters);
+    }
+
     public enum RegistryType {
         BUILTIN,
         CUSTOM,
@@ -375,17 +375,13 @@ public final class MinecraftFeature {
     public static final class Type<T extends Feature<?, ?>, M> {
 
         private final Map<Location, T> indexed = new ConcurrentHashMap<>();
-
         private final @NotNull Class<M> minecraftType;
         private final @NotNull Feature.Type<T, ?> type;
-
         private final @Nullable ResourceKey<Registry<M>> registry;
         private final @NotNull RegistryType registryType;
-
         private final @NotNull BiFunction<NexoMinecraft, Location, ? extends Identity<M>> identityFactory;
         private final @NotNull BiFunction<NexoMinecraft, T, T> registrar;
         private final @Nullable BiFunction<NexoMinecraft, Holder<M>, T> index;
-
         private final @NotNull Map<Class<?>, CraftStrategy<T, ?>> crafters;
 
         private Type(
@@ -408,24 +404,33 @@ public final class MinecraftFeature {
             this.crafters = crafters;
         }
 
-        public boolean isInstance(Feature<?, ?> feature) {
-            return this.type.isInstance(feature);
-        }
-
-        public @NotNull Feature.Type<T, ?> featureType() {
-            return this.type;
-        }
-
-        public @Nullable ResourceKey<Registry<M>> registry() {
-            return registry;
+        private @NotNull T indexed(@NotNull T feature) {
+            T previous = indexed.putIfAbsent(feature.location(), feature);
+            return previous == null ? feature : previous;
         }
 
         public Class<M> minecraftType() {
             return minecraftType;
         }
 
+        public @Nullable ResourceKey<Registry<M>> registry() {
+            return registry;
+        }
+
         public @NotNull RegistryType registryType() {
             return registryType;
+        }
+
+        public @NotNull T index(@NotNull T feature) {
+            return this.indexed(feature);
+        }
+
+        public boolean isInstance(Feature<?, ?> feature) {
+            return this.type.isInstance(feature);
+        }
+
+        public @NotNull Feature.Type<T, ?> featureType() {
+            return this.type;
         }
 
         public void identify(@NotNull NexoMinecraft nexo, @NotNull Feature<?, ?> feature, @NotNull Location location, boolean minecraft) {
@@ -460,10 +465,6 @@ public final class MinecraftFeature {
             }
             bind(feature, holder);
             return feature;
-        }
-
-        public @NotNull T index(@NotNull T feature) {
-            return this.indexed(feature);
         }
 
         public boolean unindex(@NotNull Location location, @NotNull T expected) {
@@ -512,15 +513,6 @@ public final class MinecraftFeature {
             return converted;
         }
 
-        private @NotNull Identity<M> identity(@NotNull T feature) {
-            Nexo.Identity identity = feature.identity();
-            if (!(identity instanceof Identity<?> valid) || valid.nexo() != feature.nexo()) {
-                throw new IllegalStateException("Feature " + feature.location() + " does not have a valid identity");
-            }
-            Class<Identity<M>> identityType = Nexo.type(Identity.class);
-            return identityType.cast(valid);
-        }
-
         public @NotNull Supplier<M> craft(NexoMinecraft nexo, T feature) {
             return craft(nexo, minecraftType, feature);
         }
@@ -535,9 +527,13 @@ public final class MinecraftFeature {
             };
         }
 
-        private @NotNull T indexed(@NotNull T feature) {
-            T previous = indexed.putIfAbsent(feature.location(), feature);
-            return previous == null ? feature : previous;
+        private @NotNull Identity<M> identity(@NotNull T feature) {
+            Nexo.Identity identity = feature.identity();
+            if (!(identity instanceof Identity<?> valid) || valid.nexo() != feature.nexo()) {
+                throw new IllegalStateException("Feature " + feature.location() + " does not have a valid identity");
+            }
+            Class<Identity<M>> identityType = Nexo.type(Identity.class);
+            return identityType.cast(valid);
         }
 
     }
@@ -557,6 +553,14 @@ public final class MinecraftFeature {
         public Identity(@NotNull NexoMinecraft nexo, @NotNull Holder<M> holder) {
             this(nexo, NexoMinecraft.id(holder));
             this.holder = holder;
+        }
+
+        public final @NotNull Holder<M> holder() {
+            Holder<M> holder = this.holder;
+            if (holder == null) {
+                throw new IllegalStateException("Feature " + this.location + " has no Minecraft holder");
+            }
+            return holder;
         }
 
         @Override
@@ -581,18 +585,15 @@ public final class MinecraftFeature {
             return this.holder;
         }
 
-        public final @NotNull Holder<M> holder() {
-            Holder<M> holder = this.holder;
-            if (holder == null) {
-                throw new IllegalStateException("Feature " + this.location + " has no Minecraft holder");
-            }
-            return holder;
-        }
-
         public final @NotNull M value() {
             return this.holder().value();
         }
 
+    }
+
+    @FunctionalInterface
+    interface ExtensibleCrafter<T extends Feature<?, ?>, M, E, P> {
+        @NotNull M craft(@NotNull NexoMinecraft nexo, @NotNull Utils.Extender<E> extender, @Nullable Function<P, E> factory, @NotNull T feature);
     }
 
     private interface CraftStrategy<T extends Feature<?, ?>, M> {
@@ -616,21 +617,9 @@ public final class MinecraftFeature {
 
     }
 
-    private static final class LazyStrategy<T extends Feature<?, ?>, M> implements CraftStrategy<T, M> {
-        private final Supplier<CraftStrategy<T, M>> delegateSupplier;
-        private CraftStrategy<T, M> delegate;
-
-        private LazyStrategy(Supplier<CraftStrategy<T, M>> delegateSupplier) {
-            this.delegateSupplier = delegateSupplier;
-        }
-
-        @Override
-        public @NotNull M craft(@NotNull NexoMinecraft nexo, @NotNull T feature) {
-            if (this.delegate == null) {
-                this.delegate = this.delegateSupplier.get();
-            }
-            return this.delegate.craft(nexo, feature);
-        }
+    @FunctionalInterface
+    private interface DirectCrafter<T extends Feature<?, ?>, M> {
+        @NotNull M craft(@NotNull NexoMinecraft nexo, @NotNull T feature);
     }
 
     private record DirectStrategy<T extends Feature<?, ?>, M>(Class<M> minecraftType, DirectCrafter<T, M> crafter) implements CraftStrategy<T, M> {
@@ -656,14 +645,21 @@ public final class MinecraftFeature {
         }
     }
 
-    @FunctionalInterface
-    private interface DirectCrafter<T extends Feature<?, ?>, M> {
-        @NotNull M craft(@NotNull NexoMinecraft nexo, @NotNull T feature);
-    }
+    private static final class LazyStrategy<T extends Feature<?, ?>, M> implements CraftStrategy<T, M> {
+        private final Supplier<CraftStrategy<T, M>> delegateSupplier;
+        private CraftStrategy<T, M> delegate;
 
-    @FunctionalInterface
-    interface ExtensibleCrafter<T extends Feature<?, ?>, M, E, P> {
-        @NotNull M craft(@NotNull NexoMinecraft nexo, @NotNull Utils.Extender<E> extender, @Nullable Function<P, E> factory, @NotNull T feature);
+        private LazyStrategy(Supplier<CraftStrategy<T, M>> delegateSupplier) {
+            this.delegateSupplier = delegateSupplier;
+        }
+
+        @Override
+        public @NotNull M craft(@NotNull NexoMinecraft nexo, @NotNull T feature) {
+            if (this.delegate == null) {
+                this.delegate = this.delegateSupplier.get();
+            }
+            return this.delegate.craft(nexo, feature);
+        }
     }
 
 

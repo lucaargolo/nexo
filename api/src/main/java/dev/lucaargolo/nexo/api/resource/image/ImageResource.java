@@ -13,13 +13,21 @@ import java.util.function.Supplier;
 @ApiStatus.NonExtendable
 public abstract class ImageResource extends Resource<ImageResource> {
 
-    private final @NotNull Supplier<Image> supplier;
     protected @Nullable Image image;
+
+    private final @NotNull Supplier<Image> supplier;
 
     @ApiStatus.Internal
     public ImageResource(@NotNull Location location, @NotNull Supplier<Image> supplier) {
         super(location);
         this.supplier = Objects.requireNonNull(supplier, "supplier");
+    }
+
+    public @NotNull Image image() {
+        if (image == null) {
+            image = Objects.requireNonNull(supplier.get());
+        }
+        return image;
     }
 
     @Override
@@ -30,13 +38,6 @@ public abstract class ImageResource extends Resource<ImageResource> {
     @Override
     public byte @NotNull [] data() {
         return image().data();
-    }
-
-    public @NotNull Image image() {
-        if (image == null) {
-            image = Objects.requireNonNull(supplier.get());
-        }
-        return image;
     }
 
 }

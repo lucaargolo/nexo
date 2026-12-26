@@ -32,32 +32,9 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
 
     interface Slotted<U extends Unit<?>> extends Vault<U> {
 
-        default @NotNull Vault.Slot<U> slot(int slot) {
-            return new Vault.Slot<>(this, slot);
-        }
-
-        int slots();
-
-        @NotNull U get(int slot);
-
-        @NotNull U set(int slot, @NotNull U value);
-
         @Override
         default boolean canInsert() {
             return true;
-        }
-
-        default boolean canInsert(int slot) {
-            Objects.checkIndex(slot, this.slots());
-            return this.canInsert();
-        }
-
-        default boolean canInsert(@NotNull U resource) {
-            return this.canInsert();
-        }
-
-        default boolean canInsert(int slot, @NotNull U resource) {
-            return this.canInsert(slot) && this.canInsert(resource);
         }
 
         @Override
@@ -85,6 +62,74 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
                 }
             }
             return inserted;
+        }
+
+        @Override
+        default boolean canExtract() {
+            return true;
+        }
+
+        @Override
+        default int extract(@NotNull U value, int max, boolean simulate) {
+            if (max < 0) {
+                throw new IllegalArgumentException("Extraction amount cannot be negative");
+            }
+            if (max == 0 || !this.canExtract() || Objects.equals(value, this.empty())) {
+                return 0;
+            }
+
+            int extracted = 0;
+            for (int slot = 0; slot < this.slots() && extracted < max; slot++) {
+                extracted += this.extract(slot, value, max - extracted, simulate);
+            }
+            return extracted;
+        }
+
+        @Override
+        default void clear() {
+            for (int slot = 0; slot < this.slots(); slot++) {
+                this.clear(slot);
+            }
+        }
+
+        @Override
+        default boolean isEmpty() {
+            for (int slot = 0; slot < this.slots(); slot++) {
+                if (!this.isEmpty(slot)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        @Override
+        default @NotNull Iterator<U> iterator() {
+            return IntStream.range(0, this.slots())
+                    .mapToObj(this::get)
+                    .iterator();
+        }
+
+        default @NotNull Vault.Slot<U> slot(int slot) {
+            return new Vault.Slot<>(this, slot);
+        }
+
+        int slots();
+
+        @NotNull U get(int slot);
+
+        @NotNull U set(int slot, @NotNull U value);
+
+        default boolean canInsert(int slot) {
+            Objects.checkIndex(slot, this.slots());
+            return this.canInsert();
+        }
+
+        default boolean canInsert(@NotNull U resource) {
+            return this.canInsert();
+        }
+
+        default boolean canInsert(int slot, @NotNull U resource) {
+            return this.canInsert(slot) && this.canInsert(resource);
         }
 
         @SuppressWarnings("unchecked")
@@ -138,30 +183,9 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
             return amount;
         }
 
-        @Override
-        default boolean canExtract() {
-            return true;
-        }
-
         default boolean canExtract(int slot) {
             Objects.checkIndex(slot, this.slots());
             return this.canExtract();
-        }
-
-        @Override
-        default int extract(@NotNull U value, int max, boolean simulate) {
-            if (max < 0) {
-                throw new IllegalArgumentException("Extraction amount cannot be negative");
-            }
-            if (max == 0 || !this.canExtract() || Objects.equals(value, this.empty())) {
-                return 0;
-            }
-
-            int extracted = 0;
-            for (int slot = 0; slot < this.slots() && extracted < max; slot++) {
-                extracted += this.extract(slot, value, max - extracted, simulate);
-            }
-            return extracted;
         }
 
         @SuppressWarnings("unchecked")
@@ -199,30 +223,6 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
                 this.clear(slot);
             }
             return 1;
-        }
-
-        @Override
-        default void clear() {
-            for (int slot = 0; slot < this.slots(); slot++) {
-                this.clear(slot);
-            }
-        }
-
-        @Override
-        default boolean isEmpty() {
-            for (int slot = 0; slot < this.slots(); slot++) {
-                if (!this.isEmpty(slot)) {
-                    return false;
-                }
-            }
-            return true;
-        }
-
-        @Override
-        default @NotNull Iterator<U> iterator() {
-            return IntStream.range(0, this.slots())
-                    .mapToObj(this::get)
-                    .iterator();
         }
 
         default @NotNull U remove(int slot) {
@@ -288,14 +288,14 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
 
     interface Grid<U extends Unit<?>> extends Slotted<U> {
 
-        int width();
-
-        int height();
-
         @Override
         default int slots() {
             return this.width() * this.height();
         }
+
+        int width();
+
+        int height();
 
         default int index(int x, int y) {
             Objects.checkIndex(x, this.width());
@@ -361,18 +361,10 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
             return 1;
         }
 
-        public @NotNull U get() {
-            return this.vault.get(this.slot);
-        }
-
         @Override
         public @NotNull U get(int slot) {
             Objects.checkIndex(slot, 1);
             return this.vault.get(this.slot);
-        }
-
-        public @NotNull U set(@NotNull U value) {
-            return this.vault.set(this.slot, value);
         }
 
         @Override
@@ -390,10 +382,6 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
         @Override
         public int maxStackAmount(int slot, @NotNull U resource) {
             Objects.checkIndex(slot, 1);
-            return this.vault.maxStackAmount(this.slot, resource);
-        }
-
-        public int maxStackAmount(@NotNull U resource) {
             return this.vault.maxStackAmount(this.slot, resource);
         }
 
@@ -469,10 +457,6 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
             return this.vault.remove(this.slot);
         }
 
-        public @NotNull U remove() {
-            return this.vault.remove(this.slot);
-        }
-
         @Override
         public @NotNull U clear(int slot) {
             Objects.checkIndex(slot, 1);
@@ -503,6 +487,22 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
         @Override
         public void changed() {
             this.vault.changed();
+        }
+
+        public @NotNull U get() {
+            return this.vault.get(this.slot);
+        }
+
+        public @NotNull U set(@NotNull U value) {
+            return this.vault.set(this.slot, value);
+        }
+
+        public int maxStackAmount(@NotNull U resource) {
+            return this.vault.maxStackAmount(this.slot, resource);
+        }
+
+        public @NotNull U remove() {
+            return this.vault.remove(this.slot);
         }
 
     }

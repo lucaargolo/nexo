@@ -31,7 +31,7 @@ public class RecipeInjectEvent extends Event {
         return this.byName;
     }
 
-    public void apply(MinecraftRecipe.@NotNull InjectionResult result) {
+    public void apply(@NotNull MinecraftRecipe.InjectionResult result) {
         this.byType = result.byType();
         this.byName = result.byName();
     }

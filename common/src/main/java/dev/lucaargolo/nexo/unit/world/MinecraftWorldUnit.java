@@ -78,6 +78,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
 
     protected final @NotNull NexoMinecraft nexo;
     protected final @NotNull Level level;
+
     private final LevelAccessor accessor;
     private final @Nullable BoundingBox bounds;
     private final boolean generating;
@@ -94,17 +95,6 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     @Override
     public @NotNull Level get() {
         return this.level;
-    }
-
-    public final @Nullable Level liveLevel() {
-        return generating ? null : level;
-    }
-
-    protected final @NotNull Level writableLevel() {
-        if (generating) {
-            throw new UnsupportedOperationException("Global world data is read-only during generation");
-        }
-        return level;
     }
 
     @Override
@@ -232,27 +222,12 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
         return getBlockOnThread(mcPos);
     }
 
-    private @Nullable BlockUnit getBlockOnThread(@NotNull BlockPos mcPos) {
-        if (!canRead(mcPos)) {
-            return null;
-        }
-        BlockState state = accessor.getBlockState(mcPos);
-        if (state.isAir()) {
-            return null;
-        }
-        return nexo.createBlockUnit(this, mcPos, state, state.hasBlockEntity() ? accessor.getBlockEntity(mcPos) : null, null);
-    }
-
     @Override
     public boolean setBlock(@NotNull Vector3i pos, @NotNull BlockUnit block) {
         if (!(block instanceof MinecraftBlockUnit minecraftBlock)) {
             throw new IllegalArgumentException("MinecraftWorldUnit only accepts MinecraftBlockUnit instances");
         }
         return setBlock(new BlockPos(pos.x, pos.y, pos.z), minecraftBlock.get());
-    }
-
-    public final boolean setBlock(@NotNull BlockPos pos, @NotNull BlockState state) {
-        return generating ? canWrite(pos) && accessor.setBlock(pos, state, 2) : level.setBlockAndUpdate(pos, state);
     }
 
     @Override
@@ -274,14 +249,6 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
             throw new IllegalArgumentException("MinecraftWorldUnit only accepts MinecraftFluidUnit instances");
         }
         return setFluid(new BlockPos(pos.x, pos.y, pos.z), minecraftFluid.getState());
-    }
-
-    private boolean canRead(@NotNull BlockPos pos) {
-        return !generating || (!accessor.isOutsideBuildHeight(pos) && accessor.hasChunk(pos.getX() >> 4, pos.getZ() >> 4));
-    }
-
-    private boolean canWrite(@NotNull BlockPos pos) {
-        return canRead(pos) && (bounds == null || bounds.isInside(pos));
     }
 
     @Override
@@ -490,6 +457,14 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
         return this.nexo.getParticleHandler().spawnEmitterWorld(this.level, except, emitter, pos, force);
     }
 
+    public final @Nullable Level liveLevel() {
+        return generating ? null : level;
+    }
+
+    public final boolean setBlock(@NotNull BlockPos pos, @NotNull BlockState state) {
+        return generating ? canWrite(pos) && accessor.setBlock(pos, state, 2) : level.setBlockAndUpdate(pos, state);
+    }
+
     public final boolean setFluid(@NotNull BlockPos pos, @NotNull FluidState fluidState) {
         if (generating) {
             return canWrite(pos) && !fluidState.isEmpty() && accessor.getBlockState(pos).canBeReplaced(fluidState.getType()) && accessor.setBlock(pos, fluidState.createLegacyBlock(), 2);
@@ -522,5 +497,31 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
         }
 
         return false;
+    }
+
+    protected final @NotNull Level writableLevel() {
+        if (generating) {
+            throw new UnsupportedOperationException("Global world data is read-only during generation");
+        }
+        return level;
+    }
+
+    private @Nullable BlockUnit getBlockOnThread(@NotNull BlockPos mcPos) {
+        if (!canRead(mcPos)) {
+            return null;
+        }
+        BlockState state = accessor.getBlockState(mcPos);
+        if (state.isAir()) {
+            return null;
+        }
+        return nexo.createBlockUnit(this, mcPos, state, state.hasBlockEntity() ? accessor.getBlockEntity(mcPos) : null, null);
+    }
+
+    private boolean canRead(@NotNull BlockPos pos) {
+        return !generating || (!accessor.isOutsideBuildHeight(pos) && accessor.hasChunk(pos.getX() >> 4, pos.getZ() >> 4));
+    }
+
+    private boolean canWrite(@NotNull BlockPos pos) {
+        return canRead(pos) && (bounds == null || bounds.isInside(pos));
     }
 }

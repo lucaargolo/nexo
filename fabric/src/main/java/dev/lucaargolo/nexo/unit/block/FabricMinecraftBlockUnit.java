@@ -1,6 +1,5 @@
 package dev.lucaargolo.nexo.unit.block;
 
-import com.google.common.collect.ImmutableSet;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;

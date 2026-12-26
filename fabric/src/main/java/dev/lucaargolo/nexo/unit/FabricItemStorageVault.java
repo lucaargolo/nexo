@@ -36,6 +36,11 @@ public class FabricItemStorageVault implements Vault<ItemUnit> {
     }
 
     @Override
+    public boolean isEmpty() {
+        return !this.storage.nonEmptyIterator().hasNext();
+    }
+
+    @Override
     public boolean canInsert() {
         return this.storage.supportsInsertion();
     }
@@ -114,11 +119,6 @@ public class FabricItemStorageVault implements Vault<ItemUnit> {
     }
 
     @Override
-    public boolean isEmpty() {
-        return !this.storage.nonEmptyIterator().hasNext();
-    }
-
-    @Override
     public int maxStackAmount() {
         return Integer.MAX_VALUE;
     }
@@ -160,11 +160,6 @@ public class FabricItemStorageVault implements Vault<ItemUnit> {
         return ItemVariant.of(unit.get());
     }
 
-    @SuppressWarnings("deprecation")
-    protected static @NotNull Transaction openTransaction() {
-        return Transaction.openNested(Transaction.getCurrentUnsafe());
-    }
-
     public static @Nullable <U extends Unit<?>> Vault<U> create(@NotNull NexoMinecraft nexo, @NotNull Class<U> type, @Nullable Storage<ItemVariant> storage) {
         if (storage == null) {
             return null;
@@ -181,6 +176,11 @@ public class FabricItemStorageVault implements Vault<ItemUnit> {
             vault = new FabricItemStorageVault(nexo, storage);
         }
         return Nexo.<Vault<U>>type(Vault.class).cast(vault);
+    }
+
+    @SuppressWarnings("deprecation")
+    protected static @NotNull Transaction openTransaction() {
+        return Transaction.openNested(Transaction.getCurrentUnsafe());
     }
 
     public static final class Slotted extends FabricItemStorageVault implements Vault.Slotted<ItemUnit> {

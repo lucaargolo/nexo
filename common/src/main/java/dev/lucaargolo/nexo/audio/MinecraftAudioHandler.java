@@ -1,7 +1,5 @@
 package dev.lucaargolo.nexo.audio;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.builtin.network.PlaySoundPayload;
 import dev.lucaargolo.nexo.builtin.network.StopSoundPayload;
@@ -9,7 +7,6 @@ import dev.lucaargolo.nexo.api.audio.SoundAttenuation;
 import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.event.SoundPlayEvent;
 import dev.lucaargolo.nexo.api.feature.Feature;
-import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.packet.PacketBase;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
@@ -30,8 +27,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 
-import java.nio.ByteBuffer;
-import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Map;
@@ -45,11 +40,16 @@ public class MinecraftAudioHandler {
     private static final double DEFAULT_AUDIBLE_RANGE = 16.0;
 
     protected final @NotNull NexoMinecraft nexo;
+
     private final Map<Location, SoundBase> registeredSounds = new ConcurrentHashMap<>();
     private final Map<Location, AudioResource> registeredResources = new ConcurrentHashMap<>();
 
     public MinecraftAudioHandler(@NotNull NexoMinecraft nexo) {
         this.nexo = nexo;
+    }
+
+    public @NotNull Collection<@NotNull SoundBase> registeredSounds() {
+        return Collections.unmodifiableCollection(registeredSounds.values());
     }
 
     public void init() {
@@ -61,10 +61,6 @@ public class MinecraftAudioHandler {
 
     public void registerResource(@NotNull AudioResource resource) {
         registeredResources.put(resource.location(), resource);
-    }
-
-    public @NotNull Collection<@NotNull SoundBase> registeredSounds() {
-        return Collections.unmodifiableCollection(registeredSounds.values());
     }
 
     public @Nullable AudioResource registeredResource(@NotNull Location location) {
@@ -385,66 +381,6 @@ public class MinecraftAudioHandler {
         return false;
     }
 
-    protected void playClient(@NotNull MinecraftSoundUnit unit) {
-
-    }
-
-    protected void stopClient(@NotNull UUID playbackId) {
-
-    }
-
-    protected void stopClient(@Nullable Location soundLocation, @Nullable SoundChannel channel) {
-
-    }
-
-    protected @Nullable EntityUnit resolveClientEntity(int entityId) {
-        return null;
-    }
-
-    private @NotNull SoundUnit playLocalClient(@NotNull MinecraftSoundUnit soundUnit, @NotNull SoundChannel effectiveChannel) {
-        MinecraftSoundUnit toPlay = effectiveChannel == soundUnit.channel() ? soundUnit : new MinecraftSoundUnit(
-                nexo,
-                soundUnit.feature(),
-                soundUnit.role(),
-                soundUnit.playbackId(),
-                effectiveChannel,
-                soundUnit.volume(),
-                soundUnit.pitch(),
-                soundUnit.looping(),
-                soundUnit.repeatDelay(),
-                soundUnit.attenuation(),
-                soundUnit.position(),
-                soundUnit.entity(),
-                soundUnit.seed(),
-                false
-        );
-        playClient(toPlay);
-        toPlay.markPlaying(true);
-        return toPlay;
-    }
-
-    private static double computeAudibleRange(@NotNull SoundBase sound, float volume) {
-        Float fixed = sound.fixedRange();
-        if (fixed != null) {
-            return fixed;
-        }
-        return volume > 1.0F ? DEFAULT_AUDIBLE_RANGE * volume : DEFAULT_AUDIBLE_RANGE;
-    }
-
-    private void sendPlayPacket(@NotNull PacketReceiver receiver, @NotNull PlaySoundPayload payload) {
-        PacketBase<PlaySoundPayload, EntityUnit> packet = nexo.getBuiltinHandler().playSound();
-        if (packet != null) {
-            nexo.unit(packet, payload).send(receiver);
-        }
-    }
-
-    private void sendStopPacket(@NotNull PacketReceiver receiver, @NotNull StopSoundPayload payload) {
-        PacketBase<StopSoundPayload, EntityUnit> packet = nexo.getBuiltinHandler().stopSound();
-        if (packet != null) {
-            nexo.unit(packet, payload).send(receiver);
-        }
-    }
-
     public void handleClientPlay(@NotNull PlaySoundPayload payload) {
         if (!nexo.getSide().isClient()) {
             return;
@@ -492,6 +428,66 @@ public class MinecraftAudioHandler {
         } else {
             stopClient(payload.sound(), payload.channel());
         }
+    }
+
+    protected void playClient(@NotNull MinecraftSoundUnit unit) {
+
+    }
+
+    protected void stopClient(@NotNull UUID playbackId) {
+
+    }
+
+    protected void stopClient(@Nullable Location soundLocation, @Nullable SoundChannel channel) {
+
+    }
+
+    protected @Nullable EntityUnit resolveClientEntity(int entityId) {
+        return null;
+    }
+
+    private @NotNull SoundUnit playLocalClient(@NotNull MinecraftSoundUnit soundUnit, @NotNull SoundChannel effectiveChannel) {
+        MinecraftSoundUnit toPlay = effectiveChannel == soundUnit.channel() ? soundUnit : new MinecraftSoundUnit(
+                nexo,
+                soundUnit.feature(),
+                soundUnit.role(),
+                soundUnit.playbackId(),
+                effectiveChannel,
+                soundUnit.volume(),
+                soundUnit.pitch(),
+                soundUnit.looping(),
+                soundUnit.repeatDelay(),
+                soundUnit.attenuation(),
+                soundUnit.position(),
+                soundUnit.entity(),
+                soundUnit.seed(),
+                false
+        );
+        playClient(toPlay);
+        toPlay.markPlaying(true);
+        return toPlay;
+    }
+
+    private void sendPlayPacket(@NotNull PacketReceiver receiver, @NotNull PlaySoundPayload payload) {
+        PacketBase<PlaySoundPayload, EntityUnit> packet = nexo.getBuiltinHandler().playSound();
+        if (packet != null) {
+            nexo.unit(packet, payload).send(receiver);
+        }
+    }
+
+    private void sendStopPacket(@NotNull PacketReceiver receiver, @NotNull StopSoundPayload payload) {
+        PacketBase<StopSoundPayload, EntityUnit> packet = nexo.getBuiltinHandler().stopSound();
+        if (packet != null) {
+            nexo.unit(packet, payload).send(receiver);
+        }
+    }
+
+    private static double computeAudibleRange(@NotNull SoundBase sound, float volume) {
+        Float fixed = sound.fixedRange();
+        if (fixed != null) {
+            return fixed;
+        }
+        return volume > 1.0F ? DEFAULT_AUDIBLE_RANGE * volume : DEFAULT_AUDIBLE_RANGE;
     }
 
 }

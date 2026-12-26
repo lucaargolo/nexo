@@ -68,20 +68,9 @@ public final class TestVaults {
             this.allowExtract = allowExtract;
         }
 
-        private @NotNull List<ItemUnit> backingList() {
-            List<ItemUnit> stored = this.provider.getData(this.data);
-            int size = this.slots();
-            List<ItemUnit> list = new ArrayList<>(size);
-            if (stored != null) {
-                for (int i = 0; i < Math.min(size, stored.size()); i++) {
-                    ItemUnit item = stored.get(i);
-                    list.add(item != null ? item : this.empty);
-                }
-            }
-            while (list.size() < size) {
-                list.add(this.empty);
-            }
-            return list;
+        @Override
+        public @NotNull ItemUnit empty() {
+            return this.empty;
         }
 
         @Override
@@ -92,11 +81,6 @@ public final class TestVaults {
         @Override
         public int height() {
             return this.height;
-        }
-
-        @Override
-        public @NotNull ItemUnit empty() {
-            return this.empty;
         }
 
         @Override
@@ -129,6 +113,22 @@ public final class TestVaults {
             return previous;
         }
 
+        private @NotNull List<ItemUnit> backingList() {
+            List<ItemUnit> stored = this.provider.getData(this.data);
+            int size = this.slots();
+            List<ItemUnit> list = new ArrayList<>(size);
+            if (stored != null) {
+                for (int i = 0; i < Math.min(size, stored.size()); i++) {
+                    ItemUnit item = stored.get(i);
+                    list.add(item != null ? item : this.empty);
+                }
+            }
+            while (list.size() < size) {
+                list.add(this.empty);
+            }
+            return list;
+        }
+
     }
 
     public static final class MemoryItemGridVault implements Vault.Grid<ItemUnit> {
@@ -159,6 +159,11 @@ public final class TestVaults {
         }
 
         @Override
+        public @NotNull ItemUnit empty() {
+            return this.empty;
+        }
+
+        @Override
         public int width() {
             return this.width;
         }
@@ -166,11 +171,6 @@ public final class TestVaults {
         @Override
         public int height() {
             return this.height;
-        }
-
-        @Override
-        public @NotNull ItemUnit empty() {
-            return this.empty;
         }
 
         @Override
@@ -225,13 +225,13 @@ public final class TestVaults {
         }
 
         @Override
-        public int maxStackAmount() {
-            return this.capacity;
+        public int slots() {
+            return this.slots.length;
         }
 
         @Override
-        public int slots() {
-            return this.slots.length;
+        public int maxStackAmount() {
+            return this.capacity;
         }
 
         @Override
@@ -254,29 +254,24 @@ public final class TestVaults {
 
         private final @NotNull Nexo nexo;
         private final @NotNull BlockUnit block;
-        private final Vault.@NotNull Grid<ItemUnit> grid;
+        private final @NotNull Vault.Grid<ItemUnit> grid;
         private final @NotNull ItemUnit empty;
 
-        public CraftingResultVault(@NotNull Nexo nexo, @NotNull BlockUnit block, Vault.@NotNull Grid<ItemUnit> grid) {
+        public CraftingResultVault(@NotNull Nexo nexo, @NotNull BlockUnit block, @NotNull Vault.Grid<ItemUnit> grid) {
             this.nexo = nexo;
             this.block = block;
             this.grid = grid;
             this.empty = emptyItem(nexo);
         }
 
-        private static @NotNull Optional<RecipeUnit> findMatch(@NotNull WorldUnit world, @NotNull VaultProvider provider) {
-            Optional<RecipeUnit> shaped = world.findRecipe(ShapedCraftingRole.class, provider);
-            return shaped.isPresent() ? shaped : world.findRecipe(ShapelessCraftingRole.class, provider);
+        @Override
+        public @NotNull ItemUnit empty() {
+            return this.empty;
         }
 
         @Override
         public int slots() {
             return 1;
-        }
-
-        @Override
-        public @NotNull ItemUnit empty() {
-            return this.empty;
         }
 
         @Override
@@ -384,16 +379,16 @@ public final class TestVaults {
             return Objects.equals(crafted, this.empty) ? 0 : crafted.amount();
         }
 
+        private static @NotNull Optional<RecipeUnit> findMatch(@NotNull WorldUnit world, @NotNull VaultProvider provider) {
+            Optional<RecipeUnit> shaped = world.findRecipe(ShapedCraftingRole.class, provider);
+            return shaped.isPresent() ? shaped : world.findRecipe(ShapelessCraftingRole.class, provider);
+        }
+
     }
 
     public static final class MapVaultProvider implements VaultProvider {
 
         private final @NotNull Map<@NotNull Class<?>, @NotNull Map<@NotNull String, Vault<?>>> map = new LinkedHashMap<>();
-
-        public <U extends Unit<?>> @NotNull MapVaultProvider put(@NotNull Class<U> type, @NotNull String key, @NotNull Vault<U> vault) {
-            this.map.computeIfAbsent(type, ignored -> new LinkedHashMap<>()).put(key, vault);
-            return this;
-        }
 
         @Override
         public @NotNull <U extends Unit<?>> Set<String> vaults(@NotNull Class<U> type) {
@@ -406,6 +401,11 @@ public final class TestVaults {
         public @Nullable <U extends Unit<?>> Vault<U> vault(@NotNull Class<U> type, @NotNull String key) {
             Map<String, Vault<?>> typed = this.map.get(type);
             return typed != null ? (Vault<U>) typed.get(key) : null;
+        }
+
+        public <U extends Unit<?>> @NotNull MapVaultProvider put(@NotNull Class<U> type, @NotNull String key, @NotNull Vault<U> vault) {
+            this.map.computeIfAbsent(type, ignored -> new LinkedHashMap<>()).put(key, vault);
+            return this;
         }
 
     }

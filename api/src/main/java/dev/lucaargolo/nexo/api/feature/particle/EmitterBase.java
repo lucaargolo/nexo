@@ -58,7 +58,7 @@ public abstract class EmitterBase extends Feature<EmitterBase, EmitterUnit> {
         return Shape.point();
     }
 
-    public ParticleBase.@NotNull Space simulationSpace() {
+    public @NotNull ParticleBase.Space simulationSpace() {
         return ParticleBase.Space.WORLD;
     }
 
@@ -74,47 +74,6 @@ public abstract class EmitterBase extends Feature<EmitterBase, EmitterUnit> {
         return List.of();
     }
 
-    public record Burst(
-            int delayTicks,
-            int minCount,
-            int maxCount,
-            int cycles,
-            int intervalTicks,
-            float probability
-    ) {
-
-        public Burst {
-            if (delayTicks < 0) {
-                throw new IllegalArgumentException("delayTicks cannot be negative: " + delayTicks);
-            }
-            if (minCount < 0 || maxCount < minCount) {
-                throw new IllegalArgumentException("Invalid burst count range: [" + minCount + ", " + maxCount + "]");
-            }
-            if (cycles <= 0) {
-                throw new IllegalArgumentException("cycles must be positive: " + cycles);
-            }
-            if (intervalTicks < 0) {
-                throw new IllegalArgumentException("intervalTicks cannot be negative: " + intervalTicks);
-            }
-            if (probability < 0.0F || probability > 1.0F) {
-                throw new IllegalArgumentException("probability must be in [0, 1]: " + probability);
-            }
-        }
-
-        public static @NotNull Burst of(int count) {
-            return new Burst(0, count, count, 1, 0, 1.0F);
-        }
-
-        public static @NotNull Burst of(int delayTicks, int count) {
-            return new Burst(delayTicks, count, count, 1, 0, 1.0F);
-        }
-
-        public static @NotNull Burst of(int delayTicks, int minCount, int maxCount) {
-            return new Burst(delayTicks, minCount, maxCount, 1, 0, 1.0F);
-        }
-
-    }
-
     public sealed interface Shape permits
             Shape.Point,
             Shape.Sphere,
@@ -127,7 +86,7 @@ public abstract class EmitterBase extends Feature<EmitterBase, EmitterUnit> {
 
         void sample(@NotNull RandomGenerator random, @NotNull Vector3d outOffset, @NotNull Vector3d outDirection);
 
-        static Shape.@NotNull Point point() {
+        static @NotNull Shape.Point point() {
             return Shape.Point.INSTANCE;
         }
 
@@ -165,6 +124,13 @@ public abstract class EmitterBase extends Feature<EmitterBase, EmitterUnit> {
 
         static @NotNull MeshSurface meshSurface(@NotNull Location model) {
             return new MeshSurface(model);
+        }
+
+        private static void sampleUnitSphere(@NotNull RandomGenerator random, @NotNull Vector3d out) {
+            double u = random.nextDouble() * 2.0 - 1.0;
+            double theta = random.nextDouble() * Math.PI * 2.0;
+            double s = Math.sqrt(Math.max(0.0, 1.0 - u * u));
+            out.set(s * Math.cos(theta), u, s * Math.sin(theta));
         }
 
         record Point() implements Shape {
@@ -354,13 +320,6 @@ public abstract class EmitterBase extends Feature<EmitterBase, EmitterUnit> {
 
         }
 
-        private static void sampleUnitSphere(@NotNull RandomGenerator random, @NotNull Vector3d out) {
-            double u = random.nextDouble() * 2.0 - 1.0;
-            double theta = random.nextDouble() * Math.PI * 2.0;
-            double s = Math.sqrt(Math.max(0.0, 1.0 - u * u));
-            out.set(s * Math.cos(theta), u, s * Math.sin(theta));
-        }
-
     }
 
     public sealed interface ForceField permits
@@ -374,7 +333,7 @@ public abstract class EmitterBase extends Feature<EmitterBase, EmitterUnit> {
             return new Directional(new Vector3f(x, y, z));
         }
 
-        static ForceField.@NotNull Point point(@NotNull Vector3d offset, float strength, float radius) {
+        static @NotNull ForceField.Point point(@NotNull Vector3d offset, float strength, float radius) {
             return new ForceField.Point(new Vector3d(offset), strength, radius);
         }
 
@@ -456,6 +415,47 @@ public abstract class EmitterBase extends Feature<EmitterBase, EmitterUnit> {
                 }
             }
 
+        }
+
+    }
+
+    public record Burst(
+            int delayTicks,
+            int minCount,
+            int maxCount,
+            int cycles,
+            int intervalTicks,
+            float probability
+    ) {
+
+        public Burst {
+            if (delayTicks < 0) {
+                throw new IllegalArgumentException("delayTicks cannot be negative: " + delayTicks);
+            }
+            if (minCount < 0 || maxCount < minCount) {
+                throw new IllegalArgumentException("Invalid burst count range: [" + minCount + ", " + maxCount + "]");
+            }
+            if (cycles <= 0) {
+                throw new IllegalArgumentException("cycles must be positive: " + cycles);
+            }
+            if (intervalTicks < 0) {
+                throw new IllegalArgumentException("intervalTicks cannot be negative: " + intervalTicks);
+            }
+            if (probability < 0.0F || probability > 1.0F) {
+                throw new IllegalArgumentException("probability must be in [0, 1]: " + probability);
+            }
+        }
+
+        public static @NotNull Burst of(int count) {
+            return new Burst(0, count, count, 1, 0, 1.0F);
+        }
+
+        public static @NotNull Burst of(int delayTicks, int count) {
+            return new Burst(delayTicks, count, count, 1, 0, 1.0F);
+        }
+
+        public static @NotNull Burst of(int delayTicks, int minCount, int maxCount) {
+            return new Burst(delayTicks, minCount, maxCount, 1, 0, 1.0F);
         }
 
     }

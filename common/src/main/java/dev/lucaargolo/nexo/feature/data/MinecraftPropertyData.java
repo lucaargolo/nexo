@@ -23,6 +23,11 @@ public class MinecraftPropertyData<T extends Comparable<T>> extends DataBase.Con
     }
 
     @Override
+    public @NotNull T initial() {
+        return this.initial;
+    }
+
+    @Override
     public @NotNull Class<T> valueClass() {
         return this.property.getValueClass();
     }
@@ -45,11 +50,6 @@ public class MinecraftPropertyData<T extends Comparable<T>> extends DataBase.Con
     @Override
     public @NotNull String name() {
         return this.property.getName();
-    }
-
-    @Override
-    public @NotNull T initial() {
-        return this.initial;
     }
 
     @Override

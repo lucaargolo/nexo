@@ -29,14 +29,6 @@ public final class NexoStructure extends Structure {
         this.id = id;
     }
 
-    public static @NotNull StructureType<NexoStructure> type(@NotNull NexoMinecraft nexo) {
-        MapCodec<NexoStructure> codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                settingsCodec(instance),
-                ResourceLocation.CODEC.fieldOf("definition").forGetter(value -> value.id)
-        ).apply(instance, (settings, id) -> new NexoStructure(nexo, settings, id)));
-        return () -> codec;
-    }
-
     @Override
     public StructureType<?> type() {
         return this.nexo.getBuiltinHandler().structureType();
@@ -80,6 +72,14 @@ public final class NexoStructure extends Structure {
         long seed = context.random().nextLong() ^ id.hashCode();
         Orientation rotation = ROTATIONS[(int) seed & 3];
         return Optional.of(new GenerationStub(origin, builder -> builder.addPiece(new NexoStructurePiece(this.nexo, id, origin, size, rotation, seed))));
+    }
+
+    public static @NotNull StructureType<NexoStructure> type(@NotNull NexoMinecraft nexo) {
+        MapCodec<NexoStructure> codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
+                settingsCodec(instance),
+                ResourceLocation.CODEC.fieldOf("definition").forGetter(value -> value.id)
+        ).apply(instance, (settings, id) -> new NexoStructure(nexo, settings, id)));
+        return () -> codec;
     }
 
 }

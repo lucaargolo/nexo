@@ -44,13 +44,19 @@ public abstract class MinecraftVaultFluidSlot extends Slot implements MinecraftV
         return this.vault;
     }
 
-    public int vaultSlotIndex() {
-        return this.vaultSlot;
-    }
-
     @Override
     public @NotNull Vault.Slot<FluidUnit> vaultSlot() {
         return this.vault.slot(this.vaultSlot);
+    }
+
+    @Override
+    public int width() {
+        return this.width;
+    }
+
+    @Override
+    public int height() {
+        return this.height;
     }
 
     @Override
@@ -67,18 +73,6 @@ public abstract class MinecraftVaultFluidSlot extends Slot implements MinecraftV
     public int renderY() {
         return this.y;
     }
-
-    @Override
-    public int width() {
-        return this.width;
-    }
-
-    @Override
-    public int height() {
-        return this.height;
-    }
-
-    public abstract boolean interact(@NotNull Player player, @NotNull AbstractContainerMenu menu);
 
     @Override
     public boolean mayPlace(@NotNull ItemStack stack) {
@@ -140,5 +134,11 @@ public abstract class MinecraftVaultFluidSlot extends Slot implements MinecraftV
     public boolean isHighlightable() {
         return false;
     }
+
+    public int vaultSlotIndex() {
+        return this.vaultSlot;
+    }
+
+    public abstract boolean interact(@NotNull Player player, @NotNull AbstractContainerMenu menu);
 
 }

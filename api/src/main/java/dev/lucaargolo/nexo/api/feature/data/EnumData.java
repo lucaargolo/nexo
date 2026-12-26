@@ -31,18 +31,14 @@ public final class EnumData<E extends Enum<E>> extends DataBase.Constrained<E> {
         this.values = List.of(constants);
     }
 
-    private static <E extends Enum<E>> @NotNull E firstConstant(@NotNull Class<E> enumType) {
-        Objects.requireNonNull(enumType, "enumType");
-        E[] constants = enumType.getEnumConstants();
-        if (constants == null || constants.length == 0) {
-            throw new IllegalArgumentException("Enum type has no constants: " + enumType.getName());
-        }
-        return constants[0];
-    }
-
     @Override
     public @NotNull E initial() {
         return this.initial;
+    }
+
+    @Override
+    public @NotNull Collection<E> values() {
+        return this.values;
     }
 
     @Override
@@ -82,11 +78,6 @@ public final class EnumData<E extends Enum<E>> extends DataBase.Constrained<E> {
     }
 
     @Override
-    public @NotNull Collection<E> values() {
-        return this.values;
-    }
-
-    @Override
     public @NotNull String toString(@NotNull E value) {
         return value.name();
     }
@@ -98,6 +89,15 @@ public final class EnumData<E extends Enum<E>> extends DataBase.Constrained<E> {
         } catch (IllegalArgumentException ignored) {
             return Optional.empty();
         }
+    }
+
+    private static <E extends Enum<E>> @NotNull E firstConstant(@NotNull Class<E> enumType) {
+        Objects.requireNonNull(enumType, "enumType");
+        E[] constants = enumType.getEnumConstants();
+        if (constants == null || constants.length == 0) {
+            throw new IllegalArgumentException("Enum type has no constants: " + enumType.getName());
+        }
+        return constants[0];
     }
 
 }

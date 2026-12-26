@@ -42,6 +42,7 @@ public final class Utils {
 
     private static final @NotNull ConcurrentHashMap<PlatformClassKey, Class<?>> PLATFORM_CLASSES = new ConcurrentHashMap<>();
     private static final @NotNull ConcurrentHashMap<SidedClassKey, Class<?>> SIDED_CLASSES = new ConcurrentHashMap<>();
+
     private static final @NotNull ClassValue<Constructor<?>[]> CONSTRUCTORS = new ClassValue<>() {
         @Override
         protected Constructor<?> @NotNull [] computeValue(@NotNull Class<?> type) {
@@ -49,21 +50,13 @@ public final class Utils {
         }
     };
 
-    private record PlatformClassKey(@NotNull Class<?> base, @NotNull String loader, @Nullable String mod, boolean modLoaded, boolean client) {
-
-    }
-
-    private record SidedClassKey(@NotNull Class<?> base, boolean client) {
-
-    }
-
     private Utils() {
     }
 
     public static <T> Extender<T> extend(@NotNull NexoMinecraft nexo, @NotNull Class<? extends T> type) {
         return new Extender<>(nexo, type);
     }
-    
+
     @SuppressWarnings("unchecked")
     public static <T> T getField(@NotNull Class<?> clazz, @NotNull String name, @NotNull Object instance) {
         try {
@@ -84,7 +77,6 @@ public final class Utils {
             throw new NexoException("Failed to set field " + clazz.getName() + "." + name, e);
         }
     }
-
 
     public static <T> T loadSidedClass(NexoMinecraft nexo, Class<? super T> clazz, Object... parameters) {
         boolean client = nexo.getSide().isClient();
@@ -356,261 +348,6 @@ public final class Utils {
         return type.cast(function);
     }
 
-    public static final class Extender<T> {
-
-        private final NexoMinecraft nexo;
-        private final Class<? extends T> type;
-        private final Set<Class<?>> interfaces = new LinkedHashSet<>();
-        private final Set<Method> overrides = new LinkedHashSet<>();
-
-        private DynamicType.Builder<? extends T> builder;
-        private @Nullable Implementation.Composable initializer;
-        private Class<? extends T> generatedClass;
-
-        private Extender(NexoMinecraft nexo, Class<? extends T> type) {
-            this.nexo = nexo;
-            this.type = type;
-            if (!isExtendable(type)) {
-                throw new IllegalArgumentException(type.getName() + " is not a subclassable class");
-            }
-            this.builder = new ByteBuddy().subclass(type, ConstructorStrategy.Default.IMITATE_SUPER_CLASS_OPENING);
-        }
-
-        public Class<? extends T> type() {
-            return type;
-        }
-
-        /** Returns whether the mapped method requires an implementation rather than overriding a concrete method. */
-        public boolean isAbstract(@NotNull String memberName, @NotNull Class<?> returnType, @NotNull Class<?> @NotNull ... parameterTypes) {
-            return Modifier.isAbstract(findMethod(type, memberName, returnType, parameterTypes).getModifiers());
-        }
-
-        public <I> Extender<T> implement(@NotNull Class<I> interfaceType, @NotNull Function0<? super T, ? extends I> implementation) {
-            ensureNotBuilt();
-            Objects.requireNonNull(interfaceType, "interfaceType");
-            Objects.requireNonNull(implementation, "implementation");
-            if (!interfaceType.isInterface()) {
-                throw new IllegalArgumentException(interfaceType.getName() + " is not an interface");
-            }
-            if (interfaceType.isSealed()) {
-                throw new IllegalArgumentException(interfaceType.getName() + " is sealed");
-            }
-            if (!Modifier.isPublic(interfaceType.getModifiers()) && !type.getPackageName().equals(interfaceType.getPackageName())) {
-                throw new IllegalArgumentException("Cannot implement package-private interface " + interfaceType.getName() + " from " + type.getName());
-            }
-            if (!interfaces.add(interfaceType)) {
-                throw new IllegalStateException(interfaceType.getName() + " is already implemented");
-            }
-
-            String suffix = Integer.toString(interfaces.size());
-            String fieldName = "$nexo$interface$" + suffix;
-            String setterName = "$nexo$setInterface$" + suffix;
-            MethodCall factoryCall = (MethodCall) MethodCall.invoke(ElementMatchers.named("apply")
-                            .and(ElementMatchers.takesArguments(Object.class)))
-                    .on(implementation, Function0.class)
-                    .withThis()
-                    .withAssigner(Assigner.DEFAULT, Assigner.Typing.DYNAMIC);
-            Implementation.Composable initializerCall = MethodCall.invoke(ElementMatchers.named(setterName)
-                            .and(ElementMatchers.takesArguments(interfaceType)))
-                    .withMethodCall(factoryCall)
-                    .withAssigner(Assigner.DEFAULT, Assigner.Typing.DYNAMIC);
-
-            builder = builder.defineField(fieldName, interfaceType, Visibility.PRIVATE)
-                    .defineMethod(setterName, void.class, Visibility.PRIVATE)
-                    .withParameters(interfaceType)
-                    .intercept(FieldAccessor.ofField(fieldName))
-                    .implement(interfaceType)
-                    .intercept(MethodDelegation.toField(fieldName));
-            initializer = initializer == null ? initializerCall : initializer.andThen(initializerCall);
-            return this;
-        }
-
-        public Extender<T> initialize(@NotNull Function0<? super T, ?> initializer) {
-            ensureNotBuilt();
-            Objects.requireNonNull(initializer, "initializer");
-            MethodCall initializerCall = (MethodCall) MethodCall.invoke(ElementMatchers.named("apply")
-                            .and(ElementMatchers.takesArguments(Object.class)))
-                    .on(initializer, Function0.class)
-                    .withThis()
-                    .withAssigner(Assigner.DEFAULT, Assigner.Typing.DYNAMIC);
-            this.initializer = this.initializer == null ? initializerCall : this.initializer.andThen(initializerCall);
-            return this;
-        }
-
-        public <R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Override0<? super T, R> implementation) {
-            return override(memberName, returnType, new Class<?>[0], implementation, Override0.class);
-        }
-
-        public <P1, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Override1<? super T, ? super P1, R> implementation) {
-            return override(memberName, returnType, new Class<?>[]{p1}, implementation, Override1.class);
-        }
-
-        public <P1, P2, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Override2<? super T, ? super P1, ? super P2, R> implementation) {
-            return override(memberName, returnType, new Class<?>[]{p1, p2}, implementation, Override2.class);
-        }
-
-        public <P1, P2, P3, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Override3<? super T, ? super P1, ? super P2, ? super P3, R> implementation) {
-            return override(memberName, returnType, new Class<?>[]{p1, p2, p3}, implementation, Override3.class);
-        }
-
-        public <P1, P2, P3, P4, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Class<P4> p4, @NotNull Override4<? super T, ? super P1, ? super P2, ? super P3, ? super P4, R> implementation) {
-            return override(memberName, returnType, new Class<?>[]{p1, p2, p3, p4}, implementation, Override4.class);
-        }
-
-        public <P1, P2, P3, P4, P5, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Class<P4> p4, @NotNull Class<P5> p5, @NotNull Override5<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, R> implementation) {
-            return override(memberName, returnType, new Class<?>[]{p1, p2, p3, p4, p5}, implementation, Override5.class);
-        }
-
-        public <P1, P2, P3, P4, P5, P6, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Class<P4> p4, @NotNull Class<P5> p5, @NotNull Class<P6> p6, @NotNull Override6<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, R> implementation) {
-            return override(memberName, returnType, new Class<?>[]{p1, p2, p3, p4, p5, p6}, implementation, Override6.class);
-        }
-
-        public <P1, P2, P3, P4, P5, P6, P7, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Class<P4> p4, @NotNull Class<P5> p5, @NotNull Class<P6> p6, @NotNull Class<P7> p7, @NotNull Override7<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, R> implementation) {
-            return override(memberName, returnType, new Class<?>[]{p1, p2, p3, p4, p5, p6, p7}, implementation, Override7.class);
-        }
-
-        public <P1, P2, P3, P4, P5, P6, P7, P8, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Class<P4> p4, @NotNull Class<P5> p5, @NotNull Class<P6> p6, @NotNull Class<P7> p7, @NotNull Class<P8> p8, @NotNull Override8<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, ? super P8, R> implementation) {
-            return override(memberName, returnType, new Class<?>[]{p1, p2, p3, p4, p5, p6, p7, p8}, implementation, Override8.class);
-        }
-
-        public <P1, P2, P3, P4, P5, P6, P7, P8, P9, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Class<P4> p4, @NotNull Class<P5> p5, @NotNull Class<P6> p6, @NotNull Class<P7> p7, @NotNull Class<P8> p8, @NotNull Class<P9> p9, @NotNull Override9<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, ? super P8, ? super P9, R> implementation) {
-            return override(memberName, returnType, new Class<?>[]{p1, p2, p3, p4, p5, p6, p7, p8, p9}, implementation, Override9.class);
-        }
-
-        public <P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Class<P4> p4, @NotNull Class<P5> p5, @NotNull Class<P6> p6, @NotNull Class<P7> p7, @NotNull Class<P8> p8, @NotNull Class<P9> p9, @NotNull Class<P10> p10, @NotNull Override10<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, ? super P8, ? super P9, ? super P10, R> implementation) {
-            return override(memberName, returnType, new Class<?>[]{p1, p2, p3, p4, p5, p6, p7, p8, p9, p10}, implementation, Override10.class);
-        }
-
-        private <F> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<?> returnType, @NotNull Class<?> @NotNull [] parameterTypes, @NotNull F implementation, @NotNull Class<?> implementationType) {
-            ensureNotBuilt();
-            Objects.requireNonNull(memberName, "memberName");
-            Objects.requireNonNull(returnType, "returnType");
-            Objects.requireNonNull(implementation, "implementation");
-            for (Class<?> parameterType : parameterTypes) {
-                Objects.requireNonNull(parameterType, "parameterType");
-            }
-            Method method = findMethod(type, memberName, returnType, parameterTypes);
-            int modifiers = method.getModifiers();
-            if (Modifier.isPrivate(modifiers)) {
-                throw new IllegalArgumentException("Cannot override private method " + method);
-            }
-            if (Modifier.isStatic(modifiers)) {
-                throw new IllegalArgumentException("Cannot override static method " + method);
-            }
-            if (Modifier.isFinal(modifiers)) {
-                throw new IllegalArgumentException("Cannot override final method " + method);
-            }
-            if (!Modifier.isPublic(modifiers) && !Modifier.isProtected(modifiers) && !type.getPackageName().equals(method.getDeclaringClass().getPackageName())) {
-                throw new IllegalArgumentException("Cannot override package-private method " + method + " from " + type.getName());
-            }
-            Implementation implementationCall = MethodDelegation.withDefaultConfiguration()
-                    .filter(ElementMatchers.named("intercept"))
-                    .to(implementation, implementationType);
-            return register(method, implementationCall);
-        }
-
-        public Class<? extends T> build() {
-            if (generatedClass != null) {
-                return generatedClass;
-            }
-
-            try {
-                if (initializer != null) {
-                    builder = builder.constructor(ElementMatchers.any()).intercept(SuperMethodCall.INSTANCE.andThen(initializer));
-                }
-                Class<? extends T> loaded = builder.make()
-                        .load(type.getClassLoader(), ClassLoadingStrategy.Default.INJECTION)
-                        .getLoaded();
-                generatedClass = loaded;
-                return loaded;
-            } catch (RuntimeException exception) {
-                throw new NexoException("Failed to create subclass of " + type.getName(), exception);
-            }
-        }
-
-        public T instantiate(Object... constructorArguments) {
-            Objects.requireNonNull(constructorArguments, "constructorArguments");
-            try {
-                return Utils.instantiate(build(), constructorArguments);
-            } catch (ReflectiveOperationException exception) {
-                throw new NexoException("Failed to instantiate subclass of " + type.getName(), exception);
-            }
-        }
-
-        public T instantiate(@NotNull Class<?>[] constructorParameterTypes, Object... constructorArguments) {
-            Objects.requireNonNull(constructorParameterTypes, "constructorParameterTypes");
-            Objects.requireNonNull(constructorArguments, "constructorArguments");
-            if (constructorParameterTypes.length != constructorArguments.length) {
-                throw new IllegalArgumentException("Constructor parameter type count does not match constructor argument count");
-            }
-
-            try {
-                Constructor<? extends T> constructor = build().getDeclaredConstructor(constructorParameterTypes);
-                if (!constructor.canAccess(null)) {
-                    constructor.setAccessible(true);
-                }
-                return constructor.newInstance(constructorArguments);
-            } catch (ReflectiveOperationException exception) {
-                throw new NexoException("Failed to instantiate subclass of " + type.getName() + " using constructor " + Arrays.toString(constructorParameterTypes), exception);
-            }
-        }
-
-        private Extender<T> register(Method method, Implementation implementation) {
-            ensureNotBuilt();
-            Objects.requireNonNull(implementation, "implementation");
-            if (!overrides.add(method)) {
-                throw new IllegalStateException("An implementation is already registered for " + method);
-            }
-
-            builder = builder.method(ElementMatchers.named(method.getName())
-                            .and(ElementMatchers.returns(method.getReturnType()))
-                            .and(ElementMatchers.takesArguments(method.getParameterTypes())))
-                    .intercept(implementation);
-            return this;
-        }
-
-        private void ensureNotBuilt() {
-            if (generatedClass != null) {
-                throw new IllegalStateException("The subclass has already been built");
-            }
-        }
-
-        private Method findMethod(Class<?> type, String memberName, Class<?> returnType, Class<?>[] parameterTypes) {
-            for (Class<?> current = type; current != null; current = current.getSuperclass()) {
-                Method method = this.getFoundMethod(current, memberName, returnType, parameterTypes);
-                if (method != null) {
-                    return method;
-                }
-            }
-            assert type != null;
-            throw new IllegalArgumentException("No method " + returnType.getTypeName() + " " + memberName + Arrays.toString(parameterTypes) + " exists on " + type.getName());
-        }
-
-        private Method findDeclaredMethod(Class<?> owner, String memberName, Class<?> returnType, Class<?>[] parameterTypes) {
-            String runtimeName = nexo.getMapping(owner, memberName, returnType, parameterTypes);
-            for (Method method : owner.getDeclaredMethods()) {
-                if (method.getName().equals(runtimeName) && method.getReturnType().equals(returnType) && Arrays.equals(method.getParameterTypes(), parameterTypes)) {
-                    return method;
-                }
-            }
-            return null;
-        }
-
-        private @Nullable Method getFoundMethod(Class<?> type, String memberName, Class<?> returnType, Class<?>[] parameterTypes) {
-            Method method = findDeclaredMethod(type, memberName, returnType, parameterTypes);
-            if (method != null) {
-                return method;
-            }
-            for (Class<?> parent : type.getInterfaces()) {
-                method = getFoundMethod(parent, memberName, returnType, parameterTypes);
-                if (method != null) {
-                    return method;
-                }
-            }
-            return null;
-        }
-    }
-
     @FunctionalInterface
     public interface Function0<T, R> {
         @Nullable R apply(@NotNull T instance) throws Throwable;
@@ -763,5 +500,267 @@ public final class Utils {
         default @RuntimeType @Nullable R intercept(@This @NotNull T instance, @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod, @Origin @NotNull MethodType methodType, @Argument(0) @Nullable P1 p1, @Argument(1) @Nullable P2 p2, @Argument(2) @Nullable P3 p3, @Argument(3) @Nullable P4 p4, @Argument(4) @Nullable P5 p5, @Argument(5) @Nullable P6 p6, @Argument(6) @Nullable P7 p7, @Argument(7) @Nullable P8 p8, @Argument(8) @Nullable P9 p9, @Argument(9) @Nullable P10 p10) throws Throwable {
             return apply(instance, asFunction(Nexo.type(Function10.class), superMethod, instance.getClass(), methodType), p1, p2, p3, p4, p5, p6, p7, p8, p9, p10);
         }
+    }
+
+    public static final class Extender<T> {
+
+        private final NexoMinecraft nexo;
+        private final Class<? extends T> type;
+        private final Set<Class<?>> interfaces = new LinkedHashSet<>();
+        private final Set<Method> overrides = new LinkedHashSet<>();
+        private DynamicType.Builder<? extends T> builder;
+        private @Nullable Implementation.Composable initializer;
+        private Class<? extends T> generatedClass;
+
+        private Extender(NexoMinecraft nexo, Class<? extends T> type) {
+            this.nexo = nexo;
+            this.type = type;
+            if (!isExtendable(type)) {
+                throw new IllegalArgumentException(type.getName() + " is not a subclassable class");
+            }
+            this.builder = new ByteBuddy().subclass(type, ConstructorStrategy.Default.IMITATE_SUPER_CLASS_OPENING);
+        }
+
+        public Class<? extends T> type() {
+            return type;
+        }
+
+        /** Returns whether the mapped method requires an implementation rather than overriding a concrete method. */
+        public boolean isAbstract(@NotNull String memberName, @NotNull Class<?> returnType, @NotNull Class<?> @NotNull ... parameterTypes) {
+            return Modifier.isAbstract(findMethod(type, memberName, returnType, parameterTypes).getModifiers());
+        }
+
+        public <I> Extender<T> implement(@NotNull Class<I> interfaceType, @NotNull Function0<? super T, ? extends I> implementation) {
+            ensureNotBuilt();
+            Objects.requireNonNull(interfaceType, "interfaceType");
+            Objects.requireNonNull(implementation, "implementation");
+            if (!interfaceType.isInterface()) {
+                throw new IllegalArgumentException(interfaceType.getName() + " is not an interface");
+            }
+            if (interfaceType.isSealed()) {
+                throw new IllegalArgumentException(interfaceType.getName() + " is sealed");
+            }
+            if (!Modifier.isPublic(interfaceType.getModifiers()) && !type.getPackageName().equals(interfaceType.getPackageName())) {
+                throw new IllegalArgumentException("Cannot implement package-private interface " + interfaceType.getName() + " from " + type.getName());
+            }
+            if (!interfaces.add(interfaceType)) {
+                throw new IllegalStateException(interfaceType.getName() + " is already implemented");
+            }
+
+            String suffix = Integer.toString(interfaces.size());
+            String fieldName = "$nexo$interface$" + suffix;
+            String setterName = "$nexo$setInterface$" + suffix;
+            MethodCall factoryCall = (MethodCall) MethodCall.invoke(ElementMatchers.named("apply")
+                            .and(ElementMatchers.takesArguments(Object.class)))
+                    .on(implementation, Function0.class)
+                    .withThis()
+                    .withAssigner(Assigner.DEFAULT, Assigner.Typing.DYNAMIC);
+            Implementation.Composable initializerCall = MethodCall.invoke(ElementMatchers.named(setterName)
+                            .and(ElementMatchers.takesArguments(interfaceType)))
+                    .withMethodCall(factoryCall)
+                    .withAssigner(Assigner.DEFAULT, Assigner.Typing.DYNAMIC);
+
+            builder = builder.defineField(fieldName, interfaceType, Visibility.PRIVATE)
+                    .defineMethod(setterName, void.class, Visibility.PRIVATE)
+                    .withParameters(interfaceType)
+                    .intercept(FieldAccessor.ofField(fieldName))
+                    .implement(interfaceType)
+                    .intercept(MethodDelegation.toField(fieldName));
+            initializer = initializer == null ? initializerCall : initializer.andThen(initializerCall);
+            return this;
+        }
+
+        public Extender<T> initialize(@NotNull Function0<? super T, ?> initializer) {
+            ensureNotBuilt();
+            Objects.requireNonNull(initializer, "initializer");
+            MethodCall initializerCall = (MethodCall) MethodCall.invoke(ElementMatchers.named("apply")
+                            .and(ElementMatchers.takesArguments(Object.class)))
+                    .on(initializer, Function0.class)
+                    .withThis()
+                    .withAssigner(Assigner.DEFAULT, Assigner.Typing.DYNAMIC);
+            this.initializer = this.initializer == null ? initializerCall : this.initializer.andThen(initializerCall);
+            return this;
+        }
+
+        public <R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Override0<? super T, R> implementation) {
+            return override(memberName, returnType, new Class<?>[0], implementation, Override0.class);
+        }
+
+        public <P1, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Override1<? super T, ? super P1, R> implementation) {
+            return override(memberName, returnType, new Class<?>[]{p1}, implementation, Override1.class);
+        }
+
+        public <P1, P2, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Override2<? super T, ? super P1, ? super P2, R> implementation) {
+            return override(memberName, returnType, new Class<?>[]{p1, p2}, implementation, Override2.class);
+        }
+
+        public <P1, P2, P3, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Override3<? super T, ? super P1, ? super P2, ? super P3, R> implementation) {
+            return override(memberName, returnType, new Class<?>[]{p1, p2, p3}, implementation, Override3.class);
+        }
+
+        public <P1, P2, P3, P4, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Class<P4> p4, @NotNull Override4<? super T, ? super P1, ? super P2, ? super P3, ? super P4, R> implementation) {
+            return override(memberName, returnType, new Class<?>[]{p1, p2, p3, p4}, implementation, Override4.class);
+        }
+
+        public <P1, P2, P3, P4, P5, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Class<P4> p4, @NotNull Class<P5> p5, @NotNull Override5<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, R> implementation) {
+            return override(memberName, returnType, new Class<?>[]{p1, p2, p3, p4, p5}, implementation, Override5.class);
+        }
+
+        public <P1, P2, P3, P4, P5, P6, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Class<P4> p4, @NotNull Class<P5> p5, @NotNull Class<P6> p6, @NotNull Override6<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, R> implementation) {
+            return override(memberName, returnType, new Class<?>[]{p1, p2, p3, p4, p5, p6}, implementation, Override6.class);
+        }
+
+        public <P1, P2, P3, P4, P5, P6, P7, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Class<P4> p4, @NotNull Class<P5> p5, @NotNull Class<P6> p6, @NotNull Class<P7> p7, @NotNull Override7<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, R> implementation) {
+            return override(memberName, returnType, new Class<?>[]{p1, p2, p3, p4, p5, p6, p7}, implementation, Override7.class);
+        }
+
+        public <P1, P2, P3, P4, P5, P6, P7, P8, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Class<P4> p4, @NotNull Class<P5> p5, @NotNull Class<P6> p6, @NotNull Class<P7> p7, @NotNull Class<P8> p8, @NotNull Override8<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, ? super P8, R> implementation) {
+            return override(memberName, returnType, new Class<?>[]{p1, p2, p3, p4, p5, p6, p7, p8}, implementation, Override8.class);
+        }
+
+        public <P1, P2, P3, P4, P5, P6, P7, P8, P9, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Class<P4> p4, @NotNull Class<P5> p5, @NotNull Class<P6> p6, @NotNull Class<P7> p7, @NotNull Class<P8> p8, @NotNull Class<P9> p9, @NotNull Override9<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, ? super P8, ? super P9, R> implementation) {
+            return override(memberName, returnType, new Class<?>[]{p1, p2, p3, p4, p5, p6, p7, p8, p9}, implementation, Override9.class);
+        }
+
+        public <P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Class<P4> p4, @NotNull Class<P5> p5, @NotNull Class<P6> p6, @NotNull Class<P7> p7, @NotNull Class<P8> p8, @NotNull Class<P9> p9, @NotNull Class<P10> p10, @NotNull Override10<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, ? super P8, ? super P9, ? super P10, R> implementation) {
+            return override(memberName, returnType, new Class<?>[]{p1, p2, p3, p4, p5, p6, p7, p8, p9, p10}, implementation, Override10.class);
+        }
+
+        public Class<? extends T> build() {
+            if (generatedClass != null) {
+                return generatedClass;
+            }
+
+            try {
+                if (initializer != null) {
+                    builder = builder.constructor(ElementMatchers.any()).intercept(SuperMethodCall.INSTANCE.andThen(initializer));
+                }
+                Class<? extends T> loaded = builder.make()
+                        .load(type.getClassLoader(), ClassLoadingStrategy.Default.INJECTION)
+                        .getLoaded();
+                generatedClass = loaded;
+                return loaded;
+            } catch (RuntimeException exception) {
+                throw new NexoException("Failed to create subclass of " + type.getName(), exception);
+            }
+        }
+
+        public T instantiate(Object... constructorArguments) {
+            Objects.requireNonNull(constructorArguments, "constructorArguments");
+            try {
+                return Utils.instantiate(build(), constructorArguments);
+            } catch (ReflectiveOperationException exception) {
+                throw new NexoException("Failed to instantiate subclass of " + type.getName(), exception);
+            }
+        }
+
+        public T instantiate(@NotNull Class<?>[] constructorParameterTypes, Object... constructorArguments) {
+            Objects.requireNonNull(constructorParameterTypes, "constructorParameterTypes");
+            Objects.requireNonNull(constructorArguments, "constructorArguments");
+            if (constructorParameterTypes.length != constructorArguments.length) {
+                throw new IllegalArgumentException("Constructor parameter type count does not match constructor argument count");
+            }
+
+            try {
+                Constructor<? extends T> constructor = build().getDeclaredConstructor(constructorParameterTypes);
+                if (!constructor.canAccess(null)) {
+                    constructor.setAccessible(true);
+                }
+                return constructor.newInstance(constructorArguments);
+            } catch (ReflectiveOperationException exception) {
+                throw new NexoException("Failed to instantiate subclass of " + type.getName() + " using constructor " + Arrays.toString(constructorParameterTypes), exception);
+            }
+        }
+
+        private <F> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<?> returnType, @NotNull Class<?> @NotNull [] parameterTypes, @NotNull F implementation, @NotNull Class<?> implementationType) {
+            ensureNotBuilt();
+            Objects.requireNonNull(memberName, "memberName");
+            Objects.requireNonNull(returnType, "returnType");
+            Objects.requireNonNull(implementation, "implementation");
+            for (Class<?> parameterType : parameterTypes) {
+                Objects.requireNonNull(parameterType, "parameterType");
+            }
+            Method method = findMethod(type, memberName, returnType, parameterTypes);
+            int modifiers = method.getModifiers();
+            if (Modifier.isPrivate(modifiers)) {
+                throw new IllegalArgumentException("Cannot override private method " + method);
+            }
+            if (Modifier.isStatic(modifiers)) {
+                throw new IllegalArgumentException("Cannot override static method " + method);
+            }
+            if (Modifier.isFinal(modifiers)) {
+                throw new IllegalArgumentException("Cannot override final method " + method);
+            }
+            if (!Modifier.isPublic(modifiers) && !Modifier.isProtected(modifiers) && !type.getPackageName().equals(method.getDeclaringClass().getPackageName())) {
+                throw new IllegalArgumentException("Cannot override package-private method " + method + " from " + type.getName());
+            }
+            Implementation implementationCall = MethodDelegation.withDefaultConfiguration()
+                    .filter(ElementMatchers.named("intercept"))
+                    .to(implementation, implementationType);
+            return register(method, implementationCall);
+        }
+
+        private Extender<T> register(Method method, Implementation implementation) {
+            ensureNotBuilt();
+            Objects.requireNonNull(implementation, "implementation");
+            if (!overrides.add(method)) {
+                throw new IllegalStateException("An implementation is already registered for " + method);
+            }
+
+            builder = builder.method(ElementMatchers.named(method.getName())
+                            .and(ElementMatchers.returns(method.getReturnType()))
+                            .and(ElementMatchers.takesArguments(method.getParameterTypes())))
+                    .intercept(implementation);
+            return this;
+        }
+
+        private void ensureNotBuilt() {
+            if (generatedClass != null) {
+                throw new IllegalStateException("The subclass has already been built");
+            }
+        }
+
+        private Method findMethod(Class<?> type, String memberName, Class<?> returnType, Class<?>[] parameterTypes) {
+            for (Class<?> current = type; current != null; current = current.getSuperclass()) {
+                Method method = this.getFoundMethod(current, memberName, returnType, parameterTypes);
+                if (method != null) {
+                    return method;
+                }
+            }
+            assert type != null;
+            throw new IllegalArgumentException("No method " + returnType.getTypeName() + " " + memberName + Arrays.toString(parameterTypes) + " exists on " + type.getName());
+        }
+
+        private Method findDeclaredMethod(Class<?> owner, String memberName, Class<?> returnType, Class<?>[] parameterTypes) {
+            String runtimeName = nexo.getMapping(owner, memberName, returnType, parameterTypes);
+            for (Method method : owner.getDeclaredMethods()) {
+                if (method.getName().equals(runtimeName) && method.getReturnType().equals(returnType) && Arrays.equals(method.getParameterTypes(), parameterTypes)) {
+                    return method;
+                }
+            }
+            return null;
+        }
+
+        private @Nullable Method getFoundMethod(Class<?> type, String memberName, Class<?> returnType, Class<?>[] parameterTypes) {
+            Method method = findDeclaredMethod(type, memberName, returnType, parameterTypes);
+            if (method != null) {
+                return method;
+            }
+            for (Class<?> parent : type.getInterfaces()) {
+                method = getFoundMethod(parent, memberName, returnType, parameterTypes);
+                if (method != null) {
+                    return method;
+                }
+            }
+            return null;
+        }
+    }
+
+    private record PlatformClassKey(@NotNull Class<?> base, @NotNull String loader, @Nullable String mod, boolean modLoaded, boolean client) {
+
+    }
+
+    private record SidedClassKey(@NotNull Class<?> base, boolean client) {
+
     }
 }

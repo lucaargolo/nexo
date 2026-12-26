@@ -58,16 +58,6 @@ import java.util.function.Supplier;
 @SideExclusive(Side.CLIENT)
 public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler {
 
-    private final Map<ResourceLocation, Supplier<UnbakedModel>> customModels = new ConcurrentHashMap<>();
-    private final Map<ResourceLocation, Supplier<UnbakedModel>> blockModels = new ConcurrentHashMap<>();
-
-    private final List<ResourceLocation> itemModels = new ArrayList<>();
-    private final List<ItemBase> itemsToRegister = new ArrayList<>();
-    private final List<BlockBase> blocksToRegister = new ArrayList<>();
-    private final List<EntityBase> entitiesToRegister = new ArrayList<>();
-    private final List<Consumer<RegisterMenuScreensEvent>> menuScreensToRegister = new ArrayList<>();
-    private final List<Supplier<FluidType>> fluidTypesToRegister = new ArrayList<>();
-
     private static final IClientFluidTypeExtensions FLUID_EXTENSIONS = new IClientFluidTypeExtensions() {
         private static final int WATER_TINT = 0xFF3F76E4;
 
@@ -96,6 +86,15 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
             return getter != null && pos != null ? BiomeColors.getAverageWaterColor(getter, pos) : WATER_TINT;
         }
     };
+
+    private final Map<ResourceLocation, Supplier<UnbakedModel>> customModels = new ConcurrentHashMap<>();
+    private final Map<ResourceLocation, Supplier<UnbakedModel>> blockModels = new ConcurrentHashMap<>();
+    private final List<ResourceLocation> itemModels = new ArrayList<>();
+    private final List<ItemBase> itemsToRegister = new ArrayList<>();
+    private final List<BlockBase> blocksToRegister = new ArrayList<>();
+    private final List<EntityBase> entitiesToRegister = new ArrayList<>();
+    private final List<Consumer<RegisterMenuScreensEvent>> menuScreensToRegister = new ArrayList<>();
+    private final List<Supplier<FluidType>> fluidTypesToRegister = new ArrayList<>();
 
     public NeoForgeMinecraftRenderingHandler(NeoForgeNexoMinecraft nexo) {
         super(nexo);
@@ -184,6 +183,11 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
     }
 
     @Override
+    public void registerBlockRenderer(BlockBase block) {
+        blocksToRegister.add(block);
+    }
+
+    @Override
     protected void collectModel(@NotNull Feature<?, ?> feature, @NotNull ResourceLocation modelId, @NotNull Supplier<UnbakedModel> model) {
         registerModel(modelId, model);
         if (feature instanceof BlockBase) {
@@ -211,13 +215,25 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
     }
 
     @Override
-    public void registerBlockRenderer(BlockBase block) {
-        blocksToRegister.add(block);
+    protected void registerItemRenderer(ItemBase item) {
+        itemsToRegister.add(item);
     }
 
     @Override
-    protected void registerItemRenderer(ItemBase item) {
-        itemsToRegister.add(item);
+    protected void registerEntityRenderer(EntityBase entity) {
+        entitiesToRegister.add(entity);
+    }
+
+    @Override
+    protected <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> void registerMenuScreen(ScreenBase<D> screen, Supplier<T> supplier) {
+        menuScreensToRegister.add(event -> {
+            T menuType = supplier.get();
+            MinecraftScreen.ScreenCrafter<D> crafter = MinecraftScreen.crafter(screen);
+            event.<MinecraftScreen.ExtendedMenu<D>, AbstractContainerScreen<MinecraftScreen.ExtendedMenu<D>>>register(menuType, (menu, inventory, title) -> {
+                Class<AbstractContainerScreen<MinecraftScreen.ExtendedMenu<D>>> screenType = Nexo.type(AbstractContainerScreen.class);
+                return screenType.cast(crafter.craft(new MinecraftScreen.ScreenParameters<>(menu, inventory, title, menu.data())));
+            });
+        });
     }
 
     private IClientItemExtensions createItemExtensions(NexoMinecraft nexo, ItemBase base) {
@@ -237,23 +253,6 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
                 return customRenderer;
             }
         };
-    }
-
-    @Override
-    protected void registerEntityRenderer(EntityBase entity) {
-        entitiesToRegister.add(entity);
-    }
-
-    @Override
-    protected <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> void registerMenuScreen(ScreenBase<D> screen, Supplier<T> supplier) {
-        menuScreensToRegister.add(event -> {
-            T menuType = supplier.get();
-            MinecraftScreen.ScreenCrafter<D> crafter = MinecraftScreen.crafter(screen);
-            event.<MinecraftScreen.ExtendedMenu<D>, AbstractContainerScreen<MinecraftScreen.ExtendedMenu<D>>>register(menuType, (menu, inventory, title) -> {
-                Class<AbstractContainerScreen<MinecraftScreen.ExtendedMenu<D>>> screenType = Nexo.type(AbstractContainerScreen.class);
-                return screenType.cast(crafter.craft(new MinecraftScreen.ScreenParameters<>(menu, inventory, title, menu.data())));
-            });
-        });
     }
 
 }

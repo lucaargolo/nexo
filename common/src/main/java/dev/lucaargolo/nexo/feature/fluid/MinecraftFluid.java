@@ -44,7 +44,6 @@ public class MinecraftFluid extends FluidBase {
     protected final @NotNull NexoMinecraft nexo;
 
     private final @NotNull Holder<Fluid> holder;
-
     private final @NotNull List<@NotNull DataBase<?>> initialData;
 
     public MinecraftFluid(@NotNull NexoMinecraft nexo, @NotNull Holder<Fluid> holder) {
@@ -68,8 +67,9 @@ public class MinecraftFluid extends FluidBase {
         return this.holder;
     }
 
-    public @NotNull Fluid fluid() {
-        return this.holder.value();
+    @Override
+    public @NotNull List<@NotNull DataBase<?>> initialData() {
+        return this.initialData;
     }
 
     @Override
@@ -85,9 +85,8 @@ public class MinecraftFluid extends FluidBase {
         return this.fluid().isSame(Fluids.LAVA) ? 0xFFFFFFFF : 0xFF3F76E4;
     }
 
-    @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
-        return this.initialData;
+    public @NotNull Fluid fluid() {
+        return this.holder.value();
     }
 
     public static FluidBase register(NexoMinecraft nexo, FluidBase fluid) {
@@ -131,20 +130,6 @@ public class MinecraftFluid extends FluidBase {
         return identity;
     }
 
-    private static final class RegisteredFluidBlock extends LiquidBlock {
-
-        private RegisteredFluidBlock(@NotNull FlowingFluid fluid) {
-            super(fluid, BlockBehaviour.Properties.of()
-                    .replaceable()
-                    .noCollission()
-                    .strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY)
-                    .noLootTable()
-                    .liquid());
-        }
-
-    }
-
     public static class ExtendedFluid extends FlowingFluid {
 
         private final @NotNull Entry entry;
@@ -160,11 +145,8 @@ public class MinecraftFluid extends FluidBase {
         }
 
         @Override
-        protected void createFluidStateDefinition(@NotNull StateDefinition.Builder<Fluid, FluidState> builder) {
-            super.createFluidStateDefinition(builder);
-            if (!this.source) {
-                builder.add(LEVEL);
-            }
+        public @NotNull Fluid getSource() {
+            return this.entry.source();
         }
 
         @Override
@@ -173,13 +155,36 @@ public class MinecraftFluid extends FluidBase {
         }
 
         @Override
-        public @NotNull Fluid getSource() {
-            return this.entry.source();
+        public @NotNull Item getBucket() {
+            return Items.AIR;
         }
 
         @Override
-        public @NotNull Item getBucket() {
-            return Items.AIR;
+        public int getTickDelay(@NotNull LevelReader level) {
+            return 5;
+        }
+
+        @Override
+        public boolean isSame(@NotNull Fluid fluid) {
+            return fluid == this.entry.source() || fluid == this.entry.flowing();
+        }
+
+        @Override
+        public boolean isSource(@NotNull FluidState state) {
+            return this.source;
+        }
+
+        @Override
+        public int getAmount(@NotNull FluidState state) {
+            return this.source ? 8 : state.getValue(LEVEL);
+        }
+
+        @Override
+        protected void createFluidStateDefinition(@NotNull StateDefinition.Builder<Fluid, FluidState> builder) {
+            super.createFluidStateDefinition(builder);
+            if (!this.source) {
+                builder.add(LEVEL);
+            }
         }
 
         @Override
@@ -209,11 +214,6 @@ public class MinecraftFluid extends FluidBase {
         }
 
         @Override
-        public int getTickDelay(@NotNull LevelReader level) {
-            return 5;
-        }
-
-        @Override
         protected @NotNull BlockState createLegacyBlock(@NotNull FluidState state) {
             Holder<Block> block = this.entry.block();
             if (block == null) {
@@ -223,23 +223,8 @@ public class MinecraftFluid extends FluidBase {
         }
 
         @Override
-        public boolean isSame(@NotNull Fluid fluid) {
-            return fluid == this.entry.source() || fluid == this.entry.flowing();
-        }
-
-        @Override
         protected float getExplosionResistance() {
             return 100.0F;
-        }
-
-        @Override
-        public boolean isSource(@NotNull FluidState state) {
-            return this.source;
-        }
-
-        @Override
-        public int getAmount(@NotNull FluidState state) {
-            return this.source ? 8 : state.getValue(LEVEL);
         }
 
     }
@@ -248,7 +233,6 @@ public class MinecraftFluid extends FluidBase {
 
         private final @NotNull NexoMinecraft nexo;
         private final @NotNull Location location;
-
         private @Nullable ExtendedFluid source;
         private @Nullable ExtendedFluid flowing;
         private @Nullable Holder<Block> block;
@@ -281,8 +265,8 @@ public class MinecraftFluid extends FluidBase {
             return this.flowing;
         }
 
-        private @NotNull ExtendedFluid createFluid(boolean source) {
-            return this.nexo.getRegistryHandler().craftFluid(this, source);
+        @Nullable Holder<Block> block() {
+            return this.block;
         }
 
         void setBlock(@NotNull Holder<Block> block) {
@@ -292,8 +276,8 @@ public class MinecraftFluid extends FluidBase {
             this.block = block;
         }
 
-        @Nullable Holder<Block> block() {
-            return this.block;
+        private @NotNull ExtendedFluid createFluid(boolean source) {
+            return this.nexo.getRegistryHandler().craftFluid(this, source);
         }
 
     }
@@ -315,6 +299,20 @@ public class MinecraftFluid extends FluidBase {
                 this.entry = new Entry((NexoMinecraft) nexo(), location());
             }
             return this.entry;
+        }
+
+    }
+
+    private static final class RegisteredFluidBlock extends LiquidBlock {
+
+        private RegisteredFluidBlock(@NotNull FlowingFluid fluid) {
+            super(fluid, BlockBehaviour.Properties.of()
+                    .replaceable()
+                    .noCollission()
+                    .strength(100.0F)
+                    .pushReaction(PushReaction.DESTROY)
+                    .noLootTable()
+                    .liquid());
         }
 
     }

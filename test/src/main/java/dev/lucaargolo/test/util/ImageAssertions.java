@@ -23,11 +23,6 @@ public final class ImageAssertions {
     private ImageAssertions() {
     }
 
-    private static @NotNull Path resolveCaptureDir() {
-        String env = System.getenv("NEXO_CAPTURE_DIR");
-        return (env != null && !env.isBlank()) ? Path.of(env) : Path.of("nexo-screenshots");
-    }
-
     public static void assertMatchesGolden(@NotNull Nexo nexo, @NotNull String relativePath, @NotNull Image actual) {
         byte[] expectedBytes = nexo.loadResource(NexoTestMod.id("tests/" + relativePath + ".png"));
         if (expectedBytes == null) {
@@ -131,6 +126,11 @@ public final class ImageAssertions {
         }
     }
 
+    private static @NotNull Path resolveCaptureDir() {
+        String env = System.getenv("NEXO_CAPTURE_DIR");
+        return (env != null && !env.isBlank()) ? Path.of(env) : Path.of("nexo-screenshots");
+    }
+
     private static @NotNull Image encodePng(@NotNull BufferedImage image) {
         try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             ImageIO.write(image, "png", out);
@@ -138,6 +138,9 @@ public final class ImageAssertions {
         } catch (IOException exception) {
             throw new NexoException("Failed to encode diff PNG", exception);
         }
+    }
+
+    public record Diff(int width, int height, int expectedWidth, int expectedHeight, int totalPixels, int differentPixels, double ratio, @Nullable Image diffImage) {
     }
 
     public static final class Decoded {
@@ -164,9 +167,6 @@ public final class ImageAssertions {
             return argb[y * width + x];
         }
 
-    }
-
-    public record Diff(int width, int height, int expectedWidth, int expectedHeight, int totalPixels, int differentPixels, double ratio, @Nullable Image diffImage) {
     }
 
 }

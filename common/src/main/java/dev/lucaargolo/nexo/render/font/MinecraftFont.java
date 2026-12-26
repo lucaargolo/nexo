@@ -47,13 +47,14 @@ import static org.lwjgl.opengl.GL11.*;
 public final class MinecraftFont {
 
     private static final float MINECRAFT_FONT_SIZE = 9.0F;
+
     // Vanilla ASCII lowercase glyphs occupy five pixels inside the nine-pixel line.
     private static final float MINECRAFT_X_HEIGHT = 5.0F;
+
     private static final float OVERSAMPLE = 4.0F;
 
     private final Map<Location, Font> registeredFonts = new ConcurrentHashMap<>();
     private final Map<Location, GlyphProvider> registeredProviders = new ConcurrentHashMap<>();
-
     private @Nullable FontManager activeFontManager;
 
     public MinecraftFont() {
@@ -79,33 +80,6 @@ public final class MinecraftFont {
             }
         }
         return matchedFont != null && matchedFont.linearFiltering();
-    }
-
-    public static @NotNull GlyphRenderTypes linearFilteringRenderTypes(@NotNull GlyphRenderTypes renderTypes) {
-        return new GlyphRenderTypes(
-                linearFilteringRenderType(renderTypes.normal()),
-                linearFilteringRenderType(renderTypes.seeThrough()),
-                linearFilteringRenderType(renderTypes.polygonOffset())
-        );
-    }
-
-    private static RenderType linearFilteringRenderType(RenderType delegate) {
-        // Vanilla text render types force nearest filtering during setup.
-        return new RenderType(
-                "nexo_linear_" + delegate,
-                delegate.format(),
-                delegate.mode(),
-                delegate.bufferSize(),
-                delegate.affectsCrumbling(),
-                delegate.sortOnUpload(),
-                () -> {
-                    delegate.setupRenderState();
-                    GlStateManager._texParameter(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-                    GlStateManager._texParameter(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-                },
-                delegate::clearRenderState
-        ) {
-        };
     }
 
     public void reloadRegisteredFonts(@NotNull FontManager fontManager) {
@@ -179,6 +153,33 @@ public final class MinecraftFont {
         }
     }
 
+    public static @NotNull GlyphRenderTypes linearFilteringRenderTypes(@NotNull GlyphRenderTypes renderTypes) {
+        return new GlyphRenderTypes(
+                linearFilteringRenderType(renderTypes.normal()),
+                linearFilteringRenderType(renderTypes.seeThrough()),
+                linearFilteringRenderType(renderTypes.polygonOffset())
+        );
+    }
+
+    private static RenderType linearFilteringRenderType(RenderType delegate) {
+        // Vanilla text render types force nearest filtering during setup.
+        return new RenderType(
+                "nexo_linear_" + delegate,
+                delegate.format(),
+                delegate.mode(),
+                delegate.bufferSize(),
+                delegate.affectsCrumbling(),
+                delegate.sortOnUpload(),
+                () -> {
+                    delegate.setupRenderState();
+                    GlStateManager._texParameter(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+                    GlStateManager._texParameter(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+                },
+                delegate::clearRenderState
+        ) {
+        };
+    }
+
     private static GlyphProvider createProvider(ResourceLocation fontId, Font font) {
         if (font.trueTypeOutlines()) {
             try {
@@ -242,165 +243,6 @@ public final class MinecraftFont {
             MemoryUtil.memFree(nativeData);
             throw e;
         }
-    }
-
-    private static final class StbGlyphProvider implements GlyphProvider {
-
-        private final @NotNull IntSet supportedGlyphs;
-        private final float scale;
-        private @Nullable ByteBuffer fontData;
-        private @Nullable STBTTFontinfo fontInfo;
-
-        private StbGlyphProvider(@NotNull Font font) {
-            byte[] data = font.vectorData();
-            ByteBuffer nativeData = MemoryUtil.memAlloc(data.length);
-            STBTTFontinfo info = null;
-            try {
-                nativeData.put(data).flip();
-                // create() wraps a BufferUtils-owned buffer; only malloc() may be freed explicitly.
-                info = STBTTFontinfo.malloc();
-                if (!STBTruetype.stbtt_InitFont(info, nativeData)) {
-                    throw new IllegalArgumentException("STB rejected the TrueType vector data");
-                }
-
-                IntSet supported = new IntOpenHashSet();
-                for (int codePoint : font.supportedGlyphs()) {
-                    supported.add(codePoint);
-                }
-                this.supportedGlyphs = IntSets.unmodifiable(supported);
-                this.scale = normalizedStbScale(info);
-                this.fontData = nativeData;
-                this.fontInfo = info;
-            } catch (RuntimeException | Error e) {
-                if (info != null) {
-                    info.free();
-                }
-                MemoryUtil.memFree(nativeData);
-                throw e;
-            }
-        }
-
-        private static float normalizedStbScale(@NotNull STBTTFontinfo info) {
-            float xHeight = unscaledStbGlyphTop(info, 'x');
-            if (xHeight <= 0.0F) {
-                float capHeight = unscaledStbGlyphTop(info, 'H');
-                if (capHeight <= 0.0F) {
-                    return STBTruetype.stbtt_ScaleForPixelHeight(info, MINECRAFT_FONT_SIZE * OVERSAMPLE);
-                }
-                return 7.0F * OVERSAMPLE / capHeight;
-            }
-            return MINECRAFT_X_HEIGHT * OVERSAMPLE / xHeight;
-        }
-
-        @Override
-        public @Nullable GlyphInfo getGlyph(int character) {
-            STBTTFontinfo info = requireFontInfo();
-            if (!supportedGlyphs.contains(character) || STBTruetype.stbtt_FindGlyphIndex(info, character) == 0) {
-                return null;
-            }
-
-            try (MemoryStack stack = MemoryStack.stackPush()) {
-                IntBuffer advanceBuffer = stack.mallocInt(1);
-                STBTruetype.stbtt_GetCodepointHMetrics(info, character, advanceBuffer, null);
-
-                IntBuffer x0Buffer = stack.mallocInt(1);
-                IntBuffer y0Buffer = stack.mallocInt(1);
-                IntBuffer x1Buffer = stack.mallocInt(1);
-                IntBuffer y1Buffer = stack.mallocInt(1);
-                STBTruetype.stbtt_GetCodepointBitmapBox(
-                        info,
-                        character,
-                        scale,
-                        scale,
-                        x0Buffer,
-                        y0Buffer,
-                        x1Buffer,
-                        y1Buffer
-                );
-
-                int width = x1Buffer.get(0) - x0Buffer.get(0);
-                int height = y1Buffer.get(0) - y0Buffer.get(0);
-                float advance = advanceBuffer.get(0) * scale / OVERSAMPLE;
-                if (width <= 0 || height <= 0) {
-                    return (GlyphInfo.SpaceGlyphInfo) () -> advance;
-                }
-                return new StbGlyphInfo(
-                        this,
-                        character,
-                        width,
-                        height,
-                        advance,
-                        x0Buffer.get(0) / OVERSAMPLE,
-                        -y0Buffer.get(0) / OVERSAMPLE
-                );
-            }
-        }
-
-        @Override
-        public @NotNull IntSet getSupportedGlyphs() {
-            return supportedGlyphs;
-        }
-
-        private @NotNull STBTTFontinfo requireFontInfo() {
-            STBTTFontinfo info = fontInfo;
-            if (info == null) {
-                throw new IllegalStateException("Font provider already closed");
-            }
-            return info;
-        }
-
-        private void upload(int codePoint, int xOffset, int yOffset, int width, int height) {
-            STBTTFontinfo info = requireFontInfo();
-            try (MemoryStack stack = MemoryStack.stackPush()) {
-                IntBuffer bitmapWidth = stack.mallocInt(1);
-                IntBuffer bitmapHeight = stack.mallocInt(1);
-                ByteBuffer bitmap = STBTruetype.stbtt_GetCodepointBitmap(
-                        info,
-                        scale,
-                        scale,
-                        codePoint,
-                        bitmapWidth,
-                        bitmapHeight,
-                        null,
-                        null
-                );
-                if (bitmap == null) {
-                    throw new IllegalStateException(
-                            "STB returned no bitmap for code point U+" + Integer.toHexString(codePoint)
-                    );
-                }
-                try {
-                    if (bitmapWidth.get(0) != width || bitmapHeight.get(0) != height) {
-                        throw new IllegalStateException("STB glyph bounds changed while baking");
-                    }
-                    NativeImage image = new NativeImage(NativeImage.Format.LUMINANCE, width, height, false);
-                    for (int y = 0; y < height; y++) {
-                        for (int x = 0; x < width; x++) {
-                            image.setPixelLuminance(x, y, bitmap.get(x + y * width));
-                        }
-                    }
-                    // Keep atlas sampling bilinear without mipmaps; upload owns deferred image cleanup.
-                    image.upload(0, xOffset, yOffset, 0, 0, width, height, true, false, false, true);
-                } finally {
-                    STBTruetype.stbtt_FreeBitmap(bitmap);
-                }
-            }
-        }
-
-        @Override
-        public void close() {
-            STBTTFontinfo info = fontInfo;
-            fontInfo = null;
-            if (info != null) {
-                info.free();
-            }
-            ByteBuffer data = fontData;
-            fontData = null;
-            if (data != null) {
-                MemoryUtil.memFree(data);
-            }
-        }
-
     }
 
     private static float normalizedFreeTypeFontSize(@NotNull FT_Face face) {
@@ -485,6 +327,16 @@ public final class MinecraftFont {
     ) implements SheetGlyphInfo {
 
         @Override
+        public float getBearingLeft() {
+            return bearingLeft;
+        }
+
+        @Override
+        public float getBearingTop() {
+            return bearingTop;
+        }
+
+        @Override
         public int getPixelWidth() {
             return width;
         }
@@ -509,14 +361,163 @@ public final class MinecraftFont {
             return OVERSAMPLE;
         }
 
-        @Override
-        public float getBearingLeft() {
-            return bearingLeft;
+    }
+
+    private static final class StbGlyphProvider implements GlyphProvider {
+
+        private final @NotNull IntSet supportedGlyphs;
+        private final float scale;
+        private @Nullable ByteBuffer fontData;
+        private @Nullable STBTTFontinfo fontInfo;
+
+        private StbGlyphProvider(@NotNull Font font) {
+            byte[] data = font.vectorData();
+            ByteBuffer nativeData = MemoryUtil.memAlloc(data.length);
+            STBTTFontinfo info = null;
+            try {
+                nativeData.put(data).flip();
+                // create() wraps a BufferUtils-owned buffer; only malloc() may be freed explicitly.
+                info = STBTTFontinfo.malloc();
+                if (!STBTruetype.stbtt_InitFont(info, nativeData)) {
+                    throw new IllegalArgumentException("STB rejected the TrueType vector data");
+                }
+
+                IntSet supported = new IntOpenHashSet();
+                for (int codePoint : font.supportedGlyphs()) {
+                    supported.add(codePoint);
+                }
+                this.supportedGlyphs = IntSets.unmodifiable(supported);
+                this.scale = normalizedStbScale(info);
+                this.fontData = nativeData;
+                this.fontInfo = info;
+            } catch (RuntimeException | Error e) {
+                if (info != null) {
+                    info.free();
+                }
+                MemoryUtil.memFree(nativeData);
+                throw e;
+            }
         }
 
         @Override
-        public float getBearingTop() {
-            return bearingTop;
+        public @NotNull IntSet getSupportedGlyphs() {
+            return supportedGlyphs;
+        }
+
+        @Override
+        public @Nullable GlyphInfo getGlyph(int character) {
+            STBTTFontinfo info = requireFontInfo();
+            if (!supportedGlyphs.contains(character) || STBTruetype.stbtt_FindGlyphIndex(info, character) == 0) {
+                return null;
+            }
+
+            try (MemoryStack stack = MemoryStack.stackPush()) {
+                IntBuffer advanceBuffer = stack.mallocInt(1);
+                STBTruetype.stbtt_GetCodepointHMetrics(info, character, advanceBuffer, null);
+
+                IntBuffer x0Buffer = stack.mallocInt(1);
+                IntBuffer y0Buffer = stack.mallocInt(1);
+                IntBuffer x1Buffer = stack.mallocInt(1);
+                IntBuffer y1Buffer = stack.mallocInt(1);
+                STBTruetype.stbtt_GetCodepointBitmapBox(
+                        info,
+                        character,
+                        scale,
+                        scale,
+                        x0Buffer,
+                        y0Buffer,
+                        x1Buffer,
+                        y1Buffer
+                );
+
+                int width = x1Buffer.get(0) - x0Buffer.get(0);
+                int height = y1Buffer.get(0) - y0Buffer.get(0);
+                float advance = advanceBuffer.get(0) * scale / OVERSAMPLE;
+                if (width <= 0 || height <= 0) {
+                    return (GlyphInfo.SpaceGlyphInfo) () -> advance;
+                }
+                return new StbGlyphInfo(
+                        this,
+                        character,
+                        width,
+                        height,
+                        advance,
+                        x0Buffer.get(0) / OVERSAMPLE,
+                        -y0Buffer.get(0) / OVERSAMPLE
+                );
+            }
+        }
+
+        @Override
+        public void close() {
+            STBTTFontinfo info = fontInfo;
+            fontInfo = null;
+            if (info != null) {
+                info.free();
+            }
+            ByteBuffer data = fontData;
+            fontData = null;
+            if (data != null) {
+                MemoryUtil.memFree(data);
+            }
+        }
+
+        private @NotNull STBTTFontinfo requireFontInfo() {
+            STBTTFontinfo info = fontInfo;
+            if (info == null) {
+                throw new IllegalStateException("Font provider already closed");
+            }
+            return info;
+        }
+
+        private void upload(int codePoint, int xOffset, int yOffset, int width, int height) {
+            STBTTFontinfo info = requireFontInfo();
+            try (MemoryStack stack = MemoryStack.stackPush()) {
+                IntBuffer bitmapWidth = stack.mallocInt(1);
+                IntBuffer bitmapHeight = stack.mallocInt(1);
+                ByteBuffer bitmap = STBTruetype.stbtt_GetCodepointBitmap(
+                        info,
+                        scale,
+                        scale,
+                        codePoint,
+                        bitmapWidth,
+                        bitmapHeight,
+                        null,
+                        null
+                );
+                if (bitmap == null) {
+                    throw new IllegalStateException(
+                            "STB returned no bitmap for code point U+" + Integer.toHexString(codePoint)
+                    );
+                }
+                try {
+                    if (bitmapWidth.get(0) != width || bitmapHeight.get(0) != height) {
+                        throw new IllegalStateException("STB glyph bounds changed while baking");
+                    }
+                    NativeImage image = new NativeImage(NativeImage.Format.LUMINANCE, width, height, false);
+                    for (int y = 0; y < height; y++) {
+                        for (int x = 0; x < width; x++) {
+                            image.setPixelLuminance(x, y, bitmap.get(x + y * width));
+                        }
+                    }
+                    // Keep atlas sampling bilinear without mipmaps; upload owns deferred image cleanup.
+                    image.upload(0, xOffset, yOffset, 0, 0, width, height, true, false, false, true);
+                } finally {
+                    STBTruetype.stbtt_FreeBitmap(bitmap);
+                }
+            }
+        }
+
+        private static float normalizedStbScale(@NotNull STBTTFontinfo info) {
+            float xHeight = unscaledStbGlyphTop(info, 'x');
+            if (xHeight <= 0.0F) {
+                float capHeight = unscaledStbGlyphTop(info, 'H');
+                if (capHeight <= 0.0F) {
+                    return STBTruetype.stbtt_ScaleForPixelHeight(info, MINECRAFT_FONT_SIZE * OVERSAMPLE);
+                }
+                return 7.0F * OVERSAMPLE / capHeight;
+            }
+            return MINECRAFT_X_HEIGHT * OVERSAMPLE / xHeight;
         }
 
     }

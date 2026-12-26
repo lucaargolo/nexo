@@ -28,6 +28,28 @@ public final class Location {
         return path;
     }
 
+    @Override
+    public boolean equals(@Nullable Object o) {
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+
+        Location that = (Location) o;
+        return namespace.equals(that.namespace) && path.equals(that.path);
+    }
+
+    @Override
+    public int hashCode() {
+        int result = namespace.hashCode();
+        result = 31 * result + path.hashCode();
+        return result;
+    }
+
+    @Override
+    public @NotNull String toString() {
+        return this.namespace + ":" + this.path;
+    }
+
     public @NotNull Location withPath(@NotNull Function<Location, String> function) {
         return Location.of(namespace, function.apply(this));
     }
@@ -49,23 +71,6 @@ public final class Location {
             }
             return path;
         });
-    }
-
-    @Override
-    public boolean equals(@Nullable Object o) {
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-
-        Location that = (Location) o;
-        return namespace.equals(that.namespace) && path.equals(that.path);
-    }
-
-    @Override
-    public int hashCode() {
-        int result = namespace.hashCode();
-        result = 31 * result + path.hashCode();
-        return result;
     }
 
     public static @NotNull Location of(@NotNull String namespace, @NotNull String path) {
@@ -112,11 +117,6 @@ public final class Location {
             segment = true;
         }
         return segment;
-    }
-
-    @Override
-    public @NotNull String toString() {
-        return this.namespace + ":" + this.path;
     }
 
 }

@@ -128,16 +128,6 @@ public interface TerrainGenerator {
 
     }
 
-    record Layer(@NotNull BlockBase block, int height) {
-
-        public Layer {
-            if (height < 1) {
-                throw new IllegalArgumentException("Layer height must be positive");
-            }
-        }
-
-    }
-
     @FunctionalInterface
     interface HeightFunction {
 
@@ -156,6 +146,16 @@ public interface TerrainGenerator {
     interface CaveFunction {
 
         boolean shouldCarve(int x, int y, int z, @NotNull BiomeBase biome, long seed);
+
+    }
+
+    record Layer(@NotNull BlockBase block, int height) {
+
+        public Layer {
+            if (height < 1) {
+                throw new IllegalArgumentException("Layer height must be positive");
+            }
+        }
 
     }
 

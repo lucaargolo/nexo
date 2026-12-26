@@ -94,6 +94,24 @@ public class SimpleSound extends SoundBase {
             this.role = Objects.requireNonNull(role, "role");
         }
 
+        public @NotNull Builder channel(@NotNull SoundChannel channel) {
+            this.channel = Objects.requireNonNull(channel, "channel");
+            return this;
+        }
+
+        public @NotNull Builder subtitle(@Nullable Text subtitle) {
+            this.subtitle = subtitle;
+            return this;
+        }
+
+        public @NotNull Builder fixedRange(@Nullable Float fixedRange) {
+            if (fixedRange != null && fixedRange <= 0.0F) {
+                throw new IllegalArgumentException("fixedRange must be positive: " + fixedRange);
+            }
+            this.fixedRange = fixedRange;
+            return this;
+        }
+
         public @NotNull Builder clip(@NotNull Clip clip) {
             this.clips.add(Objects.requireNonNull(clip, "clip"));
             return this;
@@ -113,24 +131,6 @@ public class SimpleSound extends SoundBase {
 
         public @NotNull Builder streaming(@NotNull Location audio) {
             return clip(Clip.streaming(audio));
-        }
-
-        public @NotNull Builder channel(@NotNull SoundChannel channel) {
-            this.channel = Objects.requireNonNull(channel, "channel");
-            return this;
-        }
-
-        public @NotNull Builder subtitle(@Nullable Text subtitle) {
-            this.subtitle = subtitle;
-            return this;
-        }
-
-        public @NotNull Builder fixedRange(@Nullable Float fixedRange) {
-            if (fixedRange != null && fixedRange <= 0.0F) {
-                throw new IllegalArgumentException("fixedRange must be positive: " + fixedRange);
-            }
-            this.fixedRange = fixedRange;
-            return this;
         }
 
         public @NotNull Builder tag(@NotNull Tag tag) {

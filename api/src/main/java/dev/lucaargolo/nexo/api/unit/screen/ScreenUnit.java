@@ -29,6 +29,10 @@ public abstract class ScreenUnit<D> extends Unit<ScreenBase<D>> {
         super(nexo, feature, role);
     }
 
+    public @NotNull List<@NotNull Widget> widgets() {
+        return widgets;
+    }
+
     public abstract @NotNull Vector2f mouse();
 
     public abstract int width();
@@ -86,10 +90,6 @@ public abstract class ScreenUnit<D> extends Unit<ScreenBase<D>> {
             }
         }
         return feature.inputMove(this, axis, delta);
-    }
-
-    public @NotNull List<@NotNull Widget> widgets() {
-        return widgets;
     }
 
     public void addWidget(@NotNull Widget widget) {

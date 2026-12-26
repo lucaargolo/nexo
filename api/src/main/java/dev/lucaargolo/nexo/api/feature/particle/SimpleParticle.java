@@ -305,11 +305,6 @@ public class SimpleParticle extends ParticleBase {
             return this;
         }
 
-        public @NotNull Builder lifetime(float minTicks, float maxTicks) {
-            this.lifetime = FloatRange.between(minTicks, maxTicks);
-            return this;
-        }
-
         public @NotNull Builder lifetime(@NotNull FloatRange lifetime) {
             this.lifetime = Objects.requireNonNull(lifetime, "lifetime");
             return this;
@@ -317,11 +312,6 @@ public class SimpleParticle extends ParticleBase {
 
         public @NotNull Builder speed(float speed) {
             this.speed = FloatRange.constant(speed);
-            return this;
-        }
-
-        public @NotNull Builder speed(float minSpeed, float maxSpeed) {
-            this.speed = FloatRange.between(minSpeed, maxSpeed);
             return this;
         }
 
@@ -335,18 +325,8 @@ public class SimpleParticle extends ParticleBase {
             return this;
         }
 
-        public @NotNull Builder size(float minSize, float maxSize) {
-            this.size = FloatRange.between(minSize, maxSize);
-            return this;
-        }
-
         public @NotNull Builder size(@NotNull FloatRange size) {
             this.size = Objects.requireNonNull(size, "size");
-            return this;
-        }
-
-        public @NotNull Builder color(int argb) {
-            this.startColor = Gradient.constant(argb);
             return this;
         }
 
@@ -360,11 +340,6 @@ public class SimpleParticle extends ParticleBase {
             return this;
         }
 
-        public @NotNull Builder startRotation(float minRadians, float maxRadians) {
-            this.startRotation = FloatRange.between(minRadians, maxRadians);
-            return this;
-        }
-
         public @NotNull Builder startRotation(@NotNull FloatRange startRotation) {
             this.startRotation = Objects.requireNonNull(startRotation, "startRotation");
             return this;
@@ -372,11 +347,6 @@ public class SimpleParticle extends ParticleBase {
 
         public @NotNull Builder angularVelocity(float radiansPerTick) {
             this.angularVelocity = FloatRange.constant(radiansPerTick);
-            return this;
-        }
-
-        public @NotNull Builder angularVelocity(float min, float max) {
-            this.angularVelocity = FloatRange.between(min, max);
             return this;
         }
 
@@ -435,13 +405,6 @@ public class SimpleParticle extends ParticleBase {
             return this;
         }
 
-        public @NotNull Builder stretched(float speedScale, float lengthScale) {
-            this.billboard = Billboard.VELOCITY;
-            this.stretchedSpeedScale = speedScale;
-            this.stretchedLengthScale = lengthScale;
-            return this;
-        }
-
         public @NotNull Builder emissive(boolean emissive) {
             this.emissive = emissive;
             return this;
@@ -449,6 +412,83 @@ public class SimpleParticle extends ParticleBase {
 
         public @NotNull Builder material(@Nullable Material<?> material) {
             this.material = material;
+            return this;
+        }
+
+        public @NotNull Builder spriteSheet(@Nullable SpriteSheet spriteSheet) {
+            this.spriteSheet = spriteSheet;
+            return this;
+        }
+
+        public @NotNull Builder noise(@Nullable Noise noise) {
+            this.noise = noise;
+            return this;
+        }
+
+        public @NotNull Builder collision(@Nullable Collision collision) {
+            this.collision = collision;
+            return this;
+        }
+
+        public @NotNull Builder trail(@Nullable Trail trail) {
+            this.trail = trail;
+            return this;
+        }
+
+        public @NotNull Builder sortMode(@NotNull SortMode sortMode) {
+            this.sortMode = Objects.requireNonNull(sortMode, "sortMode");
+            return this;
+        }
+
+        public @NotNull Builder simulationSpace(@NotNull Space simulationSpace) {
+            this.simulationSpace = Objects.requireNonNull(simulationSpace, "simulationSpace");
+            return this;
+        }
+
+        public @NotNull Builder renderer(@Nullable Renderer<Graphics3D, ParticleUnit> renderer) {
+            this.renderer = renderer;
+            return this;
+        }
+
+        public @NotNull Builder ticker(@Nullable Ticker<ParticleUnit> ticker) {
+            this.ticker = ticker;
+            return this;
+        }
+
+        public @NotNull Builder lifetime(float minTicks, float maxTicks) {
+            this.lifetime = FloatRange.between(minTicks, maxTicks);
+            return this;
+        }
+
+        public @NotNull Builder speed(float minSpeed, float maxSpeed) {
+            this.speed = FloatRange.between(minSpeed, maxSpeed);
+            return this;
+        }
+
+        public @NotNull Builder size(float minSize, float maxSize) {
+            this.size = FloatRange.between(minSize, maxSize);
+            return this;
+        }
+
+        public @NotNull Builder color(int argb) {
+            this.startColor = Gradient.constant(argb);
+            return this;
+        }
+
+        public @NotNull Builder startRotation(float minRadians, float maxRadians) {
+            this.startRotation = FloatRange.between(minRadians, maxRadians);
+            return this;
+        }
+
+        public @NotNull Builder angularVelocity(float min, float max) {
+            this.angularVelocity = FloatRange.between(min, max);
+            return this;
+        }
+
+        public @NotNull Builder stretched(float speedScale, float lengthScale) {
+            this.billboard = Billboard.VELOCITY;
+            this.stretchedSpeedScale = speedScale;
+            this.stretchedLengthScale = lengthScale;
             return this;
         }
 
@@ -476,48 +516,8 @@ public class SimpleParticle extends ParticleBase {
             return this;
         }
 
-        public @NotNull Builder spriteSheet(@Nullable SpriteSheet spriteSheet) {
-            this.spriteSheet = spriteSheet;
-            return this;
-        }
-
-        public @NotNull Builder noise(@Nullable Noise noise) {
-            this.noise = noise;
-            return this;
-        }
-
-        public @NotNull Builder collision(@Nullable Collision collision) {
-            this.collision = collision;
-            return this;
-        }
-
-        public @NotNull Builder trail(@Nullable Trail trail) {
-            this.trail = trail;
-            return this;
-        }
-
         public @NotNull Builder subEmitter(@NotNull SubEmitter subEmitter) {
             this.subEmitters.add(Objects.requireNonNull(subEmitter, "subEmitter"));
-            return this;
-        }
-
-        public @NotNull Builder sortMode(@NotNull SortMode sortMode) {
-            this.sortMode = Objects.requireNonNull(sortMode, "sortMode");
-            return this;
-        }
-
-        public @NotNull Builder simulationSpace(@NotNull Space simulationSpace) {
-            this.simulationSpace = Objects.requireNonNull(simulationSpace, "simulationSpace");
-            return this;
-        }
-
-        public @NotNull Builder renderer(@Nullable Renderer<Graphics3D, ParticleUnit> renderer) {
-            this.renderer = renderer;
-            return this;
-        }
-
-        public @NotNull Builder ticker(@Nullable Ticker<ParticleUnit> ticker) {
-            this.ticker = ticker;
             return this;
         }
 
@@ -526,7 +526,7 @@ public class SimpleParticle extends ParticleBase {
             return this;
         }
 
-        public @NotNull Builder tag(Feature.@NotNull Tag tag) {
+        public @NotNull Builder tag(@NotNull Feature.Tag tag) {
             this.initialTags.add(Objects.requireNonNull(tag, "tag"));
             return this;
         }

@@ -34,13 +34,12 @@ public final class MinecraftShaderHandler {
     private int frame = -1;
     private boolean worldRendering;
 
-    public void beginFrame() {
-        long now = System.nanoTime();
-        time = (now - startNanos) / 1_000_000_000.0F;
-        timeDelta = previousFrameNanos == 0L ? 0.0F : (now - previousFrameNanos) / 1_000_000_000.0F;
-        previousFrameNanos = now;
-        frame++;
-        worldRendering = true;
+    public @NotNull RenderTarget sceneTexture() {
+        TextureTarget texture = sceneTexture;
+        if (texture == null) {
+            throw new IllegalStateException("Scene texture is unavailable outside deferred world rendering");
+        }
+        return texture;
     }
 
     public float time() {
@@ -53,6 +52,15 @@ public final class MinecraftShaderHandler {
 
     public int frame() {
         return frame;
+    }
+
+    public void beginFrame() {
+        long now = System.nanoTime();
+        time = (now - startNanos) / 1_000_000_000.0F;
+        timeDelta = previousFrameNanos == 0L ? 0.0F : (now - previousFrameNanos) / 1_000_000_000.0F;
+        previousFrameNanos = now;
+        frame++;
+        worldRendering = true;
     }
 
     public boolean deferred() {
@@ -68,14 +76,6 @@ public final class MinecraftShaderHandler {
             @NotNull VertexSorting sorting
     ) {
         draws.addLast(new Draw(renderType, mesh, allocation, modelView, projection, sorting));
-    }
-
-    public @NotNull RenderTarget sceneTexture() {
-        TextureTarget texture = sceneTexture;
-        if (texture == null) {
-            throw new IllegalStateException("Scene texture is unavailable outside deferred world rendering");
-        }
-        return texture;
     }
 
     public void endFrame() {
@@ -129,6 +129,10 @@ public final class MinecraftShaderHandler {
         }
     }
 
+    public @NotNull Shader createShader(@NotNull ShaderSource source) {
+        return new MinecraftShader(source, this);
+    }
+
     private @NotNull TextureTarget prepareSceneTexture(@NotNull RenderTarget main) {
         TextureTarget texture = sceneTexture;
         if (texture == null) {
@@ -152,10 +156,6 @@ public final class MinecraftShaderHandler {
                 GlConst.GL_NEAREST
         );
         GlStateManager._glBindFramebuffer(GlConst.GL_FRAMEBUFFER, source.frameBufferId);
-    }
-
-    public @NotNull Shader createShader(@NotNull ShaderSource source) {
-        return new MinecraftShader(source, this);
     }
 
     private record Draw(

@@ -30,6 +30,7 @@ public abstract class MinecraftItemUnit extends ItemUnit implements MinecraftUni
     private static final @NotNull String MODIFIERS_KEY = MinecraftDataModifiers.LOCATION.toString();
 
     protected final @NotNull NexoMinecraft nexo;
+
     private final @NotNull ItemStack stack;
 
     public MinecraftItemUnit(@NotNull NexoMinecraft nexo, @NotNull ItemBase feature, @Nullable Role role, @NotNull ItemStack stack) {
@@ -163,6 +164,20 @@ public abstract class MinecraftItemUnit extends ItemUnit implements MinecraftUni
         return this;
     }
 
+    @Override
+    public boolean equals(Object object) {
+        if(object instanceof MinecraftItemUnit unit) {
+            return ItemStack.isSameItemSameComponents(this.stack, unit.stack);
+        }else{
+            return false;
+        }
+    }
+
+    @Override
+    public int hashCode() {
+        return ItemStack.hashItemAndComponents(this.stack);
+    }
+
     private @Nullable MinecraftDataModifiers.Store getModifierStore() {
         CustomData custom = stack.get(DataComponents.CUSTOM_DATA);
         if (custom == null) {
@@ -191,20 +206,6 @@ public abstract class MinecraftItemUnit extends ItemUnit implements MinecraftUni
             tag.put(MODIFIERS_KEY, MinecraftDataModifiers.toTag(store));
             stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
         }
-    }
-
-    @Override
-    public boolean equals(Object object) {
-        if(object instanceof MinecraftItemUnit unit) {
-            return ItemStack.isSameItemSameComponents(this.stack, unit.stack);
-        }else{
-            return false;
-        }
-    }
-
-    @Override
-    public int hashCode() {
-        return ItemStack.hashItemAndComponents(this.stack);
     }
 
     private static <D> @NotNull DataComponentType<D> find(@NotNull DataBase<D> data) {

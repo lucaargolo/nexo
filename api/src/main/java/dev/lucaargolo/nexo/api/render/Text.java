@@ -8,8 +8,6 @@ import java.util.*;
 
 public final class Text {
 
-    public static final float DEFAULT_SIZE = 9.0F;
-
     private static final @NotNull Map<String, Integer> NAMED_COLORS = Map.ofEntries(
             Map.entry("black", 0x000000),
             Map.entry("dark_blue", 0x0000AA),
@@ -29,28 +27,20 @@ public final class Text {
             Map.entry("white", 0xFFFFFF)
     );
 
+    public static final float DEFAULT_SIZE = 9.0F;
+
     private final @NotNull String source;
     private final @NotNull List<@NotNull Run> runs;
     private final @Nullable Translation translation;
-
-    private Text(@NotNull String source, @NotNull List<@NotNull Run> runs, @Nullable Translation translation) {
-        this.source = source;
-        this.runs = List.copyOf(runs);
-        this.translation = translation;
-    }
 
     public Text(@NotNull String text) {
         this(Objects.requireNonNull(text), List.of(new Run(text, Style.DEFAULT)), null);
     }
 
-    public static @NotNull Text literal(@NotNull String text) {
-        return new Text(text);
-    }
-
-    public static @NotNull Text translatable(@NotNull String key, Text @NotNull ... arguments) {
-        Objects.requireNonNull(key, "key");
-        Objects.requireNonNull(arguments, "arguments");
-        return new Text(key, List.of(), new Translation(key, List.of(arguments)));
+    private Text(@NotNull String source, @NotNull List<@NotNull Run> runs, @Nullable Translation translation) {
+        this.source = source;
+        this.runs = List.copyOf(runs);
+        this.translation = translation;
     }
 
     public @NotNull String source() {
@@ -61,12 +51,17 @@ public final class Text {
         return runs;
     }
 
-    public boolean isTranslatable() {
-        return translation != null;
-    }
-
     public @NotNull Translation translation() {
         return Objects.requireNonNull(translation, "Text is not translatable");
+    }
+
+    @Override
+    public @NotNull String toString() {
+        return source;
+    }
+
+    public boolean isTranslatable() {
+        return translation != null;
     }
 
     public @NotNull String plainText() {
@@ -90,6 +85,16 @@ public final class Text {
 
     public boolean isEmpty() {
         return plainText().isEmpty();
+    }
+
+    public static @NotNull Text literal(@NotNull String text) {
+        return new Text(text);
+    }
+
+    public static @NotNull Text translatable(@NotNull String key, Text @NotNull ... arguments) {
+        Objects.requireNonNull(key, "key");
+        Objects.requireNonNull(arguments, "arguments");
+        return new Text(key, List.of(), new Translation(key, List.of(arguments)));
     }
 
     public static @NotNull Text parse(@NotNull String bbcode) {
@@ -303,10 +308,5 @@ public final class Text {
     }
 
     private record Tag(@NotNull String name, boolean closing, @Nullable String value) {
-    }
-
-    @Override
-    public @NotNull String toString() {
-        return source;
     }
 }

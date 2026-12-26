@@ -17,6 +17,12 @@ public record Image(byte @NotNull [] data) {
 
     private static final @NotNull List<ImageLoader> LOADERS = new CopyOnWriteArrayList<>();
 
+    static {
+        registerLoader(new PngImageLoader());
+        registerLoader(new JpegImageLoader());
+        registerLoader(new WebpImageLoader());
+    }
+
     public Image(byte @NotNull [] data) {
         this.data = Objects.requireNonNull(data, "data").clone();
     }
@@ -56,6 +62,10 @@ public record Image(byte @NotNull [] data) {
         return null;
     }
 
+    public static void registerLoader(@NotNull ImageLoader loader) {
+        LOADERS.add(loader);
+    }
+
     private static @Nullable Image loadResource(@NotNull Nexo nexo, @NotNull Location path) {
         for (ImageLoader loader : LOADERS) {
             for (Location resolvedPath : loader.resolve(path)) {
@@ -84,16 +94,6 @@ public record Image(byte @NotNull [] data) {
             nexo.getLogger().error("Failed to parse image {} with {}", path, loader.getClass().getSimpleName(), e);
             return null;
         }
-    }
-
-    public static void registerLoader(@NotNull ImageLoader loader) {
-        LOADERS.add(loader);
-    }
-
-    static {
-        registerLoader(new PngImageLoader());
-        registerLoader(new JpegImageLoader());
-        registerLoader(new WebpImageLoader());
     }
 
 }

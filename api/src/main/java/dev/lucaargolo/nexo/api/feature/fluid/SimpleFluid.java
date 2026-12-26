@@ -18,11 +18,6 @@ public class SimpleFluid extends FluidBase {
     }
 
     @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
-        return List.of();
-    }
-
-    @Override
     public @NotNull Location sprite() {
         return this.sprite;
     }
@@ -30,5 +25,10 @@ public class SimpleFluid extends FluidBase {
     @Override
     public int color(@NotNull FluidUnit unit) {
         return this.color;
+    }
+
+    @Override
+    public @NotNull List<@NotNull DataBase<?>> initialData() {
+        return List.of();
     }
 }

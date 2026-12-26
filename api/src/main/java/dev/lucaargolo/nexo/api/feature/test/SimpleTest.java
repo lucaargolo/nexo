@@ -90,21 +90,21 @@ public final class SimpleTest extends TestBase {
             return this;
         }
 
-        public @NotNull Builder resolution(int width, int height) {
-            if (width <= 0 || height <= 0) {
-                throw new IllegalArgumentException("Resolution must be positive: " + width + "x" + height);
-            }
-            this.width = width;
-            this.height = height;
-            return this;
-        }
-
         public @NotNull Builder timeout(@NotNull Duration timeout) {
             Objects.requireNonNull(timeout, "timeout");
             if (timeout.isNegative() || timeout.isZero()) {
                 throw new IllegalArgumentException("Timeout must be positive: " + timeout);
             }
             this.timeout = timeout;
+            return this;
+        }
+
+        public @NotNull Builder resolution(int width, int height) {
+            if (width <= 0 || height <= 0) {
+                throw new IllegalArgumentException("Resolution must be positive: " + width + "x" + height);
+            }
+            this.width = width;
+            this.height = height;
             return this;
         }
 

@@ -39,13 +39,16 @@ public final class MinecraftShader implements Shader {
     private static final AtomicLong NEXT_ID = new AtomicLong();
     private static final Pattern BLOCK_COMMENT = Pattern.compile("/\\*.*?\\*/", Pattern.DOTALL);
     private static final Pattern LINE_COMMENT = Pattern.compile("//.*?$", Pattern.MULTILINE);
+
     private static final Pattern VERSION = Pattern.compile(
             "(?s)^(?:\\s|//[^\\r\\n]*(?:\\R|$)|/\\*.*?\\*/)*#version\\b"
     );
+
     private static final Pattern UNIFORM = Pattern.compile(
             "(?m)(?:layout\\s*\\([^)]*\\)\\s*)?uniform\\s+(?:(?:lowp|mediump|highp)\\s+)?" +
                     "([A-Za-z_]\\w*)\\s+([A-Za-z_]\\w*)\\s*(\\[[^]]*])?\\s*;"
     );
+
     private static final Map<String, String> ATTRIBUTE_NAMES = Map.of(
             ShaderBuiltins.POSITION, "Position",
             ShaderBuiltins.COLOR, "Color",
@@ -78,82 +81,6 @@ public final class MinecraftShader implements Shader {
 
     public boolean closed() {
         return closed;
-    }
-
-    public @NotNull Map<String, UniformValue> uniforms() {
-        requireOpen();
-        return Map.copyOf(values);
-    }
-
-    public @NotNull ShaderInstance instance(@NotNull VertexFormat format) {
-        requireOpen();
-        return variants.computeIfAbsent(format, this::compile);
-    }
-
-    public void apply(@NotNull ShaderInstance instance, @NotNull Map<String, UniformValue> uniforms) {
-        uniforms.forEach((uniformName, value) -> value.apply(instance, uniformName));
-        set(instance, ShaderBuiltins.MODEL_VIEW, RenderSystem.getModelViewMatrix());
-        set(instance, ShaderBuiltins.PROJECTION, RenderSystem.getProjectionMatrix());
-
-        Uniform resolution = instance.getUniform(ShaderBuiltins.RESOLUTION);
-        if (resolution != null) {
-            var target = Minecraft.getInstance().getMainRenderTarget();
-            resolution.set((float) target.viewWidth, (float) target.viewHeight, 1.0F);
-        }
-        set(instance, ShaderBuiltins.TIME, handler.time());
-        set(instance, ShaderBuiltins.TIME_DELTA, handler.timeDelta());
-        set(instance, ShaderBuiltins.FRAME, handler.frame());
-    }
-
-    private @NotNull ShaderInstance compile(@NotNull VertexFormat format) {
-        String variant = name + "_" + Integer.toUnsignedString(format.hashCode(), 36);
-        String vertex = variant + "_vertex";
-        String fragment = variant + "_fragment";
-        Map<ResourceLocation, byte[]> resources = Map.of(
-                shaderResource(variant, ".json"), metadata(vertex, fragment),
-                shaderResource(vertex, ".vsh"), vertexSource,
-                shaderResource(fragment, ".fsh"), fragmentSource
-        );
-        ResourceProvider fallback = Minecraft.getInstance().getResourceManager();
-        ResourceProvider provider = location -> {
-            byte[] data = resources.get(location);
-            if (data == null) {
-                return fallback.getResource(location);
-            }
-            Resource coreShader = fallback.getResource(ResourceLocation.withDefaultNamespace("shaders/core/position.json"))
-                    .orElseThrow(() -> new IllegalStateException("Minecraft core shaders are unavailable"));
-            return Optional.of(new Resource(coreShader.source(), () -> new ByteArrayInputStream(data)));
-        };
-        try {
-            return new ShaderInstance(provider, variant, format);
-        } catch (IOException | RuntimeException exception) {
-            throw new NexoException("Failed to compile shader " + name, exception);
-        }
-    }
-
-    private byte @NotNull [] metadata(@NotNull String vertex, @NotNull String fragment) {
-        JsonObject root = new JsonObject();
-        root.addProperty("vertex", vertex);
-        root.addProperty("fragment", fragment);
-        JsonArray samplers = new JsonArray();
-        JsonArray uniforms = new JsonArray();
-        uniformTypes.forEach((uniformName, type) -> {
-            JsonObject entry = new JsonObject();
-            entry.addProperty("name", uniformName);
-            if (type.equals("sampler2D")) {
-                samplers.add(entry);
-                return;
-            }
-            entry.addProperty("type", minecraftType(type));
-            entry.addProperty("count", componentCount(type));
-            JsonArray defaults = new JsonArray();
-            defaults.add(0.0F);
-            entry.add("values", defaults);
-            uniforms.add(entry);
-        });
-        root.add("samplers", samplers);
-        root.add("uniforms", uniforms);
-        return root.toString().getBytes(StandardCharsets.UTF_8);
     }
 
     @Override
@@ -252,6 +179,93 @@ public final class MinecraftShader implements Shader {
         });
     }
 
+    @Override
+    public void close() {
+        if (closed) {
+            return;
+        }
+        closed = true;
+        variants.values().forEach(ShaderInstance::close);
+        variants.clear();
+        values.clear();
+    }
+
+    public @NotNull Map<String, UniformValue> uniforms() {
+        requireOpen();
+        return Map.copyOf(values);
+    }
+
+    public @NotNull ShaderInstance instance(@NotNull VertexFormat format) {
+        requireOpen();
+        return variants.computeIfAbsent(format, this::compile);
+    }
+
+    public void apply(@NotNull ShaderInstance instance, @NotNull Map<String, UniformValue> uniforms) {
+        uniforms.forEach((uniformName, value) -> value.apply(instance, uniformName));
+        set(instance, ShaderBuiltins.MODEL_VIEW, RenderSystem.getModelViewMatrix());
+        set(instance, ShaderBuiltins.PROJECTION, RenderSystem.getProjectionMatrix());
+
+        Uniform resolution = instance.getUniform(ShaderBuiltins.RESOLUTION);
+        if (resolution != null) {
+            var target = Minecraft.getInstance().getMainRenderTarget();
+            resolution.set((float) target.viewWidth, (float) target.viewHeight, 1.0F);
+        }
+        set(instance, ShaderBuiltins.TIME, handler.time());
+        set(instance, ShaderBuiltins.TIME_DELTA, handler.timeDelta());
+        set(instance, ShaderBuiltins.FRAME, handler.frame());
+    }
+
+    private @NotNull ShaderInstance compile(@NotNull VertexFormat format) {
+        String variant = name + "_" + Integer.toUnsignedString(format.hashCode(), 36);
+        String vertex = variant + "_vertex";
+        String fragment = variant + "_fragment";
+        Map<ResourceLocation, byte[]> resources = Map.of(
+                shaderResource(variant, ".json"), metadata(vertex, fragment),
+                shaderResource(vertex, ".vsh"), vertexSource,
+                shaderResource(fragment, ".fsh"), fragmentSource
+        );
+        ResourceProvider fallback = Minecraft.getInstance().getResourceManager();
+        ResourceProvider provider = location -> {
+            byte[] data = resources.get(location);
+            if (data == null) {
+                return fallback.getResource(location);
+            }
+            Resource coreShader = fallback.getResource(ResourceLocation.withDefaultNamespace("shaders/core/position.json"))
+                    .orElseThrow(() -> new IllegalStateException("Minecraft core shaders are unavailable"));
+            return Optional.of(new Resource(coreShader.source(), () -> new ByteArrayInputStream(data)));
+        };
+        try {
+            return new ShaderInstance(provider, variant, format);
+        } catch (IOException | RuntimeException exception) {
+            throw new NexoException("Failed to compile shader " + name, exception);
+        }
+    }
+
+    private byte @NotNull [] metadata(@NotNull String vertex, @NotNull String fragment) {
+        JsonObject root = new JsonObject();
+        root.addProperty("vertex", vertex);
+        root.addProperty("fragment", fragment);
+        JsonArray samplers = new JsonArray();
+        JsonArray uniforms = new JsonArray();
+        uniformTypes.forEach((uniformName, type) -> {
+            JsonObject entry = new JsonObject();
+            entry.addProperty("name", uniformName);
+            if (type.equals("sampler2D")) {
+                samplers.add(entry);
+                return;
+            }
+            entry.addProperty("type", minecraftType(type));
+            entry.addProperty("count", componentCount(type));
+            JsonArray defaults = new JsonArray();
+            defaults.add(0.0F);
+            entry.add("values", defaults);
+            uniforms.add(entry);
+        });
+        root.add("samplers", samplers);
+        root.add("uniforms", uniforms);
+        return root.toString().getBytes(StandardCharsets.UTF_8);
+    }
+
     private void integers(@NotNull String name, @NotNull String type, int @NotNull ... data) {
         put(name, type, (shader, uniformName) -> {
             Uniform uniform = shader.getUniform(uniformName);
@@ -309,17 +323,6 @@ public final class MinecraftShader implements Shader {
         if (closed) {
             throw new IllegalStateException("Shader is closed");
         }
-    }
-
-    @Override
-    public void close() {
-        if (closed) {
-            return;
-        }
-        closed = true;
-        variants.values().forEach(ShaderInstance::close);
-        variants.clear();
-        values.clear();
     }
 
     private static @NotNull Map<String, String> discoverUniforms(@NotNull ShaderSource source) {

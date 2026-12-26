@@ -17,9 +17,6 @@ public interface MinecraftGraphics2D extends Graphics2D {
 
     int NO_LIGHT_OVERRIDE = Integer.MIN_VALUE;
 
-    State state();
-    PrimitiveType primitive();
-
     @Override
     default void translate(float x, float y) {
         requireOutsidePrimitive("change the matrix");
@@ -49,12 +46,6 @@ public interface MinecraftGraphics2D extends Graphics2D {
         return matrixGet();
     }
 
-    void matrixTranslate(float x, float y, float z);
-    void matrixRotate(float angle, float axisX, float axisY, float axisZ);
-    void matrixScale(float x, float y, float z);
-    void matrixMul(@NotNull Matrix4f matrix);
-    @NotNull Matrix4f matrixGet();
-
     @Override
     default void color(float r, float g, float b, float a) {
         requireOutsidePrimitive("change render state");
@@ -81,7 +72,6 @@ public interface MinecraftGraphics2D extends Graphics2D {
     default @Nullable Material<?> material() {
         return state().material;
     }
-
 
     @Override
     default void lineWidth(float width) {
@@ -114,6 +104,35 @@ public interface MinecraftGraphics2D extends Graphics2D {
     @Override
     default void disableScissor() {
     }
+
+    @Override
+    default void drawCircle(float x, float y, float radius) {
+        drawEllipse(x, y, radius * 2.0F, radius * 2.0F);
+    }
+
+    @Override
+    default void fillCircle(float x, float y, float radius) {
+        fillEllipse(x, y, radius * 2.0F, radius * 2.0F);
+    }
+
+    @Override
+    default void drawLine(float x1, float y1, float x2, float y2) {
+        strokePolyline(new float[][]{{x1, y1}, {x2, y2}}, false);
+    }
+
+    State state();
+
+    PrimitiveType primitive();
+
+    void matrixTranslate(float x, float y, float z);
+
+    void matrixRotate(float angle, float axisX, float axisY, float axisZ);
+
+    void matrixScale(float x, float y, float z);
+
+    void matrixMul(@NotNull Matrix4f matrix);
+
+    @NotNull Matrix4f matrixGet();
 
     default void strokePolyline(float @NotNull [] @NotNull [] points, boolean closed) {
         int count = points.length;
@@ -200,21 +219,6 @@ public interface MinecraftGraphics2D extends Graphics2D {
         float u = maxX > minX ? (x - minX) / (maxX - minX) : 0.0F;
         float v = maxY > minY ? (y - minY) / (maxY - minY) : 0.0F;
         vertex(x, y, 0.0F, u, v);
-    }
-
-    @Override
-    default void drawCircle(float x, float y, float radius) {
-        drawEllipse(x, y, radius * 2.0F, radius * 2.0F);
-    }
-
-    @Override
-    default void fillCircle(float x, float y, float radius) {
-        fillEllipse(x, y, radius * 2.0F, radius * 2.0F);
-    }
-
-    @Override
-    default void drawLine(float x1, float y1, float x2, float y2) {
-        strokePolyline(new float[][]{{x1, y1}, {x2, y2}}, false);
     }
 
     void begin(@NotNull PrimitiveType type, @NotNull VertexLayout format);

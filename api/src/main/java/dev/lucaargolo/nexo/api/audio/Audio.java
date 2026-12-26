@@ -20,6 +20,12 @@ public final class Audio {
 
     private static final @NotNull List<AudioLoader> LOADERS = new CopyOnWriteArrayList<>();
 
+    static {
+        registerLoader(new OggAudioLoader());
+        registerLoader(new WavAudioLoader());
+        registerLoader(new Mp3AudioLoader());
+    }
+
     private final @NotNull Format format;
     private final byte @NotNull [] pcm;
     private final byte @NotNull [] sourceData;
@@ -95,6 +101,10 @@ public final class Audio {
         return null;
     }
 
+    public static void registerLoader(@NotNull AudioLoader loader) {
+        LOADERS.add(Objects.requireNonNull(loader, "loader"));
+    }
+
     private static @Nullable Audio loadResource(@NotNull Nexo nexo, @NotNull Location path) {
         for (AudioLoader loader : LOADERS) {
             for (Location resolvedPath : loader.resolve(path)) {
@@ -123,16 +133,6 @@ public final class Audio {
             nexo.getLogger().debug("Failed to parse audio {} with {}: {}", path, loader.getClass().getSimpleName(), e.getMessage());
             return null;
         }
-    }
-
-    public static void registerLoader(@NotNull AudioLoader loader) {
-        LOADERS.add(Objects.requireNonNull(loader, "loader"));
-    }
-
-    static {
-        registerLoader(new OggAudioLoader());
-        registerLoader(new WavAudioLoader());
-        registerLoader(new Mp3AudioLoader());
     }
 
     public record Format(int sampleRate, int channels, int bitsPerSample) {

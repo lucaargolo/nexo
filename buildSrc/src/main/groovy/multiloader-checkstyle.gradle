@@ -1,3 +1,5 @@
+import dev.lucaargolo.nexo.checkstyle.ClassMemberOrderCheck
+
 plugins {
     id 'checkstyle'
 }
@@ -9,6 +11,11 @@ checkstyle {
     config = resources.text.fromString(
             getClass().classLoader.getResourceAsStream('checkstyle.xml').getText('UTF-8')
     )
+}
+
+dependencies {
+    checkstyle "com.puppycrawl.tools:checkstyle:${checkstyle.toolVersion}"
+    checkstyle files(ClassMemberOrderCheck.protectionDomain.codeSource.location)
 }
 
 tasks.named('compileJava') {

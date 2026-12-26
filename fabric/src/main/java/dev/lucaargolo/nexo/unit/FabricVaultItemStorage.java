@@ -24,7 +24,6 @@ public final class FabricVaultItemStorage extends SnapshotParticipant<FabricVaul
     private final @NotNull NexoMinecraft nexo;
     private final @NotNull Vault.Slotted<ItemUnit> vault;
     private final @NotNull List<SingleSlotStorage<ItemVariant>> slots;
-
     private boolean changed;
     private long version;
 
@@ -36,6 +35,11 @@ public final class FabricVaultItemStorage extends SnapshotParticipant<FabricVaul
             slots.add(new Slot(slot));
         }
         this.slots = List.copyOf(slots);
+    }
+
+    @Override
+    public long getVersion() {
+        return this.version;
     }
 
     @Override
@@ -83,11 +87,6 @@ public final class FabricVaultItemStorage extends SnapshotParticipant<FabricVaul
     }
 
     @Override
-    public long getVersion() {
-        return this.version;
-    }
-
-    @Override
     public int getSlotCount() {
         return this.slots.size();
     }
@@ -95,6 +94,26 @@ public final class FabricVaultItemStorage extends SnapshotParticipant<FabricVaul
     @Override
     public @NotNull SingleSlotStorage<ItemVariant> getSlot(int slot) {
         return this.slots.get(Objects.checkIndex(slot, this.slots.size()));
+    }
+
+    @Override
+    protected @NotNull State createSnapshot() {
+        return new State(this.vault, this.changed);
+    }
+
+    @Override
+    protected void readSnapshot(@NotNull State state) {
+        state.restore(this.vault);
+        this.changed = state.changed();
+    }
+
+    @Override
+    protected void onFinalCommit() {
+        if (this.changed) {
+            this.changed = false;
+            this.version++;
+            this.vault.changed();
+        }
     }
 
     private long insert(@NotNull ItemUnit value, long maxAmount, @NotNull TransactionContext transaction) {
@@ -201,26 +220,6 @@ public final class FabricVaultItemStorage extends SnapshotParticipant<FabricVaul
             throw new IllegalArgumentException(this.getClass().getSimpleName() + " only accepts MinecraftItemUnit instances");
         }
         return minecraftUnit.get().getCount();
-    }
-
-    @Override
-    protected @NotNull State createSnapshot() {
-        return new State(this.vault, this.changed);
-    }
-
-    @Override
-    protected void readSnapshot(@NotNull State state) {
-        state.restore(this.vault);
-        this.changed = state.changed();
-    }
-
-    @Override
-    protected void onFinalCommit() {
-        if (this.changed) {
-            this.changed = false;
-            this.version++;
-            this.vault.changed();
-        }
     }
 
     private static int checkedAmount(@NotNull String operation, int amount, int maximum) {

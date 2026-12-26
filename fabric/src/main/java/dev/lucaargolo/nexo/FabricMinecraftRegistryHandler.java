@@ -81,7 +81,6 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
 
     private final Map<DataBase<?>, AttachmentType<?>> dataAttachmentMap = new LinkedHashMap<>();
     private final Map<AttachmentType<?>, DataBase<?>> attachmentDataMap = new IdentityHashMap<>();
-
     private final ThreadLocal<Set<Object>> activeVaultFeatures = ThreadLocal.withInitial(() -> Collections.newSetFromMap(new IdentityHashMap<>()));
 
     public FabricMinecraftRegistryHandler(FabricNexoMinecraft nexo) {
@@ -116,7 +115,7 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     @Override
-    public void registerBiomeDecoration(@NotNull DecorationBase decoration, @NotNull ResourceKey<PlacedFeature> feature, GenerationStep.@NotNull Decoration step) {
+    public void registerBiomeDecoration(@NotNull DecorationBase decoration, @NotNull ResourceKey<PlacedFeature> feature, @NotNull GenerationStep.Decoration step) {
         var tags = decoration.biomeTags().stream().map(tag -> TagKey.create(Registries.BIOME, NexoMinecraft.rl(tag.location()))).toList();
         BiomeModifications.addFeature(context -> (decoration.biomes().isEmpty() && tags.isEmpty())
                 || decoration.biomes().contains(NexoMinecraft.id(context.getBiomeKey().location()))
@@ -131,27 +130,6 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
     @Override
     public <T> @NotNull Holder<T> registerBuiltinFeature(@NotNull Registry<T> registry, @NotNull ResourceLocation id, @NotNull Supplier<T> feature) {
         return Registry.registerForHolder(registry, id, feature.get());
-    }
-
-    @Override
-    protected <T> @NotNull Registry<T> createRegistry(@NotNull ResourceKey<Registry<T>> registryKey) {
-        return FabricRegistryBuilder.createSimple(registryKey).buildAndRegister();
-    }
-
-    @Override
-    protected <M> void addBuiltinRegistryListener(@NotNull MinecraftFeature.Type<?, M> type) {
-        RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY).registry(type.registry()).ifPresent(registry -> {
-            RegistryEntryAddedCallback.allEntries(registry, holder -> {
-                emitFeatureRegistered(type.index(this.nexo(), holder));
-            });
-        });
-    }
-
-    @Override
-    protected void addAttributeRegistryListener() {
-        RegistryEntryAddedCallback.allEntries(BuiltInRegistries.ATTRIBUTE, holder -> {
-            emitFeatureRegistered(MinecraftAttributeData.index(this.nexo(), holder));
-        });
     }
 
     @Override
@@ -173,16 +151,6 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
         attachmentDataMap.put(type, data);
     }
 
-    public <D> @NotNull AttachmentType<D> getDataAttachment(@NotNull DataBase<D> data) {
-        Class<AttachmentType<D>> clazz = Nexo.type(AttachmentType.class);
-        AttachmentType<?> attachment = Objects.requireNonNull(dataAttachmentMap.get(data), "No Fabric attachment registered for data '" + data.location() + "'");
-        return clazz.cast(attachment);
-    }
-
-    public @Nullable DataBase<?> getAttachmentData(@NotNull AttachmentType<?> type) {
-        return attachmentDataMap.get(type);
-    }
-
     @Override
     public void registerFluidType(@NotNull MinecraftFluid.Entry entry) {
 
@@ -201,49 +169,6 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
     @Override
     public <D> MinecraftScreen.ExtendedMenuType<D> craftMenuType(@NotNull ScreenBase<D> screen, @NotNull MinecraftScreen.MenuCrafter<D> menuCrafter) {
         return new ExtendedMenuTypeImpl<>(screen, menuCrafter);
-    }
-
-    private final class ExtendedMenuTypeImpl<D> extends ExtendedScreenHandlerType<AbstractContainerMenu, Pair<D, byte[]>> implements MinecraftScreen.ExtendedMenuType<D> {
-
-        private final MinecraftScreen.MenuCrafter<D> menuCrafter;
-
-        public ExtendedMenuTypeImpl(@NotNull ScreenBase<D> screen, MinecraftScreen.MenuCrafter<D> menuCrafter) {
-            super((id, inventory, pair) -> {
-                Level level = inventory.player.level();
-                RegistryFriendlyByteBuf ownerBuffer = new RegistryFriendlyByteBuf(Unpooled.wrappedBuffer(pair.getSecond()), level.registryAccess());
-                Unit<?> owner;
-                try {
-                    owner = MinecraftScreenUnit.decodeOwner(nexo(), ownerBuffer, level);
-                } finally {
-                    ownerBuffer.release();
-                }
-                return menuCrafter.craft(new MinecraftScreen.MenuParameters<>(MinecraftScreen.menuHolder(screen).value(), id, inventory, pair.getFirst(), owner));
-            }, new StreamCodec<>() {
-                @Override
-                public void encode(RegistryFriendlyByteBuf buf, Pair<D, byte[]> pair) {
-                    NexoMinecraft.packetCodec(screen.data()).encode(buf, pair.getFirst());
-                    buf.writeByteArray(pair.getSecond());
-                }
-
-                @Override
-                public @NotNull Pair<D, byte[]> decode(RegistryFriendlyByteBuf buf) {
-                    D data = NexoMinecraft.packetCodec(screen.data()).decode(buf);
-                    return Pair.of(data, buf.readByteArray());
-                }
-            });
-            this.menuCrafter = menuCrafter;
-        }
-
-        @Override
-        public @NotNull MenuType<?> type() {
-            return this;
-        }
-
-        @Override
-        public @NotNull MinecraftScreen.ExtendedMenu<D> craft(int id, @NotNull Inventory inventory, @NotNull D data, @Nullable Unit<?> owner) {
-            return this.menuCrafter.craft(new MinecraftScreen.MenuParameters<>(this, id, inventory, data, owner));
-        }
-
     }
 
     @Override
@@ -291,6 +216,42 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
         }
     }
 
+    @Override
+    protected <T> @NotNull Registry<T> createRegistry(@NotNull ResourceKey<Registry<T>> registryKey) {
+        return FabricRegistryBuilder.createSimple(registryKey).buildAndRegister();
+    }
+
+    @Override
+    protected <M> void addBuiltinRegistryListener(@NotNull MinecraftFeature.Type<?, M> type) {
+        RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY).registry(type.registry()).ifPresent(registry -> {
+            RegistryEntryAddedCallback.allEntries(registry, holder -> {
+                emitFeatureRegistered(type.index(this.nexo(), holder));
+            });
+        });
+    }
+
+    @Override
+    protected void addAttributeRegistryListener() {
+        RegistryEntryAddedCallback.allEntries(BuiltInRegistries.ATTRIBUTE, holder -> {
+            emitFeatureRegistered(MinecraftAttributeData.index(this.nexo(), holder));
+        });
+    }
+
+    @Override
+    protected RegistryAccess localAccess() {
+        return null;
+    }
+
+    public <D> @NotNull AttachmentType<D> getDataAttachment(@NotNull DataBase<D> data) {
+        Class<AttachmentType<D>> clazz = Nexo.type(AttachmentType.class);
+        AttachmentType<?> attachment = Objects.requireNonNull(dataAttachmentMap.get(data), "No Fabric attachment registered for data '" + data.location() + "'");
+        return clazz.cast(attachment);
+    }
+
+    public @Nullable DataBase<?> getAttachmentData(@NotNull AttachmentType<?> type) {
+        return attachmentDataMap.get(type);
+    }
+
     private @Nullable Storage<ItemVariant> createVaultStorage(@NotNull List<Vault.Slotted<ItemUnit>> vaults) {
         List<SlottedStorage<ItemVariant>> storages = new ArrayList<>(vaults.size());
         for (Vault.Slotted<ItemUnit> vault : vaults) {
@@ -330,9 +291,47 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
         }
     }
 
-    @Override
-    protected RegistryAccess localAccess() {
-        return null;
+    private final class ExtendedMenuTypeImpl<D> extends ExtendedScreenHandlerType<AbstractContainerMenu, Pair<D, byte[]>> implements MinecraftScreen.ExtendedMenuType<D> {
+
+        private final MinecraftScreen.MenuCrafter<D> menuCrafter;
+
+        private ExtendedMenuTypeImpl(@NotNull ScreenBase<D> screen, MinecraftScreen.MenuCrafter<D> menuCrafter) {
+            super((id, inventory, pair) -> {
+                Level level = inventory.player.level();
+                RegistryFriendlyByteBuf ownerBuffer = new RegistryFriendlyByteBuf(Unpooled.wrappedBuffer(pair.getSecond()), level.registryAccess());
+                Unit<?> owner;
+                try {
+                    owner = MinecraftScreenUnit.decodeOwner(nexo(), ownerBuffer, level);
+                } finally {
+                    ownerBuffer.release();
+                }
+                return menuCrafter.craft(new MinecraftScreen.MenuParameters<>(MinecraftScreen.menuHolder(screen).value(), id, inventory, pair.getFirst(), owner));
+            }, new StreamCodec<>() {
+                @Override
+                public void encode(RegistryFriendlyByteBuf buf, Pair<D, byte[]> pair) {
+                    NexoMinecraft.packetCodec(screen.data()).encode(buf, pair.getFirst());
+                    buf.writeByteArray(pair.getSecond());
+                }
+
+                @Override
+                public @NotNull Pair<D, byte[]> decode(RegistryFriendlyByteBuf buf) {
+                    D data = NexoMinecraft.packetCodec(screen.data()).decode(buf);
+                    return Pair.of(data, buf.readByteArray());
+                }
+            });
+            this.menuCrafter = menuCrafter;
+        }
+
+        @Override
+        public @NotNull MenuType<?> type() {
+            return this;
+        }
+
+        @Override
+        public @NotNull MinecraftScreen.ExtendedMenu<D> craft(int id, @NotNull Inventory inventory, @NotNull D data, @Nullable Unit<?> owner) {
+            return this.menuCrafter.craft(new MinecraftScreen.MenuParameters<>(this, id, inventory, data, owner));
+        }
+
     }
 
 }

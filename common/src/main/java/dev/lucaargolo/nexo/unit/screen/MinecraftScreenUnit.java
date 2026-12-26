@@ -31,13 +31,13 @@ public class MinecraftScreenUnit<D> extends ScreenUnit<D> implements MinecraftUn
     }
 
     @Override
-    public @Nullable MinecraftScreen.ScreenCrafter<D> get() {
-        return null;
+    public @NotNull Vector2f mouse() {
+        return mouse;
     }
 
     @Override
-    public @NotNull Vector2f mouse() {
-        return mouse;
+    public @Nullable MinecraftScreen.ScreenCrafter<D> get() {
+        return null;
     }
 
     @Override

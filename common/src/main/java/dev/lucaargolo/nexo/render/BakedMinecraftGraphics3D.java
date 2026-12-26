@@ -33,21 +33,16 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
 
     private final @NotNull Function<Material, TextureAtlasSprite> textureGetter;
     private final @Nullable Vector3f light;
-
     private final Deque<Matrix4f> matrices = new ArrayDeque<>();
-
     private final ArrayDeque<State> states = new ArrayDeque<>();
     private State state = new State();
     private final List<Vertex> vertices = new ArrayList<>();
     private final List<Quad> quads = new ArrayList<>();
-
     private final Map<LayerMode, List<BakedQuad>> quadsByLayer = new HashMap<>();
     private final Map<LayerMode, Map<Direction, List<BakedQuad>>> quadsByLayerAndDirection = new HashMap<>();
     private final Map<Direction, List<BakedQuad>> quadsByDirection = new HashMap<>();
-
     private @Nullable PrimitiveType primitive;
     private @Nullable VertexLayout format;
-
     private Matrix4f matrix = new Matrix4f();
     private @Nullable TextureAtlasSprite particle;
 
@@ -62,49 +57,18 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
         }
     }
 
-    public static <U> @NotNull BakedMinecraftGraphics3D bake(@NotNull StaticRenderer<Graphics3D, U> renderer, @NotNull U unit, @NotNull Function<Material, TextureAtlasSprite> textureGetter, @NotNull Matrix4f modelTransform) {
-        return bake(renderer, unit, textureGetter, modelTransform, null);
-    }
-
-    public static <U> @NotNull BakedMinecraftGraphics3D bake(@NotNull StaticRenderer<Graphics3D, U> renderer, @NotNull U unit, @NotNull Function<Material, TextureAtlasSprite> textureGetter, @NotNull Matrix4f modelTransform, @Nullable Vector3f light) {
-        BakedMinecraftGraphics3D graphics = new BakedMinecraftGraphics3D(textureGetter, light);
-        graphics.matrix.translate(0.5F, 0.5F, 0.5F)
-                .mul(modelTransform)
-                .translate(-0.5F, -0.5F, -0.5F);
-        renderer.render(unit, graphics);
-        if (graphics.primitive != null) {
-            throw new IllegalStateException("Renderer ended with an open " + graphics.primitive + " primitive");
-        }
-        if (!graphics.matrices.isEmpty()) {
-            throw new IllegalStateException("Renderer ended with " + graphics.matrices.size() + " unclosed matrix states");
-        }
-        if (!graphics.states.isEmpty()) {
-            throw new IllegalStateException("Renderer ended with " + graphics.states.size() + " unclosed render states");
-        }
-        for (Quad quad : graphics.quads) {
-            LayerMode layer = quad.layerMode;
-            Direction direction = quad.direction;
-            graphics.quadsByLayer.computeIfAbsent(layer, ignored -> new ArrayList<>()).add(quad.quad());
-            graphics.quadsByDirection.computeIfAbsent(direction, ignored -> new ArrayList<>()).add(quad.quad());
-            graphics.quadsByLayerAndDirection.computeIfAbsent(layer, ignored -> new HashMap<>()).computeIfAbsent(direction, ignored -> new ArrayList<>()).add(quad.quad());
-        }
-        return graphics;
-    }
-
-    public @NotNull List<BakedQuad> allQuads(@NotNull LayerMode layerMode) {
-        return quadsByLayer.getOrDefault(layerMode, List.of());
-    }
-
-    public @NotNull List<BakedQuad> quads(@NotNull LayerMode layerMode, @Nullable Direction direction) {
-        Map<Direction, List<BakedQuad>> byDirection = quadsByLayerAndDirection.get(layerMode);
-        if (byDirection == null) {
-            return List.of();
-        }
-        return byDirection.getOrDefault(direction, List.of());
-    }
-
     public @NotNull List<BakedQuad> quads(@Nullable Direction direction) {
         return quadsByDirection.getOrDefault(direction, List.of());
+    }
+
+    @Override
+    public State state() {
+        return state;
+    }
+
+    @Override
+    public PrimitiveType primitive() {
+        return primitive;
     }
 
     @Override
@@ -372,16 +336,6 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
     }
 
     @Override
-    public State state() {
-        return state;
-    }
-
-    @Override
-    public PrimitiveType primitive() {
-        return primitive;
-    }
-
-    @Override
     public void matrixTranslate(float x, float y, float z) {
         matrix.translate(x, y, z);
     }
@@ -430,6 +384,18 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
         throw unsupported("lines");
     }
 
+    public @NotNull List<BakedQuad> allQuads(@NotNull LayerMode layerMode) {
+        return quadsByLayer.getOrDefault(layerMode, List.of());
+    }
+
+    public @NotNull List<BakedQuad> quads(@NotNull LayerMode layerMode, @Nullable Direction direction) {
+        Map<Direction, List<BakedQuad>> byDirection = quadsByLayerAndDirection.get(layerMode);
+        if (byDirection == null) {
+            return List.of();
+        }
+        return byDirection.getOrDefault(direction, List.of());
+    }
+
     private void requireVertexMultiple(@NotNull PrimitiveType type, int multiple) {
         if (vertices.isEmpty() || vertices.size() % multiple != 0) {
             throw new IllegalStateException(type + " needs a non-empty multiple of " + multiple + " vertices");
@@ -460,6 +426,35 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
         }
         BakedQuad quad = new BakedQuad(packed, -1, direction, sprite, light == null);
         quads.add(new Quad(quad, layerMode, isFaceCullable(face, direction) ? direction : null));
+    }
+
+    public static <U> @NotNull BakedMinecraftGraphics3D bake(@NotNull StaticRenderer<Graphics3D, U> renderer, @NotNull U unit, @NotNull Function<Material, TextureAtlasSprite> textureGetter, @NotNull Matrix4f modelTransform) {
+        return bake(renderer, unit, textureGetter, modelTransform, null);
+    }
+
+    public static <U> @NotNull BakedMinecraftGraphics3D bake(@NotNull StaticRenderer<Graphics3D, U> renderer, @NotNull U unit, @NotNull Function<Material, TextureAtlasSprite> textureGetter, @NotNull Matrix4f modelTransform, @Nullable Vector3f light) {
+        BakedMinecraftGraphics3D graphics = new BakedMinecraftGraphics3D(textureGetter, light);
+        graphics.matrix.translate(0.5F, 0.5F, 0.5F)
+                .mul(modelTransform)
+                .translate(-0.5F, -0.5F, -0.5F);
+        renderer.render(unit, graphics);
+        if (graphics.primitive != null) {
+            throw new IllegalStateException("Renderer ended with an open " + graphics.primitive + " primitive");
+        }
+        if (!graphics.matrices.isEmpty()) {
+            throw new IllegalStateException("Renderer ended with " + graphics.matrices.size() + " unclosed matrix states");
+        }
+        if (!graphics.states.isEmpty()) {
+            throw new IllegalStateException("Renderer ended with " + graphics.states.size() + " unclosed render states");
+        }
+        for (Quad quad : graphics.quads) {
+            LayerMode layer = quad.layerMode;
+            Direction direction = quad.direction;
+            graphics.quadsByLayer.computeIfAbsent(layer, ignored -> new ArrayList<>()).add(quad.quad());
+            graphics.quadsByDirection.computeIfAbsent(direction, ignored -> new ArrayList<>()).add(quad.quad());
+            graphics.quadsByLayerAndDirection.computeIfAbsent(layer, ignored -> new HashMap<>()).computeIfAbsent(direction, ignored -> new ArrayList<>()).add(quad.quad());
+        }
+        return graphics;
     }
 
     private static boolean isFaceCullable(@NotNull Vertex @NotNull [] face, @NotNull Direction direction) {

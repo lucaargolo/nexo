@@ -21,10 +21,20 @@ public final class TagLoadEvent implements Event<Feature.Type<?, ?>> {
         return this.featureType;
     }
 
+    @Override
+    public @NotNull Feature.Type<?, ?> value() {
+        return this.featureType;
+    }
+
+    @Override
+    public boolean cancelable() {
+        return false;
+    }
+
     @SuppressWarnings("unchecked")
     public <T extends Feature<T, U>, U extends Unit<T>> void tag(
             @NotNull Feature.Type<T, U> type,
-            Feature.@NotNull Tag tag,
+            @NotNull Feature.Tag tag,
             @NotNull Consumer<Feature.Tag.@NotNull Builder<T>> builder
     ) {
         Objects.requireNonNull(type, "type");
@@ -36,7 +46,7 @@ public final class TagLoadEvent implements Event<Feature.Type<?, ?>> {
         this.mutator.tag(tag, (Consumer<Feature.Tag.Builder<?>>) (Consumer<?>) builder);
     }
 
-    public <T extends Feature<T, U>, U extends Unit<T>> void tag(@NotNull T feature, Feature.@NotNull Tag... tags) {
+    public <T extends Feature<T, U>, U extends Unit<T>> void tag(@NotNull T feature, @NotNull Feature.Tag... tags) {
         Objects.requireNonNull(feature, "feature");
         Objects.requireNonNull(tags, "tags");
         for (Feature.Tag tag : tags) {
@@ -46,8 +56,8 @@ public final class TagLoadEvent implements Event<Feature.Type<?, ?>> {
 
     public <T extends Feature<T, U>, U extends Unit<T>> void tag(
             @NotNull Feature.Type<T, U> type,
-            Feature.@NotNull Tag parent,
-            Feature.@NotNull Tag... children
+            @NotNull Feature.Tag parent,
+            @NotNull Feature.Tag... children
     ) {
         Objects.requireNonNull(type, "type");
         Objects.requireNonNull(parent, "parent");
@@ -59,20 +69,10 @@ public final class TagLoadEvent implements Event<Feature.Type<?, ?>> {
         });
     }
 
-    @Override
-    public @NotNull Feature.Type<?, ?> value() {
-        return this.featureType;
-    }
-
-    @Override
-    public boolean cancelable() {
-        return false;
-    }
-
     @FunctionalInterface
     public interface Mutator {
 
-        void tag(Feature.@NotNull Tag tag, @NotNull Consumer<Feature.Tag.@NotNull Builder<?>> builder);
+        void tag(@NotNull Feature.Tag tag, @NotNull Consumer<Feature.Tag.@NotNull Builder<?>> builder);
 
     }
 

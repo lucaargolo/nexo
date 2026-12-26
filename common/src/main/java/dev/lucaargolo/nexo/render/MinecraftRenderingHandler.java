@@ -61,7 +61,6 @@ import java.util.function.Supplier;
 public abstract class MinecraftRenderingHandler {
 
     protected final NexoMinecraft nexo;
-
     protected final MinecraftAtlasHandler atlasHandler;
     protected final MinecraftShaderHandler shaderHandler;
     protected final MinecraftFont fontHandler;
@@ -172,6 +171,19 @@ public abstract class MinecraftRenderingHandler {
 
     public abstract void registerModel(@NotNull ResourceLocation modelId, @NotNull Supplier<UnbakedModel> model);
 
+    public void renderScreen(@NotNull Screen screen, @NotNull ScreenBase<?> feature, @NotNull GuiGraphics graphics, int mouseX, int mouseY) {
+        DynamicMinecraftGraphics2D g = new DynamicMinecraftGraphics2D(nexo, graphics.pose(), graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
+        try {
+            nexo.screenToUnit(screen, feature).mouse().set(mouseX, mouseY);
+            nexo.screenToUnit(screen, feature).render(g);
+        } catch (Throwable t) {
+            NexoMinecraft.LOGGER.error("Failed to render Nexo screen {}", feature.location(), t);
+            throw t;
+        } finally {
+            g.finish();
+        }
+    }
+
     protected abstract void collectModel(@NotNull Feature<?, ?> feature, @NotNull ResourceLocation modelId, @NotNull Supplier<UnbakedModel> model);
 
     protected abstract void registerFluidBlock(@NotNull BlockBase block);
@@ -236,20 +248,13 @@ public abstract class MinecraftRenderingHandler {
         }
     }
 
-    public void renderScreen(@NotNull Screen screen, @NotNull ScreenBase<?> feature, @NotNull GuiGraphics graphics, int mouseX, int mouseY) {
-        DynamicMinecraftGraphics2D g = new DynamicMinecraftGraphics2D(nexo, graphics.pose(), graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
-        try {
-            nexo.screenToUnit(screen, feature).mouse().set(mouseX, mouseY);
-            nexo.screenToUnit(screen, feature).render(g);
-        } catch (Throwable t) {
-            NexoMinecraft.LOGGER.error("Failed to render Nexo screen {}", feature.location(), t);
-            throw t;
-        } finally {
-            g.finish();
+    protected abstract <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> void registerMenuScreen(@NotNull ScreenBase<D> screen, @NotNull Supplier<T> type);
+
+    private void registerMaterials(Nexo nexo, Location atlas, Collection<Material<?>> materials) {
+        for (Material<?> material : materials) {
+            this.atlasHandler.register(atlas, material);
         }
     }
-
-    protected abstract <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> void registerMenuScreen(@NotNull ScreenBase<D> screen, @NotNull Supplier<T> type);
 
     private static <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> @NotNull T menuType(@NotNull ScreenBase<?> screen) {
         MenuType<?> menuType = MinecraftScreen.menuHolder(screen).value();
@@ -267,12 +272,6 @@ public abstract class MinecraftRenderingHandler {
             default -> "";
         };
         return NexoMinecraft.rl(feature.location()).withPrefix(prefix);
-    }
-
-    private void registerMaterials(Nexo nexo, Location atlas, Collection<Material<?>> materials) {
-        for (Material<?> material : materials) {
-            this.atlasHandler.register(atlas, material);
-        }
     }
 
     @FunctionalInterface

@@ -7,6 +7,11 @@
     <module name="SuppressWarningsFilter"/>
     <module name="TreeWalker">
         <module name="SuppressWarningsHolder"/>
+        <module name="ModifierOrder"/>
+        <module name="RedundantModifier"/>
+        <module name="RedundantImport"/>
+        <module name="UnusedImports"/>
+        <module name="dev.lucaargolo.nexo.checkstyle.ClassMemberOrderCheck"/>
         <module name="NeedBraces">
             <property name="allowSingleLineStatement" value="false"/>
         </module>
@@ -40,6 +45,11 @@
             <property name="id" value="NoFullyQualifiedClassName"/>
             <property name="query" value="//DOT[not(ancestor::PACKAGE_DEF or ancestor::IMPORT or ancestor::STATIC_IMPORT) and ./IDENT[1][matches(@text, '^(java|javax|net|com|org|dev|io|it)$')] and ./IDENT[2][matches(@text, '^[a-z]')] and ancestor::DOT[./IDENT[matches(@text, '^[A-Z]')]]]"/>
             <message key="matchxpath.match" value="Avoid inline fully-qualified class names; use an import statement instead."/>
+        </module>
+        <module name="MatchXpath">
+            <property name="id" value="DeclarationNullabilityBeforeOuterType"/>
+            <property name="query" value="//DOT[not(ancestor::TYPE_ARGUMENT) and ./ANNOTATIONS/ANNOTATION/IDENT[@text='NotNull' or @text='Nullable']]"/>
+            <message key="matchxpath.match" value="Place @NotNull/@Nullable before the outer type (e.g. @Nullable Class.Inner) instead of Class.@Nullable Inner."/>
         </module>
         <module name="SuppressionXpathSingleFilter">
             <property name="checks" value="AnnotationLocation"/>

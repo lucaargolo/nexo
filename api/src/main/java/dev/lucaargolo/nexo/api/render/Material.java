@@ -17,7 +17,6 @@ public final class Material<T> {
     private final float @NotNull [] color;
     private @NotNull CullMode cullMode;
     private @NotNull BlendMode blendMode;
-
     private @NotNull LayerMode layerMode;
     private @Nullable Shader shader;
     private @NotNull TextureFilter minFilter;
@@ -76,45 +75,20 @@ public final class Material<T> {
         return color.clone();
     }
 
-    @ApiStatus.Internal
-    public float @NotNull [] colorData() {
-        return color;
-    }
-
     public @NotNull CullMode cullMode() {
         return cullMode;
-    }
-
-    public @NotNull Material<T> withCullMode(@NotNull CullMode cullMode) {
-        this.cullMode = Objects.requireNonNull(cullMode, "cullMode");
-        return this;
     }
 
     public @NotNull BlendMode blendMode() {
         return blendMode;
     }
 
-    public @NotNull Material<T> withBlendMode(@NotNull BlendMode blendMode) {
-        this.blendMode = Objects.requireNonNull(blendMode, "blendMode");
-        return this;
-    }
-
     public @NotNull LayerMode layerMode() {
         return layerMode;
     }
 
-    public @NotNull Material<T> withLayerMode(@NotNull LayerMode layerMode) {
-        this.layerMode = Objects.requireNonNull(layerMode, "layerMode");
-        return this;
-    }
-
     public @Nullable Shader shader() {
         return shader;
-    }
-
-    public @NotNull Material<T> withShader(@Nullable Shader shader) {
-        this.shader = shader;
-        return this;
     }
 
     public @NotNull TextureFilter minFilter() {
@@ -125,32 +99,12 @@ public final class Material<T> {
         return magFilter;
     }
 
-    public @NotNull Material<T> withTextureFilter(@NotNull TextureFilter minFilter, @NotNull TextureFilter magFilter) {
-        this.minFilter = Objects.requireNonNull(minFilter, "minFilter");
-        this.magFilter = Objects.requireNonNull(magFilter, "magFilter");
-        return this;
-    }
-
     public @NotNull TextureWrap wrapS() {
         return wrapS;
     }
 
     public @NotNull TextureWrap wrapT() {
         return wrapT;
-    }
-
-    public @NotNull Material<T> withTextureWrap(@NotNull TextureWrap wrapS, @NotNull TextureWrap wrapT) {
-        this.wrapS = Objects.requireNonNull(wrapS, "wrapS");
-        this.wrapT = Objects.requireNonNull(wrapT, "wrapT");
-        return this;
-    }
-
-    public @Nullable Location location() {
-        return texture != null ? texture.left() : null;
-    }
-
-    public @Nullable T data() {
-        return texture != null ? texture.right() : null;
     }
 
     @Override
@@ -192,6 +146,51 @@ public final class Material<T> {
                 ", magFilter=" + magFilter +
                 ", wrapS=" + wrapS +
                 ", wrapT=" + wrapT + ']';
+    }
+
+    @ApiStatus.Internal
+    public float @NotNull [] colorData() {
+        return color;
+    }
+
+    public @NotNull Material<T> withCullMode(@NotNull CullMode cullMode) {
+        this.cullMode = Objects.requireNonNull(cullMode, "cullMode");
+        return this;
+    }
+
+    public @NotNull Material<T> withBlendMode(@NotNull BlendMode blendMode) {
+        this.blendMode = Objects.requireNonNull(blendMode, "blendMode");
+        return this;
+    }
+
+    public @NotNull Material<T> withLayerMode(@NotNull LayerMode layerMode) {
+        this.layerMode = Objects.requireNonNull(layerMode, "layerMode");
+        return this;
+    }
+
+    public @NotNull Material<T> withShader(@Nullable Shader shader) {
+        this.shader = shader;
+        return this;
+    }
+
+    public @NotNull Material<T> withTextureFilter(@NotNull TextureFilter minFilter, @NotNull TextureFilter magFilter) {
+        this.minFilter = Objects.requireNonNull(minFilter, "minFilter");
+        this.magFilter = Objects.requireNonNull(magFilter, "magFilter");
+        return this;
+    }
+
+    public @NotNull Material<T> withTextureWrap(@NotNull TextureWrap wrapS, @NotNull TextureWrap wrapT) {
+        this.wrapS = Objects.requireNonNull(wrapS, "wrapS");
+        this.wrapT = Objects.requireNonNull(wrapT, "wrapT");
+        return this;
+    }
+
+    public @Nullable Location location() {
+        return texture != null ? texture.left() : null;
+    }
+
+    public @Nullable T data() {
+        return texture != null ? texture.right() : null;
     }
 
     public static @NotNull Material<Location> of(@NotNull Location location) {

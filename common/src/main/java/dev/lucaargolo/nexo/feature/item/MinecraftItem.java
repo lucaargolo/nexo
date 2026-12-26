@@ -11,7 +11,6 @@ import dev.lucaargolo.nexo.api.render.StaticRenderer;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
-import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Interaction;
 
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
@@ -52,10 +51,8 @@ import java.util.function.Function;
 public class MinecraftItem extends ItemBase {
 
     private final @NotNull NexoMinecraft nexo;
-
     private boolean computedCategory;
     private @Nullable ItemCategoryBase category;
-
     private final @NotNull List<@NotNull DataBase<?>> initialData;
 
     private MinecraftItem(@NotNull NexoMinecraft nexo, @NotNull Holder<Item> holder) {
@@ -71,11 +68,6 @@ public class MinecraftItem extends ItemBase {
             }
         }
         this.initialData = List.copyOf(initialData);
-    }
-
-    @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
-        return this.initialData;
     }
 
     @Override
@@ -95,6 +87,17 @@ public class MinecraftItem extends ItemBase {
         return this.category;
     }
 
+    @Override
+    public @NotNull List<@NotNull DataBase<?>> initialData() {
+        return this.initialData;
+    }
+
+    @Override
+    public @Nullable StaticRenderer<Graphics3D, ItemUnit> renderer() {
+        // Minecraft-backed features are created from vanilla holders and carry no user-supplied renderer.
+        return null;
+    }
+
     private <D> @Nullable DataBase<?> componentData(@NotNull TypedDataComponent<D> component) {
         ResourceLocation id = BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(component.type());
         if (id == null) {
@@ -102,12 +105,6 @@ public class MinecraftItem extends ItemBase {
         }
         Holder<DataComponentType<?>> holder = BuiltInRegistries.DATA_COMPONENT_TYPE.getHolderOrThrow(ResourceKey.create(Registries.DATA_COMPONENT_TYPE, id));
         return new MinecraftData.Initial<>(this.nexo, holder, component.value());
-    }
-
-    @Override
-    public @Nullable StaticRenderer<Graphics3D, ItemUnit> renderer() {
-        // Minecraft-backed features are created from vanilla holders and carry no user-supplied renderer.
-        return null;
     }
 
     public static ItemBase register(NexoMinecraft nexo, ItemBase item) {

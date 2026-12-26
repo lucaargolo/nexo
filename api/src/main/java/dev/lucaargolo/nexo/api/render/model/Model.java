@@ -30,6 +30,12 @@ public record Model(
 
     private static final @NotNull List<ModelLoader> LOADERS = new CopyOnWriteArrayList<>();
 
+    static {
+        registerLoader(new MinecraftModelLoader());
+        registerLoader(new ObjModelLoader());
+        registerLoader(new GltfModelLoader());
+    }
+
     public Model(
             byte @NotNull [] data,
             @NotNull List<@NotNull Mesh> meshes,
@@ -135,6 +141,10 @@ public record Model(
         return null;
     }
 
+    public static void registerLoader(@NotNull ModelLoader loader) {
+        LOADERS.add(loader);
+    }
+
     private static @Nullable Model loadResource(@NotNull Nexo nexo, @NotNull Location path) {
         for (ModelLoader loader : LOADERS) {
             for (Location resolvedPath : loader.resolve(path)) {
@@ -163,15 +173,5 @@ public record Model(
             nexo.getLogger().error("Failed to parse model {} with {}", path, loader.getClass().getSimpleName(), e);
             return null;
         }
-    }
-
-    static {
-        registerLoader(new MinecraftModelLoader());
-        registerLoader(new ObjModelLoader());
-        registerLoader(new GltfModelLoader());
-    }
-
-    public static void registerLoader(@NotNull ModelLoader loader) {
-        LOADERS.add(loader);
     }
 }

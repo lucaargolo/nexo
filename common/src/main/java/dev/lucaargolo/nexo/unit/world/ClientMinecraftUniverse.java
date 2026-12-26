@@ -54,24 +54,6 @@ public final class ClientMinecraftUniverse implements Universe, DataModifierTarg
         return this.connection;
     }
 
-    public void syncWorlds(@NotNull Collection<ResourceKey<Level>> levels) {
-        this.clearWorlds();
-        for (ResourceKey<Level> key : levels) {
-            Location location = NexoMinecraft.id(key.location());
-            if (MinecraftFeature.WORLD.lookup(location) == null) {
-                WorldBase world = MinecraftWorld.client(this.nexo, location);
-                if (MinecraftFeature.WORLD.index(world) == world) {
-                    this.clientWorlds.put(location, world);
-                }
-            }
-        }
-    }
-
-    public void clearWorlds() {
-        this.clientWorlds.forEach(MinecraftFeature.WORLD::unindex);
-        this.clientWorlds.clear();
-    }
-
     @Override
     public @NotNull Nexo nexo() {
         return this.nexo;
@@ -186,6 +168,24 @@ public final class ClientMinecraftUniverse implements Universe, DataModifierTarg
             this.transientModifiers = new LinkedHashMap<>();
         }
         return this.transientModifiers;
+    }
+
+    public void syncWorlds(@NotNull Collection<ResourceKey<Level>> levels) {
+        this.clearWorlds();
+        for (ResourceKey<Level> key : levels) {
+            Location location = NexoMinecraft.id(key.location());
+            if (MinecraftFeature.WORLD.lookup(location) == null) {
+                WorldBase world = MinecraftWorld.client(this.nexo, location);
+                if (MinecraftFeature.WORLD.index(world) == world) {
+                    this.clientWorlds.put(location, world);
+                }
+            }
+        }
+    }
+
+    public void clearWorlds() {
+        this.clientWorlds.forEach(MinecraftFeature.WORLD::unindex);
+        this.clientWorlds.clear();
     }
 
     public void handleSync(@NotNull UniverseSyncPayload payload) {

@@ -51,7 +51,6 @@ import java.util.UUID;
 public final class NexoBuiltinHandler {
 
     private final @NotNull NexoMinecraft nexo;
-
     private @Nullable PacketBase<UniverseSyncPayload, EntityUnit> universeSync;
     private @Nullable PacketBase<PlaySoundPayload, EntityUnit> playSound;
     private @Nullable PacketBase<StopSoundPayload, EntityUnit> stopSound;
@@ -68,6 +67,58 @@ public final class NexoBuiltinHandler {
 
     public NexoBuiltinHandler(@NotNull NexoMinecraft nexo) {
         this.nexo = nexo;
+    }
+
+    public @Nullable PacketBase<UniverseSyncPayload, EntityUnit> universeSync() {
+        return this.universeSync;
+    }
+
+    public @Nullable PacketBase<PlaySoundPayload, EntityUnit> playSound() {
+        return this.playSound;
+    }
+
+    public @Nullable PacketBase<StopSoundPayload, EntityUnit> stopSound() {
+        return this.stopSound;
+    }
+
+    public @Nullable PacketBase<SpawnParticlePayload, EntityUnit> spawnParticle() {
+        return this.spawnParticle;
+    }
+
+    public @Nullable PacketBase<SpawnEmitterPayload, EntityUnit> spawnEmitter() {
+        return this.spawnEmitter;
+    }
+
+    public @Nullable PacketBase<UUID, EntityUnit> stopEmitter() {
+        return this.stopEmitter;
+    }
+
+    public @NotNull RecipeType<?> recipeType() {
+        return Objects.requireNonNull(this.recipeType, "Nexo recipe type is not initialized").value();
+    }
+
+    public @NotNull RecipeSerializer<?> recipeSerializer() {
+        return Objects.requireNonNull(this.recipeSerializer, "Nexo recipe serializer is not initialized").value();
+    }
+
+    public @NotNull MapCodec<NexoBiomeSource> biomeSourceCodec() {
+        return Objects.requireNonNull(this.biomeSourceCodec, "Nexo biome source codec is not initialized");
+    }
+
+    public @NotNull MapCodec<NexoChunkGenerator> chunkGeneratorCodec() {
+        return Objects.requireNonNull(this.chunkGeneratorCodec, "Nexo chunk generator codec is not initialized");
+    }
+
+    public @NotNull NexoDecorationFeature decorationFeature() {
+        return Objects.requireNonNull(this.decorationFeature, "Nexo decoration feature is not initialized");
+    }
+
+    public @NotNull StructureType<NexoStructure> structureType() {
+        return Objects.requireNonNull(this.structureType, "Nexo structure type is not initialized");
+    }
+
+    public @NotNull StructurePieceType structurePieceType() {
+        return Objects.requireNonNull(this.structurePieceType, "Nexo structure piece type is not initialized");
     }
 
     public void init() {
@@ -179,60 +230,8 @@ public final class NexoBuiltinHandler {
         handler.registerBuiltinFeature(BuiltInRegistries.STRUCTURE_PIECE, worldgenId, () -> this.structurePieceType);
     }
 
-    public @Nullable PacketBase<UniverseSyncPayload, EntityUnit> universeSync() {
-        return this.universeSync;
-    }
-
-    public @Nullable PacketBase<PlaySoundPayload, EntityUnit> playSound() {
-        return this.playSound;
-    }
-
-    public @Nullable PacketBase<StopSoundPayload, EntityUnit> stopSound() {
-        return this.stopSound;
-    }
-
-    public @Nullable PacketBase<SpawnParticlePayload, EntityUnit> spawnParticle() {
-        return this.spawnParticle;
-    }
-
-    public @Nullable PacketBase<SpawnEmitterPayload, EntityUnit> spawnEmitter() {
-        return this.spawnEmitter;
-    }
-
-    public @Nullable PacketBase<UUID, EntityUnit> stopEmitter() {
-        return this.stopEmitter;
-    }
-
     public boolean hasRecipeBuiltins() {
         return this.recipeType != null && this.recipeSerializer != null;
-    }
-
-    public @NotNull RecipeType<?> recipeType() {
-        return Objects.requireNonNull(this.recipeType, "Nexo recipe type is not initialized").value();
-    }
-
-    public @NotNull RecipeSerializer<?> recipeSerializer() {
-        return Objects.requireNonNull(this.recipeSerializer, "Nexo recipe serializer is not initialized").value();
-    }
-
-    public @NotNull MapCodec<NexoBiomeSource> biomeSourceCodec() {
-        return Objects.requireNonNull(this.biomeSourceCodec, "Nexo biome source codec is not initialized");
-    }
-
-    public @NotNull MapCodec<NexoChunkGenerator> chunkGeneratorCodec() {
-        return Objects.requireNonNull(this.chunkGeneratorCodec, "Nexo chunk generator codec is not initialized");
-    }
-
-    public @NotNull NexoDecorationFeature decorationFeature() {
-        return Objects.requireNonNull(this.decorationFeature, "Nexo decoration feature is not initialized");
-    }
-
-    public @NotNull StructureType<NexoStructure> structureType() {
-        return Objects.requireNonNull(this.structureType, "Nexo structure type is not initialized");
-    }
-
-    public @NotNull StructurePieceType structurePieceType() {
-        return Objects.requireNonNull(this.structurePieceType, "Nexo structure piece type is not initialized");
     }
 
 }

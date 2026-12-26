@@ -29,16 +29,6 @@ public final class FloatRange implements Range<Float> {
     }
 
     @Override
-    public @NotNull Float minimum() {
-        return min;
-    }
-
-    @Override
-    public @NotNull Float maximum() {
-        return max;
-    }
-
-    @Override
     public @Nullable FloatCurve minCurve() {
         return minCurve;
     }
@@ -49,8 +39,37 @@ public final class FloatRange implements Range<Float> {
     }
 
     @Override
+    public @NotNull Float minimum() {
+        return min;
+    }
+
+    @Override
+    public @NotNull Float maximum() {
+        return max;
+    }
+
+    @Override
     public @NotNull Float evaluate(double t, double random01) {
         return sample((float) t, (float) random01);
+    }
+
+    @Override
+    public boolean equals(@Nullable Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof FloatRange other)) {
+            return false;
+        }
+        return Float.compare(min, other.min) == 0
+                && Float.compare(max, other.max) == 0
+                && Objects.equals(minCurve, other.minCurve)
+                && Objects.equals(maxCurve, other.maxCurve);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(min, max, minCurve, maxCurve);
     }
 
     public float sample(float t, float random01) {
@@ -91,25 +110,6 @@ public final class FloatRange implements Range<Float> {
         Objects.requireNonNull(minCurve, "minCurve");
         Objects.requireNonNull(maxCurve, "maxCurve");
         return new FloatRange(0.0F, 0.0F, minCurve, maxCurve);
-    }
-
-    @Override
-    public boolean equals(@Nullable Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof FloatRange other)) {
-            return false;
-        }
-        return Float.compare(min, other.min) == 0
-                && Float.compare(max, other.max) == 0
-                && Objects.equals(minCurve, other.minCurve)
-                && Objects.equals(maxCurve, other.maxCurve);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(min, max, minCurve, maxCurve);
     }
 
 }

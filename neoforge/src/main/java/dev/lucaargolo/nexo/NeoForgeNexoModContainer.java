@@ -28,6 +28,11 @@ public class NeoForgeNexoModContainer extends ModContainer {
     private record ModInfo(Nexo.Mod mod, IModFileInfo owningFile) implements IModInfo {
 
         @Override
+        public IModFileInfo getOwningFile() {
+            return owningFile;
+        }
+
+        @Override
         public String getModId() {
             return mod.value();
         }
@@ -100,11 +105,6 @@ public class NeoForgeNexoModContainer extends ModContainer {
         @Override
         public IConfigurable getConfig() {
             return Config.INSTANCE;
-        }
-
-        @Override
-        public IModFileInfo getOwningFile() {
-            return owningFile;
         }
 
         @Override

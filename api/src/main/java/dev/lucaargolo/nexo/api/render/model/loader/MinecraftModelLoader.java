@@ -137,6 +137,23 @@ public final class MinecraftModelLoader implements ModelLoader {
         return new Model(data, meshes, materials, transforms, shade, lights);
     }
 
+    public static float @NotNull [] boxVertices(float fromX, float fromY, float fromZ, float toX, float toY, float toZ) {
+        Vector3f from = new Vector3f(fromX, fromY, fromZ);
+        Vector3f to = new Vector3f(toX, toY, toZ);
+        FloatBuilder vertices = new FloatBuilder();
+        for (Orientation orientation : Orientation.values()) {
+            appendFace(vertices, from, to, orientation, new JsonObject(), new Matrix4f());
+        }
+        return vertices.toArray();
+    }
+
+    static @NotNull Location parseResourceLocation(@NotNull String value) {
+        int colon = value.indexOf(':');
+        return colon < 0
+                ? Location.of("minecraft", value)
+                : Location.of(value.substring(0, colon), value.substring(colon + 1));
+    }
+
     private static boolean isBuiltinGenerated(@NotNull List<JsonObject> chain) {
         for (JsonObject model : chain) {
             if (model.has("parent")) {
@@ -478,16 +495,6 @@ public final class MinecraftModelLoader implements ModelLoader {
         return matrix.translate(-origin.x, -origin.y, -origin.z);
     }
 
-    public static float @NotNull [] boxVertices(float fromX, float fromY, float fromZ, float toX, float toY, float toZ) {
-        Vector3f from = new Vector3f(fromX, fromY, fromZ);
-        Vector3f to = new Vector3f(toX, toY, toZ);
-        FloatBuilder vertices = new FloatBuilder();
-        for (Orientation orientation : Orientation.values()) {
-            appendFace(vertices, from, to, orientation, new JsonObject(), new Matrix4f());
-        }
-        return vertices.toArray();
-    }
-
     private static @NotNull Vector3f parseFloat3(@NotNull JsonObject object, @NotNull String key, float defaultValue) {
         if (!object.has(key)) {
             return new Vector3f(defaultValue);
@@ -497,13 +504,6 @@ public final class MinecraftModelLoader implements ModelLoader {
             throw new JsonParseException("Expected 3 values for '" + key + "'");
         }
         return new Vector3f(values.get(0).getAsFloat(), values.get(1).getAsFloat(), values.get(2).getAsFloat());
-    }
-
-    static @NotNull Location parseResourceLocation(@NotNull String value) {
-        int colon = value.indexOf(':');
-        return colon < 0
-                ? Location.of("minecraft", value)
-                : Location.of(value.substring(0, colon), value.substring(colon + 1));
     }
 
 }

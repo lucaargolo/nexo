@@ -24,41 +24,6 @@ public final class ModelRenderer<U> implements StaticRenderer<Graphics3D, U> {
         this.resource = resource;
     }
 
-    @Override
-    public @NotNull List<@NotNull DrawCall<Graphics3D>> calls(@NotNull U unit) {
-        return compiled().calls();
-    }
-
-    @Override
-    public @NotNull Map<@NotNull String, @NotNull Material<?>> materials() {
-        return compiled().materials();
-    }
-
-    @Override
-    public @NotNull Transform transform(@NotNull Location location) {
-        Transform transform = compiled().transform(location);
-        if (transform != null) {
-            return transform;
-        }
-        return new Transform(new Vector3f(), new Vector3f(), new Vector3f(1.0F, 1.0F, 1.0F));
-    }
-
-    @Override
-    public boolean resolved() {
-        return this.resource.resolved();
-    }
-
-    @Override
-    public boolean shaded() {
-        return compiled().shade();
-    }
-
-    @Override
-    public @Nullable Vector3f light(@NotNull Location location) {
-        Vector3f light = compiled().light(location);
-        return light == null ? null : new Vector3f(light);
-    }
-
     private @NotNull CompiledModel compiled() {
         if (compiled == null) {
             Model model = this.resource.model();
@@ -93,6 +58,41 @@ public final class ModelRenderer<U> implements StaticRenderer<Graphics3D, U> {
             compiled = new CompiledModel(calls, model.materials(), model.transforms(), model.shade(), model.lights());
         }
         return compiled;
+    }
+
+    @Override
+    public @NotNull List<@NotNull DrawCall<Graphics3D>> calls(@NotNull U unit) {
+        return compiled().calls();
+    }
+
+    @Override
+    public @NotNull Map<@NotNull String, @NotNull Material<?>> materials() {
+        return compiled().materials();
+    }
+
+    @Override
+    public @NotNull Transform transform(@NotNull Location location) {
+        Transform transform = compiled().transform(location);
+        if (transform != null) {
+            return transform;
+        }
+        return new Transform(new Vector3f(), new Vector3f(), new Vector3f(1.0F, 1.0F, 1.0F));
+    }
+
+    @Override
+    public boolean resolved() {
+        return this.resource.resolved();
+    }
+
+    @Override
+    public boolean shaded() {
+        return compiled().shade();
+    }
+
+    @Override
+    public @Nullable Vector3f light(@NotNull Location location) {
+        Vector3f light = compiled().light(location);
+        return light == null ? null : new Vector3f(light);
     }
 
     private static void vertex(@NotNull Graphics3D graphics, float @NotNull [] data, int offset, float x, float y, float z) {

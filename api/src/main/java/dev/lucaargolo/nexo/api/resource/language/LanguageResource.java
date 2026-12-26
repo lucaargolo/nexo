@@ -34,17 +34,27 @@ public abstract class LanguageResource extends Resource<LanguageResource> {
         }
     }
 
-    @Override
-    public final @NotNull Type<LanguageResource> type() {
-        return Type.LANGUAGE;
-    }
-
     public final @NotNull String locale() {
         return locale;
     }
 
     public final @NotNull Map<String, String> entries() {
         return Collections.unmodifiableMap(entries);
+    }
+
+    @Override
+    public final @NotNull Type<LanguageResource> type() {
+        return Type.LANGUAGE;
+    }
+
+    @Override
+    public byte @NotNull [] data() {
+        return new Gson().toJson(entries).getBytes(StandardCharsets.UTF_8);
+    }
+
+    @Override
+    public boolean resolved() {
+        return true;
     }
 
     public final @Nullable String entry(@NotNull String key) {
@@ -58,6 +68,11 @@ public abstract class LanguageResource extends Resource<LanguageResource> {
         entries.put(key, Objects.requireNonNull(value, "value"));
     }
 
+    public final void removeEntry(@NotNull String key) {
+        Objects.requireNonNull(key, "key");
+        entries.remove(key);
+    }
+
     private static void validateKey(@NotNull String key, @NotNull Location location) {
         Objects.requireNonNull(key, "key");
         String[] parts = key.split("\\.", -1);
@@ -69,21 +84,6 @@ public abstract class LanguageResource extends Resource<LanguageResource> {
                 throw new IllegalArgumentException("Invalid Nexo translation key: " + key);
             }
         }
-    }
-
-    public final void removeEntry(@NotNull String key) {
-        Objects.requireNonNull(key, "key");
-        entries.remove(key);
-    }
-
-    @Override
-    public byte @NotNull [] data() {
-        return new Gson().toJson(entries).getBytes(StandardCharsets.UTF_8);
-    }
-
-    @Override
-    public boolean resolved() {
-        return true;
     }
 
 }

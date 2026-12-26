@@ -33,14 +33,12 @@ import dev.lucaargolo.nexo.api.feature.world.structure.StructureTemplate;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.role.loot.BlockLootRole;
 import dev.lucaargolo.nexo.api.role.loot.ContainerLootRole;
-import dev.lucaargolo.nexo.api.role.world.decoration.OreRole;
 import dev.lucaargolo.nexo.api.role.world.decoration.TreeRole;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.math.Noise;
-import dev.lucaargolo.nexo.api.util.Orientation;
 import dev.lucaargolo.test.util.ModelTestHelper;
 import dev.lucaargolo.test.util.TestVaults;
 import org.jetbrains.annotations.NotNull;
@@ -48,7 +46,6 @@ import org.joml.Vector3i;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.SplittableRandom;
 
 import static dev.lucaargolo.test.NexoTestMod.id;

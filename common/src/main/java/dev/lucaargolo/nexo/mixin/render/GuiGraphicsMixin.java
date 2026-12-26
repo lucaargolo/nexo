@@ -25,17 +25,6 @@ public abstract class GuiGraphicsMixin {
     @Unique
     private static final Location GUI_LOCATION = Location.of("minecraft", "gui");
 
-    @Unique
-    private static @Nullable Vector3f nexo$guiLight(BakedModel bakedModel) {
-        if (bakedModel instanceof NexoBakedModel<?, ?> nexoModel) {
-            return nexoModel.light(GUI_LOCATION);
-        }
-        if (bakedModel instanceof NexoUnbakedModel.NexoBuiltInModel builtInModel) {
-            return builtInModel.light(GUI_LOCATION);
-        }
-        return null;
-    }
-
     @Inject(
             method = "renderItem(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;IIII)V",
             at = @At(
@@ -91,6 +80,17 @@ public abstract class GuiGraphicsMixin {
         if (nexo$guiLight(bakedModel) != null && !flatLight) {
             Lighting.setupFor3DItems();
         }
+    }
+
+    @Unique
+    private static @Nullable Vector3f nexo$guiLight(BakedModel bakedModel) {
+        if (bakedModel instanceof NexoBakedModel<?, ?> nexoModel) {
+            return nexoModel.light(GUI_LOCATION);
+        }
+        if (bakedModel instanceof NexoUnbakedModel.NexoBuiltInModel builtInModel) {
+            return builtInModel.light(GUI_LOCATION);
+        }
+        return null;
     }
 
 }

@@ -27,7 +27,6 @@ public final class FabricVaultFluidStorage extends SnapshotParticipant<FabricVau
     private final @NotNull NexoMinecraft nexo;
     private final @NotNull Vault.Slotted<FluidUnit> vault;
     private final @NotNull List<SingleSlotStorage<FluidVariant>> slots;
-
     private boolean changed;
     private long version;
 
@@ -39,6 +38,11 @@ public final class FabricVaultFluidStorage extends SnapshotParticipant<FabricVau
             slots.add(new Slot(slot));
         }
         this.slots = List.copyOf(slots);
+    }
+
+    @Override
+    public long getVersion() {
+        return this.version;
     }
 
     @Override
@@ -138,11 +142,6 @@ public final class FabricVaultFluidStorage extends SnapshotParticipant<FabricVau
     }
 
     @Override
-    public long getVersion() {
-        return this.version;
-    }
-
-    @Override
     public int getSlotCount() {
         return this.slots.size();
     }
@@ -150,6 +149,26 @@ public final class FabricVaultFluidStorage extends SnapshotParticipant<FabricVau
     @Override
     public @NotNull SingleSlotStorage<FluidVariant> getSlot(int slot) {
         return this.slots.get(Objects.checkIndex(slot, this.slots.size()));
+    }
+
+    @Override
+    protected @NotNull State createSnapshot() {
+        return new State(this.vault, this.changed);
+    }
+
+    @Override
+    protected void readSnapshot(@NotNull State state) {
+        state.restore(this.vault);
+        this.changed = state.changed();
+    }
+
+    @Override
+    protected void onFinalCommit() {
+        if (this.changed) {
+            this.changed = false;
+            this.version++;
+            this.vault.changed();
+        }
     }
 
     private int divisor(int slot, @NotNull FluidVariant resource) {
@@ -181,24 +200,58 @@ public final class FabricVaultFluidStorage extends SnapshotParticipant<FabricVau
         return FabricFluidStorageVault.externalAmountForUnits(this.vault.maxStackAmount(slot), empty.divisor());
     }
 
-    @Override
-    protected @NotNull State createSnapshot() {
-        return new State(this.vault, this.changed);
-    }
-
-    @Override
-    protected void readSnapshot(@NotNull State state) {
-        state.restore(this.vault);
-        this.changed = state.changed();
-    }
-
-    @Override
-    protected void onFinalCommit() {
-        if (this.changed) {
-            this.changed = false;
-            this.version++;
-            this.vault.changed();
+    private long insertSlot(int slot, @NotNull FluidVariant resource, long maxAmount, @NotNull TransactionContext transaction) {
+        int divisor = this.divisor(slot, resource);
+        int requested = FabricFluidStorageVault.unitsForExternalAmount(maxAmount, divisor);
+        if (requested == 0) {
+            return 0;
         }
+        FluidUnit value = this.value(slot, resource, divisor);
+        int simulated = checkedAmount("insert", this.vault.insert(slot, value, requested, true), requested);
+        if (simulated == 0) {
+            return 0;
+        }
+        this.updateSnapshots(transaction);
+        int transferred = checkedAmount("insert", this.vault.insert(slot, value, simulated, false), simulated);
+        if (transferred > 0) {
+            this.changed = true;
+        }
+        return FabricFluidStorageVault.externalAmountForUnits(transferred, divisor);
+    }
+
+    private long extractSlot(int slot, @NotNull FluidVariant resource, long maxAmount, @NotNull TransactionContext transaction) {
+        FluidUnit current = this.vault.get(slot);
+        if (current.amount() == 0 || !resource.equals(this.variant(current))) {
+            return 0;
+        }
+        int divisor = current.divisor();
+        int requested = FabricFluidStorageVault.unitsForExternalAmount(maxAmount, divisor);
+        if (requested == 0) {
+            return 0;
+        }
+        FluidUnit value = current.copy();
+        int simulated = checkedAmount("extract", this.vault.extract(slot, value, requested, true), requested);
+        if (simulated == 0) {
+            return 0;
+        }
+        this.updateSnapshots(transaction);
+        int transferred = checkedAmount("extract", this.vault.extract(slot, value, simulated, false), simulated);
+        if (transferred > 0) {
+            this.changed = true;
+        }
+        return FabricFluidStorageVault.externalAmountForUnits(transferred, divisor);
+    }
+
+    private long amount(@NotNull FluidUnit value) {
+        if (value.amount() == 0) {
+            return 0;
+        }
+        return FabricFluidStorageVault.externalAmountForUnits(value.amount(), value.divisor());
+    }
+
+    private @NotNull FluidUnit value(int slot, @NotNull FluidVariant resource, int divisor) {
+        FluidUnit current = this.vault.get(slot);
+        return current.amount() > 0 && resource.equals(this.variant(current)) ? current.copy() : this.unit(resource, divisor, 1);
     }
 
     private static int checkedAmount(@NotNull String operation, int amount, int maximum) {
@@ -280,60 +333,6 @@ public final class FabricVaultFluidStorage extends SnapshotParticipant<FabricVau
         public long getCapacity() {
             return FabricVaultFluidStorage.this.capacity(this.slot);
         }
-    }
-
-    private long insertSlot(int slot, @NotNull FluidVariant resource, long maxAmount, @NotNull TransactionContext transaction) {
-        int divisor = this.divisor(slot, resource);
-        int requested = FabricFluidStorageVault.unitsForExternalAmount(maxAmount, divisor);
-        if (requested == 0) {
-            return 0;
-        }
-        FluidUnit value = this.value(slot, resource, divisor);
-        int simulated = checkedAmount("insert", this.vault.insert(slot, value, requested, true), requested);
-        if (simulated == 0) {
-            return 0;
-        }
-        this.updateSnapshots(transaction);
-        int transferred = checkedAmount("insert", this.vault.insert(slot, value, simulated, false), simulated);
-        if (transferred > 0) {
-            this.changed = true;
-        }
-        return FabricFluidStorageVault.externalAmountForUnits(transferred, divisor);
-    }
-
-    private long extractSlot(int slot, @NotNull FluidVariant resource, long maxAmount, @NotNull TransactionContext transaction) {
-        FluidUnit current = this.vault.get(slot);
-        if (current.amount() == 0 || !resource.equals(this.variant(current))) {
-            return 0;
-        }
-        int divisor = current.divisor();
-        int requested = FabricFluidStorageVault.unitsForExternalAmount(maxAmount, divisor);
-        if (requested == 0) {
-            return 0;
-        }
-        FluidUnit value = current.copy();
-        int simulated = checkedAmount("extract", this.vault.extract(slot, value, requested, true), requested);
-        if (simulated == 0) {
-            return 0;
-        }
-        this.updateSnapshots(transaction);
-        int transferred = checkedAmount("extract", this.vault.extract(slot, value, simulated, false), simulated);
-        if (transferred > 0) {
-            this.changed = true;
-        }
-        return FabricFluidStorageVault.externalAmountForUnits(transferred, divisor);
-    }
-
-    private long amount(@NotNull FluidUnit value) {
-        if (value.amount() == 0) {
-            return 0;
-        }
-        return FabricFluidStorageVault.externalAmountForUnits(value.amount(), value.divisor());
-    }
-
-    private @NotNull FluidUnit value(int slot, @NotNull FluidVariant resource, int divisor) {
-        FluidUnit current = this.vault.get(slot);
-        return current.amount() > 0 && resource.equals(this.variant(current)) ? current.copy() : this.unit(resource, divisor, 1);
     }
 
 }

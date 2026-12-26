@@ -67,17 +67,17 @@ public interface Nexo {
 
     @NotNull <T extends Feature<T, U>, U extends Unit<T>> Collection<@NotNull T> getFeatures(@NotNull Feature.Type<T, U> type);
 
-    @NotNull <T extends Feature<T, U>, U extends Unit<T>> Collection<@NotNull T> getFeatures(@NotNull Feature.Type<T, U> type, Feature.@NotNull Tag tag);
+    @NotNull <T extends Feature<T, U>, U extends Unit<T>> Collection<@NotNull T> getFeatures(@NotNull Feature.Type<T, U> type, @NotNull Feature.Tag tag);
 
     @NotNull Set<Feature.@NotNull Tag> getTags(@NotNull Feature<?, ?> feature);
 
-    boolean isTagged(@NotNull Feature<?, ?> feature, Feature.@NotNull Tag tag);
+    boolean isTagged(@NotNull Feature<?, ?> feature, @NotNull Feature.Tag tag);
 
     @NotNull <T extends Feature<T, U>, U extends Unit<T>> Set<Feature.@NotNull Tag> getTags(@NotNull Feature.Type<T, U> type);
 
-    <T extends Feature<T, U>, U extends Unit<T>> void tag(@NotNull Feature.Type<T, U> type, Feature.@NotNull Tag tag, @NotNull Consumer<Feature.Tag.@NotNull Builder<T>> builder);
+    <T extends Feature<T, U>, U extends Unit<T>> void tag(@NotNull Feature.Type<T, U> type, @NotNull Feature.Tag tag, @NotNull Consumer<Feature.Tag.@NotNull Builder<T>> builder);
 
-    default <T extends Feature<T, U>, U extends Unit<T>> void tag(@NotNull T feature, Feature.@NotNull Tag... tags) {
+    default <T extends Feature<T, U>, U extends Unit<T>> void tag(@NotNull T feature, @NotNull Feature.Tag... tags) {
         Objects.requireNonNull(feature, "feature");
         Objects.requireNonNull(tags, "tags");
         for (Feature.Tag tag : tags) {
@@ -85,7 +85,7 @@ public interface Nexo {
         }
     }
 
-    default <T extends Feature<T, U>, U extends Unit<T>> void tag(@NotNull Feature.Type<T, U> type, Feature.@NotNull Tag parent, Feature.@NotNull Tag... children) {
+    default <T extends Feature<T, U>, U extends Unit<T>> void tag(@NotNull Feature.Type<T, U> type, @NotNull Feature.Tag parent, @NotNull Feature.Tag... children) {
         Objects.requireNonNull(type, "type");
         Objects.requireNonNull(parent, "parent");
         Objects.requireNonNull(children, "children");

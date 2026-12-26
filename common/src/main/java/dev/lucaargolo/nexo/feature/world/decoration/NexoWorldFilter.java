@@ -13,7 +13,9 @@ import java.util.List;
 public final class NexoWorldFilter extends PlacementFilter {
 
     private static final MapCodec<NexoWorldFilter> CODEC = ResourceLocation.CODEC.listOf().fieldOf("worlds").xmap(NexoWorldFilter::new, filter -> filter.worlds);
+
     public static final PlacementModifierType<NexoWorldFilter> TYPE = () -> CODEC;
+
     private final List<ResourceLocation> worlds;
 
     NexoWorldFilter(List<ResourceLocation> worlds) {
@@ -21,12 +23,12 @@ public final class NexoWorldFilter extends PlacementFilter {
     }
 
     @Override
-    protected boolean shouldPlace(PlacementContext context, RandomSource random, BlockPos pos) {
-        return worlds.contains(context.getLevel().getLevel().dimension().location());
+    public PlacementModifierType<?> type() {
+        return TYPE;
     }
 
     @Override
-    public PlacementModifierType<?> type() {
-        return TYPE;
+    protected boolean shouldPlace(PlacementContext context, RandomSource random, BlockPos pos) {
+        return worlds.contains(context.getLevel().getLevel().dimension().location());
     }
 }

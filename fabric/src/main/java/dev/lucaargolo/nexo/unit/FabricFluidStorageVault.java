@@ -41,12 +41,13 @@ public class FabricFluidStorageVault implements Vault<FluidUnit> {
     }
 
     @Override
-    public boolean canInsert() {
-        return this.storage.supportsInsertion();
+    public boolean isEmpty() {
+        return !this.storage.nonEmptyIterator().hasNext();
     }
 
-    public boolean canInsert(@NotNull FluidUnit value) {
-        return this.canInsert() && !this.variant(value).isBlank();
+    @Override
+    public boolean canInsert() {
+        return this.storage.supportsInsertion();
     }
 
     @Override
@@ -80,10 +81,6 @@ public class FabricFluidStorageVault implements Vault<FluidUnit> {
     @Override
     public boolean canExtract() {
         return this.storage.supportsExtraction();
-    }
-
-    public boolean canExtract(@NotNull FluidUnit value) {
-        return this.canExtract() && !this.variant(value).isBlank();
     }
 
     @Override
@@ -136,11 +133,6 @@ public class FabricFluidStorageVault implements Vault<FluidUnit> {
     }
 
     @Override
-    public boolean isEmpty() {
-        return !this.storage.nonEmptyIterator().hasNext();
-    }
-
-    @Override
     public int maxStackAmount() {
         return Integer.MAX_VALUE;
     }
@@ -159,6 +151,14 @@ public class FabricFluidStorageVault implements Vault<FluidUnit> {
                 return FabricFluidStorageVault.this.unit(iterator.next());
             }
         };
+    }
+
+    public boolean canInsert(@NotNull FluidUnit value) {
+        return this.canInsert() && !this.variant(value).isBlank();
+    }
+
+    public boolean canExtract(@NotNull FluidUnit value) {
+        return this.canExtract() && !this.variant(value).isBlank();
     }
 
     protected @NotNull FluidUnit unit(@NotNull StorageView<FluidVariant> view) {
@@ -187,6 +187,24 @@ public class FabricFluidStorageVault implements Vault<FluidUnit> {
         }
         Fluid fluid = MinecraftFeature.FLUID.convert(value.feature());
         return FluidVariant.of(fluid);
+    }
+
+    public static @Nullable <U extends Unit<?>> Vault<U> create(@NotNull NexoMinecraft nexo, @NotNull Class<U> type, @Nullable Storage<FluidVariant> storage) {
+        if (storage == null) {
+            return null;
+        }
+        if (type != FluidUnit.class) {
+            throw new IllegalArgumentException("Tried to create non FluidUnit FabricFluidStorageVault");
+        }
+
+        Vault<FluidUnit> vault;
+        if (storage instanceof SlottedStorage<?> slottedStorage) {
+            Class<SlottedStorage<FluidVariant>> slottedStorageType = Nexo.type(SlottedStorage.class);
+            vault = new Slotted(nexo, slottedStorageType.cast(slottedStorage));
+        } else {
+            vault = new FabricFluidStorageVault(nexo, storage);
+        }
+        return Nexo.<Vault<U>>type(Vault.class).cast(vault);
     }
 
     protected static long externalAmount(int divisor, long amount) {
@@ -237,24 +255,6 @@ public class FabricFluidStorageVault implements Vault<FluidUnit> {
     @SuppressWarnings("deprecation")
     protected static @NotNull Transaction openTransaction() {
         return Transaction.openNested(Transaction.getCurrentUnsafe());
-    }
-
-    public static @Nullable <U extends Unit<?>> Vault<U> create(@NotNull NexoMinecraft nexo, @NotNull Class<U> type, @Nullable Storage<FluidVariant> storage) {
-        if (storage == null) {
-            return null;
-        }
-        if (type != FluidUnit.class) {
-            throw new IllegalArgumentException("Tried to create non FluidUnit FabricFluidStorageVault");
-        }
-
-        Vault<FluidUnit> vault;
-        if (storage instanceof SlottedStorage<?> slottedStorage) {
-            Class<SlottedStorage<FluidVariant>> slottedStorageType = Nexo.type(SlottedStorage.class);
-            vault = new Slotted(nexo, slottedStorageType.cast(slottedStorage));
-        } else {
-            vault = new FabricFluidStorageVault(nexo, storage);
-        }
-        return Nexo.<Vault<U>>type(Vault.class).cast(vault);
     }
 
     public static final class Slotted extends FabricFluidStorageVault implements Vault.Slotted<FluidUnit> {

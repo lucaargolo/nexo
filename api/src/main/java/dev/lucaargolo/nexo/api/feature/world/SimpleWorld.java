@@ -41,11 +41,6 @@ public class SimpleWorld extends WorldBase {
     }
 
     @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
-        return List.of();
-    }
-
-    @Override
     public int minY() {
         return minY;
     }
@@ -58,16 +53,6 @@ public class SimpleWorld extends WorldBase {
     @Override
     public int seaLevel() {
         return seaLevel;
-    }
-
-    @Override
-    public boolean hasSkyLight() {
-        return skyLight;
-    }
-
-    @Override
-    public boolean hasCeiling() {
-        return ceiling;
     }
 
     @Override
@@ -88,6 +73,21 @@ public class SimpleWorld extends WorldBase {
     @Override
     public @NotNull SkyType skyType() {
         return skyType;
+    }
+
+    @Override
+    public @NotNull List<@NotNull DataBase<?>> initialData() {
+        return List.of();
+    }
+
+    @Override
+    public boolean hasSkyLight() {
+        return skyLight;
+    }
+
+    @Override
+    public boolean hasCeiling() {
+        return ceiling;
     }
 
     @Override
@@ -117,15 +117,6 @@ public class SimpleWorld extends WorldBase {
         private @NotNull SkyType skyType = SkyType.NORMAL;
         private @Nullable BiomeProvider biomes;
         private @NotNull TerrainGenerator terrain = TerrainGenerator.voidWorld();
-
-        public @NotNull Builder bounds(int minY, int maxY) {
-            if (maxY <= minY) {
-                throw new IllegalArgumentException("Empty world height range");
-            }
-            this.minY = minY;
-            this.maxY = maxY;
-            return this;
-        }
 
         public @NotNull Builder seaLevel(int value) {
             this.seaLevel = value;
@@ -162,6 +153,15 @@ public class SimpleWorld extends WorldBase {
 
         public @NotNull Builder skyType(@NotNull SkyType value) {
             this.skyType = Objects.requireNonNull(value, "skyType");
+            return this;
+        }
+
+        public @NotNull Builder bounds(int minY, int maxY) {
+            if (maxY <= minY) {
+                throw new IllegalArgumentException("Empty world height range");
+            }
+            this.minY = minY;
+            this.maxY = maxY;
             return this;
         }
 

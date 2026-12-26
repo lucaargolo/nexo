@@ -13,13 +13,21 @@ import java.util.function.Supplier;
 @ApiStatus.NonExtendable
 public abstract class FontResource extends Resource<FontResource> {
 
-    private final @NotNull Supplier<Font> supplier;
     protected @Nullable Font font;
+
+    private final @NotNull Supplier<Font> supplier;
 
     @ApiStatus.Internal
     public FontResource(@NotNull Location location, @NotNull Supplier<Font> supplier) {
         super(location);
         this.supplier = Objects.requireNonNull(supplier, "supplier");
+    }
+
+    public @NotNull Font font() {
+        if (font == null) {
+            font = Objects.requireNonNull(supplier.get());
+        }
+        return font;
     }
 
     @Override
@@ -33,13 +41,6 @@ public abstract class FontResource extends Resource<FontResource> {
             return null;
         }
         return font().vectorData();
-    }
-
-    public @NotNull Font font() {
-        if (font == null) {
-            font = Objects.requireNonNull(supplier.get());
-        }
-        return font;
     }
 
     @Override

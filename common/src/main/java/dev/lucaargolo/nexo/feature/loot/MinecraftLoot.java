@@ -3,7 +3,6 @@ package dev.lucaargolo.nexo.feature.loot;
 import com.mojang.serialization.JsonOps;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.event.LootGenerateEvent;
-import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
@@ -53,7 +52,6 @@ import org.joml.Vector3i;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.random.RandomGenerator;
@@ -72,24 +70,6 @@ public final class MinecraftLoot extends LootBase {
         this.key = key;
         this.paramSet = paramSet;
         MinecraftFeature.LOOT.identify(nexo, this, NexoMinecraft.id(key.location()), true);
-    }
-
-    public static @NotNull LootBase register(@NotNull NexoMinecraft nexo, @NotNull LootBase loot) {
-        return loot;
-    }
-
-    public static @NotNull LootBase wrap(@NotNull NexoMinecraft nexo, @NotNull ResourceKey<LootTable> key, @Nullable LootTable table) {
-        Location location = NexoMinecraft.id(key.location());
-        LootBase registered = MinecraftFeature.LOOT.lookup(location);
-        if (registered != null) {
-            return registered;
-        }
-        LootContextParamSet set = table != null ? table.getParamSet() : null;
-        MinecraftLoot wrapped = nexo.getWrappedLoots().computeIfAbsent(key, k -> new MinecraftLoot(nexo, k, set));
-        if (set != null) {
-            wrapped.paramSet = set;
-        }
-        return wrapped;
     }
 
     public @NotNull ResourceKey<LootTable> key() {
@@ -173,6 +153,40 @@ public final class MinecraftLoot extends LootBase {
         return insertIntoVaults(this.nexo, loot, items, simulate);
     }
 
+    private @Nullable LootContextParamSet resolveParamSet() {
+        LootContextParamSet cached = this.paramSet;
+        if (cached != null) {
+            return cached;
+        }
+        MinecraftServer server = this.nexo.getServer();
+        if (server != null) {
+            LootTable table = server.reloadableRegistries().getLootTable(this.key);
+            if (table != LootTable.EMPTY) {
+                this.paramSet = table.getParamSet();
+                return this.paramSet;
+            }
+        }
+        return null;
+    }
+
+    public static @NotNull LootBase register(@NotNull NexoMinecraft nexo, @NotNull LootBase loot) {
+        return loot;
+    }
+
+    public static @NotNull LootBase wrap(@NotNull NexoMinecraft nexo, @NotNull ResourceKey<LootTable> key, @Nullable LootTable table) {
+        Location location = NexoMinecraft.id(key.location());
+        LootBase registered = MinecraftFeature.LOOT.lookup(location);
+        if (registered != null) {
+            return registered;
+        }
+        LootContextParamSet set = table != null ? table.getParamSet() : null;
+        MinecraftLoot wrapped = nexo.getWrappedLoots().computeIfAbsent(key, k -> new MinecraftLoot(nexo, k, set));
+        if (set != null) {
+            wrapped.paramSet = set;
+        }
+        return wrapped;
+    }
+
     public static void onVanillaLootGenerated(@NotNull NexoMinecraft nexo, @NotNull LootTable table, @NotNull LootContext context, @NotNull ObjectArrayList<ItemStack> items) {
         if (SUPPRESS_VANILLA_EVENT.get()) {
             return;
@@ -225,22 +239,6 @@ public final class MinecraftLoot extends LootBase {
         }
         drops.removeIf(ItemStack::isEmpty);
         return drops;
-    }
-
-    private @Nullable LootContextParamSet resolveParamSet() {
-        LootContextParamSet cached = this.paramSet;
-        if (cached != null) {
-            return cached;
-        }
-        MinecraftServer server = this.nexo.getServer();
-        if (server != null) {
-            LootTable table = server.reloadableRegistries().getLootTable(this.key);
-            if (table != LootTable.EMPTY) {
-                this.paramSet = table.getParamSet();
-                return this.paramSet;
-            }
-        }
-        return null;
     }
 
     private static @Nullable Role uncraftRole(@NotNull LootContextParamSet set) {
@@ -477,6 +475,11 @@ public final class MinecraftLoot extends LootBase {
         }
 
         @Override
+        public @NotNull ItemUnit empty() {
+            return this.empty;
+        }
+
+        @Override
         public int slots() {
             return this.stacks.size();
         }
@@ -522,11 +525,6 @@ public final class MinecraftLoot extends LootBase {
                 }
             }
             return inserted;
-        }
-
-        @Override
-        public @NotNull ItemUnit empty() {
-            return this.empty;
         }
 
         @Override

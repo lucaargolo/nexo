@@ -82,20 +82,21 @@ import java.util.function.Supplier;
 public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
 
     private final Map<Registry<?>, Map<String, DeferredRegister<?>>> deferredRegistries = new HashMap<>();
-
     private final Map<DataBase<?>, Holder<AttachmentType<?>>> dataAttachmentMap = new LinkedHashMap<>();
     private @Nullable Holder<AttachmentType<?>> modifierAttachment;
-
     private final List<Consumer<RegisterCapabilitiesEvent>> inventoryRegistrars = new ArrayList<>();
     private final ThreadLocal<Set<Object>> activeVaultFeatures = ThreadLocal.withInitial(() -> Collections.newSetFromMap(new IdentityHashMap<>()));
-
     private final Set<ResourceKey<? extends Registry<?>>> firedRegistries = ConcurrentHashMap.newKeySet();
-
     private boolean registeringNexoFeatures;
     private boolean nexoFeaturesRegistered;
 
     public NeoForgeMinecraftRegistryHandler(NeoForgeNexoMinecraft nexo) {
         super(nexo);
+    }
+
+    public @NotNull AttachmentType<MinecraftDataModifiers.Store> getModifierAttachment() {
+        Class<AttachmentType<MinecraftDataModifiers.Store>> clazz = Nexo.type(AttachmentType.class);
+        return clazz.cast(Objects.requireNonNull(this.modifierAttachment, "Modifier attachment has not been initialized").value());
     }
 
     @Override
@@ -130,7 +131,7 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     @Override
-    public void registerBiomeDecoration(@NotNull DecorationBase decoration, @NotNull ResourceKey<PlacedFeature> feature, GenerationStep.@NotNull Decoration step) {
+    public void registerBiomeDecoration(@NotNull DecorationBase decoration, @NotNull ResourceKey<PlacedFeature> feature, @NotNull GenerationStep.Decoration step) {
         registerDynamicFeature(NeoForgeRegistries.Keys.BIOME_MODIFIERS, feature.location(), context -> {
             HolderGetter<Biome> lookup = context.lookup(Registries.BIOME);
             List<HolderSet<Biome>> targets = new ArrayList<>();
@@ -162,66 +163,9 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
         });
     }
 
-    private <M> void addDynamicRegistryListener(DynamicRegistryView view, MinecraftFeature.Type<?, M> type) {
-        view.registerEntryAdded(type.registry(), (r, raw, id, value) -> {
-            Holder.Reference<M> holder = view.getOptional(type.registry()).flatMap(registry -> registry.getHolder(raw)).orElseThrow();
-            emitFeatureRegistered(type.index(this.nexo(), holder));
-        });
-    }
-
     @Override
     public <T> Holder<T> registerBuiltinFeature(Registry<T> registry, ResourceLocation id, Supplier<T> feature) {
         return this.registerDeferred(registry, id, feature);
-    }
-
-    private <R> Holder<R> registerDeferred(Registry<R> registry, ResourceLocation id, Supplier<R> feature) {
-        if (this.registeringNexoFeatures || this.firedRegistries.contains(registry.key())) {
-            // NeoForge unfreezes every registry before dispatching the first RegisterEvent. Nexo initializes
-            // its mods from that event and registers directly so every feature is usable during its entrypoint,
-            // matching Fabric. Registrations made after a registry's event use the same open window.
-            return Registry.registerForHolder(registry, id, feature.get());
-        }
-        return getOrCreateDeferredRegister(registry, id.getNamespace()).register(id.getPath(), feature);
-    }
-
-    @Override
-    protected <T> Registry<T> createRegistry(ResourceKey<Registry<T>> registryKey) {
-        DeferredRegister<T> deferredRegistry = DeferredRegister.create(registryKey, Nexo.MOD_ID);
-        Registry<T> registry = deferredRegistry.makeRegistry(builder -> {
-        });
-        NeoForgeNexoMinecraft nexo = (NeoForgeNexoMinecraft) this.nexo();
-        deferredRegistry.register(nexo.modBus());
-        deferredRegistries.computeIfAbsent(registry, key -> new HashMap<>()).put(Nexo.MOD_ID, deferredRegistry);
-        return registry;
-    }
-
-    @Override
-    protected <M> void addBuiltinRegistryListener(MinecraftFeature.Type<?, M> type) {
-        Consumer<Registry<M>> listener = registry -> {
-            Consumer<Holder<M>> consumer = (holder) -> {
-                emitFeatureRegistered(type.index(this.nexo(), holder));
-            };
-            registry.addCallback((AddCallback<M>) (r, raw, id, value) -> {
-                // Look the holder up by key: the raw id only matches the appended byId index during
-                // mod-order dispatch, not while NeoForge replays a snapshot (revertToVanilla).
-                consumer.accept(r.getHolder(id).orElseThrow());
-            });
-            registry.holders().toList().forEach(consumer);
-        };
-        if (type.registryType() == MinecraftFeature.RegistryType.CUSTOM) {
-            listener.accept(this.getOrCreateRegistry(Objects.requireNonNull(type.registry(), "Custom feature type has no registry")));
-        } else {
-            RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY).registry(type.registry()).ifPresent(listener);
-        }
-    }
-
-    @Override
-    protected void addAttributeRegistryListener() {
-        Consumer<Holder<Attribute>> consumer = holder -> emitFeatureRegistered(MinecraftAttributeData.index(this.nexo(), holder));
-        BuiltInRegistries.ATTRIBUTE.addCallback((AddCallback<Attribute>) (r, raw, id, value) -> {
-            consumer.accept(r.getHolder(id).orElseThrow());
-        });
-        BuiltInRegistries.ATTRIBUTE.holders().toList().forEach(consumer);
     }
 
     @Override
@@ -241,26 +185,6 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
         dataAttachmentMap.put(data, holder);
     }
 
-    public @NotNull AttachmentType<MinecraftDataModifiers.Store> getModifierAttachment() {
-        Class<AttachmentType<MinecraftDataModifiers.Store>> clazz = Nexo.type(AttachmentType.class);
-        return clazz.cast(Objects.requireNonNull(this.modifierAttachment, "Modifier attachment has not been initialized").value());
-    }
-
-    public <D> @NotNull AttachmentType<D> getDataAttachment(@NotNull DataBase<D> data) {
-        Class<AttachmentType<D>> clazz = Nexo.type(AttachmentType.class);
-        return clazz.cast(dataAttachmentMap.get(data).value());
-    }
-
-    public @NotNull List<@NotNull DataBase<?>> getAttachedData(@NotNull IAttachmentHolder target) {
-        List<@NotNull DataBase<?>> data = new ArrayList<>();
-        for (Map.Entry<DataBase<?>, Holder<AttachmentType<?>>> entry : dataAttachmentMap.entrySet()) {
-            if (target.hasData(entry.getValue().value())) {
-                data.add(entry.getKey());
-            }
-        }
-        return data;
-    }
-
     @Override
     public void registerFluidType(@NotNull MinecraftFluid.Entry entry) {
         ResourceLocation id = NexoMinecraft.rl(entry.location());
@@ -275,15 +199,6 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
                 .density(1000)
                 .temperature(300)
                 .viscosity(1000)));
-    }
-
-    public @NotNull FluidType getFluidType(@NotNull MinecraftFluid.Entry entry) {
-        ResourceLocation id = NexoMinecraft.rl(entry.location());
-        FluidType type = NeoForgeRegistries.FLUID_TYPES.get(id);
-        if (type == null) {
-            throw new IllegalStateException("FluidType is not registered for fluid " + id);
-        }
-        return type;
     }
 
     @Override
@@ -301,51 +216,9 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
         return new ExtendedMenuTypeImpl<>(this.nexo(), screen, menuCrafter);
     }
 
-    private static final class ExtendedMenuTypeImpl<D> extends MenuType<AbstractContainerMenu> implements MinecraftScreen.ExtendedMenuType<D> {
-
-        private final MinecraftScreen.MenuCrafter<D> menuCrafter;
-
-        public ExtendedMenuTypeImpl(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> screen, MinecraftScreen.MenuCrafter<D> menuCrafter) {
-            super(createMenuFactory(nexo, screen, menuCrafter), FeatureFlags.VANILLA_SET);
-            this.menuCrafter = menuCrafter;
-        }
-
-        private static <D> IContainerFactory<AbstractContainerMenu> createMenuFactory(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> screen, @NotNull MinecraftScreen.MenuCrafter<D> menuCrafter) {
-            return (id, inventory, buf) -> {
-                D data = NexoMinecraft.packetCodec(screen.data()).decode(buf);
-                Unit<?> owner = MinecraftScreenUnit.decodeOwner(nexo, buf, inventory.player.level());
-                return menuCrafter.craft(new MinecraftScreen.MenuParameters<>(MinecraftScreen.menuHolder(screen).value(), id, inventory, data, owner));
-            };
-        }
-
-        @Override
-        public @NotNull MenuType<?> type() {
-            return this;
-        }
-
-        @Override
-        public @NotNull MinecraftScreen.ExtendedMenu<D> craft(int id, @NotNull Inventory inventory, @NotNull D data, @Nullable Unit<?> owner) {
-            return this.menuCrafter.craft(new MinecraftScreen.MenuParameters<>(this, id, inventory, data, owner));
-        }
-
-    }
-
     @Override
     public @NotNull MinecraftFluid.ExtendedFluid craftFluid(@NotNull MinecraftFluid.Entry entry, boolean source) {
         return new ExtendedFluidImpl(entry, source);
-    }
-
-    private final class ExtendedFluidImpl extends MinecraftFluid.ExtendedFluid {
-
-        private ExtendedFluidImpl(@NotNull MinecraftFluid.Entry entry, boolean source) {
-            super(entry, source);
-        }
-
-        @Override
-        public @NotNull FluidType getFluidType() {
-            return NeoForgeMinecraftRegistryHandler.this.getFluidType(this.entry());
-        }
-
     }
 
     @Override
@@ -393,6 +266,92 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
         }
     }
 
+    @Override
+    protected <T> Registry<T> createRegistry(ResourceKey<Registry<T>> registryKey) {
+        DeferredRegister<T> deferredRegistry = DeferredRegister.create(registryKey, Nexo.MOD_ID);
+        Registry<T> registry = deferredRegistry.makeRegistry(builder -> {
+        });
+        NeoForgeNexoMinecraft nexo = (NeoForgeNexoMinecraft) this.nexo();
+        deferredRegistry.register(nexo.modBus());
+        deferredRegistries.computeIfAbsent(registry, key -> new HashMap<>()).put(Nexo.MOD_ID, deferredRegistry);
+        return registry;
+    }
+
+    @Override
+    protected <M> void addBuiltinRegistryListener(MinecraftFeature.Type<?, M> type) {
+        Consumer<Registry<M>> listener = registry -> {
+            Consumer<Holder<M>> consumer = (holder) -> {
+                emitFeatureRegistered(type.index(this.nexo(), holder));
+            };
+            registry.addCallback((AddCallback<M>) (r, raw, id, value) -> {
+                // Look the holder up by key: the raw id only matches the appended byId index during
+                // mod-order dispatch, not while NeoForge replays a snapshot (revertToVanilla).
+                consumer.accept(r.getHolder(id).orElseThrow());
+            });
+            registry.holders().toList().forEach(consumer);
+        };
+        if (type.registryType() == MinecraftFeature.RegistryType.CUSTOM) {
+            listener.accept(this.getOrCreateRegistry(Objects.requireNonNull(type.registry(), "Custom feature type has no registry")));
+        } else {
+            RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY).registry(type.registry()).ifPresent(listener);
+        }
+    }
+
+    @Override
+    protected void addAttributeRegistryListener() {
+        Consumer<Holder<Attribute>> consumer = holder -> emitFeatureRegistered(MinecraftAttributeData.index(this.nexo(), holder));
+        BuiltInRegistries.ATTRIBUTE.addCallback((AddCallback<Attribute>) (r, raw, id, value) -> {
+            consumer.accept(r.getHolder(id).orElseThrow());
+        });
+        BuiltInRegistries.ATTRIBUTE.holders().toList().forEach(consumer);
+    }
+
+    @Override
+    protected RegistryAccess localAccess() {
+        return null;
+    }
+
+    public <D> @NotNull AttachmentType<D> getDataAttachment(@NotNull DataBase<D> data) {
+        Class<AttachmentType<D>> clazz = Nexo.type(AttachmentType.class);
+        return clazz.cast(dataAttachmentMap.get(data).value());
+    }
+
+    public @NotNull List<@NotNull DataBase<?>> getAttachedData(@NotNull IAttachmentHolder target) {
+        List<@NotNull DataBase<?>> data = new ArrayList<>();
+        for (Map.Entry<DataBase<?>, Holder<AttachmentType<?>>> entry : dataAttachmentMap.entrySet()) {
+            if (target.hasData(entry.getValue().value())) {
+                data.add(entry.getKey());
+            }
+        }
+        return data;
+    }
+
+    public @NotNull FluidType getFluidType(@NotNull MinecraftFluid.Entry entry) {
+        ResourceLocation id = NexoMinecraft.rl(entry.location());
+        FluidType type = NeoForgeRegistries.FLUID_TYPES.get(id);
+        if (type == null) {
+            throw new IllegalStateException("FluidType is not registered for fluid " + id);
+        }
+        return type;
+    }
+
+    private <M> void addDynamicRegistryListener(DynamicRegistryView view, MinecraftFeature.Type<?, M> type) {
+        view.registerEntryAdded(type.registry(), (r, raw, id, value) -> {
+            Holder.Reference<M> holder = view.getOptional(type.registry()).flatMap(registry -> registry.getHolder(raw)).orElseThrow();
+            emitFeatureRegistered(type.index(this.nexo(), holder));
+        });
+    }
+
+    private <R> Holder<R> registerDeferred(Registry<R> registry, ResourceLocation id, Supplier<R> feature) {
+        if (this.registeringNexoFeatures || this.firedRegistries.contains(registry.key())) {
+            // NeoForge unfreezes every registry before dispatching the first RegisterEvent. Nexo initializes
+            // its mods from that event and registers directly so every feature is usable during its entrypoint,
+            // matching Fabric. Registrations made after a registry's event use the same open window.
+            return Registry.registerForHolder(registry, id, feature.get());
+        }
+        return getOrCreateDeferredRegister(registry, id.getNamespace()).register(id.getPath(), feature);
+    }
+
     private @Nullable IItemHandler createVaultHandler(@NotNull List<Vault.Slotted<ItemUnit>> vaults) {
         return vaults.isEmpty() ? null : new NeoForgeVaultItemHandler(this.nexo(), vaults);
     }
@@ -420,11 +379,6 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
         }
     }
 
-    @Override
-    protected RegistryAccess localAccess() {
-        return null;
-    }
-
     private <R> DeferredRegister<R> getOrCreateDeferredRegister(Registry<R> registry, String namespace) {
         DeferredRegister<?> deferredRegister = deferredRegistries
                 .computeIfAbsent(registry, r -> new HashMap<>())
@@ -435,6 +389,48 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
                 });
         Class<DeferredRegister<R>> clazz = Nexo.type(DeferredRegister.class);
         return clazz.cast(deferredRegister);
+    }
+
+    private static final class ExtendedMenuTypeImpl<D> extends MenuType<AbstractContainerMenu> implements MinecraftScreen.ExtendedMenuType<D> {
+
+        private final MinecraftScreen.MenuCrafter<D> menuCrafter;
+
+        private ExtendedMenuTypeImpl(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> screen, MinecraftScreen.MenuCrafter<D> menuCrafter) {
+            super(createMenuFactory(nexo, screen, menuCrafter), FeatureFlags.VANILLA_SET);
+            this.menuCrafter = menuCrafter;
+        }
+
+        @Override
+        public @NotNull MenuType<?> type() {
+            return this;
+        }
+
+        @Override
+        public @NotNull MinecraftScreen.ExtendedMenu<D> craft(int id, @NotNull Inventory inventory, @NotNull D data, @Nullable Unit<?> owner) {
+            return this.menuCrafter.craft(new MinecraftScreen.MenuParameters<>(this, id, inventory, data, owner));
+        }
+
+        private static <D> IContainerFactory<AbstractContainerMenu> createMenuFactory(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> screen, @NotNull MinecraftScreen.MenuCrafter<D> menuCrafter) {
+            return (id, inventory, buf) -> {
+                D data = NexoMinecraft.packetCodec(screen.data()).decode(buf);
+                Unit<?> owner = MinecraftScreenUnit.decodeOwner(nexo, buf, inventory.player.level());
+                return menuCrafter.craft(new MinecraftScreen.MenuParameters<>(MinecraftScreen.menuHolder(screen).value(), id, inventory, data, owner));
+            };
+        }
+
+    }
+
+    private final class ExtendedFluidImpl extends MinecraftFluid.ExtendedFluid {
+
+        private ExtendedFluidImpl(@NotNull MinecraftFluid.Entry entry, boolean source) {
+            super(entry, source);
+        }
+
+        @Override
+        public @NotNull FluidType getFluidType() {
+            return NeoForgeMinecraftRegistryHandler.this.getFluidType(this.entry());
+        }
+
     }
 
 }

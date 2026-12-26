@@ -17,7 +17,7 @@ public class SimpleEmitter extends EmitterBase {
     private final float rateOverDistance;
     private final @NotNull List<@NotNull Burst> bursts;
     private final @NotNull Shape shape;
-    private final ParticleBase.@NotNull Space simulationSpace;
+    private final @NotNull ParticleBase.Space simulationSpace;
     private final int maxParticles;
     private final @NotNull List<@NotNull ForceField> forceFields;
     private final @NotNull List<@NotNull EmitterBase> children;
@@ -31,7 +31,7 @@ public class SimpleEmitter extends EmitterBase {
             float rateOverDistance,
             @NotNull List<@NotNull Burst> bursts,
             @NotNull Shape shape,
-            ParticleBase.@NotNull Space simulationSpace,
+            @NotNull ParticleBase.Space simulationSpace,
             int maxParticles,
             @NotNull List<@NotNull ForceField> forceFields,
             @NotNull List<@NotNull EmitterBase> children
@@ -106,7 +106,7 @@ public class SimpleEmitter extends EmitterBase {
     }
 
     @Override
-    public ParticleBase.@NotNull Space simulationSpace() {
+    public @NotNull ParticleBase.Space simulationSpace() {
         return simulationSpace;
     }
 
@@ -144,7 +144,7 @@ public class SimpleEmitter extends EmitterBase {
         private float rateOverDistance = 0.0F;
         private final List<@NotNull Burst> bursts = new ArrayList<>();
         private @NotNull Shape shape = Shape.point();
-        private ParticleBase.@NotNull Space simulationSpace = ParticleBase.Space.WORLD;
+        private @NotNull ParticleBase.Space simulationSpace = ParticleBase.Space.WORLD;
         private int maxParticles = 1000;
         private final List<@NotNull ForceField> forceFields = new ArrayList<>();
         private final List<@NotNull EmitterBase> children = new ArrayList<>();
@@ -153,18 +153,8 @@ public class SimpleEmitter extends EmitterBase {
             this.particle = Objects.requireNonNull(particle, "particle");
         }
 
-        public @NotNull Builder duration(int durationTicks) {
-            this.durationTicks = durationTicks;
-            return this;
-        }
-
         public @NotNull Builder looping(boolean looping) {
             this.looping = looping;
-            return this;
-        }
-
-        public @NotNull Builder startDelay(int startDelayTicks) {
-            this.startDelayTicks = startDelayTicks;
             return this;
         }
 
@@ -178,21 +168,12 @@ public class SimpleEmitter extends EmitterBase {
             return this;
         }
 
-        public @NotNull Builder burst(@NotNull Burst burst) {
-            this.bursts.add(Objects.requireNonNull(burst, "burst"));
-            return this;
-        }
-
-        public @NotNull Builder burst(int count) {
-            return burst(Burst.of(count));
-        }
-
         public @NotNull Builder shape(@NotNull Shape shape) {
             this.shape = Objects.requireNonNull(shape, "shape");
             return this;
         }
 
-        public @NotNull Builder simulationSpace(ParticleBase.@NotNull Space simulationSpace) {
+        public @NotNull Builder simulationSpace(@NotNull ParticleBase.Space simulationSpace) {
             this.simulationSpace = Objects.requireNonNull(simulationSpace, "simulationSpace");
             return this;
         }
@@ -200,6 +181,25 @@ public class SimpleEmitter extends EmitterBase {
         public @NotNull Builder maxParticles(int maxParticles) {
             this.maxParticles = maxParticles;
             return this;
+        }
+
+        public @NotNull Builder duration(int durationTicks) {
+            this.durationTicks = durationTicks;
+            return this;
+        }
+
+        public @NotNull Builder startDelay(int startDelayTicks) {
+            this.startDelayTicks = startDelayTicks;
+            return this;
+        }
+
+        public @NotNull Builder burst(@NotNull Burst burst) {
+            this.bursts.add(Objects.requireNonNull(burst, "burst"));
+            return this;
+        }
+
+        public @NotNull Builder burst(int count) {
+            return burst(Burst.of(count));
         }
 
         public @NotNull Builder forceField(@NotNull ForceField forceField) {

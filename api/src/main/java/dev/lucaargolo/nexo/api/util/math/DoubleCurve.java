@@ -37,6 +37,22 @@ public final class DoubleCurve implements Curve<Double> {
         return sample(t);
     }
 
+    @Override
+    public boolean equals(@Nullable Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof DoubleCurve other)) {
+            return false;
+        }
+        return smooth == other.smooth && keys.equals(other.keys);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(keys, smooth);
+    }
+
     public double sample(double t) {
         double clamped = Math.clamp(t, 0.0, 1.0);
         int size = keys.size();
@@ -85,22 +101,6 @@ public final class DoubleCurve implements Curve<Double> {
         return new Builder();
     }
 
-    @Override
-    public boolean equals(@Nullable Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof DoubleCurve other)) {
-            return false;
-        }
-        return smooth == other.smooth && keys.equals(other.keys);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(keys, smooth);
-    }
-
     public record Key(double time, double value) {
 
         public Key {
@@ -119,13 +119,13 @@ public final class DoubleCurve implements Curve<Double> {
         private final List<@NotNull Key> keys = new ArrayList<>();
         private boolean smooth = false;
 
-        public @NotNull Builder key(double time, double value) {
-            this.keys.add(new Key(time, value));
+        public @NotNull Builder smooth(boolean smooth) {
+            this.smooth = smooth;
             return this;
         }
 
-        public @NotNull Builder smooth(boolean smooth) {
-            this.smooth = smooth;
+        public @NotNull Builder key(double time, double value) {
+            this.keys.add(new Key(time, value));
             return this;
         }
 

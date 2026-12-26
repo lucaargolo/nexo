@@ -17,14 +17,11 @@ public record MinecraftPacketPayload(@NotNull PacketBase<?, ?> packet, byte @Not
     private static final int MAX_DATA_SIZE = 1 << 20;
 
     public static final Type<MinecraftPacketPayload> TYPE = new Type<>(NexoMinecraft.rl(Location.of(Nexo.MOD_ID, "packet")));
+
     public static final StreamCodec<RegistryFriendlyByteBuf, MinecraftPacketPayload> CODEC = CustomPacketPayload.codec(
             MinecraftPacketPayload::encode,
             MinecraftPacketPayload::decode
     );
-
-    public static <D> @NotNull MinecraftPacketPayload of(@NotNull PacketBase<D, ?> packet, @NotNull D value) {
-        return new MinecraftPacketPayload(packet, encode(packet, value));
-    }
 
     @Override
     public @NotNull Type<? extends CustomPacketPayload> type() {
@@ -38,6 +35,10 @@ public record MinecraftPacketPayload(@NotNull PacketBase<?, ?> packet, byte @Not
         }
         buffer.writeVarInt(data.length);
         buffer.writeBytes(data);
+    }
+
+    public static <D> @NotNull MinecraftPacketPayload of(@NotNull PacketBase<D, ?> packet, @NotNull D value) {
+        return new MinecraftPacketPayload(packet, encode(packet, value));
     }
 
     private static @NotNull MinecraftPacketPayload decode(@NotNull RegistryFriendlyByteBuf buffer) {

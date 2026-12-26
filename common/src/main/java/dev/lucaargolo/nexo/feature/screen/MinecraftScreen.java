@@ -84,10 +84,6 @@ public final class MinecraftScreen extends ScreenBase<Text> {
         return menuCrafter(menuFactory);
     }
 
-    private static <M extends ExtendedMenu<?>> MinecraftScreen.MenuCrafter<?> menuCrafter(@NotNull Function<MenuParameters<?>, M> menuFactory) {
-        return parameters -> Nexo.<ExtendedMenu<Object>>type(ExtendedMenu.class).cast(menuFactory.apply(parameters));
-    }
-
     @SideExclusive(Side.CLIENT)
     public static @NotNull <M extends Screen> MinecraftScreen.ScreenCrafter<?> craftScreen(@NotNull NexoMinecraft nexo, @NotNull Utils.Extender<M> extender, @Nullable Function<ScreenParameters<?>, M> factory, @NotNull ScreenBase<?> feature) {
         extender.override("init", void.class, (screen, superCall) -> {
@@ -135,6 +131,23 @@ public final class MinecraftScreen extends ScreenBase<Text> {
         return screenFactory::apply;
     }
 
+    public static boolean isDynamicScreen(@NotNull ScreenBase<?> base) {
+        return base.role() != null;
+    }
+
+    public static <D> @NotNull ScreenCrafter<D> crafter(@NotNull ScreenBase<D> screen) {
+        Class<ScreenCrafter<D>> type = Nexo.type(ScreenCrafter.class);
+        return type.cast(identity(screen).crafter());
+    }
+
+    public static @NotNull Holder<MenuType<?>> menuHolder(@NotNull ScreenBase<?> screen) {
+        return identity(screen).menuHolder();
+    }
+
+    private static <M extends ExtendedMenu<?>> MinecraftScreen.MenuCrafter<?> menuCrafter(@NotNull Function<MenuParameters<?>, M> menuFactory) {
+        return parameters -> Nexo.<ExtendedMenu<Object>>type(ExtendedMenu.class).cast(menuFactory.apply(parameters));
+    }
+
     @SideExclusive(Side.CLIENT)
     private static @NotNull Location location(@NotNull NexoMinecraft nexo, @NotNull Screen screen) {
         if (screen instanceof AbstractContainerScreen<?> container) {
@@ -179,19 +192,6 @@ public final class MinecraftScreen extends ScreenBase<Text> {
                 .toLowerCase(Locale.ROOT);
     }
 
-    public static boolean isDynamicScreen(@NotNull ScreenBase<?> base) {
-        return base.role() != null;
-    }
-
-    public static <D> @NotNull ScreenCrafter<D> crafter(@NotNull ScreenBase<D> screen) {
-        Class<ScreenCrafter<D>> type = Nexo.type(ScreenCrafter.class);
-        return type.cast(identity(screen).crafter());
-    }
-
-    public static @NotNull Holder<MenuType<?>> menuHolder(@NotNull ScreenBase<?> screen) {
-        return identity(screen).menuHolder();
-    }
-
     private static @NotNull Identity identity(@NotNull ScreenBase<?> screen) {
         if (!(screen.identity() instanceof Identity identity)) {
             throw new IllegalStateException("Screen " + screen.location() + " does not have a valid screen identity");
@@ -199,49 +199,8 @@ public final class MinecraftScreen extends ScreenBase<Text> {
         return identity;
     }
 
-    public static final class Identity extends MinecraftFeature.Identity<ScreenCrafter<?>> {
-
-        private @Nullable ScreenCrafter<?> crafter;
-        private @Nullable Holder<MenuType<?>> menuHolder;
-
-        public Identity(@NotNull NexoMinecraft nexo, @NotNull Location location) {
-            super(nexo, location);
-        }
-
-        private void bindCrafter(@NotNull ScreenCrafter<?> crafter) {
-            this.crafter = crafter;
-        }
-
-        private @NotNull ScreenCrafter<?> crafter() {
-            if (this.crafter == null) {
-                throw new IllegalStateException("Screen " + location() + " has no Minecraft screen crafter");
-            }
-            return this.crafter;
-        }
-
-        private void bindMenu(@NotNull Holder<MenuType<?>> menuHolder) {
-            this.menuHolder = menuHolder;
-        }
-
-        private @NotNull Holder<MenuType<?>> menuHolder() {
-            if (this.menuHolder == null) {
-                throw new IllegalStateException("Screen " + location() + " has no Minecraft menu holder");
-            }
-            return this.menuHolder;
-        }
-
-    }
-
-    public record ScreenParameters<D>(@Nullable AbstractContainerMenu menu, @Nullable Inventory inventory, @NotNull Component title, @NotNull D data) {
-
-    }
-
     public interface ScreenCrafter<D> {
         @NotNull Screen craft(ScreenParameters<D> parameters);
-    }
-
-    public record MenuParameters<D>(@NotNull MenuType<?> type, int id, @NotNull Inventory inventory, @NotNull D data, @Nullable Unit<?> owner) {
-
     }
 
     public interface MenuCrafter<D> {
@@ -258,7 +217,48 @@ public final class MinecraftScreen extends ScreenBase<Text> {
 
     }
 
-    public static abstract class ExtendedMenu<D> extends AbstractContainerMenu {
+    public record ScreenParameters<D>(@Nullable AbstractContainerMenu menu, @Nullable Inventory inventory, @NotNull Component title, @NotNull D data) {
+
+    }
+
+    public record MenuParameters<D>(@NotNull MenuType<?> type, int id, @NotNull Inventory inventory, @NotNull D data, @Nullable Unit<?> owner) {
+
+    }
+
+    public static final class Identity extends MinecraftFeature.Identity<ScreenCrafter<?>> {
+
+        private @Nullable ScreenCrafter<?> crafter;
+        private @Nullable Holder<MenuType<?>> menuHolder;
+
+        public Identity(@NotNull NexoMinecraft nexo, @NotNull Location location) {
+            super(nexo, location);
+        }
+
+        private @NotNull ScreenCrafter<?> crafter() {
+            if (this.crafter == null) {
+                throw new IllegalStateException("Screen " + location() + " has no Minecraft screen crafter");
+            }
+            return this.crafter;
+        }
+
+        private @NotNull Holder<MenuType<?>> menuHolder() {
+            if (this.menuHolder == null) {
+                throw new IllegalStateException("Screen " + location() + " has no Minecraft menu holder");
+            }
+            return this.menuHolder;
+        }
+
+        private void bindCrafter(@NotNull ScreenCrafter<?> crafter) {
+            this.crafter = crafter;
+        }
+
+        private void bindMenu(@NotNull Holder<MenuType<?>> menuHolder) {
+            this.menuHolder = menuHolder;
+        }
+
+    }
+
+    public abstract static class ExtendedMenu<D> extends AbstractContainerMenu {
 
         @NotNull private final Inventory inventory;
         @NotNull private final D data;
@@ -279,12 +279,12 @@ public final class MinecraftScreen extends ScreenBase<Text> {
             return inventory;
         }
 
-        public Unit<?> owner() {
-            return owner;
-        }
-
         public D data() {
             return data;
+        }
+
+        public Unit<?> owner() {
+            return owner;
         }
         
     }

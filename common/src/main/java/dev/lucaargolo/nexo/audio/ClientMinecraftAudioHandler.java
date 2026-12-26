@@ -53,6 +53,23 @@ public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
     }
 
     @Override
+    public boolean isClientPlaying(@NotNull UUID playbackId) {
+        NexoSoundInstance soundInstance = activeSounds.get(playbackId);
+        if (soundInstance == null) {
+            return false;
+        }
+        if (soundInstance.isStopped()) {
+            activeSounds.remove(playbackId, soundInstance);
+            return false;
+        }
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft == null || minecraft.getSoundManager() == null) {
+            return false;
+        }
+        return minecraft.getSoundManager().isActive(soundInstance);
+    }
+
+    @Override
     protected void playClient(@NotNull MinecraftSoundUnit unit) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft == null) {
@@ -112,23 +129,6 @@ public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
                 manager.stop(mcSound, mcSource);
             }
         });
-    }
-
-    @Override
-    public boolean isClientPlaying(@NotNull UUID playbackId) {
-        NexoSoundInstance soundInstance = activeSounds.get(playbackId);
-        if (soundInstance == null) {
-            return false;
-        }
-        if (soundInstance.isStopped()) {
-            activeSounds.remove(playbackId, soundInstance);
-            return false;
-        }
-        Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft == null || minecraft.getSoundManager() == null) {
-            return false;
-        }
-        return minecraft.getSoundManager().isActive(soundInstance);
     }
 
     @Override
@@ -288,24 +288,6 @@ public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
             syncFromUnit();
         }
 
-        private void syncFromUnit() {
-            this.volume = unit.isPaused() ? 0.0F : unit.volume();
-            this.pitch = unit.pitch();
-            this.looping = unit.looping();
-            if (entity != null) {
-                this.x = entity.getX();
-                this.y = entity.getY();
-                this.z = entity.getZ();
-            } else {
-                Vector3d pos = unit.position();
-                if (pos != null) {
-                    this.x = pos.x;
-                    this.y = pos.y;
-                    this.z = pos.z;
-                }
-            }
-        }
-
         @Override
         public boolean canStartSilent() {
             return true;
@@ -324,6 +306,24 @@ public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
             this.stop();
             unit.markPlaying(false);
             activeSounds.remove(unit.playbackId(), this);
+        }
+
+        private void syncFromUnit() {
+            this.volume = unit.isPaused() ? 0.0F : unit.volume();
+            this.pitch = unit.pitch();
+            this.looping = unit.looping();
+            if (entity != null) {
+                this.x = entity.getX();
+                this.y = entity.getY();
+                this.z = entity.getZ();
+            } else {
+                Vector3d pos = unit.position();
+                if (pos != null) {
+                    this.x = pos.x;
+                    this.y = pos.y;
+                    this.z = pos.z;
+                }
+            }
         }
 
     }

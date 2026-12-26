@@ -21,13 +21,21 @@ import java.util.function.Supplier;
 @ApiStatus.NonExtendable
 public abstract class ModelResource extends Resource<ModelResource> {
 
-    private final @NotNull Supplier<Model> supplier;
     protected @Nullable Model model;
+
+    private final @NotNull Supplier<Model> supplier;
 
     @ApiStatus.Internal
     public ModelResource(@NotNull Location location, @NotNull Supplier<Model> supplier) {
         super(location);
         this.supplier = Objects.requireNonNull(supplier, "supplier");
+    }
+
+    public @NotNull Model model() {
+        if (model == null) {
+            model = Objects.requireNonNull(supplier.get());
+        }
+        return model;
     }
 
     @Override
@@ -38,13 +46,6 @@ public abstract class ModelResource extends Resource<ModelResource> {
     @Override
     public byte @Nullable [] data() {
         return this.model().data();
-    }
-
-    public @NotNull Model model() {
-        if (model == null) {
-            model = Objects.requireNonNull(supplier.get());
-        }
-        return model;
     }
 
     public static @NotNull ModelResource full(@NotNull Location location) {

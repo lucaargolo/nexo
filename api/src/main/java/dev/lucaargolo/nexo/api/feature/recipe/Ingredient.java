@@ -18,6 +18,9 @@ import java.util.function.Supplier;
 
 public interface Ingredient<U extends Unit<?>> extends Predicate<U> {
 
+    @Override
+    boolean test(@NotNull U unit);
+
     @NotNull Class<U> unitType();
 
     int amount();
@@ -25,9 +28,6 @@ public interface Ingredient<U extends Unit<?>> extends Predicate<U> {
     default boolean consumed() {
         return true;
     }
-
-    @Override
-    boolean test(@NotNull U unit);
 
     default @NotNull List<@NotNull U> examples() {
         return List.of();

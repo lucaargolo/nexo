@@ -8,6 +8,10 @@ import java.util.Objects;
 
 public interface AudioStream extends AutoCloseable {
 
+    @Override
+    default void close() throws IOException {
+    }
+
     @NotNull Audio.Format format();
 
     /**
@@ -15,10 +19,6 @@ public interface AudioStream extends AutoCloseable {
      * Returns an empty buffer when the end of the stream has been reached.
      */
     @NotNull ByteBuffer read(int maxBytes) throws IOException;
-
-    @Override
-    default void close() throws IOException {
-    }
 
     static @NotNull AudioStream fromPcm(@NotNull Audio.Format format, byte @NotNull [] pcm) {
         Objects.requireNonNull(format, "format");

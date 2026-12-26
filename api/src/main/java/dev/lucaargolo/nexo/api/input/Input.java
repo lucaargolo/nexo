@@ -5,6 +5,11 @@ import org.jetbrains.annotations.NotNull;
 
 public record Input(@NotNull Type type, @NotNull Key key) {
 
+    @Override
+    public @NotNull String toString() {
+        return type + "(" + key + ")";
+    }
+
     public static @NotNull Input keyboard(@NotNull Key key) {
         return new Input(Type.KEYBOARD, key);
     }
@@ -180,7 +185,6 @@ public record Input(@NotNull Type type, @NotNull Key key) {
         GAMEPAD_DPAD_LEFT
     }
 
-
     public enum Axis {
         MOUSE_X,
         MOUSE_Y,
@@ -191,10 +195,5 @@ public record Input(@NotNull Type type, @NotNull Key key) {
         GAMEPAD_RIGHT_Y,
         GAMEPAD_LEFT_TRIGGER,
         GAMEPAD_RIGHT_TRIGGER
-    }
-
-    @Override
-    public @NotNull String toString() {
-        return type + "(" + key + ")";
     }
 }

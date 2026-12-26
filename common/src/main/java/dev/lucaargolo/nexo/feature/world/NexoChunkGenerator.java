@@ -51,20 +51,11 @@ public final class NexoChunkGenerator extends ChunkGenerator {
         this.terrain = world.terrainGenerator();
     }
 
-    public static @NotNull MapCodec<NexoChunkGenerator> codec(@NotNull MapCodec<NexoBiomeSource> biomeCodec) {
-        return biomeCodec.xmap(NexoChunkGenerator::new, generator -> generator.source);
-    }
-
     @Override
     public ChunkGeneratorStructureState createState(HolderLookup<StructureSet> structures, RandomState random, long seed) {
         this.seed = seed;
         this.source.bindSeed(seed);
         return super.createState(structures, random, seed);
-    }
-
-    @Override
-    protected MapCodec<NexoChunkGenerator> codec() {
-        return this.source.nexo().getBuiltinHandler().chunkGeneratorCodec();
     }
 
     @Override
@@ -100,6 +91,35 @@ public final class NexoChunkGenerator extends ChunkGenerator {
     @Override
     public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState random, StructureManager structures, ChunkAccess chunk) {
         return CompletableFuture.supplyAsync(() -> fillChunk(chunk), Util.backgroundExecutor());
+    }
+
+    @Override
+    public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor level, RandomState random) {
+        Column column = columnCache.get();
+        column.generate(x, z);
+        for (int i = column.maxWritten; i >= column.minWritten; i--) {
+            if (type.isOpaque().test(column.states[i])) {
+                return getMinY() + i + 1;
+            }
+        }
+        return getMinY();
+    }
+
+    @Override
+    public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor level, RandomState random) {
+        Column column = columnCache.get();
+        column.generate(x, z);
+        return new NoiseColumn(getMinY(), Arrays.copyOf(column.states, column.states.length));
+    }
+
+    @Override
+    public void addDebugScreenInfo(List<String> info, RandomState random, BlockPos pos) {
+        info.add("Nexo: " + world.location());
+    }
+
+    @Override
+    protected MapCodec<NexoChunkGenerator> codec() {
+        return this.source.nexo().getBuiltinHandler().chunkGeneratorCodec();
     }
 
     private ChunkAccess fillChunk(ChunkAccess chunk) {
@@ -154,28 +174,8 @@ public final class NexoChunkGenerator extends ChunkGenerator {
         return chunk;
     }
 
-    @Override
-    public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor level, RandomState random) {
-        Column column = columnCache.get();
-        column.generate(x, z);
-        for (int i = column.maxWritten; i >= column.minWritten; i--) {
-            if (type.isOpaque().test(column.states[i])) {
-                return getMinY() + i + 1;
-            }
-        }
-        return getMinY();
-    }
-
-    @Override
-    public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor level, RandomState random) {
-        Column column = columnCache.get();
-        column.generate(x, z);
-        return new NoiseColumn(getMinY(), Arrays.copyOf(column.states, column.states.length));
-    }
-
-    @Override
-    public void addDebugScreenInfo(List<String> info, RandomState random, BlockPos pos) {
-        info.add("Nexo: " + world.location());
+    public static @NotNull MapCodec<NexoChunkGenerator> codec(@NotNull MapCodec<NexoBiomeSource> biomeCodec) {
+        return biomeCodec.xmap(NexoChunkGenerator::new, generator -> generator.source);
     }
 
     private final class Column implements TerrainGenerator.ColumnWriter {
@@ -192,43 +192,6 @@ public final class NexoChunkGenerator extends ChunkGenerator {
 
         Column() {
             Arrays.fill(states, AIR);
-        }
-
-        void generate(int x, int z) {
-            if (minWritten <= maxWritten) {
-                Arrays.fill(states, minWritten, maxWritten + 1, AIR);
-            }
-            minWritten = states.length;
-            maxWritten = -1;
-            terrain.generateColumn(x, z, this, source.biomeAt(x, seaLevel(), z), seed);
-        }
-
-        private BlockState resolveBlock(BlockBase block) {
-            if (block == lastBlock) {
-                return lastBlockState;
-            }
-            BlockState state = blockStates.get(block);
-            if (state == null) {
-                state = MinecraftFeature.BLOCK.convert(block).defaultBlockState();
-                blockStates.put(block, state);
-            }
-            lastBlock = block;
-            lastBlockState = state;
-            return state;
-        }
-
-        private BlockState resolveFluid(FluidBase fluid) {
-            if (fluid == lastFluid) {
-                return lastFluidState;
-            }
-            BlockState state = fluidStates.get(fluid);
-            if (state == null) {
-                state = MinecraftFeature.FLUID.convert(fluid).defaultFluidState().createLegacyBlock();
-                fluidStates.put(fluid, state);
-            }
-            lastFluid = fluid;
-            lastFluidState = state;
-            return state;
         }
 
         @Override
@@ -320,6 +283,43 @@ public final class NexoChunkGenerator extends ChunkGenerator {
                     maxWritten = end - 1;
                 }
             }
+        }
+
+        void generate(int x, int z) {
+            if (minWritten <= maxWritten) {
+                Arrays.fill(states, minWritten, maxWritten + 1, AIR);
+            }
+            minWritten = states.length;
+            maxWritten = -1;
+            terrain.generateColumn(x, z, this, source.biomeAt(x, seaLevel(), z), seed);
+        }
+
+        private BlockState resolveBlock(BlockBase block) {
+            if (block == lastBlock) {
+                return lastBlockState;
+            }
+            BlockState state = blockStates.get(block);
+            if (state == null) {
+                state = MinecraftFeature.BLOCK.convert(block).defaultBlockState();
+                blockStates.put(block, state);
+            }
+            lastBlock = block;
+            lastBlockState = state;
+            return state;
+        }
+
+        private BlockState resolveFluid(FluidBase fluid) {
+            if (fluid == lastFluid) {
+                return lastFluidState;
+            }
+            BlockState state = fluidStates.get(fluid);
+            if (state == null) {
+                state = MinecraftFeature.FLUID.convert(fluid).defaultFluidState().createLegacyBlock();
+                fluidStates.put(fluid, state);
+            }
+            lastFluid = fluid;
+            lastFluidState = state;
+            return state;
         }
 
     }

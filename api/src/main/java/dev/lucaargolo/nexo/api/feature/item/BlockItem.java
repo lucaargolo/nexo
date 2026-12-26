@@ -26,11 +26,6 @@ public class BlockItem extends ItemBase {
     }
 
     @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
-        return List.of();
-    }
-
-    @Override
     public @Nullable ItemCategoryBase category() {
         return category;
     }
@@ -38,6 +33,11 @@ public class BlockItem extends ItemBase {
     @Override
     public @Nullable Renderer<Graphics3D, ItemUnit> renderer() {
         return renderer;
+    }
+
+    @Override
+    public @NotNull List<@NotNull DataBase<?>> initialData() {
+        return List.of();
     }
 
     public static @Nullable Renderer<Graphics3D, ItemUnit> renderer(@Nullable Renderer<Graphics3D, BlockUnit> renderer) {

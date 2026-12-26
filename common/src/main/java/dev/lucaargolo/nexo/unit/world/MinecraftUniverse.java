@@ -182,15 +182,6 @@ public final class MinecraftUniverse implements Universe {
         return this;
     }
 
-    private void setModifiers(@NotNull Storage storage, @NotNull MinecraftDataModifiers.Store next) {
-        if (storage.modifiers.equals(next)) {
-            return;
-        }
-        storage.modifiers = next;
-        storage.setDirty();
-        this.syncModifiers(this, next);
-    }
-
     public void sync(@NotNull ServerPlayer player) {
         EntityUnit target = this.nexo.entityToUnit(player);
         Storage storage = this.storage();
@@ -203,6 +194,15 @@ public final class MinecraftUniverse implements Universe {
         if (!storage.modifiers.isEmpty()) {
             this.syncModifiers(target, storage.modifiers);
         }
+    }
+
+    private void setModifiers(@NotNull Storage storage, @NotNull MinecraftDataModifiers.Store next) {
+        if (storage.modifiers.equals(next)) {
+            return;
+        }
+        storage.modifiers = next;
+        storage.setDirty();
+        this.syncModifiers(this, next);
     }
 
     private void syncData(@NotNull PacketReceiver receiver, @NotNull DataBase<?> data, @Nullable Object value) {
@@ -250,11 +250,26 @@ public final class MinecraftUniverse implements Universe {
             return this.transientModifiers;
         }
 
+        @Override
+        public @NotNull CompoundTag save(@NotNull CompoundTag tag, @NotNull HolderLookup.Provider lookup) {
+            RegistryOps<Tag> ops = lookup.createSerializationContext(NbtOps.INSTANCE);
+            for (Map.Entry<Location, Object> entry : this.values.entrySet()) {
+                DataBase<?> data = this.nexo.getFeature(Feature.Type.data(), entry.getKey());
+                if (data != null && data.persistent()) {
+                    encode(tag, entry.getKey(), data, entry.getValue(), ops);
+                }
+            }
+            if (!this.modifiers.isEmpty()) {
+                tag.put(MODIFIERS_KEY, MinecraftDataModifiers.toTag(this.modifiers));
+            }
+            return tag;
+        }
+
         private static @NotNull Factory<Storage> factory(@NotNull NexoMinecraft nexo) {
             return new Factory<>(() -> new Storage(nexo), (tag, lookup) -> load(nexo, tag, lookup), DataFixTypes.LEVEL);
         }
 
-        private static @NotNull Storage load(@NotNull NexoMinecraft nexo, @NotNull CompoundTag tag, HolderLookup.@NotNull Provider lookup) {
+        private static @NotNull Storage load(@NotNull NexoMinecraft nexo, @NotNull CompoundTag tag, @NotNull HolderLookup.Provider lookup) {
             Storage storage = new Storage(nexo);
             RegistryOps<Tag> ops = lookup.createSerializationContext(NbtOps.INSTANCE);
             for (String key : tag.getAllKeys()) {
@@ -280,21 +295,6 @@ public final class MinecraftUniverse implements Universe {
             codec.parse(ops, element)
                     .resultOrPartial(err -> NexoMinecraft.LOGGER.error("Failed to decode universe data {}: {}", location, err))
                     .ifPresent(value -> storage.values.put(location, value));
-        }
-
-        @Override
-        public @NotNull CompoundTag save(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider lookup) {
-            RegistryOps<Tag> ops = lookup.createSerializationContext(NbtOps.INSTANCE);
-            for (Map.Entry<Location, Object> entry : this.values.entrySet()) {
-                DataBase<?> data = this.nexo.getFeature(Feature.Type.data(), entry.getKey());
-                if (data != null && data.persistent()) {
-                    encode(tag, entry.getKey(), data, entry.getValue(), ops);
-                }
-            }
-            if (!this.modifiers.isEmpty()) {
-                tag.put(MODIFIERS_KEY, MinecraftDataModifiers.toTag(this.modifiers));
-            }
-            return tag;
         }
 
         @SuppressWarnings("unchecked")

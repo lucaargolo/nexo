@@ -32,11 +32,6 @@ public final class NeoForgeMinecraftFluidUnit extends MinecraftFluidUnit impleme
         this.stack = stack.isEmpty() ? FluidStack.EMPTY : stack.copy();
     }
 
-    public static @NotNull NeoForgeMinecraftFluidUnit fromStack(@NotNull NexoMinecraft nexo, @NotNull FluidStack stack) {
-        FluidBase feature = MinecraftFeature.FLUID.convert(nexo, stack.isEmpty() ? Fluids.WATER : stack.getFluid());
-        return new NeoForgeMinecraftFluidUnit(nexo, feature, feature.role(), null, null, stack);
-    }
-
     @Override
     public @NotNull FluidStack get() {
         return this.stack;
@@ -93,11 +88,6 @@ public final class NeoForgeMinecraftFluidUnit extends MinecraftFluidUnit impleme
     }
 
     @Override
-    protected @NotNull MinecraftFluidUnit setState(@NotNull FluidState state) {
-        return new NeoForgeMinecraftFluidUnit(this.nexo, this.feature, this.role, this.world, this.position, state);
-    }
-
-    @Override
     public boolean equals(Object object) {
         return this == object || object instanceof NeoForgeMinecraftFluidUnit unit && this.stack.equals(unit.stack);
     }
@@ -105,6 +95,11 @@ public final class NeoForgeMinecraftFluidUnit extends MinecraftFluidUnit impleme
     @Override
     public int hashCode() {
         return this.stack.hashCode();
+    }
+
+    @Override
+    protected @NotNull MinecraftFluidUnit setState(@NotNull FluidState state) {
+        return new NeoForgeMinecraftFluidUnit(this.nexo, this.feature, this.role, this.world, this.position, state);
     }
 
     private @NotNull FluidUnit change(int amount, int divisor, boolean increment) {
@@ -132,6 +127,11 @@ public final class NeoForgeMinecraftFluidUnit extends MinecraftFluidUnit impleme
         FluidStack stack = this.stack.copy();
         stack.setAmount(Math.toIntExact(result));
         return new NeoForgeMinecraftFluidUnit(this.nexo, this.feature, this.role, this.world, this.position, stack);
+    }
+
+    public static @NotNull NeoForgeMinecraftFluidUnit fromStack(@NotNull NexoMinecraft nexo, @NotNull FluidStack stack) {
+        FluidBase feature = MinecraftFeature.FLUID.convert(nexo, stack.isEmpty() ? Fluids.WATER : stack.getFluid());
+        return new NeoForgeMinecraftFluidUnit(nexo, feature, feature.role(), null, null, stack);
     }
 
     private static @NotNull FluidStack stack(@NotNull FluidState state) {

@@ -32,11 +32,12 @@ import java.util.function.Function;
 @SideExclusive(Side.CLIENT)
 public final class NexoUnbakedModel<M, U> implements UnbakedModel {
 
-    private final @NotNull NexoMinecraft nexo;
     final @NotNull Class<M> type;
     final @NotNull M base;
     final @NotNull Function<M, U> factory;
     final @NotNull StaticRenderer<Graphics3D, U> renderer;
+
+    private final @NotNull NexoMinecraft nexo;
 
     public NexoUnbakedModel(
             @NotNull NexoMinecraft nexo,
@@ -79,16 +80,6 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
         );
     }
 
-    private static @NotNull TextureAtlasSprite getParticleSprite(
-            @NotNull Renderer<?, ?> renderer,
-            @NotNull Function<Material, TextureAtlasSprite> textureGetter
-    ) {
-        @SuppressWarnings("checkstyle:NoFullyQualifiedClassName")
-        dev.lucaargolo.nexo.api.render.Material<?> particle = renderer.material("particle");
-        Location location = particle == null ? null : particle.location();
-        return textureGetter.apply(new Material(InventoryMenu.BLOCK_ATLAS, location == null ? MissingTextureAtlasSprite.getLocation() : NexoMinecraft.rl(location)));
-    }
-
     public static @NotNull UnbakedModel builtin(@NotNull Renderer<?, ?> renderer) {
         Objects.requireNonNull(renderer, "renderer");
         return new UnbakedModel() {
@@ -107,27 +98,6 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
                 return new NexoBuiltInModel(getItemTransforms(renderer::transform), ItemOverrides.EMPTY, getParticleSprite(renderer, pSpriteGetter), renderer::light);
             }
         };
-    }
-
-    public static final class NexoBuiltInModel extends BuiltInModel {
-
-        private static final @NotNull Location GUI_LOCATION = Location.of("minecraft", "gui");
-
-        private final @NotNull Function<Location, @Nullable Vector3f> light;
-
-        private NexoBuiltInModel(
-                @NotNull ItemTransforms transforms,
-                @NotNull ItemOverrides overrides,
-                @NotNull TextureAtlasSprite particle,
-                @NotNull Function<Location, @Nullable Vector3f> light
-        ) {
-            super(transforms, overrides, particle, light.apply(GUI_LOCATION) == null);
-            this.light = light;
-        }
-
-        public @Nullable Vector3f light(@NotNull Location location) {
-            return light.apply(location);
-        }
     }
 
     public static @NotNull ItemTransforms getItemTransforms(@NotNull Function<Location, Transform> function) {
@@ -159,6 +129,16 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
         );
     }
 
+    private static @NotNull TextureAtlasSprite getParticleSprite(
+            @NotNull Renderer<?, ?> renderer,
+            @NotNull Function<Material, TextureAtlasSprite> textureGetter
+    ) {
+        @SuppressWarnings("checkstyle:NoFullyQualifiedClassName")
+        dev.lucaargolo.nexo.api.render.Material<?> particle = renderer.material("particle");
+        Location location = particle == null ? null : particle.location();
+        return textureGetter.apply(new Material(InventoryMenu.BLOCK_ATLAS, location == null ? MissingTextureAtlasSprite.getLocation() : NexoMinecraft.rl(location)));
+    }
+
     private static @NotNull ItemTransform transform(
             @NotNull Function<Location, Transform> function,
             @NotNull ItemDisplayContext context
@@ -170,6 +150,27 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
                 new Vector3f(transform.translation()).mul(0.0625F),
                 new Vector3f(transform.scale())
         );
+    }
+
+    public static final class NexoBuiltInModel extends BuiltInModel {
+
+        private static final @NotNull Location GUI_LOCATION = Location.of("minecraft", "gui");
+
+        private final @NotNull Function<Location, @Nullable Vector3f> light;
+
+        private NexoBuiltInModel(
+                @NotNull ItemTransforms transforms,
+                @NotNull ItemOverrides overrides,
+                @NotNull TextureAtlasSprite particle,
+                @NotNull Function<Location, @Nullable Vector3f> light
+        ) {
+            super(transforms, overrides, particle, light.apply(GUI_LOCATION) == null);
+            this.light = light;
+        }
+
+        public @Nullable Vector3f light(@NotNull Location location) {
+            return light.apply(location);
+        }
     }
 
 }

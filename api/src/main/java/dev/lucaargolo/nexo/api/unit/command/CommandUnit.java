@@ -27,7 +27,6 @@ public abstract class CommandUnit extends Unit<CommandBase> implements SideProvi
     private final @Nullable Node node;
     private final @NotNull List<@NotNull Node> path = new ArrayList<>();
     private final @NotNull String input;
-
     private final @NotNull Map<@NotNull String, @NotNull Object> arguments = new LinkedHashMap<>();
 
     @ApiStatus.Internal
@@ -61,18 +60,18 @@ public abstract class CommandUnit extends Unit<CommandBase> implements SideProvi
         return Collections.unmodifiableList(path);
     }
 
-    public abstract @Nullable EntityUnit entity();
-
-    public abstract @Nullable WorldUnit world();
+    public @NotNull String input() {
+        return input;
+    }
 
     @Override
     public @NotNull Side side() {
         return feature.side();
     }
 
-    public @NotNull String input() {
-        return input;
-    }
+    public abstract @Nullable EntityUnit entity();
+
+    public abstract @Nullable WorldUnit world();
 
     public <T> @NotNull T argument(@NotNull String name, @NotNull DataBase<T> data) {
         Objects.requireNonNull(name, "name");

@@ -97,18 +97,18 @@ public final class StructureTemplate {
         return new Builder(size);
     }
 
+    @FunctionalInterface
+    public interface BlockCallback {
+
+        void onPlaced(@NotNull WorldUnit world, @NotNull Vector3i pos, @NotNull BlockBase block, @Nullable String marker, @NotNull RandomGenerator random);
+
+    }
+
     public record Entry(int x, int y, int z, @NotNull BlockBase block, @Nullable String marker) {
 
         public Entry {
             Objects.requireNonNull(block, "block");
         }
-
-    }
-
-    @FunctionalInterface
-    public interface BlockCallback {
-
-        void onPlaced(@NotNull WorldUnit world, @NotNull Vector3i pos, @NotNull BlockBase block, @Nullable String marker, @NotNull RandomGenerator random);
 
     }
 

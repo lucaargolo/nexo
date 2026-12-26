@@ -115,12 +115,6 @@ public final class TreeDecoration extends DecorationBase {
             return this;
         }
 
-        public @NotNull Builder height(int minHeight, int maxHeight) {
-            this.minHeight = minHeight;
-            this.maxHeight = maxHeight;
-            return this;
-        }
-
         public @NotNull Builder soil(@Nullable BlockBase soil) {
             this.soil = soil;
             return this;
@@ -131,18 +125,8 @@ public final class TreeDecoration extends DecorationBase {
             return this;
         }
 
-        public @NotNull Builder biome(@NotNull Location biome) {
-            this.biomes.add(Objects.requireNonNull(biome, "biome"));
-            return this;
-        }
-
         public @NotNull Builder biomes(@NotNull Set<@NotNull Location> biomes) {
             this.biomes.addAll(Objects.requireNonNull(biomes, "biomes"));
-            return this;
-        }
-
-        public @NotNull Builder world(@NotNull Location world) {
-            this.worlds.add(Objects.requireNonNull(world, "world"));
             return this;
         }
 
@@ -151,13 +135,29 @@ public final class TreeDecoration extends DecorationBase {
             return this;
         }
 
-        public @NotNull Builder biomeTag(Feature.@NotNull Tag tag) {
-            this.biomeTags.add(Objects.requireNonNull(tag, "tag"));
+        public @NotNull Builder biomeTags(@NotNull Set<Feature.@NotNull Tag> tags) {
+            this.biomeTags.addAll(Objects.requireNonNull(tags, "tags"));
             return this;
         }
 
-        public @NotNull Builder biomeTags(@NotNull Set<Feature.@NotNull Tag> tags) {
-            this.biomeTags.addAll(Objects.requireNonNull(tags, "tags"));
+        public @NotNull Builder height(int minHeight, int maxHeight) {
+            this.minHeight = minHeight;
+            this.maxHeight = maxHeight;
+            return this;
+        }
+
+        public @NotNull Builder biome(@NotNull Location biome) {
+            this.biomes.add(Objects.requireNonNull(biome, "biome"));
+            return this;
+        }
+
+        public @NotNull Builder world(@NotNull Location world) {
+            this.worlds.add(Objects.requireNonNull(world, "world"));
+            return this;
+        }
+
+        public @NotNull Builder biomeTag(@NotNull Feature.Tag tag) {
+            this.biomeTags.add(Objects.requireNonNull(tag, "tag"));
             return this;
         }
 

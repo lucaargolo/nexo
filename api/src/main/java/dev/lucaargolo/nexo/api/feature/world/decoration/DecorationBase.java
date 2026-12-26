@@ -37,8 +37,6 @@ public abstract class DecorationBase extends Feature<DecorationBase, Unit<Decora
         this.biomeTags = Set.copyOf(biomeTags);
     }
 
-    public abstract boolean generate(@NotNull WorldUnit world, @NotNull Vector3i origin, @NotNull RandomGenerator random);
-
     public final @NotNull Stage stage() {
         return stage;
     }
@@ -64,11 +62,20 @@ public abstract class DecorationBase extends Feature<DecorationBase, Unit<Decora
         return Type.DECORATION;
     }
 
+    public abstract boolean generate(@NotNull WorldUnit world, @NotNull Vector3i origin, @NotNull RandomGenerator random);
+
     public enum Stage {
         UNDERGROUND,
         SURFACE,
         VEGETATION,
         TOP
+    }
+
+    @FunctionalInterface
+    public interface Generator {
+
+        boolean generate(@NotNull WorldUnit world, @NotNull Vector3i origin, @NotNull RandomGenerator random);
+
     }
 
     public record Placement(
@@ -138,13 +145,6 @@ public abstract class DecorationBase extends Feature<DecorationBase, Unit<Decora
             TRIANGLE,
             CAVE
         }
-
-    }
-
-    @FunctionalInterface
-    public interface Generator {
-
-        boolean generate(@NotNull WorldUnit world, @NotNull Vector3i origin, @NotNull RandomGenerator random);
 
     }
 

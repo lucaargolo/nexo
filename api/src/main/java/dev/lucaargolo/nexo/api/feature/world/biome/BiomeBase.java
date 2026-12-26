@@ -97,35 +97,6 @@ public abstract class BiomeBase extends Feature<BiomeBase, Unit<BiomeBase>> {
         SNOW
     }
 
-    public record Spawn(
-            @NotNull Location entity,
-            @NotNull Category category,
-            int weight,
-            int minCount,
-            int maxCount
-    ) {
-
-        public Spawn {
-            Objects.requireNonNull(entity, "entity");
-            Objects.requireNonNull(category, "category");
-            if (weight < 1) {
-                throw new IllegalArgumentException("Spawn weight must be positive");
-            }
-            if (minCount < 1 || maxCount < minCount) {
-                throw new IllegalArgumentException("Invalid spawn group count range");
-            }
-        }
-
-        public enum Category {
-            CREATURE,
-            MONSTER,
-            AMBIENT,
-            WATER,
-            MISC
-        }
-
-    }
-
     public sealed interface Placement {
 
         @NotNull Location world();
@@ -153,6 +124,35 @@ public abstract class BiomeBase extends Feature<BiomeBase, Unit<BiomeBase>> {
                 this(world, temperature, humidity, 0.0F, 0.0F, 0.0F);
             }
 
+        }
+
+    }
+
+    public record Spawn(
+            @NotNull Location entity,
+            @NotNull Category category,
+            int weight,
+            int minCount,
+            int maxCount
+    ) {
+
+        public Spawn {
+            Objects.requireNonNull(entity, "entity");
+            Objects.requireNonNull(category, "category");
+            if (weight < 1) {
+                throw new IllegalArgumentException("Spawn weight must be positive");
+            }
+            if (minCount < 1 || maxCount < minCount) {
+                throw new IllegalArgumentException("Invalid spawn group count range");
+            }
+        }
+
+        public enum Category {
+            CREATURE,
+            MONSTER,
+            AMBIENT,
+            WATER,
+            MISC
         }
 
     }

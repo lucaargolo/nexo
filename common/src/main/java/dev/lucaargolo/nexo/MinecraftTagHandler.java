@@ -70,21 +70,13 @@ public final class MinecraftTagHandler {
     @SuppressWarnings("unchecked")
     public <T extends Feature<T, U>, U extends Unit<T>> void tag(
             @NotNull Feature.Type<T, U> type,
-            Feature.@NotNull Tag tag,
+            @NotNull Feature.Tag tag,
             @NotNull Consumer<Feature.Tag.@NotNull Builder<T>> consumer
     ) {
         Objects.requireNonNull(type, "type");
         Objects.requireNonNull(tag, "tag");
         Objects.requireNonNull(consumer, "consumer");
         addMutation(type, tag, (Consumer<Feature.Tag.Builder<?>>) (Consumer<?>) consumer);
-    }
-
-    private void addMutation(@NotNull Feature.Type<?, ?> type, Feature.@NotNull Tag tag, @NotNull Consumer<Feature.Tag.Builder<?>> consumer) {
-        this.mutations
-                .computeIfAbsent(type, k -> new ConcurrentHashMap<>())
-                .computeIfAbsent(tag, k -> new CopyOnWriteArrayList<>())
-                .add(consumer);
-        this.localCache.remove(type);
     }
 
     public @NotNull Set<Feature.@NotNull Tag> getTags(@NotNull Feature<?, ?> feature) {
@@ -111,7 +103,7 @@ public final class MinecraftTagHandler {
     }
 
     @SuppressWarnings("unchecked")
-    public boolean isTagged(@NotNull Feature<?, ?> feature, Feature.@NotNull Tag tag) {
+    public boolean isTagged(@NotNull Feature<?, ?> feature, @NotNull Feature.Tag tag) {
         Objects.requireNonNull(feature, "feature");
         Objects.requireNonNull(tag, "tag");
         MinecraftFeature.Type<?, ?> mcType = MinecraftFeature.of(feature.type());
@@ -142,7 +134,7 @@ public final class MinecraftTagHandler {
     @SuppressWarnings("unchecked")
     public <T extends Feature<T, U>, U extends Unit<T>> @NotNull Collection<@NotNull T> getFeatures(
             @NotNull Feature.Type<T, U> type,
-            Feature.@NotNull Tag tag
+            @NotNull Feature.Tag tag
     ) {
         Objects.requireNonNull(type, "type");
         Objects.requireNonNull(tag, "tag");
@@ -171,8 +163,6 @@ public final class MinecraftTagHandler {
         }
         return List.copyOf(result);
     }
-
-    // --- TagLoaderMixin Bridge ---
 
     public @Nullable Object beforeTagLoaderBuild(
             @NotNull String directory,
@@ -240,20 +230,13 @@ public final class MinecraftTagHandler {
         return Collections.unmodifiableMap(updated);
     }
 
-    private static @NotNull List<TagLoader.EntryWithSource> mutableEntries(
-            @NotNull Map<ResourceLocation, List<TagLoader.EntryWithSource>> builders,
-            @NotNull ResourceLocation key
-    ) {
-        List<TagLoader.EntryWithSource> list = builders.get(key);
-        if (list instanceof ArrayList<TagLoader.EntryWithSource>) {
-            return list;
-        }
-        List<TagLoader.EntryWithSource> mutable = list == null ? new ArrayList<>() : new ArrayList<>(list);
-        builders.put(key, mutable);
-        return mutable;
+    private void addMutation(@NotNull Feature.Type<?, ?> type, @NotNull Feature.Tag tag, @NotNull Consumer<Feature.Tag.Builder<?>> consumer) {
+        this.mutations
+                .computeIfAbsent(type, k -> new ConcurrentHashMap<>())
+                .computeIfAbsent(tag, k -> new CopyOnWriteArrayList<>())
+                .add(consumer);
+        this.localCache.remove(type);
     }
-
-    // --- Helpers ---
 
     private void replay(@NotNull Feature.Type<?, ?> type, @NotNull Function<Feature.Tag, Feature.Tag.Builder<?>> builderFor) {
         Map<Feature.Tag, List<Consumer<Feature.Tag.Builder<?>>>> stored = this.mutations.get(type);
@@ -276,9 +259,44 @@ public final class MinecraftTagHandler {
         });
     }
 
+    private boolean useRegistryTags(@NotNull MinecraftFeature.Type<?, ?> mcType) {
+        if (mcType.registryType() != MinecraftFeature.RegistryType.BUILTIN || mcType.registry() == null) {
+            return false;
+        }
+        if (this.loadedRegistryTypes.contains(mcType.featureType())) {
+            return true;
+        }
+        Registry<?> registry = lookupRegistry(mcType.registry());
+        return registry != null && registry.getTagNames().findAny().isPresent();
+    }
+
+    private @Nullable Registry<?> lookupRegistry(@Nullable ResourceKey<? extends Registry<?>> key) {
+        if (key == null) {
+            return null;
+        }
+        try {
+            return this.nexo.getRegistryHandler().access().registry(key).orElse(null);
+        } catch (RuntimeException ignored) {
+            return null;
+        }
+    }
+
+    private static @NotNull List<TagLoader.EntryWithSource> mutableEntries(
+            @NotNull Map<ResourceLocation, List<TagLoader.EntryWithSource>> builders,
+            @NotNull ResourceLocation key
+    ) {
+        List<TagLoader.EntryWithSource> list = builders.get(key);
+        if (list instanceof ArrayList<TagLoader.EntryWithSource>) {
+            return list;
+        }
+        List<TagLoader.EntryWithSource> mutable = list == null ? new ArrayList<>() : new ArrayList<>(list);
+        builders.put(key, mutable);
+        return mutable;
+    }
+
     private static boolean matchesLocal(
             @NotNull Feature<?, ?> feature,
-            Feature.@NotNull Tag tag,
+            @NotNull Feature.Tag tag,
             @NotNull Map<Feature.Tag, LocalBucket<?>> buckets,
             @NotNull Set<Feature.Tag> visiting
     ) {
@@ -308,28 +326,6 @@ public final class MinecraftTagHandler {
         return false;
     }
 
-    private boolean useRegistryTags(@NotNull MinecraftFeature.Type<?, ?> mcType) {
-        if (mcType.registryType() != MinecraftFeature.RegistryType.BUILTIN || mcType.registry() == null) {
-            return false;
-        }
-        if (this.loadedRegistryTypes.contains(mcType.featureType())) {
-            return true;
-        }
-        Registry<?> registry = lookupRegistry(mcType.registry());
-        return registry != null && registry.getTagNames().findAny().isPresent();
-    }
-
-    private @Nullable Registry<?> lookupRegistry(@Nullable ResourceKey<? extends Registry<?>> key) {
-        if (key == null) {
-            return null;
-        }
-        try {
-            return this.nexo.getRegistryHandler().access().registry(key).orElse(null);
-        } catch (RuntimeException ignored) {
-            return null;
-        }
-    }
-
     @SuppressWarnings("unchecked")
     private static <T extends Feature<?, ?>, M> @Nullable Holder<M> holderOf(
             @NotNull MinecraftFeature.Type<T, M> mcType,
@@ -348,63 +344,63 @@ public final class MinecraftTagHandler {
         }
 
         @Override
-        public Feature.Tag.@NotNull Builder<T> add(@NotNull T feature) {
+        public @NotNull Feature.Tag.Builder<T> add(@NotNull T feature) {
             return add(feature.location());
         }
 
         @Override
-        public Feature.Tag.@NotNull Builder<T> add(@NotNull Location location) {
+        public @NotNull Feature.Tag.Builder<T> add(@NotNull Location location) {
             return addEntry(location, false);
         }
 
         @Override
-        public Feature.Tag.@NotNull Builder<T> addOptional(@NotNull Location location) {
+        public @NotNull Feature.Tag.Builder<T> addOptional(@NotNull Location location) {
             return addEntry(location, true);
         }
 
         @Override
-        public Feature.Tag.@NotNull Builder<T> addTag(Feature.@NotNull Tag tag) {
+        public @NotNull Feature.Tag.Builder<T> addTag(@NotNull Feature.Tag tag) {
             return addTagEntry(tag, false);
         }
 
         @Override
-        public Feature.Tag.@NotNull Builder<T> addOptionalTag(Feature.@NotNull Tag tag) {
+        public @NotNull Feature.Tag.Builder<T> addOptionalTag(@NotNull Feature.Tag tag) {
             return addTagEntry(tag, true);
         }
 
         @Override
-        public Feature.Tag.@NotNull Builder<T> remove(@NotNull T feature) {
+        public @NotNull Feature.Tag.Builder<T> remove(@NotNull T feature) {
             return remove(feature.location());
         }
 
         @Override
-        public Feature.Tag.@NotNull Builder<T> remove(@NotNull Location location) {
+        public @NotNull Feature.Tag.Builder<T> remove(@NotNull Location location) {
             removedElements.add(NexoMinecraft.rl(location));
             return this;
         }
 
         @Override
-        public Feature.Tag.@NotNull Builder<T> removeTag(Feature.@NotNull Tag tag) {
+        public @NotNull Feature.Tag.Builder<T> removeTag(@NotNull Feature.Tag tag) {
             removedTags.add(NexoMinecraft.rl(tag.location()));
             return this;
         }
 
         @Override
-        public Feature.Tag.@NotNull Builder<T> replace() {
+        public @NotNull Feature.Tag.Builder<T> replace() {
             entries.clear();
             removedElements.clear();
             removedTags.clear();
             return this;
         }
 
-        private Feature.Tag.@NotNull Builder<T> addEntry(@NotNull Location location, boolean optional) {
+        private @NotNull Feature.Tag.Builder<T> addEntry(@NotNull Location location, boolean optional) {
             ResourceLocation rl = NexoMinecraft.rl(location);
             entries.add(new TagLoader.EntryWithSource(optional ? TagEntry.optionalElement(rl) : TagEntry.element(rl), NEXO_SOURCE));
             removedElements.remove(rl);
             return this;
         }
 
-        private Feature.Tag.@NotNull Builder<T> addTagEntry(Feature.@NotNull Tag tag, boolean optional) {
+        private @NotNull Feature.Tag.Builder<T> addTagEntry(@NotNull Feature.Tag tag, boolean optional) {
             ResourceLocation rl = NexoMinecraft.rl(tag.location());
             entries.add(new TagLoader.EntryWithSource(optional ? TagEntry.optionalTag(rl) : TagEntry.tag(rl), NEXO_SOURCE));
             removedTags.remove(rl);
@@ -419,55 +415,55 @@ public final class MinecraftTagHandler {
         final Set<Feature.Tag> removedChildren = new HashSet<>();
 
         @Override
-        public Feature.Tag.@NotNull Builder<T> add(@NotNull T feature) {
+        public @NotNull Feature.Tag.Builder<T> add(@NotNull T feature) {
             return add(feature.location());
         }
 
         @Override
-        public Feature.Tag.@NotNull Builder<T> add(@NotNull Location location) {
+        public @NotNull Feature.Tag.Builder<T> add(@NotNull Location location) {
             adds.add(location);
             removes.remove(location);
             return this;
         }
 
         @Override
-        public Feature.Tag.@NotNull Builder<T> addOptional(@NotNull Location location) {
+        public @NotNull Feature.Tag.Builder<T> addOptional(@NotNull Location location) {
             return add(location);
         }
 
         @Override
-        public Feature.Tag.@NotNull Builder<T> addTag(Feature.@NotNull Tag tag) {
+        public @NotNull Feature.Tag.Builder<T> addTag(@NotNull Feature.Tag tag) {
             children.add(tag);
             removedChildren.remove(tag);
             return this;
         }
 
         @Override
-        public Feature.Tag.@NotNull Builder<T> addOptionalTag(Feature.@NotNull Tag tag) {
+        public @NotNull Feature.Tag.Builder<T> addOptionalTag(@NotNull Feature.Tag tag) {
             return addTag(tag);
         }
 
         @Override
-        public Feature.Tag.@NotNull Builder<T> remove(@NotNull T feature) {
+        public @NotNull Feature.Tag.Builder<T> remove(@NotNull T feature) {
             return remove(feature.location());
         }
 
         @Override
-        public Feature.Tag.@NotNull Builder<T> remove(@NotNull Location location) {
+        public @NotNull Feature.Tag.Builder<T> remove(@NotNull Location location) {
             adds.remove(location);
             removes.add(location);
             return this;
         }
 
         @Override
-        public Feature.Tag.@NotNull Builder<T> removeTag(Feature.@NotNull Tag tag) {
+        public @NotNull Feature.Tag.Builder<T> removeTag(@NotNull Feature.Tag tag) {
             children.remove(tag);
             removedChildren.add(tag);
             return this;
         }
 
         @Override
-        public Feature.Tag.@NotNull Builder<T> replace() {
+        public @NotNull Feature.Tag.Builder<T> replace() {
             adds.clear();
             children.clear();
             removes.clear();

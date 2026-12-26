@@ -93,29 +93,6 @@ public final class MinecraftDataModifiers {
         return getModifiersById((DataModifierTargetMixed) target, persistent, data.location());
     }
 
-    @SuppressWarnings("unchecked")
-    private static <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiersById(@NotNull DataModifierTargetMixed target, @Nullable Store persistent, @NotNull Location dataId) {
-        Map<Location, DataModifier<D>> combined = new LinkedHashMap<>();
-        if (persistent != null) {
-            Map<Location, StoredModifier> saved = persistent.entries().get(dataId);
-            if (saved != null) {
-                for (Map.Entry<Location, StoredModifier> entry : saved.entrySet()) {
-                    combined.put(entry.getKey(), (DataModifier<D>) entry.getValue().toModifier());
-                }
-            }
-        }
-        Map<Location, Map<Location, DataModifier<?>>> byData = target.nexo$transientModifiers(false);
-        if (byData != null) {
-            Map<Location, DataModifier<?>> mods = byData.get(dataId);
-            if (mods != null) {
-                for (Map.Entry<Location, DataModifier<?>> entry : mods.entrySet()) {
-                    combined.put(entry.getKey(), (DataModifier<D>) entry.getValue());
-                }
-            }
-        }
-        return List.copyOf(combined.values());
-    }
-
     public static <D> @Nullable D apply(@NotNull Object target, @Nullable Store persistent, @NotNull DataBase<D> data, @Nullable D base) {
         Collection<DataModifier<D>> modifiers = getModifiers(target, persistent, data);
         return modifiers.isEmpty() ? base : DataModifier.apply(base, modifiers);
@@ -232,6 +209,29 @@ public final class MinecraftDataModifiers {
 
     public static @NotNull Store fromTag(@NotNull Tag tag) {
         return CODEC.parse(NbtOps.INSTANCE, tag).result().orElse(Store.EMPTY);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiersById(@NotNull DataModifierTargetMixed target, @Nullable Store persistent, @NotNull Location dataId) {
+        Map<Location, DataModifier<D>> combined = new LinkedHashMap<>();
+        if (persistent != null) {
+            Map<Location, StoredModifier> saved = persistent.entries().get(dataId);
+            if (saved != null) {
+                for (Map.Entry<Location, StoredModifier> entry : saved.entrySet()) {
+                    combined.put(entry.getKey(), (DataModifier<D>) entry.getValue().toModifier());
+                }
+            }
+        }
+        Map<Location, Map<Location, DataModifier<?>>> byData = target.nexo$transientModifiers(false);
+        if (byData != null) {
+            Map<Location, DataModifier<?>> mods = byData.get(dataId);
+            if (mods != null) {
+                for (Map.Entry<Location, DataModifier<?>> entry : mods.entrySet()) {
+                    combined.put(entry.getKey(), (DataModifier<D>) entry.getValue());
+                }
+            }
+        }
+        return List.copyOf(combined.values());
     }
 
     private static @NotNull JsonElement serializeStore(@NotNull Store store) {
@@ -369,15 +369,18 @@ public final class MinecraftDataModifiers {
     public record StoredModifier(
             @NotNull Location id,
             @NotNull Kind kind,
-            DataModifier.@Nullable Operation operation,
+            @Nullable DataModifier.Operation operation,
             double amount,
             boolean hasValue,
             @Nullable Object value
     ) {
 
-        public enum Kind {
-            NUMERIC,
-            REPLACE
+        @SuppressWarnings({"rawtypes"})
+        public @NotNull DataModifier<?> toModifier() {
+            return switch (this.kind) {
+                case NUMERIC -> new DataModifier.Numeric(this.id, this.amount, Objects.requireNonNull(this.operation, "operation"), true);
+                case REPLACE -> new DataModifier.Replace<>(this.id, this.hasValue ? this.value : null, true);
+            };
         }
 
         public static @NotNull StoredModifier from(@NotNull DataModifier<?> modifier) {
@@ -390,12 +393,9 @@ public final class MinecraftDataModifiers {
             throw new IllegalArgumentException("Non-serializable modifier cannot be stored persistently: " + modifier);
         }
 
-        @SuppressWarnings({"rawtypes"})
-        public @NotNull DataModifier<?> toModifier() {
-            return switch (this.kind) {
-                case NUMERIC -> new DataModifier.Numeric(this.id, this.amount, Objects.requireNonNull(this.operation, "operation"), true);
-                case REPLACE -> new DataModifier.Replace<>(this.id, this.hasValue ? this.value : null, true);
-            };
+        public enum Kind {
+            NUMERIC,
+            REPLACE
         }
 
     }

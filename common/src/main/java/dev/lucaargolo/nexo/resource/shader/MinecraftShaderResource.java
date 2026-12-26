@@ -40,6 +40,20 @@ public final class MinecraftShaderResource extends ShaderResource {
         ));
     }
 
+    public static @NotNull ShaderResource register(
+            @NotNull NexoMinecraft nexo,
+            @NotNull Location location,
+            byte @NotNull [] data
+    ) {
+        ShaderResource shader = new MinecraftShaderResource(
+                location,
+                true,
+                () -> new String(data, StandardCharsets.UTF_8)
+        );
+        nexo.getResources(Resource.Type.SHADER).put(location, shader);
+        return shader;
+    }
+
     private static @Nullable String lookupShader(@NotNull NexoMinecraft nexo, @NotNull Location location) {
         byte[] data = nexo.loadResource(location);
         if (data != null) {
@@ -55,20 +69,6 @@ public final class MinecraftShaderResource extends ShaderResource {
 
         NexoMinecraft.LOGGER.debug("Could not find shader for location {}", location);
         return null;
-    }
-
-    public static @NotNull ShaderResource register(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Location location,
-            byte @NotNull [] data
-    ) {
-        ShaderResource shader = new MinecraftShaderResource(
-                location,
-                true,
-                () -> new String(data, StandardCharsets.UTF_8)
-        );
-        nexo.getResources(Resource.Type.SHADER).put(location, shader);
-        return shader;
     }
 
 }
