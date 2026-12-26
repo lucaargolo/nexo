@@ -6,14 +6,22 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "LanguageMixin",
+    "LootTableMixin",
     "NeoForgeLivingEntityModifierMixin",
+    "RecipeManagerMixin",
     "RegistryDataLoaderMixin",
+    "TagLoaderMixin",
     "WorldDimensionsMixin"
   ],
   "client": [
     "BlockStateModelLoaderMixin",
+    "FontManagerMixin",
+    "GlyphRenderTypesMixin",
     "LanguageManagerMixin",
     "ModelBakeryMixin",
+    "ParticleEngineMixin",
+    "SoundBufferLibraryMixin",
+    "SoundManagerMixin",
     "SpriteLoaderMixin",
     "TextureAtlasMixin"
   ],

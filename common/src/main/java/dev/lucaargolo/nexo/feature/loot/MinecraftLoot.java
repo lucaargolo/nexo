@@ -60,8 +60,6 @@ import java.util.random.RandomGenerator;
 
 public final class MinecraftLoot extends LootBase {
 
-    private static volatile @Nullable NexoMinecraft activeNexo;
-
     private static final ThreadLocal<Boolean> SUPPRESS_VANILLA_EVENT = ThreadLocal.withInitial(() -> Boolean.FALSE);
 
     private final @NotNull NexoMinecraft nexo;
@@ -74,10 +72,6 @@ public final class MinecraftLoot extends LootBase {
         this.key = key;
         this.paramSet = paramSet;
         MinecraftFeature.LOOT.identify(nexo, this, NexoMinecraft.id(key.location()), true);
-    }
-
-    public static void init(@NotNull NexoMinecraft nexo) {
-        activeNexo = nexo;
     }
 
     public static @NotNull LootBase register(@NotNull NexoMinecraft nexo, @NotNull LootBase loot) {
@@ -179,12 +173,8 @@ public final class MinecraftLoot extends LootBase {
         return insertIntoVaults(this.nexo, loot, items, simulate);
     }
 
-    public static void onVanillaLootGenerated(@NotNull LootTable table, @NotNull LootContext context, @NotNull ObjectArrayList<ItemStack> items) {
+    public static void onVanillaLootGenerated(@NotNull NexoMinecraft nexo, @NotNull LootTable table, @NotNull LootContext context, @NotNull ObjectArrayList<ItemStack> items) {
         if (SUPPRESS_VANILLA_EVENT.get()) {
-            return;
-        }
-        NexoMinecraft nexo = activeNexo;
-        if (nexo == null) {
             return;
         }
         ServerLevel level = context.getLevel();

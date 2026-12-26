@@ -45,18 +45,11 @@ import java.util.concurrent.ConcurrentHashMap;
 @SideExclusive(Side.CLIENT)
 public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
 
-    private static @Nullable ClientMinecraftAudioHandler instance;
-
     private final Map<UUID, NexoSoundInstance> activeSounds = new ConcurrentHashMap<>();
     private final Map<ResourceLocation, Location> virtualPathToResource = new ConcurrentHashMap<>();
 
     public ClientMinecraftAudioHandler(@NotNull NexoMinecraft nexo) {
         super(nexo);
-        instance = this;
-    }
-
-    public static @Nullable ClientMinecraftAudioHandler instance() {
-        return instance;
     }
 
     @Override

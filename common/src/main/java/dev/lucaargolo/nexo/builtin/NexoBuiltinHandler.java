@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.builtin;
 
+import dev.lucaargolo.nexo.MinecraftRegistryHandler;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.audio.SoundChannel;
@@ -27,11 +28,20 @@ import dev.lucaargolo.nexo.builtin.network.SpawnParticlePayload;
 import dev.lucaargolo.nexo.builtin.network.StopSoundPayload;
 import dev.lucaargolo.nexo.builtin.network.UniverseSyncPayload;
 import dev.lucaargolo.nexo.feature.recipe.MinecraftRecipe;
+import dev.lucaargolo.nexo.feature.world.NexoChunkGenerator;
+import dev.lucaargolo.nexo.feature.world.biome.NexoBiomeSource;
+import dev.lucaargolo.nexo.feature.world.decoration.NexoDecorationFeature;
+import dev.lucaargolo.nexo.feature.world.decoration.NexoWorldFilter;
+import dev.lucaargolo.nexo.feature.world.structure.NexoStructure;
+import dev.lucaargolo.nexo.feature.world.structure.NexoStructurePiece;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -50,6 +60,11 @@ public final class NexoBuiltinHandler {
     private @Nullable PacketBase<UUID, EntityUnit> stopEmitter;
     private @Nullable Holder<RecipeType<?>> recipeType;
     private @Nullable Holder<RecipeSerializer<?>> recipeSerializer;
+    private @Nullable MapCodec<NexoBiomeSource> biomeSourceCodec;
+    private @Nullable MapCodec<NexoChunkGenerator> chunkGeneratorCodec;
+    private @Nullable NexoDecorationFeature decorationFeature;
+    private @Nullable StructureType<NexoStructure> structureType;
+    private @Nullable StructurePieceType structurePieceType;
 
     public NexoBuiltinHandler(@NotNull NexoMinecraft nexo) {
         this.nexo = nexo;
@@ -145,9 +160,23 @@ public final class NexoBuiltinHandler {
                 Location.of(NexoMinecraft.MOD_ID, "particle_stop_emitter")
         );
 
+        MinecraftRegistryHandler handler = this.nexo.getRegistryHandler();
         ResourceLocation recipeId = NexoMinecraft.rl(Location.of(Nexo.MOD_ID, "recipe"));
-        this.recipeType = this.nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.RECIPE_TYPE, recipeId, () -> MinecraftRecipe.createRecipeType(recipeId));
-        this.recipeSerializer = this.nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.RECIPE_SERIALIZER, recipeId, () -> MinecraftRecipe.createSerializer(this.nexo));
+        this.recipeType = handler.registerBuiltinFeature(BuiltInRegistries.RECIPE_TYPE, recipeId, () -> MinecraftRecipe.createRecipeType(recipeId));
+        this.recipeSerializer = handler.registerBuiltinFeature(BuiltInRegistries.RECIPE_SERIALIZER, recipeId, () -> MinecraftRecipe.createSerializer(this.nexo));
+
+        ResourceLocation worldgenId = NexoMinecraft.rl(Location.of(Nexo.MOD_ID, "worldgen"));
+        this.biomeSourceCodec = NexoBiomeSource.codec(this.nexo);
+        this.chunkGeneratorCodec = NexoChunkGenerator.codec(this.biomeSourceCodec);
+        this.decorationFeature = new NexoDecorationFeature(this.nexo);
+        this.structureType = NexoStructure.type(this.nexo);
+        this.structurePieceType = NexoStructurePiece.type(this.nexo);
+        handler.registerBuiltinFeature(BuiltInRegistries.BIOME_SOURCE, worldgenId, () -> this.biomeSourceCodec);
+        handler.registerBuiltinFeature(BuiltInRegistries.CHUNK_GENERATOR, worldgenId, () -> this.chunkGeneratorCodec);
+        handler.registerBuiltinFeature(BuiltInRegistries.FEATURE, worldgenId, () -> this.decorationFeature);
+        handler.registerBuiltinFeature(BuiltInRegistries.PLACEMENT_MODIFIER_TYPE, worldgenId, () -> NexoWorldFilter.TYPE);
+        handler.registerBuiltinFeature(BuiltInRegistries.STRUCTURE_TYPE, worldgenId, () -> this.structureType);
+        handler.registerBuiltinFeature(BuiltInRegistries.STRUCTURE_PIECE, worldgenId, () -> this.structurePieceType);
     }
 
     public @Nullable PacketBase<UniverseSyncPayload, EntityUnit> universeSync() {
@@ -184,6 +213,26 @@ public final class NexoBuiltinHandler {
 
     public @NotNull RecipeSerializer<?> recipeSerializer() {
         return Objects.requireNonNull(this.recipeSerializer, "Nexo recipe serializer is not initialized").value();
+    }
+
+    public @NotNull MapCodec<NexoBiomeSource> biomeSourceCodec() {
+        return Objects.requireNonNull(this.biomeSourceCodec, "Nexo biome source codec is not initialized");
+    }
+
+    public @NotNull MapCodec<NexoChunkGenerator> chunkGeneratorCodec() {
+        return Objects.requireNonNull(this.chunkGeneratorCodec, "Nexo chunk generator codec is not initialized");
+    }
+
+    public @NotNull NexoDecorationFeature decorationFeature() {
+        return Objects.requireNonNull(this.decorationFeature, "Nexo decoration feature is not initialized");
+    }
+
+    public @NotNull StructureType<NexoStructure> structureType() {
+        return Objects.requireNonNull(this.structureType, "Nexo structure type is not initialized");
+    }
+
+    public @NotNull StructurePieceType structurePieceType() {
+        return Objects.requireNonNull(this.structurePieceType, "Nexo structure piece type is not initialized");
     }
 
 }

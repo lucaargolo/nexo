@@ -51,19 +51,12 @@ public final class MinecraftFont {
     private static final float MINECRAFT_X_HEIGHT = 5.0F;
     private static final float OVERSAMPLE = 4.0F;
 
-    private static @Nullable MinecraftFont instance;
-
     private final Map<Location, Font> registeredFonts = new ConcurrentHashMap<>();
     private final Map<Location, GlyphProvider> registeredProviders = new ConcurrentHashMap<>();
 
     private @Nullable FontManager activeFontManager;
 
     public MinecraftFont() {
-        instance = this;
-    }
-
-    public static @Nullable MinecraftFont instance() {
-        return instance;
     }
 
     public void register(Location location, Font font) {

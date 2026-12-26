@@ -6,9 +6,20 @@ import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
+import dev.lucaargolo.nexo.audio.ClientMinecraftAudioHandler;
+import dev.lucaargolo.nexo.event.FontCallback;
 import dev.lucaargolo.nexo.event.LanguageLookupCallback;
 import dev.lucaargolo.nexo.event.LanguageReloadCallback;
+import dev.lucaargolo.nexo.event.LootGeneratedCallback;
+import dev.lucaargolo.nexo.event.ParticleEngineCallback;
+import dev.lucaargolo.nexo.event.RecipeInjectCallback;
+import dev.lucaargolo.nexo.event.SoundEngineCallback;
+import dev.lucaargolo.nexo.event.TagBuildCallback;
+import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacketPayload;
+import dev.lucaargolo.nexo.feature.recipe.MinecraftRecipe;
+import dev.lucaargolo.nexo.particle.ClientMinecraftParticleHandler;
+import dev.lucaargolo.nexo.render.font.MinecraftFont;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
 import dev.lucaargolo.nexo.unit.world.MinecraftUniverse;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
@@ -48,6 +59,10 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
     public void onInitialize() {
         LanguageLookupCallback.EVENT.register(this.getLanguageHandler()::translateNexo);
         LanguageReloadCallback.EVENT.register(this.getLanguageHandler()::select);
+        TagBuildCallback.BEFORE.register(this.getTagHandler()::beforeTagLoaderBuild);
+        TagBuildCallback.AFTER.register(this.getTagHandler()::afterTagLoaderBuild);
+        RecipeInjectCallback.EVENT.register((byType, byName) -> MinecraftRecipe.inject(this, byType, byName));
+        LootGeneratedCallback.EVENT.register((table, context, items) -> MinecraftLoot.onVanillaLootGenerated(this, table, context, items));
         this.init();
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> this.getCommandHandler().registerServer(dispatcher));
         PayloadTypeRegistry.playC2S().register(MinecraftPacketPayload.TYPE, MinecraftPacketPayload.CODEC);
@@ -72,6 +87,19 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
 
     @SideExclusive(Side.CLIENT)
     private void initClient() {
+        FontCallback.RELOAD.register(fontManager -> this.getRenderingHandler().fontHandler().reloadRegisteredFonts(fontManager));
+        FontCallback.GLYPH_TYPES.register((fontId, renderTypes) -> this.getRenderingHandler().fontHandler().useLinearFiltering(fontId) ? MinecraftFont.linearFilteringRenderTypes(renderTypes) : renderTypes);
+        if (this.getAudioHandler() instanceof ClientMinecraftAudioHandler audioHandler) {
+            SoundEngineCallback.COMPLETE_BUFFER.register(audioHandler::resolveCompleteBuffer);
+            SoundEngineCallback.STREAM.register(audioHandler::resolveAudioStream);
+            SoundEngineCallback.INJECT.register(audioHandler::injectSounds);
+        }
+        if (this.getParticleHandler() instanceof ClientMinecraftParticleHandler particleHandler) {
+            ParticleEngineCallback.CREATE.register(particleHandler::spawnFromMinecraft);
+            ParticleEngineCallback.TICK.register(particleHandler::tick);
+            ParticleEngineCallback.CLEAR.register(particleHandler::clear);
+            ParticleEngineCallback.RENDER.register(particleHandler::render);
+        }
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> this.getCommandHandler().registerClient(dispatcher));
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> this.onClientJoin(handler));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> this.onClientDisconnect());

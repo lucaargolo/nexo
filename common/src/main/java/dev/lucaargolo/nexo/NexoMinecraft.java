@@ -53,8 +53,6 @@ import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacketPayload;
-import dev.lucaargolo.nexo.feature.world.MinecraftWorldGen;
-import dev.lucaargolo.nexo.feature.recipe.MinecraftRecipe;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
 
 import dev.lucaargolo.nexo.language.MinecraftLanguageHandler;
@@ -180,9 +178,6 @@ public abstract class NexoMinecraft implements Nexo {
                 this.builtinHandler.init();
                 this.audioHandler.init();
                 this.particleHandler.init();
-                MinecraftRecipe.init(this);
-                MinecraftLoot.init(this);
-                MinecraftWorldGen.init(this);
                 this.discoveryHandler.initializeMods();
                 this.discoveryHandler.getMods().forEach(this.languageHandler::load);
             } finally {

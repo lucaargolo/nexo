@@ -4,20 +4,21 @@ import com.mojang.serialization.Codec;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.world.decoration.DecorationBase;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
-import dev.lucaargolo.nexo.feature.world.MinecraftWorldGen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3i;
 
 public final class NexoDecorationFeature extends Feature<NexoDecorationFeature.Config> {
 
-    public static final NexoDecorationFeature INSTANCE = new NexoDecorationFeature();
+    private final @NotNull NexoMinecraft nexo;
 
-    private NexoDecorationFeature() {
+    public NexoDecorationFeature(@NotNull NexoMinecraft nexo) {
         super(Config.CODEC);
+        this.nexo = nexo;
     }
 
     @Override
@@ -29,7 +30,7 @@ public final class NexoDecorationFeature extends Feature<NexoDecorationFeature.C
         }
         BlockPos pos = context.origin();
         return decoration.generate(
-                MinecraftWorldGen.nexo().generationToUnit(context.level(), null),
+                this.nexo.generationToUnit(context.level(), null),
                 new Vector3i(pos.getX(), pos.getY(), pos.getZ()),
                 context.random()::nextLong
         );

@@ -39,8 +39,6 @@ public final class MinecraftTagHandler {
 
     private static final String NEXO_SOURCE = "nexo";
 
-    private static volatile @Nullable MinecraftTagHandler active;
-
     private final @NotNull NexoMinecraft nexo;
     private final @NotNull Map<String, MinecraftFeature.Type<?, ?>> directoryToType;
     private final @NotNull Map<Feature.Type<?, ?>, Map<Feature.Tag, List<Consumer<Feature.Tag.Builder<?>>>>> mutations = new ConcurrentHashMap<>();
@@ -56,11 +54,6 @@ public final class MinecraftTagHandler {
             }
         }
         this.directoryToType = Map.copyOf(dirs);
-        active = this;
-    }
-
-    public static @Nullable MinecraftTagHandler active() {
-        return active;
     }
 
     public void recordInitialTags(@NotNull Feature<?, ?> feature) {

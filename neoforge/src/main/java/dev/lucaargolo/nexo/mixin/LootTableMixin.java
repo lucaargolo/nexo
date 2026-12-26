@@ -1,10 +1,11 @@
-package dev.lucaargolo.nexo.mixin.loot;
+package dev.lucaargolo.nexo.mixin;
 
-import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
+import dev.lucaargolo.nexo.event.LootGeneratedEvent;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.neoforged.neoforge.common.NeoForge;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -15,7 +16,7 @@ public abstract class LootTableMixin {
 
     @Inject(method = "getRandomItems(Lnet/minecraft/world/level/storage/loot/LootContext;)Lit/unimi/dsi/fastutil/objects/ObjectArrayList;", at = @At("RETURN"))
     private void nexo$onLootGenerated(LootContext context, CallbackInfoReturnable<ObjectArrayList<ItemStack>> cir) {
-        MinecraftLoot.onVanillaLootGenerated((LootTable) (Object) this, context, cir.getReturnValue());
+        NeoForge.EVENT_BUS.post(new LootGeneratedEvent((LootTable) (Object) this, context, cir.getReturnValue()));
     }
 
 }

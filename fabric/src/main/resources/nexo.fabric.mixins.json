@@ -7,11 +7,18 @@
   "mixins": [
     "FabricLivingEntityModifierMixin",
     "LanguageMixin",
+    "LootTableMixin",
+    "RecipeManagerMixin",
+    "TagLoaderMixin",
     "WorldDimensionsMixin"
   ],
   "client": [
+    "FontManagerMixin",
+    "GlyphRenderTypesMixin",
     "LanguageManagerMixin",
     "ParticleEngineMixin",
+    "SoundBufferLibraryMixin",
+    "SoundManagerMixin",
     "SpriteLoaderMixin",
     "TextureAtlasMixin"
   ],

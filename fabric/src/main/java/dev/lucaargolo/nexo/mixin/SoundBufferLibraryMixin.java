@@ -1,7 +1,7 @@
-package dev.lucaargolo.nexo.mixin.audio;
+package dev.lucaargolo.nexo.mixin;
 
 import com.mojang.blaze3d.audio.SoundBuffer;
-import dev.lucaargolo.nexo.audio.ClientMinecraftAudioHandler;
+import dev.lucaargolo.nexo.event.SoundEngineCallback;
 import net.minecraft.client.sounds.AudioStream;
 import net.minecraft.client.sounds.SoundBufferLibrary;
 import net.minecraft.resources.ResourceLocation;
@@ -17,8 +17,7 @@ public abstract class SoundBufferLibraryMixin {
 
     @Inject(method = "getCompleteBuffer", at = @At("HEAD"), cancellable = true)
     private void nexo$getCompleteBuffer(ResourceLocation soundId, CallbackInfoReturnable<CompletableFuture<SoundBuffer>> cir) {
-        ClientMinecraftAudioHandler handler = ClientMinecraftAudioHandler.instance();
-        CompletableFuture<SoundBuffer> resolved = handler != null ? handler.resolveCompleteBuffer(soundId) : null;
+        CompletableFuture<SoundBuffer> resolved = SoundEngineCallback.COMPLETE_BUFFER.invoker().resolve(soundId);
         if (resolved != null) {
             cir.setReturnValue(resolved);
         }
@@ -26,8 +25,7 @@ public abstract class SoundBufferLibraryMixin {
 
     @Inject(method = "getStream", at = @At("HEAD"), cancellable = true)
     private void nexo$getStream(ResourceLocation resourceLocation, boolean isWrapper, CallbackInfoReturnable<CompletableFuture<AudioStream>> cir) {
-        ClientMinecraftAudioHandler handler = ClientMinecraftAudioHandler.instance();
-        CompletableFuture<AudioStream> resolved = handler != null ? handler.resolveAudioStream(resourceLocation, isWrapper) : null;
+        CompletableFuture<AudioStream> resolved = SoundEngineCallback.STREAM.invoker().resolve(resourceLocation, isWrapper);
         if (resolved != null) {
             cir.setReturnValue(resolved);
         }

@@ -88,7 +88,7 @@ public class MinecraftWorld extends WorldBase {
         ResourceLocation id = NexoMinecraft.rl(world.location());
         ResourceKey<DimensionType> key = ResourceKey.create(Registries.DIMENSION_TYPE, id);
         Holder<DimensionType> type = nexo.getRegistryHandler().getDynamicFeature(key);
-        NexoBiomeSource source = new NexoBiomeSource(id, nexo.getRegistryHandler().lookup(Registries.BIOME));
+        NexoBiomeSource source = new NexoBiomeSource(nexo, id, nexo.getRegistryHandler().lookup(Registries.BIOME));
         return new LevelStem(type, new NexoChunkGenerator(source));
     }
 

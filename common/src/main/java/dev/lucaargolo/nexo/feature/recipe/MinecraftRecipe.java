@@ -75,8 +75,6 @@ public final class MinecraftRecipe extends RecipeBase {
     private static final Feature.Tag SMOKING_TAG = new Feature.Tag(Location.of("minecraft", "smoking"));
     private static final Feature.Tag CAMPFIRE_TAG = new Feature.Tag(Location.of("minecraft", "campfire_cooking"));
 
-    private static volatile @Nullable NexoMinecraft activeNexo;
-
     private final @NotNull NexoMinecraft nexo;
     private final @NotNull RecipeHolder<?> holder;
     private final @NotNull List<@NotNull Tag> tags;
@@ -88,10 +86,6 @@ public final class MinecraftRecipe extends RecipeBase {
         ResourceLocation typeId = BuiltInRegistries.RECIPE_TYPE.getKey(holder.value().getType());
         this.tags = typeId != null ? List.of(new Tag(NexoMinecraft.id(typeId))) : List.of();
         MinecraftFeature.RECIPE.identify(nexo, this, NexoMinecraft.id(holder.id()), true);
-    }
-
-    public static void init(@NotNull NexoMinecraft nexo) {
-        activeNexo = nexo;
     }
 
     public static @NotNull RecipeType<?> createRecipeType(@NotNull ResourceLocation id) {
@@ -280,11 +274,11 @@ public final class MinecraftRecipe extends RecipeBase {
     }
 
     public static @NotNull InjectionResult inject(
+            @NotNull NexoMinecraft nexo,
             @NotNull Multimap<RecipeType<?>, RecipeHolder<?>> byType,
             @NotNull Map<ResourceLocation, RecipeHolder<?>> byName
     ) {
-        NexoMinecraft nexo = activeNexo;
-        if (nexo == null || !nexo.getBuiltinHandler().hasRecipeBuiltins()) {
+        if (!nexo.getBuiltinHandler().hasRecipeBuiltins()) {
             return new InjectionResult(byType, byName);
         }
         Collection<RecipeBase> registered = MinecraftFeature.RECIPE.values();

@@ -60,18 +60,11 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
 
     private static final int GLOBAL_PARTICLE_CAP = 16384;
 
-    private static @Nullable ClientMinecraftParticleHandler instance;
-
     private final List<@NotNull MinecraftParticleUnit> activeParticles = new CopyOnWriteArrayList<>();
     private final Map<@NotNull UUID, @NotNull ClientEmitterInstance> activeEmitters = new ConcurrentHashMap<>();
 
     public ClientMinecraftParticleHandler(@NotNull NexoMinecraft nexo) {
         super(nexo);
-        instance = this;
-    }
-
-    public static @Nullable ClientMinecraftParticleHandler instance() {
-        return instance;
     }
 
     @Override

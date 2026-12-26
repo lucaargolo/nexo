@@ -6,9 +6,7 @@
   "refmap": "${mod_id}.refmap.json",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "loot.LootTableMixin",
     "recipe.RecipeManagerMixin",
-    "tag.TagLoaderMixin",
     "unit.AbstractHorseAccessor",
     "unit.AttributeInstanceAccessor",
     "unit.AttributeInstanceMixin",
@@ -21,13 +19,8 @@
     "world.RegistryLayerMixin"
   ],
   "client": [
-    "audio.SoundBufferLibraryMixin",
-    "audio.SoundManagerMixin",
-    "particle.ParticleEngineMixin",
     "render.BlockElementRotationMixin",
     "render.FaceBakeryMixin",
-    "render.FontManagerMixin",
-    "render.GlyphRenderTypesMixin",
     "render.GuiGraphicsMixin",
     "test.CameraMixin",
     "test.ClientLevelMixin",

@@ -7,7 +7,6 @@ import dev.lucaargolo.nexo.api.feature.world.WorldBase;
 import dev.lucaargolo.nexo.api.feature.world.biome.BiomeBase;
 import dev.lucaargolo.nexo.api.feature.world.biome.BiomeProvider;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
-import dev.lucaargolo.nexo.feature.world.MinecraftWorldGen;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
@@ -27,28 +26,36 @@ import java.util.stream.Stream;
 
 public final class NexoBiomeSource extends BiomeSource {
 
-    public static final MapCodec<NexoBiomeSource> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            ResourceLocation.CODEC.fieldOf("world").forGetter(source -> NexoMinecraft.rl(source.world.location())),
-            RegistryOps.retrieveGetter(Registries.BIOME)
-    ).apply(instance, NexoBiomeSource::new));
-
+    private final @NotNull NexoMinecraft nexo;
     private final WorldBase world;
     private final BiomeProvider provider;
     private final Map<BiomeBase, Holder<Biome>> holders = new IdentityHashMap<>();
     private volatile long seed;
     private ResourceKey<DimensionType> dimensionType;
 
-    public NexoBiomeSource(ResourceLocation id, HolderGetter<Biome> lookup) {
+    public NexoBiomeSource(@NotNull NexoMinecraft nexo, ResourceLocation id, HolderGetter<Biome> lookup) {
+        this.nexo = nexo;
         this.dimensionType = ResourceKey.create(Registries.DIMENSION_TYPE, id);
         this.world = MinecraftFeature.WORLD.lookup(NexoMinecraft.id(id));
         if (this.world == null) {
             throw new IllegalStateException("Missing Nexo world " + id);
         }
         BiomeProvider configured = this.world.biomeProvider();
-        this.provider = configured != null ? configured : BiomeProvider.fixed(MinecraftFeature.BIOME.index(MinecraftWorldGen.nexo(), lookup.getOrThrow(Biomes.THE_VOID)));
+        this.provider = configured != null ? configured : BiomeProvider.fixed(MinecraftFeature.BIOME.index(nexo, lookup.getOrThrow(Biomes.THE_VOID)));
         for (BiomeBase biome : this.provider.possibleBiomes()) {
             this.holders.put(biome, lookup.getOrThrow(ResourceKey.create(Registries.BIOME, NexoMinecraft.rl(biome.location()))));
         }
+    }
+
+    public static @NotNull MapCodec<NexoBiomeSource> codec(@NotNull NexoMinecraft nexo) {
+        return RecordCodecBuilder.mapCodec(instance -> instance.group(
+                ResourceLocation.CODEC.fieldOf("world").forGetter(source -> NexoMinecraft.rl(source.world.location())),
+                RegistryOps.retrieveGetter(Registries.BIOME)
+        ).apply(instance, (id, lookup) -> new NexoBiomeSource(nexo, id, lookup)));
+    }
+
+    public @NotNull NexoMinecraft nexo() {
+        return this.nexo;
     }
 
     public ResourceKey<DimensionType> biolith$getDimensionType() {
@@ -77,7 +84,7 @@ public final class NexoBiomeSource extends BiomeSource {
 
     @Override
     protected MapCodec<NexoBiomeSource> codec() {
-        return CODEC;
+        return this.nexo.getBuiltinHandler().biomeSourceCodec();
     }
 
     @Override

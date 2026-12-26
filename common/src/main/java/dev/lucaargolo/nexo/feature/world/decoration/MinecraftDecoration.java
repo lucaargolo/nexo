@@ -72,7 +72,7 @@ public final class MinecraftDecoration {
     public static @NotNull DecorationBase register(@NotNull NexoMinecraft nexo, @NotNull DecorationBase decoration) {
         ResourceLocation id = NexoMinecraft.rl(decoration.location());
         var handler = nexo.getRegistryHandler();
-        handler.registerDynamicFeature(Registries.CONFIGURED_FEATURE, id, () -> configured(decoration));
+        handler.registerDynamicFeature(Registries.CONFIGURED_FEATURE, id, () -> configured(nexo, decoration));
         handler.registerDynamicFeature(Registries.PLACED_FEATURE, id, () -> {
             Holder<ConfiguredFeature<?, ?>> configured = handler.getDynamicFeature(ResourceKey.create(Registries.CONFIGURED_FEATURE, id));
             return new PlacedFeature(configured, modifiers(decoration));
@@ -86,7 +86,7 @@ public final class MinecraftDecoration {
         return decoration;
     }
 
-    private static ConfiguredFeature<?, ?> configured(DecorationBase decoration) {
+    private static ConfiguredFeature<?, ?> configured(NexoMinecraft nexo, DecorationBase decoration) {
         if (decoration.role() instanceof OreRole ore) {
             List<OreConfiguration.TargetBlockState> targets = new ArrayList<>();
             for (Map.Entry<Tag, BlockBase> entry : ore.targets().entrySet()) {
@@ -153,7 +153,7 @@ public final class MinecraftDecoration {
             );
             return new ConfiguredFeature<>(Feature.SPRING, config);
         }
-        return new ConfiguredFeature<>(NexoDecorationFeature.INSTANCE, new NexoDecorationFeature.Config(NexoMinecraft.rl(decoration.location())));
+        return new ConfiguredFeature<>(nexo.getBuiltinHandler().decorationFeature(), new NexoDecorationFeature.Config(NexoMinecraft.rl(decoration.location())));
     }
 
     private static List<PlacementModifier> modifiers(DecorationBase decoration) {

@@ -1,6 +1,6 @@
-package dev.lucaargolo.nexo.mixin.render;
+package dev.lucaargolo.nexo.mixin;
 
-import dev.lucaargolo.nexo.render.font.MinecraftFont;
+import dev.lucaargolo.nexo.event.FontCallback;
 import net.minecraft.client.gui.font.GlyphRenderTypes;
 import net.minecraft.resources.ResourceLocation;
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,9 +16,10 @@ public abstract class GlyphRenderTypesMixin {
             ResourceLocation fontId,
             CallbackInfoReturnable<GlyphRenderTypes> callbackInfo
     ) {
-        MinecraftFont fontHandler = MinecraftFont.instance();
-        if (fontHandler != null && fontHandler.useLinearFiltering(fontId)) {
-            callbackInfo.setReturnValue(MinecraftFont.linearFilteringRenderTypes(callbackInfo.getReturnValue()));
+        GlyphRenderTypes original = callbackInfo.getReturnValue();
+        GlyphRenderTypes updated = FontCallback.GLYPH_TYPES.invoker().onCreate(fontId, original);
+        if (updated != original) {
+            callbackInfo.setReturnValue(updated);
         }
     }
 

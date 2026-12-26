@@ -6,9 +6,21 @@ import dev.lucaargolo.nexo.api.event.PlayerBlockInteractEvent;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
+import dev.lucaargolo.nexo.audio.ClientMinecraftAudioHandler;
+import dev.lucaargolo.nexo.event.FontEvent;
 import dev.lucaargolo.nexo.event.LanguageLookupEvent;
 import dev.lucaargolo.nexo.event.LanguageReloadEvent;
+import dev.lucaargolo.nexo.event.LootGeneratedEvent;
+import dev.lucaargolo.nexo.event.ParticleEngineEvent;
+import dev.lucaargolo.nexo.event.RecipeInjectEvent;
+import dev.lucaargolo.nexo.event.SoundEngineEvent;
+import dev.lucaargolo.nexo.event.TagBuildEvent;
+import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
 import dev.lucaargolo.nexo.feature.packet.MinecraftPacketPayload;
+import dev.lucaargolo.nexo.feature.recipe.MinecraftRecipe;
+import dev.lucaargolo.nexo.particle.ClientMinecraftParticleHandler;
+import dev.lucaargolo.nexo.render.font.MinecraftFont;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
 import dev.lucaargolo.nexo.unit.world.MinecraftUniverse;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
@@ -52,6 +64,10 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
         this.modBus.addListener(this::registerPackets);
         NeoForge.EVENT_BUS.addListener(LanguageLookupEvent.class, event -> event.translation(this.getLanguageHandler().translateNexo(event.key())));
         NeoForge.EVENT_BUS.addListener(LanguageReloadEvent.class, event -> this.getLanguageHandler().select(event.locale()));
+        NeoForge.EVENT_BUS.addListener(TagBuildEvent.Before.class, event -> event.pendingRemovals(this.getTagHandler().beforeTagLoaderBuild(event.directory(), event.builders())));
+        NeoForge.EVENT_BUS.addListener(TagBuildEvent.After.class, event -> event.built(this.getTagHandler().afterTagLoaderBuild(event.directory(), event.built(), event.pendingRemovals())));
+        NeoForge.EVENT_BUS.addListener(RecipeInjectEvent.class, event -> event.apply(MinecraftRecipe.inject(this, event.byType(), event.byName())));
+        NeoForge.EVENT_BUS.addListener(LootGeneratedEvent.class, event -> MinecraftLoot.onVanillaLootGenerated(this, event.table(), event.context(), event.items()));
         this.init();
         NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, event -> this.getCommandHandler().registerServer(event.getDispatcher()));
         NeoForge.EVENT_BUS.addListener(ServerStartedEvent.class, event -> this.getTestHandler().onServerStarted(event.getServer()));
@@ -61,10 +77,7 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
             }
         });
         if (this.getSide().isClient()) {
-            NeoForge.EVENT_BUS.addListener(RegisterClientCommandsEvent.class, event -> this.getCommandHandler().registerClient(event.getDispatcher()));
-            NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingIn.class, event -> this.onClientJoin(event.getPlayer().connection));
-            NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, event -> this.onClientDisconnect());
-            NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> this.getTestHandler().onClientTick());
+            this.initClient();
         }
         NeoForge.EVENT_BUS.addListener((PlayerInteractEvent.RightClickBlock event) -> {
             if (event.getHand() != InteractionHand.MAIN_HAND) {
@@ -78,6 +91,30 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
             }
         });
         NeoForge.EVENT_BUS.addListener(LevelTickEvent.Post.class, event -> this.tickWorld(event.getLevel()));
+    }
+
+    @SideExclusive(Side.CLIENT)
+    private void initClient() {
+        NeoForge.EVENT_BUS.addListener(FontEvent.Reload.class, event -> this.getRenderingHandler().fontHandler().reloadRegisteredFonts(event.fontManager()));
+        NeoForge.EVENT_BUS.addListener(FontEvent.GlyphTypes.class, event -> {
+            if (this.getRenderingHandler().fontHandler().useLinearFiltering(event.fontId())) {
+                event.renderTypes(MinecraftFont.linearFilteringRenderTypes(event.renderTypes()));
+            }
+        });
+        if (this.getAudioHandler() instanceof ClientMinecraftAudioHandler audioHandler) {
+            NeoForge.EVENT_BUS.addListener(SoundEngineEvent.CompleteBuffer.class, event -> event.resolved(audioHandler.resolveCompleteBuffer(event.soundId())));
+            NeoForge.EVENT_BUS.addListener(SoundEngineEvent.Stream.class, event -> event.resolved(audioHandler.resolveAudioStream(event.location(), event.loop())));
+            NeoForge.EVENT_BUS.addListener(SoundEngineEvent.Inject.class, event -> audioHandler.injectSounds(event.registry(), event.soundEngine()));
+        }
+        if (this.getParticleHandler() instanceof ClientMinecraftParticleHandler particleHandler) {
+            NeoForge.EVENT_BUS.addListener(ParticleEngineEvent.Create.class, event -> particleHandler.spawnFromMinecraft(event.particle(), event.x(), event.y(), event.z(), event.xSpeed(), event.ySpeed(), event.zSpeed()));
+            NeoForge.EVENT_BUS.addListener(ParticleEngineEvent.Tick.class, event -> particleHandler.tick());
+            NeoForge.EVENT_BUS.addListener(ParticleEngineEvent.Clear.class, event -> particleHandler.clear());
+        }
+        NeoForge.EVENT_BUS.addListener(RegisterClientCommandsEvent.class, event -> this.getCommandHandler().registerClient(event.getDispatcher()));
+        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingIn.class, event -> this.onClientJoin(event.getPlayer().connection));
+        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, event -> this.onClientDisconnect());
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> this.getTestHandler().onClientTick());
     }
 
     private void registerPackets(RegisterPayloadHandlersEvent event) {

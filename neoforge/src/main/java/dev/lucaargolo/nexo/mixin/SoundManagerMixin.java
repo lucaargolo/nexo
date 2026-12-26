@@ -1,12 +1,13 @@
-package dev.lucaargolo.nexo.mixin.audio;
+package dev.lucaargolo.nexo.mixin;
 
-import dev.lucaargolo.nexo.audio.ClientMinecraftAudioHandler;
+import dev.lucaargolo.nexo.event.SoundEngineEvent;
 import net.minecraft.client.sounds.SoundEngine;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.client.sounds.WeighedSoundEvents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.neoforged.neoforge.common.NeoForge;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -37,10 +38,7 @@ public abstract class SoundManagerMixin {
             )
     )
     private void nexo$injectSounds(@Coerce Object preparations, ResourceManager resourceManager, ProfilerFiller profiler, CallbackInfo ci) {
-        ClientMinecraftAudioHandler handler = ClientMinecraftAudioHandler.instance();
-        if (handler != null) {
-            handler.injectSounds(this.registry, this.soundEngine);
-        }
+        NeoForge.EVENT_BUS.post(new SoundEngineEvent.Inject(this.registry, this.soundEngine));
     }
 
 }

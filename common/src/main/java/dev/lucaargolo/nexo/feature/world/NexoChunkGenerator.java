@@ -36,8 +36,6 @@ import java.util.concurrent.CompletableFuture;
 
 public final class NexoChunkGenerator extends ChunkGenerator {
 
-    public static final MapCodec<NexoChunkGenerator> CODEC = NexoBiomeSource.CODEC.xmap(NexoChunkGenerator::new, generator -> generator.source);
-
     private static final BlockState AIR = Blocks.AIR.defaultBlockState();
 
     private final NexoBiomeSource source;
@@ -53,6 +51,10 @@ public final class NexoChunkGenerator extends ChunkGenerator {
         this.terrain = world.terrainGenerator();
     }
 
+    public static @NotNull MapCodec<NexoChunkGenerator> codec(@NotNull MapCodec<NexoBiomeSource> biomeCodec) {
+        return biomeCodec.xmap(NexoChunkGenerator::new, generator -> generator.source);
+    }
+
     @Override
     public ChunkGeneratorStructureState createState(HolderLookup<StructureSet> structures, RandomState random, long seed) {
         this.seed = seed;
@@ -62,7 +64,7 @@ public final class NexoChunkGenerator extends ChunkGenerator {
 
     @Override
     protected MapCodec<NexoChunkGenerator> codec() {
-        return CODEC;
+        return this.source.nexo().getBuiltinHandler().chunkGeneratorCodec();
     }
 
     @Override

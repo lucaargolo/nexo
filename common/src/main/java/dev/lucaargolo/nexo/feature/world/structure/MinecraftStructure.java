@@ -50,7 +50,7 @@ public final class MinecraftStructure {
                 case BASE -> TerrainAdjustment.BEARD_THIN;
                 case FULL -> TerrainAdjustment.BEARD_BOX;
             };
-            return new NexoStructure(new Structure.StructureSettings(biomes, Map.of(), GenerationStep.Decoration.SURFACE_STRUCTURES, adjustment), id);
+            return new NexoStructure(nexo, new Structure.StructureSettings(biomes, Map.of(), GenerationStep.Decoration.SURFACE_STRUCTURES, adjustment), id);
         });
         handler.registerDynamicFeature(Registries.STRUCTURE_SET, id, () -> new StructureSet(
                 handler.getDynamicFeature(ResourceKey.create(Registries.STRUCTURE, id)),

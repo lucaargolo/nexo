@@ -11,6 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
+import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3i;
 
 import java.util.Optional;
@@ -19,23 +20,26 @@ public final class NexoStructure extends Structure {
 
     private static final Orientation[] ROTATIONS = {Orientation.NORTH, Orientation.EAST, Orientation.SOUTH, Orientation.WEST};
 
-    public static final MapCodec<NexoStructure> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-            settingsCodec(instance),
-            ResourceLocation.CODEC.fieldOf("definition").forGetter(value -> value.id)
-    ).apply(instance, NexoStructure::new));
-
-    public static final StructureType<NexoStructure> TYPE = () -> CODEC;
-
+    private final @NotNull NexoMinecraft nexo;
     private final ResourceLocation id;
 
-    public NexoStructure(StructureSettings settings, ResourceLocation id) {
+    public NexoStructure(@NotNull NexoMinecraft nexo, StructureSettings settings, ResourceLocation id) {
         super(settings);
+        this.nexo = nexo;
         this.id = id;
+    }
+
+    public static @NotNull StructureType<NexoStructure> type(@NotNull NexoMinecraft nexo) {
+        MapCodec<NexoStructure> codec = RecordCodecBuilder.mapCodec(instance -> instance.group(
+                settingsCodec(instance),
+                ResourceLocation.CODEC.fieldOf("definition").forGetter(value -> value.id)
+        ).apply(instance, (settings, id) -> new NexoStructure(nexo, settings, id)));
+        return () -> codec;
     }
 
     @Override
     public StructureType<?> type() {
-        return TYPE;
+        return this.nexo.getBuiltinHandler().structureType();
     }
 
     @Override
@@ -75,7 +79,7 @@ public final class NexoStructure extends Structure {
         BlockPos origin = new BlockPos(x, y, z);
         long seed = context.random().nextLong() ^ id.hashCode();
         Orientation rotation = ROTATIONS[(int) seed & 3];
-        return Optional.of(new GenerationStub(origin, builder -> builder.addPiece(new NexoStructurePiece(id, origin, size, rotation, seed))));
+        return Optional.of(new GenerationStub(origin, builder -> builder.addPiece(new NexoStructurePiece(this.nexo, id, origin, size, rotation, seed))));
     }
 
 }
