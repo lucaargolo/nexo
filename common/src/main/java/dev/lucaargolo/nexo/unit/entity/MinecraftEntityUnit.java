@@ -195,13 +195,8 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
         return null;
     }
 
-    protected @Nullable Double getAttributeData(@NotNull MinecraftAttributeData data, @NotNull AttributeInstance instance, @NotNull Collection<@NotNull DataModifier<Double>> extraModifiers) {
-        double value = instance.getValue();
-        if (extraModifiers.isEmpty()) {
-            return value;
-        }
-        Double modified = DataModifier.apply(value, extraModifiers);
-        return modified != null ? data.sanitize(modified) : null;
+    protected void markAttributeDirty(@NotNull AttributeInstance instance) {
+        ((AttributeInstanceAccessor) instance).nexo$setDirty();
     }
 
     protected @NotNull Collection<@NotNull DataModifier<Double>> getAttributeModifiers(@NotNull AttributeInstance instance, @NotNull Collection<@NotNull DataModifier<Double>> extraModifiers) {

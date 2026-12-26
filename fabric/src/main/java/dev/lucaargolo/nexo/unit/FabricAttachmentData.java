@@ -5,6 +5,8 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.data.DataModifier;
 import dev.lucaargolo.nexo.api.util.Location;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.impl.attachment.AttachmentTargetImpl;
@@ -20,6 +22,16 @@ import java.util.Map;
 @SuppressWarnings("UnstableApiUsage")
 public final class FabricAttachmentData {
 
+    public static final @NotNull AttachmentType<MinecraftDataModifiers.Store> MODIFIER_ATTACHMENT = AttachmentRegistry.create(
+            NexoMinecraft.rl(MinecraftDataModifiers.LOCATION),
+            builder -> {
+                builder.initializer(() -> MinecraftDataModifiers.Store.EMPTY);
+                builder.persistent(MinecraftDataModifiers.CODEC);
+                builder.copyOnDeath();
+                builder.syncWith(MinecraftDataModifiers.STREAM_CODEC, AttachmentSyncPredicate.all());
+            }
+    );
+
     private FabricAttachmentData() {
     }
 
@@ -31,17 +43,18 @@ public final class FabricAttachmentData {
             for (AttachmentType<?> type : attachments.keySet()) {
                 DataBase<?> data = ((FabricMinecraftRegistryHandler) nexo.getRegistryHandler()).getAttachmentData(type);
                 if (data != null) {
-                    if (!MinecraftDataModifiers.isInternal(data)) {
-                        list.add(data);
-                    }
+                    list.add(data);
                     if (attachmentTag != null) {
                         attachmentTag.remove(type.identifier().toString());
                     }
                 }
             }
         }
-        if (attachmentTag != null && attachmentTag.isEmpty()) {
-            tag.remove(AttachmentTarget.NBT_ATTACHMENT_KEY);
+        if (attachmentTag != null) {
+            attachmentTag.remove(NexoMinecraft.rl(MinecraftDataModifiers.LOCATION).toString());
+            if (attachmentTag.isEmpty()) {
+                tag.remove(AttachmentTarget.NBT_ATTACHMENT_KEY);
+            }
         }
         list.addAll(additionalData);
         if (!tag.isEmpty()) {
@@ -61,13 +74,11 @@ public final class FabricAttachmentData {
     }
 
     public static @Nullable MinecraftDataModifiers.Store getModifierStore(@NotNull NexoMinecraft nexo, @NotNull AttachmentTarget target) {
-        AttachmentType<MinecraftDataModifiers.Store> type = ((FabricMinecraftRegistryHandler) nexo.getRegistryHandler()).getDataAttachment(MinecraftDataModifiers.DATA);
-        return target.getAttached(type);
+        return target.getAttached(MODIFIER_ATTACHMENT);
     }
 
     public static void setModifierStore(@NotNull NexoMinecraft nexo, @NotNull AttachmentTarget target, @NotNull MinecraftDataModifiers.Store store) {
-        AttachmentType<MinecraftDataModifiers.Store> type = ((FabricMinecraftRegistryHandler) nexo.getRegistryHandler()).getDataAttachment(MinecraftDataModifiers.DATA);
-        target.setAttached(type, store.isEmpty() ? null : store);
+        target.setAttached(MODIFIER_ATTACHMENT, store.isEmpty() ? null : store);
     }
 
     public static <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull NexoMinecraft nexo, @NotNull AttachmentTarget target, @NotNull DataBase<D> data) {

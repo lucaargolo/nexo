@@ -15,6 +15,7 @@ import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.builtin.network.UniverseSyncPayload;
+import dev.lucaargolo.nexo.mixed.DataModifierTargetMixed;
 import dev.lucaargolo.nexo.unit.MinecraftDataModifiers;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -32,9 +33,11 @@ import net.minecraft.world.level.saveddata.SavedData;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -108,7 +111,7 @@ public final class MinecraftUniverse implements Universe {
         List<@NotNull DataBase<?>> list = new ArrayList<>();
         for (Location location : this.storage().values.keySet()) {
             DataBase<?> data = this.nexo.getFeature(Feature.Type.data(), location);
-            if (data != null && !MinecraftDataModifiers.isInternal(data)) {
+            if (data != null) {
                 list.add(data);
             }
         }
@@ -123,7 +126,8 @@ public final class MinecraftUniverse implements Universe {
 
     @Override
     public <D> @Nullable D getData(@NotNull DataBase<D> data) {
-        return MinecraftDataModifiers.apply(this.server, this.getBaseData(MinecraftDataModifiers.DATA), data, this.getBaseData(data));
+        Storage storage = this.storage();
+        return MinecraftDataModifiers.apply(storage, storage.modifiers, data, this.getBaseData(data));
     }
 
     @Override
@@ -145,55 +149,59 @@ public final class MinecraftUniverse implements Universe {
 
     @Override
     public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull DataBase<D> data) {
-        return MinecraftDataModifiers.getModifiers(this.server, this.getBaseData(MinecraftDataModifiers.DATA), data);
+        Storage storage = this.storage();
+        return MinecraftDataModifiers.getModifiers(storage, storage.modifiers, data);
     }
 
     @Override
     public <D> @NotNull Universe addModifier(@NotNull DataBase<D> data, @NotNull DataModifier<D> modifier) {
-        MinecraftDataModifiers.Store store = this.getBaseData(MinecraftDataModifiers.DATA);
+        Storage storage = this.storage();
         if (modifier.persistent()) {
-            MinecraftDataModifiers.removeTransient(this.server, data, modifier.id());
-            MinecraftDataModifiers.Store next = (store != null ? store : MinecraftDataModifiers.Store.EMPTY).with(data.location(), modifier);
-            this.setData(MinecraftDataModifiers.DATA, next.isEmpty() ? null : next);
+            MinecraftDataModifiers.removeTransient(storage, data, modifier.id());
+            this.setModifiers(storage, storage.modifiers.with(data.location(), modifier));
         } else {
-            if (store != null) {
-                MinecraftDataModifiers.Store next = store.without(data.location(), modifier.id());
-                this.setData(MinecraftDataModifiers.DATA, next.isEmpty() ? null : next);
-            }
-            MinecraftDataModifiers.addTransient(this.server, data, modifier);
+            this.setModifiers(storage, storage.modifiers.without(data.location(), modifier.id()));
+            MinecraftDataModifiers.addTransient(storage, data, modifier);
         }
         return this;
     }
 
     @Override
     public <D> @NotNull Universe removeModifier(@NotNull DataBase<D> data, @NotNull Location id) {
-        MinecraftDataModifiers.removeTransient(this.server, data, id);
-        MinecraftDataModifiers.Store store = this.getBaseData(MinecraftDataModifiers.DATA);
-        if (store != null) {
-            MinecraftDataModifiers.Store next = store.without(data.location(), id);
-            this.setData(MinecraftDataModifiers.DATA, next.isEmpty() ? null : next);
-        }
+        Storage storage = this.storage();
+        MinecraftDataModifiers.removeTransient(storage, data, id);
+        this.setModifiers(storage, storage.modifiers.without(data.location(), id));
         return this;
     }
 
     @Override
     public <D> @NotNull Universe clearModifiers(@NotNull DataBase<D> data) {
-        MinecraftDataModifiers.clearTransient(this.server, data);
-        MinecraftDataModifiers.Store store = this.getBaseData(MinecraftDataModifiers.DATA);
-        if (store != null) {
-            MinecraftDataModifiers.Store next = store.withoutAll(data.location());
-            this.setData(MinecraftDataModifiers.DATA, next.isEmpty() ? null : next);
-        }
+        Storage storage = this.storage();
+        MinecraftDataModifiers.clearTransient(storage, data);
+        this.setModifiers(storage, storage.modifiers.withoutAll(data.location()));
         return this;
+    }
+
+    private void setModifiers(@NotNull Storage storage, @NotNull MinecraftDataModifiers.Store next) {
+        if (storage.modifiers.equals(next)) {
+            return;
+        }
+        storage.modifiers = next;
+        storage.setDirty();
+        this.syncModifiers(this, next);
     }
 
     public void sync(@NotNull ServerPlayer player) {
         EntityUnit target = this.nexo.entityToUnit(player);
-        for (Map.Entry<Location, Object> entry : this.storage().values.entrySet()) {
+        Storage storage = this.storage();
+        for (Map.Entry<Location, Object> entry : storage.values.entrySet()) {
             DataBase<?> data = this.nexo.getFeature(Feature.Type.data(), entry.getKey());
             if (data != null && data.synced()) {
                 this.syncData(target, data, entry.getValue());
             }
+        }
+        if (!storage.modifiers.isEmpty()) {
+            this.syncModifiers(target, storage.modifiers);
         }
     }
 
@@ -204,17 +212,42 @@ public final class MinecraftUniverse implements Universe {
         }
     }
 
+    private void syncModifiers(@NotNull PacketReceiver receiver, @NotNull MinecraftDataModifiers.Store store) {
+        PacketBase<UniverseSyncPayload, EntityUnit> packet = this.nexo.getBuiltinHandler().universeSync();
+        if (packet != null) {
+            byte[] encoded = null;
+            if (!store.isEmpty()) {
+                ByteBuffer buffer = MinecraftDataModifiers.writeStore(store);
+                encoded = new byte[buffer.remaining()];
+                buffer.get(encoded);
+            }
+            this.nexo.unit(packet, new UniverseSyncPayload(MinecraftDataModifiers.LOCATION, encoded)).send(receiver);
+        }
+    }
+
     private @NotNull Storage storage() {
         return this.server.overworld().getDataStorage().computeIfAbsent(Storage.factory(this.nexo), STORAGE_NAME);
     }
 
-    private static final class Storage extends SavedData {
+    private static final class Storage extends SavedData implements DataModifierTargetMixed {
+
+        private static final @NotNull String MODIFIERS_KEY = MinecraftDataModifiers.LOCATION.toString();
 
         private final @NotNull NexoMinecraft nexo;
         private final @NotNull Map<Location, Object> values = new ConcurrentHashMap<>();
+        private @NotNull MinecraftDataModifiers.Store modifiers = MinecraftDataModifiers.Store.EMPTY;
+        private @Nullable Map<Location, Map<Location, DataModifier<?>>> transientModifiers;
 
         private Storage(@NotNull NexoMinecraft nexo) {
             this.nexo = nexo;
+        }
+
+        @Override
+        public @Nullable Map<Location, Map<Location, DataModifier<?>>> nexo$transientModifiers(boolean create) {
+            if (this.transientModifiers == null && create) {
+                this.transientModifiers = new LinkedHashMap<>();
+            }
+            return this.transientModifiers;
         }
 
         private static @NotNull Factory<Storage> factory(@NotNull NexoMinecraft nexo) {
@@ -225,10 +258,17 @@ public final class MinecraftUniverse implements Universe {
             Storage storage = new Storage(nexo);
             RegistryOps<Tag> ops = lookup.createSerializationContext(NbtOps.INSTANCE);
             for (String key : tag.getAllKeys()) {
+                Tag element = tag.get(key);
+                if (element == null) {
+                    continue;
+                }
+                if (MODIFIERS_KEY.equals(key)) {
+                    storage.modifiers = MinecraftDataModifiers.fromTag(element);
+                    continue;
+                }
                 Location location = Location.parse(key);
                 DataBase<?> data = nexo.getFeature(Feature.Type.data(), location);
-                Tag element = tag.get(key);
-                if (data != null && data.persistent() && element != null) {
+                if (data != null && data.persistent()) {
                     decode(storage, location, data, ops, element);
                 }
             }
@@ -250,6 +290,9 @@ public final class MinecraftUniverse implements Universe {
                 if (data != null && data.persistent()) {
                     encode(tag, entry.getKey(), data, entry.getValue(), ops);
                 }
+            }
+            if (!this.modifiers.isEmpty()) {
+                tag.put(MODIFIERS_KEY, MinecraftDataModifiers.toTag(this.modifiers));
             }
             return tag;
         }

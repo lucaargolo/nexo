@@ -26,7 +26,6 @@ import dev.lucaargolo.nexo.builtin.network.SpawnEmitterPayload;
 import dev.lucaargolo.nexo.builtin.network.SpawnParticlePayload;
 import dev.lucaargolo.nexo.builtin.network.StopSoundPayload;
 import dev.lucaargolo.nexo.builtin.network.UniverseSyncPayload;
-import dev.lucaargolo.nexo.unit.MinecraftDataModifiers;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -87,8 +86,6 @@ public final class NexoBuiltinHandler {
         this.nexo.registerFeature(SimpleData.MATRIX2D, Location.of(Nexo.MOD_ID, "matrix2d"));
         this.nexo.registerFeature(SimpleData.MATRIX3D, Location.of(Nexo.MOD_ID, "matrix3d"));
         this.nexo.registerFeature(SimpleData.MATRIX4D, Location.of(Nexo.MOD_ID, "matrix4d"));
-
-        this.nexo.registerFeature(MinecraftDataModifiers.DATA, MinecraftDataModifiers.LOCATION);
 
         EnumData<SoundChannel> soundChannel = this.nexo.registerFeature(new EnumData<>(SoundChannel.class), Location.of(NexoMinecraft.MOD_ID, "sound_channel"));
 

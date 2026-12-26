@@ -33,11 +33,11 @@ public final class NeoForgeAttachmentData {
                     attachmentTag.remove(id.toString());
                 }
             }
+            attachmentTag.remove(NexoMinecraft.rl(MinecraftDataModifiers.LOCATION).toString());
             if (attachmentTag.isEmpty()) {
                 tag.remove(AttachmentHolder.ATTACHMENTS_NBT_KEY);
             }
         }
-        list.removeIf(MinecraftDataModifiers::isInternal);
         list.addAll(additionalData);
         if (!tag.isEmpty()) {
             list.add(serializedData);
@@ -60,12 +60,12 @@ public final class NeoForgeAttachmentData {
     }
 
     public static @Nullable MinecraftDataModifiers.Store getModifierStore(@NotNull NexoMinecraft nexo, @NotNull IAttachmentHolder target) {
-        AttachmentType<MinecraftDataModifiers.Store> type = ((NeoForgeMinecraftRegistryHandler) nexo.getRegistryHandler()).getDataAttachment(MinecraftDataModifiers.DATA);
+        AttachmentType<MinecraftDataModifiers.Store> type = ((NeoForgeMinecraftRegistryHandler) nexo.getRegistryHandler()).getModifierAttachment();
         return target.getExistingDataOrNull(type);
     }
 
     public static void setModifierStore(@NotNull NexoMinecraft nexo, @NotNull IAttachmentHolder target, @NotNull MinecraftDataModifiers.Store store) {
-        AttachmentType<MinecraftDataModifiers.Store> type = ((NeoForgeMinecraftRegistryHandler) nexo.getRegistryHandler()).getDataAttachment(MinecraftDataModifiers.DATA);
+        AttachmentType<MinecraftDataModifiers.Store> type = ((NeoForgeMinecraftRegistryHandler) nexo.getRegistryHandler()).getModifierAttachment();
         if (store.isEmpty()) {
             target.removeData(type);
         } else {

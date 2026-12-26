@@ -7,6 +7,7 @@ import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.mixed.DataModifierTargetMixed;
 import dev.lucaargolo.nexo.unit.MinecraftDataModifiers;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
@@ -18,13 +19,16 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3i;
 
 import java.util.Collection;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
-public abstract class MinecraftFluidUnit extends FluidUnit {
+public abstract class MinecraftFluidUnit extends FluidUnit implements DataModifierTargetMixed {
 
     protected final @NotNull NexoMinecraft nexo;
     protected final @Nullable MinecraftWorldUnit world;
     protected final @Nullable BlockPos position;
+    private @Nullable Map<Location, Map<Location, DataModifier<?>>> transientModifiers;
 
     protected MinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position) {
         super(nexo, feature, role);
@@ -118,6 +122,14 @@ public abstract class MinecraftFluidUnit extends FluidUnit {
     public <D> @NotNull FluidUnit clearModifiers(@NotNull DataBase<D> data) {
         MinecraftDataModifiers.clearTransient(this, data);
         return this;
+    }
+
+    @Override
+    public @Nullable Map<Location, Map<Location, DataModifier<?>>> nexo$transientModifiers(boolean create) {
+        if (this.transientModifiers == null && create) {
+            this.transientModifiers = new LinkedHashMap<>();
+        }
+        return this.transientModifiers;
     }
 
 

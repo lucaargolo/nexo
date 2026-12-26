@@ -20,6 +20,7 @@ import dev.lucaargolo.nexo.feature.data.MinecraftAttributeData;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.item.MinecraftItemCategory;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
+import dev.lucaargolo.nexo.unit.FabricAttachmentData;
 import dev.lucaargolo.nexo.unit.FabricVaultFluidStorage;
 import dev.lucaargolo.nexo.unit.FabricVaultItemStorage;
 import dev.lucaargolo.nexo.unit.screen.MinecraftScreenUnit;
@@ -89,6 +90,7 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
     @Override
     public void init() {
         super.init();
+        Objects.requireNonNull(FabricAttachmentData.MODIFIER_ATTACHMENT);
         DynamicRegistrySetupCallback.EVENT.register(view -> {
             Feature.Type.values().forEach(featureType -> {
                 MinecraftFeature.Type<?, ?> type = MinecraftFeature.of(featureType);

@@ -13,7 +13,11 @@ import dev.lucaargolo.nexo.feature.data.MinecraftData;
 import dev.lucaargolo.nexo.unit.MinecraftDataModifiers;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -22,6 +26,8 @@ import java.util.Collection;
 import java.util.List;
 
 public abstract class MinecraftItemUnit extends ItemUnit implements MinecraftUnit<ItemStack> {
+
+    private static final @NotNull String MODIFIERS_KEY = MinecraftDataModifiers.LOCATION.toString();
 
     protected final @NotNull NexoMinecraft nexo;
     private final @NotNull ItemStack stack;
@@ -75,11 +81,19 @@ public abstract class MinecraftItemUnit extends ItemUnit implements MinecraftUni
         List<@NotNull DataBase<?>> list = new ArrayList<>();
         stack.getComponents().forEach(component -> {
             Object entry = stack.getComponentsPatch().get(component.type());
-            if(entry != null) {
-                DataBase<?> data = MinecraftFeature.DATA.convert(nexo, component.type());
-                if (!MinecraftDataModifiers.isInternal(data)) {
-                    list.add(data);
+            if (entry != null) {
+                if (component.type() == DataComponents.CUSTOM_DATA) {
+                    CustomData custom = stack.get(DataComponents.CUSTOM_DATA);
+                    if (custom != null) {
+                        CompoundTag tag = custom.copyTag();
+                        tag.remove(MODIFIERS_KEY);
+                        if (tag.isEmpty()) {
+                            return;
+                        }
+                    }
                 }
+                DataBase<?> data = MinecraftFeature.DATA.convert(nexo, component.type());
+                list.add(data);
             }
         });
         return list;
@@ -150,15 +164,32 @@ public abstract class MinecraftItemUnit extends ItemUnit implements MinecraftUni
     }
 
     private @Nullable MinecraftDataModifiers.Store getModifierStore() {
-        return stack.get(find(MinecraftDataModifiers.DATA));
+        CustomData custom = stack.get(DataComponents.CUSTOM_DATA);
+        if (custom == null) {
+            return null;
+        }
+        CompoundTag tag = custom.copyTag();
+        Tag stored = tag.get(MODIFIERS_KEY);
+        return stored != null ? MinecraftDataModifiers.fromTag(stored) : null;
     }
 
     private void setModifierStore(@NotNull MinecraftDataModifiers.Store store) {
-        DataComponentType<MinecraftDataModifiers.Store> component = find(MinecraftDataModifiers.DATA);
         if (store.isEmpty()) {
-            stack.remove(component);
+            CustomData custom = stack.get(DataComponents.CUSTOM_DATA);
+            if (custom != null) {
+                CompoundTag tag = custom.copyTag();
+                tag.remove(MODIFIERS_KEY);
+                if (tag.isEmpty()) {
+                    stack.remove(DataComponents.CUSTOM_DATA);
+                } else {
+                    stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+                }
+            }
         } else {
-            stack.set(component, store);
+            CustomData custom = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
+            CompoundTag tag = custom.copyTag();
+            tag.put(MODIFIERS_KEY, MinecraftDataModifiers.toTag(store));
+            stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
         }
     }
 

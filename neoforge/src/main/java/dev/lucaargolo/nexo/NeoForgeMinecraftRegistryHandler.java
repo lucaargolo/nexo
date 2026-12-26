@@ -20,6 +20,7 @@ import dev.lucaargolo.nexo.feature.data.MinecraftAttributeData;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.item.MinecraftItemCategory;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
+import dev.lucaargolo.nexo.unit.MinecraftDataModifiers;
 import dev.lucaargolo.nexo.unit.NeoForgeVaultFluidHandler;
 import dev.lucaargolo.nexo.unit.NeoForgeVaultItemHandler;
 import dev.lucaargolo.nexo.unit.screen.MinecraftScreenUnit;
@@ -83,6 +84,7 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
     private final Map<Registry<?>, Map<String, DeferredRegister<?>>> deferredRegistries = new HashMap<>();
 
     private final Map<DataBase<?>, Holder<AttachmentType<?>>> dataAttachmentMap = new LinkedHashMap<>();
+    private @Nullable Holder<AttachmentType<?>> modifierAttachment;
 
     private final List<Consumer<RegisterCapabilitiesEvent>> inventoryRegistrars = new ArrayList<>();
     private final ThreadLocal<Set<Object>> activeVaultFeatures = ThreadLocal.withInitial(() -> Collections.newSetFromMap(new IdentityHashMap<>()));
@@ -101,6 +103,12 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
         NeoForgeNexoMinecraft nexo = (NeoForgeNexoMinecraft) this.nexo();
         nexo.modBus().addListener(RegisterEvent.class, event -> this.firedRegistries.add(event.getRegistryKey()));
         super.init();
+        ResourceLocation modifierId = NexoMinecraft.rl(MinecraftDataModifiers.LOCATION);
+        AttachmentType.Builder<MinecraftDataModifiers.Store> modifierBuilder = AttachmentType.builder(() -> MinecraftDataModifiers.Store.EMPTY)
+                .serialize(MinecraftDataModifiers.CODEC)
+                .copyOnDeath()
+                .sync(MinecraftDataModifiers.STREAM_CODEC);
+        this.modifierAttachment = this.registerDeferred(NeoForgeRegistries.ATTACHMENT_TYPES, modifierId, modifierBuilder::build);
         nexo.modBus().addListener(RegisterCapabilitiesEvent.class, event -> {
             this.inventoryRegistrars.forEach(registrar -> registrar.accept(event));
         });
@@ -231,6 +239,11 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
         }
         Holder<AttachmentType<?>> holder = this.registerDeferred(NeoForgeRegistries.ATTACHMENT_TYPES, id, builder::build);
         dataAttachmentMap.put(data, holder);
+    }
+
+    public @NotNull AttachmentType<MinecraftDataModifiers.Store> getModifierAttachment() {
+        Class<AttachmentType<MinecraftDataModifiers.Store>> clazz = Nexo.type(AttachmentType.class);
+        return clazz.cast(Objects.requireNonNull(this.modifierAttachment, "Modifier attachment has not been initialized").value());
     }
 
     public <D> @NotNull AttachmentType<D> getDataAttachment(@NotNull DataBase<D> data) {

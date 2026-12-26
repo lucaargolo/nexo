@@ -11,6 +11,11 @@
     "tag.TagLoaderMixin",
     "unit.AbstractHorseAccessor",
     "unit.AttributeInstanceAccessor",
+    "unit.AttributeInstanceMixin",
+    "unit.AttributeMapMixin",
+    "unit.DataModifierTargetMixin",
+    "unit.LivingEntityAttributeMixin",
+    "unit.ServerPlayerAttributeMixin",
     "unit.UnitCacheMixin",
     "world.BiomeAccessor",
     "world.RegistryLayerMixin"

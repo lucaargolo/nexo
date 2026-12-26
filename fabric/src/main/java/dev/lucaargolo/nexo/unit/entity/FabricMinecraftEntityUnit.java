@@ -57,13 +57,9 @@ public class FabricMinecraftEntityUnit<E extends Entity> extends MinecraftEntity
     @Override
     @SuppressWarnings("unchecked")
     public @Nullable <D> D getData(@NotNull DataBase<D> data) {
-        if (data instanceof MinecraftAttributeData attributeData) {
+        if (data instanceof MinecraftAttributeData) {
             AttributeInstance instance = this.attributeInstance(data);
-            if (instance == null) {
-                return null;
-            }
-            Collection<DataModifier<Double>> extra = FabricAttachmentData.getModifiers(this.nexo, this.entity, attributeData);
-            return (D) this.getAttributeData(attributeData, instance, extra);
+            return instance != null ? (D) Double.valueOf(instance.getValue()) : null;
         }
         D base = this.getBaseData(data);
         return FabricAttachmentData.applyModifiers(this.nexo, this.entity, data, base);
@@ -105,6 +101,7 @@ public class FabricMinecraftEntityUnit<E extends Entity> extends MinecraftEntity
                     FabricAttachmentData.removeModifier(this.nexo, this.entity, data, modifier.id());
                 } else {
                     FabricAttachmentData.addModifier(this.nexo, this.entity, data, modifier);
+                    this.markAttributeDirty(instance);
                 }
             }
             return this;
@@ -119,6 +116,7 @@ public class FabricMinecraftEntityUnit<E extends Entity> extends MinecraftEntity
             AttributeInstance instance = this.attributeInstance(data);
             if (instance != null) {
                 this.removeNativeAttributeModifier(instance, id);
+                this.markAttributeDirty(instance);
             }
         }
         FabricAttachmentData.removeModifier(this.nexo, this.entity, data, id);
@@ -131,6 +129,7 @@ public class FabricMinecraftEntityUnit<E extends Entity> extends MinecraftEntity
             AttributeInstance instance = this.attributeInstance(data);
             if (instance != null) {
                 this.clearNativeAttributeModifiers(instance);
+                this.markAttributeDirty(instance);
             }
         }
         FabricAttachmentData.clearModifiers(this.nexo, this.entity, data);

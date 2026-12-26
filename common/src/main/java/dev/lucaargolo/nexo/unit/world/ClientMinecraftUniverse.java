@@ -13,6 +13,7 @@ import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.builtin.network.UniverseSyncPayload;
+import dev.lucaargolo.nexo.mixed.DataModifierTargetMixed;
 import dev.lucaargolo.nexo.unit.MinecraftDataModifiers;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
@@ -24,17 +25,20 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 
 @SideExclusive(Side.CLIENT)
-public final class ClientMinecraftUniverse implements Universe {
+public final class ClientMinecraftUniverse implements Universe, DataModifierTargetMixed {
 
     private final @NotNull NexoMinecraft nexo;
     private final @NotNull ClientPacketListener connection;
     private final @NotNull Map<Location, Object> values = new ConcurrentHashMap<>();
+    private @NotNull MinecraftDataModifiers.Store modifiers = MinecraftDataModifiers.Store.EMPTY;
+    private @Nullable Map<Location, Map<Location, DataModifier<?>>> transientModifiers;
 
     public ClientMinecraftUniverse(@NotNull NexoMinecraft nexo, @NotNull ClientPacketListener connection) {
         this.nexo = nexo;
@@ -94,7 +98,7 @@ public final class ClientMinecraftUniverse implements Universe {
         List<@NotNull DataBase<?>> list = new ArrayList<>();
         for (Location location : this.values.keySet()) {
             DataBase<?> data = this.nexo.getFeature(Feature.Type.data(), location);
-            if (data != null && !MinecraftDataModifiers.isInternal(data)) {
+            if (data != null) {
                 list.add(data);
             }
         }
@@ -109,7 +113,7 @@ public final class ClientMinecraftUniverse implements Universe {
 
     @Override
     public <D> @Nullable D getData(@NotNull DataBase<D> data) {
-        return MinecraftDataModifiers.apply(this.connection, this.getBaseData(MinecraftDataModifiers.DATA), data, this.getBaseData(data));
+        return MinecraftDataModifiers.apply(this, this.modifiers, data, this.getBaseData(data));
     }
 
     @Override
@@ -124,49 +128,50 @@ public final class ClientMinecraftUniverse implements Universe {
 
     @Override
     public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull DataBase<D> data) {
-        return MinecraftDataModifiers.getModifiers(this.connection, this.getBaseData(MinecraftDataModifiers.DATA), data);
+        return MinecraftDataModifiers.getModifiers(this, this.modifiers, data);
     }
 
     @Override
     public <D> @NotNull Universe addModifier(@NotNull DataBase<D> data, @NotNull DataModifier<D> modifier) {
-        MinecraftDataModifiers.Store store = this.getBaseData(MinecraftDataModifiers.DATA);
         if (modifier.persistent()) {
-            MinecraftDataModifiers.removeTransient(this.connection, data, modifier.id());
-            MinecraftDataModifiers.Store next = (store != null ? store : MinecraftDataModifiers.Store.EMPTY).with(data.location(), modifier);
-            this.setData(MinecraftDataModifiers.DATA, next.isEmpty() ? null : next);
+            MinecraftDataModifiers.removeTransient(this, data, modifier.id());
+            this.modifiers = this.modifiers.with(data.location(), modifier);
         } else {
-            if (store != null) {
-                MinecraftDataModifiers.Store next = store.without(data.location(), modifier.id());
-                this.setData(MinecraftDataModifiers.DATA, next.isEmpty() ? null : next);
-            }
-            MinecraftDataModifiers.addTransient(this.connection, data, modifier);
+            this.modifiers = this.modifiers.without(data.location(), modifier.id());
+            MinecraftDataModifiers.addTransient(this, data, modifier);
         }
         return this;
     }
 
     @Override
     public <D> @NotNull Universe removeModifier(@NotNull DataBase<D> data, @NotNull Location id) {
-        MinecraftDataModifiers.removeTransient(this.connection, data, id);
-        MinecraftDataModifiers.Store store = this.getBaseData(MinecraftDataModifiers.DATA);
-        if (store != null) {
-            MinecraftDataModifiers.Store next = store.without(data.location(), id);
-            this.setData(MinecraftDataModifiers.DATA, next.isEmpty() ? null : next);
-        }
+        MinecraftDataModifiers.removeTransient(this, data, id);
+        this.modifiers = this.modifiers.without(data.location(), id);
         return this;
     }
 
     @Override
     public <D> @NotNull Universe clearModifiers(@NotNull DataBase<D> data) {
-        MinecraftDataModifiers.clearTransient(this.connection, data);
-        MinecraftDataModifiers.Store store = this.getBaseData(MinecraftDataModifiers.DATA);
-        if (store != null) {
-            MinecraftDataModifiers.Store next = store.withoutAll(data.location());
-            this.setData(MinecraftDataModifiers.DATA, next.isEmpty() ? null : next);
-        }
+        MinecraftDataModifiers.clearTransient(this, data);
+        this.modifiers = this.modifiers.withoutAll(data.location());
         return this;
     }
 
+    @Override
+    public @Nullable Map<Location, Map<Location, DataModifier<?>>> nexo$transientModifiers(boolean create) {
+        if (this.transientModifiers == null && create) {
+            this.transientModifiers = new LinkedHashMap<>();
+        }
+        return this.transientModifiers;
+    }
+
     public void handleSync(@NotNull UniverseSyncPayload payload) {
+        if (MinecraftDataModifiers.LOCATION.equals(payload.location())) {
+            this.modifiers = payload.encoded() != null
+                    ? MinecraftDataModifiers.readStore(ByteBuffer.wrap(payload.encoded()))
+                    : MinecraftDataModifiers.Store.EMPTY;
+            return;
+        }
         DataBase<?> dataBase = this.nexo.getFeature(Feature.Type.data(), payload.location());
         Object decoded = dataBase != null && payload.encoded() != null ? dataBase.read(ByteBuffer.wrap(payload.encoded())) : null;
         if (decoded == null) {

@@ -56,13 +56,9 @@ public class NeoForgeMinecraftEntityUnit<E extends Entity> extends MinecraftEnti
     @Override
     @SuppressWarnings("unchecked")
     public @Nullable <D> D getData(@NotNull DataBase<D> data) {
-        if (data instanceof MinecraftAttributeData attributeData) {
+        if (data instanceof MinecraftAttributeData) {
             AttributeInstance instance = this.attributeInstance(data);
-            if (instance == null) {
-                return null;
-            }
-            Collection<DataModifier<Double>> extra = NeoForgeAttachmentData.getModifiers(this.nexo, this.entity, attributeData);
-            return (D) this.getAttributeData(attributeData, instance, extra);
+            return instance != null ? (D) Double.valueOf(instance.getValue()) : null;
         }
         D base = this.getBaseData(data);
         return NeoForgeAttachmentData.applyModifiers(this.nexo, this.entity, data, base);
@@ -104,6 +100,7 @@ public class NeoForgeMinecraftEntityUnit<E extends Entity> extends MinecraftEnti
                     NeoForgeAttachmentData.removeModifier(this.nexo, this.entity, data, modifier.id());
                 } else {
                     NeoForgeAttachmentData.addModifier(this.nexo, this.entity, data, modifier);
+                    this.markAttributeDirty(instance);
                 }
             }
             return this;
@@ -118,6 +115,7 @@ public class NeoForgeMinecraftEntityUnit<E extends Entity> extends MinecraftEnti
             AttributeInstance instance = this.attributeInstance(data);
             if (instance != null) {
                 this.removeNativeAttributeModifier(instance, id);
+                this.markAttributeDirty(instance);
             }
         }
         NeoForgeAttachmentData.removeModifier(this.nexo, this.entity, data, id);
@@ -130,6 +128,7 @@ public class NeoForgeMinecraftEntityUnit<E extends Entity> extends MinecraftEnti
             AttributeInstance instance = this.attributeInstance(data);
             if (instance != null) {
                 this.clearNativeAttributeModifiers(instance);
+                this.markAttributeDirty(instance);
             }
         }
         NeoForgeAttachmentData.clearModifiers(this.nexo, this.entity, data);
