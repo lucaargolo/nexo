@@ -88,6 +88,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
@@ -926,20 +927,7 @@ public abstract class MinecraftTestHandler {
 
     @SideExclusive(Side.CLIENT)
     public static void resetClientState(int width, int height) {
-        ClientState.targetWidth = width;
-        ClientState.targetHeight = height;
-        ClientState.cameraOverride = false;
-        ClientState.cameraX = 0.0;
-        ClientState.cameraY = 64.0;
-        ClientState.cameraZ = 0.0;
-        ClientState.cameraYaw = 0.0F;
-        ClientState.cameraPitch = 0.0F;
-        ClientState.cameraRoll = 0.0F;
-        ClientState.fov = 70.0F;
-        ClientState.renderHand = false;
-        ClientState.backgroundRed = 0.0F;
-        ClientState.backgroundGreen = 0.0F;
-        ClientState.backgroundBlue = 0.0F;
+        ClientState.STATE.set(RenderState.defaults(width, height));
     }
 
     @SideExclusive(Side.CLIENT)
@@ -1032,8 +1020,7 @@ public abstract class MinecraftTestHandler {
 
     @SideExclusive(Side.CLIENT)
     public static void applyResolution(@NotNull Minecraft minecraft, int width, int height) {
-        ClientState.targetWidth = width;
-        ClientState.targetHeight = height;
+        ClientState.STATE.updateAndGet(state -> state.withResolution(width, height));
         Window window = minecraft.getWindow();
         if (window.getWindow() != 0L) {
             GLFW.glfwSetWindowSize(window.getWindow(), width, height);
@@ -1049,100 +1036,92 @@ public abstract class MinecraftTestHandler {
 
     @SideExclusive(Side.CLIENT)
     public static void setCamera(double x, double y, double z, float yaw, float pitch, float roll) {
-        ClientState.cameraX = x;
-        ClientState.cameraY = y;
-        ClientState.cameraZ = z;
-        ClientState.cameraYaw = yaw;
-        ClientState.cameraPitch = pitch;
-        ClientState.cameraRoll = roll;
-        ClientState.cameraOverride = true;
+        ClientState.STATE.updateAndGet(state -> state.withCamera(x, y, z, yaw, pitch, roll));
     }
 
     @SideExclusive(Side.CLIENT)
     public static void setFov(float value) {
-        ClientState.fov = value;
+        ClientState.STATE.updateAndGet(state -> state.withFov(value));
     }
 
     @SideExclusive(Side.CLIENT)
     public static void setRenderHand(boolean value) {
-        ClientState.renderHand = value;
+        ClientState.STATE.updateAndGet(state -> state.withRenderHand(value));
     }
 
     @SideExclusive(Side.CLIENT)
     public static void setBackgroundColor(float r, float g, float b) {
-        ClientState.backgroundRed = r;
-        ClientState.backgroundGreen = g;
-        ClientState.backgroundBlue = b;
+        ClientState.STATE.updateAndGet(state -> state.withBackground(r, g, b));
     }
 
     @SideExclusive(Side.CLIENT)
     public static int targetWidth() {
-        return ClientState.targetWidth;
+        return ClientState.STATE.get().targetWidth();
     }
 
     @SideExclusive(Side.CLIENT)
     public static int targetHeight() {
-        return ClientState.targetHeight;
+        return ClientState.STATE.get().targetHeight();
     }
 
     @SideExclusive(Side.CLIENT)
     public static boolean hasCameraOverride() {
-        return ClientState.cameraOverride;
+        return ClientState.STATE.get().cameraOverride();
     }
 
     @SideExclusive(Side.CLIENT)
     public static double cameraX() {
-        return ClientState.cameraX;
+        return ClientState.STATE.get().cameraX();
     }
 
     @SideExclusive(Side.CLIENT)
     public static double cameraY() {
-        return ClientState.cameraY;
+        return ClientState.STATE.get().cameraY();
     }
 
     @SideExclusive(Side.CLIENT)
     public static double cameraZ() {
-        return ClientState.cameraZ;
+        return ClientState.STATE.get().cameraZ();
     }
 
     @SideExclusive(Side.CLIENT)
     public static float cameraYaw() {
-        return ClientState.cameraYaw;
+        return ClientState.STATE.get().cameraYaw();
     }
 
     @SideExclusive(Side.CLIENT)
     public static float cameraPitch() {
-        return ClientState.cameraPitch;
+        return ClientState.STATE.get().cameraPitch();
     }
 
     @SideExclusive(Side.CLIENT)
     public static float cameraRoll() {
-        return ClientState.cameraRoll;
+        return ClientState.STATE.get().cameraRoll();
     }
 
     @SideExclusive(Side.CLIENT)
     public static float fov() {
-        return ClientState.fov;
+        return ClientState.STATE.get().fov();
     }
 
     @SideExclusive(Side.CLIENT)
     public static boolean renderHand() {
-        return ClientState.renderHand;
+        return ClientState.STATE.get().renderHand();
     }
 
     @SideExclusive(Side.CLIENT)
     public static float backgroundRed() {
-        return ClientState.backgroundRed;
+        return ClientState.STATE.get().backgroundRed();
     }
 
     @SideExclusive(Side.CLIENT)
     public static float backgroundGreen() {
-        return ClientState.backgroundGreen;
+        return ClientState.STATE.get().backgroundGreen();
     }
 
     @SideExclusive(Side.CLIENT)
     public static float backgroundBlue() {
-        return ClientState.backgroundBlue;
+        return ClientState.STATE.get().backgroundBlue();
     }
 
     @SideExclusive(Side.CLIENT)
@@ -1165,8 +1144,9 @@ public abstract class MinecraftTestHandler {
         ClientState.RENDER_TASKS.add(minecraft -> {
             try {
                 RenderTarget target = minecraft.getMainRenderTarget();
-                if (target.width != ClientState.targetWidth || target.height != ClientState.targetHeight) {
-                    applyResolution(minecraft, ClientState.targetWidth, ClientState.targetHeight);
+                RenderState state = ClientState.STATE.get();
+                if (target.width != state.targetWidth() || target.height != state.targetHeight()) {
+                    applyResolution(minecraft, state.targetWidth(), state.targetHeight());
                 }
                 try (NativeImage nativeImage = Screenshot.takeScreenshot(minecraft.getMainRenderTarget())) {
                     future.complete(new Image(nativeImage.asByteArray()));
@@ -1183,21 +1163,51 @@ public abstract class MinecraftTestHandler {
 
         private static final AtomicLong FRAME_COUNT = new AtomicLong();
         private static final Queue<Consumer<Minecraft>> RENDER_TASKS = new ConcurrentLinkedQueue<>();
+        private static final AtomicReference<RenderState> STATE = new AtomicReference<>(RenderState.defaults(configuredWidth(), configuredHeight()));
 
-        private static volatile int targetWidth = configuredWidth();
-        private static volatile int targetHeight = configuredHeight();
-        private static volatile boolean cameraOverride = false;
-        private static volatile double cameraX = 0.0;
-        private static volatile double cameraY = 64.0;
-        private static volatile double cameraZ = 0.0;
-        private static volatile float cameraYaw = 0.0F;
-        private static volatile float cameraPitch = 0.0F;
-        private static volatile float cameraRoll = 0.0F;
-        private static volatile float fov = 70.0F;
-        private static volatile boolean renderHand = false;
-        private static volatile float backgroundRed = 0.0F;
-        private static volatile float backgroundGreen = 0.0F;
-        private static volatile float backgroundBlue = 0.0F;
+    }
+
+    @SideExclusive(Side.CLIENT)
+    private record RenderState(
+            int targetWidth,
+            int targetHeight,
+            boolean cameraOverride,
+            double cameraX,
+            double cameraY,
+            double cameraZ,
+            float cameraYaw,
+            float cameraPitch,
+            float cameraRoll,
+            float fov,
+            boolean renderHand,
+            float backgroundRed,
+            float backgroundGreen,
+            float backgroundBlue
+    ) {
+
+        private static @NotNull RenderState defaults(int width, int height) {
+            return new RenderState(width, height, false, 0.0, 64.0, 0.0, 0.0F, 0.0F, 0.0F, 70.0F, false, 0.0F, 0.0F, 0.0F);
+        }
+
+        private @NotNull RenderState withResolution(int width, int height) {
+            return new RenderState(width, height, this.cameraOverride, this.cameraX, this.cameraY, this.cameraZ, this.cameraYaw, this.cameraPitch, this.cameraRoll, this.fov, this.renderHand, this.backgroundRed, this.backgroundGreen, this.backgroundBlue);
+        }
+
+        private @NotNull RenderState withCamera(double x, double y, double z, float yaw, float pitch, float roll) {
+            return new RenderState(this.targetWidth, this.targetHeight, true, x, y, z, yaw, pitch, roll, this.fov, this.renderHand, this.backgroundRed, this.backgroundGreen, this.backgroundBlue);
+        }
+
+        private @NotNull RenderState withFov(float value) {
+            return new RenderState(this.targetWidth, this.targetHeight, this.cameraOverride, this.cameraX, this.cameraY, this.cameraZ, this.cameraYaw, this.cameraPitch, this.cameraRoll, value, this.renderHand, this.backgroundRed, this.backgroundGreen, this.backgroundBlue);
+        }
+
+        private @NotNull RenderState withRenderHand(boolean value) {
+            return new RenderState(this.targetWidth, this.targetHeight, this.cameraOverride, this.cameraX, this.cameraY, this.cameraZ, this.cameraYaw, this.cameraPitch, this.cameraRoll, this.fov, value, this.backgroundRed, this.backgroundGreen, this.backgroundBlue);
+        }
+
+        private @NotNull RenderState withBackground(float r, float g, float b) {
+            return new RenderState(this.targetWidth, this.targetHeight, this.cameraOverride, this.cameraX, this.cameraY, this.cameraZ, this.cameraYaw, this.cameraPitch, this.cameraRoll, this.fov, this.renderHand, r, g, b);
+        }
 
     }
 
