@@ -235,9 +235,31 @@ public abstract class NexoMinecraft implements Nexo {
     public @NotNull ClientMinecraftUniverse clientToUniverse() {
         ClientPacketListener connection = Objects.requireNonNull(Minecraft.getInstance().getConnection(), "No active client connection");
         if (this.clientUniverse == null || this.clientUniverse.connection() != connection) {
+            if (this.clientUniverse != null) {
+                this.clientUniverse.clearWorlds();
+            }
             this.clientUniverse = new ClientMinecraftUniverse(this, connection);
         }
         return this.clientUniverse;
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public void onClientJoin(@NotNull ClientPacketListener connection) {
+        if (this.clientUniverse == null || this.clientUniverse.connection() != connection) {
+            if (this.clientUniverse != null) {
+                this.clientUniverse.clearWorlds();
+            }
+            this.clientUniverse = new ClientMinecraftUniverse(this, connection);
+        }
+        this.clientUniverse.syncWorlds(connection.levels());
+    }
+
+    @SideExclusive(Side.CLIENT)
+    public void onClientDisconnect() {
+        if (this.clientUniverse != null) {
+            this.clientUniverse.clearWorlds();
+            this.clientUniverse = null;
+        }
     }
 
     public MinecraftTagHandler getTagHandler() {

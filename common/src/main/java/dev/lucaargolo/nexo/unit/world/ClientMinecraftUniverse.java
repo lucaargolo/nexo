@@ -13,11 +13,15 @@ import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.builtin.network.UniverseSyncPayload;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
+import dev.lucaargolo.nexo.feature.world.MinecraftWorld;
 import dev.lucaargolo.nexo.mixed.DataModifierTargetMixed;
 import dev.lucaargolo.nexo.unit.MinecraftDataModifiers;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -37,6 +41,7 @@ public final class ClientMinecraftUniverse implements Universe, DataModifierTarg
     private final @NotNull NexoMinecraft nexo;
     private final @NotNull ClientPacketListener connection;
     private final @NotNull Map<Location, Object> values = new ConcurrentHashMap<>();
+    private final @NotNull Map<Location, WorldBase> clientWorlds = new LinkedHashMap<>();
     private @NotNull MinecraftDataModifiers.Store modifiers = MinecraftDataModifiers.Store.EMPTY;
     private @Nullable Map<Location, Map<Location, DataModifier<?>>> transientModifiers;
 
@@ -47,6 +52,24 @@ public final class ClientMinecraftUniverse implements Universe, DataModifierTarg
 
     public @NotNull ClientPacketListener connection() {
         return this.connection;
+    }
+
+    public void syncWorlds(@NotNull Collection<ResourceKey<Level>> levels) {
+        this.clearWorlds();
+        for (ResourceKey<Level> key : levels) {
+            Location location = NexoMinecraft.id(key.location());
+            if (MinecraftFeature.WORLD.lookup(location) == null) {
+                WorldBase world = MinecraftWorld.client(this.nexo, location);
+                if (MinecraftFeature.WORLD.index(world) == world) {
+                    this.clientWorlds.put(location, world);
+                }
+            }
+        }
+    }
+
+    public void clearWorlds() {
+        this.clientWorlds.forEach(MinecraftFeature.WORLD::unindex);
+        this.clientWorlds.clear();
     }
 
     @Override

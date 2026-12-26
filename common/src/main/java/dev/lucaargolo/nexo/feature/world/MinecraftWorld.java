@@ -14,21 +14,15 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.UniformInt;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.dimension.LevelStem;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Collection;
 import java.util.List;
-import java.util.Map;
 import java.util.OptionalLong;
-import java.util.concurrent.ConcurrentHashMap;
 
 public class MinecraftWorld extends WorldBase {
-
-    private static final Map<Location, WorldBase> CLIENT_WORLDS = new ConcurrentHashMap<>();
 
     private MinecraftWorld(@NotNull NexoMinecraft nexo, @NotNull Holder<LevelStem> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.WORLD, holder));
@@ -56,22 +50,8 @@ public class MinecraftWorld extends WorldBase {
         return new MinecraftWorld(nexo, holder);
     }
 
-    public static void syncClient(@NotNull NexoMinecraft nexo, @NotNull Collection<ResourceKey<Level>> levels) {
-        clearClient();
-        for (ResourceKey<Level> key : levels) {
-            Location location = NexoMinecraft.id(key.location());
-            if (MinecraftFeature.WORLD.lookup(location) == null) {
-                MinecraftWorld world = new MinecraftWorld(nexo, location);
-                if (MinecraftFeature.WORLD.index(world) == world) {
-                    CLIENT_WORLDS.put(location, world);
-                }
-            }
-        }
-    }
-
-    public static void clearClient() {
-        CLIENT_WORLDS.forEach(MinecraftFeature.WORLD::unindex);
-        CLIENT_WORLDS.clear();
+    public static @NotNull WorldBase client(@NotNull NexoMinecraft nexo, @NotNull Location location) {
+        return new MinecraftWorld(nexo, location);
     }
 
     public static DimensionType craftType(NexoMinecraft nexo, WorldBase world) {
