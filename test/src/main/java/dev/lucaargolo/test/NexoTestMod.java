@@ -6,6 +6,7 @@ import dev.lucaargolo.nexo.api.feature.item.SimpleItemCategory;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.test.test.AttributeModifierTest;
+import dev.lucaargolo.test.test.BlockShapeTest;
 import dev.lucaargolo.test.test.GltfModelTest;
 import dev.lucaargolo.test.test.LootTest;
 import dev.lucaargolo.test.test.MinecraftModelTest;
@@ -45,6 +46,7 @@ public class NexoTestMod {
         RaycastTest.register(nexo, category);
         VaultTest.register(nexo, category);
         WorldFluidTest.register(nexo, category);
+        BlockShapeTest.register(nexo, category);
     }
 
     public static @NotNull Location id(@NotNull String path) {

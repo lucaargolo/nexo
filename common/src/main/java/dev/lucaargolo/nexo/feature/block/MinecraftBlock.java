@@ -18,6 +18,7 @@ import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.util.Interaction;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Orientation;
+import dev.lucaargolo.nexo.api.util.math.Shape;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 
 import dev.lucaargolo.nexo.feature.data.MinecraftPropertyData;
@@ -29,6 +30,7 @@ import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import dev.lucaargolo.nexo.util.Utils;
+import dev.lucaargolo.nexo.util.MinecraftShape;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -43,6 +45,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
@@ -59,6 +63,9 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.EntityCollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
@@ -146,6 +153,36 @@ public class MinecraftBlock extends BlockBase {
     public @Nullable Renderer<Graphics3D, BlockUnit> renderer() {
         // Minecraft-backed features are created from vanilla holders and carry no user-supplied renderer.
         return null;
+    }
+
+    @Override
+    public @NotNull Shape shape(@NotNull Location layer, @NotNull BlockUnit block, @Nullable EntityUnit entity) {
+        MinecraftBlockUnit minecraftBlock = (MinecraftBlockUnit) block;
+        BlockState state = minecraftBlock.get();
+        MinecraftWorldUnit world = minecraftBlock.world();
+        Vector3i pos = minecraftBlock.position();
+        BlockGetter getter = world != null ? world.get() : EmptyBlockGetter.INSTANCE;
+        BlockPos blockPos = pos != null ? new BlockPos(pos.x(), pos.y(), pos.z()) : BlockPos.ZERO;
+        CollisionContext context = entity != null ? CollisionContext.of(((MinecraftEntityUnit<?>) entity).get()) : CollisionContext.empty();
+        if (layer.equals(MinecraftShape.OUTLINE)) {
+            return MinecraftShape.fromVoxelShape(state.getShape(getter, blockPos, context));
+        }
+        if (layer.equals(MinecraftShape.COLLISION)) {
+            return MinecraftShape.fromVoxelShape(state.getCollisionShape(getter, blockPos, context));
+        }
+        if (layer.equals(MinecraftShape.OCCLUSION)) {
+            return MinecraftShape.fromVoxelShape(state.getOcclusionShape(getter, blockPos));
+        }
+        if (layer.equals(MinecraftShape.SUPPORT)) {
+            return MinecraftShape.fromVoxelShape(state.getBlockSupportShape(getter, blockPos));
+        }
+        if (layer.equals(MinecraftShape.VISUAL)) {
+            return MinecraftShape.fromVoxelShape(state.getVisualShape(getter, blockPos, context));
+        }
+        if (layer.equals(MinecraftShape.INTERACTION)) {
+            return MinecraftShape.fromVoxelShape(state.getInteractionShape(getter, blockPos));
+        }
+        return Shape.EMPTY;
     }
 
     @Override
@@ -284,6 +321,43 @@ public class MinecraftBlock extends BlockBase {
                     fallSound != null ? MinecraftSound.event(fallSound) : base.getFallSound()
             );
         });
+        boolean overridesShape;
+        try {
+            overridesShape = block.getClass().getMethod("shape", Location.class, BlockUnit.class, EntityUnit.class).getDeclaringClass() != BlockBase.class;
+        } catch (NoSuchMethodException e) {
+            overridesShape = false;
+        }
+        if (overridesShape) {
+            extender.override("getShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, CollisionContext.class, (feature, superCall, state, level, pos, context) -> {
+                BlockUnit unit = blockUnitForShape(nexo, level, pos, state);
+                EntityUnit entity = extractEntity(nexo, context);
+                return MinecraftShape.toVoxelShape(block.shape(MinecraftShape.OUTLINE, unit, entity));
+            });
+            extender.override("getCollisionShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, CollisionContext.class, (feature, superCall, state, level, pos, context) -> {
+                BlockUnit unit = blockUnitForShape(nexo, level, pos, state);
+                EntityUnit entity = extractEntity(nexo, context);
+                return MinecraftShape.toVoxelShape(block.shape(MinecraftShape.COLLISION, unit, entity));
+            });
+            extender.override("getOcclusionShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, (feature, superCall, state, level, pos) -> {
+                BlockUnit unit = blockUnitForShape(nexo, level, pos, state);
+                return MinecraftShape.toVoxelShape(block.shape(MinecraftShape.OCCLUSION, unit, null));
+            });
+            extender.override("getBlockSupportShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, (feature, superCall, state, level, pos) -> {
+                BlockUnit unit = blockUnitForShape(nexo, level, pos, state);
+                return MinecraftShape.toVoxelShape(block.shape(MinecraftShape.SUPPORT, unit, null));
+            });
+            extender.override("getVisualShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, CollisionContext.class, (feature, superCall, state, level, pos, context) -> {
+                BlockUnit unit = blockUnitForShape(nexo, level, pos, state);
+                EntityUnit entity = extractEntity(nexo, context);
+                return MinecraftShape.toVoxelShape(block.shape(MinecraftShape.VISUAL, unit, entity));
+            });
+            extender.override("getInteractionShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, (feature, superCall, state, level, pos) -> {
+                BlockUnit unit = blockUnitForShape(nexo, level, pos, state);
+                return MinecraftShape.toVoxelShape(block.shape(MinecraftShape.INTERACTION, unit, null));
+            });
+            extender.override("useShapeForLightOcclusion", boolean.class, BlockState.class, (feature, superCall, state) -> true);
+            extender.override("hasDynamicShape", boolean.class, (feature, superCall) -> true);
+        }
         if (MinecraftBlock.isDynamicBlock(block)) {
             extender.implement(EntityBlock.class, feature -> new EntityBlock() {
                 private @Nullable BlockEntityType<?> blockEntityType;
@@ -366,6 +440,20 @@ public class MinecraftBlock extends BlockBase {
             return block.setData(data, value);
         }
         return block;
+    }
+
+    private static @NotNull BlockUnit blockUnitForShape(@NotNull NexoMinecraft nexo, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull BlockState state) {
+        if (level instanceof Level actualLevel) {
+            return nexo.blockToUnit(actualLevel, pos, state);
+        }
+        return nexo.stateToUnit(state);
+    }
+
+    private static @Nullable EntityUnit extractEntity(@NotNull NexoMinecraft nexo, @NotNull CollisionContext context) {
+        if (context instanceof EntityCollisionContext entityContext && entityContext.getEntity() != null) {
+            return nexo.entityToUnit(entityContext.getEntity());
+        }
+        return null;
     }
 
     private static boolean isDynamicBlock(@NotNull BlockBase block) {
