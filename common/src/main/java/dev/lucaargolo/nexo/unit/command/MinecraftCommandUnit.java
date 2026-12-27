@@ -14,13 +14,26 @@ public abstract class MinecraftCommandUnit<S> extends CommandUnit implements Min
     protected final @NotNull NexoMinecraft nexo;
     protected final @NotNull S source;
 
-    public MinecraftCommandUnit(@NotNull NexoMinecraft nexo, @NotNull CommandBase feature, @Nullable CommandBase.Node node, @NotNull S source, @NotNull String input, @NotNull Map<@NotNull String, ?> arguments) {
+    public MinecraftCommandUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull CommandBase feature,
+            @Nullable CommandBase.Node node,
+            @NotNull S source,
+            @NotNull String input,
+            @NotNull Map<@NotNull String, ?> arguments
+    ) {
         super(nexo, feature, node, input, arguments);
         this.nexo = nexo;
         this.source = source;
     }
 
-    public MinecraftCommandUnit(@NotNull NexoMinecraft nexo, @NotNull CommandBase feature, @Nullable CommandBase.Node node, @NotNull S source, @NotNull String input) {
+    public MinecraftCommandUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull CommandBase feature,
+            @Nullable CommandBase.Node node,
+            @NotNull S source,
+            @NotNull String input
+    ) {
         this(nexo, feature, node, source, input, Map.of());
     }
 

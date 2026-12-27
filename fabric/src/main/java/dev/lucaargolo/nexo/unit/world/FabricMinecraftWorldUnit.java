@@ -24,7 +24,14 @@ import java.util.List;
 @SuppressWarnings("UnstableApiUsage")
 public class FabricMinecraftWorldUnit extends MinecraftWorldUnit {
 
-    public FabricMinecraftWorldUnit(@NotNull NexoMinecraft nexo, @NotNull WorldBase feature, @Nullable Role role, @NotNull Level level, @Nullable WorldGenLevel region, @Nullable BoundingBox bounds) {
+    public FabricMinecraftWorldUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull WorldBase feature,
+            @Nullable Role role,
+            @NotNull Level level,
+            @Nullable WorldGenLevel region,
+            @Nullable BoundingBox bounds
+    ) {
         super(nexo, feature, role, level, region, bounds);
     }
 

@@ -66,7 +66,14 @@ public final class WorldGenCapture {
         }
     }
 
-    public void record(@NotNull ChunkAccess chunk, int x, int y, int z, @Nullable BlockState previous, @NotNull BlockState current) {
+    public void record(
+            @NotNull ChunkAccess chunk,
+            int x,
+            int y,
+            int z,
+            @Nullable BlockState previous,
+            @NotNull BlockState current
+    ) {
         if (!this.active || this.featureId == null || this.stage == null || previous == null) {
             return;
         }
@@ -104,7 +111,14 @@ public final class WorldGenCapture {
         store.recordEntry(featIdx, prevStateIdx, x, y, z);
     }
 
-    public void recordSectionBlock(@NotNull LevelChunkSection section, int localX, int localY, int localZ, @Nullable BlockState previous, @NotNull BlockState current) {
+    public void recordSectionBlock(
+            @NotNull LevelChunkSection section,
+            int localX,
+            int localY,
+            int localZ,
+            @Nullable BlockState previous,
+            @NotNull BlockState current
+    ) {
         if (!this.active || this.lastSection != section || this.lastSectionChunk == null || this.lastSectionPos == null) {
             return;
         }

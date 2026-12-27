@@ -23,13 +23,23 @@ public final class ClientFabricMinecraftScreenUnit<D> extends FabricMinecraftScr
     private final @Nullable MinecraftScreen.ScreenCrafter<D> crafter;
     private @Nullable Screen screen;
 
-    public ClientFabricMinecraftScreenUnit(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> feature, @Nullable Role role, @Nullable MinecraftScreen.ScreenCrafter<D> crafter) {
+    public ClientFabricMinecraftScreenUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull ScreenBase<D> feature,
+            @Nullable Role role,
+            @Nullable MinecraftScreen.ScreenCrafter<D> crafter
+    ) {
         super(nexo, feature, role, crafter);
         this.crafter = crafter;
         this.screen = null;
     }
 
-    public ClientFabricMinecraftScreenUnit(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> feature, @Nullable Role role, @NotNull Screen screen) {
+    public ClientFabricMinecraftScreenUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull ScreenBase<D> feature,
+            @Nullable Role role,
+            @NotNull Screen screen
+    ) {
         super(nexo, feature, role, screen);
         this.crafter = null;
         this.screen = screen;

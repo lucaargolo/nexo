@@ -67,7 +67,10 @@ public interface Nexo {
 
     @NotNull <T extends Feature<T, U>, U extends Unit<T>> Collection<@NotNull T> getFeatures(@NotNull Feature.Type<T, U> type);
 
-    @NotNull <T extends Feature<T, U>, U extends Unit<T>> Collection<@NotNull T> getFeatures(@NotNull Feature.Type<T, U> type, @NotNull Feature.Tag tag);
+    @NotNull <T extends Feature<T, U>, U extends Unit<T>> Collection<@NotNull T> getFeatures(
+            @NotNull Feature.Type<T, U> type,
+            @NotNull Feature.Tag tag
+    );
 
     @NotNull Set<Feature.@NotNull Tag> getTags(@NotNull Feature<?, ?> feature);
 
@@ -75,7 +78,11 @@ public interface Nexo {
 
     @NotNull <T extends Feature<T, U>, U extends Unit<T>> Set<Feature.@NotNull Tag> getTags(@NotNull Feature.Type<T, U> type);
 
-    <T extends Feature<T, U>, U extends Unit<T>> void tag(@NotNull Feature.Type<T, U> type, @NotNull Feature.Tag tag, @NotNull Consumer<Feature.Tag.@NotNull Builder<T>> builder);
+    <T extends Feature<T, U>, U extends Unit<T>> void tag(
+            @NotNull Feature.Type<T, U> type,
+            @NotNull Feature.Tag tag,
+            @NotNull Consumer<Feature.Tag.@NotNull Builder<T>> builder
+    );
 
     default <T extends Feature<T, U>, U extends Unit<T>> void tag(@NotNull T feature, @NotNull Feature.Tag... tags) {
         Objects.requireNonNull(feature, "feature");
@@ -85,7 +92,11 @@ public interface Nexo {
         }
     }
 
-    default <T extends Feature<T, U>, U extends Unit<T>> void tag(@NotNull Feature.Type<T, U> type, @NotNull Feature.Tag parent, @NotNull Feature.Tag... children) {
+    default <T extends Feature<T, U>, U extends Unit<T>> void tag(
+            @NotNull Feature.Type<T, U> type,
+            @NotNull Feature.Tag parent,
+            @NotNull Feature.Tag... children
+    ) {
         Objects.requireNonNull(type, "type");
         Objects.requireNonNull(parent, "parent");
         Objects.requireNonNull(children, "children");
@@ -181,7 +192,12 @@ public interface Nexo {
             @Nullable Consumer<ParticleUnit> configurator
     );
 
-    default @Nullable ParticleUnit spawnParticle(@NotNull PacketReceiver receiver, @NotNull ParticleBase particle, @NotNull Vector3d pos, @NotNull Vector3d velocity) {
+    default @Nullable ParticleUnit spawnParticle(
+            @NotNull PacketReceiver receiver,
+            @NotNull ParticleBase particle,
+            @NotNull Vector3d pos,
+            @NotNull Vector3d velocity
+    ) {
         return spawnParticle(receiver, particle, pos, velocity, 1, new Vector3d(), false, null);
     }
 
@@ -191,11 +207,22 @@ public interface Nexo {
 
     @Nullable EmitterUnit spawnEmitter(@NotNull EmitterBase emitter, @NotNull Vector3d pos);
 
-    @Nullable EmitterUnit spawnEmitter(@NotNull PacketReceiver receiver, @NotNull EmitterBase emitter, @NotNull Vector3d pos, boolean force);
+    @Nullable EmitterUnit spawnEmitter(
+            @NotNull PacketReceiver receiver,
+            @NotNull EmitterBase emitter,
+            @NotNull Vector3d pos,
+            boolean force
+    );
 
     void clearParticles();
 
-    @Nullable SoundUnit playSound(@NotNull SoundBase sound, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch, boolean looping);
+    @Nullable SoundUnit playSound(
+            @NotNull SoundBase sound,
+            @Nullable Key<Key.SoundChannel> channel,
+            float volume,
+            float pitch,
+            boolean looping
+    );
 
     default @Nullable SoundUnit playSound(@NotNull SoundBase sound, float volume, float pitch) {
         return playSound(sound, sound.channel(), volume, pitch, false);
@@ -205,7 +232,14 @@ public interface Nexo {
         return playSound(sound, sound.channel(), 1.0F, 1.0F, false);
     }
 
-    @Nullable SoundUnit playSound(@NotNull PacketReceiver receiver, @NotNull SoundBase sound, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch, boolean looping);
+    @Nullable SoundUnit playSound(
+            @NotNull PacketReceiver receiver,
+            @NotNull SoundBase sound,
+            @Nullable Key<Key.SoundChannel> channel,
+            float volume,
+            float pitch,
+            boolean looping
+    );
 
     default @Nullable SoundUnit playSound(@NotNull PacketReceiver receiver, @NotNull SoundBase sound, float volume, float pitch) {
         return playSound(receiver, sound, sound.channel(), volume, pitch, false);

@@ -35,7 +35,13 @@ public final class FabricAttachmentData {
     private FabricAttachmentData() {
     }
 
-    public static @NotNull List<@NotNull DataBase<?>> data(@NotNull NexoMinecraft nexo, @NotNull AttachmentTarget target, @NotNull List<@NotNull DataBase<?>> additionalData, @NotNull CompoundTag tag, @NotNull DataBase<?> serializedData) {
+    public static @NotNull List<@NotNull DataBase<?>> data(
+            @NotNull NexoMinecraft nexo,
+            @NotNull AttachmentTarget target,
+            @NotNull List<@NotNull DataBase<?>> additionalData,
+            @NotNull CompoundTag tag,
+            @NotNull DataBase<?> serializedData
+    ) {
         List<@NotNull DataBase<?>> list = new ArrayList<>();
         CompoundTag attachmentTag = tag.contains(AttachmentTarget.NBT_ATTACHMENT_KEY) ? tag.getCompound(AttachmentTarget.NBT_ATTACHMENT_KEY) : null;
         Map<AttachmentType<?>, ?> attachments = ((AttachmentTargetImpl) target).fabric_getAttachments();
@@ -63,12 +69,22 @@ public final class FabricAttachmentData {
         return list;
     }
 
-    public static @Nullable <D> D getData(@NotNull NexoMinecraft nexo, @NotNull List<@NotNull DataBase<?>> initialData, @NotNull AttachmentTarget target, @NotNull DataBase<D> data) {
+    public static @Nullable <D> D getData(
+            @NotNull NexoMinecraft nexo,
+            @NotNull List<@NotNull DataBase<?>> initialData,
+            @NotNull AttachmentTarget target,
+            @NotNull DataBase<D> data
+    ) {
         AttachmentType<D> type = ((FabricMinecraftRegistryHandler) nexo.getRegistryHandler()).getDataAttachment(data);
         return initialData.contains(data) ? target.getAttachedOrCreate(type) : target.getAttached(type);
     }
 
-    public static <D> void setData(@NotNull NexoMinecraft nexo, @NotNull AttachmentTarget target, @NotNull DataBase<D> data, @Nullable D value) {
+    public static <D> void setData(
+            @NotNull NexoMinecraft nexo,
+            @NotNull AttachmentTarget target,
+            @NotNull DataBase<D> data,
+            @Nullable D value
+    ) {
         AttachmentType<D> type = ((FabricMinecraftRegistryHandler) nexo.getRegistryHandler()).getDataAttachment(data);
         target.setAttached(type, value);
     }
@@ -77,19 +93,37 @@ public final class FabricAttachmentData {
         return target.getAttached(MODIFIER_ATTACHMENT);
     }
 
-    public static void setModifierStore(@NotNull NexoMinecraft nexo, @NotNull AttachmentTarget target, @NotNull MinecraftDataModifiers.Store store) {
+    public static void setModifierStore(
+            @NotNull NexoMinecraft nexo,
+            @NotNull AttachmentTarget target,
+            @NotNull MinecraftDataModifiers.Store store
+    ) {
         target.setAttached(MODIFIER_ATTACHMENT, store.isEmpty() ? null : store);
     }
 
-    public static <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull NexoMinecraft nexo, @NotNull AttachmentTarget target, @NotNull DataBase<D> data) {
+    public static <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(
+            @NotNull NexoMinecraft nexo,
+            @NotNull AttachmentTarget target,
+            @NotNull DataBase<D> data
+    ) {
         return MinecraftDataModifiers.getModifiers(target, getModifierStore(nexo, target), data);
     }
 
-    public static <D> @Nullable D applyModifiers(@NotNull NexoMinecraft nexo, @NotNull AttachmentTarget target, @NotNull DataBase<D> data, @Nullable D base) {
+    public static <D> @Nullable D applyModifiers(
+            @NotNull NexoMinecraft nexo,
+            @NotNull AttachmentTarget target,
+            @NotNull DataBase<D> data,
+            @Nullable D base
+    ) {
         return MinecraftDataModifiers.apply(target, getModifierStore(nexo, target), data, base);
     }
 
-    public static <D> void addModifier(@NotNull NexoMinecraft nexo, @NotNull AttachmentTarget target, @NotNull DataBase<D> data, @NotNull DataModifier<D> modifier) {
+    public static <D> void addModifier(
+            @NotNull NexoMinecraft nexo,
+            @NotNull AttachmentTarget target,
+            @NotNull DataBase<D> data,
+            @NotNull DataModifier<D> modifier
+    ) {
         MinecraftDataModifiers.Store store = getModifierStore(nexo, target);
         if (modifier.persistent()) {
             MinecraftDataModifiers.removeTransient(target, data, modifier.id());
@@ -103,7 +137,12 @@ public final class FabricAttachmentData {
         }
     }
 
-    public static <D> void removeModifier(@NotNull NexoMinecraft nexo, @NotNull AttachmentTarget target, @NotNull DataBase<D> data, @NotNull Location id) {
+    public static <D> void removeModifier(
+            @NotNull NexoMinecraft nexo,
+            @NotNull AttachmentTarget target,
+            @NotNull DataBase<D> data,
+            @NotNull Location id
+    ) {
         MinecraftDataModifiers.removeTransient(target, data, id);
         MinecraftDataModifiers.Store store = getModifierStore(nexo, target);
         if (store != null) {

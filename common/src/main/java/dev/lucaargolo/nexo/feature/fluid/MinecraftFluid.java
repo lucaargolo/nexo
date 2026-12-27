@@ -213,7 +213,13 @@ public class MinecraftFluid extends FluidBase {
         }
 
         @Override
-        protected boolean canBeReplacedWith(@NotNull FluidState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull Fluid fluid, @NotNull Direction direction) {
+        protected boolean canBeReplacedWith(
+                @NotNull FluidState state,
+                @NotNull BlockGetter level,
+                @NotNull BlockPos pos,
+                @NotNull Fluid fluid,
+                @NotNull Direction direction
+        ) {
             return direction == Direction.DOWN && !this.isSame(fluid);
         }
 

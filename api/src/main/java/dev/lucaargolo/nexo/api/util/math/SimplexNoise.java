@@ -34,7 +34,15 @@ record SimplexNoise(long seed) implements Noise {
         return Math.clamp(32 * value, -1, 1);
     }
 
-    private double corner(long i, long j, long k, double x, double y, double z, double radius) {
+    private double corner(
+            long i,
+            long j,
+            long k,
+            double x,
+            double y,
+            double z,
+            double radius
+    ) {
         double weight = radius - x * x - y * y - z * z;
         if (weight <= 0) {
             return 0;

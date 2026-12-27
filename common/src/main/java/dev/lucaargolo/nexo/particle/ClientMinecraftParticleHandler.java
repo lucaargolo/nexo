@@ -220,7 +220,12 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
     }
 
     @Override
-    protected void spawnClientVanillaParticle(@Nullable Level level, @NotNull ParticleBase particle, @NotNull MinecraftParticleUnit unit, boolean force) {
+    protected void spawnClientVanillaParticle(
+            @Nullable Level level,
+            @NotNull ParticleBase particle,
+            @NotNull MinecraftParticleUnit unit,
+            boolean force
+    ) {
         Level effectiveLevel = level;
         if (effectiveLevel == null) {
             Minecraft minecraft = Minecraft.getInstance();
@@ -289,7 +294,15 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
         return activeEmitters.size();
     }
 
-    public void spawnFromMinecraft(@NotNull ParticleBase particle, double x, double y, double z, double vx, double vy, double vz) {
+    public void spawnFromMinecraft(
+            @NotNull ParticleBase particle,
+            double x,
+            double y,
+            double z,
+            double vx,
+            double vy,
+            double vz
+    ) {
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel level = minecraft != null ? minecraft.level : null;
         MinecraftParticleUnit unit = new MinecraftParticleUnit(
@@ -397,7 +410,12 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
         buffers.endBatch();
     }
 
-    private void sampleShape(@NotNull EmitterBase.Shape shape, @NotNull SplittableRandom random, @NotNull Vector3d outOffset, @NotNull Vector3d outDir) {
+    private void sampleShape(
+            @NotNull EmitterBase.Shape shape,
+            @NotNull SplittableRandom random,
+            @NotNull Vector3d outOffset,
+            @NotNull Vector3d outDir
+    ) {
         if (shape instanceof EmitterBase.Shape.MeshSurface meshSurface) {
             ModelResource resource = nexo.getResource(Resource.Type.MODEL, meshSurface.model());
             if (resource != null) {
@@ -807,7 +825,12 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
         return hit.map(v -> new Vector3d(v.x, v.y, v.z)).orElse(null);
     }
 
-    private static @Nullable Vector3d intersectSphere(@NotNull Vector3d center, double radius, @NotNull Vector3d start, @NotNull Vector3d end) {
+    private static @Nullable Vector3d intersectSphere(
+            @NotNull Vector3d center,
+            double radius,
+            @NotNull Vector3d start,
+            @NotNull Vector3d end
+    ) {
         double dx = end.x - start.x;
         double dy = end.y - start.y;
         double dz = end.z - start.z;
@@ -834,7 +857,12 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
         return new Vector3d(start.x + dx * t, start.y + dy * t, start.z + dz * t);
     }
 
-    private static @Nullable Vector3d intersectDisk(@NotNull Vector3d center, double radius, @NotNull Vector3d start, @NotNull Vector3d end) {
+    private static @Nullable Vector3d intersectDisk(
+            @NotNull Vector3d center,
+            double radius,
+            @NotNull Vector3d start,
+            @NotNull Vector3d end
+    ) {
         double dy = end.y - start.y;
         if (Math.abs(dy) < 1.0E-9) {
             if (Math.abs(start.y - center.y) > 0.05) {
@@ -856,7 +884,13 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
         return null;
     }
 
-    private static @Nullable Vector3d intersectCapsule(@NotNull Vector3d a, @NotNull Vector3d b, double radius, @NotNull Vector3d start, @NotNull Vector3d end) {
+    private static @Nullable Vector3d intersectCapsule(
+            @NotNull Vector3d a,
+            @NotNull Vector3d b,
+            double radius,
+            @NotNull Vector3d start,
+            @NotNull Vector3d end
+    ) {
         double bestDistSq = Double.POSITIVE_INFINITY;
         Vector3d bestPoint = null;
         int steps = 16;

@@ -418,7 +418,12 @@ public class MinecraftParticleHandler {
 
     }
 
-    protected void spawnClientVanillaParticle(@Nullable Level level, @NotNull ParticleBase particle, @NotNull MinecraftParticleUnit unit, boolean force) {
+    protected void spawnClientVanillaParticle(
+            @Nullable Level level,
+            @NotNull ParticleBase particle,
+            @NotNull MinecraftParticleUnit unit,
+            boolean force
+    ) {
 
     }
 

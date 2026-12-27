@@ -38,7 +38,16 @@ import java.util.Set;
 
 public class NeoForgeMinecraftBlockUnit extends MinecraftBlockUnit {
 
-    public NeoForgeMinecraftBlockUnit(@NotNull NexoMinecraft nexo, @NotNull BlockBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull BlockState state, @Nullable BlockEntity entity, @Nullable Direction direction) {
+    public NeoForgeMinecraftBlockUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull BlockBase feature,
+            @Nullable Role role,
+            @Nullable MinecraftWorldUnit world,
+            @Nullable BlockPos position,
+            @NotNull BlockState state,
+            @Nullable BlockEntity entity,
+            @Nullable Direction direction
+    ) {
         super(nexo, feature, role, world, position, state, entity, direction);
     }
 

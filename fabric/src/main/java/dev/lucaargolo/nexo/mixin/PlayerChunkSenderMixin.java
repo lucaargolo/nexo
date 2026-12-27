@@ -14,7 +14,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class PlayerChunkSenderMixin {
 
     @Inject(method = "sendChunk", at = @At("TAIL"))
-    private static void nexo$onChunkSent(ServerGamePacketListenerImpl packetListener, ServerLevel level, LevelChunk chunk, CallbackInfo ci) {
+    private static void nexo$onChunkSent(
+            ServerGamePacketListenerImpl packetListener,
+            ServerLevel level,
+            LevelChunk chunk,
+            CallbackInfo ci
+    ) {
         ChunkSentCallback.EVENT.invoker().onChunkSent(packetListener.player, chunk);
     }
 

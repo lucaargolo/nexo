@@ -44,7 +44,12 @@ public abstract class ItemBase extends Feature<ItemBase, ItemUnit> implements It
         return Interaction.PASS;
     }
 
-    public @NotNull Interaction onUseOnBlock(@NotNull ItemUnit item, @NotNull BlockUnit block, @NotNull EntityUnit entity, @NotNull Vector3d location) {
+    public @NotNull Interaction onUseOnBlock(
+            @NotNull ItemUnit item,
+            @NotNull BlockUnit block,
+            @NotNull EntityUnit entity,
+            @NotNull Vector3d location
+    ) {
         return Interaction.PASS;
     }
 

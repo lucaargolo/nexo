@@ -178,7 +178,13 @@ public abstract class MinecraftRenderingHandler {
 
     public abstract void registerModel(@NotNull ResourceLocation modelId, @NotNull Supplier<UnbakedModel> model);
 
-    public void renderScreen(@NotNull Screen screen, @NotNull ScreenBase<?> feature, @NotNull GuiGraphics graphics, int mouseX, int mouseY) {
+    public void renderScreen(
+            @NotNull Screen screen,
+            @NotNull ScreenBase<?> feature,
+            @NotNull GuiGraphics graphics,
+            int mouseX,
+            int mouseY
+    ) {
         DynamicMinecraftGraphics2D g = new DynamicMinecraftGraphics2D(nexo, graphics.pose(), graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         try {
             nexo.screenToUnit(screen, feature).mouse().set(mouseX, mouseY);
@@ -215,13 +221,21 @@ public abstract class MinecraftRenderingHandler {
         }
     }
 
-    protected abstract void collectModel(@NotNull Feature<?, ?> feature, @NotNull ResourceLocation modelId, @NotNull Supplier<UnbakedModel> model);
+    protected abstract void collectModel(
+            @NotNull Feature<?, ?> feature,
+            @NotNull ResourceLocation modelId,
+            @NotNull Supplier<UnbakedModel> model
+    );
 
     protected abstract void registerFluidBlock(@NotNull BlockBase block);
 
     protected abstract void registerBlockRenderer(BlockBase block);
 
-    protected <T extends BlockEntity> void registerBlockRenderer(BlockEntityType<T> type, BlockBase base, BiConsumer<BlockEntityType<T>, BlockEntityRendererProvider<T>> registrar) {
+    protected <T extends BlockEntity> void registerBlockRenderer(
+            BlockEntityType<T> type,
+            BlockBase base,
+            BiConsumer<BlockEntityType<T>, BlockEntityRendererProvider<T>> registrar
+    ) {
         Renderer<Graphics3D, BlockUnit> renderer = base.renderer();
         if (renderer != null) {
             registrar.accept(type, (context) -> (blockEntity, partialTick, poseStack, bufferSource, packedLight, packedOverlay) -> {
@@ -254,14 +268,25 @@ public abstract class MinecraftRenderingHandler {
 
     protected abstract void registerEntityRenderer(EntityBase entity);
 
-    protected <T extends Entity> void registerEntityRenderer(EntityType<T> type, EntityBase base, BiConsumer<EntityType<T>, EntityRendererProvider<T>> registrar) {
+    protected <T extends Entity> void registerEntityRenderer(
+            EntityType<T> type,
+            EntityBase base,
+            BiConsumer<EntityType<T>, EntityRendererProvider<T>> registrar
+    ) {
         Renderer<Graphics3D, EntityUnit> renderer = base.renderer();
         if (renderer == null) {
             registrar.accept(type, NoopRenderer::new);
         } else {
             registrar.accept(type, pContext -> new EntityRenderer<>(pContext) {
                 @Override
-                public void render(@NotNull T pEntity, float pEntityYaw, float pPartialTick, @NotNull PoseStack pPoseStack, @NotNull MultiBufferSource pBufferSource, int pPackedLight) {
+                public void render(
+                        @NotNull T pEntity,
+                        float pEntityYaw,
+                        float pPartialTick,
+                        @NotNull PoseStack pPoseStack,
+                        @NotNull MultiBufferSource pBufferSource,
+                        int pPackedLight
+                ) {
                     super.render(pEntity, pEntityYaw, pPartialTick, pPoseStack, pBufferSource, pPackedLight);
                     DynamicMinecraftGraphics3D graphics = new DynamicMinecraftGraphics3D(nexo, pPoseStack, pBufferSource, pPackedLight, OverlayTexture.NO_OVERLAY);
                     try {
@@ -279,7 +304,10 @@ public abstract class MinecraftRenderingHandler {
         }
     }
 
-    protected abstract <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> void registerMenuScreen(@NotNull ScreenBase<D> screen, @NotNull Supplier<T> type);
+    protected abstract <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> void registerMenuScreen(
+            @NotNull ScreenBase<D> screen,
+            @NotNull Supplier<T> type
+    );
 
     private void registerMaterials(Nexo nexo, Location atlas, Collection<Material<?>> materials) {
         for (Material<?> material : materials) {
@@ -287,7 +315,9 @@ public abstract class MinecraftRenderingHandler {
         }
     }
 
-    private static <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> @NotNull T menuType(@NotNull ScreenBase<?> screen) {
+    private static <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> @NotNull T menuType(
+            @NotNull ScreenBase<?> screen
+    ) {
         MenuType<?> menuType = MinecraftScreen.menuHolder(screen).value();
         if (!(menuType instanceof MinecraftScreen.ExtendedMenuType<?>)) {
             throw new IllegalStateException("Menu holder for dynamic screen " + screen.location() + " contains " + menuType.getClass().getName() + " without the ExtendedMenuType contract");
@@ -311,7 +341,14 @@ public abstract class MinecraftRenderingHandler {
 
         };
 
-        void render(ItemStack stack, ItemDisplayContext mode, PoseStack matrices, MultiBufferSource vertexConsumers, int light, int overlay);
+        void render(
+                ItemStack stack,
+                ItemDisplayContext mode,
+                PoseStack matrices,
+                MultiBufferSource vertexConsumers,
+                int light,
+                int overlay
+        );
     }
 
 }

@@ -31,7 +31,12 @@ public abstract class BlockBase extends Feature<BlockBase, BlockUnit> implements
         return Type.BLOCK;
     }
 
-    public @NotNull Interaction onInteract(@NotNull BlockUnit block, @NotNull EntityUnit entity, @NotNull Vector3d location, @NotNull ItemUnit item) {
+    public @NotNull Interaction onInteract(
+            @NotNull BlockUnit block,
+            @NotNull EntityUnit entity,
+            @NotNull Vector3d location,
+            @NotNull ItemUnit item
+    ) {
         return Interaction.PASS;
     }
 

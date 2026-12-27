@@ -42,11 +42,23 @@ public class MinecraftRoleType<F extends Feature<?, ?>, M, E, P> {
     private final @NotNull Supplier<BiFunction<NexoMinecraft, F, @Nullable Info<E, P>>> craftSupplier;
     private final @Nullable BiFunction<NexoMinecraft, M, @Nullable Role> uncraft;
 
-    public MinecraftRoleType(@NotNull Feature.Type<F, ?> type, @NotNull Class<M> clazz, @NotNull Class<E> extensionType, @NotNull BiFunction<NexoMinecraft, F, @Nullable Info<E, P>> craft, @Nullable BiFunction<NexoMinecraft, M, @Nullable Role> uncraft) {
+    public MinecraftRoleType(
+            @NotNull Feature.Type<F, ?> type,
+            @NotNull Class<M> clazz,
+            @NotNull Class<E> extensionType,
+            @NotNull BiFunction<NexoMinecraft, F, @Nullable Info<E, P>> craft,
+            @Nullable BiFunction<NexoMinecraft, M, @Nullable Role> uncraft
+    ) {
         this(type, clazz, () -> extensionType, () -> craft, uncraft);
     }
 
-    public MinecraftRoleType(@NotNull Feature.Type<F, ?> type, @NotNull Class<M> clazz, @NotNull Supplier<Class<E>> extensionTypeSupplier, @NotNull Supplier<BiFunction<NexoMinecraft, F, @Nullable Info<E, P>>> craftSupplier, @Nullable BiFunction<NexoMinecraft, M, @Nullable Role> uncraft) {
+    public MinecraftRoleType(
+            @NotNull Feature.Type<F, ?> type,
+            @NotNull Class<M> clazz,
+            @NotNull Supplier<Class<E>> extensionTypeSupplier,
+            @NotNull Supplier<BiFunction<NexoMinecraft, F, @Nullable Info<E, P>>> craftSupplier,
+            @Nullable BiFunction<NexoMinecraft, M, @Nullable Role> uncraft
+    ) {
         this.type = Objects.requireNonNull(type, "type");
         this.clazz = Objects.requireNonNull(clazz, "clazz");
         this.extensionTypeSupplier = Objects.requireNonNull(extensionTypeSupplier, "extensionTypeSupplier");
@@ -69,7 +81,11 @@ public class MinecraftRoleType<F extends Feature<?, ?>, M, E, P> {
         return null;
     }
 
-    public static <F extends Feature<?, ?>, M, E, P> @Nullable Info<E, P> craft(@NotNull NexoMinecraft nexo, @NotNull F feature, @NotNull Class<M> type) {
+    public static <F extends Feature<?, ?>, M, E, P> @Nullable Info<E, P> craft(
+            @NotNull NexoMinecraft nexo,
+            @NotNull F feature,
+            @NotNull Class<M> type
+    ) {
         List<MinecraftRoleType<?, ?, ?, ?>> list = registered(feature.type());
         for (MinecraftRoleType<?, ?, ?, ?> roleType : list) {
             Class<?> roleExtensionType;
@@ -92,14 +108,22 @@ public class MinecraftRoleType<F extends Feature<?, ?>, M, E, P> {
         return null;
     }
 
-    public static <F extends Feature<?, ?>, M> @NotNull Supplier<@Nullable Role> uncraft(@NotNull NexoMinecraft nexo, @NotNull Feature.Type<F, ?> type, @NotNull Holder<M> holder) {
+    public static <F extends Feature<?, ?>, M> @NotNull Supplier<@Nullable Role> uncraft(
+            @NotNull NexoMinecraft nexo,
+            @NotNull Feature.Type<F, ?> type,
+            @NotNull Holder<M> holder
+    ) {
         return () -> {
             M crafted = holder.value();
             return innerUncraft(nexo, crafted, registered(type));
         };
     }
 
-    public static <F extends Feature<?, ?>, M> @NotNull Supplier<@Nullable Role> uncraft(@NotNull NexoMinecraft nexo, @NotNull Feature.Type<F, ?> type, @NotNull M crafted) {
+    public static <F extends Feature<?, ?>, M> @NotNull Supplier<@Nullable Role> uncraft(
+            @NotNull NexoMinecraft nexo,
+            @NotNull Feature.Type<F, ?> type,
+            @NotNull M crafted
+    ) {
         return () -> innerUncraft(nexo, crafted, registered(type));
     }
 
@@ -118,7 +142,11 @@ public class MinecraftRoleType<F extends Feature<?, ?>, M, E, P> {
         return TYPES.getOrDefault(type, List.of());
     }
 
-    private static <M> @Nullable Role innerUncraft(@NotNull NexoMinecraft nexo, @NotNull M crafted, @NotNull List<@NotNull MinecraftRoleType<?, ?, ?, ?>> list) {
+    private static <M> @Nullable Role innerUncraft(
+            @NotNull NexoMinecraft nexo,
+            @NotNull M crafted,
+            @NotNull List<@NotNull MinecraftRoleType<?, ?, ?, ?>> list
+    ) {
         for (MinecraftRoleType<?, ?, ?, ?> roleType : list) {
             Role role = roleType.innerUncraft(nexo, crafted);
             if (role != null) {

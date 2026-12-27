@@ -39,7 +39,16 @@ import java.util.Set;
 
 public class FabricMinecraftBlockUnit extends MinecraftBlockUnit{
 
-    public FabricMinecraftBlockUnit(@NotNull NexoMinecraft nexo, @NotNull BlockBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull BlockState state, @Nullable BlockEntity entity, @Nullable Direction direction) {
+    public FabricMinecraftBlockUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull BlockBase feature,
+            @Nullable Role role,
+            @Nullable MinecraftWorldUnit world,
+            @Nullable BlockPos position,
+            @NotNull BlockState state,
+            @Nullable BlockEntity entity,
+            @Nullable Direction direction
+    ) {
         super(nexo, feature, role, world, position, state, entity, direction);
     }
 

@@ -103,7 +103,14 @@ public final class ImageAssertions {
         return new Diff(width, height, width, height, total, different, ratio, encodePng(diffImage));
     }
 
-    public static void assertMatches(@NotNull Image actual, @NotNull Image expected, double maxDiffRatio, int channelTolerance, @Nullable Path dumpDirectory, @NotNull String name) {
+    public static void assertMatches(
+            @NotNull Image actual,
+            @NotNull Image expected,
+            double maxDiffRatio,
+            int channelTolerance,
+            @Nullable Path dumpDirectory,
+            @NotNull String name
+    ) {
         Diff diff = compare(actual, expected, channelTolerance);
         if (diff.width() != diff.expectedWidth() || diff.height() != diff.expectedHeight() || diff.ratio() > maxDiffRatio) {
             String message = (diff.width() != diff.expectedWidth() || diff.height() != diff.expectedHeight())
@@ -140,7 +147,16 @@ public final class ImageAssertions {
         }
     }
 
-    public record Diff(int width, int height, int expectedWidth, int expectedHeight, int totalPixels, int differentPixels, double ratio, @Nullable Image diffImage) {
+    public record Diff(
+            int width,
+            int height,
+            int expectedWidth,
+            int expectedHeight,
+            int totalPixels,
+            int differentPixels,
+            double ratio,
+            @Nullable Image diffImage
+    ) {
     }
 
     public static final class Decoded {

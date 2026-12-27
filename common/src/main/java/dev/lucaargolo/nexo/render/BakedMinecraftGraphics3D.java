@@ -381,7 +381,14 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
     }
 
     @Override
-    public void drawLine(float x1, float y1, float z1, float x2, float y2, float z2) {
+    public void drawLine(
+            float x1,
+            float y1,
+            float z1,
+            float x2,
+            float y2,
+            float z2
+    ) {
         throw unsupported("lines");
     }
 
@@ -433,11 +440,22 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
         quads.add(new Quad(quad, layer, isFaceCullable(face, direction) ? direction : null));
     }
 
-    public static <U> @NotNull BakedMinecraftGraphics3D bake(@NotNull StaticRenderer<Graphics3D, U> renderer, @NotNull U unit, @NotNull Function<Material, TextureAtlasSprite> textureGetter, @NotNull Matrix4f modelTransform) {
+    public static <U> @NotNull BakedMinecraftGraphics3D bake(
+            @NotNull StaticRenderer<Graphics3D, U> renderer,
+            @NotNull U unit,
+            @NotNull Function<Material, TextureAtlasSprite> textureGetter,
+            @NotNull Matrix4f modelTransform
+    ) {
         return bake(renderer, unit, textureGetter, modelTransform, null);
     }
 
-    public static <U> @NotNull BakedMinecraftGraphics3D bake(@NotNull StaticRenderer<Graphics3D, U> renderer, @NotNull U unit, @NotNull Function<Material, TextureAtlasSprite> textureGetter, @NotNull Matrix4f modelTransform, @Nullable Vector3f light) {
+    public static <U> @NotNull BakedMinecraftGraphics3D bake(
+            @NotNull StaticRenderer<Graphics3D, U> renderer,
+            @NotNull U unit,
+            @NotNull Function<Material, TextureAtlasSprite> textureGetter,
+            @NotNull Matrix4f modelTransform,
+            @Nullable Vector3f light
+    ) {
         BakedMinecraftGraphics3D graphics = new BakedMinecraftGraphics3D(textureGetter, light);
         graphics.matrix.translate(0.5F, 0.5F, 0.5F)
                 .mul(modelTransform)

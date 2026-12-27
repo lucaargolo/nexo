@@ -22,7 +22,13 @@ public final class NeoForgeAttachmentData {
     private NeoForgeAttachmentData() {
     }
 
-    public static @NotNull List<@NotNull DataBase<?>> data(@NotNull NexoMinecraft nexo, @NotNull IAttachmentHolder target, @NotNull List<@NotNull DataBase<?>> additionalData, @NotNull CompoundTag tag, @NotNull DataBase<?> serializedData) {
+    public static @NotNull List<@NotNull DataBase<?>> data(
+            @NotNull NexoMinecraft nexo,
+            @NotNull IAttachmentHolder target,
+            @NotNull List<@NotNull DataBase<?>> additionalData,
+            @NotNull CompoundTag tag,
+            @NotNull DataBase<?> serializedData
+    ) {
         List<@NotNull DataBase<?>> list = ((NeoForgeMinecraftRegistryHandler) nexo.getRegistryHandler()).getAttachedData(target);
         CompoundTag attachmentTag = tag.contains(AttachmentHolder.ATTACHMENTS_NBT_KEY) ? tag.getCompound(AttachmentHolder.ATTACHMENTS_NBT_KEY) : null;
         if (attachmentTag != null) {
@@ -45,12 +51,22 @@ public final class NeoForgeAttachmentData {
         return list;
     }
 
-    public static @Nullable <D> D getData(@NotNull NexoMinecraft nexo, @NotNull List<@NotNull DataBase<?>> initialData, @NotNull IAttachmentHolder target, @NotNull DataBase<D> data) {
+    public static @Nullable <D> D getData(
+            @NotNull NexoMinecraft nexo,
+            @NotNull List<@NotNull DataBase<?>> initialData,
+            @NotNull IAttachmentHolder target,
+            @NotNull DataBase<D> data
+    ) {
         AttachmentType<D> type = ((NeoForgeMinecraftRegistryHandler) nexo.getRegistryHandler()).getDataAttachment(data);
         return initialData.contains(data) ? target.getData(type) : target.getExistingDataOrNull(type);
     }
 
-    public static <D> void setData(@NotNull NexoMinecraft nexo, @NotNull IAttachmentHolder target, @NotNull DataBase<D> data, @Nullable D value) {
+    public static <D> void setData(
+            @NotNull NexoMinecraft nexo,
+            @NotNull IAttachmentHolder target,
+            @NotNull DataBase<D> data,
+            @Nullable D value
+    ) {
         AttachmentType<D> type = ((NeoForgeMinecraftRegistryHandler) nexo.getRegistryHandler()).getDataAttachment(data);
         if (value == null) {
             target.removeData(type);
@@ -64,7 +80,11 @@ public final class NeoForgeAttachmentData {
         return target.getExistingDataOrNull(type);
     }
 
-    public static void setModifierStore(@NotNull NexoMinecraft nexo, @NotNull IAttachmentHolder target, @NotNull MinecraftDataModifiers.Store store) {
+    public static void setModifierStore(
+            @NotNull NexoMinecraft nexo,
+            @NotNull IAttachmentHolder target,
+            @NotNull MinecraftDataModifiers.Store store
+    ) {
         AttachmentType<MinecraftDataModifiers.Store> type = ((NeoForgeMinecraftRegistryHandler) nexo.getRegistryHandler()).getModifierAttachment();
         if (store.isEmpty()) {
             target.removeData(type);
@@ -73,15 +93,29 @@ public final class NeoForgeAttachmentData {
         }
     }
 
-    public static <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull NexoMinecraft nexo, @NotNull IAttachmentHolder target, @NotNull DataBase<D> data) {
+    public static <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(
+            @NotNull NexoMinecraft nexo,
+            @NotNull IAttachmentHolder target,
+            @NotNull DataBase<D> data
+    ) {
         return MinecraftDataModifiers.getModifiers(target, getModifierStore(nexo, target), data);
     }
 
-    public static <D> @Nullable D applyModifiers(@NotNull NexoMinecraft nexo, @NotNull IAttachmentHolder target, @NotNull DataBase<D> data, @Nullable D base) {
+    public static <D> @Nullable D applyModifiers(
+            @NotNull NexoMinecraft nexo,
+            @NotNull IAttachmentHolder target,
+            @NotNull DataBase<D> data,
+            @Nullable D base
+    ) {
         return MinecraftDataModifiers.apply(target, getModifierStore(nexo, target), data, base);
     }
 
-    public static <D> void addModifier(@NotNull NexoMinecraft nexo, @NotNull IAttachmentHolder target, @NotNull DataBase<D> data, @NotNull DataModifier<D> modifier) {
+    public static <D> void addModifier(
+            @NotNull NexoMinecraft nexo,
+            @NotNull IAttachmentHolder target,
+            @NotNull DataBase<D> data,
+            @NotNull DataModifier<D> modifier
+    ) {
         MinecraftDataModifiers.Store store = getModifierStore(nexo, target);
         if (modifier.persistent()) {
             MinecraftDataModifiers.removeTransient(target, data, modifier.id());
@@ -95,7 +129,12 @@ public final class NeoForgeAttachmentData {
         }
     }
 
-    public static <D> void removeModifier(@NotNull NexoMinecraft nexo, @NotNull IAttachmentHolder target, @NotNull DataBase<D> data, @NotNull Location id) {
+    public static <D> void removeModifier(
+            @NotNull NexoMinecraft nexo,
+            @NotNull IAttachmentHolder target,
+            @NotNull DataBase<D> data,
+            @NotNull Location id
+    ) {
         MinecraftDataModifiers.removeTransient(target, data, id);
         MinecraftDataModifiers.Store store = getModifierStore(nexo, target);
         if (store != null) {

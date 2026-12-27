@@ -95,7 +95,14 @@ public final class ModelRenderer<U> implements StaticRenderer<Graphics3D, U> {
         return light == null ? null : new Vector3f(light);
     }
 
-    private static void vertex(@NotNull Graphics3D graphics, float @NotNull [] data, int offset, float x, float y, float z) {
+    private static void vertex(
+            @NotNull Graphics3D graphics,
+            float @NotNull [] data,
+            int offset,
+            float x,
+            float y,
+            float z
+    ) {
         graphics.vertex(
                     data[offset] + x, data[offset + 1] + y, data[offset + 2] + z,
                     data[offset + 3], data[offset + 4], data[offset + 5], data[offset + 6],

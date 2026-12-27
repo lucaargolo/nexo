@@ -173,7 +173,11 @@ public class FabricMinecraftEntityUnit<E extends Entity> extends MinecraftEntity
     }
 
     @Override
-    protected @Nullable Boolean interactFluidVault(@NotNull Vault<FluidUnit> vault, @NotNull Player player, @NotNull Vault<FluidUnit> other) {
+    protected @Nullable Boolean interactFluidVault(
+            @NotNull Vault<FluidUnit> vault,
+            @NotNull Player player,
+            @NotNull Vault<FluidUnit> other
+    ) {
         if (!(other instanceof FabricFluidStorageVault itemVault)) {
             return null;
         }

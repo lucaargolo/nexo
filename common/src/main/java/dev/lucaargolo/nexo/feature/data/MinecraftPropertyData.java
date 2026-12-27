@@ -74,7 +74,10 @@ public class MinecraftPropertyData<T extends Comparable<T>> extends DataBase.Con
         return this.property.getValue(string).orElseThrow(() -> new IllegalArgumentException("Unknown value '" + string + "' for property " + this.property));
     }
 
-    public static <T extends Comparable<T>> MinecraftPropertyData<T> of(@NotNull Property<T> property, @NotNull Function<Property<T>, T> provider) {
+    public static <T extends Comparable<T>> MinecraftPropertyData<T> of(
+            @NotNull Property<T> property,
+            @NotNull Function<Property<T>, T> provider
+    ) {
         return new MinecraftPropertyData<T>(property, provider.apply(property));
     }
 

@@ -14,7 +14,19 @@ import java.util.function.Supplier;
 
 public final class SimpleTest extends TestBase {
 
-    private SimpleTest(@NotNull Supplier<Role> role, @NotNull Phase phase, boolean server, int clients, boolean freshProcess, int width, int height, @NotNull Duration timeout, @Nullable Consumer<@NotNull TestUnit> loadAction, @Nullable Consumer<@NotNull TestUnit> serverAction, @NotNull Map<@NotNull Integer, @NotNull Consumer<@NotNull TestUnit>> clientActions) {
+    private SimpleTest(
+            @NotNull Supplier<Role> role,
+            @NotNull Phase phase,
+            boolean server,
+            int clients,
+            boolean freshProcess,
+            int width,
+            int height,
+            @NotNull Duration timeout,
+            @Nullable Consumer<@NotNull TestUnit> loadAction,
+            @Nullable Consumer<@NotNull TestUnit> serverAction,
+            @NotNull Map<@NotNull Integer, @NotNull Consumer<@NotNull TestUnit>> clientActions
+    ) {
         super(role, phase, server, clients, freshProcess, width, height, timeout, loadAction, serverAction, clientActions);
     }
 

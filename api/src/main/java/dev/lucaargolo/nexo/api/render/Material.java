@@ -51,19 +51,43 @@ public final class Material<T> {
         this.wrapT = Objects.requireNonNull(wrapT, "wrapT");
     }
 
-    public Material(@Nullable Pair<Location, T> texture, float @NotNull [] color, @NotNull CullMode cullMode, @NotNull BlendMode blendMode, @Nullable Key<Key.RenderLayer> layer) {
+    public Material(
+            @Nullable Pair<Location, T> texture,
+            float @NotNull [] color,
+            @NotNull CullMode cullMode,
+            @NotNull BlendMode blendMode,
+            @Nullable Key<Key.RenderLayer> layer
+    ) {
         this(texture, color, cullMode, blendMode, layer, null, TextureFilter.NEAREST, TextureFilter.NEAREST, TextureWrap.CLAMP, TextureWrap.CLAMP);
     }
 
-    public Material(@Nullable Pair<Location, T> texture, float @NotNull [] color, @NotNull CullMode cullMode, @NotNull BlendMode blendMode) {
+    public Material(
+            @Nullable Pair<Location, T> texture,
+            float @NotNull [] color,
+            @NotNull CullMode cullMode,
+            @NotNull BlendMode blendMode
+    ) {
         this(texture, color, cullMode, blendMode, null);
     }
 
-    public Material(@NotNull Location location, @NotNull T texture, float @NotNull [] color, @NotNull CullMode cullMode, @NotNull BlendMode blendMode) {
+    public Material(
+            @NotNull Location location,
+            @NotNull T texture,
+            float @NotNull [] color,
+            @NotNull CullMode cullMode,
+            @NotNull BlendMode blendMode
+    ) {
         this(new Pair<>(location, texture), color, cullMode, blendMode);
     }
 
-    public Material(@NotNull Location location, @NotNull T texture, float @NotNull [] color, @NotNull CullMode cullMode, @NotNull BlendMode blendMode, @Nullable Key<Key.RenderLayer> layer) {
+    public Material(
+            @NotNull Location location,
+            @NotNull T texture,
+            float @NotNull [] color,
+            @NotNull CullMode cullMode,
+            @NotNull BlendMode blendMode,
+            @Nullable Key<Key.RenderLayer> layer
+    ) {
         this(new Pair<>(location, texture), color, cullMode, blendMode, layer);
     }
 

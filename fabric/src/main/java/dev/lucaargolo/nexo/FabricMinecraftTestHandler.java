@@ -17,7 +17,12 @@ public class FabricMinecraftTestHandler extends MinecraftTestHandler {
     }
 
     @Override
-    protected @NotNull ProcessBuilder createWorkerProcess(@NotNull Side side, @NotNull Path runDir, @NotNull Map<String, String> properties, int clientIndex) {
+    protected @NotNull ProcessBuilder createWorkerProcess(
+            @NotNull Side side,
+            @NotNull Path runDir,
+            @NotNull Map<String, String> properties,
+            int clientIndex
+    ) {
         List<String> command = buildBaseWorkerCommand(side, properties, arg -> {
             if (arg.startsWith("-Dfabric.dli.env=")) {
                 return "-Dfabric.dli.env=" + (side == Side.CLIENT ? "client" : "server");

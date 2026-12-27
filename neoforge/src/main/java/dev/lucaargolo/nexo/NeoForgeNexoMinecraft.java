@@ -122,7 +122,12 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
     }
 
     @Override
-    public String getMapping(@NotNull Class<?> ownerType, @NotNull String memberName, @NotNull Class<?> returnType, Class<?>... parameterTypes) {
+    public String getMapping(
+            @NotNull Class<?> ownerType,
+            @NotNull String memberName,
+            @NotNull Class<?> returnType,
+            Class<?>... parameterTypes
+    ) {
         return memberName;
     }
 

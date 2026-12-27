@@ -15,11 +15,24 @@ import java.util.Map;
 
 public class FabricMinecraftCommandUnit<S> extends MinecraftCommandUnit<S> {
 
-    public FabricMinecraftCommandUnit(@NotNull NexoMinecraft nexo, @NotNull CommandBase feature, @Nullable CommandBase.Node node, @NotNull S source, @NotNull String input, @NotNull Map<@NotNull String, ?> arguments) {
+    public FabricMinecraftCommandUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull CommandBase feature,
+            @Nullable CommandBase.Node node,
+            @NotNull S source,
+            @NotNull String input,
+            @NotNull Map<@NotNull String, ?> arguments
+    ) {
         super(nexo, feature, node, source, input, arguments);
     }
 
-    public FabricMinecraftCommandUnit(@NotNull NexoMinecraft nexo, @NotNull CommandBase feature, @Nullable CommandBase.Node node, @NotNull S source, @NotNull String input) {
+    public FabricMinecraftCommandUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull CommandBase feature,
+            @Nullable CommandBase.Node node,
+            @NotNull S source,
+            @NotNull String input
+    ) {
         super(nexo, feature, node, source, input);
     }
 

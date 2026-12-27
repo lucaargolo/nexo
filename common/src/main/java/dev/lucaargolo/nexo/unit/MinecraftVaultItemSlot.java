@@ -22,7 +22,17 @@ public final class MinecraftVaultItemSlot extends Slot implements MinecraftVault
     private final int height;
     private final @Nullable Renderer<Graphics2D, Vault.Slot<?>> slotRenderer;
 
-    public MinecraftVaultItemSlot(@NotNull NexoMinecraft nexo, @NotNull MinecraftVaultContainer container, @NotNull InventoryRole.Target target, int slot, int x, int y, int width, int height, @Nullable Renderer<Graphics2D, Vault.Slot<?>> slotRenderer) {
+    public MinecraftVaultItemSlot(
+            @NotNull NexoMinecraft nexo,
+            @NotNull MinecraftVaultContainer container,
+            @NotNull InventoryRole.Target target,
+            int slot,
+            int x,
+            int y,
+            int width,
+            int height,
+            @Nullable Renderer<Graphics2D, Vault.Slot<?>> slotRenderer
+    ) {
         super(container, slot, x, y);
         this.nexo = nexo;
         this.container = container;
@@ -33,7 +43,14 @@ public final class MinecraftVaultItemSlot extends Slot implements MinecraftVault
         this.slotRenderer = slotRenderer;
     }
 
-    public MinecraftVaultItemSlot(@NotNull NexoMinecraft nexo, @NotNull MinecraftVaultContainer container, @NotNull InventoryRole.Target target, int slot, int x, int y) {
+    public MinecraftVaultItemSlot(
+            @NotNull NexoMinecraft nexo,
+            @NotNull MinecraftVaultContainer container,
+            @NotNull InventoryRole.Target target,
+            int slot,
+            int x,
+            int y
+    ) {
         this(nexo, container, target, slot, x, y, 18, 18, null);
     }
 

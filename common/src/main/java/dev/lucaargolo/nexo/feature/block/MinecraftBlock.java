@@ -105,7 +105,12 @@ public class MinecraftBlock extends BlockBase {
     }
 
     @Override
-    public @NotNull Interaction onInteract(@NotNull BlockUnit block, @NotNull EntityUnit entity, @NotNull Vector3d location, @NotNull ItemUnit item) {
+    public @NotNull Interaction onInteract(
+            @NotNull BlockUnit block,
+            @NotNull EntityUnit entity,
+            @NotNull Vector3d location,
+            @NotNull ItemUnit item
+    ) {
         MinecraftBlockUnit minecraftBlock = (MinecraftBlockUnit) block;
         MinecraftWorldUnit world = minecraftBlock.world();
         Vector3i pos = minecraftBlock.position();
@@ -226,7 +231,12 @@ public class MinecraftBlock extends BlockBase {
         return new MinecraftBlock(nexo, holder);
     }
 
-    public static <M extends Block> Block craft(NexoMinecraft nexo, @NotNull Utils.Extender<M> extender, @Nullable Function<BlockBehaviour.Properties, M> factory, BlockBase block) {
+    public static <M extends Block> Block craft(
+            NexoMinecraft nexo,
+            @NotNull Utils.Extender<M> extender,
+            @Nullable Function<BlockBehaviour.Properties, M> factory,
+            BlockBase block
+    ) {
         List<MinecraftDataProperty<?>> dataProperties = new ArrayList<>();
         for (DataBase<?> data : block.initialData()) {
             if (data instanceof DataBase.Constrained<?> constrained) {
@@ -371,7 +381,11 @@ public class MinecraftBlock extends BlockBase {
                 }
 
                 @Override
-                public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(@NotNull Level level, @NotNull BlockState state, @NotNull BlockEntityType<T> type) {
+                public <T extends BlockEntity> @Nullable BlockEntityTicker<T> getTicker(
+                        @NotNull Level level,
+                        @NotNull BlockState state,
+                        @NotNull BlockEntityType<T> type
+                ) {
                     Ticker<BlockUnit> ticker = block.ticker();
                     if (ticker == null || type != blockEntityType()) {
                         return null;
@@ -441,7 +455,12 @@ public class MinecraftBlock extends BlockBase {
         return block;
     }
 
-    private static @NotNull BlockUnit blockUnitForShape(@NotNull NexoMinecraft nexo, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull BlockState state) {
+    private static @NotNull BlockUnit blockUnitForShape(
+            @NotNull NexoMinecraft nexo,
+            @NotNull BlockGetter level,
+            @NotNull BlockPos pos,
+            @NotNull BlockState state
+    ) {
         if (level instanceof Level actualLevel) {
             return nexo.blockToUnit(actualLevel, pos, state);
         }

@@ -161,7 +161,10 @@ public class FabricMinecraftRenderingHandler extends MinecraftRenderingHandler {
     }
 
     @Override
-    protected <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> void registerMenuScreen(@NotNull ScreenBase<D> screen, @NotNull Supplier<T> supplier) {
+    protected <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> void registerMenuScreen(
+            @NotNull ScreenBase<D> screen,
+            @NotNull Supplier<T> supplier
+    ) {
         if (this.nexo.getSide() != Side.CLIENT) {
             return;
         }

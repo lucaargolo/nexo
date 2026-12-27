@@ -95,7 +95,11 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
             }
 
             @Override
-            public BakedModel bake(@NotNull ModelBaker pBaker, @NotNull Function<Material, TextureAtlasSprite> pSpriteGetter, @NotNull ModelState pState) {
+            public BakedModel bake(
+                    @NotNull ModelBaker pBaker,
+                    @NotNull Function<Material, TextureAtlasSprite> pSpriteGetter,
+                    @NotNull ModelState pState
+            ) {
                 return new NexoBuiltInModel(getItemTransforms(renderer::transform), ItemOverrides.EMPTY, getParticleSprite(renderer, pSpriteGetter), renderer::light);
             }
         };

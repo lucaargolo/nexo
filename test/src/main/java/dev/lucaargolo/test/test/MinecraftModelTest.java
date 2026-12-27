@@ -292,7 +292,13 @@ public final class MinecraftModelTest {
         return TestAssertions.assertNotNull(resource.model(), "Model failed to load: " + location);
     }
 
-    private static void assertTransform(Transform actual, @NotNull Vector3f rotation, @NotNull Vector3f translation, @NotNull Vector3f scale, @NotNull String label) {
+    private static void assertTransform(
+            Transform actual,
+            @NotNull Vector3f rotation,
+            @NotNull Vector3f translation,
+            @NotNull Vector3f scale,
+            @NotNull String label
+    ) {
         Transform t = TestAssertions.assertNotNull(actual, "Missing transform: " + label);
         TestAssertions.assertEquals(rotation.x, t.rotation().x, 0.001, label + " rotation.x");
         TestAssertions.assertEquals(rotation.y, t.rotation().y, 0.001, label + " rotation.y");

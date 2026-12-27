@@ -24,15 +24,39 @@ public final class FabricMinecraftFluidUnit extends MinecraftFluidUnit implement
     private final @NotNull FluidVariant variant;
     private final int amount;
 
-    public FabricMinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull FluidState state) {
+    public FabricMinecraftFluidUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull FluidBase feature,
+            @Nullable Role role,
+            @Nullable MinecraftWorldUnit world,
+            @Nullable BlockPos position,
+            @NotNull FluidState state
+    ) {
         this(nexo, feature, role, world, position, variant(state), amount(state), state.isSource());
     }
 
-    public FabricMinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull FluidVariant variant, long amount) {
+    public FabricMinecraftFluidUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull FluidBase feature,
+            @Nullable Role role,
+            @Nullable MinecraftWorldUnit world,
+            @Nullable BlockPos position,
+            @NotNull FluidVariant variant,
+            long amount
+    ) {
         this(nexo, feature, role, world, position, variant, amount, !variant.isBlank() && amount >= DIVISOR);
     }
 
-    public FabricMinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull FluidVariant variant, long amount, boolean source) {
+    public FabricMinecraftFluidUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull FluidBase feature,
+            @Nullable Role role,
+            @Nullable MinecraftWorldUnit world,
+            @Nullable BlockPos position,
+            @NotNull FluidVariant variant,
+            long amount,
+            boolean source
+    ) {
         super(nexo, feature, role, world, position, source);
         if (amount < 0 || amount > Integer.MAX_VALUE) {
             throw new IllegalArgumentException("Fluid amount exceeds Fabric droplet range");

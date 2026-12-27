@@ -172,7 +172,11 @@ public class NeoForgeMinecraftEntityUnit<E extends Entity> extends MinecraftEnti
     }
 
     @Override
-    protected @Nullable Boolean interactFluidVault(@NotNull Vault<FluidUnit> vault, @NotNull Player player, @NotNull Vault<FluidUnit> other) {
+    protected @Nullable Boolean interactFluidVault(
+            @NotNull Vault<FluidUnit> vault,
+            @NotNull Player player,
+            @NotNull Vault<FluidUnit> other
+    ) {
         if (!(other instanceof NeoForgeFluidHandlerVault itemVault)) {
             return null;
         }

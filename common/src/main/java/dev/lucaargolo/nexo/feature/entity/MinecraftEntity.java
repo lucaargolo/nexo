@@ -88,7 +88,12 @@ public final class MinecraftEntity extends EntityBase {
         return new MinecraftEntity(nexo, holder);
     }
 
-    public static <M extends Entity> EntityType<?> craft(NexoMinecraft nexo, @NotNull Utils.Extender<M> extender, @Nullable Function<Parameters, M> factory, EntityBase entity) {
+    public static <M extends Entity> EntityType<?> craft(
+            NexoMinecraft nexo,
+            @NotNull Utils.Extender<M> extender,
+            @Nullable Function<Parameters, M> factory,
+            EntityBase entity
+    ) {
         extender.override("tick", void.class, (feature, superCall) -> {
             superCall.apply(feature);
             if (entity.ticker() != null) {

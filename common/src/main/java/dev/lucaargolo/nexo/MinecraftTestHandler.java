@@ -235,7 +235,12 @@ public abstract class MinecraftTestHandler {
         }
     }
 
-    protected abstract @NotNull ProcessBuilder createWorkerProcess(@NotNull Side side, @NotNull Path runDir, @NotNull Map<String, String> properties, int clientIndex);
+    protected abstract @NotNull ProcessBuilder createWorkerProcess(
+            @NotNull Side side,
+            @NotNull Path runDir,
+            @NotNull Map<String, String> properties,
+            int clientIndex
+    );
 
     private void markSignalReceived(@NotNull String fullKey) {
         receivedSignals.add(fullKey);
@@ -469,7 +474,12 @@ public abstract class MinecraftTestHandler {
         }
     }
 
-    private @NotNull List<TestOutcome> runPooledTests(@NotNull OrchestratorState state, boolean needServer, int clientCount, @NotNull List<Map.Entry<Location, TestBase>> batch) {
+    private @NotNull List<TestOutcome> runPooledTests(
+            @NotNull OrchestratorState state,
+            boolean needServer,
+            int clientCount,
+            @NotNull List<Map.Entry<Location, TestBase>> batch
+    ) {
         List<TestOutcome> outcomes = new ArrayList<>();
         List<Path> tempDirs = new ArrayList<>();
         List<WorkerProcess> workers = new ArrayList<>();
@@ -586,7 +596,12 @@ public abstract class MinecraftTestHandler {
         return outcomes;
     }
 
-    private @NotNull WorkerProcess startWorker(@NotNull ProcessBuilder builder, @NotNull String label, @NotNull OrchestratorState state, @Nullable Runnable onExit) throws IOException {
+    private @NotNull WorkerProcess startWorker(
+            @NotNull ProcessBuilder builder,
+            @NotNull String label,
+            @NotNull OrchestratorState state,
+            @Nullable Runnable onExit
+    ) throws IOException {
         builder.redirectErrorStream(true);
         Process process = builder.start();
         WorkerProcess worker = new WorkerProcess(label, process);
@@ -696,7 +711,14 @@ public abstract class MinecraftTestHandler {
     }
 
     @SideExclusive(Side.CLIENT)
-    public static void setCamera(double x, double y, double z, float yaw, float pitch, float roll) {
+    public static void setCamera(
+            double x,
+            double y,
+            double z,
+            float yaw,
+            float pitch,
+            float roll
+    ) {
         ClientState.STATE.updateAndGet(state -> state.withCamera(x, y, z, yaw, pitch, roll));
     }
 
@@ -819,7 +841,11 @@ public abstract class MinecraftTestHandler {
         return future;
     }
 
-    protected static @NotNull List<String> buildBaseWorkerCommand(@NotNull Side side, @NotNull Map<String, String> properties, @Nullable UnaryOperator<String> jvmArgMapper) {
+    protected static @NotNull List<String> buildBaseWorkerCommand(
+            @NotNull Side side,
+            @NotNull Map<String, String> properties,
+            @Nullable UnaryOperator<String> jvmArgMapper
+    ) {
         String javaBin = ProcessHandle.current().info().command()
                 .orElse(Path.of(System.getProperty("java.home"), "bin", "java").toString());
 
@@ -887,7 +913,11 @@ public abstract class MinecraftTestHandler {
         }
     }
 
-    private static void waitForServerPlayers(@NotNull MinecraftServer server, int expectedClients, @NotNull Duration timeout) throws InterruptedException {
+    private static void waitForServerPlayers(
+            @NotNull MinecraftServer server,
+            int expectedClients,
+            @NotNull Duration timeout
+    ) throws InterruptedException {
         long deadline = System.nanoTime() + timeout.toNanos();
         while (server.getPlayerList().getPlayers().size() < expectedClients) {
             if (System.nanoTime() > deadline) {
@@ -1170,7 +1200,14 @@ public abstract class MinecraftTestHandler {
             return new RenderState(width, height, this.cameraOverride, this.cameraX, this.cameraY, this.cameraZ, this.cameraYaw, this.cameraPitch, this.cameraRoll, this.fov, this.renderHand, this.backgroundRed, this.backgroundGreen, this.backgroundBlue);
         }
 
-        private @NotNull RenderState withCamera(double x, double y, double z, float yaw, float pitch, float roll) {
+        private @NotNull RenderState withCamera(
+                double x,
+                double y,
+                double z,
+                float yaw,
+                float pitch,
+                float roll
+        ) {
             return new RenderState(this.targetWidth, this.targetHeight, true, x, y, z, yaw, pitch, roll, this.fov, this.renderHand, this.backgroundRed, this.backgroundGreen, this.backgroundBlue);
         }
 

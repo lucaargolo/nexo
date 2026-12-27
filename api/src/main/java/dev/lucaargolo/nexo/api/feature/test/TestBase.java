@@ -31,7 +31,19 @@ public abstract class TestBase extends Feature<TestBase, TestUnit> {
     private final @Nullable Consumer<@NotNull TestUnit> serverAction;
     private final @NotNull Map<@NotNull Integer, @NotNull Consumer<@NotNull TestUnit>> clientActions;
 
-    protected TestBase(@NotNull Supplier<Role> role, @NotNull Phase phase, boolean server, int clients, boolean freshProcess, int width, int height, @NotNull Duration timeout, @Nullable Consumer<@NotNull TestUnit> loadAction, @Nullable Consumer<@NotNull TestUnit> serverAction, @NotNull Map<@NotNull Integer, @NotNull Consumer<@NotNull TestUnit>> clientActions) {
+    protected TestBase(
+            @NotNull Supplier<Role> role,
+            @NotNull Phase phase,
+            boolean server,
+            int clients,
+            boolean freshProcess,
+            int width,
+            int height,
+            @NotNull Duration timeout,
+            @Nullable Consumer<@NotNull TestUnit> loadAction,
+            @Nullable Consumer<@NotNull TestUnit> serverAction,
+            @NotNull Map<@NotNull Integer, @NotNull Consumer<@NotNull TestUnit>> clientActions
+    ) {
         super(role);
         this.phase = Objects.requireNonNull(phase, "phase");
         this.server = server;
@@ -45,7 +57,18 @@ public abstract class TestBase extends Feature<TestBase, TestUnit> {
         this.clientActions = Collections.unmodifiableMap(new LinkedHashMap<>(clientActions));
     }
 
-    protected TestBase(@NotNull Phase phase, boolean server, int clients, boolean freshProcess, int width, int height, @NotNull Duration timeout, @Nullable Consumer<@NotNull TestUnit> loadAction, @Nullable Consumer<@NotNull TestUnit> serverAction, @NotNull Map<@NotNull Integer, @NotNull Consumer<@NotNull TestUnit>> clientActions) {
+    protected TestBase(
+            @NotNull Phase phase,
+            boolean server,
+            int clients,
+            boolean freshProcess,
+            int width,
+            int height,
+            @NotNull Duration timeout,
+            @Nullable Consumer<@NotNull TestUnit> loadAction,
+            @Nullable Consumer<@NotNull TestUnit> serverAction,
+            @NotNull Map<@NotNull Integer, @NotNull Consumer<@NotNull TestUnit>> clientActions
+    ) {
         this(() -> null, phase, server, clients, freshProcess, width, height, timeout, loadAction, serverAction, clientActions);
     }
 

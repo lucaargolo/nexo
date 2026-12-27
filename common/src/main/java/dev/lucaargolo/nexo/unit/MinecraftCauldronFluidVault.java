@@ -298,7 +298,12 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
         this.level.setBlockAndUpdate(this.position, state);
     }
 
-    public static @Nullable <U extends Unit<?>> Vault<U> create(@NotNull NexoMinecraft nexo, @NotNull Class<U> type, @Nullable Level level, @Nullable BlockPos position) {
+    public static @Nullable <U extends Unit<?>> Vault<U> create(
+            @NotNull NexoMinecraft nexo,
+            @NotNull Class<U> type,
+            @Nullable Level level,
+            @Nullable BlockPos position
+    ) {
         if (level == null || position == null) {
             return null;
         }

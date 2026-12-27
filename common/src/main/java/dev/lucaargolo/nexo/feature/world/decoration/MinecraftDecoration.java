@@ -91,7 +91,11 @@ public final class MinecraftDecoration {
         return decoration;
     }
 
-    public static @NotNull DecorationBase wrapById(@NotNull NexoMinecraft nexo, @NotNull ResourceLocation resourceLocation, @NotNull DecorationBase.Stage stage) {
+    public static @NotNull DecorationBase wrapById(
+            @NotNull NexoMinecraft nexo,
+            @NotNull ResourceLocation resourceLocation,
+            @NotNull DecorationBase.Stage stage
+    ) {
         Location id = NexoMinecraft.id(resourceLocation);
         DecorationBase existing = MinecraftFeature.DECORATION.lookup(id);
         if (existing != null) {

@@ -3,7 +3,14 @@ package dev.lucaargolo.nexo.api.util.math;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
 
-public record Box(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
+public record Box(
+        double minX,
+        double minY,
+        double minZ,
+        double maxX,
+        double maxY,
+        double maxZ
+) {
 
     private static final double EPSILON = 1.0e-7;
 

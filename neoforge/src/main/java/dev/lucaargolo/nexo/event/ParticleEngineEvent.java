@@ -22,7 +22,15 @@ public final class ParticleEngineEvent {
         private final double ySpeed;
         private final double zSpeed;
 
-        public Create(@NotNull ParticleBase particle, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+        public Create(
+                @NotNull ParticleBase particle,
+                double x,
+                double y,
+                double z,
+                double xSpeed,
+                double ySpeed,
+                double zSpeed
+        ) {
             this.particle = particle;
             this.x = x;
             this.y = y;

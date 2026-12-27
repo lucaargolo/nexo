@@ -16,11 +16,24 @@ import java.util.Map;
 @SideExclusive(Side.CLIENT)
 public class ClientNeoForgeMinecraftCommandUnit extends NeoForgeMinecraftCommandUnit {
 
-    public ClientNeoForgeMinecraftCommandUnit(@NotNull NexoMinecraft nexo, @NotNull CommandBase feature, @Nullable CommandBase.Node node, @NotNull CommandSourceStack source, @NotNull String input, @NotNull Map<@NotNull String, ?> arguments) {
+    public ClientNeoForgeMinecraftCommandUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull CommandBase feature,
+            @Nullable CommandBase.Node node,
+            @NotNull CommandSourceStack source,
+            @NotNull String input,
+            @NotNull Map<@NotNull String, ?> arguments
+    ) {
         super(nexo, feature, node, source, input, arguments);
     }
 
-    public ClientNeoForgeMinecraftCommandUnit(@NotNull NexoMinecraft nexo, @NotNull CommandBase feature, @Nullable CommandBase.Node node, @NotNull CommandSourceStack source, @NotNull String input) {
+    public ClientNeoForgeMinecraftCommandUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull CommandBase feature,
+            @Nullable CommandBase.Node node,
+            @NotNull CommandSourceStack source,
+            @NotNull String input
+    ) {
         super(nexo, feature, node, source, input);
     }
 

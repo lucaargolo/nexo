@@ -18,17 +18,41 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class LevelRendererMixin {
 
     @Inject(method = "renderSky", at = @At("HEAD"), cancellable = true)
-    private void nexo$disableSky(Matrix4f frustumMatrix, Matrix4f projectionMatrix, float partialTick, Camera camera, boolean isFoggy, Runnable skyFogSetup, CallbackInfo ci) {
+    private void nexo$disableSky(
+            Matrix4f frustumMatrix,
+            Matrix4f projectionMatrix,
+            float partialTick,
+            Camera camera,
+            boolean isFoggy,
+            Runnable skyFogSetup,
+            CallbackInfo ci
+    ) {
         ci.cancel();
     }
 
     @Inject(method = "renderClouds", at = @At("HEAD"), cancellable = true)
-    private void nexo$disableClouds(PoseStack poseStack, Matrix4f frustumMatrix, Matrix4f projectionMatrix, float partialTick, double camX, double camY, double camZ, CallbackInfo ci) {
+    private void nexo$disableClouds(
+            PoseStack poseStack,
+            Matrix4f frustumMatrix,
+            Matrix4f projectionMatrix,
+            float partialTick,
+            double camX,
+            double camY,
+            double camZ,
+            CallbackInfo ci
+    ) {
         ci.cancel();
     }
 
     @Inject(method = "renderSnowAndRain", at = @At("HEAD"), cancellable = true)
-    private void nexo$disableWeather(LightTexture lightTexture, float partialTick, double camX, double camY, double camZ, CallbackInfo ci) {
+    private void nexo$disableWeather(
+            LightTexture lightTexture,
+            float partialTick,
+            double camX,
+            double camY,
+            double camZ,
+            CallbackInfo ci
+    ) {
         ci.cancel();
     }
 
@@ -38,7 +62,17 @@ public abstract class LevelRendererMixin {
     }
 
     @Inject(method = "renderHitOutline", at = @At("HEAD"), cancellable = true)
-    private void nexo$disableHitOutline(PoseStack poseStack, VertexConsumer consumer, Entity entity, double camX, double camY, double camZ, BlockPos pos, BlockState state, CallbackInfo ci) {
+    private void nexo$disableHitOutline(
+            PoseStack poseStack,
+            VertexConsumer consumer,
+            Entity entity,
+            double camX,
+            double camY,
+            double camZ,
+            BlockPos pos,
+            BlockState state,
+            CallbackInfo ci
+    ) {
         ci.cancel();
     }
 

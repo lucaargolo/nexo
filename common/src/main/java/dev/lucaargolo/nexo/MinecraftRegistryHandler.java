@@ -92,17 +92,33 @@ public abstract class MinecraftRegistryHandler {
         }
     }
 
-    public abstract <T> @NotNull Holder<T> registerBuiltinFeature(@NotNull Registry<T> registry, @NotNull ResourceLocation id, @NotNull Supplier<T> feature);
+    public abstract <T> @NotNull Holder<T> registerBuiltinFeature(
+            @NotNull Registry<T> registry,
+            @NotNull ResourceLocation id,
+            @NotNull Supplier<T> feature
+    );
 
-    public final <T> @NotNull Holder<T> registerBuiltinFeature(@NotNull ResourceKey<Registry<T>> registryKey, @NotNull ResourceLocation id, @NotNull Supplier<T> feature) {
+    public final <T> @NotNull Holder<T> registerBuiltinFeature(
+            @NotNull ResourceKey<Registry<T>> registryKey,
+            @NotNull ResourceLocation id,
+            @NotNull Supplier<T> feature
+    ) {
         return registerBuiltinFeature(getOrCreateRegistry(registryKey), id, feature);
     }
 
-    public <T> void registerDynamicFeature(@NotNull ResourceKey<? extends Registry<T>> registryKey, @NotNull ResourceLocation id, @NotNull Supplier<T> feature) {
+    public <T> void registerDynamicFeature(
+            @NotNull ResourceKey<? extends Registry<T>> registryKey,
+            @NotNull ResourceLocation id,
+            @NotNull Supplier<T> feature
+    ) {
         this.registerDynamicFeature(registryKey, id, context -> feature.get());
     }
 
-    public <T> void registerDynamicFeature(@NotNull ResourceKey<? extends Registry<T>> registryKey, @NotNull ResourceLocation id, @NotNull Function<DynamicContext, T> feature) {
+    public <T> void registerDynamicFeature(
+            @NotNull ResourceKey<? extends Registry<T>> registryKey,
+            @NotNull ResourceLocation id,
+            @NotNull Function<DynamicContext, T> feature
+    ) {
         ResourceKey<T> key = ResourceKey.create(registryKey, id);
         dynamicRegistrars.put(key, (r, context) -> {
             Class<Registry<T>> clazz = Nexo.type(Registry.class);
@@ -110,7 +126,11 @@ public abstract class MinecraftRegistryHandler {
         });
     }
 
-    public abstract void registerBiomeDecoration(@NotNull DecorationBase decoration, @NotNull ResourceKey<PlacedFeature> feature, @NotNull GenerationStep.Decoration step);
+    public abstract void registerBiomeDecoration(
+            @NotNull DecorationBase decoration,
+            @NotNull ResourceKey<PlacedFeature> feature,
+            @NotNull GenerationStep.Decoration step
+    );
 
     public abstract <D> void registerDataAttachment(@NotNull DataBase<D> data);
 
@@ -118,11 +138,18 @@ public abstract class MinecraftRegistryHandler {
 
     public abstract @NotNull CreativeModeTab craftCreativeTab(@NotNull ItemCategoryBase category);
 
-    public abstract <D> MinecraftScreen.ExtendedMenuType<D> craftMenuType(@NotNull ScreenBase<D> screen, @NotNull MinecraftScreen.MenuCrafter<D> menuCrafter);
+    public abstract <D> MinecraftScreen.ExtendedMenuType<D> craftMenuType(
+            @NotNull ScreenBase<D> screen,
+            @NotNull MinecraftScreen.MenuCrafter<D> menuCrafter
+    );
 
     public abstract @NotNull MinecraftFluid.ExtendedFluid craftFluid(@NotNull MinecraftFluid.Entry entry, boolean source);
 
-    public abstract <T extends Feature<T, U> & VaultFactory<U>, U extends Unit<T> & VaultProvider, M> void registerVaults(@NotNull MinecraftFeature.Type<T, M> type, @NotNull T feature, @NotNull Supplier<M> minecraft);
+    public abstract <T extends Feature<T, U> & VaultFactory<U>, U extends Unit<T> & VaultProvider, M> void registerVaults(
+            @NotNull MinecraftFeature.Type<T, M> type,
+            @NotNull T feature,
+            @NotNull Supplier<M> minecraft
+    );
 
     public final RegistryAccess access() {
         RegistryAccess localAccess = localAccess();
@@ -163,7 +190,10 @@ public abstract class MinecraftRegistryHandler {
 
     protected abstract void addAttributeRegistryListener();
 
-    protected final <U extends Unit<?>> @NotNull List<Vault.Slotted<U>> createVaults(@NotNull Unit<?> unit, @NotNull Map<String, ? extends Function<?, ? extends Vault.Slotted<U>>> vaultFactories) {
+    protected final <U extends Unit<?>> @NotNull List<Vault.Slotted<U>> createVaults(
+            @NotNull Unit<?> unit,
+            @NotNull Map<String, ? extends Function<?, ? extends Vault.Slotted<U>>> vaultFactories
+    ) {
         List<String> names = new ArrayList<>(vaultFactories.keySet());
         names.sort(String::compareTo);
         List<Vault.Slotted<U>> vaults = new ArrayList<>(names.size());

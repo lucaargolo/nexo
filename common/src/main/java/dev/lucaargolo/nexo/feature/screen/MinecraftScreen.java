@@ -76,7 +76,12 @@ public final class MinecraftScreen extends ScreenBase<Text> {
         return screen;
     }
 
-    public static @NotNull <M extends ExtendedMenu<?>> MinecraftScreen.MenuCrafter<?> craftMenu(@NotNull NexoMinecraft nexo, @NotNull Utils.Extender<M> extender, @Nullable Function<MenuParameters<?>, M> factory, @NotNull ScreenBase<?> feature) {
+    public static @NotNull <M extends ExtendedMenu<?>> MinecraftScreen.MenuCrafter<?> craftMenu(
+            @NotNull NexoMinecraft nexo,
+            @NotNull Utils.Extender<M> extender,
+            @Nullable Function<MenuParameters<?>, M> factory,
+            @NotNull ScreenBase<?> feature
+    ) {
         // Supply defaults only for abstract menus; concrete roles retain their transfer and validity rules.
         if (extender.isAbstract("quickMoveStack", ItemStack.class, Player.class, int.class)) {
             extender.override("quickMoveStack", ItemStack.class, Player.class, int.class, (menu, superCall, player, slot) -> ItemStack.EMPTY);
@@ -101,7 +106,12 @@ public final class MinecraftScreen extends ScreenBase<Text> {
     }
 
     @SideExclusive(Side.CLIENT)
-    public static @NotNull <M extends Screen> MinecraftScreen.ScreenCrafter<?> craftScreen(@NotNull NexoMinecraft nexo, @NotNull Utils.Extender<M> extender, @Nullable Function<ScreenParameters<?>, M> factory, @NotNull ScreenBase<?> feature) {
+    public static @NotNull <M extends Screen> MinecraftScreen.ScreenCrafter<?> craftScreen(
+            @NotNull NexoMinecraft nexo,
+            @NotNull Utils.Extender<M> extender,
+            @Nullable Function<ScreenParameters<?>, M> factory,
+            @NotNull ScreenBase<?> feature
+    ) {
         extender.override("init", void.class, (screen, superCall) -> {
             superCall.apply(screen);
             nexo.screenToUnit(screen, feature).build();
@@ -173,7 +183,9 @@ public final class MinecraftScreen extends ScreenBase<Text> {
         return identity(screen).menuHolder();
     }
 
-    private static <M extends ExtendedMenu<?>> MinecraftScreen.MenuCrafter<?> menuCrafter(@NotNull Function<MenuParameters<?>, M> menuFactory) {
+    private static <M extends ExtendedMenu<?>> MinecraftScreen.MenuCrafter<?> menuCrafter(
+            @NotNull Function<MenuParameters<?>, M> menuFactory
+    ) {
         return parameters -> Nexo.<ExtendedMenu<Object>>type(ExtendedMenu.class).cast(menuFactory.apply(parameters));
     }
 
@@ -246,11 +258,23 @@ public final class MinecraftScreen extends ScreenBase<Text> {
 
     }
 
-    public record ScreenParameters<D>(@Nullable AbstractContainerMenu menu, @Nullable Inventory inventory, @NotNull Component title, @NotNull D data, @Nullable Unit<?> owner) {
+    public record ScreenParameters<D>(
+            @Nullable AbstractContainerMenu menu,
+            @Nullable Inventory inventory,
+            @NotNull Component title,
+            @NotNull D data,
+            @Nullable Unit<?> owner
+    ) {
 
     }
 
-    public record MenuParameters<D>(@NotNull MenuType<?> type, int id, @NotNull Inventory inventory, @NotNull D data, @Nullable Unit<?> owner) {
+    public record MenuParameters<D>(
+            @NotNull MenuType<?> type,
+            int id,
+            @NotNull Inventory inventory,
+            @NotNull D data,
+            @Nullable Unit<?> owner
+    ) {
 
     }
 

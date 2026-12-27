@@ -13,12 +13,19 @@ import java.util.function.Supplier;
 
 public interface MinecraftUnit<T> extends Supplier<T> {
 
-    static @NotNull <S extends StateHolder<?, S>, T extends Comparable<T>> T getStateData(@NotNull S state, @NotNull DataBase.Constrained<T> data) {
+    static @NotNull <S extends StateHolder<?, S>, T extends Comparable<T>> T getStateData(
+            @NotNull S state,
+            @NotNull DataBase.Constrained<T> data
+    ) {
         Property<T> property = find(state, data);
         return state.getValue(property);
     }
 
-    static <S extends StateHolder<?, S>, T extends Comparable<T>> S setStateData(@NotNull S state, @NotNull DataBase.Constrained<T> data, @NotNull Object value) {
+    static <S extends StateHolder<?, S>, T extends Comparable<T>> S setStateData(
+            @NotNull S state,
+            @NotNull DataBase.Constrained<T> data,
+            @NotNull Object value
+    ) {
         if (value == null) {
             throw new IllegalArgumentException("Constrained state data cannot be null: " + data);
         }
@@ -26,7 +33,10 @@ public interface MinecraftUnit<T> extends Supplier<T> {
         return state.setValue(property, data.cast(value));
     }
 
-    static @NotNull <S extends StateHolder<?, S>, T extends Comparable<T>> Property<T> find(@NotNull S state, @NotNull DataBase.Constrained<T> data) {
+    static @NotNull <S extends StateHolder<?, S>, T extends Comparable<T>> Property<T> find(
+            @NotNull S state,
+            @NotNull DataBase.Constrained<T> data
+    ) {
         for (Property<?> property : state.getProperties()) {
             if (!property.getName().equals(data.name())) {
                 continue;

@@ -290,7 +290,13 @@ public final class MinecraftUniverse implements Universe {
             return storage;
         }
 
-        private static <D> void decode(@NotNull Storage storage, @NotNull Location location, @NotNull DataBase<D> data, @NotNull RegistryOps<Tag> ops, @NotNull Tag element) {
+        private static <D> void decode(
+                @NotNull Storage storage,
+                @NotNull Location location,
+                @NotNull DataBase<D> data,
+                @NotNull RegistryOps<Tag> ops,
+                @NotNull Tag element
+        ) {
             Codec<D> codec = NexoMinecraft.codec(data);
             codec.parse(ops, element)
                     .resultOrPartial(err -> NexoMinecraft.LOGGER.error("Failed to decode universe data {}: {}", location, err))
@@ -298,7 +304,13 @@ public final class MinecraftUniverse implements Universe {
         }
 
         @SuppressWarnings("unchecked")
-        private static <D> void encode(@NotNull CompoundTag tag, @NotNull Location location, @NotNull DataBase<D> data, @NotNull Object value, @NotNull RegistryOps<Tag> ops) {
+        private static <D> void encode(
+                @NotNull CompoundTag tag,
+                @NotNull Location location,
+                @NotNull DataBase<D> data,
+                @NotNull Object value,
+                @NotNull RegistryOps<Tag> ops
+        ) {
             Codec<D> codec = NexoMinecraft.codec(data);
             codec.encodeStart(ops, (D) value)
                     .resultOrPartial(err -> NexoMinecraft.LOGGER.error("Failed to encode universe data {}: {}", location, err))

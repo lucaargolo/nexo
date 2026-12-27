@@ -13,7 +13,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class LivingEntityRendererMixin<T extends LivingEntity> {
 
     @Inject(method = "getRenderType", at = @At("HEAD"), cancellable = true)
-    private void nexo$hidePlayerBodyInTests(T livingEntity, boolean bodyVisible, boolean translucent, boolean glowing, CallbackInfoReturnable<RenderType> cir) {
+    private void nexo$hidePlayerBodyInTests(
+            T livingEntity,
+            boolean bodyVisible,
+            boolean translucent,
+            boolean glowing,
+            CallbackInfoReturnable<RenderType> cir
+    ) {
         if (livingEntity instanceof Player) {
             cir.setReturnValue(null);
         }

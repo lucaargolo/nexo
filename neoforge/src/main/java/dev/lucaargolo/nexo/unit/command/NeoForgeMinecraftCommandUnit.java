@@ -15,11 +15,24 @@ import java.util.Map;
 
 public class NeoForgeMinecraftCommandUnit extends MinecraftCommandUnit<CommandSourceStack> {
 
-    public NeoForgeMinecraftCommandUnit(@NotNull NexoMinecraft nexo, @NotNull CommandBase feature, @Nullable CommandBase.Node node, @NotNull CommandSourceStack source, @NotNull String input, @NotNull Map<@NotNull String, ?> arguments) {
+    public NeoForgeMinecraftCommandUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull CommandBase feature,
+            @Nullable CommandBase.Node node,
+            @NotNull CommandSourceStack source,
+            @NotNull String input,
+            @NotNull Map<@NotNull String, ?> arguments
+    ) {
         super(nexo, feature, node, source, input, arguments);
     }
 
-    public NeoForgeMinecraftCommandUnit(@NotNull NexoMinecraft nexo, @NotNull CommandBase feature, @Nullable CommandBase.Node node, @NotNull CommandSourceStack source, @NotNull String input) {
+    public NeoForgeMinecraftCommandUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull CommandBase feature,
+            @Nullable CommandBase.Node node,
+            @NotNull CommandSourceStack source,
+            @NotNull String input
+    ) {
         super(nexo, feature, node, source, input);
     }
 

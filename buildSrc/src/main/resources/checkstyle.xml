@@ -12,6 +12,10 @@
         <module name="RedundantImport"/>
         <module name="UnusedImports"/>
         <module name="dev.lucaargolo.nexo.checkstyle.ClassMemberOrderCheck"/>
+        <module name="dev.lucaargolo.nexo.checkstyle.ParameterWrappingCheck">
+            <property name="maxSingleLineLength" value="140"/>
+            <property name="maxSingleLineParameters" value="5"/>
+        </module>
         <module name="NeedBraces">
             <property name="allowSingleLineStatement" value="false"/>
         </module>
@@ -58,6 +62,10 @@
         <module name="SuppressionXpathSingleFilter">
             <property name="checks" value="EmptyLineSeparator"/>
             <property name="query" value="//METHOD_DEF[not(SLIST)]"/>
+        </module>
+        <module name="SuppressionXpathSingleFilter">
+            <property name="checks" value="LeftCurly"/>
+            <property name="query" value="//(CLASS_DEF|INTERFACE_DEF|RECORD_DEF)/OBJBLOCK[not(*[not(self::LCURLY) and not(self::RCURLY)])]/LCURLY"/>
         </module>
     </module>
 </module>

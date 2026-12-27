@@ -123,7 +123,13 @@ public abstract class EntityUnit extends Unit<EntityBase> implements SideProvide
 
     public abstract boolean teleport(@NotNull WorldUnit world, @NotNull Vector3d position);
 
-    public abstract @Nullable SoundUnit playSound(@NotNull SoundBase sound, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch, boolean looping);
+    public abstract @Nullable SoundUnit playSound(
+            @NotNull SoundBase sound,
+            @Nullable Key<Key.SoundChannel> channel,
+            float volume,
+            float pitch,
+            boolean looping
+    );
 
     public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch) {
         return playSound(sound, channel, volume, pitch, false);
@@ -137,7 +143,13 @@ public abstract class EntityUnit extends Unit<EntityBase> implements SideProvide
         return playSound(sound, sound.channel(), 1.0F, 1.0F, false);
     }
 
-    public @Nullable SoundUnit sendSound(@NotNull SoundBase sound, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch, boolean looping) {
+    public @Nullable SoundUnit sendSound(
+            @NotNull SoundBase sound,
+            @Nullable Key<Key.SoundChannel> channel,
+            float volume,
+            float pitch,
+            boolean looping
+    ) {
         return nexo.playSound(this, sound, channel, volume, pitch, looping);
     }
 

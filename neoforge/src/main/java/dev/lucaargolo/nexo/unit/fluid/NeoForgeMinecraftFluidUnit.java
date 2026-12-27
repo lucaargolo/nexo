@@ -23,15 +23,37 @@ public final class NeoForgeMinecraftFluidUnit extends MinecraftFluidUnit impleme
 
     private final @NotNull FluidStack stack;
 
-    public NeoForgeMinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull FluidState state) {
+    public NeoForgeMinecraftFluidUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull FluidBase feature,
+            @Nullable Role role,
+            @Nullable MinecraftWorldUnit world,
+            @Nullable BlockPos position,
+            @NotNull FluidState state
+    ) {
         this(nexo, feature, role, world, position, stack(state), state.isSource());
     }
 
-    public NeoForgeMinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull FluidStack stack) {
+    public NeoForgeMinecraftFluidUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull FluidBase feature,
+            @Nullable Role role,
+            @Nullable MinecraftWorldUnit world,
+            @Nullable BlockPos position,
+            @NotNull FluidStack stack
+    ) {
         this(nexo, feature, role, world, position, stack, !stack.isEmpty() && stack.getAmount() >= DIVISOR);
     }
 
-    public NeoForgeMinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull FluidStack stack, boolean source) {
+    public NeoForgeMinecraftFluidUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull FluidBase feature,
+            @Nullable Role role,
+            @Nullable MinecraftWorldUnit world,
+            @Nullable BlockPos position,
+            @NotNull FluidStack stack,
+            boolean source
+    ) {
         super(nexo, feature, role, world, position, source);
         this.stack = stack.isEmpty() ? FluidStack.EMPTY : stack.copy();
     }

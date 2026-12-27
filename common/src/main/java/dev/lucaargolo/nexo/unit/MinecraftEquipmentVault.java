@@ -109,7 +109,12 @@ public final class MinecraftEquipmentVault implements Vault.Slotted<ItemUnit> {
         return value instanceof MinecraftItemUnit unit ? Math.min(this.maxStackAmount(slot), unit.get().getMaxStackSize()) : 0;
     }
 
-    public static @NotNull <U extends Unit<?>> Vault<U> create(@NotNull NexoMinecraft nexo, @NotNull Class<U> type, @NotNull LivingEntity entity, @NotNull EquipmentSlot slot) {
+    public static @NotNull <U extends Unit<?>> Vault<U> create(
+            @NotNull NexoMinecraft nexo,
+            @NotNull Class<U> type,
+            @NotNull LivingEntity entity,
+            @NotNull EquipmentSlot slot
+    ) {
         if(type != ItemUnit.class) {
             throw new IllegalArgumentException("Tried to create non ItemUnit MinecraftEquipmentVault");
         }

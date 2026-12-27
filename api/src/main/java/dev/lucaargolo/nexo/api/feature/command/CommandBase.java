@@ -94,7 +94,14 @@ public abstract class CommandBase extends Feature<CommandBase, CommandUnit> impl
         }
     }
 
-    public record Node(@Nullable String literal, @Nullable String argumentName, @Nullable DataBase<?> argument, @Nullable Predicate<@Nullable EntityUnit> requirement, @Nullable Function<@NotNull CommandUnit, @NotNull Integer> executor, @NotNull List<@NotNull Node> children) {
+    public record Node(
+            @Nullable String literal,
+            @Nullable String argumentName,
+            @Nullable DataBase<?> argument,
+            @Nullable Predicate<@Nullable EntityUnit> requirement,
+            @Nullable Function<@NotNull CommandUnit, @NotNull Integer> executor,
+            @NotNull List<@NotNull Node> children
+    ) {
 
         public Node {
             children = List.copyOf(Objects.requireNonNull(children, "children"));

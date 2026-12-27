@@ -16,7 +16,10 @@ import java.util.function.Function;
 
 public class MinecraftPlayerRole {
 
-    public static @Nullable MinecraftRoleType.Info<Entity, MinecraftEntity.Parameters> craft(@NotNull NexoMinecraft nexo, @NotNull EntityBase base) {
+    public static @Nullable MinecraftRoleType.Info<Entity, MinecraftEntity.Parameters> craft(
+            @NotNull NexoMinecraft nexo,
+            @NotNull EntityBase base
+    ) {
         if (base.role() instanceof PlayerRole(UUID uuid, String name)) {
             Utils.Extender<Entity> extender = Utils.extend(nexo, ServerPlayer.class);
             Function<MinecraftEntity.Parameters, Entity> function = parameters -> nexo.createFakePlayer(parameters.level(), uuid, name);

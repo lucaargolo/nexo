@@ -37,7 +37,14 @@ public final class FabricNexoBakedModel<M, U> extends NexoBakedModel<M, U> imple
     private final @NotNull Renderer renderer;
     private final @NotNull Map<Key<Key.RenderLayer>, RenderMaterial> materials = new ConcurrentHashMap<>();
 
-    public FabricNexoBakedModel(@NotNull NexoUnbakedModel<M, U> model, @NotNull Function<Material, TextureAtlasSprite> textureGetter, @NotNull Matrix4f modelTransform, boolean ambientOcclusion, @NotNull ItemTransforms transforms, @NotNull TextureAtlasSprite particle) {
+    public FabricNexoBakedModel(
+            @NotNull NexoUnbakedModel<M, U> model,
+            @NotNull Function<Material, TextureAtlasSprite> textureGetter,
+            @NotNull Matrix4f modelTransform,
+            boolean ambientOcclusion,
+            @NotNull ItemTransforms transforms,
+            @NotNull TextureAtlasSprite particle
+    ) {
         super(model, textureGetter, modelTransform, ambientOcclusion, transforms, particle);
         Renderer instance = RendererAccess.INSTANCE.getRenderer();
         if (instance == null) {

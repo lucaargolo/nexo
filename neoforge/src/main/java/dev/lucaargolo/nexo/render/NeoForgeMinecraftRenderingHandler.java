@@ -227,7 +227,10 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
     }
 
     @Override
-    protected <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> void registerMenuScreen(ScreenBase<D> screen, Supplier<T> supplier) {
+    protected <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> void registerMenuScreen(
+            ScreenBase<D> screen,
+            Supplier<T> supplier
+    ) {
         menuScreensToRegister.add(event -> {
             T menuType = supplier.get();
             MinecraftScreen.ScreenCrafter<D> crafter = MinecraftScreen.crafter(screen);
@@ -245,7 +248,14 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
         EntityModelSet models = minecraft.getEntityModels();
         BlockEntityWithoutLevelRenderer customRenderer = new BlockEntityWithoutLevelRenderer(dispatcher, models) {
             @Override
-            public void renderByItem(@NotNull ItemStack pStack, @NotNull ItemDisplayContext pDisplayContext, @NotNull PoseStack pPoseStack, @NotNull MultiBufferSource pBuffer, int pPackedLight, int pPackedOverlay) {
+            public void renderByItem(
+                    @NotNull ItemStack pStack,
+                    @NotNull ItemDisplayContext pDisplayContext,
+                    @NotNull PoseStack pPoseStack,
+                    @NotNull MultiBufferSource pBuffer,
+                    int pPackedLight,
+                    int pPackedOverlay
+            ) {
                 renderer.render(pStack, pDisplayContext, pPoseStack, pBuffer, pPackedLight, pPackedOverlay);
             }
         };

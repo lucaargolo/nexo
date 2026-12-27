@@ -305,49 +305,119 @@ public class SimpleData<T> extends DataBase<T> {
     @FunctionalInterface
     public interface Factory6<A, B, C, D, E, F, R> {
 
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f);
+        @NotNull R apply(
+                @NotNull A a,
+                @NotNull B b,
+                @NotNull C c,
+                @NotNull D d,
+                @NotNull E e,
+                @NotNull F f
+        );
 
     }
 
     @FunctionalInterface
     public interface Factory7<A, B, C, D, E, F, G, R> {
 
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f, @NotNull G g);
+        @NotNull R apply(
+                @NotNull A a,
+                @NotNull B b,
+                @NotNull C c,
+                @NotNull D d,
+                @NotNull E e,
+                @NotNull F f,
+                @NotNull G g
+        );
 
     }
 
     @FunctionalInterface
     public interface Factory8<A, B, C, D, E, F, G, H, R> {
 
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f, @NotNull G g, @NotNull H h);
+        @NotNull R apply(
+                @NotNull A a,
+                @NotNull B b,
+                @NotNull C c,
+                @NotNull D d,
+                @NotNull E e,
+                @NotNull F f,
+                @NotNull G g,
+                @NotNull H h
+        );
 
     }
 
     @FunctionalInterface
     public interface Factory9<A, B, C, D, E, F, G, H, I, R> {
 
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f, @NotNull G g, @NotNull H h, @NotNull I i);
+        @NotNull R apply(
+                @NotNull A a,
+                @NotNull B b,
+                @NotNull C c,
+                @NotNull D d,
+                @NotNull E e,
+                @NotNull F f,
+                @NotNull G g,
+                @NotNull H h,
+                @NotNull I i
+        );
 
     }
 
     @FunctionalInterface
     public interface Factory10<A, B, C, D, E, F, G, H, I, J, R> {
 
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f, @NotNull G g, @NotNull H h, @NotNull I i, @NotNull J j);
+        @NotNull R apply(
+                @NotNull A a,
+                @NotNull B b,
+                @NotNull C c,
+                @NotNull D d,
+                @NotNull E e,
+                @NotNull F f,
+                @NotNull G g,
+                @NotNull H h,
+                @NotNull I i,
+                @NotNull J j
+        );
 
     }
 
     @FunctionalInterface
     public interface Factory11<A, B, C, D, E, F, G, H, I, J, K, R> {
 
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f, @NotNull G g, @NotNull H h, @NotNull I i, @NotNull J j, @NotNull K k);
+        @NotNull R apply(
+                @NotNull A a,
+                @NotNull B b,
+                @NotNull C c,
+                @NotNull D d,
+                @NotNull E e,
+                @NotNull F f,
+                @NotNull G g,
+                @NotNull H h,
+                @NotNull I i,
+                @NotNull J j,
+                @NotNull K k
+        );
 
     }
 
     @FunctionalInterface
     public interface Factory12<A, B, C, D, E, F, G, H, I, J, K, L, R> {
 
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f, @NotNull G g, @NotNull H h, @NotNull I i, @NotNull J j, @NotNull K k, @NotNull L l);
+        @NotNull R apply(
+                @NotNull A a,
+                @NotNull B b,
+                @NotNull C c,
+                @NotNull D d,
+                @NotNull E e,
+                @NotNull F f,
+                @NotNull G g,
+                @NotNull H h,
+                @NotNull I i,
+                @NotNull J j,
+                @NotNull K k,
+                @NotNull L l
+        );
 
     }
 
@@ -387,12 +457,20 @@ public class SimpleData<T> extends DataBase<T> {
             return this;
         }
 
-        public <A> @NotNull Step1<T, A> field(@NotNull String name, @NotNull DataBase<A> data, @NotNull Function<@NotNull T, @NotNull A> getter) {
+        public <A> @NotNull Step1<T, A> field(
+                @NotNull String name,
+                @NotNull DataBase<A> data,
+                @NotNull Function<@NotNull T, @NotNull A> getter
+        ) {
             this.add(name, data, getter, false);
             return new Step1<>(this);
         }
 
-        public <A> @NotNull Step1<T, @Nullable A> nullableField(@NotNull String name, @NotNull DataBase<A> data, @NotNull Function<@NotNull T, @Nullable A> getter) {
+        public <A> @NotNull Step1<T, @Nullable A> nullableField(
+                @NotNull String name,
+                @NotNull DataBase<A> data,
+                @NotNull Function<@NotNull T, @Nullable A> getter
+        ) {
             this.add(name, data, getter, true);
             return new Step1<>(this);
         }
@@ -409,7 +487,12 @@ public class SimpleData<T> extends DataBase<T> {
             return new SimpleData<>(this.role, this.initial, this.entries, this.factory, this.persistent, this.synced, this.tags);
         }
 
-        private <F> void add(@NotNull String name, @NotNull DataBase<F> data, @NotNull Function<@NotNull T, @Nullable F> getter, boolean nullable) {
+        private <F> void add(
+                @NotNull String name,
+                @NotNull DataBase<F> data,
+                @NotNull Function<@NotNull T, @Nullable F> getter,
+                boolean nullable
+        ) {
             Objects.requireNonNull(name, "name");
             Objects.requireNonNull(data, "data");
             Objects.requireNonNull(getter, "getter");
@@ -434,12 +517,20 @@ public class SimpleData<T> extends DataBase<T> {
             this.builder = builder;
         }
 
-        public <B> @NotNull Step2<T, A, B> field(@NotNull String name, @NotNull DataBase<B> data, @NotNull Function<@NotNull T, @NotNull B> getter) {
+        public <B> @NotNull Step2<T, A, B> field(
+                @NotNull String name,
+                @NotNull DataBase<B> data,
+                @NotNull Function<@NotNull T, @NotNull B> getter
+        ) {
             this.builder.add(name, data, getter, false);
             return new Step2<>(this.builder);
         }
 
-        public <B> @NotNull Step2<T, A, @Nullable B> nullableField(@NotNull String name, @NotNull DataBase<B> data, @NotNull Function<@NotNull T, @Nullable B> getter) {
+        public <B> @NotNull Step2<T, A, @Nullable B> nullableField(
+                @NotNull String name,
+                @NotNull DataBase<B> data,
+                @NotNull Function<@NotNull T, @Nullable B> getter
+        ) {
             this.builder.add(name, data, getter, true);
             return new Step2<>(this.builder);
         }
@@ -458,12 +549,20 @@ public class SimpleData<T> extends DataBase<T> {
             this.builder = builder;
         }
 
-        public <C> @NotNull Step3<T, A, B, C> field(@NotNull String name, @NotNull DataBase<C> data, @NotNull Function<@NotNull T, @NotNull C> getter) {
+        public <C> @NotNull Step3<T, A, B, C> field(
+                @NotNull String name,
+                @NotNull DataBase<C> data,
+                @NotNull Function<@NotNull T, @NotNull C> getter
+        ) {
             this.builder.add(name, data, getter, false);
             return new Step3<>(this.builder);
         }
 
-        public <C> @NotNull Step3<T, A, B, @Nullable C> nullableField(@NotNull String name, @NotNull DataBase<C> data, @NotNull Function<@NotNull T, @Nullable C> getter) {
+        public <C> @NotNull Step3<T, A, B, @Nullable C> nullableField(
+                @NotNull String name,
+                @NotNull DataBase<C> data,
+                @NotNull Function<@NotNull T, @Nullable C> getter
+        ) {
             this.builder.add(name, data, getter, true);
             return new Step3<>(this.builder);
         }
@@ -482,12 +581,20 @@ public class SimpleData<T> extends DataBase<T> {
             this.builder = builder;
         }
 
-        public <D> @NotNull Step4<T, A, B, C, D> field(@NotNull String name, @NotNull DataBase<D> data, @NotNull Function<@NotNull T, @NotNull D> getter) {
+        public <D> @NotNull Step4<T, A, B, C, D> field(
+                @NotNull String name,
+                @NotNull DataBase<D> data,
+                @NotNull Function<@NotNull T, @NotNull D> getter
+        ) {
             this.builder.add(name, data, getter, false);
             return new Step4<>(this.builder);
         }
 
-        public <D> @NotNull Step4<T, A, B, C, @Nullable D> nullableField(@NotNull String name, @NotNull DataBase<D> data, @NotNull Function<@NotNull T, @Nullable D> getter) {
+        public <D> @NotNull Step4<T, A, B, C, @Nullable D> nullableField(
+                @NotNull String name,
+                @NotNull DataBase<D> data,
+                @NotNull Function<@NotNull T, @Nullable D> getter
+        ) {
             this.builder.add(name, data, getter, true);
             return new Step4<>(this.builder);
         }
@@ -506,12 +613,20 @@ public class SimpleData<T> extends DataBase<T> {
             this.builder = builder;
         }
 
-        public <E> @NotNull Step5<T, A, B, C, D, E> field(@NotNull String name, @NotNull DataBase<E> data, @NotNull Function<@NotNull T, @NotNull E> getter) {
+        public <E> @NotNull Step5<T, A, B, C, D, E> field(
+                @NotNull String name,
+                @NotNull DataBase<E> data,
+                @NotNull Function<@NotNull T, @NotNull E> getter
+        ) {
             this.builder.add(name, data, getter, false);
             return new Step5<>(this.builder);
         }
 
-        public <E> @NotNull Step5<T, A, B, C, D, @Nullable E> nullableField(@NotNull String name, @NotNull DataBase<E> data, @NotNull Function<@NotNull T, @Nullable E> getter) {
+        public <E> @NotNull Step5<T, A, B, C, D, @Nullable E> nullableField(
+                @NotNull String name,
+                @NotNull DataBase<E> data,
+                @NotNull Function<@NotNull T, @Nullable E> getter
+        ) {
             this.builder.add(name, data, getter, true);
             return new Step5<>(this.builder);
         }
@@ -530,12 +645,20 @@ public class SimpleData<T> extends DataBase<T> {
             this.builder = builder;
         }
 
-        public <F> @NotNull Step6<T, A, B, C, D, E, F> field(@NotNull String name, @NotNull DataBase<F> data, @NotNull Function<@NotNull T, @NotNull F> getter) {
+        public <F> @NotNull Step6<T, A, B, C, D, E, F> field(
+                @NotNull String name,
+                @NotNull DataBase<F> data,
+                @NotNull Function<@NotNull T, @NotNull F> getter
+        ) {
             this.builder.add(name, data, getter, false);
             return new Step6<>(this.builder);
         }
 
-        public <F> @NotNull Step6<T, A, B, C, D, E, @Nullable F> nullableField(@NotNull String name, @NotNull DataBase<F> data, @NotNull Function<@NotNull T, @Nullable F> getter) {
+        public <F> @NotNull Step6<T, A, B, C, D, E, @Nullable F> nullableField(
+                @NotNull String name,
+                @NotNull DataBase<F> data,
+                @NotNull Function<@NotNull T, @Nullable F> getter
+        ) {
             this.builder.add(name, data, getter, true);
             return new Step6<>(this.builder);
         }
@@ -554,12 +677,20 @@ public class SimpleData<T> extends DataBase<T> {
             this.builder = builder;
         }
 
-        public <G> @NotNull Step7<T, A, B, C, D, E, F, G> field(@NotNull String name, @NotNull DataBase<G> data, @NotNull Function<@NotNull T, @NotNull G> getter) {
+        public <G> @NotNull Step7<T, A, B, C, D, E, F, G> field(
+                @NotNull String name,
+                @NotNull DataBase<G> data,
+                @NotNull Function<@NotNull T, @NotNull G> getter
+        ) {
             this.builder.add(name, data, getter, false);
             return new Step7<>(this.builder);
         }
 
-        public <G> @NotNull Step7<T, A, B, C, D, E, F, @Nullable G> nullableField(@NotNull String name, @NotNull DataBase<G> data, @NotNull Function<@NotNull T, @Nullable G> getter) {
+        public <G> @NotNull Step7<T, A, B, C, D, E, F, @Nullable G> nullableField(
+                @NotNull String name,
+                @NotNull DataBase<G> data,
+                @NotNull Function<@NotNull T, @Nullable G> getter
+        ) {
             this.builder.add(name, data, getter, true);
             return new Step7<>(this.builder);
         }
@@ -578,12 +709,20 @@ public class SimpleData<T> extends DataBase<T> {
             this.builder = builder;
         }
 
-        public <H> @NotNull Step8<T, A, B, C, D, E, F, G, H> field(@NotNull String name, @NotNull DataBase<H> data, @NotNull Function<@NotNull T, @NotNull H> getter) {
+        public <H> @NotNull Step8<T, A, B, C, D, E, F, G, H> field(
+                @NotNull String name,
+                @NotNull DataBase<H> data,
+                @NotNull Function<@NotNull T, @NotNull H> getter
+        ) {
             this.builder.add(name, data, getter, false);
             return new Step8<>(this.builder);
         }
 
-        public <H> @NotNull Step8<T, A, B, C, D, E, F, G, @Nullable H> nullableField(@NotNull String name, @NotNull DataBase<H> data, @NotNull Function<@NotNull T, @Nullable H> getter) {
+        public <H> @NotNull Step8<T, A, B, C, D, E, F, G, @Nullable H> nullableField(
+                @NotNull String name,
+                @NotNull DataBase<H> data,
+                @NotNull Function<@NotNull T, @Nullable H> getter
+        ) {
             this.builder.add(name, data, getter, true);
             return new Step8<>(this.builder);
         }
@@ -602,12 +741,20 @@ public class SimpleData<T> extends DataBase<T> {
             this.builder = builder;
         }
 
-        public <I> @NotNull Step9<T, A, B, C, D, E, F, G, H, I> field(@NotNull String name, @NotNull DataBase<I> data, @NotNull Function<@NotNull T, @NotNull I> getter) {
+        public <I> @NotNull Step9<T, A, B, C, D, E, F, G, H, I> field(
+                @NotNull String name,
+                @NotNull DataBase<I> data,
+                @NotNull Function<@NotNull T, @NotNull I> getter
+        ) {
             this.builder.add(name, data, getter, false);
             return new Step9<>(this.builder);
         }
 
-        public <I> @NotNull Step9<T, A, B, C, D, E, F, G, H, @Nullable I> nullableField(@NotNull String name, @NotNull DataBase<I> data, @NotNull Function<@NotNull T, @Nullable I> getter) {
+        public <I> @NotNull Step9<T, A, B, C, D, E, F, G, H, @Nullable I> nullableField(
+                @NotNull String name,
+                @NotNull DataBase<I> data,
+                @NotNull Function<@NotNull T, @Nullable I> getter
+        ) {
             this.builder.add(name, data, getter, true);
             return new Step9<>(this.builder);
         }
@@ -626,12 +773,20 @@ public class SimpleData<T> extends DataBase<T> {
             this.builder = builder;
         }
 
-        public <J> @NotNull Step10<T, A, B, C, D, E, F, G, H, I, J> field(@NotNull String name, @NotNull DataBase<J> data, @NotNull Function<@NotNull T, @NotNull J> getter) {
+        public <J> @NotNull Step10<T, A, B, C, D, E, F, G, H, I, J> field(
+                @NotNull String name,
+                @NotNull DataBase<J> data,
+                @NotNull Function<@NotNull T, @NotNull J> getter
+        ) {
             this.builder.add(name, data, getter, false);
             return new Step10<>(this.builder);
         }
 
-        public <J> @NotNull Step10<T, A, B, C, D, E, F, G, H, I, @Nullable J> nullableField(@NotNull String name, @NotNull DataBase<J> data, @NotNull Function<@NotNull T, @Nullable J> getter) {
+        public <J> @NotNull Step10<T, A, B, C, D, E, F, G, H, I, @Nullable J> nullableField(
+                @NotNull String name,
+                @NotNull DataBase<J> data,
+                @NotNull Function<@NotNull T, @Nullable J> getter
+        ) {
             this.builder.add(name, data, getter, true);
             return new Step10<>(this.builder);
         }
@@ -650,12 +805,20 @@ public class SimpleData<T> extends DataBase<T> {
             this.builder = builder;
         }
 
-        public <K> @NotNull Step11<T, A, B, C, D, E, F, G, H, I, J, K> field(@NotNull String name, @NotNull DataBase<K> data, @NotNull Function<@NotNull T, @NotNull K> getter) {
+        public <K> @NotNull Step11<T, A, B, C, D, E, F, G, H, I, J, K> field(
+                @NotNull String name,
+                @NotNull DataBase<K> data,
+                @NotNull Function<@NotNull T, @NotNull K> getter
+        ) {
             this.builder.add(name, data, getter, false);
             return new Step11<>(this.builder);
         }
 
-        public <K> @NotNull Step11<T, A, B, C, D, E, F, G, H, I, J, @Nullable K> nullableField(@NotNull String name, @NotNull DataBase<K> data, @NotNull Function<@NotNull T, @Nullable K> getter) {
+        public <K> @NotNull Step11<T, A, B, C, D, E, F, G, H, I, J, @Nullable K> nullableField(
+                @NotNull String name,
+                @NotNull DataBase<K> data,
+                @NotNull Function<@NotNull T, @Nullable K> getter
+        ) {
             this.builder.add(name, data, getter, true);
             return new Step11<>(this.builder);
         }
@@ -674,12 +837,20 @@ public class SimpleData<T> extends DataBase<T> {
             this.builder = builder;
         }
 
-        public <L> @NotNull Step12<T, A, B, C, D, E, F, G, H, I, J, K, L> field(@NotNull String name, @NotNull DataBase<L> data, @NotNull Function<@NotNull T, @NotNull L> getter) {
+        public <L> @NotNull Step12<T, A, B, C, D, E, F, G, H, I, J, K, L> field(
+                @NotNull String name,
+                @NotNull DataBase<L> data,
+                @NotNull Function<@NotNull T, @NotNull L> getter
+        ) {
             this.builder.add(name, data, getter, false);
             return new Step12<>(this.builder);
         }
 
-        public <L> @NotNull Step12<T, A, B, C, D, E, F, G, H, I, J, K, @Nullable L> nullableField(@NotNull String name, @NotNull DataBase<L> data, @NotNull Function<@NotNull T, @Nullable L> getter) {
+        public <L> @NotNull Step12<T, A, B, C, D, E, F, G, H, I, J, K, @Nullable L> nullableField(
+                @NotNull String name,
+                @NotNull DataBase<L> data,
+                @NotNull Function<@NotNull T, @Nullable L> getter
+        ) {
             this.builder.add(name, data, getter, true);
             return new Step12<>(this.builder);
         }
@@ -704,7 +875,12 @@ public class SimpleData<T> extends DataBase<T> {
 
     }
 
-    private record Entry<T, F>(@NotNull String name, @NotNull DataBase<F> data, @NotNull Function<@NotNull T, @Nullable F> getter, boolean nullable) {
+    private record Entry<T, F>(
+            @NotNull String name,
+            @NotNull DataBase<F> data,
+            @NotNull Function<@NotNull T, @Nullable F> getter,
+            boolean nullable
+    ) {
 
         private @NotNull ByteBuffer write(@NotNull T value) {
             F fieldValue = this.getter.apply(value);

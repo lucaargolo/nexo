@@ -230,7 +230,11 @@ public final class MinecraftTagHandler {
         return Collections.unmodifiableMap(updated);
     }
 
-    private void addMutation(@NotNull Feature.Type<?, ?> type, @NotNull Feature.Tag tag, @NotNull Consumer<Feature.Tag.Builder<?>> consumer) {
+    private void addMutation(
+            @NotNull Feature.Type<?, ?> type,
+            @NotNull Feature.Tag tag,
+            @NotNull Consumer<Feature.Tag.Builder<?>> consumer
+    ) {
         this.mutations
                 .computeIfAbsent(type, k -> new ConcurrentHashMap<>())
                 .computeIfAbsent(tag, k -> new CopyOnWriteArrayList<>())

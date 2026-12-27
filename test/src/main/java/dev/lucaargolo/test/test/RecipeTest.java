@@ -423,7 +423,12 @@ public final class RecipeTest {
             }
 
             @Override
-            public @NotNull Interaction onInteract(@NotNull BlockUnit block, @NotNull EntityUnit entity, @NotNull Vector3d location, @NotNull ItemUnit item) {
+            public @NotNull Interaction onInteract(
+                    @NotNull BlockUnit block,
+                    @NotNull EntityUnit entity,
+                    @NotNull Vector3d location,
+                    @NotNull ItemUnit item
+            ) {
                 if (entity.side().isServer()) {
                     nexo.unit(craftingStationScreen).open(entity, Text.literal("Crafting Station"), block);
                 }
@@ -547,7 +552,12 @@ public final class RecipeTest {
             }
 
             @Override
-            public @NotNull Interaction onInteract(@NotNull BlockUnit block, @NotNull EntityUnit entity, @NotNull Vector3d location, @NotNull ItemUnit item) {
+            public @NotNull Interaction onInteract(
+                    @NotNull BlockUnit block,
+                    @NotNull EntityUnit entity,
+                    @NotNull Vector3d location,
+                    @NotNull ItemUnit item
+            ) {
                 if (entity.side().isClient()) {
                     activeFurnaceView.set(block);
                 } else {
@@ -1224,7 +1234,18 @@ public final class RecipeTest {
         }
     }
 
-    private static void drawTexturedRect(@NotNull Graphics2D graphics, @NotNull Location texture, float x, float y, float width, float height, float u0, float v0, float u1, float v1) {
+    private static void drawTexturedRect(
+            @NotNull Graphics2D graphics,
+            @NotNull Location texture,
+            float x,
+            float y,
+            float width,
+            float height,
+            float u0,
+            float v0,
+            float u1,
+            float v1
+    ) {
         Material<Location> mat = new Material<>(texture, texture, new float[]{1.0F, 1.0F, 1.0F, 1.0F}, CullMode.DISABLED, BlendMode.ALPHA);
         graphics.bindMaterial(mat);
         graphics.color(1.0F, 1.0F, 1.0F, 1.0F);

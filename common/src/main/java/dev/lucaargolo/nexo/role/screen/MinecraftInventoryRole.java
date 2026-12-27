@@ -45,7 +45,10 @@ import java.util.List;
 public class MinecraftInventoryRole {
 
     @SideExclusive(Side.CLIENT)
-    public static @Nullable MinecraftRoleType.Info<Screen, MinecraftScreen.ScreenParameters<?>> craftScreen(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<?> base) {
+    public static @Nullable MinecraftRoleType.Info<Screen, MinecraftScreen.ScreenParameters<?>> craftScreen(
+            @NotNull NexoMinecraft nexo,
+            @NotNull ScreenBase<?> base
+    ) {
         if (base.role() instanceof InventoryRole) {
             Utils.Extender<Screen> extender = Utils.extend(nexo, AbstractContainerScreen.class);
             extender.override("renderBg", void.class, GuiGraphics.class, float.class, int.class, int.class, (screen, superCall, graphics, partial, mouseX, mouseY) -> {
@@ -102,7 +105,10 @@ public class MinecraftInventoryRole {
         return null;
     }
 
-    public static @Nullable MinecraftRoleType.Info<MinecraftScreen.ExtendedMenu<?>, MinecraftScreen.MenuParameters<?>> craftMenu(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<?> base) {
+    public static @Nullable MinecraftRoleType.Info<MinecraftScreen.ExtendedMenu<?>, MinecraftScreen.MenuParameters<?>> craftMenu(
+            @NotNull NexoMinecraft nexo,
+            @NotNull ScreenBase<?> base
+    ) {
         if (base.role() instanceof InventoryRole(@NotNull List<InventoryRole.Inventory> inventories)) {
             Utils.Extender<MinecraftScreen.ExtendedMenu<?>> extender = Utils.extend(nexo, Nexo.type(MinecraftScreen.ExtendedMenu.class));
             extender.initialize(menu -> {
@@ -154,7 +160,11 @@ public class MinecraftInventoryRole {
         return original;
     }
 
-    private static boolean moveToTarget(@NotNull MinecraftScreen.ExtendedMenu<?> menu, @NotNull ItemStack stack, @NotNull InventoryRole.Target destination) {
+    private static boolean moveToTarget(
+            @NotNull MinecraftScreen.ExtendedMenu<?> menu,
+            @NotNull ItemStack stack,
+            @NotNull InventoryRole.Target destination
+    ) {
         boolean moved = false;
         if (stack.isStackable()) {
             for (Slot candidate : menu.slots) {
@@ -230,7 +240,11 @@ public class MinecraftInventoryRole {
         return true;
     }
 
-    private static void addSlots(@NotNull NexoMinecraft nexo, @NotNull MinecraftScreen.ExtendedMenu<?> menu, @NotNull List<InventoryRole.Inventory> inventories) {
+    private static void addSlots(
+            @NotNull NexoMinecraft nexo,
+            @NotNull MinecraftScreen.ExtendedMenu<?> menu,
+            @NotNull List<InventoryRole.Inventory> inventories
+    ) {
         for (InventoryRole.Inventory inventory : inventories) {
             VaultProvider target = switch (inventory.target()) {
                 case ENTITY -> nexo.entityToUnit(menu.inventory().player);

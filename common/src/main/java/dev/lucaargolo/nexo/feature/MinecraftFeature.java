@@ -593,7 +593,12 @@ public final class MinecraftFeature {
 
     @FunctionalInterface
     interface ExtensibleCrafter<T extends Feature<?, ?>, M, E, P> {
-        @NotNull M craft(@NotNull NexoMinecraft nexo, @NotNull Utils.Extender<E> extender, @Nullable Function<P, E> factory, @NotNull T feature);
+        @NotNull M craft(
+                @NotNull NexoMinecraft nexo,
+                @NotNull Utils.Extender<E> extender,
+                @Nullable Function<P, E> factory,
+                @NotNull T feature
+        );
     }
 
     private interface CraftStrategy<T extends Feature<?, ?>, M> {
@@ -603,11 +608,21 @@ public final class MinecraftFeature {
             return new DirectStrategy<>(minecraftType, crafter);
         }
 
-        private static <T extends Feature<?, ?>, M, E, P> CraftStrategy<T, M> extensible(Class<M> minecraftType, Class<E> extensionType, Class<P> parameterType, ExtensibleCrafter<T, M, E, P> crafter) {
+        private static <T extends Feature<?, ?>, M, E, P> CraftStrategy<T, M> extensible(
+                Class<M> minecraftType,
+                Class<E> extensionType,
+                Class<P> parameterType,
+                ExtensibleCrafter<T, M, E, P> crafter
+        ) {
             return extensible(minecraftType, () -> extensionType, parameterType, crafter);
         }
 
-        private static <T extends Feature<?, ?>, M, E, P> CraftStrategy<T, M> extensible(Class<M> minecraftType, Supplier<Class<E>> extensionTypeSupplier, Class<P> parameterType, ExtensibleCrafter<T, M, E, P> crafter) {
+        private static <T extends Feature<?, ?>, M, E, P> CraftStrategy<T, M> extensible(
+                Class<M> minecraftType,
+                Supplier<Class<E>> extensionTypeSupplier,
+                Class<P> parameterType,
+                ExtensibleCrafter<T, M, E, P> crafter
+        ) {
             return new ExtensibleStrategy<>(minecraftType, extensionTypeSupplier, parameterType, crafter);
         }
 
@@ -622,14 +637,22 @@ public final class MinecraftFeature {
         @NotNull M craft(@NotNull NexoMinecraft nexo, @NotNull T feature);
     }
 
-    private record DirectStrategy<T extends Feature<?, ?>, M>(Class<M> minecraftType, DirectCrafter<T, M> crafter) implements CraftStrategy<T, M> {
+    private record DirectStrategy<T extends Feature<?, ?>, M>(
+            Class<M> minecraftType,
+            DirectCrafter<T, M> crafter
+    ) implements CraftStrategy<T, M> {
         @Override
         public @NotNull M craft(@NotNull NexoMinecraft nexo, @NotNull T feature) {
             return crafter.craft(nexo, feature);
         }
     }
 
-    private record ExtensibleStrategy<T extends Feature<?, ?>, M, E, P>(Class<M> minecraftType, Supplier<Class<E>> extensionTypeSupplier, Class<P> parameterType, ExtensibleCrafter<T, M, E, P> crafter) implements CraftStrategy<T, M> {
+    private record ExtensibleStrategy<T extends Feature<?, ?>, M, E, P>(
+            Class<M> minecraftType,
+            Supplier<Class<E>> extensionTypeSupplier,
+            Class<P> parameterType,
+            ExtensibleCrafter<T, M, E, P> crafter
+    ) implements CraftStrategy<T, M> {
         @Override
         public @NotNull M craft(@NotNull NexoMinecraft nexo, @NotNull T feature) {
             Class<E> extensionType = extensionTypeSupplier.get();

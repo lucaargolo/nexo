@@ -111,7 +111,12 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
     }
 
     @Override
-    public String getMapping(@NotNull Class<?> ownerType, @NotNull String memberName, @NotNull Class<?> returnType, Class<?>... parameterTypes) {
+    public String getMapping(
+            @NotNull Class<?> ownerType,
+            @NotNull String memberName,
+            @NotNull Class<?> returnType,
+            Class<?>... parameterTypes
+    ) {
         MappingResolver resolver = FabricLoader.getInstance().getMappingResolver();
         String namedOwner = resolver.unmapClassName("named", ownerType.getName());
         StringBuilder descriptorBuilder = new StringBuilder("(");

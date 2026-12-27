@@ -632,7 +632,10 @@ public final class ChunkWorldGenStore {
             return fromPieces(id, pieces);
         }
 
-        public static @Nullable StructureEntry fromPieces(@NotNull ResourceLocation id, @NotNull List<StructureUnit.@NotNull Piece> pieces) {
+        public static @Nullable StructureEntry fromPieces(
+                @NotNull ResourceLocation id,
+                @NotNull List<StructureUnit.@NotNull Piece> pieces
+        ) {
             if (pieces.isEmpty()) {
                 return null;
             }

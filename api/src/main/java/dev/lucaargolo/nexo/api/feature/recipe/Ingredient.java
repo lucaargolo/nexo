@@ -133,7 +133,11 @@ public interface Ingredient<U extends Unit<?>> extends Predicate<U> {
         return anyOf(unitType, amount, Arrays.asList(ingredients));
     }
 
-    static <U extends Unit<?>> @NotNull Ingredient<U> anyOf(@NotNull Class<U> unitType, int amount, @NotNull List<@NotNull Ingredient<U>> ingredients) {
+    static <U extends Unit<?>> @NotNull Ingredient<U> anyOf(
+            @NotNull Class<U> unitType,
+            int amount,
+            @NotNull List<@NotNull Ingredient<U>> ingredients
+    ) {
         Objects.requireNonNull(unitType, "unitType");
         Objects.requireNonNull(ingredients, "ingredients");
         validateAmount(amount);

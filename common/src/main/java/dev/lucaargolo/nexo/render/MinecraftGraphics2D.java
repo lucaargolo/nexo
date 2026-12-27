@@ -211,7 +211,14 @@ public interface MinecraftGraphics2D extends Graphics2D {
         begin(type, texture() != null ? VertexLayout.POSITION_TEX : VertexLayout.POSITION);
     }
 
-    default void shapeVertex(float x, float y, float minX, float minY, float maxX, float maxY) {
+    default void shapeVertex(
+            float x,
+            float y,
+            float minX,
+            float minY,
+            float maxX,
+            float maxY
+    ) {
         if (texture() == null) {
             vertex(x, y, 0.0F);
             return;

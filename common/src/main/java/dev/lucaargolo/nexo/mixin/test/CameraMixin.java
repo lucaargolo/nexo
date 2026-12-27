@@ -42,7 +42,14 @@ public abstract class CameraMixin {
     protected abstract void move(float zoom, float dy, float dx);
 
     @Inject(method = "setup", at = @At("RETURN"))
-    private void nexo$applyTestCamera(BlockGetter level, Entity entity, boolean detached, boolean thirdPersonReverse, float partialTick, CallbackInfo ci) {
+    private void nexo$applyTestCamera(
+            BlockGetter level,
+            Entity entity,
+            boolean detached,
+            boolean thirdPersonReverse,
+            float partialTick,
+            CallbackInfo ci
+    ) {
         if (!MinecraftTestHandler.hasCameraOverride()) {
             return;
         }

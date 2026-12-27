@@ -24,7 +24,14 @@ public abstract class FogRendererMixin {
     private static float fogBlue;
 
     @Inject(method = "setupColor", at = @At("HEAD"), cancellable = true)
-    private static void nexo$flatBackgroundColor(Camera activeRenderInfo, float partialTicks, ClientLevel level, int renderDistanceChunks, float bossColorModifier, CallbackInfo ci) {
+    private static void nexo$flatBackgroundColor(
+            Camera activeRenderInfo,
+            float partialTicks,
+            ClientLevel level,
+            int renderDistanceChunks,
+            float bossColorModifier,
+            CallbackInfo ci
+    ) {
         fogRed = MinecraftTestHandler.backgroundRed();
         fogGreen = MinecraftTestHandler.backgroundGreen();
         fogBlue = MinecraftTestHandler.backgroundBlue();
@@ -33,7 +40,14 @@ public abstract class FogRendererMixin {
     }
 
     @Inject(method = "setupFog", at = @At("HEAD"), cancellable = true)
-    private static void nexo$disableFog(Camera camera, FogRenderer.FogMode fogMode, float farPlaneDistance, boolean shouldCreateFog, float partialTick, CallbackInfo ci) {
+    private static void nexo$disableFog(
+            Camera camera,
+            FogRenderer.FogMode fogMode,
+            float farPlaneDistance,
+            boolean shouldCreateFog,
+            float partialTick,
+            CallbackInfo ci
+    ) {
         FogRenderer.setupNoFog();
         ci.cancel();
     }

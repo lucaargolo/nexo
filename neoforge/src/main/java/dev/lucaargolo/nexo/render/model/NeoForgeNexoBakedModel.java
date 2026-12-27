@@ -36,7 +36,14 @@ public final class NeoForgeNexoBakedModel<M, U> extends NexoBakedModel<M, U> {
 
     private final Map<Item, BakedMinecraftGraphics3D> bakedByItem = new ConcurrentHashMap<>();
 
-    public NeoForgeNexoBakedModel(@NotNull NexoUnbakedModel<M, U> model, @NotNull Function<Material, TextureAtlasSprite> textureGetter, @NotNull Matrix4f modelTransform, boolean ambientOcclusion, @NotNull ItemTransforms transforms, @NotNull TextureAtlasSprite particle) {
+    public NeoForgeNexoBakedModel(
+            @NotNull NexoUnbakedModel<M, U> model,
+            @NotNull Function<Material, TextureAtlasSprite> textureGetter,
+            @NotNull Matrix4f modelTransform,
+            boolean ambientOcclusion,
+            @NotNull ItemTransforms transforms,
+            @NotNull TextureAtlasSprite particle
+    ) {
         super(model, textureGetter, modelTransform, ambientOcclusion, transforms, particle);
     }
 
@@ -58,7 +65,13 @@ public final class NeoForgeNexoBakedModel<M, U> extends NexoBakedModel<M, U> {
     }
 
     @Override
-    public @NotNull List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, @NotNull RandomSource random, @NotNull ModelData data, @Nullable RenderType renderType) {
+    public @NotNull List<BakedQuad> getQuads(
+            @Nullable BlockState state,
+            @Nullable Direction side,
+            @NotNull RandomSource random,
+            @NotNull ModelData data,
+            @Nullable RenderType renderType
+    ) {
         if (model.type != BlockState.class) {
             return List.of();
         }

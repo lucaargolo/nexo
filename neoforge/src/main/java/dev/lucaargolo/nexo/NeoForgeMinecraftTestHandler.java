@@ -18,7 +18,12 @@ public class NeoForgeMinecraftTestHandler extends MinecraftTestHandler {
     }
 
     @Override
-    protected @NotNull ProcessBuilder createWorkerProcess(@NotNull Side side, @NotNull Path runDir, @NotNull Map<String, String> properties, int clientIndex) {
+    protected @NotNull ProcessBuilder createWorkerProcess(
+            @NotNull Side side,
+            @NotNull Path runDir,
+            @NotNull Map<String, String> properties,
+            int clientIndex
+    ) {
         List<String> command = buildBaseWorkerCommand(side, properties, null);
 
         List<String> launchTokens = resolveLaunchTokens();

@@ -89,7 +89,11 @@ public final class MinecraftDataModifiers {
         return modifiers.isEmpty() ? null : DataModifier.apply(value, modifiers);
     }
 
-    public static <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull Object target, @Nullable Store persistent, @NotNull DataBase<D> data) {
+    public static <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(
+            @NotNull Object target,
+            @Nullable Store persistent,
+            @NotNull DataBase<D> data
+    ) {
         return getModifiersById((DataModifierTargetMixed) target, persistent, data.location());
     }
 
@@ -212,7 +216,11 @@ public final class MinecraftDataModifiers {
     }
 
     @SuppressWarnings("unchecked")
-    private static <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiersById(@NotNull DataModifierTargetMixed target, @Nullable Store persistent, @NotNull Location dataId) {
+    private static <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiersById(
+            @NotNull DataModifierTargetMixed target,
+            @Nullable Store persistent,
+            @NotNull Location dataId
+    ) {
         Map<Location, DataModifier<D>> combined = new LinkedHashMap<>();
         if (persistent != null) {
             Map<Location, StoredModifier> saved = persistent.entries().get(dataId);

@@ -86,7 +86,14 @@ public final class Shape {
         return new Shape(shifted);
     }
 
-    public static @NotNull Shape box(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
+    public static @NotNull Shape box(
+            double minX,
+            double minY,
+            double minZ,
+            double maxX,
+            double maxY,
+            double maxZ
+    ) {
         Box box = new Box(minX, minY, minZ, maxX, maxY, maxZ);
         if (box.isEmpty()) {
             return EMPTY;
@@ -94,7 +101,15 @@ public final class Shape {
         return new Shape(List.of(box));
     }
 
-    public static @NotNull Shape box(double minX, double minY, double minZ, double maxX, double maxY, double maxZ, double scale) {
+    public static @NotNull Shape box(
+            double minX,
+            double minY,
+            double minZ,
+            double maxX,
+            double maxY,
+            double maxZ,
+            double scale
+    ) {
         if (scale <= 0.0 || !Double.isFinite(scale)) {
             throw new IllegalArgumentException("Scale must be positive and finite: " + scale);
         }

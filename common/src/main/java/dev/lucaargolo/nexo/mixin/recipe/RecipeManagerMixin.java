@@ -30,7 +30,12 @@ public abstract class RecipeManagerMixin implements RecipeManagerMixed {
     }
 
     @Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V", at = @At("HEAD"))
-    private void nexo$clearWrappedOnApply(Map<ResourceLocation, JsonElement> object, ResourceManager resourceManager, ProfilerFiller profiler, CallbackInfo ci) {
+    private void nexo$clearWrappedOnApply(
+            Map<ResourceLocation, JsonElement> object,
+            ResourceManager resourceManager,
+            ProfilerFiller profiler,
+            CallbackInfo ci
+    ) {
         this.nexo$wrapped.clear();
     }
 

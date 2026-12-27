@@ -18,11 +18,24 @@ import java.util.Map;
 @SideExclusive(Side.CLIENT)
 public class ClientFabricMinecraftCommandUnit<S> extends FabricMinecraftCommandUnit<S> {
 
-    public ClientFabricMinecraftCommandUnit(@NotNull NexoMinecraft nexo, @NotNull CommandBase feature, @Nullable CommandBase.Node node, @NotNull S source, @NotNull String input, @NotNull Map<@NotNull String, ?> arguments) {
+    public ClientFabricMinecraftCommandUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull CommandBase feature,
+            @Nullable CommandBase.Node node,
+            @NotNull S source,
+            @NotNull String input,
+            @NotNull Map<@NotNull String, ?> arguments
+    ) {
         super(nexo, feature, node, source, input, arguments);
     }
 
-    public ClientFabricMinecraftCommandUnit(@NotNull NexoMinecraft nexo, @NotNull CommandBase feature, @Nullable CommandBase.Node node, @NotNull S source, @NotNull String input) {
+    public ClientFabricMinecraftCommandUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull CommandBase feature,
+            @Nullable CommandBase.Node node,
+            @NotNull S source,
+            @NotNull String input
+    ) {
         super(nexo, feature, node, source, input);
     }
 

@@ -11,10 +11,18 @@ public final class FloatBuilder {
     private int size;
 
     public void add(
-            float x, float y, float z,
-            float red, float green, float blue, float alpha,
-            float u, float v,
-            float normalX, float normalY, float normalZ
+            float x,
+            float y,
+            float z,
+            float red,
+            float green,
+            float blue,
+            float alpha,
+            float u,
+            float v,
+            float normalX,
+            float normalY,
+            float normalZ
     ) {
         if (size + Mesh.VERTEX_STRIDE > values.length) {
             values = Arrays.copyOf(values, Math.max(values.length * 2, size + Mesh.VERTEX_STRIDE));

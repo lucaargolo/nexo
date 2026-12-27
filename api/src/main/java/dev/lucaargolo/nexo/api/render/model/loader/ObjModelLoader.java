@@ -104,7 +104,12 @@ public final class ObjModelLoader implements ModelLoader {
         return new Model(data, meshes, materials, Map.of(), true);
     }
 
-    private static void appendFace(@NotNull Obj obj, @NotNull ObjFace face, @NotNull List<float[]> vertexColors, @NotNull FloatBuilder target) {
+    private static void appendFace(
+            @NotNull Obj obj,
+            @NotNull ObjFace face,
+            @NotNull List<float[]> vertexColors,
+            @NotNull FloatBuilder target
+    ) {
         if (face.getNumVertices() != 3) {
             throw new IllegalArgumentException("Triangulated OBJ face is not a triangle");
         }

@@ -32,7 +32,13 @@ public class MinecraftLootUnit extends LootUnit {
     private final @NotNull Map<@NotNull DataBase<?>, @NotNull Map<@NotNull Location, @NotNull DataModifier<?>>> dataModifiers = new LinkedHashMap<>();
     private final @NotNull Map<@NotNull Class<?>, @NotNull Map<@NotNull String, Vault.@NotNull Slotted<?>>> ownedVaults = new LinkedHashMap<>();
 
-    public MinecraftLootUnit(@NotNull NexoMinecraft nexo, @NotNull LootBase feature, @Nullable Role role, @Nullable WorldUnit world, @Nullable VaultProvider backingVaults) {
+    public MinecraftLootUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull LootBase feature,
+            @Nullable Role role,
+            @Nullable WorldUnit world,
+            @Nullable VaultProvider backingVaults
+    ) {
         super(nexo, feature, role);
         this.world = world;
         this.backingVaults = backingVaults;

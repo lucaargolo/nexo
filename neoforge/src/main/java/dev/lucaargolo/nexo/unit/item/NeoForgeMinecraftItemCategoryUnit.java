@@ -12,7 +12,12 @@ import org.jetbrains.annotations.Nullable;
 
 public class NeoForgeMinecraftItemCategoryUnit extends MinecraftItemCategoryUnit {
 
-    public NeoForgeMinecraftItemCategoryUnit(@NotNull NeoForgeNexoMinecraft nexo, @NotNull ItemCategoryBase feature, @Nullable Role role, @NotNull CreativeModeTab tab) {
+    public NeoForgeMinecraftItemCategoryUnit(
+            @NotNull NeoForgeNexoMinecraft nexo,
+            @NotNull ItemCategoryBase feature,
+            @Nullable Role role,
+            @NotNull CreativeModeTab tab
+    ) {
         super(nexo, feature, role, tab);
         nexo.modBus().addListener(BuildCreativeModeTabContentsEvent.class, event -> {
             if (event.getTab() == tab) {

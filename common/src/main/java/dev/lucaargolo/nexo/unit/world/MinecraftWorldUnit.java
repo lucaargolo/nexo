@@ -108,7 +108,14 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     private final @Nullable BoundingBox bounds;
     private final boolean generating;
 
-    public MinecraftWorldUnit(@NotNull NexoMinecraft nexo, @NotNull WorldBase feature, @Nullable Role role, @NotNull Level level, @Nullable WorldGenLevel region, @Nullable BoundingBox bounds) {
+    public MinecraftWorldUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull WorldBase feature,
+            @Nullable Role role,
+            @NotNull Level level,
+            @Nullable WorldGenLevel region,
+            @Nullable BoundingBox bounds
+    ) {
         super(nexo, feature, role);
         this.nexo = nexo;
         this.level = level;
@@ -610,7 +617,15 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     }
 
     @Override
-    public @Nullable SoundUnit playSound(@Nullable EntityUnit except, @NotNull SoundBase sound, @NotNull Vector3d pos, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch, boolean looping) {
+    public @Nullable SoundUnit playSound(
+            @Nullable EntityUnit except,
+            @NotNull SoundBase sound,
+            @NotNull Vector3d pos,
+            @Nullable Key<Key.SoundChannel> channel,
+            float volume,
+            float pitch,
+            boolean looping
+    ) {
         if (generating) {
             throw new UnsupportedOperationException("Cannot play sounds during generation");
         }

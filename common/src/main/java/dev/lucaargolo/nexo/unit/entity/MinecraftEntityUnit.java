@@ -204,7 +204,13 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
     }
 
     @Override
-    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch, boolean looping) {
+    public @Nullable SoundUnit playSound(
+            @NotNull SoundBase sound,
+            @Nullable Key<Key.SoundChannel> channel,
+            float volume,
+            float pitch,
+            boolean looping
+    ) {
         return this.nexo.getAudioHandler().playEntity(this.entity, this, sound, channel, volume, pitch, looping);
     }
 
@@ -237,7 +243,10 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
         ((AttributeInstanceAccessor) instance).nexo$setDirty();
     }
 
-    protected @NotNull Collection<@NotNull DataModifier<Double>> getAttributeModifiers(@NotNull AttributeInstance instance, @NotNull Collection<@NotNull DataModifier<Double>> extraModifiers) {
+    protected @NotNull Collection<@NotNull DataModifier<Double>> getAttributeModifiers(
+            @NotNull AttributeInstance instance,
+            @NotNull Collection<@NotNull DataModifier<Double>> extraModifiers
+    ) {
         Map<Location, DataModifier<Double>> result = new LinkedHashMap<>();
         Map<ResourceLocation, AttributeModifier> permanent = ((AttributeInstanceAccessor) instance).nexo$getPermanentModifiers();
         for (AttributeModifier modifier : instance.getModifiers()) {
@@ -275,7 +284,11 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
         }
     }
 
-    protected @Nullable Boolean interactFluidVault(@NotNull Vault<FluidUnit> vault, @NotNull Player player, @NotNull Vault<FluidUnit> other) {
+    protected @Nullable Boolean interactFluidVault(
+            @NotNull Vault<FluidUnit> vault,
+            @NotNull Player player,
+            @NotNull Vault<FluidUnit> other
+    ) {
         return null;
     }
 

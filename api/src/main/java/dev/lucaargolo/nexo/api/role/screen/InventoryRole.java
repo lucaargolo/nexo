@@ -119,7 +119,14 @@ public record InventoryRole(@NotNull List<@NotNull Inventory> inventories) imple
 
     }
 
-    public record ItemInventory(@NotNull Target target, @NotNull String key, @NotNull SlotDistribution distribution, int slotWidth, int slotHeight, @Nullable Renderer<Graphics2D, Vault.Slot<?>> slotRenderer) implements Inventory {
+    public record ItemInventory(
+            @NotNull Target target,
+            @NotNull String key,
+            @NotNull SlotDistribution distribution,
+            int slotWidth,
+            int slotHeight,
+            @Nullable Renderer<Graphics2D, Vault.Slot<?>> slotRenderer
+    ) implements Inventory {
 
         public static final @NotNull Renderer<Graphics2D, Vault.Slot<?>> DEFAULT_RENDERER = defaultRenderer(18, 18);
 
@@ -135,7 +142,13 @@ public record InventoryRole(@NotNull List<@NotNull Inventory> inventories) imple
             }
         }
 
-        public ItemInventory(@NotNull Target target, @NotNull String key, @NotNull SlotDistribution distribution, int slotWidth, int slotHeight) {
+        public ItemInventory(
+                @NotNull Target target,
+                @NotNull String key,
+                @NotNull SlotDistribution distribution,
+                int slotWidth,
+                int slotHeight
+        ) {
             this(target, key, distribution, slotWidth, slotHeight, defaultRenderer(slotWidth, slotHeight));
         }
 
@@ -164,7 +177,14 @@ public record InventoryRole(@NotNull List<@NotNull Inventory> inventories) imple
 
     }
 
-    public record FluidInventory(@NotNull Target target, @NotNull String key, @NotNull SlotDistribution distribution, int slotWidth, int slotHeight, @Nullable Renderer<Graphics2D, Vault.Slot<?>> slotRenderer) implements Inventory {
+    public record FluidInventory(
+            @NotNull Target target,
+            @NotNull String key,
+            @NotNull SlotDistribution distribution,
+            int slotWidth,
+            int slotHeight,
+            @Nullable Renderer<Graphics2D, Vault.Slot<?>> slotRenderer
+    ) implements Inventory {
 
         public static final @NotNull Renderer<Graphics2D, Vault.Slot<?>> DEFAULT_RENDERER = defaultRenderer(18, 62);
 
@@ -180,7 +200,13 @@ public record InventoryRole(@NotNull List<@NotNull Inventory> inventories) imple
             }
         }
 
-        public FluidInventory(@NotNull Target target, @NotNull String key, @NotNull SlotDistribution distribution, int slotWidth, int slotHeight) {
+        public FluidInventory(
+                @NotNull Target target,
+                @NotNull String key,
+                @NotNull SlotDistribution distribution,
+                int slotWidth,
+                int slotHeight
+        ) {
             this(target, key, distribution, slotWidth, slotHeight, defaultRenderer(slotWidth, slotHeight));
         }
 

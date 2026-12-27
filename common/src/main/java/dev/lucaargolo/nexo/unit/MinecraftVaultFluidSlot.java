@@ -22,7 +22,16 @@ public abstract class MinecraftVaultFluidSlot extends Slot implements MinecraftV
     private final int height;
     private final @Nullable Renderer<Graphics2D, Vault.Slot<?>> slotRenderer;
 
-    public MinecraftVaultFluidSlot(@NotNull NexoMinecraft nexo, @NotNull Vault.Slotted<FluidUnit> vault, int slot, int x, int y, int width, int height,  @Nullable Renderer<Graphics2D, Vault.Slot<?>> slotRenderer) {
+    public MinecraftVaultFluidSlot(
+            @NotNull NexoMinecraft nexo,
+            @NotNull Vault.Slotted<FluidUnit> vault,
+            int slot,
+            int x,
+            int y,
+            int width,
+            int height,
+            @Nullable Renderer<Graphics2D, Vault.Slot<?>> slotRenderer
+    ) {
         super(new SimpleContainer(1), 0, x, y);
         this.nexo = nexo;
         this.vault = vault;
@@ -32,7 +41,15 @@ public abstract class MinecraftVaultFluidSlot extends Slot implements MinecraftV
         this.slotRenderer = slotRenderer;
     }
 
-    public MinecraftVaultFluidSlot(@NotNull NexoMinecraft nexo, @NotNull Vault.Slotted<FluidUnit> vault, int slot, int x, int y, int width, int height) {
+    public MinecraftVaultFluidSlot(
+            @NotNull NexoMinecraft nexo,
+            @NotNull Vault.Slotted<FluidUnit> vault,
+            int slot,
+            int x,
+            int y,
+            int width,
+            int height
+    ) {
         this(nexo, vault, slot, x, y, width, height, null);
     }
 

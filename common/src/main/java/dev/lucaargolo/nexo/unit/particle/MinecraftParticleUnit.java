@@ -327,7 +327,10 @@ public final class MinecraftParticleUnit extends ParticleUnit {
         this.emitterOrigin.add(delta);
     }
 
-    public void triggerSubEmitters(@NotNull ParticleBase.SubEmitter.Trigger trigger, @NotNull Consumer<@NotNull MinecraftParticleUnit> spawner) {
+    public void triggerSubEmitters(
+            @NotNull ParticleBase.SubEmitter.Trigger trigger,
+            @NotNull Consumer<@NotNull MinecraftParticleUnit> spawner
+    ) {
         List<ParticleBase.@NotNull SubEmitter> subEmitters = feature.subEmitters();
         if (subEmitters.isEmpty()) {
             return;

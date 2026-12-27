@@ -40,7 +40,14 @@ public abstract class WindowMixin {
     private int framebufferHeight;
 
     @Inject(method = "<init>", at = @At(value = "INVOKE", target = "Lorg/lwjgl/glfw/GLFW;glfwCreateWindow(IILjava/lang/CharSequence;JJ)J", remap = false), require = 0)
-    private void nexo$hideHeadlessWindow(WindowEventHandler eventHandler, ScreenManager screenManager, DisplayData displayData, String preferredFullscreenVideoMode, String title, CallbackInfo ci) {
+    private void nexo$hideHeadlessWindow(
+            WindowEventHandler eventHandler,
+            ScreenManager screenManager,
+            DisplayData displayData,
+            String preferredFullscreenVideoMode,
+            String title,
+            CallbackInfo ci
+    ) {
         this.fullscreen = false;
         this.vsync = false;
         GLFW.glfwWindowHint(GLFW.GLFW_VISIBLE, GLFW.GLFW_FALSE);
@@ -52,7 +59,14 @@ public abstract class WindowMixin {
     }
 
     @Inject(method = "<init>", at = @At("RETURN"))
-    private void nexo$ensureHeadlessWindowHidden(WindowEventHandler eventHandler, ScreenManager screenManager, DisplayData displayData, String preferredFullscreenVideoMode, String title, CallbackInfo ci) {
+    private void nexo$ensureHeadlessWindowHidden(
+            WindowEventHandler eventHandler,
+            ScreenManager screenManager,
+            DisplayData displayData,
+            String preferredFullscreenVideoMode,
+            String title,
+            CallbackInfo ci
+    ) {
         if (this.window != 0L) {
             this.fullscreen = false;
             this.vsync = false;

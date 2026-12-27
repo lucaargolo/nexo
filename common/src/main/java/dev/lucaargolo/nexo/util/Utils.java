@@ -335,7 +335,12 @@ public final class Utils {
         throw new IllegalArgumentException("Unsupported primitive type: " + type.getName());
     }
 
-    private static <F> @NotNull F asFunction(@NotNull Class<F> type, @Nullable MethodHandle superMethod, @NotNull Class<?> receiverType, @NotNull MethodType methodType) {
+    private static <F> @NotNull F asFunction(
+            @NotNull Class<F> type,
+            @Nullable MethodHandle superMethod,
+            @NotNull Class<?> receiverType,
+            @NotNull MethodType methodType
+    ) {
         ConcurrentHashMap<Object, Object> functions = SUPER_FUNCTIONS.get(receiverType);
         // Concrete handles distinguish methods with identical signatures. Empty targets may share by type;
         // their receiver-inclusive arity also uniquely determines the FunctionN interface.
@@ -375,129 +380,370 @@ public final class Utils {
 
     @FunctionalInterface
     public interface Function5<T, P1, P2, P3, P4, P5, R> {
-        @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5) throws Throwable;
+        @Nullable R apply(
+                @NotNull T instance,
+                @Nullable P1 p1,
+                @Nullable P2 p2,
+                @Nullable P3 p3,
+                @Nullable P4 p4,
+                @Nullable P5 p5
+        ) throws Throwable;
     }
 
     @FunctionalInterface
     public interface Function6<T, P1, P2, P3, P4, P5, P6, R> {
-        @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5, @Nullable P6 p6) throws Throwable;
+        @Nullable R apply(
+                @NotNull T instance,
+                @Nullable P1 p1,
+                @Nullable P2 p2,
+                @Nullable P3 p3,
+                @Nullable P4 p4,
+                @Nullable P5 p5,
+                @Nullable P6 p6
+        ) throws Throwable;
     }
 
     @FunctionalInterface
     public interface Function7<T, P1, P2, P3, P4, P5, P6, P7, R> {
-        @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5, @Nullable P6 p6, @Nullable P7 p7) throws Throwable;
+        @Nullable R apply(
+                @NotNull T instance,
+                @Nullable P1 p1,
+                @Nullable P2 p2,
+                @Nullable P3 p3,
+                @Nullable P4 p4,
+                @Nullable P5 p5,
+                @Nullable P6 p6,
+                @Nullable P7 p7
+        ) throws Throwable;
     }
 
     @FunctionalInterface
     public interface Function8<T, P1, P2, P3, P4, P5, P6, P7, P8, R> {
-        @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5, @Nullable P6 p6, @Nullable P7 p7, @Nullable P8 p8) throws Throwable;
+        @Nullable R apply(
+                @NotNull T instance,
+                @Nullable P1 p1,
+                @Nullable P2 p2,
+                @Nullable P3 p3,
+                @Nullable P4 p4,
+                @Nullable P5 p5,
+                @Nullable P6 p6,
+                @Nullable P7 p7,
+                @Nullable P8 p8
+        ) throws Throwable;
     }
 
     @FunctionalInterface
     public interface Function9<T, P1, P2, P3, P4, P5, P6, P7, P8, P9, R> {
-        @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5, @Nullable P6 p6, @Nullable P7 p7, @Nullable P8 p8, @Nullable P9 p9) throws Throwable;
+        @Nullable R apply(
+                @NotNull T instance,
+                @Nullable P1 p1,
+                @Nullable P2 p2,
+                @Nullable P3 p3,
+                @Nullable P4 p4,
+                @Nullable P5 p5,
+                @Nullable P6 p6,
+                @Nullable P7 p7,
+                @Nullable P8 p8,
+                @Nullable P9 p9
+        ) throws Throwable;
     }
 
     @FunctionalInterface
     public interface Function10<T, P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, R> {
-        @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5, @Nullable P6 p6, @Nullable P7 p7, @Nullable P8 p8, @Nullable P9 p9, @Nullable P10 p10) throws Throwable;
+        @Nullable R apply(
+                @NotNull T instance,
+                @Nullable P1 p1,
+                @Nullable P2 p2,
+                @Nullable P3 p3,
+                @Nullable P4 p4,
+                @Nullable P5 p5,
+                @Nullable P6 p6,
+                @Nullable P7 p7,
+                @Nullable P8 p8,
+                @Nullable P9 p9,
+                @Nullable P10 p10
+        ) throws Throwable;
     }
 
     @FunctionalInterface
     public interface Override0<T, R> {
         @Nullable R apply(@NotNull T instance, @NotNull Function0<? super T, ? extends R> superCall) throws Throwable;
 
-        default @RuntimeType @Nullable R intercept(@This @NotNull T instance, @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod, @Origin @NotNull MethodType methodType) throws Throwable {
+        default @RuntimeType @Nullable R intercept(
+                @This @NotNull T instance,
+                @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod,
+                @Origin @NotNull MethodType methodType
+        ) throws Throwable {
             return apply(instance, asFunction(Nexo.type(Function0.class), superMethod, instance.getClass(), methodType));
         }
     }
 
     @FunctionalInterface
     public interface Override1<T, P1, R> {
-        @Nullable R apply(@NotNull T instance, @NotNull Function1<? super T, ? super P1, ? extends R> superCall, @Nullable P1 p1) throws Throwable;
+        @Nullable R apply(
+                @NotNull T instance,
+                @NotNull Function1<? super T, ? super P1, ? extends R> superCall,
+                @Nullable P1 p1
+        ) throws Throwable;
 
-        default @RuntimeType @Nullable R intercept(@This @NotNull T instance, @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod, @Origin @NotNull MethodType methodType, @Argument(0) @Nullable P1 p1) throws Throwable {
+        default @RuntimeType @Nullable R intercept(
+                @This @NotNull T instance,
+                @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod,
+                @Origin @NotNull MethodType methodType,
+                @Argument(0) @Nullable P1 p1
+        ) throws Throwable {
             return apply(instance, asFunction(Nexo.type(Function1.class), superMethod, instance.getClass(), methodType), p1);
         }
     }
 
     @FunctionalInterface
     public interface Override2<T, P1, P2, R> {
-        @Nullable R apply(@NotNull T instance, @NotNull Function2<? super T, ? super P1, ? super P2, ? extends R> superCall, @Nullable P1 p1, @Nullable P2 p2) throws Throwable;
+        @Nullable R apply(
+                @NotNull T instance,
+                @NotNull Function2<? super T, ? super P1, ? super P2, ? extends R> superCall,
+                @Nullable P1 p1,
+                @Nullable P2 p2
+        ) throws Throwable;
 
-        default @RuntimeType @Nullable R intercept(@This @NotNull T instance, @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod, @Origin @NotNull MethodType methodType, @Argument(0) @Nullable P1 p1, @Argument(1) @Nullable P2 p2) throws Throwable {
+        default @RuntimeType @Nullable R intercept(
+                @This @NotNull T instance,
+                @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod,
+                @Origin @NotNull MethodType methodType,
+                @Argument(0) @Nullable P1 p1,
+                @Argument(1) @Nullable P2 p2
+        ) throws Throwable {
             return apply(instance, asFunction(Nexo.type(Function2.class), superMethod, instance.getClass(), methodType), p1, p2);
         }
     }
 
     @FunctionalInterface
     public interface Override3<T, P1, P2, P3, R> {
-        @Nullable R apply(@NotNull T instance, @NotNull Function3<? super T, ? super P1, ? super P2, ? super P3, ? extends R> superCall, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3) throws Throwable;
+        @Nullable R apply(
+                @NotNull T instance,
+                @NotNull Function3<? super T, ? super P1, ? super P2, ? super P3, ? extends R> superCall,
+                @Nullable P1 p1,
+                @Nullable P2 p2,
+                @Nullable P3 p3
+        ) throws Throwable;
 
-        default @RuntimeType @Nullable R intercept(@This @NotNull T instance, @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod, @Origin @NotNull MethodType methodType, @Argument(0) @Nullable P1 p1, @Argument(1) @Nullable P2 p2, @Argument(2) @Nullable P3 p3) throws Throwable {
+        default @RuntimeType @Nullable R intercept(
+                @This @NotNull T instance,
+                @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod,
+                @Origin @NotNull MethodType methodType,
+                @Argument(0) @Nullable P1 p1,
+                @Argument(1) @Nullable P2 p2,
+                @Argument(2) @Nullable P3 p3
+        ) throws Throwable {
             return apply(instance, asFunction(Nexo.type(Function3.class), superMethod, instance.getClass(), methodType), p1, p2, p3);
         }
     }
 
     @FunctionalInterface
     public interface Override4<T, P1, P2, P3, P4, R> {
-        @Nullable R apply(@NotNull T instance, @NotNull Function4<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? extends R> superCall, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4) throws Throwable;
+        @Nullable R apply(
+                @NotNull T instance,
+                @NotNull Function4<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? extends R> superCall,
+                @Nullable P1 p1,
+                @Nullable P2 p2,
+                @Nullable P3 p3,
+                @Nullable P4 p4
+        ) throws Throwable;
 
-        default @RuntimeType @Nullable R intercept(@This @NotNull T instance, @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod, @Origin @NotNull MethodType methodType, @Argument(0) @Nullable P1 p1, @Argument(1) @Nullable P2 p2, @Argument(2) @Nullable P3 p3, @Argument(3) @Nullable P4 p4) throws Throwable {
+        default @RuntimeType @Nullable R intercept(
+                @This @NotNull T instance,
+                @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod,
+                @Origin @NotNull MethodType methodType,
+                @Argument(0) @Nullable P1 p1,
+                @Argument(1) @Nullable P2 p2,
+                @Argument(2) @Nullable P3 p3,
+                @Argument(3) @Nullable P4 p4
+        ) throws Throwable {
             return apply(instance, asFunction(Nexo.type(Function4.class), superMethod, instance.getClass(), methodType), p1, p2, p3, p4);
         }
     }
 
     @FunctionalInterface
     public interface Override5<T, P1, P2, P3, P4, P5, R> {
-        @Nullable R apply(@NotNull T instance, @NotNull Function5<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? extends R> superCall, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5) throws Throwable;
+        @Nullable R apply(
+                @NotNull T instance,
+                @NotNull Function5<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? extends R> superCall,
+                @Nullable P1 p1,
+                @Nullable P2 p2,
+                @Nullable P3 p3,
+                @Nullable P4 p4,
+                @Nullable P5 p5
+        ) throws Throwable;
 
-        default @RuntimeType @Nullable R intercept(@This @NotNull T instance, @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod, @Origin @NotNull MethodType methodType, @Argument(0) @Nullable P1 p1, @Argument(1) @Nullable P2 p2, @Argument(2) @Nullable P3 p3, @Argument(3) @Nullable P4 p4, @Argument(4) @Nullable P5 p5) throws Throwable {
+        default @RuntimeType @Nullable R intercept(
+                @This @NotNull T instance,
+                @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod,
+                @Origin @NotNull MethodType methodType,
+                @Argument(0) @Nullable P1 p1,
+                @Argument(1) @Nullable P2 p2,
+                @Argument(2) @Nullable P3 p3,
+                @Argument(3) @Nullable P4 p4,
+                @Argument(4) @Nullable P5 p5
+        ) throws Throwable {
             return apply(instance, asFunction(Nexo.type(Function5.class), superMethod, instance.getClass(), methodType), p1, p2, p3, p4, p5);
         }
     }
 
     @FunctionalInterface
     public interface Override6<T, P1, P2, P3, P4, P5, P6, R> {
-        @Nullable R apply(@NotNull T instance, @NotNull Function6<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? extends R> superCall, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5, @Nullable P6 p6) throws Throwable;
+        @Nullable R apply(
+                @NotNull T instance,
+                @NotNull Function6<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? extends R> superCall,
+                @Nullable P1 p1,
+                @Nullable P2 p2,
+                @Nullable P3 p3,
+                @Nullable P4 p4,
+                @Nullable P5 p5,
+                @Nullable P6 p6
+        ) throws Throwable;
 
-        default @RuntimeType @Nullable R intercept(@This @NotNull T instance, @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod, @Origin @NotNull MethodType methodType, @Argument(0) @Nullable P1 p1, @Argument(1) @Nullable P2 p2, @Argument(2) @Nullable P3 p3, @Argument(3) @Nullable P4 p4, @Argument(4) @Nullable P5 p5, @Argument(5) @Nullable P6 p6) throws Throwable {
+        default @RuntimeType @Nullable R intercept(
+                @This @NotNull T instance,
+                @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod,
+                @Origin @NotNull MethodType methodType,
+                @Argument(0) @Nullable P1 p1,
+                @Argument(1) @Nullable P2 p2,
+                @Argument(2) @Nullable P3 p3,
+                @Argument(3) @Nullable P4 p4,
+                @Argument(4) @Nullable P5 p5,
+                @Argument(5) @Nullable P6 p6
+        ) throws Throwable {
             return apply(instance, asFunction(Nexo.type(Function6.class), superMethod, instance.getClass(), methodType), p1, p2, p3, p4, p5, p6);
         }
     }
 
     @FunctionalInterface
     public interface Override7<T, P1, P2, P3, P4, P5, P6, P7, R> {
-        @Nullable R apply(@NotNull T instance, @NotNull Function7<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, ? extends R> superCall, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5, @Nullable P6 p6, @Nullable P7 p7) throws Throwable;
+        @Nullable R apply(
+                @NotNull T instance,
+                @NotNull Function7<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, ? extends R> superCall,
+                @Nullable P1 p1,
+                @Nullable P2 p2,
+                @Nullable P3 p3,
+                @Nullable P4 p4,
+                @Nullable P5 p5,
+                @Nullable P6 p6,
+                @Nullable P7 p7
+        ) throws Throwable;
 
-        default @RuntimeType @Nullable R intercept(@This @NotNull T instance, @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod, @Origin @NotNull MethodType methodType, @Argument(0) @Nullable P1 p1, @Argument(1) @Nullable P2 p2, @Argument(2) @Nullable P3 p3, @Argument(3) @Nullable P4 p4, @Argument(4) @Nullable P5 p5, @Argument(5) @Nullable P6 p6, @Argument(6) @Nullable P7 p7) throws Throwable {
+        default @RuntimeType @Nullable R intercept(
+                @This @NotNull T instance,
+                @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod,
+                @Origin @NotNull MethodType methodType,
+                @Argument(0) @Nullable P1 p1,
+                @Argument(1) @Nullable P2 p2,
+                @Argument(2) @Nullable P3 p3,
+                @Argument(3) @Nullable P4 p4,
+                @Argument(4) @Nullable P5 p5,
+                @Argument(5) @Nullable P6 p6,
+                @Argument(6) @Nullable P7 p7
+        ) throws Throwable {
             return apply(instance, asFunction(Nexo.type(Function7.class), superMethod, instance.getClass(), methodType), p1, p2, p3, p4, p5, p6, p7);
         }
     }
 
     @FunctionalInterface
     public interface Override8<T, P1, P2, P3, P4, P5, P6, P7, P8, R> {
-        @Nullable R apply(@NotNull T instance, @NotNull Function8<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, ? super P8, ? extends R> superCall, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5, @Nullable P6 p6, @Nullable P7 p7, @Nullable P8 p8) throws Throwable;
+        @Nullable R apply(
+                @NotNull T instance,
+                @NotNull Function8<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, ? super P8, ? extends R> superCall,
+                @Nullable P1 p1,
+                @Nullable P2 p2,
+                @Nullable P3 p3,
+                @Nullable P4 p4,
+                @Nullable P5 p5,
+                @Nullable P6 p6,
+                @Nullable P7 p7,
+                @Nullable P8 p8
+        ) throws Throwable;
 
-        default @RuntimeType @Nullable R intercept(@This @NotNull T instance, @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod, @Origin @NotNull MethodType methodType, @Argument(0) @Nullable P1 p1, @Argument(1) @Nullable P2 p2, @Argument(2) @Nullable P3 p3, @Argument(3) @Nullable P4 p4, @Argument(4) @Nullable P5 p5, @Argument(5) @Nullable P6 p6, @Argument(6) @Nullable P7 p7, @Argument(7) @Nullable P8 p8) throws Throwable {
+        default @RuntimeType @Nullable R intercept(
+                @This @NotNull T instance,
+                @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod,
+                @Origin @NotNull MethodType methodType,
+                @Argument(0) @Nullable P1 p1,
+                @Argument(1) @Nullable P2 p2,
+                @Argument(2) @Nullable P3 p3,
+                @Argument(3) @Nullable P4 p4,
+                @Argument(4) @Nullable P5 p5,
+                @Argument(5) @Nullable P6 p6,
+                @Argument(6) @Nullable P7 p7,
+                @Argument(7) @Nullable P8 p8
+        ) throws Throwable {
             return apply(instance, asFunction(Nexo.type(Function8.class), superMethod, instance.getClass(), methodType), p1, p2, p3, p4, p5, p6, p7, p8);
         }
     }
 
     @FunctionalInterface
     public interface Override9<T, P1, P2, P3, P4, P5, P6, P7, P8, P9, R> {
-        @Nullable R apply(@NotNull T instance, @NotNull Function9<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, ? super P8, ? super P9, ? extends R> superCall, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5, @Nullable P6 p6, @Nullable P7 p7, @Nullable P8 p8, @Nullable P9 p9) throws Throwable;
+        @Nullable R apply(
+                @NotNull T instance,
+                @NotNull Function9<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, ? super P8, ? super P9, ? extends R> superCall,
+                @Nullable P1 p1,
+                @Nullable P2 p2,
+                @Nullable P3 p3,
+                @Nullable P4 p4,
+                @Nullable P5 p5,
+                @Nullable P6 p6,
+                @Nullable P7 p7,
+                @Nullable P8 p8,
+                @Nullable P9 p9
+        ) throws Throwable;
 
-        default @RuntimeType @Nullable R intercept(@This @NotNull T instance, @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod, @Origin @NotNull MethodType methodType, @Argument(0) @Nullable P1 p1, @Argument(1) @Nullable P2 p2, @Argument(2) @Nullable P3 p3, @Argument(3) @Nullable P4 p4, @Argument(4) @Nullable P5 p5, @Argument(5) @Nullable P6 p6, @Argument(6) @Nullable P7 p7, @Argument(7) @Nullable P8 p8, @Argument(8) @Nullable P9 p9) throws Throwable {
+        default @RuntimeType @Nullable R intercept(
+                @This @NotNull T instance,
+                @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod,
+                @Origin @NotNull MethodType methodType,
+                @Argument(0) @Nullable P1 p1,
+                @Argument(1) @Nullable P2 p2,
+                @Argument(2) @Nullable P3 p3,
+                @Argument(3) @Nullable P4 p4,
+                @Argument(4) @Nullable P5 p5,
+                @Argument(5) @Nullable P6 p6,
+                @Argument(6) @Nullable P7 p7,
+                @Argument(7) @Nullable P8 p8,
+                @Argument(8) @Nullable P9 p9
+        ) throws Throwable {
             return apply(instance, asFunction(Nexo.type(Function9.class), superMethod, instance.getClass(), methodType), p1, p2, p3, p4, p5, p6, p7, p8, p9);
         }
     }
 
     @FunctionalInterface
     public interface Override10<T, P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, R> {
-        @Nullable R apply(@NotNull T instance, @NotNull Function10<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, ? super P8, ? super P9, ? super P10, ? extends R> superCall, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5, @Nullable P6 p6, @Nullable P7 p7, @Nullable P8 p8, @Nullable P9 p9, @Nullable P10 p10) throws Throwable;
+        @Nullable R apply(
+                @NotNull T instance,
+                @NotNull Function10<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, ? super P8, ? super P9, ? super P10, ? extends R> superCall,
+                @Nullable P1 p1,
+                @Nullable P2 p2,
+                @Nullable P3 p3,
+                @Nullable P4 p4,
+                @Nullable P5 p5,
+                @Nullable P6 p6,
+                @Nullable P7 p7,
+                @Nullable P8 p8,
+                @Nullable P9 p9,
+                @Nullable P10 p10
+        ) throws Throwable;
 
-        default @RuntimeType @Nullable R intercept(@This @NotNull T instance, @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod, @Origin @NotNull MethodType methodType, @Argument(0) @Nullable P1 p1, @Argument(1) @Nullable P2 p2, @Argument(2) @Nullable P3 p3, @Argument(3) @Nullable P4 p4, @Argument(4) @Nullable P5 p5, @Argument(5) @Nullable P6 p6, @Argument(6) @Nullable P7 p7, @Argument(7) @Nullable P8 p8, @Argument(8) @Nullable P9 p9, @Argument(9) @Nullable P10 p10) throws Throwable {
+        default @RuntimeType @Nullable R intercept(
+                @This @NotNull T instance,
+                @SuperMethodHandle(nullIfImpossible = true) @Nullable MethodHandle superMethod,
+                @Origin @NotNull MethodType methodType,
+                @Argument(0) @Nullable P1 p1,
+                @Argument(1) @Nullable P2 p2,
+                @Argument(2) @Nullable P3 p3,
+                @Argument(3) @Nullable P4 p4,
+                @Argument(4) @Nullable P5 p5,
+                @Argument(5) @Nullable P6 p6,
+                @Argument(6) @Nullable P7 p7,
+                @Argument(7) @Nullable P8 p8,
+                @Argument(8) @Nullable P9 p9,
+                @Argument(9) @Nullable P10 p10
+        ) throws Throwable {
             return apply(instance, asFunction(Nexo.type(Function10.class), superMethod, instance.getClass(), methodType), p1, p2, p3, p4, p5, p6, p7, p8, p9, p10);
         }
     }
@@ -583,47 +829,146 @@ public final class Utils {
             return this;
         }
 
-        public <R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Override0<? super T, R> implementation) {
+        public <R> @NotNull Extender<T> override(
+                @NotNull String memberName,
+                @NotNull Class<R> returnType,
+                @NotNull Override0<? super T, R> implementation
+        ) {
             return override(memberName, returnType, new Class<?>[0], implementation, Override0.class);
         }
 
-        public <P1, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Override1<? super T, ? super P1, R> implementation) {
+        public <P1, R> @NotNull Extender<T> override(
+                @NotNull String memberName,
+                @NotNull Class<R> returnType,
+                @NotNull Class<P1> p1,
+                @NotNull Override1<? super T, ? super P1, R> implementation
+        ) {
             return override(memberName, returnType, new Class<?>[]{p1}, implementation, Override1.class);
         }
 
-        public <P1, P2, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Override2<? super T, ? super P1, ? super P2, R> implementation) {
+        public <P1, P2, R> @NotNull Extender<T> override(
+                @NotNull String memberName,
+                @NotNull Class<R> returnType,
+                @NotNull Class<P1> p1,
+                @NotNull Class<P2> p2,
+                @NotNull Override2<? super T, ? super P1, ? super P2, R> implementation
+        ) {
             return override(memberName, returnType, new Class<?>[]{p1, p2}, implementation, Override2.class);
         }
 
-        public <P1, P2, P3, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Override3<? super T, ? super P1, ? super P2, ? super P3, R> implementation) {
+        public <P1, P2, P3, R> @NotNull Extender<T> override(
+                @NotNull String memberName,
+                @NotNull Class<R> returnType,
+                @NotNull Class<P1> p1,
+                @NotNull Class<P2> p2,
+                @NotNull Class<P3> p3,
+                @NotNull Override3<? super T, ? super P1, ? super P2, ? super P3, R> implementation
+        ) {
             return override(memberName, returnType, new Class<?>[]{p1, p2, p3}, implementation, Override3.class);
         }
 
-        public <P1, P2, P3, P4, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Class<P4> p4, @NotNull Override4<? super T, ? super P1, ? super P2, ? super P3, ? super P4, R> implementation) {
+        public <P1, P2, P3, P4, R> @NotNull Extender<T> override(
+                @NotNull String memberName,
+                @NotNull Class<R> returnType,
+                @NotNull Class<P1> p1,
+                @NotNull Class<P2> p2,
+                @NotNull Class<P3> p3,
+                @NotNull Class<P4> p4,
+                @NotNull Override4<? super T, ? super P1, ? super P2, ? super P3, ? super P4, R> implementation
+        ) {
             return override(memberName, returnType, new Class<?>[]{p1, p2, p3, p4}, implementation, Override4.class);
         }
 
-        public <P1, P2, P3, P4, P5, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Class<P4> p4, @NotNull Class<P5> p5, @NotNull Override5<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, R> implementation) {
+        public <P1, P2, P3, P4, P5, R> @NotNull Extender<T> override(
+                @NotNull String memberName,
+                @NotNull Class<R> returnType,
+                @NotNull Class<P1> p1,
+                @NotNull Class<P2> p2,
+                @NotNull Class<P3> p3,
+                @NotNull Class<P4> p4,
+                @NotNull Class<P5> p5,
+                @NotNull Override5<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, R> implementation
+        ) {
             return override(memberName, returnType, new Class<?>[]{p1, p2, p3, p4, p5}, implementation, Override5.class);
         }
 
-        public <P1, P2, P3, P4, P5, P6, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Class<P4> p4, @NotNull Class<P5> p5, @NotNull Class<P6> p6, @NotNull Override6<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, R> implementation) {
+        public <P1, P2, P3, P4, P5, P6, R> @NotNull Extender<T> override(
+                @NotNull String memberName,
+                @NotNull Class<R> returnType,
+                @NotNull Class<P1> p1,
+                @NotNull Class<P2> p2,
+                @NotNull Class<P3> p3,
+                @NotNull Class<P4> p4,
+                @NotNull Class<P5> p5,
+                @NotNull Class<P6> p6,
+                @NotNull Override6<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, R> implementation
+        ) {
             return override(memberName, returnType, new Class<?>[]{p1, p2, p3, p4, p5, p6}, implementation, Override6.class);
         }
 
-        public <P1, P2, P3, P4, P5, P6, P7, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Class<P4> p4, @NotNull Class<P5> p5, @NotNull Class<P6> p6, @NotNull Class<P7> p7, @NotNull Override7<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, R> implementation) {
+        public <P1, P2, P3, P4, P5, P6, P7, R> @NotNull Extender<T> override(
+                @NotNull String memberName,
+                @NotNull Class<R> returnType,
+                @NotNull Class<P1> p1,
+                @NotNull Class<P2> p2,
+                @NotNull Class<P3> p3,
+                @NotNull Class<P4> p4,
+                @NotNull Class<P5> p5,
+                @NotNull Class<P6> p6,
+                @NotNull Class<P7> p7,
+                @NotNull Override7<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, R> implementation
+        ) {
             return override(memberName, returnType, new Class<?>[]{p1, p2, p3, p4, p5, p6, p7}, implementation, Override7.class);
         }
 
-        public <P1, P2, P3, P4, P5, P6, P7, P8, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Class<P4> p4, @NotNull Class<P5> p5, @NotNull Class<P6> p6, @NotNull Class<P7> p7, @NotNull Class<P8> p8, @NotNull Override8<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, ? super P8, R> implementation) {
+        public <P1, P2, P3, P4, P5, P6, P7, P8, R> @NotNull Extender<T> override(
+                @NotNull String memberName,
+                @NotNull Class<R> returnType,
+                @NotNull Class<P1> p1,
+                @NotNull Class<P2> p2,
+                @NotNull Class<P3> p3,
+                @NotNull Class<P4> p4,
+                @NotNull Class<P5> p5,
+                @NotNull Class<P6> p6,
+                @NotNull Class<P7> p7,
+                @NotNull Class<P8> p8,
+                @NotNull Override8<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, ? super P8, R> implementation
+        ) {
             return override(memberName, returnType, new Class<?>[]{p1, p2, p3, p4, p5, p6, p7, p8}, implementation, Override8.class);
         }
 
-        public <P1, P2, P3, P4, P5, P6, P7, P8, P9, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Class<P4> p4, @NotNull Class<P5> p5, @NotNull Class<P6> p6, @NotNull Class<P7> p7, @NotNull Class<P8> p8, @NotNull Class<P9> p9, @NotNull Override9<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, ? super P8, ? super P9, R> implementation) {
+        public <P1, P2, P3, P4, P5, P6, P7, P8, P9, R> @NotNull Extender<T> override(
+                @NotNull String memberName,
+                @NotNull Class<R> returnType,
+                @NotNull Class<P1> p1,
+                @NotNull Class<P2> p2,
+                @NotNull Class<P3> p3,
+                @NotNull Class<P4> p4,
+                @NotNull Class<P5> p5,
+                @NotNull Class<P6> p6,
+                @NotNull Class<P7> p7,
+                @NotNull Class<P8> p8,
+                @NotNull Class<P9> p9,
+                @NotNull Override9<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, ? super P8, ? super P9, R> implementation
+        ) {
             return override(memberName, returnType, new Class<?>[]{p1, p2, p3, p4, p5, p6, p7, p8, p9}, implementation, Override9.class);
         }
 
-        public <P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Class<P1> p1, @NotNull Class<P2> p2, @NotNull Class<P3> p3, @NotNull Class<P4> p4, @NotNull Class<P5> p5, @NotNull Class<P6> p6, @NotNull Class<P7> p7, @NotNull Class<P8> p8, @NotNull Class<P9> p9, @NotNull Class<P10> p10, @NotNull Override10<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, ? super P8, ? super P9, ? super P10, R> implementation) {
+        public <P1, P2, P3, P4, P5, P6, P7, P8, P9, P10, R> @NotNull Extender<T> override(
+                @NotNull String memberName,
+                @NotNull Class<R> returnType,
+                @NotNull Class<P1> p1,
+                @NotNull Class<P2> p2,
+                @NotNull Class<P3> p3,
+                @NotNull Class<P4> p4,
+                @NotNull Class<P5> p5,
+                @NotNull Class<P6> p6,
+                @NotNull Class<P7> p7,
+                @NotNull Class<P8> p8,
+                @NotNull Class<P9> p9,
+                @NotNull Class<P10> p10,
+                @NotNull Override10<? super T, ? super P1, ? super P2, ? super P3, ? super P4, ? super P5, ? super P6, ? super P7, ? super P8, ? super P9, ? super P10, R> implementation
+        ) {
             return override(memberName, returnType, new Class<?>[]{p1, p2, p3, p4, p5, p6, p7, p8, p9, p10}, implementation, Override10.class);
         }
 
@@ -673,7 +1018,13 @@ public final class Utils {
             }
         }
 
-        private <F> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<?> returnType, @NotNull Class<?> @NotNull [] parameterTypes, @NotNull F implementation, @NotNull Class<?> implementationType) {
+        private <F> @NotNull Extender<T> override(
+                @NotNull String memberName,
+                @NotNull Class<?> returnType,
+                @NotNull Class<?> @NotNull [] parameterTypes,
+                @NotNull F implementation,
+                @NotNull Class<?> implementationType
+        ) {
             ensureNotBuilt();
             Objects.requireNonNull(memberName, "memberName");
             Objects.requireNonNull(returnType, "returnType");
@@ -757,7 +1108,13 @@ public final class Utils {
         }
     }
 
-    private record PlatformClassKey(@NotNull Class<?> base, @NotNull String loader, @Nullable String mod, boolean modLoaded, boolean client) {
+    private record PlatformClassKey(
+            @NotNull Class<?> base,
+            @NotNull String loader,
+            @Nullable String mod,
+            boolean modLoaded,
+            boolean client
+    ) {
 
     }
 

@@ -40,7 +40,11 @@ public abstract class ChunkGeneratorMixin {
     private @Nullable Supplier<IdentityHashMap<PlacedFeature, DecorationBase.Stage>> nexo$featureStages;
 
     @Inject(method = "<init>(Lnet/minecraft/world/level/biome/BiomeSource;Ljava/util/function/Function;)V", at = @At("TAIL"))
-    private void nexo$initStageLookup(BiomeSource biomeSource, Function<Holder<Biome>, BiomeGenerationSettings> generationSettingsGetter, CallbackInfo ci) {
+    private void nexo$initStageLookup(
+            BiomeSource biomeSource,
+            Function<Holder<Biome>, BiomeGenerationSettings> generationSettingsGetter,
+            CallbackInfo ci
+    ) {
         this.nexo$featureStages = Suppliers.memoize(() -> {
             IdentityHashMap<PlacedFeature, DecorationBase.Stage> map = new IdentityHashMap<>();
             List<FeatureSorter.StepFeatureData> steps = this.featuresPerStep.get();

@@ -23,13 +23,23 @@ public final class ClientNeoForgeMinecraftScreenUnit<D> extends NeoForgeMinecraf
     private final @Nullable MinecraftScreen.ScreenCrafter<D> crafter;
     private @Nullable Screen screen;
 
-    public ClientNeoForgeMinecraftScreenUnit(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> feature, @Nullable Role role, @Nullable MinecraftScreen.ScreenCrafter<D> crafter) {
+    public ClientNeoForgeMinecraftScreenUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull ScreenBase<D> feature,
+            @Nullable Role role,
+            @Nullable MinecraftScreen.ScreenCrafter<D> crafter
+    ) {
         super(nexo, feature, role, crafter);
         this.crafter = crafter;
         this.screen = null;
     }
 
-    public ClientNeoForgeMinecraftScreenUnit(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> feature, @Nullable Role role, @NotNull Screen screen) {
+    public ClientNeoForgeMinecraftScreenUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull ScreenBase<D> feature,
+            @Nullable Role role,
+            @NotNull Screen screen
+    ) {
         super(nexo, feature, role, screen);
         this.crafter = null;
         this.screen = screen;

@@ -330,7 +330,10 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     @Override
-    public @Nullable <T extends Feature<T, U>, U extends Unit<T>> T getFeature(@NotNull Feature.Type<T, U> type, @NotNull Location location) {
+    public @Nullable <T extends Feature<T, U>, U extends Unit<T>> T getFeature(
+            @NotNull Feature.Type<T, U> type,
+            @NotNull Location location
+    ) {
         return MinecraftFeature.of(type).lookup(location);
     }
 
@@ -340,7 +343,10 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     @Override
-    public @NotNull <T extends Feature<T, U>, U extends Unit<T>> Collection<@NotNull T> getFeatures(@NotNull Feature.Type<T, U> type, @NotNull Feature.Tag tag) {
+    public @NotNull <T extends Feature<T, U>, U extends Unit<T>> Collection<@NotNull T> getFeatures(
+            @NotNull Feature.Type<T, U> type,
+            @NotNull Feature.Tag tag
+    ) {
         return this.tagHandler.getFeatures(type, tag);
     }
 
@@ -369,7 +375,10 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     @Override
-    public @NotNull <T extends Feature<T, U>, U extends Unit<T>, F extends T> F registerFeature(@NotNull F feature, @NotNull Location location) {
+    public @NotNull <T extends Feature<T, U>, U extends Unit<T>, F extends T> F registerFeature(
+            @NotNull F feature,
+            @NotNull Location location
+    ) {
         for (Feature.Type<?, ?> type : Feature.Type.values()) {
             MinecraftFeature.Type<?, ?> t = MinecraftFeature.of(type);
             if (t.isInstance(feature)) {
@@ -514,12 +523,25 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     @Override
-    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch, boolean looping) {
+    public @Nullable SoundUnit playSound(
+            @NotNull SoundBase sound,
+            @Nullable Key<Key.SoundChannel> channel,
+            float volume,
+            float pitch,
+            boolean looping
+    ) {
         return this.audioHandler.playLocal(sound, channel, volume, pitch, looping);
     }
 
     @Override
-    public @Nullable SoundUnit playSound(@NotNull PacketReceiver receiver, @NotNull SoundBase sound, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch, boolean looping) {
+    public @Nullable SoundUnit playSound(
+            @NotNull PacketReceiver receiver,
+            @NotNull SoundBase sound,
+            @Nullable Key<Key.SoundChannel> channel,
+            float volume,
+            float pitch,
+            boolean looping
+    ) {
         return this.audioHandler.playReceiver(receiver, sound, channel, volume, pitch, looping);
     }
 
@@ -572,7 +594,12 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     @Override
-    public @Nullable EmitterUnit spawnEmitter(@NotNull PacketReceiver receiver, @NotNull EmitterBase emitter, @NotNull Vector3d pos, boolean force) {
+    public @Nullable EmitterUnit spawnEmitter(
+            @NotNull PacketReceiver receiver,
+            @NotNull EmitterBase emitter,
+            @NotNull Vector3d pos,
+            boolean force
+    ) {
         return this.particleHandler.spawnEmitterReceiver(receiver, emitter, pos, force);
     }
 
@@ -627,7 +654,12 @@ public abstract class NexoMinecraft implements Nexo {
 
     public abstract @NotNull String getLoaderVersion();
 
-    public abstract String getMapping(@NotNull Class<?> ownerType, @NotNull String memberName, @NotNull Class<?> returnType, Class<?>... parameterTypes);
+    public abstract String getMapping(
+            @NotNull Class<?> ownerType,
+            @NotNull String memberName,
+            @NotNull Class<?> returnType,
+            Class<?>... parameterTypes
+    );
 
     public abstract boolean isModLoaded(String modId);
 
@@ -645,7 +677,11 @@ public abstract class NexoMinecraft implements Nexo {
         return MinecraftResourceType.of(type).register(this, location);
     }
 
-    public @NotNull <T extends Resource<T>> T registerResource(@NotNull Resource.Type<T> type, @NotNull Location location, byte @NotNull [] data) {
+    public @NotNull <T extends Resource<T>> T registerResource(
+            @NotNull Resource.Type<T> type,
+            @NotNull Location location,
+            byte @NotNull [] data
+    ) {
         return MinecraftResourceType.of(type).register(this, location, data);
     }
 
@@ -665,15 +701,32 @@ public abstract class NexoMinecraft implements Nexo {
         return blockToUnit(level, pos, state, level.getBlockEntity(pos));
     }
 
-    public @NotNull BlockUnit blockToUnit(@Nullable Level level, @Nullable BlockPos pos, @NotNull BlockState state, @Nullable BlockEntity blockEntity) {
+    public @NotNull BlockUnit blockToUnit(
+            @Nullable Level level,
+            @Nullable BlockPos pos,
+            @NotNull BlockState state,
+            @Nullable BlockEntity blockEntity
+    ) {
         return blockToUnit(level, pos, state, blockEntity, null);
     }
 
-    public @NotNull BlockUnit blockToUnit(@Nullable Level level, @Nullable BlockPos pos, @NotNull BlockState state, @Nullable BlockEntity blockEntity, @Nullable Direction direction) {
+    public @NotNull BlockUnit blockToUnit(
+            @Nullable Level level,
+            @Nullable BlockPos pos,
+            @NotNull BlockState state,
+            @Nullable BlockEntity blockEntity,
+            @Nullable Direction direction
+    ) {
         return createBlockUnit(level != null ? levelToUnit(level) : null, pos, state, blockEntity, direction);
     }
 
-    public @NotNull BlockUnit createBlockUnit(@Nullable MinecraftWorldUnit world, @Nullable BlockPos pos, @NotNull BlockState state, @Nullable BlockEntity blockEntity, @Nullable Direction direction) {
+    public @NotNull BlockUnit createBlockUnit(
+            @Nullable MinecraftWorldUnit world,
+            @Nullable BlockPos pos,
+            @NotNull BlockState state,
+            @Nullable BlockEntity blockEntity,
+            @Nullable Direction direction
+    ) {
         BlockBase block = MinecraftFeature.BLOCK.convert(this, state.getBlock());
         if (world == null && pos == null && blockEntity == null && direction == null) {
             UnitCacheMixed cache = (UnitCacheMixed) state;
@@ -770,11 +823,22 @@ public abstract class NexoMinecraft implements Nexo {
         return unit;
     }
 
-    public <S> @NotNull MinecraftCommandUnit<S> commandToUnit(@NotNull CommandBase command, @Nullable CommandBase.Node node, @NotNull S source, @NotNull String input) {
+    public <S> @NotNull MinecraftCommandUnit<S> commandToUnit(
+            @NotNull CommandBase command,
+            @Nullable CommandBase.Node node,
+            @NotNull S source,
+            @NotNull String input
+    ) {
         return commandToUnit(command, node, source, input, Map.of());
     }
 
-    public <S> @NotNull MinecraftCommandUnit<S> commandToUnit(@NotNull CommandBase command, @Nullable CommandBase.Node node, @NotNull S source, @NotNull String input, @NotNull Map<@NotNull String, ?> arguments) {
+    public <S> @NotNull MinecraftCommandUnit<S> commandToUnit(
+            @NotNull CommandBase command,
+            @Nullable CommandBase.Node node,
+            @NotNull S source,
+            @NotNull String input,
+            @NotNull Map<@NotNull String, ?> arguments
+    ) {
         return Utils.loadPlatformClass(this, MinecraftCommandUnit.class, this, command, node, source, input, arguments);
     }
 
@@ -828,13 +892,21 @@ public abstract class NexoMinecraft implements Nexo {
         });
     }
 
-    private <D, R extends PacketReceiver> void dispatchPacket(@NotNull PacketBase<D, R> packet, byte @NotNull [] data, @NotNull PacketReceiver receiver) {
+    private <D, R extends PacketReceiver> void dispatchPacket(
+            @NotNull PacketBase<D, R> packet,
+            byte @NotNull [] data,
+            @NotNull PacketReceiver receiver
+    ) {
         D value = packet.decode(ByteBuffer.wrap(data));
         PacketUnit<D, R> unit = this.unit(packet, value);
         packet.dispatch(unit, receiver);
     }
 
-    private @NotNull MinecraftWorldUnit createWorldUnit(@NotNull Level level, @Nullable WorldGenLevel region, @Nullable BoundingBox bounds) {
+    private @NotNull MinecraftWorldUnit createWorldUnit(
+            @NotNull Level level,
+            @Nullable WorldGenLevel region,
+            @Nullable BoundingBox bounds
+    ) {
         ResourceKey<LevelStem> key = Registries.levelToLevelStem(level.dimension());
         Location location = NexoMinecraft.id(key.location());
         WorldBase world = MinecraftFeature.WORLD.lookup(location);

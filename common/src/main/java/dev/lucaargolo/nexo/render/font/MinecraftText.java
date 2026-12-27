@@ -47,7 +47,13 @@ public final class MinecraftText {
         return List.copyOf(result);
     }
 
-    private static void appendRunsWithTextArguments(@NotNull NexoMinecraft nexo, @NotNull List<Text.Run> output, @NotNull String source, @NotNull Text.Style style, @NotNull List<Text> arguments) {
+    private static void appendRunsWithTextArguments(
+            @NotNull NexoMinecraft nexo,
+            @NotNull List<Text.Run> output,
+            @NotNull String source,
+            @NotNull Text.Style style,
+            @NotNull List<Text> arguments
+    ) {
         int cursor = 0;
         int literalStart = 0;
         while (cursor < source.length()) {

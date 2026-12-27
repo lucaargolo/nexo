@@ -23,7 +23,14 @@ import java.util.List;
 
 public class NeoForgeMinecraftWorldUnit extends MinecraftWorldUnit {
 
-    public NeoForgeMinecraftWorldUnit(@NotNull NexoMinecraft nexo, @NotNull WorldBase feature, @Nullable Role role, @NotNull Level level, @Nullable WorldGenLevel region, @Nullable BoundingBox bounds) {
+    public NeoForgeMinecraftWorldUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull WorldBase feature,
+            @Nullable Role role,
+            @NotNull Level level,
+            @Nullable WorldGenLevel region,
+            @Nullable BoundingBox bounds
+    ) {
         super(nexo, feature, role, level, region, bounds);
     }
 

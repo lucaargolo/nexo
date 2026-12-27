@@ -54,11 +54,25 @@ public final class TestVaults {
         private final boolean allowInsert;
         private final boolean allowExtract;
 
-        public DataItemGridVault(@NotNull Nexo nexo, @NotNull DataProvider<?> provider, @NotNull DataBase<List<ItemUnit>> data, int width, int height) {
+        public DataItemGridVault(
+                @NotNull Nexo nexo,
+                @NotNull DataProvider<?> provider,
+                @NotNull DataBase<List<ItemUnit>> data,
+                int width,
+                int height
+        ) {
             this(nexo, provider, data, width, height, true, true);
         }
 
-        public DataItemGridVault(@NotNull Nexo nexo, @NotNull DataProvider<?> provider, @NotNull DataBase<List<ItemUnit>> data, int width, int height, boolean allowInsert, boolean allowExtract) {
+        public DataItemGridVault(
+                @NotNull Nexo nexo,
+                @NotNull DataProvider<?> provider,
+                @NotNull DataBase<List<ItemUnit>> data,
+                int width,
+                int height,
+                boolean allowInsert,
+                boolean allowExtract
+        ) {
             this.provider = provider;
             this.data = data;
             this.empty = emptyItem(nexo);
@@ -145,7 +159,14 @@ public final class TestVaults {
             this(nexo, width, height, true, true, 64);
         }
 
-        public MemoryItemGridVault(@NotNull Nexo nexo, int width, int height, boolean allowInsert, boolean allowExtract, int maxStack) {
+        public MemoryItemGridVault(
+                @NotNull Nexo nexo,
+                int width,
+                int height,
+                boolean allowInsert,
+                boolean allowExtract,
+                int maxStack
+        ) {
             this.empty = emptyItem(nexo);
             this.width = width;
             this.height = height;

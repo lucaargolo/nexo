@@ -40,7 +40,15 @@ public final class ParticleEngineCallback {
 
     public interface Create {
 
-        void onCreate(@NotNull ParticleBase particle, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed);
+        void onCreate(
+                @NotNull ParticleBase particle,
+                double x,
+                double y,
+                double z,
+                double xSpeed,
+                double ySpeed,
+                double zSpeed
+        );
 
     }
 

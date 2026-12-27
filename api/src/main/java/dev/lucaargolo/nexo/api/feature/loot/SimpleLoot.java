@@ -113,7 +113,11 @@ public class SimpleLoot extends LootBase {
             this.role = role;
         }
 
-        public <U extends Unit<?>> @NotNull Builder vault(@NotNull Class<U> type, @NotNull String key, @NotNull Function<@NotNull LootUnit, Vault.@NotNull Slotted<U>> factory) {
+        public <U extends Unit<?>> @NotNull Builder vault(
+                @NotNull Class<U> type,
+                @NotNull String key,
+                @NotNull Function<@NotNull LootUnit, Vault.@NotNull Slotted<U>> factory
+        ) {
             Objects.requireNonNull(type, "type");
             Objects.requireNonNull(key, "key");
             Objects.requireNonNull(factory, "factory");

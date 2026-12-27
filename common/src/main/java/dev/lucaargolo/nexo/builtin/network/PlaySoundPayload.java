@@ -60,15 +60,43 @@ public record PlaySoundPayload(
                 .build();
     }
 
-    public static @NotNull PlaySoundPayload global(@NotNull UUID id, @NotNull Location sound, @Nullable Location channel, float volume, float pitch, boolean looping, long seed) {
+    public static @NotNull PlaySoundPayload global(
+            @NotNull UUID id,
+            @NotNull Location sound,
+            @Nullable Location channel,
+            float volume,
+            float pitch,
+            boolean looping,
+            long seed
+    ) {
         return new PlaySoundPayload(id, sound, channel, volume, pitch, looping, false, 0.0, 0.0, 0.0, -1, seed);
     }
 
-    public static @NotNull PlaySoundPayload positional(@NotNull UUID id, @NotNull Location sound, @Nullable Location channel, float volume, float pitch, boolean looping, double x, double y, double z, long seed) {
+    public static @NotNull PlaySoundPayload positional(
+            @NotNull UUID id,
+            @NotNull Location sound,
+            @Nullable Location channel,
+            float volume,
+            float pitch,
+            boolean looping,
+            double x,
+            double y,
+            double z,
+            long seed
+    ) {
         return new PlaySoundPayload(id, sound, channel, volume, pitch, looping, true, x, y, z, -1, seed);
     }
 
-    public static @NotNull PlaySoundPayload entity(@NotNull UUID id, @NotNull Location sound, @Nullable Location channel, float volume, float pitch, boolean looping, int entityId, long seed) {
+    public static @NotNull PlaySoundPayload entity(
+            @NotNull UUID id,
+            @NotNull Location sound,
+            @Nullable Location channel,
+            float volume,
+            float pitch,
+            boolean looping,
+            int entityId,
+            long seed
+    ) {
         return new PlaySoundPayload(id, sound, channel, volume, pitch, looping, false, 0.0, 0.0, 0.0, entityId, seed);
     }
 

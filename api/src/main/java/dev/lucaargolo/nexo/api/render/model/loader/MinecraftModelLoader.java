@@ -139,7 +139,14 @@ public final class MinecraftModelLoader implements ModelLoader {
         return new Model(data, meshes, materials, transforms, shade, lights);
     }
 
-    public static float @NotNull [] boxVertices(float fromX, float fromY, float fromZ, float toX, float toY, float toZ) {
+    public static float @NotNull [] boxVertices(
+            float fromX,
+            float fromY,
+            float fromZ,
+            float toX,
+            float toY,
+            float toZ
+    ) {
         Vector3f from = new Vector3f(fromX, fromY, fromZ);
         Vector3f to = new Vector3f(toX, toY, toZ);
         FloatBuilder vertices = new FloatBuilder();

@@ -23,11 +23,21 @@ public class NeoForgeMinecraftScreenUnit<D> extends MinecraftScreenUnit<D> {
         super(nexo, feature, role);
     }
 
-    public NeoForgeMinecraftScreenUnit(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> feature, @Nullable Role role, @Nullable MinecraftScreen.ScreenCrafter<D> crafter) {
+    public NeoForgeMinecraftScreenUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull ScreenBase<D> feature,
+            @Nullable Role role,
+            @Nullable MinecraftScreen.ScreenCrafter<D> crafter
+    ) {
         super(nexo, feature, role);
     }
 
-    public NeoForgeMinecraftScreenUnit(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> feature, @Nullable Role role, @NotNull Object screen) {
+    public NeoForgeMinecraftScreenUnit(
+            @NotNull NexoMinecraft nexo,
+            @NotNull ScreenBase<D> feature,
+            @Nullable Role role,
+            @NotNull Object screen
+    ) {
         super(nexo, feature, role);
     }
 

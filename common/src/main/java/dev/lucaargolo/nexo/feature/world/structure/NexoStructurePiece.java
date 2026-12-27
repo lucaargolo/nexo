@@ -28,7 +28,14 @@ public final class NexoStructurePiece extends StructurePiece {
     private final Orientation rotation;
     private final long seed;
 
-    public NexoStructurePiece(@NotNull NexoMinecraft nexo, ResourceLocation id, BlockPos origin, Vector3i size, Orientation rotation, long seed) {
+    public NexoStructurePiece(
+            @NotNull NexoMinecraft nexo,
+            ResourceLocation id,
+            BlockPos origin,
+            Vector3i size,
+            Orientation rotation,
+            long seed
+    ) {
         super(nexo.getBuiltinHandler().structurePieceType(), 0, bounds(origin, size, rotation));
         this.nexo = nexo;
         this.id = id;
@@ -47,7 +54,15 @@ public final class NexoStructurePiece extends StructurePiece {
     }
 
     @Override
-    public void postProcess(WorldGenLevel level, StructureManager manager, ChunkGenerator generator, RandomSource random, BoundingBox chunkBounds, ChunkPos chunk, BlockPos pos) {
+    public void postProcess(
+            WorldGenLevel level,
+            StructureManager manager,
+            ChunkGenerator generator,
+            RandomSource random,
+            BoundingBox chunkBounds,
+            ChunkPos chunk,
+            BlockPos pos
+    ) {
         if (!boundingBox.intersects(chunkBounds)) {
             return;
         }

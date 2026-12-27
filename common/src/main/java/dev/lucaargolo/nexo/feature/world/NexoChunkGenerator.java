@@ -74,7 +74,15 @@ public final class NexoChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    public void applyCarvers(WorldGenRegion level, long seed, RandomState random, BiomeManager manager, StructureManager structures, ChunkAccess chunk, GenerationStep.Carving step) {
+    public void applyCarvers(
+            WorldGenRegion level,
+            long seed,
+            RandomState random,
+            BiomeManager manager,
+            StructureManager structures,
+            ChunkAccess chunk,
+            GenerationStep.Carving step
+    ) {
 
     }
 
@@ -89,7 +97,12 @@ public final class NexoChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState random, StructureManager structures, ChunkAccess chunk) {
+    public CompletableFuture<ChunkAccess> fillFromNoise(
+            Blender blender,
+            RandomState random,
+            StructureManager structures,
+            ChunkAccess chunk
+    ) {
         return CompletableFuture.supplyAsync(() -> fillChunk(chunk), Util.backgroundExecutor());
     }
 

@@ -27,13 +27,19 @@ public abstract class TagLoaderMixin<T> {
     private @Nullable Object nexo$pendingRemovals;
 
     @Inject(method = "build(Ljava/util/Map;)Ljava/util/Map;", at = @At("HEAD"))
-    private void nexo$beforeBuild(Map<ResourceLocation, List<TagLoader.EntryWithSource>> builders, CallbackInfoReturnable<Map<ResourceLocation, Collection<T>>> cir) {
+    private void nexo$beforeBuild(
+            Map<ResourceLocation, List<TagLoader.EntryWithSource>> builders,
+            CallbackInfoReturnable<Map<ResourceLocation, Collection<T>>> cir
+    ) {
         this.nexo$pendingRemovals = TagBuildCallback.BEFORE.invoker().beforeBuild(this.directory, builders);
     }
 
     @SuppressWarnings("unchecked")
     @Inject(method = "build(Ljava/util/Map;)Ljava/util/Map;", at = @At("RETURN"), cancellable = true)
-    private void nexo$afterBuild(Map<ResourceLocation, List<TagLoader.EntryWithSource>> builders, CallbackInfoReturnable<Map<ResourceLocation, Collection<T>>> cir) {
+    private void nexo$afterBuild(
+            Map<ResourceLocation, List<TagLoader.EntryWithSource>> builders,
+            CallbackInfoReturnable<Map<ResourceLocation, Collection<T>>> cir
+    ) {
         Object removals = this.nexo$pendingRemovals;
         this.nexo$pendingRemovals = null;
         Map<ResourceLocation, Collection<Object>> built = (Map<ResourceLocation, Collection<Object>>) (Map<?, ?>) cir.getReturnValue();
