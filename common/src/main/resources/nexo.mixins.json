@@ -6,8 +6,10 @@
   "refmap": "${mod_id}.refmap.json",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "light.LevelChunkMixin",
     "light.ServerLevelMixin",
     "recipe.RecipeManagerMixin",
+    "registry.RegistryLayerMixin",
     "unit.AbstractHorseAccessor",
     "unit.AttributeInstanceAccessor",
     "unit.AttributeInstanceMixin",
@@ -23,7 +25,6 @@
     "world.ChunkSerializerMixin",
     "world.LevelChunkMixin",
     "world.OreFeatureMixin",
-    "world.RegistryLayerMixin",
     "world.StructureStartMixin",
     "world.WorldGenRegionMixin"
   ],

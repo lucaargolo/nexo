@@ -1,7 +1,6 @@
 package dev.lucaargolo.nexo.mixin.world;
 
 import dev.lucaargolo.nexo.mixed.ChunkWorldGenMixed;
-import dev.lucaargolo.nexo.mixed.ExtendedLightMixed;
 import dev.lucaargolo.nexo.unit.world.ChunkWorldGenStore;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -34,13 +33,6 @@ public abstract class LevelChunkMixin {
             if (!previous.is(state.getBlock())) {
                 store.remove(pos);
             }
-        }
-    }
-
-    @Inject(method = "setBlockState", at = @At("RETURN"))
-    private void nexo$notifyExtendedLightChange(BlockPos pos, BlockState state, boolean isMoving, CallbackInfoReturnable<BlockState> cir) {
-        if (cir.getReturnValue() != null && ((LevelChunk) (Object) this).getLevel() instanceof ServerLevel serverLevel) {
-            ((ExtendedLightMixed) serverLevel).nexo$lightTracker().onBlockChanged(pos);
         }
     }
 
