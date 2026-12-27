@@ -1,7 +1,7 @@
 package dev.lucaargolo.nexo.api.feature.world.structure;
 
 import dev.lucaargolo.nexo.api.feature.Feature;
-import dev.lucaargolo.nexo.api.unit.Unit;
+import dev.lucaargolo.nexo.api.unit.world.structure.StructureUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Orientation;
@@ -12,10 +12,10 @@ import org.joml.Vector3i;
 import java.util.Set;
 import java.util.random.RandomGenerator;
 
-public abstract class StructureBase extends Feature<StructureBase, Unit<StructureBase>> {
+public abstract class StructureBase extends Feature<StructureBase, StructureUnit> {
 
     @Override
-    public final @NotNull Type<StructureBase, Unit<StructureBase>> type() {
+    public final @NotNull Type<StructureBase, StructureUnit> type() {
         return Type.STRUCTURE;
     }
 

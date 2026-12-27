@@ -11,6 +11,7 @@ import dev.lucaargolo.test.test.LootTest;
 import dev.lucaargolo.test.test.MinecraftModelTest;
 import dev.lucaargolo.test.test.ObjModelTest;
 import dev.lucaargolo.test.test.ParticleTest;
+import dev.lucaargolo.test.test.RaycastTest;
 import dev.lucaargolo.test.test.RecipeTest;
 import dev.lucaargolo.test.test.ScreenTest;
 import dev.lucaargolo.test.test.SoundTest;
@@ -39,6 +40,7 @@ public class NexoTestMod {
         AttributeModifierTest.register(nexo, category);
         WorldGenerationTest.register(nexo, category);
         ScreenTest.register(nexo, category);
+        RaycastTest.register(nexo, category);
     }
 
     public static @NotNull Location id(@NotNull String path) {

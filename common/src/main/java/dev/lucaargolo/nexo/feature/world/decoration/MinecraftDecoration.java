@@ -8,6 +8,8 @@ import dev.lucaargolo.nexo.api.role.world.decoration.OreRole;
 import dev.lucaargolo.nexo.api.role.world.decoration.PatchRole;
 import dev.lucaargolo.nexo.api.role.world.decoration.SpringRole;
 import dev.lucaargolo.nexo.api.role.world.decoration.TreeRole;
+import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -58,10 +60,13 @@ import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 import org.jetbrains.annotations.NotNull;
+import org.joml.Vector3i;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.random.RandomGenerator;
 
 public final class MinecraftDecoration {
 
@@ -84,6 +89,17 @@ public final class MinecraftDecoration {
             case TOP -> GenerationStep.Decoration.TOP_LAYER_MODIFICATION;
         });
         return decoration;
+    }
+
+    public static @NotNull DecorationBase wrapById(@NotNull NexoMinecraft nexo, @NotNull ResourceLocation resourceLocation, @NotNull DecorationBase.Stage stage) {
+        Location id = NexoMinecraft.id(resourceLocation);
+        DecorationBase existing = MinecraftFeature.DECORATION.lookup(id);
+        if (existing != null) {
+            return existing;
+        }
+        DecorationBase wrapped = new VanillaDecoration(stage);
+        MinecraftFeature.DECORATION.identify(nexo, wrapped, id, true);
+        return wrapped;
     }
 
     private static ConfiguredFeature<?, ?> configured(NexoMinecraft nexo, DecorationBase decoration) {
@@ -190,6 +206,19 @@ public final class MinecraftDecoration {
         }
         modifiers.add(BiomeFilter.biome());
         return List.copyOf(modifiers);
+    }
+
+    private static final class VanillaDecoration extends DecorationBase {
+
+        private VanillaDecoration(@NotNull Stage stage) {
+            super(null, stage, Placement.surface(1), Set.of(), Set.of(), Set.of());
+        }
+
+        @Override
+        public boolean generate(@NotNull WorldUnit world, @NotNull Vector3i origin, @NotNull RandomGenerator random) {
+            return false;
+        }
+
     }
 
 }

@@ -66,6 +66,38 @@ public interface MinecraftGraphics3D extends MinecraftGraphics2D, Graphics3D {
 
 
     @Override
+    default void drawBox(float minX, float minY, float minZ, float maxX, float maxY, float maxZ) {
+        begin(PrimitiveType.LINES, VertexLayout.POSITION);
+        vertex(minX, minY, minZ);
+        vertex(maxX, minY, minZ);
+        vertex(maxX, minY, minZ);
+        vertex(maxX, minY, maxZ);
+        vertex(maxX, minY, maxZ);
+        vertex(minX, minY, maxZ);
+        vertex(minX, minY, maxZ);
+        vertex(minX, minY, minZ);
+
+        vertex(minX, maxY, minZ);
+        vertex(maxX, maxY, minZ);
+        vertex(maxX, maxY, minZ);
+        vertex(maxX, maxY, maxZ);
+        vertex(maxX, maxY, maxZ);
+        vertex(minX, maxY, maxZ);
+        vertex(minX, maxY, maxZ);
+        vertex(minX, maxY, minZ);
+
+        vertex(minX, minY, minZ);
+        vertex(minX, maxY, minZ);
+        vertex(maxX, minY, minZ);
+        vertex(maxX, maxY, minZ);
+        vertex(maxX, minY, maxZ);
+        vertex(maxX, maxY, maxZ);
+        vertex(minX, minY, maxZ);
+        vertex(minX, maxY, maxZ);
+        end();
+    }
+
+    @Override
     default void drawCube(float x, float y, float z, float sizeX, float sizeY, float sizeZ) {
         Vector3f p000 = new Vector3f(x, y, z);
         Vector3f p001 = new Vector3f(x, y, z + sizeZ);

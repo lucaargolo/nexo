@@ -37,6 +37,8 @@ import dev.lucaargolo.nexo.api.role.world.decoration.TreeRole;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.unit.world.decoration.DecorationUnit;
+import dev.lucaargolo.nexo.api.unit.world.structure.StructureUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.math.Noise;
 import dev.lucaargolo.test.util.ModelTestHelper;
@@ -228,6 +230,26 @@ public final class WorldGenerationTest {
                 .world(FLAT)
                 .build(), id("test_deep_marker"));
 
+        BlockBase glass = block(nexo, "glass");
+        DecorationBase timelineLayer1 = nexo.registerFeature(SimpleDecoration.builder((world, pos, random) -> {
+            world.setBlock(new Vector3i((pos.x & ~15) + 4, -1, (pos.z & ~15) + 4), nexo.unit(glass));
+            return true;
+        })
+                .stage(DecorationBase.Stage.UNDERGROUND)
+                .placement(DecorationBase.Placement.uniform(1, -1, 0))
+                .biome(GROVE)
+                .world(FLAT)
+                .build(), id("test_timeline_layer1"));
+        DecorationBase timelineLayer2 = nexo.registerFeature(SimpleDecoration.builder((world, pos, random) -> {
+            world.setBlock(new Vector3i((pos.x & ~15) + 4, -1, (pos.z & ~15) + 4), nexo.unit(bricks));
+            return true;
+        })
+                .stage(DecorationBase.Stage.TOP)
+                .placement(DecorationBase.Placement.uniform(1, -1, 0))
+                .biome(GROVE)
+                .world(FLAT)
+                .build(), id("test_timeline_layer2"));
+
         nexo.registerFeature(SimpleTest.server().onServer(ctx -> {
             WorldUnit world = assertNotNull(ctx.world(HILLS), "Missing heightmap world");
             WorldUnit plain = assertNotNull(ctx.world(FLAT), "Missing flat world");
@@ -281,6 +303,87 @@ public final class WorldGenerationTest {
             TestVaults.MemoryItemGridVault drops = new TestVaults.MemoryItemGridVault(nexo, 1, 1);
             assertTrue(world.loot(requireNonNull(ore.loot()), new TestVaults.MapVaultProvider().put(ItemUnit.class, "drops", drops)).generate(), "Ruby ore generated no drops");
             assertEquals(ruby, drops.get(0).feature(), "Incorrect ruby ore drop");
+
+            // Nexo structure previous() & restore() in chunk (1, 0) of flat_generation_world (leaves chunk (0, 0) intact)
+            Vector3i restoreChestPos = new Vector3i(24, 0, 8);
+            BlockUnit restoreChest = assertNotNull(plain.getBlock(restoreChestPos), "Expected test_cross_chunk chest at (24, 0, 8)");
+            assertEquals(chest, restoreChest.feature(), "Expected chest at (24, 0, 8)");
+            StructureUnit nexoStruct = plain.structures(restoreChestPos).stream()
+                    .filter(s -> s.feature() == crossChunk)
+                    .findFirst()
+                    .orElse(null);
+            assertNotNull(nexoStruct, "Expected test_cross_chunk StructureUnit at (24, 0, 8)");
+            Map<Vector3i, BlockUnit> nexoStructPrev = nexoStruct.previous();
+            assertTrue(!nexoStructPrev.isEmpty(), "Nexo StructureUnit.previous() should record modified blocks");
+            assertTrue(nexoStructPrev.containsKey(restoreChestPos), "Nexo StructureUnit.previous() should include chest origin");
+            assertEquals(air, nexoStructPrev.get(restoreChestPos).feature(), "Origin (24, 0, 8) should have been air before test_cross_chunk");
+            assertTrue(nexoStruct.restore(), "Nexo StructureUnit.restore() should succeed");
+            assertTrue(plain.getBlock(restoreChestPos) == null, "Restoring test_cross_chunk should revert (24, 0, 8) to air");
+            assertTrue(nexoStruct.previous().isEmpty(), "Nexo StructureUnit.previous() should be empty after restore()");
+
+            // Nexo multi-layer decoration timeline (dirt -> glass -> stone_bricks) in chunk (1, 0)
+            Vector3i timelinePos = new Vector3i(20, -1, 4);
+            assertEquals(bricks, requireNonNull(plain.getBlock(timelinePos)).feature(), "Timeline top block should be stone_bricks");
+            DecorationUnit topLayer = assertNotNull(plain.getDecoration(timelinePos), "Expected top timeline decoration at (20, -1, 4)");
+            assertEquals(timelineLayer2, topLayer.feature(), "Top timeline decoration should be layer 2");
+            assertEquals(glass, assertNotNull(topLayer.previous(), "Layer 2 previous() should be present").feature(), "Layer 2 previous() should be glass");
+            assertTrue(topLayer.restore(), "Restoring layer 2 should succeed");
+            assertEquals(glass, requireNonNull(plain.getBlock(timelinePos)).feature(), "Restoring layer 2 should reveal layer 1 glass");
+
+            DecorationUnit bottomLayer = assertNotNull(plain.getDecoration(timelinePos), "Layer 1 should remain after restoring layer 2");
+            assertEquals(timelineLayer1, bottomLayer.feature(), "Remaining timeline decoration should be layer 1");
+            assertEquals(dirt, assertNotNull(bottomLayer.previous(), "Layer 1 previous() should be present").feature(), "Layer 1 previous() should be pure terrain dirt");
+            assertTrue(bottomLayer.restore(), "Restoring layer 1 should succeed");
+            assertEquals(dirt, requireNonNull(plain.getBlock(timelinePos)).feature(), "Restoring layer 1 should reveal pure terrain dirt");
+            assertTrue(plain.getDecoration(timelinePos) == null, "Timeline should be empty after restoring all layers");
+
+            // Vanilla decoration previous() & restore() (nether_quartz_ore in minecraft:the_nether)
+            WorldUnit nether = assertNotNull(ctx.world(Location.of("minecraft", "the_nether")), "Missing vanilla the_nether world");
+            BlockBase quartzOre = block(nexo, "nether_quartz_ore");
+            BlockBase netherrack = block(nexo, "netherrack");
+            Vector3i quartzPos = null;
+            for (int x = 16; x < 32 && quartzPos == null; x++) {
+                for (int z = 16; z < 32 && quartzPos == null; z++) {
+                    for (int y = 10; y < 115 && quartzPos == null; y++) {
+                        BlockUnit b = nether.getBlock(new Vector3i(x, y, z));
+                        if (b != null && b.feature() == quartzOre) {
+                            quartzPos = new Vector3i(x, y, z);
+                        }
+                    }
+                }
+            }
+            assertNotNull(quartzPos, "Expected vanilla nether_quartz_ore in chunk (1, 1) of the_nether");
+            DecorationUnit vanillaDec = assertNotNull(nether.getDecoration(quartzPos), "Expected DecorationUnit for vanilla nether_quartz_ore");
+            assertTrue(vanillaDec.feature().location().namespace().equals("minecraft"), "Expected minecraft decoration namespace");
+            assertEquals(netherrack, assertNotNull(vanillaDec.previous(), "Vanilla quartz ore should record previous block").feature(), "Vanilla quartz ore previous() should be netherrack");
+            assertTrue(vanillaDec.restore(), "Vanilla DecorationUnit.restore() should succeed");
+            assertEquals(netherrack, requireNonNull(nether.getBlock(quartzPos)).feature(), "Restoring vanilla quartz ore should revert to netherrack");
+            assertTrue(nether.getDecoration(quartzPos) == null, "Vanilla decoration should be cleared after restore()");
+
+            // Vanilla structure previous() & restore() in minecraft:the_nether
+            StructureUnit vanillaStruct = null;
+            for (int cx = 0; cx < 16 && vanillaStruct == null; cx++) {
+                for (int cz = 0; cz < 16 && vanillaStruct == null; cz++) {
+                    nether.getBlock(new Vector3i(cx * 16 + 8, 64, cz * 16 + 8));
+                    for (StructureUnit candidate : nether.structures(new Vector3i(cx * 16, 0, cz * 16), new Vector3i(cx * 16 + 15, 128, cz * 16 + 15))) {
+                        if (candidate.feature().location().namespace().equals("minecraft") && !candidate.previous().isEmpty()) {
+                            vanillaStruct = candidate;
+                            break;
+                        }
+                    }
+                }
+            }
+            assertNotNull(vanillaStruct, "Expected a vanilla structure with recorded previous blocks in the_nether");
+            Map<Vector3i, BlockUnit> vanillaStructPrev = vanillaStruct.previous();
+            Map.Entry<Vector3i, BlockUnit> sample = vanillaStructPrev.entrySet().iterator().next();
+            assertTrue(vanillaStruct.restore(), "Vanilla StructureUnit.restore() should succeed");
+            BlockUnit afterRestore = nether.getBlock(sample.getKey());
+            if (sample.getValue().feature() == air) {
+                assertTrue(afterRestore == null, "Restoring vanilla structure block should revert to air");
+            } else {
+                assertEquals(sample.getValue().feature(), requireNonNull(afterRestore).feature(), "Restoring vanilla structure block should revert to its previous block");
+            }
+            assertTrue(vanillaStruct.previous().isEmpty(), "Vanilla StructureUnit.previous() should be empty after restore()");
         }).build(), id("world_generation"));
     }
 

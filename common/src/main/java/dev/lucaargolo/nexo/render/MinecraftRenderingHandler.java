@@ -7,6 +7,7 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.event.Event;
 import dev.lucaargolo.nexo.api.event.FeatureRegisteredEvent;
+import dev.lucaargolo.nexo.api.event.WorldRenderEvent;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
@@ -18,11 +19,13 @@ import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Renderer;
 import dev.lucaargolo.nexo.api.render.StaticRenderer;
 import dev.lucaargolo.nexo.api.render.model.ModelRenderer;
+import dev.lucaargolo.nexo.api.render.util.DepthMode;
 import dev.lucaargolo.nexo.api.resource.model.ModelResource;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
+import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
@@ -31,6 +34,8 @@ import dev.lucaargolo.nexo.render.atlas.MinecraftAtlasHandler;
 import dev.lucaargolo.nexo.render.font.MinecraftFont;
 import dev.lucaargolo.nexo.render.model.NexoUnbakedModel;
 import dev.lucaargolo.nexo.render.shader.MinecraftShaderHandler;
+import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.LightTexture;
@@ -50,7 +55,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+import org.joml.Vector3d;
 
 import java.util.Collection;
 import java.util.function.BiConsumer;
@@ -181,6 +188,30 @@ public abstract class MinecraftRenderingHandler {
             throw t;
         } finally {
             g.finish();
+        }
+    }
+
+    public void renderWorld(@NotNull Camera camera, float tickDelta) {
+        if (!this.nexo.hasListeners(WorldRenderEvent.class)) {
+            return;
+        }
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft == null || minecraft.level == null) {
+            return;
+        }
+        WorldUnit world = this.nexo.levelToUnit(minecraft.level);
+        Vec3 cam = camera.getPosition();
+        Vector3d cameraPos = new Vector3d(cam.x, cam.y, cam.z);
+        PoseStack poses = new PoseStack();
+        MultiBufferSource.BufferSource buffers = minecraft.renderBuffers().bufferSource();
+        boolean drawn;
+        try (DynamicMinecraftGraphics3D graphics = new DynamicMinecraftGraphics3D(this.nexo, poses, buffers, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)) {
+            graphics.depthMode(DepthMode.ENABLED);
+            this.nexo.emit(new WorldRenderEvent(world, graphics, cameraPos, tickDelta));
+            drawn = graphics.hasDrawn();
+        }
+        if (drawn) {
+            buffers.endBatch();
         }
     }
 

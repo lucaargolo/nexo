@@ -22,6 +22,7 @@ import dev.lucaargolo.nexo.api.feature.packet.PacketBase;
 import dev.lucaargolo.nexo.api.feature.packet.SimplePacket;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.builtin.network.ChunkWorldGenSyncPayload;
 import dev.lucaargolo.nexo.builtin.network.PlaySoundPayload;
 import dev.lucaargolo.nexo.builtin.network.SpawnEmitterPayload;
 import dev.lucaargolo.nexo.builtin.network.SpawnParticlePayload;
@@ -57,6 +58,7 @@ public final class NexoBuiltinHandler {
     private @Nullable PacketBase<SpawnParticlePayload, EntityUnit> spawnParticle;
     private @Nullable PacketBase<SpawnEmitterPayload, EntityUnit> spawnEmitter;
     private @Nullable PacketBase<UUID, EntityUnit> stopEmitter;
+    private @Nullable PacketBase<ChunkWorldGenSyncPayload, EntityUnit> chunkWorldGenSync;
     private @Nullable Holder<RecipeType<?>> recipeType;
     private @Nullable Holder<RecipeSerializer<?>> recipeSerializer;
     private @Nullable MapCodec<NexoBiomeSource> biomeSourceCodec;
@@ -91,6 +93,10 @@ public final class NexoBuiltinHandler {
 
     public @Nullable PacketBase<UUID, EntityUnit> stopEmitter() {
         return this.stopEmitter;
+    }
+
+    public @Nullable PacketBase<ChunkWorldGenSyncPayload, EntityUnit> chunkWorldGenSync() {
+        return this.chunkWorldGenSync;
     }
 
     public @NotNull RecipeType<?> recipeType() {
@@ -209,6 +215,14 @@ public final class NexoBuiltinHandler {
                         .handler((unit, receiver) -> this.nexo.getParticleHandler().handleClientStopEmitter(unit.value()))
                         .build(),
                 Location.of(NexoMinecraft.MOD_ID, "particle_stop_emitter")
+        );
+
+        DataBase<ChunkWorldGenSyncPayload> chunkWorldGenSyncData = this.nexo.registerFeature(ChunkWorldGenSyncPayload.data(), Location.of(NexoMinecraft.MOD_ID, "chunk_worldgen_sync_data"));
+        this.chunkWorldGenSync = this.nexo.registerFeature(
+                SimplePacket.builder(chunkWorldGenSyncData, EntityUnit.class)
+                        .handler(ChunkWorldGenSyncPayload::handle)
+                        .build(),
+                Location.of(NexoMinecraft.MOD_ID, "chunk_worldgen_sync")
         );
 
         MinecraftRegistryHandler handler = this.nexo.getRegistryHandler();

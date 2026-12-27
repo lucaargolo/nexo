@@ -8,6 +8,7 @@ import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.audio.ClientMinecraftAudioHandler;
+import dev.lucaargolo.nexo.builtin.network.ChunkWorldGenSyncPayload;
 import dev.lucaargolo.nexo.event.FontEvent;
 import dev.lucaargolo.nexo.event.LanguageLookupEvent;
 import dev.lucaargolo.nexo.event.LanguageReloadEvent;
@@ -43,6 +44,7 @@ import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.level.ChunkWatchEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -75,6 +77,7 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
                 this.serverToUniverse(player.getServer()).sync(player);
             }
         });
+        NeoForge.EVENT_BUS.addListener(ChunkWatchEvent.Sent.class, event -> ChunkWorldGenSyncPayload.send(this, event.getPlayer(), event.getChunk()));
         if (this.getSide().isClient()) {
             this.initClient();
         }

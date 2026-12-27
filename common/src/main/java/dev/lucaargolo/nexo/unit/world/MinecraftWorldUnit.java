@@ -15,6 +15,7 @@ import dev.lucaargolo.nexo.api.feature.world.biome.BiomeBase;
 import dev.lucaargolo.nexo.api.feature.world.decoration.DecorationBase;
 import dev.lucaargolo.nexo.api.feature.world.structure.StructureBase;
 import dev.lucaargolo.nexo.api.role.Role;
+import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
@@ -24,22 +25,34 @@ import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.unit.world.decoration.DecorationUnit;
+import dev.lucaargolo.nexo.api.unit.world.structure.StructureUnit;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Raycast;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
 import dev.lucaargolo.nexo.feature.recipe.MinecraftRecipe;
+import dev.lucaargolo.nexo.feature.world.decoration.MinecraftDecoration;
+import dev.lucaargolo.nexo.feature.world.structure.MinecraftStructure;
+import dev.lucaargolo.nexo.mixed.ChunkWorldGenMixed;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import dev.lucaargolo.nexo.unit.block.MinecraftBlockUnit;
 import dev.lucaargolo.nexo.unit.fluid.MinecraftFluidUnit;
 import dev.lucaargolo.nexo.unit.loot.MinecraftLootUnit;
 import dev.lucaargolo.nexo.unit.recipe.MinecraftRecipeUnit;
+import dev.lucaargolo.nexo.unit.world.decoration.MinecraftDecorationUnit;
+import dev.lucaargolo.nexo.unit.world.structure.MinecraftStructureUnit;
+import dev.lucaargolo.nexo.util.MinecraftRaycast;
+import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
@@ -47,15 +60,19 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -66,12 +83,16 @@ import org.joml.Vector3i;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 import java.util.random.RandomGenerator;
 
 public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftUnit<Level> {
@@ -170,6 +191,156 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     }
 
     @Override
+    public @NotNull Collection<@NotNull StructureUnit> structures(@NotNull Vector3i min, @NotNull Vector3i max) {
+        Level live = liveLevel();
+        if (live instanceof ServerLevel server && !server.getServer().isSameThread()) {
+            return server.getServer().submit(() -> structures(min, max)).join();
+        }
+        if (live == null) {
+            return List.of();
+        }
+        int minX = Math.min(min.x, max.x);
+        int minY = Math.min(min.y, max.y);
+        int minZ = Math.min(min.z, max.z);
+        int maxX = Math.max(min.x, max.x);
+        int maxY = Math.max(min.y, max.y);
+        int maxZ = Math.max(min.z, max.z);
+        int minChunkX = SectionPos.blockToSectionCoord(minX);
+        int minChunkZ = SectionPos.blockToSectionCoord(minZ);
+        int maxChunkX = SectionPos.blockToSectionCoord(maxX);
+        int maxChunkZ = SectionPos.blockToSectionCoord(maxZ);
+
+        Set<ChunkWorldGenStore.StructureEntry> entries = new LinkedHashSet<>();
+        if (live instanceof ServerLevel server) {
+            StructureManager structureManager = server.structureManager();
+            Registry<Structure> registry = server.registryAccess().registryOrThrow(Registries.STRUCTURE);
+            Set<StructureStart> starts = new LinkedHashSet<>();
+            for (int cx = minChunkX; cx <= maxChunkX; cx++) {
+                for (int cz = minChunkZ; cz <= maxChunkZ; cz++) {
+                    if (!server.hasChunk(cx, cz)) {
+                        continue;
+                    }
+                    ChunkAccess chunk = server.getChunk(cx, cz);
+                    for (Map.Entry<Structure, LongSet> ref : chunk.getAllReferences().entrySet()) {
+                        structureManager.fillStartsForStructure(ref.getKey(), ref.getValue(), starts::add);
+                    }
+                }
+            }
+            for (StructureStart start : starts) {
+                if (!start.isValid()) {
+                    continue;
+                }
+                Holder<Structure> holder = registry.wrapAsHolder(start.getStructure());
+                if (holder.unwrapKey().isEmpty()) {
+                    continue;
+                }
+                ChunkWorldGenStore.StructureEntry entry = ChunkWorldGenStore.StructureEntry.fromStart(holder.unwrapKey().get().location(), start);
+                if (entry != null) {
+                    entries.add(entry);
+                }
+            }
+        } else {
+            for (int cx = minChunkX; cx <= maxChunkX; cx++) {
+                for (int cz = minChunkZ; cz <= maxChunkZ; cz++) {
+                    if (!live.hasChunk(cx, cz)) {
+                        continue;
+                    }
+                    LevelChunk chunk = live.getChunk(cx, cz);
+                    ChunkWorldGenStore store = ((ChunkWorldGenMixed) chunk).nexo$getWorldGen();
+                    if (store != null) {
+                        entries.addAll(store.structures());
+                    }
+                }
+            }
+        }
+
+        if (entries.isEmpty()) {
+            return List.of();
+        }
+        List<StructureUnit> result = new ArrayList<>();
+        for (ChunkWorldGenStore.StructureEntry entry : entries) {
+            Vector3i eMin = entry.min();
+            Vector3i eMax = entry.max();
+            if (eMax.x < minX || eMin.x > maxX || eMax.y < minY || eMin.y > maxY || eMax.z < minZ || eMin.z > maxZ) {
+                continue;
+            }
+            StructureBase feature = MinecraftStructure.wrapById(this.nexo, entry.id());
+            result.add(new MinecraftStructureUnit(this.nexo, feature, feature.role(), this, eMin, eMax, entry.pieces()));
+        }
+        return List.copyOf(result);
+    }
+
+    @Override
+    public @Nullable DecorationUnit getDecoration(@NotNull Vector3i pos) {
+        Level live = liveLevel();
+        if (live instanceof ServerLevel server && !server.getServer().isSameThread()) {
+            return server.getServer().submit(() -> getDecoration(pos)).join();
+        }
+        if (live == null) {
+            return null;
+        }
+        int cx = SectionPos.blockToSectionCoord(pos.x);
+        int cz = SectionPos.blockToSectionCoord(pos.z);
+        if (!(live instanceof ServerLevel) && !live.hasChunk(cx, cz)) {
+            return null;
+        }
+        LevelChunk chunk = live.getChunk(cx, cz);
+        ChunkWorldGenStore store = ((ChunkWorldGenMixed) chunk).nexo$getWorldGen();
+        if (store == null) {
+            return null;
+        }
+        int palIdx = store.paletteIndex(new BlockPos(pos.x, pos.y, pos.z));
+        if (palIdx < 0) {
+            return null;
+        }
+        DecorationBase feature = MinecraftDecoration.wrapById(this.nexo, store.featureId(palIdx), store.stage(palIdx));
+        return new MinecraftDecorationUnit(this.nexo, feature, feature.role(), this, new Vector3i(pos));
+    }
+
+    @Override
+    public @NotNull Collection<@NotNull DecorationUnit> decorations(@NotNull Vector3i min, @NotNull Vector3i max) {
+        Level live = liveLevel();
+        if (live instanceof ServerLevel server && !server.getServer().isSameThread()) {
+            return server.getServer().submit(() -> decorations(min, max)).join();
+        }
+        if (live == null) {
+            return List.of();
+        }
+        int minX = Math.min(min.x, max.x);
+        int minY = Math.min(min.y, max.y);
+        int minZ = Math.min(min.z, max.z);
+        int maxX = Math.max(min.x, max.x);
+        int maxY = Math.max(min.y, max.y);
+        int maxZ = Math.max(min.z, max.z);
+        int minChunkX = SectionPos.blockToSectionCoord(minX);
+        int minChunkZ = SectionPos.blockToSectionCoord(minZ);
+        int maxChunkX = SectionPos.blockToSectionCoord(maxX);
+        int maxChunkZ = SectionPos.blockToSectionCoord(maxZ);
+
+        List<DecorationUnit> result = new ArrayList<>();
+        Map<ResourceLocation, DecorationBase> featureCache = new HashMap<>();
+        for (int cx = minChunkX; cx <= maxChunkX; cx++) {
+            for (int cz = minChunkZ; cz <= maxChunkZ; cz++) {
+                if (!live.hasChunk(cx, cz)) {
+                    continue;
+                }
+                LevelChunk chunk = live.getChunk(cx, cz);
+                ChunkWorldGenStore store = ((ChunkWorldGenMixed) chunk).nexo$getWorldGen();
+                if (store == null || !store.hasBlocks()) {
+                    continue;
+                }
+                store.forEachBlockInYRange((x, y, z, featureId, stage) -> {
+                    if (x >= minX && x <= maxX && z >= minZ && z <= maxZ) {
+                        DecorationBase feature = featureCache.computeIfAbsent(featureId, id -> MinecraftDecoration.wrapById(this.nexo, id, stage));
+                        result.add(new MinecraftDecorationUnit(this.nexo, feature, feature.role(), this, new Vector3i(x, y, z)));
+                    }
+                }, cx, cz, minY, maxY);
+            }
+        }
+        return List.copyOf(result);
+    }
+
+    @Override
     public boolean place(@NotNull DecorationBase decoration, @NotNull Vector3i origin, @NotNull RandomGenerator random) {
         if (liveLevel() instanceof ServerLevel server) {
             if (!server.getServer().isSameThread()) {
@@ -249,6 +420,16 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
             throw new IllegalArgumentException("MinecraftWorldUnit only accepts MinecraftFluidUnit instances");
         }
         return setFluid(new BlockPos(pos.x, pos.y, pos.z), minecraftFluid.getState());
+    }
+
+    @Override
+    public @Nullable Raycast.Hit raycast(
+            @NotNull Vector3d start,
+            @NotNull Vector3d end,
+            @NotNull Predicate<@NotNull Unit<?>> filter,
+            @NotNull Feature.Type<?, ?> @NotNull ... types
+    ) {
+        return MinecraftRaycast.raycast(this.nexo, this, start, end, filter, types);
     }
 
     @Override

@@ -111,9 +111,11 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
             if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) {
                 shaderHandler.beginFrame();
             } else if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_PARTICLES) {
+                float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(false);
                 if (this.nexo.getParticleHandler() instanceof ClientMinecraftParticleHandler particleHandler) {
-                    particleHandler.render(event.getCamera(), event.getPartialTick().getGameTimeDeltaPartialTick(false));
+                    particleHandler.render(event.getCamera(), partialTick);
                 }
+                this.renderWorld(event.getCamera(), partialTick);
             } else if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
                 shaderHandler.endFrame();
             }

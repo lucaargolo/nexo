@@ -27,7 +27,10 @@ import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
+import dev.lucaargolo.nexo.api.unit.world.decoration.DecorationUnit;
+import dev.lucaargolo.nexo.api.unit.world.structure.StructureUnit;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Raycast;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -38,11 +41,11 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 import java.util.random.RandomGenerator;
 
 @ApiStatus.NonExtendable
 public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider, DataProvider<WorldUnit>, PacketReceiver {
-
 
     @ApiStatus.Internal
     protected WorldUnit(@NotNull Nexo nexo, @NotNull WorldBase feature, @Nullable Role role) {
@@ -58,6 +61,16 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
     public abstract @Nullable Vector3i findBiome(@NotNull BiomeBase biome, @NotNull Vector3i origin, int radius);
 
     public abstract @Nullable Vector3i findStructure(@NotNull StructureBase structure, @NotNull Vector3i origin, int radius);
+
+    public abstract @NotNull Collection<@NotNull StructureUnit> structures(@NotNull Vector3i min, @NotNull Vector3i max);
+
+    public @NotNull Collection<@NotNull StructureUnit> structures(@NotNull Vector3i pos) {
+        return structures(pos, pos);
+    }
+
+    public abstract @Nullable DecorationUnit getDecoration(@NotNull Vector3i pos);
+
+    public abstract @NotNull Collection<@NotNull DecorationUnit> decorations(@NotNull Vector3i min, @NotNull Vector3i max);
 
     public abstract boolean place(@NotNull DecorationBase decoration, @NotNull Vector3i origin, @NotNull RandomGenerator random);
 
@@ -76,6 +89,21 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
     public abstract @Nullable FluidUnit getFluid(@NotNull Vector3i pos);
 
     public abstract boolean setFluid(@NotNull Vector3i pos, @NotNull FluidUnit fluid);
+
+    public abstract @Nullable Raycast.Hit raycast(
+            @NotNull Vector3d start,
+            @NotNull Vector3d end,
+            @NotNull Predicate<@NotNull Unit<?>> filter,
+            @NotNull Feature.Type<?, ?> @NotNull ... types
+    );
+
+    public @Nullable Raycast.Hit raycast(
+            @NotNull Vector3d start,
+            @NotNull Vector3d end,
+            @NotNull Feature.Type<?, ?> @NotNull ... types
+    ) {
+        return raycast(start, end, unit -> true, types);
+    }
 
     public abstract @NotNull Collection<@NotNull RecipeBase> recipes();
 

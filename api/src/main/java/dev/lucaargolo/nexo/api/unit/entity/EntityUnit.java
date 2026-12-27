@@ -4,6 +4,7 @@ import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.Universe;
 import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.DataProvider;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.SideProvider;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
@@ -16,10 +17,17 @@ import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Raycast;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Predicate;
 
 @ApiStatus.NonExtendable
 public abstract class EntityUnit extends Unit<EntityBase> implements SideProvider, DataProvider<EntityUnit>, VaultProvider, PacketReceiver {
@@ -37,6 +45,68 @@ public abstract class EntityUnit extends Unit<EntityBase> implements SideProvide
     }
 
     public abstract @NotNull Vector3d position();
+
+    public abstract @NotNull Vector3d eye();
+
+    public abstract @NotNull Vector3d look();
+
+    public abstract double range(@NotNull Feature.Type<?, ?> type);
+
+    public @Nullable Raycast.Hit raycast(
+            double distance,
+            @NotNull Predicate<@NotNull Unit<?>> filter,
+            @NotNull Feature.Type<?, ?> @NotNull ... types
+    ) {
+        WorldUnit world = this.world();
+        if (world == null || distance <= 0.0) {
+            return null;
+        }
+        Vector3d start = new Vector3d(this.position()).add(this.eye());
+        Vector3d end = new Vector3d(start).add(new Vector3d(this.look()).mul(distance));
+        Predicate<Unit<?>> effectiveFilter = unit -> !this.equals(unit) && filter.test(unit);
+        return world.raycast(start, end, effectiveFilter, types);
+    }
+
+    public @Nullable Raycast.Hit raycast(double distance, @NotNull Feature.Type<?, ?> @NotNull ... types) {
+        return raycast(distance, unit -> true, types);
+    }
+
+    public @Nullable Raycast.Hit raycast(
+            @NotNull Predicate<@NotNull Unit<?>> filter,
+            @NotNull Feature.Type<?, ?> @NotNull ... types
+    ) {
+        WorldUnit world = this.world();
+        if (world == null) {
+            return null;
+        }
+        Feature.Type<?, ?>[] effectiveTypes = types.length == 0 ? new Feature.Type<?, ?>[]{Feature.Type.BLOCK} : types;
+        Map<Double, List<Feature.Type<?, ?>>> grouped = new LinkedHashMap<>();
+        for (Feature.Type<?, ?> type : effectiveTypes) {
+            double r = this.range(type);
+            if (r > 0.0) {
+                grouped.computeIfAbsent(r, ignored -> new ArrayList<>()).add(type);
+            }
+        }
+        Vector3d start = new Vector3d(this.position()).add(this.eye());
+        Raycast.Hit closest = null;
+        double closestDistSq = Double.POSITIVE_INFINITY;
+        for (Map.Entry<Double, List<Feature.Type<?, ?>>> entry : grouped.entrySet()) {
+            Feature.Type<?, ?>[] groupTypes = entry.getValue().toArray(new Feature.Type<?, ?>[0]);
+            Raycast.Hit hit = raycast(entry.getKey(), filter, groupTypes);
+            if (hit != null) {
+                double distSq = start.distanceSquared(hit.location());
+                if (distSq < closestDistSq) {
+                    closest = hit;
+                    closestDistSq = distSq;
+                }
+            }
+        }
+        return closest;
+    }
+
+    public @Nullable Raycast.Hit raycast(@NotNull Feature.Type<?, ?> @NotNull ... types) {
+        return raycast(unit -> true, types);
+    }
 
     public abstract boolean crouching();
 

@@ -31,6 +31,8 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 
 @SideExclusive(Side.CLIENT)
@@ -41,6 +43,7 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
     protected final @NotNull PoseStack poses;
 
     private final ArrayDeque<State> states = new ArrayDeque<>();
+    private final Map<RenderTypeKey, RenderType> renderTypeCache = new HashMap<>();
     private State state = new State();
     private @Nullable PrimitiveType primitive;
     private @Nullable VertexLayout format;
@@ -56,6 +59,18 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
     private int vertexCount;
     private int matrixDepth;
     private boolean finished;
+    private boolean drawn;
+    private @Nullable Mode lastMode;
+    private boolean lastTextured;
+    private @Nullable Location lastTexture;
+    private @Nullable BlendMode lastBlend;
+    private @Nullable TextureFilter lastMinFilter;
+    private @Nullable TextureFilter lastMagFilter;
+    private @Nullable DepthMode lastDepth;
+    private @Nullable CullMode lastCull;
+    private @Nullable VertexLayout lastLayout;
+    private float lastLineWidth;
+    private @Nullable RenderType lastRenderType;
 
     public DynamicMinecraftGraphics2D(
             @NotNull NexoMinecraft nexo,
@@ -222,6 +237,7 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         }
         primitive = type;
         this.format = format;
+        this.drawn = true;
         activeRenderType = renderType(type);
         if (shader() != null && nexo.getRenderingHandler().shaderHandler().deferred()) {
             deferredAllocation = new ByteBufferBuilder(262144);
@@ -372,6 +388,10 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
     @Override
     public @NotNull CullMode defaultCullMode() {
         return CullMode.DISABLED;
+    }
+
+    public boolean hasDrawn() {
+        return this.drawn;
     }
 
     public void finish() {
@@ -566,15 +586,61 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         Location texture = texture();
         Location stitchedLocation = texture == null ? null : stitchedAtlas(texture);
         Location textureLocation = stitchedLocation != null ? stitchedLocation : texture;
-        return NexoRenderType.create(
-                mode(type),
-                texture != null && layout.hasTextureCoordinates(),
+        boolean textured = texture != null && layout.hasTextureCoordinates();
+        Mode mcMode = mode(type);
+        CullMode cull = cullMode();
+        float width = lineWidth();
+        if (shader() != null) {
+            return NexoRenderType.create(
+                    mcMode,
+                    textured,
+                    textureLocation,
+                    state.material,
+                    state.depth,
+                    cull,
+                    layout,
+                    width
+            );
+        }
+        BlendMode blend = state.material == null ? BlendMode.DISABLED : state.material.blendMode();
+        TextureFilter minFilter = state.material == null ? TextureFilter.NEAREST : state.material.minFilter();
+        TextureFilter magFilter = state.material == null ? TextureFilter.NEAREST : state.material.magFilter();
+        if (this.lastRenderType != null
+                && this.lastMode == mcMode
+                && this.lastTextured == textured
+                && Objects.equals(this.lastTexture, textureLocation)
+                && this.lastBlend == blend
+                && this.lastMinFilter == minFilter
+                && this.lastMagFilter == magFilter
+                && this.lastDepth == state.depth
+                && this.lastCull == cull
+                && this.lastLayout == layout
+                && this.lastLineWidth == width) {
+            return this.lastRenderType;
+        }
+        RenderTypeKey key = new RenderTypeKey(mcMode, textured, textureLocation, blend, minFilter, magFilter, state.depth, cull, layout, width);
+        RenderType resolved = renderTypeCache.computeIfAbsent(key, ignored -> NexoRenderType.create(
+                mcMode,
+                textured,
                 textureLocation,
                 state.material,
                 state.depth,
-                cullMode(),
-                layout
-        );
+                cull,
+                layout,
+                width
+        ));
+        this.lastMode = mcMode;
+        this.lastTextured = textured;
+        this.lastTexture = textureLocation;
+        this.lastBlend = blend;
+        this.lastMinFilter = minFilter;
+        this.lastMagFilter = magFilter;
+        this.lastDepth = state.depth;
+        this.lastCull = cull;
+        this.lastLayout = layout;
+        this.lastLineWidth = width;
+        this.lastRenderType = resolved;
+        return resolved;
     }
 
     public static int packColor(float @NotNull [] color) {
@@ -636,8 +702,8 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
             case TRIANGLES -> Mode.TRIANGLES;
             case TRIANGLE_STRIP -> Mode.TRIANGLE_STRIP;
             case TRIANGLE_FAN -> Mode.TRIANGLE_FAN;
-            case LINES -> Mode.LINES;
-            case LINE_STRIP, LINE_LOOP -> Mode.LINE_STRIP;
+            case LINES -> Mode.DEBUG_LINES;
+            case LINE_STRIP, LINE_LOOP -> Mode.DEBUG_LINE_STRIP;
             case QUADS -> Mode.QUADS;
             case POINTS -> throw MinecraftGraphics2D.unsupported("point primitives");
         };
@@ -645,6 +711,21 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
 
     private static int channel(float value) {
         return Math.round(Math.clamp(value, 0.0F, 1.0F) * 255.0F);
+    }
+
+    private record RenderTypeKey(
+            @NotNull Mode mode,
+            boolean textured,
+            @Nullable Location texture,
+            @NotNull BlendMode blendMode,
+            @NotNull TextureFilter minFilter,
+            @NotNull TextureFilter magFilter,
+            @NotNull DepthMode depthMode,
+            @NotNull CullMode cullMode,
+            @NotNull VertexLayout layout,
+            float lineWidth
+    ) {
+
     }
 
 }

@@ -2,6 +2,7 @@ package dev.lucaargolo.nexo.unit.entity;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.audio.SoundChannel;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.data.DataModifier;
@@ -38,6 +39,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
@@ -125,6 +127,28 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
     @Override
     public @NotNull Vector3d position() {
         return new Vector3d(this.entity.getX(), this.entity.getY(), this.entity.getZ());
+    }
+
+    @Override
+    public @NotNull Vector3d eye() {
+        return new Vector3d(0.0, this.entity.getEyeHeight(), 0.0);
+    }
+
+    @Override
+    public @NotNull Vector3d look() {
+        Vec3 look = this.entity.getLookAngle();
+        return new Vector3d(look.x, look.y, look.z);
+    }
+
+    @Override
+    public double range(@NotNull Feature.Type<?, ?> type) {
+        if (this.entity instanceof Player player) {
+            if (type == Feature.Type.ENTITY) {
+                return player.entityInteractionRange();
+            }
+            return player.blockInteractionRange();
+        }
+        return type == Feature.Type.ENTITY ? 3.0 : 4.5;
     }
 
     @Override

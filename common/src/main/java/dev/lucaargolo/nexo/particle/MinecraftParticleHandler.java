@@ -9,10 +9,13 @@ import dev.lucaargolo.nexo.api.feature.packet.PacketBase;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.feature.particle.EmitterBase;
 import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
+import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
+import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Raycast;
 import dev.lucaargolo.nexo.feature.particle.MinecraftParticle;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
 import dev.lucaargolo.nexo.unit.particle.MinecraftEmitterUnit;
@@ -40,6 +43,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 
 public class MinecraftParticleHandler {
 
@@ -72,6 +76,24 @@ public class MinecraftParticleHandler {
 
     public void registerEmitter(@NotNull EmitterBase emitter) {
         registeredEmitters.put(emitter.location(), emitter);
+    }
+
+    public @Nullable Raycast.ParticleHit raycastParticles(
+            @NotNull WorldUnit world,
+            @NotNull Vector3d start,
+            @NotNull Vector3d end,
+            @NotNull Predicate<@NotNull Unit<?>> filter
+    ) {
+        return null;
+    }
+
+    public @Nullable Raycast.EmitterHit raycastEmitters(
+            @NotNull WorldUnit world,
+            @NotNull Vector3d start,
+            @NotNull Vector3d end,
+            @NotNull Predicate<@NotNull Unit<?>> filter
+    ) {
+        return null;
     }
 
     public @NotNull ParticleUnit createUnit(@NotNull ParticleBase particle) {
@@ -420,6 +442,10 @@ public class MinecraftParticleHandler {
 
     protected void clearClientParticles() {
 
+    }
+
+    protected @NotNull EmitterUnit clientEmitterUnit(@NotNull EmitterBase feature, @NotNull UUID id) {
+        return new ClientEmitterUnit(feature, id);
     }
 
     private @NotNull MinecraftParticleUnit buildSampleUnit(

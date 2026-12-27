@@ -75,6 +75,9 @@ import dev.lucaargolo.nexo.unit.test.MinecraftTestUnit;
 import dev.lucaargolo.nexo.unit.world.ClientMinecraftUniverse;
 import dev.lucaargolo.nexo.unit.world.MinecraftUniverse;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
+import dev.lucaargolo.nexo.unit.world.biome.MinecraftBiomeUnit;
+import dev.lucaargolo.nexo.unit.world.decoration.MinecraftDecorationUnit;
+import dev.lucaargolo.nexo.unit.world.structure.MinecraftStructureUnit;
 import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
@@ -314,6 +317,9 @@ public abstract class NexoMinecraft implements Nexo {
     @Override
     public boolean validate(@NotNull Unit<?> unit) {
         return unit instanceof MinecraftUnit<?>
+                || unit instanceof MinecraftBiomeUnit
+                || unit instanceof MinecraftDecorationUnit
+                || unit instanceof MinecraftStructureUnit
                 || unit instanceof MinecraftLootUnit
                 || unit instanceof MinecraftEmitterUnit
                 || unit instanceof MinecraftPacketUnit<?, ?>
@@ -777,6 +783,19 @@ public abstract class NexoMinecraft implements Nexo {
         if (ticker != null) {
             ticker.tick(unit);
         }
+    }
+
+    public boolean hasListeners(@NotNull Class<? extends Event<?>> eventType) {
+        Map<Event.Priority, CopyOnWriteArrayList<Predicate<?>>> priorityMap = listeners.get(eventType);
+        if (priorityMap == null) {
+            return false;
+        }
+        for (CopyOnWriteArrayList<Predicate<?>> predicates : priorityMap.values()) {
+            if (!predicates.isEmpty()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     protected final void init() {

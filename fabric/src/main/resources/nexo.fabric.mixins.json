@@ -8,6 +8,7 @@
     "FabricLivingEntityModifierMixin",
     "LanguageMixin",
     "LootTableMixin",
+    "PlayerChunkSenderMixin",
     "RecipeManagerMixin",
     "RegistryDataLoaderMixin",
     "TagLoaderMixin",

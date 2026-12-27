@@ -4,6 +4,9 @@ import dev.lucaargolo.nexo.MinecraftRegistryHandler;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.world.structure.StructureBase;
+import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Orientation;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -16,8 +19,10 @@ import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
 import org.jetbrains.annotations.NotNull;
+import org.joml.Vector3i;
 
 import java.util.Map;
+import java.util.random.RandomGenerator;
 
 public final class MinecraftStructure {
 
@@ -59,12 +64,37 @@ public final class MinecraftStructure {
         return structure;
     }
 
+    public static @NotNull StructureBase wrapById(@NotNull NexoMinecraft nexo, @NotNull ResourceLocation resourceLocation) {
+        Location id = NexoMinecraft.id(resourceLocation);
+        StructureBase existing = MinecraftFeature.STRUCTURE.lookup(id);
+        if (existing != null) {
+            return existing;
+        }
+        StructureBase wrapped = new VanillaStructure();
+        MinecraftFeature.STRUCTURE.identify(nexo, wrapped, id, true);
+        return wrapped;
+    }
+
     static StructureBase resolve(ResourceLocation id) {
         StructureBase definition = MinecraftFeature.STRUCTURE.lookup(NexoMinecraft.id(id));
         if (definition == null) {
             throw new IllegalStateException("Missing Nexo structure " + id);
         }
         return definition;
+    }
+
+    private static final class VanillaStructure extends StructureBase {
+
+        @Override
+        public boolean generate(@NotNull WorldUnit world, @NotNull Vector3i origin, @NotNull Orientation orientation, @NotNull RandomGenerator random) {
+            return false;
+        }
+
+        @Override
+        public @NotNull Vector3i size() {
+            return new Vector3i();
+        }
+
     }
 
 }

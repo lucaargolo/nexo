@@ -18,26 +18,38 @@ import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
 import dev.lucaargolo.nexo.api.render.util.VertexLayout;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.model.ModelResource;
+import dev.lucaargolo.nexo.api.unit.Unit;
+import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
+import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Raycast;
 import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.api.util.math.FloatCurve;
 import dev.lucaargolo.nexo.api.util.math.Gradient;
-import dev.lucaargolo.nexo.api.util.SideExclusive;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.particle.MinecraftParticle;
+import dev.lucaargolo.nexo.mixed.ParticleTypeMixed;
+import dev.lucaargolo.nexo.mixin.particle.ParticleEngineAccessor;
 import dev.lucaargolo.nexo.render.DynamicMinecraftGraphics3D;
 import dev.lucaargolo.nexo.unit.particle.MinecraftParticleUnit;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.ParticleStatus;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.particle.Particle;
+import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -49,11 +61,14 @@ import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.Queue;
 import java.util.SplittableRandom;
 import java.util.UUID;
-import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.function.Predicate;
 
 @SideExclusive(Side.CLIENT)
 public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
@@ -65,6 +80,117 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
 
     public ClientMinecraftParticleHandler(@NotNull NexoMinecraft nexo) {
         super(nexo);
+    }
+
+    @Override
+    public @Nullable Raycast.ParticleHit raycastParticles(
+            @NotNull WorldUnit world,
+            @NotNull Vector3d start,
+            @NotNull Vector3d end,
+            @NotNull Predicate<@NotNull Unit<?>> filter
+    ) {
+        Vec3 from = new Vec3(start.x, start.y, start.z);
+        Vec3 to = new Vec3(end.x, end.y, end.z);
+        AABB rayBox = new AABB(from, to).inflate(1.0);
+        Raycast.ParticleHit closest = null;
+        double closestDistSq = Double.POSITIVE_INFINITY;
+
+        for (MinecraftParticleUnit unit : this.activeParticles) {
+            if (!unit.alive()) {
+                continue;
+            }
+            Vector3d pos = unit.position();
+            double half = Math.max(0.05, unit.size() * 0.5);
+            if (pos.x + half < rayBox.minX || pos.x - half > rayBox.maxX
+                    || pos.y + half < rayBox.minY || pos.y - half > rayBox.maxY
+                    || pos.z + half < rayBox.minZ || pos.z - half > rayBox.maxZ) {
+                continue;
+            }
+            AABB bb = new AABB(pos.x - half, pos.y - half, pos.z - half, pos.x + half, pos.y + half, pos.z + half);
+            Optional<Vec3> hit = bb.contains(from) ? Optional.of(from) : bb.clip(from, to);
+            if (hit.isPresent()) {
+                Vec3 loc = hit.get();
+                double distSq = from.distanceToSqr(loc);
+                if (distSq < closestDistSq && filter.test(unit)) {
+                    closestDistSq = distSq;
+                    closest = new Raycast.ParticleHit(world, unit, new Vector3d(loc.x, loc.y, loc.z));
+                }
+            }
+        }
+
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft != null && minecraft.particleEngine != null) {
+            Map<ParticleRenderType, Queue<Particle>> vanilla = ((ParticleEngineAccessor) minecraft.particleEngine).nexo$getParticles();
+            for (Queue<Particle> queue : vanilla.values()) {
+                for (Particle particle : queue) {
+                    if (!particle.isAlive()) {
+                        continue;
+                    }
+                    ParticleType<?> type = ((ParticleTypeMixed) particle).nexo$getParticleType();
+                    if (type == null) {
+                        continue;
+                    }
+                    AABB bb = particle.getBoundingBox();
+                    if (!rayBox.intersects(bb)) {
+                        continue;
+                    }
+                    Optional<Vec3> hit = bb.contains(from) ? Optional.of(from) : bb.clip(from, to);
+                    if (hit.isPresent()) {
+                        Vec3 loc = hit.get();
+                        double distSq = from.distanceToSqr(loc);
+                        if (distSq < closestDistSq) {
+                            ParticleBase feature = MinecraftFeature.PARTICLE.index(this.nexo, BuiltInRegistries.PARTICLE_TYPE.wrapAsHolder(type));
+                            Vec3 center = bb.getCenter();
+                            MinecraftParticleUnit unit = new MinecraftParticleUnit(
+                                    this.nexo,
+                                    feature,
+                                    feature.role(),
+                                    world,
+                                    new Vector3d(center.x, center.y, center.z),
+                                    new Vector3d(),
+                                    0L
+                            );
+                            float size = (float) Math.max(0.05, Math.max(bb.getXsize(), Math.max(bb.getYsize(), bb.getZsize())));
+                            unit.size(size);
+                            if (filter.test(unit)) {
+                                closestDistSq = distSq;
+                                closest = new Raycast.ParticleHit(world, unit, new Vector3d(loc.x, loc.y, loc.z));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        return closest;
+    }
+
+    @Override
+    public @Nullable Raycast.EmitterHit raycastEmitters(
+            @NotNull WorldUnit world,
+            @NotNull Vector3d start,
+            @NotNull Vector3d end,
+            @NotNull Predicate<@NotNull Unit<?>> filter
+    ) {
+        Raycast.EmitterHit closest = null;
+        double closestDistSq = Double.POSITIVE_INFINITY;
+        for (ClientEmitterInstance instance : this.activeEmitters.values()) {
+            if (instance.stopped) {
+                continue;
+            }
+            Vector3d hitLoc = intersectEmitterShape(instance.config.shape(), instance.position, start, end);
+            if (hitLoc != null) {
+                double distSq = start.distanceSquared(hitLoc);
+                if (distSq < closestDistSq) {
+                    EmitterUnit unit = clientEmitterUnit(instance.config, instance.id);
+                    if (filter.test(unit)) {
+                        closestDistSq = distSq;
+                        closest = new Raycast.EmitterHit(world, unit, hitLoc);
+                    }
+                }
+            }
+        }
+        return closest;
     }
 
     @Override
@@ -634,6 +760,123 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
             return base;
         }
         return Gradient.multiply(base, gradient.sample(t));
+    }
+
+    private static @Nullable Vector3d intersectEmitterShape(
+            @NotNull EmitterBase.Shape shape,
+            @NotNull Vector3d origin,
+            @NotNull Vector3d start,
+            @NotNull Vector3d end
+    ) {
+        return switch (shape) {
+            case EmitterBase.Shape.Point ignored -> intersectSphere(origin, 0.15, start, end);
+            case EmitterBase.Shape.Sphere sphere -> intersectSphere(origin, Math.max(0.15, sphere.radius()), start, end);
+            case EmitterBase.Shape.Hemisphere hemisphere -> {
+                double radius = Math.max(0.15, hemisphere.radius());
+                Vector3d hit = intersectSphere(origin, radius, start, end);
+                if (hit != null && hit.y >= origin.y) {
+                    yield hit;
+                }
+                yield intersectDisk(origin, radius, start, end);
+            }
+            case EmitterBase.Shape.Box box -> {
+                double hx = Math.max(0.05, box.halfExtents().x);
+                double hy = Math.max(0.05, box.halfExtents().y);
+                double hz = Math.max(0.05, box.halfExtents().z);
+                yield intersectAabb(new AABB(origin.x - hx, origin.y - hy, origin.z - hz, origin.x + hx, origin.y + hy, origin.z + hz), start, end);
+            }
+            case EmitterBase.Shape.Cone cone -> {
+                double length = Math.max(0.15, cone.length());
+                double topRadius = Math.max(0.15, cone.radius() + length * Math.tan(Math.toRadians(cone.angleDegrees())));
+                yield intersectAabb(new AABB(origin.x - topRadius, origin.y, origin.z - topRadius, origin.x + topRadius, origin.y + length, origin.z + topRadius), start, end);
+            }
+            case EmitterBase.Shape.Circle circle -> intersectDisk(origin, Math.max(0.15, circle.radius()), start, end);
+            case EmitterBase.Shape.Line line -> {
+                Vector3d a = new Vector3d(origin).add(line.start().x, line.start().y, line.start().z);
+                Vector3d b = new Vector3d(origin).add(line.end().x, line.end().y, line.end().z);
+                yield intersectCapsule(a, b, 0.15, start, end);
+            }
+            case EmitterBase.Shape.MeshSurface ignored -> intersectAabb(new AABB(origin.x - 0.5, origin.y - 0.5, origin.z - 0.5, origin.x + 0.5, origin.y + 0.5, origin.z + 0.5), start, end);
+        };
+    }
+
+    private static @Nullable Vector3d intersectAabb(@NotNull AABB box, @NotNull Vector3d start, @NotNull Vector3d end) {
+        Vec3 from = new Vec3(start.x, start.y, start.z);
+        Vec3 to = new Vec3(end.x, end.y, end.z);
+        Optional<Vec3> hit = box.contains(from) ? Optional.of(from) : box.clip(from, to);
+        return hit.map(v -> new Vector3d(v.x, v.y, v.z)).orElse(null);
+    }
+
+    private static @Nullable Vector3d intersectSphere(@NotNull Vector3d center, double radius, @NotNull Vector3d start, @NotNull Vector3d end) {
+        double dx = end.x - start.x;
+        double dy = end.y - start.y;
+        double dz = end.z - start.z;
+        double lenSq = dx * dx + dy * dy + dz * dz;
+        double fx = start.x - center.x;
+        double fy = start.y - center.y;
+        double fz = start.z - center.z;
+        double c = fx * fx + fy * fy + fz * fz - radius * radius;
+        if (c <= 0.0) {
+            return new Vector3d(start);
+        }
+        if (lenSq <= 1.0E-12) {
+            return null;
+        }
+        double b = 2.0 * (fx * dx + fy * dy + fz * dz);
+        double discriminant = b * b - 4.0 * lenSq * c;
+        if (discriminant < 0.0) {
+            return null;
+        }
+        double t = (-b - Math.sqrt(discriminant)) / (2.0 * lenSq);
+        if (t < 0.0 || t > 1.0) {
+            return null;
+        }
+        return new Vector3d(start.x + dx * t, start.y + dy * t, start.z + dz * t);
+    }
+
+    private static @Nullable Vector3d intersectDisk(@NotNull Vector3d center, double radius, @NotNull Vector3d start, @NotNull Vector3d end) {
+        double dy = end.y - start.y;
+        if (Math.abs(dy) < 1.0E-9) {
+            if (Math.abs(start.y - center.y) > 0.05) {
+                return null;
+            }
+            return intersectSphere(center, radius, start, end);
+        }
+        double t = (center.y - start.y) / dy;
+        if (t < 0.0 || t > 1.0) {
+            return null;
+        }
+        double hx = start.x + (end.x - start.x) * t;
+        double hz = start.z + (end.z - start.z) * t;
+        double rx = hx - center.x;
+        double rz = hz - center.z;
+        if (rx * rx + rz * rz <= radius * radius) {
+            return new Vector3d(hx, center.y, hz);
+        }
+        return null;
+    }
+
+    private static @Nullable Vector3d intersectCapsule(@NotNull Vector3d a, @NotNull Vector3d b, double radius, @NotNull Vector3d start, @NotNull Vector3d end) {
+        double bestDistSq = Double.POSITIVE_INFINITY;
+        Vector3d bestPoint = null;
+        int steps = 16;
+        for (int i = 0; i <= steps; i++) {
+            double u = i / (double) steps;
+            Vector3d sample = new Vector3d(
+                    a.x + (b.x - a.x) * u,
+                    a.y + (b.y - a.y) * u,
+                    a.z + (b.z - a.z) * u
+            );
+            Vector3d hit = intersectSphere(sample, radius, start, end);
+            if (hit != null) {
+                double distSq = start.distanceSquared(hit);
+                if (distSq < bestDistSq) {
+                    bestDistSq = distSq;
+                    bestPoint = hit;
+                }
+            }
+        }
+        return bestPoint;
     }
 
     private final class ClientEmitterInstance {

@@ -16,9 +16,20 @@
     "unit.ServerPlayerAttributeMixin",
     "unit.UnitCacheMixin",
     "world.BiomeAccessor",
-    "world.RegistryLayerMixin"
+    "world.BulkSectionAccessMixin",
+    "world.ChunkAccessMixin",
+    "world.ChunkGeneratorMixin",
+    "world.ChunkSerializerMixin",
+    "world.LevelChunkMixin",
+    "world.OreFeatureMixin",
+    "world.RegistryLayerMixin",
+    "world.StructureStartMixin",
+    "world.WorldGenRegionMixin"
   ],
   "client": [
+    "particle.ParticleEngineAccessor",
+    "particle.ParticleEngineTypeMixin",
+    "particle.ParticleMixin",
     "render.BlockElementRotationMixin",
     "render.FaceBakeryMixin",
     "render.GuiGraphicsMixin",

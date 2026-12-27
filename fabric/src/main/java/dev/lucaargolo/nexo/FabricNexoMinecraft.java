@@ -7,6 +7,8 @@ import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.audio.ClientMinecraftAudioHandler;
+import dev.lucaargolo.nexo.builtin.network.ChunkWorldGenSyncPayload;
+import dev.lucaargolo.nexo.event.ChunkSentCallback;
 import dev.lucaargolo.nexo.event.FontCallback;
 import dev.lucaargolo.nexo.event.LanguageLookupCallback;
 import dev.lucaargolo.nexo.event.LanguageReloadCallback;
@@ -69,6 +71,7 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
         PayloadTypeRegistry.playS2C().register(MinecraftPacketPayload.TYPE, MinecraftPacketPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(MinecraftPacketPayload.TYPE, (payload, context) -> this.handleMinecraftPacket(payload, this.entityToUnit(context.player())));
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> this.serverToUniverse(server).sync(handler.player));
+        ChunkSentCallback.EVENT.register((player, chunk) -> ChunkWorldGenSyncPayload.send(this, player, chunk));
         ServerLifecycleEvents.SERVER_STARTING.register(server -> currentServer = server);
         ServerLifecycleEvents.SERVER_STARTED.register(server -> this.getTestHandler().onServerStarted(server));
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> currentServer = null);
@@ -181,7 +184,10 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
             ParticleEngineCallback.CREATE.register(particleHandler::spawnFromMinecraft);
             ParticleEngineCallback.TICK.register(particleHandler::tick);
             ParticleEngineCallback.CLEAR.register(particleHandler::clear);
-            ParticleEngineCallback.RENDER.register(particleHandler::render);
+            ParticleEngineCallback.RENDER.register((camera, partialTick) -> {
+                particleHandler.render(camera, partialTick);
+                this.getRenderingHandler().renderWorld(camera, partialTick);
+            });
         }
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> this.getCommandHandler().registerClient(dispatcher));
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> this.onClientJoin(handler));

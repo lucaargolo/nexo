@@ -2,7 +2,7 @@ package dev.lucaargolo.nexo.api.feature.world.decoration;
 
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.role.Role;
-import dev.lucaargolo.nexo.api.unit.Unit;
+import dev.lucaargolo.nexo.api.unit.world.decoration.DecorationUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
@@ -13,7 +13,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.random.RandomGenerator;
 
-public abstract class DecorationBase extends Feature<DecorationBase, Unit<DecorationBase>> {
+public abstract class DecorationBase extends Feature<DecorationBase, DecorationUnit> {
 
     private final @NotNull Stage stage;
     private final @NotNull Placement placement;
@@ -58,7 +58,7 @@ public abstract class DecorationBase extends Feature<DecorationBase, Unit<Decora
     }
 
     @Override
-    public final @NotNull Type<DecorationBase, Unit<DecorationBase>> type() {
+    public final @NotNull Type<DecorationBase, DecorationUnit> type() {
         return Type.DECORATION;
     }
 

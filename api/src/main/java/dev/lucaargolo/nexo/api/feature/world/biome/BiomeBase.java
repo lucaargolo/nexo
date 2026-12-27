@@ -4,7 +4,7 @@ import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.role.Role;
-import dev.lucaargolo.nexo.api.unit.Unit;
+import dev.lucaargolo.nexo.api.unit.world.biome.BiomeUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Supplier;
 
-public abstract class BiomeBase extends Feature<BiomeBase, Unit<BiomeBase>> {
+public abstract class BiomeBase extends Feature<BiomeBase, BiomeUnit> {
 
     public BiomeBase() {
 
@@ -24,7 +24,7 @@ public abstract class BiomeBase extends Feature<BiomeBase, Unit<BiomeBase>> {
     }
 
     @Override
-    public final @NotNull Type<BiomeBase, Unit<BiomeBase>> type() {
+    public final @NotNull Type<BiomeBase, BiomeUnit> type() {
         return Type.BIOME;
     }
 

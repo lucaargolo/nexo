@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.OptionalDouble;
 import java.util.concurrent.atomic.AtomicLong;
 
 @SideExclusive(Side.CLIENT)
@@ -46,7 +47,7 @@ final class NexoRenderType extends RenderType {
                 mode,
                 SMALL_BUFFER_SIZE,
                 false,
-                blendMode != BlendMode.DISABLED,
+                mode == Mode.QUADS && blendMode != BlendMode.DISABLED,
                 () -> states.forEach(RenderStateShard::setupRenderState),
                 () -> states.forEach(RenderStateShard::clearRenderState)
         );
@@ -59,7 +60,8 @@ final class NexoRenderType extends RenderType {
             @Nullable Material<?> material,
             @NotNull DepthMode depthMode,
             @NotNull CullMode cullMode,
-            @NotNull VertexLayout layout
+            @NotNull VertexLayout layout,
+            float lineWidth
     ) {
         BlendMode blendMode = material == null ? BlendMode.DISABLED : material.blendMode();
         TextureFilter minFilter = material == null ? TextureFilter.NEAREST : material.minFilter();
@@ -81,6 +83,9 @@ final class NexoRenderType extends RenderType {
         states.add(depthTest(depthMode));
         states.add(cullState(cullMode));
         states.add(writeMask(depthMode));
+        if (mode == Mode.DEBUG_LINES || mode == Mode.DEBUG_LINE_STRIP) {
+            states.add(new LineStateShard(OptionalDouble.of(lineWidth)));
+        }
         if (textured) {
             states.add(new TextureStateShard(
                     NexoMinecraft.rl(Objects.requireNonNull(texture)),
