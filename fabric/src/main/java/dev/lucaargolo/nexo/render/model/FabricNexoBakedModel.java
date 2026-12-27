@@ -1,12 +1,14 @@
 package dev.lucaargolo.nexo.render.model;
 
+import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
-import dev.lucaargolo.nexo.api.render.util.LayerMode;
 import dev.lucaargolo.nexo.render.BakedMinecraftGraphics3D;
+import dev.lucaargolo.nexo.render.MinecraftRenderLayer;
 import net.fabricmc.fabric.api.renderer.v1.Renderer;
 import net.fabricmc.fabric.api.renderer.v1.RendererAccess;
 import net.fabricmc.fabric.api.renderer.v1.material.BlendMode;
+import net.fabricmc.fabric.api.renderer.v1.material.MaterialFinder;
 import net.fabricmc.fabric.api.renderer.v1.material.RenderMaterial;
 import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
 import net.fabricmc.fabric.api.renderer.v1.model.FabricBakedModel;
@@ -24,29 +26,24 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 
-import java.util.EnumMap;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
 @SideExclusive(Side.CLIENT)
 public final class FabricNexoBakedModel<M, U> extends NexoBakedModel<M, U> implements FabricBakedModel {
 
-    private final @NotNull EnumMap<LayerMode, RenderMaterial> materials = new EnumMap<>(LayerMode.class);
+    private final @NotNull Renderer renderer;
+    private final @NotNull Map<Location, RenderMaterial> materials = new ConcurrentHashMap<>();
 
     public FabricNexoBakedModel(@NotNull NexoUnbakedModel<M, U> model, @NotNull Function<Material, TextureAtlasSprite> textureGetter, @NotNull Matrix4f modelTransform, boolean ambientOcclusion, @NotNull ItemTransforms transforms, @NotNull TextureAtlasSprite particle) {
         super(model, textureGetter, modelTransform, ambientOcclusion, transforms, particle);
-        Renderer renderer = RendererAccess.INSTANCE.getRenderer();
-        if (renderer == null) {
+        Renderer instance = RendererAccess.INSTANCE.getRenderer();
+        if (instance == null) {
             throw new IllegalStateException("Fabric Renderer API is not initialized");
         }
-        var finder = renderer.materialFinder();
-        for (LayerMode layerMode : LayerMode.values()) {
-            materials.put(layerMode, finder.clear().blendMode(switch (layerMode) {
-                case SOLID -> BlendMode.SOLID;
-                case CUTOUT -> BlendMode.CUTOUT;
-                case TRANSLUCENT -> BlendMode.TRANSLUCENT;
-            }).find());
-        }
+        this.renderer = instance;
     }
 
     @Override
@@ -84,17 +81,37 @@ public final class FabricNexoBakedModel<M, U> extends NexoBakedModel<M, U> imple
 
     private void emit(@NotNull BakedMinecraftGraphics3D graphics, @NotNull RenderContext context) {
         QuadEmitter emitter = context.getEmitter();
-        for (LayerMode layerMode : LayerMode.values()) {
-            RenderMaterial material = materials.get(layerMode);
+        for (Location layer : graphics.layers()) {
+            RenderMaterial material = materialFor(layer);
             for (Direction direction : Direction.values()) {
-                for (BakedQuad quad : graphics.quads(layerMode, direction)) {
+                for (BakedQuad quad : graphics.quads(layer, direction)) {
                     emitter.fromVanilla(quad, material, direction).emit();
                 }
             }
-            for (BakedQuad quad : graphics.quads(layerMode, null)) {
+            for (BakedQuad quad : graphics.quads(layer, null)) {
                 emitter.fromVanilla(quad, material, null).emit();
             }
         }
+    }
+
+    private @NotNull RenderMaterial materialFor(@NotNull Location layer) {
+        return materials.computeIfAbsent(layer, key -> {
+            MaterialFinder finder = renderer.materialFinder();
+            return finder.clear().blendMode(toBlendMode(key)).find();
+        });
+    }
+
+    private static @NotNull BlendMode toBlendMode(@NotNull Location layer) {
+        if (MinecraftRenderLayer.CUTOUT.equals(layer)) {
+            return BlendMode.CUTOUT;
+        }
+        if (MinecraftRenderLayer.CUTOUT_MIPPED.equals(layer)) {
+            return BlendMode.CUTOUT_MIPPED;
+        }
+        if (MinecraftRenderLayer.TRANSLUCENT.equals(layer)) {
+            return BlendMode.TRANSLUCENT;
+        }
+        return BlendMode.SOLID;
     }
 
 }

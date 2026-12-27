@@ -8,7 +8,6 @@ import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Renderer;
 import dev.lucaargolo.nexo.api.render.util.BlendMode;
 import dev.lucaargolo.nexo.api.render.util.CullMode;
-import dev.lucaargolo.nexo.api.render.util.LayerMode;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -498,8 +497,7 @@ public class SimpleParticle extends ParticleBase {
                     texture,
                     new float[]{1.0F, 1.0F, 1.0F, 1.0F},
                     CullMode.DISABLED,
-                    BlendMode.ALPHA,
-                    LayerMode.TRANSLUCENT
+                    BlendMode.ALPHA
             );
             return this;
         }
@@ -510,8 +508,7 @@ public class SimpleParticle extends ParticleBase {
                     texture,
                     new float[]{1.0F, 1.0F, 1.0F, 1.0F},
                     CullMode.DISABLED,
-                    Objects.requireNonNull(blendMode, "blendMode"),
-                    blendMode == BlendMode.DISABLED ? LayerMode.CUTOUT : LayerMode.TRANSLUCENT
+                    Objects.requireNonNull(blendMode, "blendMode")
             );
             return this;
         }

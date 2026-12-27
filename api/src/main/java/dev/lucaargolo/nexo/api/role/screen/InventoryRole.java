@@ -7,7 +7,6 @@ import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Renderer;
 import dev.lucaargolo.nexo.api.render.util.BlendMode;
 import dev.lucaargolo.nexo.api.render.util.CullMode;
-import dev.lucaargolo.nexo.api.render.util.LayerMode;
 import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
 import dev.lucaargolo.nexo.api.render.util.VertexLayout;
 import dev.lucaargolo.nexo.api.role.Role;
@@ -230,7 +229,7 @@ public record InventoryRole(@NotNull List<@NotNull Inventory> inventories) imple
                                 float g = ((color >> 8) & 0xFF) / 255.0F;
                                 float b = (color & 0xFF) / 255.0F;
 
-                                Material<Location> material = new Material<>(sprite, sprite, new float[]{r, g, b, a}, CullMode.DISABLED, BlendMode.ALPHA, LayerMode.TRANSLUCENT);
+                                Material<Location> material = new Material<>(sprite, sprite, new float[]{r, g, b, a}, CullMode.DISABLED, BlendMode.ALPHA);
                                 graphics.bindMaterial(material);
 
                                 for (int tx = innerX; tx < innerX + innerW; tx += 16) {

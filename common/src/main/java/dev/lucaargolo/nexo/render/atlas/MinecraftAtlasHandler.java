@@ -6,7 +6,7 @@ import com.google.common.collect.Sets;
 import com.mojang.blaze3d.platform.NativeImage;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.render.Material;
-import dev.lucaargolo.nexo.api.render.util.LayerMode;
+import dev.lucaargolo.nexo.render.MinecraftRenderLayer;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.image.ImageResource;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -220,23 +220,23 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
         int width = image.getWidth();
         int height = image.getHeight();
 
-        LayerMode inferred = LayerMode.SOLID;
+        Location inferred = MinecraftRenderLayer.SOLID;
         scan:
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 int alpha = image.getLuminanceOrAlpha(x, y) & 0xFF;
 
                 if (alpha > 0 && alpha < 255) {
-                    inferred = LayerMode.TRANSLUCENT;
+                    inferred = MinecraftRenderLayer.TRANSLUCENT;
                     break scan;
                 } else if (alpha == 0) {
-                    inferred = LayerMode.CUTOUT;
+                    inferred = MinecraftRenderLayer.CUTOUT;
                 }
             }
         }
 
-        if (inferred.ordinal() > material.layerMode().ordinal()) {
-            material.withLayerMode(inferred);
+        if (MinecraftRenderLayer.rank(inferred) > MinecraftRenderLayer.rank(MinecraftRenderLayer.resolve(material))) {
+            material.withLayer(inferred);
         }
     }
 

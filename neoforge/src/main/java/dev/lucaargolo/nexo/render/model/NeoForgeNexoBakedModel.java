@@ -1,9 +1,11 @@
 package dev.lucaargolo.nexo.render.model;
 
+import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
-import dev.lucaargolo.nexo.api.render.util.LayerMode;
 import dev.lucaargolo.nexo.render.BakedMinecraftGraphics3D;
+import dev.lucaargolo.nexo.render.MinecraftRenderLayer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemTransforms;
@@ -43,18 +45,14 @@ public final class NeoForgeNexoBakedModel<M, U> extends NexoBakedModel<M, U> {
         if (model.type != BlockState.class) {
             return super.getRenderTypes(state, random, data);
         }
-        EnumSet<LayerMode> layers = EnumSet.noneOf(LayerMode.class);
-        model.renderer.materials().values().forEach(material -> layers.add(material.layerMode()));
+        Set<Location> layers = new LinkedHashSet<>();
+        model.renderer.materials().values().forEach(material -> layers.add(MinecraftRenderLayer.resolve(material)));
         if (layers.isEmpty()) {
-            layers.add(LayerMode.SOLID);
+            layers.add(MinecraftRenderLayer.SOLID);
         }
-        List<RenderType> renderTypes = new ArrayList<>(LayerMode.values().length);
-        for (LayerMode layerMode : layers) {
-            renderTypes.add(switch (layerMode) {
-                case SOLID -> RenderType.solid();
-                case CUTOUT -> RenderType.cutout();
-                case TRANSLUCENT -> RenderType.translucent();
-            });
+        List<RenderType> renderTypes = new ArrayList<>(layers.size());
+        for (Location layer : layers) {
+            renderTypes.add(MinecraftRenderLayer.toRenderType(layer));
         }
         return ChunkRenderTypeSet.of(renderTypes);
     }
@@ -68,37 +66,26 @@ public final class NeoForgeNexoBakedModel<M, U> extends NexoBakedModel<M, U> {
         if (renderType == null) {
             return graphics.quads(side);
         }
-        if (renderType == RenderType.solid()) {
-            return graphics.quads(LayerMode.SOLID, side);
-        }
-        if (renderType == RenderType.cutout()) {
-            return graphics.quads(LayerMode.CUTOUT, side);
-        }
-        if (renderType == RenderType.translucent()) {
-            return graphics.quads(LayerMode.TRANSLUCENT, side);
-        }
-        return List.of();
+        Location layer = MinecraftRenderLayer.fromRenderType(renderType);
+        return layer != null ? graphics.quads(layer, side) : List.of();
     }
 
     @Override
     public @NotNull List<BakedModel> getRenderPasses(@NotNull ItemStack stack, boolean fabulous) {
-        if(model.type == ItemStack.class) {
+        if (model.type == ItemStack.class) {
             // Static baked models are feature-level, so the bake result does not depend on the stack contents.
             BakedMinecraftGraphics3D graphics = bakedByItem.computeIfAbsent(stack.getItem(), ignored -> bake(model.type.cast(stack)));
-            List<BakedModel> passes = new ArrayList<>(LayerMode.values().length);
-            for (LayerMode layerMode : LayerMode.values()) {
-                List<BakedQuad> quads = graphics.allQuads(layerMode);
+            Set<Location> layers = graphics.layers();
+            List<BakedModel> passes = new ArrayList<>(layers.size());
+            for (Location layer : layers) {
+                List<BakedQuad> quads = graphics.allQuads(layer);
                 if (quads.isEmpty()) {
                     continue;
                 }
-                String name = switch (layerMode) {
-                    case SOLID -> "solid";
-                    case CUTOUT -> "cutout";
-                    case TRANSLUCENT -> "translucent";
-                };
-                RenderTypeGroup group = NamedRenderTypeManager.get(ResourceLocation.withDefaultNamespace(name));
+                ResourceLocation groupId = NexoMinecraft.rl(layer);
+                RenderTypeGroup group = NamedRenderTypeManager.get(groupId);
                 if (group.isEmpty()) {
-                    throw new IllegalStateException("Missing NeoForge render type group minecraft:" + name);
+                    group = NamedRenderTypeManager.get(ResourceLocation.withDefaultNamespace("solid"));
                 }
                 IModelBuilder<?> builder = IModelBuilder.of(ambientOcclusion, usesBlockLight(), isGui3d(), transforms, getOverrides(), particle, group);
                 for (BakedQuad quad : quads) {

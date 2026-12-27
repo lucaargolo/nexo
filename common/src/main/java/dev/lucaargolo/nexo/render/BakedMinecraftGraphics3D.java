@@ -38,8 +38,8 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
     private State state = new State();
     private final List<Vertex> vertices = new ArrayList<>();
     private final List<Quad> quads = new ArrayList<>();
-    private final Map<LayerMode, List<BakedQuad>> quadsByLayer = new HashMap<>();
-    private final Map<LayerMode, Map<Direction, List<BakedQuad>>> quadsByLayerAndDirection = new HashMap<>();
+    private final Map<Location, List<BakedQuad>> quadsByLayer = new LinkedHashMap<>();
+    private final Map<Location, Map<Direction, List<BakedQuad>>> quadsByLayerAndDirection = new LinkedHashMap<>();
     private final Map<Direction, List<BakedQuad>> quadsByDirection = new HashMap<>();
     private @Nullable PrimitiveType primitive;
     private @Nullable VertexLayout format;
@@ -282,18 +282,18 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
         if (particle == null) {
             particle = sprite;
         }
-        LayerMode layerMode = state.material != null ? state.material.layerMode() : LayerMode.SOLID;
+        Location layer = MinecraftRenderLayer.resolve(state.material);
         switch (completed) {
             case QUADS -> {
                 requireVertexMultiple(completed, 4);
                 for (int i = 0; i < vertices.size(); i += 4) {
-                    addQuad(layerMode, sprite, vertices.get(i), vertices.get(i + 1), vertices.get(i + 2), vertices.get(i + 3));
+                    addQuad(layer, sprite, vertices.get(i), vertices.get(i + 1), vertices.get(i + 2), vertices.get(i + 3));
                 }
             }
             case TRIANGLES -> {
                 requireVertexMultiple(completed, 3);
                 for (int i = 0; i < vertices.size(); i += 3) {
-                    addQuad(layerMode, sprite, vertices.get(i), vertices.get(i + 1), vertices.get(i + 2), vertices.get(i + 2));
+                    addQuad(layer, sprite, vertices.get(i), vertices.get(i + 1), vertices.get(i + 2), vertices.get(i + 2));
                 }
             }
             case TRIANGLE_STRIP -> {
@@ -305,9 +305,9 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
                     Vertex b = vertices.get(i + 1);
                     Vertex c = vertices.get(i + 2);
                     if ((i & 1) == 0) {
-                        addQuad(layerMode, sprite, a, b, c, c);
+                        addQuad(layer, sprite, a, b, c, c);
                     } else {
-                        addQuad(layerMode, sprite, b, a, c, c);
+                        addQuad(layer, sprite, b, a, c, c);
                     }
                 }
             }
@@ -317,7 +317,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
                 }
                 Vertex center = vertices.getFirst();
                 for (int i = 1; i < vertices.size() - 1; i++) {
-                    addQuad(layerMode, sprite, center, vertices.get(i), vertices.get(i + 1), vertices.get(i + 1));
+                    addQuad(layer, sprite, center, vertices.get(i), vertices.get(i + 1), vertices.get(i + 1));
                 }
             }
             default -> throw unsupported(completed.name().toLowerCase());
@@ -384,12 +384,16 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
         throw unsupported("lines");
     }
 
-    public @NotNull List<BakedQuad> allQuads(@NotNull LayerMode layerMode) {
-        return quadsByLayer.getOrDefault(layerMode, List.of());
+    public @NotNull Set<@NotNull Location> layers() {
+        return Collections.unmodifiableSet(quadsByLayer.keySet());
     }
 
-    public @NotNull List<BakedQuad> quads(@NotNull LayerMode layerMode, @Nullable Direction direction) {
-        Map<Direction, List<BakedQuad>> byDirection = quadsByLayerAndDirection.get(layerMode);
+    public @NotNull List<BakedQuad> allQuads(@NotNull Location layer) {
+        return quadsByLayer.getOrDefault(layer, List.of());
+    }
+
+    public @NotNull List<BakedQuad> quads(@NotNull Location layer, @Nullable Direction direction) {
+        Map<Direction, List<BakedQuad>> byDirection = quadsByLayerAndDirection.get(layer);
         if (byDirection == null) {
             return List.of();
         }
@@ -410,7 +414,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
     }
 
     private void addQuad(
-            @NotNull LayerMode layerMode,
+            @NotNull Location layer,
             @NotNull TextureAtlasSprite sprite,
             @NotNull Vertex v0,
             @NotNull Vertex v1,
@@ -425,7 +429,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
             packVertex(packed, i * 8, face[i], sprite, normal, light);
         }
         BakedQuad quad = new BakedQuad(packed, -1, direction, sprite, light == null);
-        quads.add(new Quad(quad, layerMode, isFaceCullable(face, direction) ? direction : null));
+        quads.add(new Quad(quad, layer, isFaceCullable(face, direction) ? direction : null));
     }
 
     public static <U> @NotNull BakedMinecraftGraphics3D bake(@NotNull StaticRenderer<Graphics3D, U> renderer, @NotNull U unit, @NotNull Function<Material, TextureAtlasSprite> textureGetter, @NotNull Matrix4f modelTransform) {
@@ -448,7 +452,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
             throw new IllegalStateException("Renderer ended with " + graphics.states.size() + " unclosed render states");
         }
         for (Quad quad : graphics.quads) {
-            LayerMode layer = quad.layerMode;
+            Location layer = quad.layer;
             Direction direction = quad.direction;
             graphics.quadsByLayer.computeIfAbsent(layer, ignored -> new ArrayList<>()).add(quad.quad());
             graphics.quadsByDirection.computeIfAbsent(direction, ignored -> new ArrayList<>()).add(quad.quad());
@@ -547,7 +551,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
 
     private record Quad(
             @NotNull BakedQuad quad,
-            @NotNull LayerMode layerMode,
+            @NotNull Location layer,
             @Nullable Direction direction
     ) {
 

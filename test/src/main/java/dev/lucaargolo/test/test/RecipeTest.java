@@ -33,7 +33,6 @@ import dev.lucaargolo.nexo.api.render.image.Image;
 import dev.lucaargolo.nexo.api.render.model.ModelRenderer;
 import dev.lucaargolo.nexo.api.render.util.BlendMode;
 import dev.lucaargolo.nexo.api.render.util.CullMode;
-import dev.lucaargolo.nexo.api.render.util.LayerMode;
 import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
 import dev.lucaargolo.nexo.api.render.util.VertexLayout;
 import dev.lucaargolo.nexo.api.resource.Resource;
@@ -1225,7 +1224,7 @@ public final class RecipeTest {
     }
 
     private static void drawTexturedRect(@NotNull Graphics2D graphics, @NotNull Location texture, float x, float y, float width, float height, float u0, float v0, float u1, float v1) {
-        Material<Location> mat = new Material<>(texture, texture, new float[]{1.0F, 1.0F, 1.0F, 1.0F}, CullMode.DISABLED, BlendMode.ALPHA, LayerMode.TRANSLUCENT);
+        Material<Location> mat = new Material<>(texture, texture, new float[]{1.0F, 1.0F, 1.0F, 1.0F}, CullMode.DISABLED, BlendMode.ALPHA);
         graphics.bindMaterial(mat);
         graphics.color(1.0F, 1.0F, 1.0F, 1.0F);
         graphics.begin(PrimitiveType.QUADS, VertexLayout.POSITION_TEX);

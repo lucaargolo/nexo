@@ -16,7 +16,7 @@ public final class Material<T> {
     private final float @NotNull [] color;
     private @NotNull CullMode cullMode;
     private @NotNull BlendMode blendMode;
-    private @NotNull LayerMode layerMode;
+    private @Nullable Location layer;
     private @Nullable Shader shader;
     private @NotNull TextureFilter minFilter;
     private @NotNull TextureFilter magFilter;
@@ -28,7 +28,7 @@ public final class Material<T> {
             float @NotNull [] color,
             @NotNull CullMode cullMode,
             @NotNull BlendMode blendMode,
-            @NotNull LayerMode layerMode,
+            @Nullable Location layer,
             @Nullable Shader shader,
             @NotNull TextureFilter minFilter,
             @NotNull TextureFilter magFilter,
@@ -42,7 +42,7 @@ public final class Material<T> {
         }
         this.cullMode = Objects.requireNonNull(cullMode, "cullMode");
         this.blendMode = Objects.requireNonNull(blendMode, "blendMode");
-        this.layerMode = Objects.requireNonNull(layerMode, "layerMode");
+        this.layer = layer;
         this.shader = shader;
         this.minFilter = Objects.requireNonNull(minFilter, "minFilter");
         this.magFilter = Objects.requireNonNull(magFilter, "magFilter");
@@ -50,20 +50,20 @@ public final class Material<T> {
         this.wrapT = Objects.requireNonNull(wrapT, "wrapT");
     }
 
-    public Material(@Nullable Pair<Location, T> texture, float @NotNull [] color, @NotNull CullMode cullMode, @NotNull BlendMode blendMode, @NotNull LayerMode layerMode) {
-        this(texture, color, cullMode, blendMode, layerMode, null, TextureFilter.NEAREST, TextureFilter.NEAREST, TextureWrap.CLAMP, TextureWrap.CLAMP);
+    public Material(@Nullable Pair<Location, T> texture, float @NotNull [] color, @NotNull CullMode cullMode, @NotNull BlendMode blendMode, @Nullable Location layer) {
+        this(texture, color, cullMode, blendMode, layer, null, TextureFilter.NEAREST, TextureFilter.NEAREST, TextureWrap.CLAMP, TextureWrap.CLAMP);
     }
 
     public Material(@Nullable Pair<Location, T> texture, float @NotNull [] color, @NotNull CullMode cullMode, @NotNull BlendMode blendMode) {
-        this(texture, color, cullMode, blendMode, LayerMode.SOLID);
+        this(texture, color, cullMode, blendMode, null);
     }
 
     public Material(@NotNull Location location, @NotNull T texture, float @NotNull [] color, @NotNull CullMode cullMode, @NotNull BlendMode blendMode) {
         this(new Pair<>(location, texture), color, cullMode, blendMode);
     }
 
-    public Material(@NotNull Location location, @NotNull T texture, float @NotNull [] color, @NotNull CullMode cullMode, @NotNull BlendMode blendMode, @NotNull LayerMode layerMode) {
-        this(new Pair<>(location, texture), color, cullMode, blendMode, layerMode);
+    public Material(@NotNull Location location, @NotNull T texture, float @NotNull [] color, @NotNull CullMode cullMode, @NotNull BlendMode blendMode, @Nullable Location layer) {
+        this(new Pair<>(location, texture), color, cullMode, blendMode, layer);
     }
 
     public @Nullable Pair<Location, T> texture() {
@@ -82,8 +82,8 @@ public final class Material<T> {
         return blendMode;
     }
 
-    public @NotNull LayerMode layerMode() {
-        return layerMode;
+    public @Nullable Location layer() {
+        return layer;
     }
 
     public @Nullable Shader shader() {
@@ -119,7 +119,7 @@ public final class Material<T> {
                 Arrays.equals(this.color, that.color) &&
                 Objects.equals(this.cullMode, that.cullMode) &&
                 Objects.equals(this.blendMode, that.blendMode) &&
-                Objects.equals(this.layerMode, that.layerMode) &&
+                Objects.equals(this.layer, that.layer) &&
                 Objects.equals(this.shader, that.shader) &&
                 Objects.equals(this.minFilter, that.minFilter) &&
                 Objects.equals(this.magFilter, that.magFilter) &&
@@ -129,7 +129,7 @@ public final class Material<T> {
 
     @Override
     public int hashCode() {
-        return Objects.hash(texture, Arrays.hashCode(color), cullMode, blendMode, layerMode, shader, minFilter, magFilter, wrapS, wrapT);
+        return Objects.hash(texture, Arrays.hashCode(color), cullMode, blendMode, layer, shader, minFilter, magFilter, wrapS, wrapT);
     }
 
     @Override
@@ -139,7 +139,7 @@ public final class Material<T> {
                 "color=" + Arrays.toString(color) + ", " +
                 "cullMode=" + cullMode + ", " +
                 "blendMode=" + blendMode +
-                ", layerMode=" + layerMode +
+                ", layer=" + layer +
                 ", shader=" + shader +
                 ", minFilter=" + minFilter +
                 ", magFilter=" + magFilter +
@@ -157,8 +157,8 @@ public final class Material<T> {
         return this;
     }
 
-    public @NotNull Material<T> withLayerMode(@NotNull LayerMode layerMode) {
-        this.layerMode = Objects.requireNonNull(layerMode, "layerMode");
+    public @NotNull Material<T> withLayer(@Nullable Location layer) {
+        this.layer = layer;
         return this;
     }
 

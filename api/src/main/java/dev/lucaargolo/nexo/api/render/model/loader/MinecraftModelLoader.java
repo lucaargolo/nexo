@@ -8,7 +8,6 @@ import dev.lucaargolo.nexo.api.render.image.Image;
 import dev.lucaargolo.nexo.api.render.model.Mesh;
 import dev.lucaargolo.nexo.api.render.model.Model;
 import dev.lucaargolo.nexo.api.render.util.FloatBuilder;
-import dev.lucaargolo.nexo.api.render.util.LayerMode;
 import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Orientation;
@@ -177,7 +176,7 @@ public final class MinecraftModelLoader implements ModelLoader {
             if (material == null) {
                 continue;
             }
-            material.withLayerMode(LayerMode.CUTOUT);
+            material.withLayer(Location.of("minecraft", "cutout"));
             float zOffset = layer * 0.02F;
             float zMin = 7.5F - zOffset;
             float zMax = 8.5F + zOffset;

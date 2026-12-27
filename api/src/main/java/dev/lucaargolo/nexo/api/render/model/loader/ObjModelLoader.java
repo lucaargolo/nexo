@@ -77,11 +77,10 @@ public final class ObjModelLoader implements ModelLoader {
                 String mapKd = material.getMapKd();
                 Location texture = mapKd == null ? null : ModelResources.resolve(mtlPath, mapKd);
                 BlendMode blend = opacity < 1.0F ? BlendMode.ALPHA : BlendMode.DISABLED;
-                LayerMode layer = opacity < 1.0F ? LayerMode.TRANSLUCENT : LayerMode.SOLID;
                 if (texture != null) {
-                    materials.put(material.getName(), new Material<>(texture, texture, color, CullMode.BACK, blend, layer));
+                    materials.put(material.getName(), new Material<>(texture, texture, color, CullMode.BACK, blend));
                 } else {
-                    materials.put(material.getName(), new Material<Location>(null, color, CullMode.BACK, blend, layer));
+                    materials.put(material.getName(), new Material<Location>(null, color, CullMode.BACK, blend));
                 }
             }
         }

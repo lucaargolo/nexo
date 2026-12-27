@@ -13,7 +13,7 @@ import dev.lucaargolo.nexo.api.render.model.Model;
 import dev.lucaargolo.nexo.api.render.util.BlendMode;
 import dev.lucaargolo.nexo.api.render.util.CullMode;
 import dev.lucaargolo.nexo.api.render.util.DepthMode;
-import dev.lucaargolo.nexo.api.render.util.LayerMode;
+import dev.lucaargolo.nexo.render.MinecraftRenderLayer;
 import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
 import dev.lucaargolo.nexo.api.render.util.VertexLayout;
 import dev.lucaargolo.nexo.api.resource.Resource;
@@ -528,7 +528,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
         }
 
         Material<?> material = feature.material();
-        boolean translucent = material == null || material.blendMode() != BlendMode.DISABLED || material.layerMode() == LayerMode.TRANSLUCENT;
+        boolean translucent = material == null || material.blendMode() != BlendMode.DISABLED || MinecraftRenderLayer.TRANSLUCENT.equals(material.layer());
         boolean textured = material != null && material.location() != null;
 
         int argb = unit.color();
@@ -549,7 +549,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
             if (material != null) {
                 graphics.bindMaterial(material);
             } else {
-                graphics.bindMaterial(new Material<>(null, new float[]{1.0F, 1.0F, 1.0F, 1.0F}, CullMode.DISABLED, BlendMode.ALPHA, LayerMode.TRANSLUCENT));
+                graphics.bindMaterial(new Material<>(null, new float[]{1.0F, 1.0F, 1.0F, 1.0F}, CullMode.DISABLED, BlendMode.ALPHA, MinecraftRenderLayer.TRANSLUCENT));
             }
             graphics.begin(PrimitiveType.QUADS, textured ? VertexLayout.POSITION_COLOR_TEX : VertexLayout.POSITION_COLOR);
             if (textured) {
@@ -683,7 +683,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
             if (material != null) {
                 graphics.bindMaterial(material);
             } else {
-                graphics.bindMaterial(new Material<>(null, new float[]{1.0F, 1.0F, 1.0F, 1.0F}, CullMode.DISABLED, BlendMode.ALPHA, LayerMode.TRANSLUCENT));
+                graphics.bindMaterial(new Material<>(null, new float[]{1.0F, 1.0F, 1.0F, 1.0F}, CullMode.DISABLED, BlendMode.ALPHA, MinecraftRenderLayer.TRANSLUCENT));
             }
             graphics.begin(PrimitiveType.QUADS, textured ? VertexLayout.POSITION_COLOR_TEX : VertexLayout.POSITION_COLOR);
             int count = points.size();
