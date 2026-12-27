@@ -16,8 +16,8 @@ public final class Key<T> extends Location {
         super(namespace, path);
     }
 
-    public Key<T> self() {
-        return this;
+    public @NotNull Class<Key<T>> type() {
+        return Nexo.type(Key.class);
     }
 
     @ApiStatus.Internal
