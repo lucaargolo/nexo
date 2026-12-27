@@ -6,7 +6,7 @@ import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
-import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Key;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -24,7 +24,7 @@ public abstract class SoundUnit extends Unit<SoundBase> {
 
     public abstract @NotNull UUID playbackId();
 
-    public abstract @Nullable Location channel();
+    public abstract @Nullable Key<Key.SoundChannel> channel();
 
     public abstract float volume();
 

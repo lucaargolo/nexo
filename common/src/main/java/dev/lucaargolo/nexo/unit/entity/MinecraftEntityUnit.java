@@ -19,6 +19,7 @@ import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.feature.data.MinecraftAttributeData;
@@ -203,7 +204,7 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
     }
 
     @Override
-    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @Nullable Location channel, float volume, float pitch, boolean looping) {
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch, boolean looping) {
         return this.nexo.getAudioHandler().playEntity(this.entity, this, sound, channel, volume, pitch, looping);
     }
 

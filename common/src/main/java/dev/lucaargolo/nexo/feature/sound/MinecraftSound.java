@@ -3,7 +3,7 @@ package dev.lucaargolo.nexo.feature.sound;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
-import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
 import net.minecraft.core.Holder;
@@ -17,20 +17,21 @@ import org.jetbrains.annotations.Nullable;
 
 public final class MinecraftSound extends SoundBase {
 
-    public static final @NotNull Location BLOCK_BREAK = Location.of("minecraft", "break");
-    public static final @NotNull Location BLOCK_STEP = Location.of("minecraft", "step");
-    public static final @NotNull Location BLOCK_PLACE = Location.of("minecraft", "place");
-    public static final @NotNull Location BLOCK_HIT = Location.of("minecraft", "hit");
-    public static final @NotNull Location BLOCK_FALL = Location.of("minecraft", "fall");
+    //TODO: Replace these with proper api provided keys when those are available
+    public static final @NotNull Key<Key.BlockSound> BLOCK_BREAK = Key.create("minecraft", "break");
+    public static final @NotNull Key<Key.BlockSound> BLOCK_STEP = Key.create("minecraft", "step");
+    public static final @NotNull Key<Key.BlockSound> BLOCK_PLACE = Key.create("minecraft", "place");
+    public static final @NotNull Key<Key.BlockSound> BLOCK_HIT = Key.create("minecraft", "hit");
+    public static final @NotNull Key<Key.BlockSound> BLOCK_FALL = Key.create("minecraft", "fall");
 
-    public static final @NotNull Location FLUID_FILL = Location.of("minecraft", "fill");
-    public static final @NotNull Location FLUID_EMPTY = Location.of("minecraft", "empty");
-    public static final @NotNull Location FLUID_VAPORIZE = Location.of("minecraft", "vaporize");
+    public static final @NotNull Key<Key.FluidSound> FLUID_FILL = Key.create("minecraft", "fill");
+    public static final @NotNull Key<Key.FluidSound> FLUID_EMPTY = Key.create("minecraft", "empty");
+    public static final @NotNull Key<Key.FluidSound> FLUID_VAPORIZE = Key.create("minecraft", "vaporize");
 
-    public static final @NotNull Location BIOME_AMBIENT = Location.of("minecraft", "ambient");
-    public static final @NotNull Location BIOME_MOOD = Location.of("minecraft", "mood");
-    public static final @NotNull Location BIOME_ADDITIONS = Location.of("minecraft", "additions");
-    public static final @NotNull Location BIOME_MUSIC = Location.of("minecraft", "music");
+    public static final @NotNull Key<Key.BiomeSound> BIOME_AMBIENT = Key.create("minecraft", "ambient");
+    public static final @NotNull Key<Key.BiomeSound> BIOME_MOOD = Key.create("minecraft", "mood");
+    public static final @NotNull Key<Key.BiomeSound> BIOME_ADDITIONS = Key.create("minecraft", "additions");
+    public static final @NotNull Key<Key.BiomeSound> BIOME_MUSIC = Key.create("minecraft", "music");
 
     private MinecraftSound(@NotNull NexoMinecraft nexo, @NotNull Holder<SoundEvent> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.SOUND, holder));
@@ -71,7 +72,7 @@ public final class MinecraftSound extends SoundBase {
         return identity(sound).holder();
     }
 
-    public static @NotNull SoundSource toMinecraftSource(@Nullable Location channel) {
+    public static @NotNull SoundSource toMinecraftSource(@Nullable Key<Key.SoundChannel> channel) {
         if (channel != null && channel.namespace().equals("minecraft")) {
             for (SoundSource source : SoundSource.values()) {
                 if (source.getName().equals(channel.path())) {
@@ -82,8 +83,8 @@ public final class MinecraftSound extends SoundBase {
         return SoundSource.MASTER;
     }
 
-    public static @NotNull Location fromMinecraftSource(@NotNull SoundSource source) {
-        return Location.of("minecraft", source.getName());
+    public static @NotNull Key<Key.SoundChannel> fromMinecraftSource(@NotNull SoundSource source) {
+        return Key.create("minecraft", source.getName());
     }
 
     private static @NotNull MinecraftFeature.Identity<SoundEvent> identity(@NotNull SoundBase sound) {

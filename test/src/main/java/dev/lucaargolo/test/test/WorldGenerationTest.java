@@ -39,6 +39,7 @@ import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.unit.world.decoration.DecorationUnit;
 import dev.lucaargolo.nexo.api.unit.world.structure.StructureUnit;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.math.Noise;
 import dev.lucaargolo.test.util.ModelTestHelper;
@@ -95,12 +96,13 @@ public final class WorldGenerationTest {
         nexo.registerFeature(new BlockItem(leaves, category), leaves.location());
         nexo.tag(trunk, Feature.Tag.of("minecraft", "logs"));
         nexo.tag(leaves, Feature.Tag.of("minecraft", "leaves"));
+        //TODO: Replace these with proper api provided keys when those are available
         BiomeBase grove = nexo.registerFeature(SimpleBiome.builder()
                 .climate(15.0F, 0.8F)
-                .color(Location.of("minecraft", "foliage"), 0xD15A73)
-                .color(Location.of("minecraft", "grass"), 0x87DBAC)
+                .color(Key.create("minecraft", "foliage"), 0xD15A73)
+                .color(Key.create("minecraft", "grass"), 0x87DBAC)
                 .surface(grass, dirt, 3)
-                .spawn(Location.of("minecraft", "sheep"), Location.of("minecraft", "creature"), 12, 2, 4)
+                .spawn(Location.of("minecraft", "sheep"), Key.create("minecraft", "creature"), 12, 2, 4)
                 .inject(new BiomeBase.Placement.Replace(Location.of("minecraft", "overworld"), FOREST, 0.15))
                 .build(), GROVE);
         TreeDecoration rubyTree = nexo.registerFeature(TreeDecoration.builder(trunk, leaves)

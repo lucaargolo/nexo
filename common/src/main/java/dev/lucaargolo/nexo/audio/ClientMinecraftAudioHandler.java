@@ -10,6 +10,7 @@ import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.audio.AudioResource;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
@@ -104,7 +105,7 @@ public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
     }
 
     @Override
-    protected void stopClient(@Nullable Location soundLocation, @Nullable Location channel) {
+    protected void stopClient(@Nullable Location soundLocation, @Nullable Key<Key.SoundChannel> channel) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft == null) {
             return;

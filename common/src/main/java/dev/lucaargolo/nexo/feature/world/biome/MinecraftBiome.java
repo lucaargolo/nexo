@@ -6,7 +6,7 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.feature.world.biome.BiomeBase;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
-import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
 import dev.lucaargolo.nexo.mixin.world.BiomeAccessor;
@@ -44,16 +44,17 @@ public class MinecraftBiome extends BiomeBase {
     private static final int DEFAULT_WATER_FOG_COLOR = 0x050533;
     private static final int DEFAULT_SKY_COLOR = 0x78A7FF;
 
-    private static final @NotNull Location FOG_COLOR = Location.of("minecraft", "fog");
-    private static final @NotNull Location WATER_COLOR = Location.of("minecraft", "water");
-    private static final @NotNull Location WATER_FOG_COLOR = Location.of("minecraft", "water_fog");
-    private static final @NotNull Location SKY_COLOR = Location.of("minecraft", "sky");
-    private static final @NotNull Location FOLIAGE_COLOR = Location.of("minecraft", "foliage");
-    private static final @NotNull Location GRASS_COLOR = Location.of("minecraft", "grass");
+    //TODO: Replace these with proper api provided keys when those are available
+    private static final @NotNull Key<Key.BiomeColor> FOG_COLOR = Key.create("minecraft", "fog");
+    private static final @NotNull Key<Key.BiomeColor> WATER_COLOR = Key.create("minecraft", "water");
+    private static final @NotNull Key<Key.BiomeColor> WATER_FOG_COLOR = Key.create("minecraft", "water_fog");
+    private static final @NotNull Key<Key.BiomeColor> SKY_COLOR = Key.create("minecraft", "sky");
+    private static final @NotNull Key<Key.BiomeColor> FOLIAGE_COLOR = Key.create("minecraft", "foliage");
+    private static final @NotNull Key<Key.BiomeColor> GRASS_COLOR = Key.create("minecraft", "grass");
 
-    private static final @NotNull Location PRECIPITATION_NONE = Location.of("minecraft", "none");
-    private static final @NotNull Location PRECIPITATION_RAIN = Location.of("minecraft", "rain");
-    private static final @NotNull Location PRECIPITATION_SNOW = Location.of("minecraft", "snow");
+    private static final @NotNull Key<Key.BiomePrecipitation> PRECIPITATION_NONE = Key.create("minecraft", "none");
+    private static final @NotNull Key<Key.BiomePrecipitation> PRECIPITATION_RAIN = Key.create("minecraft", "rain");
+    private static final @NotNull Key<Key.BiomePrecipitation> PRECIPITATION_SNOW = Key.create("minecraft", "snow");
 
     private MinecraftBiome(@NotNull NexoMinecraft nexo, @NotNull Holder<Biome> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.BIOME, holder));
@@ -71,7 +72,7 @@ public class MinecraftBiome extends BiomeBase {
     }
 
     @Override
-    public @Nullable Location precipitation() {
+    public @Nullable Key<Key.BiomePrecipitation> precipitation() {
         Biome biome = MinecraftFeature.BIOME.convert(this);
         if (!biome.hasPrecipitation()) {
             return PRECIPITATION_NONE;
@@ -80,7 +81,7 @@ public class MinecraftBiome extends BiomeBase {
     }
 
     @Override
-    public @Nullable Integer color(@NotNull Location type) {
+    public @Nullable Integer color(@NotNull Key<Key.BiomeColor> type) {
         Biome biome = MinecraftFeature.BIOME.convert(this);
         if (type.equals(FOG_COLOR)) {
             return biome.getFogColor();
@@ -104,7 +105,7 @@ public class MinecraftBiome extends BiomeBase {
     }
 
     @Override
-    public @Nullable SoundUnit sound(@NotNull Location type) {
+    public @Nullable SoundUnit sound(@NotNull Key<Key.BiomeSound> type) {
         Biome biome = MinecraftFeature.BIOME.convert(this);
         Holder<SoundEvent> holder = null;
         if (type.equals(MinecraftSound.BIOME_AMBIENT)) {
@@ -128,7 +129,7 @@ public class MinecraftBiome extends BiomeBase {
         MobSpawnSettings settings = MinecraftFeature.BIOME.convert(this).getMobSettings();
         List<Spawn> result = new ArrayList<>();
         for (MobCategory mcCategory : MobCategory.values()) {
-            Location category = fromMobCategory(mcCategory);
+            Key<Key.SpawnCategory> category = fromMobCategory(mcCategory);
             for (MobSpawnSettings.SpawnerData data : settings.getMobs(mcCategory).unwrap()) {
                 ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(data.type);
                 result.add(new Spawn(NexoMinecraft.id(key), category, data.getWeight().asInt(), data.minCount, data.maxCount));
@@ -223,7 +224,7 @@ public class MinecraftBiome extends BiomeBase {
                 spawns.addSpawn(toMobCategory(spawn.category()), new MobSpawnSettings.SpawnerData(entityType, spawn.weight(), spawn.minCount(), spawn.maxCount()));
             });
         }
-        Location precipitation = biome.precipitation();
+        Key<Key.BiomePrecipitation> precipitation = biome.precipitation();
         if (precipitation == null) {
             if (biome.humidity() <= 0.0F) {
                 precipitation = PRECIPITATION_NONE;
@@ -245,7 +246,7 @@ public class MinecraftBiome extends BiomeBase {
                 .build();
     }
 
-    private static @NotNull MobCategory toMobCategory(@NotNull Location category) {
+    private static @NotNull MobCategory toMobCategory(@NotNull Key<Key.SpawnCategory> category) {
         if (category.namespace().equals("minecraft")) {
             for (MobCategory mcCategory : MobCategory.values()) {
                 if (mcCategory.getName().equals(category.path())) {
@@ -256,8 +257,8 @@ public class MinecraftBiome extends BiomeBase {
         return MobCategory.MISC;
     }
 
-    private static @NotNull Location fromMobCategory(@NotNull MobCategory category) {
-        return Location.of("minecraft", category.getName());
+    private static @NotNull Key<Key.SpawnCategory> fromMobCategory(@NotNull MobCategory category) {
+        return Key.create("minecraft", category.getName());
     }
 
     private static void registerSurface(BiomeBase biome, ResourceKey<Biome> key, Set<ResourceLocation> worlds) {

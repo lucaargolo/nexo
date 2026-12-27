@@ -9,6 +9,7 @@ import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.render.MinecraftRenderLayer;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.image.ImageResource;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Pair;
 import net.minecraft.client.Minecraft;
@@ -220,7 +221,7 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
         int width = image.getWidth();
         int height = image.getHeight();
 
-        Location inferred = MinecraftRenderLayer.SOLID;
+        Key<Key.RenderLayer> inferred = MinecraftRenderLayer.SOLID;
         scan:
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
@@ -235,7 +236,7 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
             }
         }
 
-        Location current = material.layer();
+        Key<Key.RenderLayer> current = material.layer();
         if (current != null && !MinecraftRenderLayer.isKnown(current)) {
             return;
         }

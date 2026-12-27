@@ -12,6 +12,7 @@ import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Raycast;
 import dev.lucaargolo.nexo.api.util.math.Shape;
@@ -26,11 +27,12 @@ import java.util.Objects;
 
 public final class BlockShapeTest {
 
-    private static final @NotNull Location OUTLINE = Location.of("minecraft", "outline");
-    private static final @NotNull Location COLLISION = Location.of("minecraft", "collision");
-    private static final @NotNull Location OCCLUSION = Location.of("minecraft", "occlusion");
-    private static final @NotNull Location SUPPORT = Location.of("minecraft", "support");
-    private static final @NotNull Location INTERACTION = Location.of("minecraft", "interaction");
+    //TODO: Replace these with proper api provided keys when those are available
+    private static final @NotNull Key<Key.BlockShape> OUTLINE = Key.create("minecraft", "outline");
+    private static final @NotNull Key<Key.BlockShape> COLLISION = Key.create("minecraft", "collision");
+    private static final @NotNull Key<Key.BlockShape> OCCLUSION = Key.create("minecraft", "occlusion");
+    private static final @NotNull Key<Key.BlockShape> SUPPORT = Key.create("minecraft", "support");
+    private static final @NotNull Key<Key.BlockShape> INTERACTION = Key.create("minecraft", "interaction");
 
     private static final @NotNull Shape BASE_SHAPE = Shape.box(1.0, 0.0, 1.0, 15.0, 15.0, 15.0, 16.0);
     private static final @NotNull Shape RUNE_CAP = Shape.box(6.0, 15.0, 6.0, 10.0, 16.0, 10.0, 16.0);
@@ -44,7 +46,7 @@ public final class BlockShapeTest {
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
         BlockBase shapedBlock = nexo.registerFeature(new SimpleBlock(null) {
             @Override
-            public @NotNull Shape shape(@NotNull Location layer, @NotNull BlockUnit block, @Nullable EntityUnit entity) {
+            public @NotNull Shape shape(@NotNull Key<Key.BlockShape> layer, @NotNull BlockUnit block, @Nullable EntityUnit entity) {
                 if (layer.equals(OCCLUSION)) {
                     return Shape.EMPTY;
                 }
@@ -119,7 +121,7 @@ public final class BlockShapeTest {
                         TestAssertions.assertTrue(stone.shape(COLLISION, stoneUnit).isFull(), "Stone collision should be full");
                         TestAssertions.assertTrue(stone.shape(OCCLUSION, stoneUnit).isFull(), "Stone occlusion should be full");
                         TestAssertions.assertTrue(stone.shape(INTERACTION, stoneUnit).isEmpty(), "Stone interaction shape should be empty");
-                        TestAssertions.assertTrue(stone.shape(NexoTestMod.id("unknown_layer"), stoneUnit).isEmpty(), "Unknown layer on vanilla block should be empty");
+                        TestAssertions.assertTrue(stone.shape(Key.create(NexoTestMod.id("unknown_layer")), stoneUnit).isEmpty(), "Unknown layer on vanilla block should be empty");
 
                         BlockUnit airUnit = nexo.unit(air);
                         TestAssertions.assertTrue(air.shape(OUTLINE, airUnit).isEmpty(), "Air outline should be empty");

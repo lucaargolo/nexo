@@ -4,7 +4,7 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
-import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import net.minecraft.core.BlockPos;
@@ -24,7 +24,7 @@ public class NeoForgeMinecraftFluid extends MinecraftFluid {
     }
 
     @Override
-    public @Nullable SoundUnit sound(@NotNull Location type, @NotNull FluidUnit unit) {
+    public @Nullable SoundUnit sound(@NotNull Key<Key.FluidSound> type, @NotNull FluidUnit unit) {
         if (type.equals(MinecraftSound.FLUID_FILL)) {
             return this.wrapSound(this.fluid().getFluidType().getSound(SoundActions.BUCKET_FILL));
         }

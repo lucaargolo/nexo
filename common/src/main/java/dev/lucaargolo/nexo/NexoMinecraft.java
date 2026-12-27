@@ -41,6 +41,7 @@ import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
@@ -513,22 +514,22 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     @Override
-    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @Nullable Location channel, float volume, float pitch, boolean looping) {
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch, boolean looping) {
         return this.audioHandler.playLocal(sound, channel, volume, pitch, looping);
     }
 
     @Override
-    public @Nullable SoundUnit playSound(@NotNull PacketReceiver receiver, @NotNull SoundBase sound, @Nullable Location channel, float volume, float pitch, boolean looping) {
+    public @Nullable SoundUnit playSound(@NotNull PacketReceiver receiver, @NotNull SoundBase sound, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch, boolean looping) {
         return this.audioHandler.playReceiver(receiver, sound, channel, volume, pitch, looping);
     }
 
     @Override
-    public void stopSound(@Nullable SoundBase sound, @Nullable Location channel) {
+    public void stopSound(@Nullable SoundBase sound, @Nullable Key<Key.SoundChannel> channel) {
         this.audioHandler.stopLocal(sound, channel);
     }
 
     @Override
-    public void stopSound(@NotNull PacketReceiver receiver, @Nullable SoundBase sound, @Nullable Location channel) {
+    public void stopSound(@NotNull PacketReceiver receiver, @Nullable SoundBase sound, @Nullable Key<Key.SoundChannel> channel) {
         this.audioHandler.stopReceiver(receiver, sound, channel);
     }
 

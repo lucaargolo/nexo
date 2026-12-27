@@ -11,6 +11,7 @@ import dev.lucaargolo.nexo.api.render.model.Model;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.model.ModelResource;
 import dev.lucaargolo.nexo.api.unit.test.TestUnit;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.test.NexoTestMod;
 import dev.lucaargolo.test.util.ImageAssertions;
@@ -256,32 +257,34 @@ public final class MinecraftModelTest {
     }
 
     private static void assertPortableItemTransforms(@NotNull Nexo nexo) {
+        //TODO: Replace these with proper api provided keys when those are available
         Model custom = loadModel(nexo, NexoTestMod.id("models/item_custom.json"));
-        assertTransform(custom.transform(Location.of("minecraft", "gui")), new Vector3f(25, 35, 0), new Vector3f(0, 1, 0), new Vector3f(0.9F, 0.9F, 0.9F), "item_custom gui");
-        assertTransform(custom.transform(Location.of("minecraft", "thirdperson_righthand")), new Vector3f(0, 90, 20), new Vector3f(0, 3, 1), new Vector3f(0.75F, 0.75F, 0.75F), "item_custom thirdperson_righthand");
-        assertTransform(custom.transform(Location.of("minecraft", "firstperson_righthand")), new Vector3f(10, -45, 15), new Vector3f(1.5F, 2.5F, 0), new Vector3f(0.7F, 0.7F, 0.7F), "item_custom firstperson_righthand");
-        assertTransform(custom.transform(Location.of("minecraft", "ground")), new Vector3f(0, 0, 0), new Vector3f(0, 2, 0), new Vector3f(0.5F, 0.5F, 0.5F), "item_custom ground");
-        assertTransform(custom.transform(Location.of("minecraft", "fixed")), new Vector3f(0, 180, 0), new Vector3f(0, 0, 0), new Vector3f(1.0F, 1.0F, 1.0F), "item_custom fixed");
+        assertTransform(custom.transform(Key.create("minecraft", "gui")), new Vector3f(25, 35, 0), new Vector3f(0, 1, 0), new Vector3f(0.9F, 0.9F, 0.9F), "item_custom gui");
+        assertTransform(custom.transform(Key.create("minecraft", "thirdperson_righthand")), new Vector3f(0, 90, 20), new Vector3f(0, 3, 1), new Vector3f(0.75F, 0.75F, 0.75F), "item_custom thirdperson_righthand");
+        assertTransform(custom.transform(Key.create("minecraft", "firstperson_righthand")), new Vector3f(10, -45, 15), new Vector3f(1.5F, 2.5F, 0), new Vector3f(0.7F, 0.7F, 0.7F), "item_custom firstperson_righthand");
+        assertTransform(custom.transform(Key.create("minecraft", "ground")), new Vector3f(0, 0, 0), new Vector3f(0, 2, 0), new Vector3f(0.5F, 0.5F, 0.5F), "item_custom ground");
+        assertTransform(custom.transform(Key.create("minecraft", "fixed")), new Vector3f(0, 180, 0), new Vector3f(0, 0, 0), new Vector3f(1.0F, 1.0F, 1.0F), "item_custom fixed");
 
         Model parented = loadModel(nexo, NexoTestMod.id("models/item_custom_parent_custom.json"));
-        assertTransform(parented.transform(Location.of("minecraft", "gui")), new Vector3f(20, 225, -15), new Vector3f(0, -1, 0), new Vector3f(0.95F, 0.95F, 0.95F), "item_custom_parent_custom overridden gui");
-        assertTransform(parented.transform(Location.of("minecraft", "thirdperson_righthand")), new Vector3f(0, 0, -25), new Vector3f(0, 2, 0), new Vector3f(0.85F, 0.85F, 0.85F), "item_custom_parent_custom inherited thirdperson_righthand");
-        assertTransform(parented.transform(Location.of("minecraft", "firstperson_righthand")), new Vector3f(0, -60, 25), new Vector3f(2, 3, -1), new Vector3f(0.8F, 0.8F, 0.8F), "item_custom_parent_custom inherited firstperson_righthand");
+        assertTransform(parented.transform(Key.create("minecraft", "gui")), new Vector3f(20, 225, -15), new Vector3f(0, -1, 0), new Vector3f(0.95F, 0.95F, 0.95F), "item_custom_parent_custom overridden gui");
+        assertTransform(parented.transform(Key.create("minecraft", "thirdperson_righthand")), new Vector3f(0, 0, -25), new Vector3f(0, 2, 0), new Vector3f(0.85F, 0.85F, 0.85F), "item_custom_parent_custom inherited thirdperson_righthand");
+        assertTransform(parented.transform(Key.create("minecraft", "firstperson_righthand")), new Vector3f(0, -60, 25), new Vector3f(2, 3, -1), new Vector3f(0.8F, 0.8F, 0.8F), "item_custom_parent_custom inherited firstperson_righthand");
 
         Model chained = loadModel(nexo, NexoTestMod.id("models/item_custom_parent_chain.json"));
-        assertTransform(chained.transform(Location.of("minecraft", "gui")), new Vector3f(35, 135, 10), new Vector3f(0, 0, 0), new Vector3f(0.9F, 0.9F, 0.9F), "item_custom_parent_chain inherited mid gui");
-        assertTransform(chained.transform(Location.of("minecraft", "thirdperson_righthand")), new Vector3f(0, 0, -25), new Vector3f(0, 2, 0), new Vector3f(0.85F, 0.85F, 0.85F), "item_custom_parent_chain inherited root thirdperson_righthand");
-        assertTransform(chained.transform(Location.of("minecraft", "firstperson_righthand")), new Vector3f(0, -60, 25), new Vector3f(2, 3, -1), new Vector3f(0.8F, 0.8F, 0.8F), "item_custom_parent_chain inherited root firstperson_righthand");
+        assertTransform(chained.transform(Key.create("minecraft", "gui")), new Vector3f(35, 135, 10), new Vector3f(0, 0, 0), new Vector3f(0.9F, 0.9F, 0.9F), "item_custom_parent_chain inherited mid gui");
+        assertTransform(chained.transform(Key.create("minecraft", "thirdperson_righthand")), new Vector3f(0, 0, -25), new Vector3f(0, 2, 0), new Vector3f(0.85F, 0.85F, 0.85F), "item_custom_parent_chain inherited root thirdperson_righthand");
+        assertTransform(chained.transform(Key.create("minecraft", "firstperson_righthand")), new Vector3f(0, -60, 25), new Vector3f(2, 3, -1), new Vector3f(0.8F, 0.8F, 0.8F), "item_custom_parent_chain inherited root firstperson_righthand");
     }
 
     private static void assertMinecraftItemTransforms(@NotNull Nexo nexo) {
+        //TODO: Replace these with proper api provided keys when those are available
         Model minecraftParent = loadModel(nexo, NexoTestMod.id("models/item_custom_parent_minecraft.json"));
-        TestAssertions.assertNotNull(minecraftParent.transform(Location.of("minecraft", "thirdperson_righthand")), "item_custom_parent_minecraft must inherit Minecraft thirdperson_righthand");
-        TestAssertions.assertNotNull(minecraftParent.transform(Location.of("minecraft", "firstperson_righthand")), "item_custom_parent_minecraft must inherit Minecraft firstperson_righthand");
+        TestAssertions.assertNotNull(minecraftParent.transform(Key.create("minecraft", "thirdperson_righthand")), "item_custom_parent_minecraft must inherit Minecraft thirdperson_righthand");
+        TestAssertions.assertNotNull(minecraftParent.transform(Key.create("minecraft", "firstperson_righthand")), "item_custom_parent_minecraft must inherit Minecraft firstperson_righthand");
 
         Model minecraftChain = loadModel(nexo, NexoTestMod.id("models/item_custom_parent_minecraft_chain.json"));
-        TestAssertions.assertNotNull(minecraftChain.transform(Location.of("minecraft", "thirdperson_righthand")), "item_custom_parent_minecraft_chain must inherit handheld thirdperson_righthand");
-        TestAssertions.assertNotNull(minecraftChain.transform(Location.of("minecraft", "firstperson_righthand")), "item_custom_parent_minecraft_chain must inherit handheld firstperson_righthand");
+        TestAssertions.assertNotNull(minecraftChain.transform(Key.create("minecraft", "thirdperson_righthand")), "item_custom_parent_minecraft_chain must inherit handheld thirdperson_righthand");
+        TestAssertions.assertNotNull(minecraftChain.transform(Key.create("minecraft", "firstperson_righthand")), "item_custom_parent_minecraft_chain must inherit handheld firstperson_righthand");
     }
 
     private static @NotNull Model loadModel(@NotNull Nexo nexo, @NotNull Location location) {

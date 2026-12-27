@@ -9,6 +9,7 @@ import dev.lucaargolo.nexo.api.render.model.Mesh;
 import dev.lucaargolo.nexo.api.render.model.Model;
 import dev.lucaargolo.nexo.api.render.util.FloatBuilder;
 import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Orientation;
 import org.jetbrains.annotations.NotNull;
@@ -97,7 +98,7 @@ public final class MinecraftModelLoader implements ModelLoader {
             meshes = buildGeneratedMeshes(nexo, materials);
         }
 
-        Map<Location, Transform> transforms = new LinkedHashMap<>();
+        Map<Key<Key.ModelTransform>, Transform> transforms = new LinkedHashMap<>();
         for (int i = chain.size() - 1; i >= 0; i--) {
             JsonObject display = chain.get(i).has("display")
                     ? chain.get(i).getAsJsonObject("display")
@@ -105,7 +106,8 @@ public final class MinecraftModelLoader implements ModelLoader {
             if (display != null) {
                 for (var entry : display.entrySet()) {
                     JsonObject value = entry.getValue().getAsJsonObject();
-                    transforms.put(Location.of("minecraft", entry.getKey()), new Transform(
+                    //TODO: Replace these with proper api provided keys when those are available
+                    transforms.put(Key.create("minecraft", entry.getKey()), new Transform(
                             parseFloat3(value, "rotation", 0),
                             parseFloat3(value, "translation", 0),
                             parseFloat3(value, "scale", 1)
@@ -121,7 +123,7 @@ public final class MinecraftModelLoader implements ModelLoader {
                 break;
             }
         }
-        Map<Location, Vector3f> lights = new LinkedHashMap<>();
+        Map<Key<Key.ModelLight>, Vector3f> lights = new LinkedHashMap<>();
         Vector3f guiLightDirection = isBuiltinGenerated(chain) ? new Vector3f(0.0F, 0.0F, 1.0F) : null;
         for (JsonObject model : chain) {
             if (model.has("gui_light")) {
@@ -131,7 +133,8 @@ public final class MinecraftModelLoader implements ModelLoader {
             }
         }
         if (guiLightDirection != null) {
-            lights.put(Location.of("minecraft", "gui"), guiLightDirection);
+            //TODO: Replace these with proper api provided keys when those are available
+            lights.put(Key.create("minecraft", "gui"), guiLightDirection);
         }
         return new Model(data, meshes, materials, transforms, shade, lights);
     }
@@ -176,7 +179,8 @@ public final class MinecraftModelLoader implements ModelLoader {
             if (material == null) {
                 continue;
             }
-            material.withLayer(Location.of("minecraft", "cutout"));
+            //TODO: Replace these with proper api provided keys when those are available
+            material.withLayer(Key.create("minecraft", "cutout"));
             float zOffset = layer * 0.02F;
             float zMin = 7.5F - zOffset;
             float zMax = 8.5F + zOffset;

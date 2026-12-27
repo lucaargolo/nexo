@@ -10,6 +10,7 @@ import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.test.NexoTestMod;
 import dev.lucaargolo.test.util.TestAssertions;
@@ -37,9 +38,10 @@ public final class WorldFluidTest {
                     BlockBase shortGrass = Objects.requireNonNull(nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "short_grass")));
                     BlockBase oakStairs = Objects.requireNonNull(nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "oak_stairs")));
 
-                    // 1. FluidBase sound(Location, FluidUnit)
-                    Location fillKey = Location.of("minecraft", "fill");
-                    Location emptyKey = Location.of("minecraft", "empty");
+                    // 1. FluidBase sound(Key, FluidUnit)
+                    //TODO: Replace these with proper api provided keys when those are available
+                    Key<Key.FluidSound> fillKey = Key.create("minecraft", "fill");
+                    Key<Key.FluidSound> emptyKey = Key.create("minecraft", "empty");
                     SoundUnit waterFill = TestAssertions.assertNotNull(water.sound(fillKey, nexo.unit(water)), "Water fill sound should not be null");
                     SoundUnit waterEmpty = TestAssertions.assertNotNull(water.sound(emptyKey, nexo.unit(water)), "Water empty sound should not be null");
                     SoundUnit lavaFill = TestAssertions.assertNotNull(lava.sound(fillKey, nexo.unit(lava)), "Lava fill sound should not be null");

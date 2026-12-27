@@ -9,6 +9,7 @@ import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.render.shader.Shader;
 import dev.lucaargolo.nexo.api.render.shader.ShaderSource;
 import dev.lucaargolo.nexo.api.render.util.*;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -38,8 +39,8 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
     private State state = new State();
     private final List<Vertex> vertices = new ArrayList<>();
     private final List<Quad> quads = new ArrayList<>();
-    private final Map<Location, List<BakedQuad>> quadsByLayer = new LinkedHashMap<>();
-    private final Map<Location, Map<Direction, List<BakedQuad>>> quadsByLayerAndDirection = new LinkedHashMap<>();
+    private final Map<Key<Key.RenderLayer>, List<BakedQuad>> quadsByLayer = new LinkedHashMap<>();
+    private final Map<Key<Key.RenderLayer>, Map<Direction, List<BakedQuad>>> quadsByLayerAndDirection = new LinkedHashMap<>();
     private final Map<Direction, List<BakedQuad>> quadsByDirection = new HashMap<>();
     private @Nullable PrimitiveType primitive;
     private @Nullable VertexLayout format;
@@ -282,7 +283,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
         if (particle == null) {
             particle = sprite;
         }
-        Location layer = MinecraftRenderLayer.resolve(state.material);
+        Key<Key.RenderLayer> layer = MinecraftRenderLayer.resolve(state.material);
         switch (completed) {
             case QUADS -> {
                 requireVertexMultiple(completed, 4);
@@ -384,15 +385,15 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
         throw unsupported("lines");
     }
 
-    public @NotNull Set<@NotNull Location> layers() {
+    public @NotNull Set<@NotNull Key<Key.RenderLayer>> layers() {
         return Collections.unmodifiableSet(quadsByLayer.keySet());
     }
 
-    public @NotNull List<BakedQuad> allQuads(@NotNull Location layer) {
+    public @NotNull List<BakedQuad> allQuads(@NotNull Key<Key.RenderLayer> layer) {
         return quadsByLayer.getOrDefault(layer, List.of());
     }
 
-    public @NotNull List<BakedQuad> quads(@NotNull Location layer, @Nullable Direction direction) {
+    public @NotNull List<BakedQuad> quads(@NotNull Key<Key.RenderLayer> layer, @Nullable Direction direction) {
         Map<Direction, List<BakedQuad>> byDirection = quadsByLayerAndDirection.get(layer);
         if (byDirection == null) {
             return List.of();
@@ -414,7 +415,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
     }
 
     private void addQuad(
-            @NotNull Location layer,
+            @NotNull Key<Key.RenderLayer> layer,
             @NotNull TextureAtlasSprite sprite,
             @NotNull Vertex v0,
             @NotNull Vertex v1,
@@ -452,7 +453,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
             throw new IllegalStateException("Renderer ended with " + graphics.states.size() + " unclosed render states");
         }
         for (Quad quad : graphics.quads) {
-            Location layer = quad.layer;
+            Key<Key.RenderLayer> layer = quad.layer;
             Direction direction = quad.direction;
             graphics.quadsByLayer.computeIfAbsent(layer, ignored -> new ArrayList<>()).add(quad.quad());
             graphics.quadsByDirection.computeIfAbsent(direction, ignored -> new ArrayList<>()).add(quad.quad());
@@ -551,7 +552,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
 
     private record Quad(
             @NotNull BakedQuad quad,
-            @NotNull Location layer,
+            @NotNull Key<Key.RenderLayer> layer,
             @Nullable Direction direction
     ) {
 

@@ -1,7 +1,7 @@
 package dev.lucaargolo.nexo.api.event;
 
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
-import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Key;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -10,7 +10,7 @@ import java.util.Objects;
 public final class SoundPlayEvent implements Event<SoundUnit> {
 
     private final @NotNull SoundUnit sound;
-    private @Nullable Location channel;
+    private @Nullable Key<Key.SoundChannel> channel;
     private float volume;
     private float pitch;
 
@@ -25,11 +25,11 @@ public final class SoundPlayEvent implements Event<SoundUnit> {
         return sound;
     }
 
-    public @Nullable Location channel() {
+    public @Nullable Key<Key.SoundChannel> channel() {
         return channel;
     }
 
-    public void channel(@Nullable Location channel) {
+    public void channel(@Nullable Key<Key.SoundChannel> channel) {
         this.channel = channel;
     }
 

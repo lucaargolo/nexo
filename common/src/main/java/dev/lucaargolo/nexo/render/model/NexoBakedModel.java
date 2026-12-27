@@ -1,6 +1,6 @@
 package dev.lucaargolo.nexo.render.model;
 
-import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.render.BakedMinecraftGraphics3D;
@@ -26,8 +26,9 @@ import java.util.function.Function;
 @SideExclusive(Side.CLIENT)
 public abstract class NexoBakedModel<M, U> implements BakedModel {
 
-    private static final @NotNull Location GUI_LOCATION = Location.of("minecraft", "gui");
-    private static final @NotNull Location BLOCK_LOCATION = Location.of("minecraft", "block");
+    //TODO: Replace these with proper api provided keys when those are available
+    private static final @NotNull Key<Key.ModelLight> GUI_LOCATION = Key.create("minecraft", "gui");
+    private static final @NotNull Key<Key.ModelLight> BLOCK_LOCATION = Key.create("minecraft", "block");
 
     protected final @NotNull NexoUnbakedModel<M, U> model;
     protected final @NotNull Function<Material, TextureAtlasSprite> textureGetter;
@@ -107,8 +108,8 @@ public abstract class NexoBakedModel<M, U> implements BakedModel {
         return ItemOverrides.EMPTY;
     }
 
-    public final @Nullable Vector3f light(@NotNull Location location) {
-        return model.renderer.light(location);
+    public final @Nullable Vector3f light(@NotNull Key<Key.ModelLight> key) {
+        return model.renderer.light(key);
     }
 
     protected final @NotNull BakedMinecraftGraphics3D bake(@NotNull M value) {

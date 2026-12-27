@@ -6,7 +6,7 @@ import dev.lucaargolo.nexo.api.render.*;
 import dev.lucaargolo.nexo.api.role.item.BlockItemRole;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
-import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Key;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
@@ -73,8 +73,8 @@ public class BlockItem extends ItemBase {
         }
 
         @Override
-        public @NotNull Transform transform(@NotNull Location location) {
-            return delegate.transform(location);
+        public @NotNull Transform transform(@NotNull Key<Key.ModelTransform> key) {
+            return delegate.transform(key);
         }
 
         @Override
@@ -88,8 +88,8 @@ public class BlockItem extends ItemBase {
         }
 
         @Override
-        public @Nullable Vector3f light(@NotNull Location location) {
-            return delegate.light(location);
+        public @Nullable Vector3f light(@NotNull Key<Key.ModelLight> key) {
+            return delegate.light(key);
         }
 
         protected static @Nullable BlockUnit block(@NotNull ItemUnit unit) {

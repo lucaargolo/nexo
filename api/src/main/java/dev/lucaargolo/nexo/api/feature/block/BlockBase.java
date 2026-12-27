@@ -8,7 +8,7 @@ import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.util.Interaction;
-import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.math.Shape;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -41,15 +41,15 @@ public abstract class BlockBase extends Feature<BlockBase, BlockUnit> implements
     public void onBreak(@NotNull BlockUnit block) {
     }
 
-    public @NotNull Shape shape(@NotNull Location layer, @NotNull BlockUnit block, @Nullable EntityUnit entity) {
+    public @NotNull Shape shape(@NotNull Key<Key.BlockShape> type, @NotNull BlockUnit block, @Nullable EntityUnit entity) {
         return Shape.FULL;
     }
 
-    public @NotNull Shape shape(@NotNull Location layer, @NotNull BlockUnit block) {
-        return this.shape(layer, block, null);
+    public @NotNull Shape shape(@NotNull Key<Key.BlockShape> type, @NotNull BlockUnit block) {
+        return this.shape(type, block, null);
     }
 
-    public @Nullable SoundUnit sound(@NotNull Location type, @NotNull BlockUnit block) {
+    public @Nullable SoundUnit sound(@NotNull Key<Key.BlockSound> type, @NotNull BlockUnit block) {
         return null;
     }
 

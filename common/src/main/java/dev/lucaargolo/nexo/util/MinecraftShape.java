@@ -1,6 +1,6 @@
 package dev.lucaargolo.nexo.util;
 
-import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.math.Box;
 import dev.lucaargolo.nexo.api.util.math.Shape;
 import net.minecraft.world.phys.shapes.BooleanOp;
@@ -13,12 +13,13 @@ import java.util.List;
 
 public final class MinecraftShape {
 
-    public static final @NotNull Location OUTLINE = Location.of("minecraft", "outline");
-    public static final @NotNull Location COLLISION = Location.of("minecraft", "collision");
-    public static final @NotNull Location OCCLUSION = Location.of("minecraft", "occlusion");
-    public static final @NotNull Location SUPPORT = Location.of("minecraft", "support");
-    public static final @NotNull Location VISUAL = Location.of("minecraft", "visual");
-    public static final @NotNull Location INTERACTION = Location.of("minecraft", "interaction");
+    //TODO: Replace these with proper api provided keys when those are available
+    public static final @NotNull Key<Key.BlockShape> OUTLINE = Key.create("minecraft", "outline");
+    public static final @NotNull Key<Key.BlockShape> COLLISION = Key.create("minecraft", "collision");
+    public static final @NotNull Key<Key.BlockShape> OCCLUSION = Key.create("minecraft", "occlusion");
+    public static final @NotNull Key<Key.BlockShape> SUPPORT = Key.create("minecraft", "support");
+    public static final @NotNull Key<Key.BlockShape> VISUAL = Key.create("minecraft", "visual");
+    public static final @NotNull Key<Key.BlockShape> INTERACTION = Key.create("minecraft", "interaction");
 
     private MinecraftShape() {
 

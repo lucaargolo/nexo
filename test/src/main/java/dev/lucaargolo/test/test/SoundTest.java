@@ -21,6 +21,7 @@ import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.test.NexoTestMod;
 import dev.lucaargolo.test.util.ModelTestHelper;
@@ -36,16 +37,17 @@ import java.util.function.Predicate;
 
 public final class SoundTest {
 
-    private static final Location BLOCKS_CHANNEL = Location.of("minecraft", "blocks");
-    private static final Location NEUTRAL_CHANNEL = Location.of("minecraft", "neutral");
-    private static final Location MASTER_CHANNEL = Location.of("minecraft", "master");
-    private static final Location MUSIC_CHANNEL = Location.of("minecraft", "music");
+    //TODO: Replace these with proper api provided keys when those are available
+    private static final Key<Key.SoundChannel> BLOCKS_CHANNEL = Key.create("minecraft", "blocks");
+    private static final Key<Key.SoundChannel> NEUTRAL_CHANNEL = Key.create("minecraft", "neutral");
+    private static final Key<Key.SoundChannel> MASTER_CHANNEL = Key.create("minecraft", "master");
+    private static final Key<Key.SoundChannel> MUSIC_CHANNEL = Key.create("minecraft", "music");
 
-    private static final Location BREAK_SOUND = Location.of("minecraft", "break");
-    private static final Location PLACE_SOUND = Location.of("minecraft", "place");
-    private static final Location HIT_SOUND = Location.of("minecraft", "hit");
-    private static final Location STEP_SOUND = Location.of("minecraft", "step");
-    private static final Location FALL_SOUND = Location.of("minecraft", "fall");
+    private static final Key<Key.BlockSound> BREAK_SOUND = Key.create("minecraft", "break");
+    private static final Key<Key.BlockSound> PLACE_SOUND = Key.create("minecraft", "place");
+    private static final Key<Key.BlockSound> HIT_SOUND = Key.create("minecraft", "hit");
+    private static final Key<Key.BlockSound> STEP_SOUND = Key.create("minecraft", "step");
+    private static final Key<Key.BlockSound> FALL_SOUND = Key.create("minecraft", "fall");
 
     public static final Location WAV_AUDIO = NexoTestMod.id("test_wav");
     public static final Location OGG_AUDIO = NexoTestMod.id("test_ogg");
@@ -80,7 +82,7 @@ public final class SoundTest {
         ModelResource blockModel = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom.json"));
         BlockBase soundBlock = nexo.registerFeature(new SimpleBlock(blockModel) {
             @Override
-            public @Nullable SoundUnit sound(@NotNull Location type, @NotNull BlockUnit block) {
+            public @Nullable SoundUnit sound(@NotNull Key<Key.BlockSound> type, @NotNull BlockUnit block) {
                 if (type.equals(BREAK_SOUND) || type.equals(STEP_SOUND)) {
                     return nexo.unit(wavSound, 0.75F, 1.25F);
                 }

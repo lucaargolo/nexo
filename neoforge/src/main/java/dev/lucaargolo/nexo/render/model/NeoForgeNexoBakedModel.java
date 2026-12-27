@@ -1,7 +1,7 @@
 package dev.lucaargolo.nexo.render.model;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.render.BakedMinecraftGraphics3D;
@@ -45,13 +45,13 @@ public final class NeoForgeNexoBakedModel<M, U> extends NexoBakedModel<M, U> {
         if (model.type != BlockState.class) {
             return super.getRenderTypes(state, random, data);
         }
-        Set<Location> layers = new LinkedHashSet<>();
+        Set<Key<Key.RenderLayer>> layers = new LinkedHashSet<>();
         model.renderer.materials().values().forEach(material -> layers.add(MinecraftRenderLayer.resolve(material)));
         if (layers.isEmpty()) {
             layers.add(MinecraftRenderLayer.SOLID);
         }
         List<RenderType> renderTypes = new ArrayList<>(layers.size());
-        for (Location layer : layers) {
+        for (Key<Key.RenderLayer> layer : layers) {
             renderTypes.add(MinecraftRenderLayer.toRenderType(layer));
         }
         return ChunkRenderTypeSet.of(renderTypes);
@@ -67,7 +67,7 @@ public final class NeoForgeNexoBakedModel<M, U> extends NexoBakedModel<M, U> {
             return graphics.quads(side);
         }
         List<BakedQuad> result = null;
-        for (Location layer : graphics.layers()) {
+        for (Key<Key.RenderLayer> layer : graphics.layers()) {
             if (MinecraftRenderLayer.toRenderType(layer) == renderType) {
                 List<BakedQuad> quads = graphics.quads(layer, side);
                 if (!quads.isEmpty()) {
@@ -90,9 +90,9 @@ public final class NeoForgeNexoBakedModel<M, U> extends NexoBakedModel<M, U> {
         if (model.type == ItemStack.class) {
             // Static baked models are feature-level, so the bake result does not depend on the stack contents.
             BakedMinecraftGraphics3D graphics = bakedByItem.computeIfAbsent(stack.getItem(), ignored -> bake(model.type.cast(stack)));
-            Set<Location> layers = graphics.layers();
+            Set<Key<Key.RenderLayer>> layers = graphics.layers();
             List<BakedModel> passes = new ArrayList<>(layers.size());
-            for (Location layer : layers) {
+            for (Key<Key.RenderLayer> layer : layers) {
                 List<BakedQuad> quads = graphics.allQuads(layer);
                 if (quads.isEmpty()) {
                     continue;

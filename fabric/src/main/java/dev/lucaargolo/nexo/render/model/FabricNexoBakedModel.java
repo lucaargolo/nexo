@@ -1,6 +1,6 @@
 package dev.lucaargolo.nexo.render.model;
 
-import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.render.BakedMinecraftGraphics3D;
@@ -35,7 +35,7 @@ import java.util.function.Supplier;
 public final class FabricNexoBakedModel<M, U> extends NexoBakedModel<M, U> implements FabricBakedModel {
 
     private final @NotNull Renderer renderer;
-    private final @NotNull Map<Location, RenderMaterial> materials = new ConcurrentHashMap<>();
+    private final @NotNull Map<Key<Key.RenderLayer>, RenderMaterial> materials = new ConcurrentHashMap<>();
 
     public FabricNexoBakedModel(@NotNull NexoUnbakedModel<M, U> model, @NotNull Function<Material, TextureAtlasSprite> textureGetter, @NotNull Matrix4f modelTransform, boolean ambientOcclusion, @NotNull ItemTransforms transforms, @NotNull TextureAtlasSprite particle) {
         super(model, textureGetter, modelTransform, ambientOcclusion, transforms, particle);
@@ -81,7 +81,7 @@ public final class FabricNexoBakedModel<M, U> extends NexoBakedModel<M, U> imple
 
     private void emit(@NotNull BakedMinecraftGraphics3D graphics, @NotNull RenderContext context) {
         QuadEmitter emitter = context.getEmitter();
-        for (Location layer : graphics.layers()) {
+        for (Key<Key.RenderLayer> layer : graphics.layers()) {
             RenderMaterial material = materialFor(layer);
             for (Direction direction : Direction.values()) {
                 for (BakedQuad quad : graphics.quads(layer, direction)) {
@@ -94,14 +94,14 @@ public final class FabricNexoBakedModel<M, U> extends NexoBakedModel<M, U> imple
         }
     }
 
-    private @NotNull RenderMaterial materialFor(@NotNull Location layer) {
+    private @NotNull RenderMaterial materialFor(@NotNull Key<Key.RenderLayer> layer) {
         return materials.computeIfAbsent(layer, key -> {
             MaterialFinder finder = renderer.materialFinder();
             return finder.clear().blendMode(toBlendMode(key)).find();
         });
     }
 
-    private static @NotNull BlendMode toBlendMode(@NotNull Location layer) {
+    private static @NotNull BlendMode toBlendMode(@NotNull Key<Key.RenderLayer> layer) {
         if (MinecraftRenderLayer.CUTOUT.equals(layer)) {
             return BlendMode.CUTOUT;
         }

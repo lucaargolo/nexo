@@ -2,7 +2,7 @@ package dev.lucaargolo.nexo.render;
 
 import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.util.BlendMode;
-import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
 import net.minecraft.client.renderer.RenderType;
@@ -12,19 +12,19 @@ import org.jetbrains.annotations.Nullable;
 @SideExclusive(Side.CLIENT)
 public final class MinecraftRenderLayer {
 
-    public static final @NotNull Location SOLID = Location.of("minecraft", "solid");
-    public static final @NotNull Location CUTOUT = Location.of("minecraft", "cutout");
-    public static final @NotNull Location CUTOUT_MIPPED = Location.of("minecraft", "cutout_mipped");
-    public static final @NotNull Location TRANSLUCENT = Location.of("minecraft", "translucent");
-    public static final @NotNull Location TRIPWIRE = Location.of("minecraft", "tripwire");
+    public static final @NotNull Key<Key.RenderLayer> SOLID = Key.create("minecraft", "solid");
+    public static final @NotNull Key<Key.RenderLayer> CUTOUT = Key.create("minecraft", "cutout");
+    public static final @NotNull Key<Key.RenderLayer> CUTOUT_MIPPED = Key.create("minecraft", "cutout_mipped");
+    public static final @NotNull Key<Key.RenderLayer> TRANSLUCENT = Key.create("minecraft", "translucent");
+    public static final @NotNull Key<Key.RenderLayer> TRIPWIRE = Key.create("minecraft", "tripwire");
 
     private MinecraftRenderLayer() {
 
     }
 
-    public static @NotNull Location resolve(@Nullable Material<?> material) {
+    public static @NotNull Key<Key.RenderLayer> resolve(@Nullable Material<?> material) {
         if (material != null) {
-            Location explicit = material.layer();
+            Key<Key.RenderLayer> explicit = material.layer();
             if (explicit != null) {
                 return explicit;
             }
@@ -35,7 +35,7 @@ public final class MinecraftRenderLayer {
         return SOLID;
     }
 
-    public static boolean isKnown(@Nullable Location layer) {
+    public static boolean isKnown(@Nullable Key<Key.RenderLayer> layer) {
         return SOLID.equals(layer)
                 || CUTOUT.equals(layer)
                 || CUTOUT_MIPPED.equals(layer)
@@ -43,7 +43,7 @@ public final class MinecraftRenderLayer {
                 || TRIPWIRE.equals(layer);
     }
 
-    public static int rank(@Nullable Location layer) {
+    public static int rank(@Nullable Key<Key.RenderLayer> layer) {
         if (TRANSLUCENT.equals(layer)) {
             return 2;
         }
@@ -53,7 +53,7 @@ public final class MinecraftRenderLayer {
         return 0;
     }
 
-    public static @NotNull RenderType toRenderType(@NotNull Location layer) {
+    public static @NotNull RenderType toRenderType(@NotNull Key<Key.RenderLayer> layer) {
         if (CUTOUT.equals(layer)) {
             return RenderType.cutout();
         }
@@ -69,7 +69,7 @@ public final class MinecraftRenderLayer {
         return RenderType.solid();
     }
 
-    public static @Nullable Location fromRenderType(@NotNull RenderType renderType) {
+    public static @Nullable Key<Key.RenderLayer> fromRenderType(@NotNull RenderType renderType) {
         if (renderType == RenderType.solid()) {
             return SOLID;
         }

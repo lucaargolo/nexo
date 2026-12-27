@@ -3,7 +3,7 @@ package dev.lucaargolo.nexo.feature.fluid;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
-import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes;
@@ -19,7 +19,7 @@ public class FabricMinecraftFluid extends MinecraftFluid {
     }
 
     @Override
-    public @Nullable SoundUnit sound(@NotNull Location type, @NotNull FluidUnit unit) {
+    public @Nullable SoundUnit sound(@NotNull Key<Key.FluidSound> type, @NotNull FluidUnit unit) {
         FluidVariant variant = FluidVariant.of(this.fluid());
         if (variant.isBlank()) {
             return null;

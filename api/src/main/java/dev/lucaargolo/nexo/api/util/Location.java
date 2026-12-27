@@ -8,14 +8,14 @@ import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
-public final class Location {
+public sealed class Location permits Key {
 
     private static final @NotNull Map<String, Map<String, Location>> CACHE = new ConcurrentHashMap<>();
 
     private final @NotNull String namespace;
     private final @NotNull String path;
 
-    private Location(@NotNull String namespace, @NotNull String path) {
+    protected Location(@NotNull String namespace, @NotNull String path) {
         this.namespace = namespace;
         this.path = path;
     }
@@ -30,11 +30,9 @@ public final class Location {
 
     @Override
     public boolean equals(@Nullable Object o) {
-        if (o == null || getClass() != o.getClass()) {
+        if (!(o instanceof Location that)) {
             return false;
         }
-
-        Location that = (Location) o;
         return namespace.equals(that.namespace) && path.equals(that.path);
     }
 
@@ -93,7 +91,7 @@ public final class Location {
         return Location.of(value.substring(0, separator), value.substring(separator + 1));
     }
 
-    private static boolean valid(@NotNull String value, boolean path) {
+    static boolean valid(@NotNull String value, boolean path) {
         if (value.isEmpty()) {
             return false;
         }

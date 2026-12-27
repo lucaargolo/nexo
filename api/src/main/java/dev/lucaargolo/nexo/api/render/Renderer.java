@@ -1,6 +1,6 @@
 package dev.lucaargolo.nexo.api.render;
 
-import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Key;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -21,7 +21,7 @@ public interface Renderer<G extends Graphics2D, U> {
         return materials().get(name);
     }
 
-    default @NotNull Transform transform(@NotNull Location location) {
+    default @NotNull Transform transform(@NotNull Key<Key.ModelTransform> key) {
         return new Transform(new Vector3f(), new Vector3f(), new Vector3f(1.0F, 1.0F, 1.0F));
     }
 
@@ -33,7 +33,7 @@ public interface Renderer<G extends Graphics2D, U> {
         return true;
     }
 
-    default @Nullable Vector3f light(@NotNull Location location) {
+    default @Nullable Vector3f light(@NotNull Key<Key.ModelLight> key) {
         return null;
     }
 

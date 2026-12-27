@@ -12,6 +12,7 @@ import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.resource.audio.AudioResource;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
 import dev.lucaargolo.nexo.unit.sound.MinecraftSoundUnit;
@@ -87,7 +88,7 @@ public class MinecraftAudioHandler {
 
     public @Nullable SoundUnit playLocal(
             @NotNull SoundBase sound,
-            @Nullable Location channel,
+            @Nullable Key<Key.SoundChannel> channel,
             float volume,
             float pitch,
             boolean looping
@@ -126,7 +127,7 @@ public class MinecraftAudioHandler {
     public @Nullable SoundUnit playReceiver(
             @NotNull PacketReceiver receiver,
             @NotNull SoundBase sound,
-            @Nullable Location channel,
+            @Nullable Key<Key.SoundChannel> channel,
             float volume,
             float pitch,
             boolean looping
@@ -197,7 +198,7 @@ public class MinecraftAudioHandler {
             @Nullable EntityUnit except,
             @NotNull SoundBase sound,
             @NotNull Vector3d pos,
-            @Nullable Location channel,
+            @Nullable Key<Key.SoundChannel> channel,
             float volume,
             float pitch,
             boolean looping
@@ -262,7 +263,7 @@ public class MinecraftAudioHandler {
             @NotNull Entity entity,
             @NotNull EntityUnit entityUnit,
             @NotNull SoundBase sound,
-            @Nullable Location channel,
+            @Nullable Key<Key.SoundChannel> channel,
             float volume,
             float pitch,
             boolean looping
@@ -320,11 +321,11 @@ public class MinecraftAudioHandler {
         return null;
     }
 
-    public void stopLocal(@Nullable SoundBase sound, @Nullable Location channel) {
+    public void stopLocal(@Nullable SoundBase sound, @Nullable Key<Key.SoundChannel> channel) {
         stopClient(sound != null ? sound.location() : null, channel);
     }
 
-    public void stopReceiver(@NotNull PacketReceiver receiver, @Nullable SoundBase sound, @Nullable Location channel) {
+    public void stopReceiver(@NotNull PacketReceiver receiver, @Nullable SoundBase sound, @Nullable Key<Key.SoundChannel> channel) {
         Objects.requireNonNull(receiver, "receiver");
         Location soundLocation = sound != null ? sound.location() : null;
 
@@ -394,7 +395,7 @@ public class MinecraftAudioHandler {
                 sound,
                 sound.role(),
                 payload.playbackId(),
-                payload.channel(),
+                payload.channel() != null ? Key.create(payload.channel()) : null,
                 payload.volume(),
                 payload.pitch(),
                 payload.looping(),
@@ -421,7 +422,7 @@ public class MinecraftAudioHandler {
         if (payload.playbackId() != null) {
             stopClient(payload.playbackId());
         } else {
-            stopClient(payload.sound(), payload.channel());
+            stopClient(payload.sound(), payload.channel() != null ? Key.create(payload.channel()) : null);
         }
     }
 
@@ -433,7 +434,7 @@ public class MinecraftAudioHandler {
 
     }
 
-    protected void stopClient(@Nullable Location soundLocation, @Nullable Location channel) {
+    protected void stopClient(@Nullable Location soundLocation, @Nullable Key<Key.SoundChannel> channel) {
 
     }
 
@@ -441,7 +442,7 @@ public class MinecraftAudioHandler {
         return null;
     }
 
-    private @NotNull SoundUnit playLocalClient(@NotNull MinecraftSoundUnit soundUnit, @Nullable Location effectiveChannel) {
+    private @NotNull SoundUnit playLocalClient(@NotNull MinecraftSoundUnit soundUnit, @Nullable Key<Key.SoundChannel> effectiveChannel) {
         MinecraftSoundUnit toPlay = Objects.equals(effectiveChannel, soundUnit.channel()) ? soundUnit : new MinecraftSoundUnit(
                 nexo,
                 soundUnit.feature(),

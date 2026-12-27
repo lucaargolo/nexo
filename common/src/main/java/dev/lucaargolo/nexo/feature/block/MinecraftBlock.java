@@ -17,6 +17,7 @@ import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.util.Interaction;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Orientation;
 import dev.lucaargolo.nexo.api.util.math.Shape;
@@ -158,7 +159,7 @@ public class MinecraftBlock extends BlockBase {
     }
 
     @Override
-    public @NotNull Shape shape(@NotNull Location layer, @NotNull BlockUnit block, @Nullable EntityUnit entity) {
+    public @NotNull Shape shape(@NotNull Key<Key.BlockShape> type, @NotNull BlockUnit block, @Nullable EntityUnit entity) {
         MinecraftBlockUnit minecraftBlock = (MinecraftBlockUnit) block;
         BlockState state = minecraftBlock.get();
         MinecraftWorldUnit world = minecraftBlock.world();
@@ -166,29 +167,29 @@ public class MinecraftBlock extends BlockBase {
         BlockGetter getter = world != null ? world.get() : EmptyBlockGetter.INSTANCE;
         BlockPos blockPos = pos != null ? new BlockPos(pos.x(), pos.y(), pos.z()) : BlockPos.ZERO;
         CollisionContext context = entity != null ? CollisionContext.of(((MinecraftEntityUnit<?>) entity).get()) : CollisionContext.empty();
-        if (layer.equals(MinecraftShape.OUTLINE)) {
+        if (type.equals(MinecraftShape.OUTLINE)) {
             return MinecraftShape.fromVoxelShape(state.getShape(getter, blockPos, context));
         }
-        if (layer.equals(MinecraftShape.COLLISION)) {
+        if (type.equals(MinecraftShape.COLLISION)) {
             return MinecraftShape.fromVoxelShape(state.getCollisionShape(getter, blockPos, context));
         }
-        if (layer.equals(MinecraftShape.OCCLUSION)) {
+        if (type.equals(MinecraftShape.OCCLUSION)) {
             return MinecraftShape.fromVoxelShape(state.getOcclusionShape(getter, blockPos));
         }
-        if (layer.equals(MinecraftShape.SUPPORT)) {
+        if (type.equals(MinecraftShape.SUPPORT)) {
             return MinecraftShape.fromVoxelShape(state.getBlockSupportShape(getter, blockPos));
         }
-        if (layer.equals(MinecraftShape.VISUAL)) {
+        if (type.equals(MinecraftShape.VISUAL)) {
             return MinecraftShape.fromVoxelShape(state.getVisualShape(getter, blockPos, context));
         }
-        if (layer.equals(MinecraftShape.INTERACTION)) {
+        if (type.equals(MinecraftShape.INTERACTION)) {
             return MinecraftShape.fromVoxelShape(state.getInteractionShape(getter, blockPos));
         }
         return Shape.EMPTY;
     }
 
     @Override
-    public @Nullable SoundUnit sound(@NotNull Location type, @NotNull BlockUnit block) {
+    public @Nullable SoundUnit sound(@NotNull Key<Key.BlockSound> type, @NotNull BlockUnit block) {
         SoundType soundType = ((MinecraftBlockUnit) block).get().getSoundType();
         SoundEvent event;
         if (type.equals(MinecraftSound.BLOCK_BREAK)) {
@@ -287,7 +288,7 @@ public class MinecraftBlock extends BlockBase {
         });
         boolean overridesSound;
         try {
-            overridesSound = block.getClass().getMethod("sound", Location.class, BlockUnit.class).getDeclaringClass() != BlockBase.class;
+            overridesSound = block.getClass().getMethod("sound", Key.class, BlockUnit.class).getDeclaringClass() != BlockBase.class;
         } catch (NoSuchMethodException e) {
             overridesSound = false;
         }
@@ -321,7 +322,7 @@ public class MinecraftBlock extends BlockBase {
         }
         boolean overridesShape;
         try {
-            overridesShape = block.getClass().getMethod("shape", Location.class, BlockUnit.class, EntityUnit.class).getDeclaringClass() != BlockBase.class;
+            overridesShape = block.getClass().getMethod("shape", Key.class, BlockUnit.class, EntityUnit.class).getDeclaringClass() != BlockBase.class;
         } catch (NoSuchMethodException e) {
             overridesShape = false;
         }

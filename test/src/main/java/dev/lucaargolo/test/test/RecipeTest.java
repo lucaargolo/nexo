@@ -53,6 +53,7 @@ import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
 import dev.lucaargolo.nexo.api.unit.test.TestUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Interaction;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.test.NexoTestMod;
 import dev.lucaargolo.test.util.ImageAssertions;
@@ -514,13 +515,13 @@ public final class RecipeTest {
             }
 
             @Override
-            public @NotNull Transform transform(@NotNull Location location) {
-                return furnaceOffRenderer.transform(location);
+            public @NotNull Transform transform(@NotNull Key<Key.ModelTransform> key) {
+                return furnaceOffRenderer.transform(key);
             }
 
             @Override
-            public @Nullable Vector3f light(@NotNull Location location) {
-                return furnaceOffRenderer.light(location);
+            public @Nullable Vector3f light(@NotNull Key<Key.ModelLight> key) {
+                return furnaceOffRenderer.light(key);
             }
 
             @Override

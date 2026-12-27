@@ -6,7 +6,7 @@ import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
-import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import net.minecraft.sounds.SoundEvent;
@@ -21,7 +21,7 @@ public final class MinecraftSoundUnit extends SoundUnit implements MinecraftUnit
 
     private final @NotNull NexoMinecraft nexo;
     private final @NotNull UUID playbackId;
-    private final @Nullable Location channel;
+    private final @Nullable Key<Key.SoundChannel> channel;
     private float volume;
     private float pitch;
     private boolean looping;
@@ -39,7 +39,7 @@ public final class MinecraftSoundUnit extends SoundUnit implements MinecraftUnit
             @NotNull SoundBase feature,
             @Nullable Role role,
             @NotNull UUID playbackId,
-            @Nullable Location channel,
+            @Nullable Key<Key.SoundChannel> channel,
             float volume,
             float pitch,
             boolean looping,
@@ -77,7 +77,7 @@ public final class MinecraftSoundUnit extends SoundUnit implements MinecraftUnit
     }
 
     @Override
-    public @Nullable Location channel() {
+    public @Nullable Key<Key.SoundChannel> channel() {
         return channel;
     }
 

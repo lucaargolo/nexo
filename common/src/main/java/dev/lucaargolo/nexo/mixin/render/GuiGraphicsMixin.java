@@ -2,7 +2,7 @@ package dev.lucaargolo.nexo.mixin.render;
 
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
-import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.render.model.NexoBakedModel;
 import dev.lucaargolo.nexo.render.model.NexoUnbakedModel;
 import net.minecraft.client.gui.GuiGraphics;
@@ -23,7 +23,7 @@ import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 public abstract class GuiGraphicsMixin {
 
     @Unique
-    private static final Location GUI_LOCATION = Location.of("minecraft", "gui");
+    private static final Key<Key.ModelLight> GUI_LOCATION = Key.create("minecraft", "gui");
 
     @Inject(
             method = "renderItem(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;IIII)V",

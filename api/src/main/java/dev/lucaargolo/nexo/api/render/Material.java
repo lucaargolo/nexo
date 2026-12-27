@@ -2,6 +2,7 @@ package dev.lucaargolo.nexo.api.render;
 
 import dev.lucaargolo.nexo.api.render.shader.Shader;
 import dev.lucaargolo.nexo.api.render.util.*;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Pair;
 import org.jetbrains.annotations.NotNull;
@@ -16,7 +17,7 @@ public final class Material<T> {
     private final float @NotNull [] color;
     private @NotNull CullMode cullMode;
     private @NotNull BlendMode blendMode;
-    private @Nullable Location layer;
+    private @Nullable Key<Key.RenderLayer> layer;
     private @Nullable Shader shader;
     private @NotNull TextureFilter minFilter;
     private @NotNull TextureFilter magFilter;
@@ -28,7 +29,7 @@ public final class Material<T> {
             float @NotNull [] color,
             @NotNull CullMode cullMode,
             @NotNull BlendMode blendMode,
-            @Nullable Location layer,
+            @Nullable Key<Key.RenderLayer> layer,
             @Nullable Shader shader,
             @NotNull TextureFilter minFilter,
             @NotNull TextureFilter magFilter,
@@ -50,7 +51,7 @@ public final class Material<T> {
         this.wrapT = Objects.requireNonNull(wrapT, "wrapT");
     }
 
-    public Material(@Nullable Pair<Location, T> texture, float @NotNull [] color, @NotNull CullMode cullMode, @NotNull BlendMode blendMode, @Nullable Location layer) {
+    public Material(@Nullable Pair<Location, T> texture, float @NotNull [] color, @NotNull CullMode cullMode, @NotNull BlendMode blendMode, @Nullable Key<Key.RenderLayer> layer) {
         this(texture, color, cullMode, blendMode, layer, null, TextureFilter.NEAREST, TextureFilter.NEAREST, TextureWrap.CLAMP, TextureWrap.CLAMP);
     }
 
@@ -62,7 +63,7 @@ public final class Material<T> {
         this(new Pair<>(location, texture), color, cullMode, blendMode);
     }
 
-    public Material(@NotNull Location location, @NotNull T texture, float @NotNull [] color, @NotNull CullMode cullMode, @NotNull BlendMode blendMode, @Nullable Location layer) {
+    public Material(@NotNull Location location, @NotNull T texture, float @NotNull [] color, @NotNull CullMode cullMode, @NotNull BlendMode blendMode, @Nullable Key<Key.RenderLayer> layer) {
         this(new Pair<>(location, texture), color, cullMode, blendMode, layer);
     }
 
@@ -82,7 +83,7 @@ public final class Material<T> {
         return blendMode;
     }
 
-    public @Nullable Location layer() {
+    public @Nullable Key<Key.RenderLayer> layer() {
         return layer;
     }
 
@@ -157,7 +158,7 @@ public final class Material<T> {
         return this;
     }
 
-    public @NotNull Material<T> withLayer(@Nullable Location layer) {
+    public @NotNull Material<T> withLayer(@Nullable Key<Key.RenderLayer> layer) {
         this.layer = layer;
         return this;
     }

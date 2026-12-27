@@ -4,6 +4,7 @@ import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -30,7 +31,7 @@ public abstract class SoundBase extends Feature<SoundBase, SoundUnit> {
         return List.of();
     }
 
-    public @Nullable Location channel() {
+    public @Nullable Key<Key.SoundChannel> channel() {
         return null;
     }
 

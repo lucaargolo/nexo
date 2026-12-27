@@ -8,6 +8,7 @@ import dev.lucaargolo.nexo.api.render.Graphics3D;
 import dev.lucaargolo.nexo.api.render.Renderer;
 import dev.lucaargolo.nexo.api.render.StaticRenderer;
 import dev.lucaargolo.nexo.api.render.Transform;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
@@ -100,7 +101,7 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
         };
     }
 
-    public static @NotNull ItemTransforms getItemTransforms(@NotNull Function<Location, Transform> function) {
+    public static @NotNull ItemTransforms getItemTransforms(@NotNull Function<Key<Key.ModelTransform>, Transform> function) {
         ItemTransform thirdPersonRight = transform(function, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND);
         ItemTransform thirdPersonLeft = transform(function, ItemDisplayContext.THIRD_PERSON_LEFT_HAND);
         ItemTransform firstPersonRight = transform(function, ItemDisplayContext.FIRST_PERSON_RIGHT_HAND);
@@ -140,11 +141,11 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
     }
 
     private static @NotNull ItemTransform transform(
-            @NotNull Function<Location, Transform> function,
+            @NotNull Function<Key<Key.ModelTransform>, Transform> function,
             @NotNull ItemDisplayContext context
     ) {
-        Location location = Location.of("minecraft", context.getSerializedName());
-        Transform transform = function.apply(location);
+        Key<Key.ModelTransform> key = Key.create("minecraft", context.getSerializedName());
+        Transform transform = function.apply(key);
         return new ItemTransform(
                 new Vector3f(transform.rotation()),
                 new Vector3f(transform.translation()).mul(0.0625F),
@@ -154,22 +155,22 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
 
     public static final class NexoBuiltInModel extends BuiltInModel {
 
-        private static final @NotNull Location GUI_LOCATION = Location.of("minecraft", "gui");
+        private static final @NotNull Key<Key.ModelLight> GUI_LOCATION = Key.create("minecraft", "gui");
 
-        private final @NotNull Function<Location, @Nullable Vector3f> light;
+        private final @NotNull Function<Key<Key.ModelLight>, @Nullable Vector3f> light;
 
         private NexoBuiltInModel(
                 @NotNull ItemTransforms transforms,
                 @NotNull ItemOverrides overrides,
                 @NotNull TextureAtlasSprite particle,
-                @NotNull Function<Location, @Nullable Vector3f> light
+                @NotNull Function<Key<Key.ModelLight>, @Nullable Vector3f> light
         ) {
             super(transforms, overrides, particle, light.apply(GUI_LOCATION) == null);
             this.light = light;
         }
 
-        public @Nullable Vector3f light(@NotNull Location location) {
-            return light.apply(location);
+        public @Nullable Vector3f light(@NotNull Key<Key.ModelLight> key) {
+            return light.apply(key);
         }
     }
 

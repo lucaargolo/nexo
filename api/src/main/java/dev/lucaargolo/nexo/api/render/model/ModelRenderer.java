@@ -4,7 +4,7 @@ import dev.lucaargolo.nexo.api.render.*;
 import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
 import dev.lucaargolo.nexo.api.render.util.VertexLayout;
 import dev.lucaargolo.nexo.api.resource.model.ModelResource;
-import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Key;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
@@ -71,8 +71,8 @@ public final class ModelRenderer<U> implements StaticRenderer<Graphics3D, U> {
     }
 
     @Override
-    public @NotNull Transform transform(@NotNull Location location) {
-        Transform transform = compiled().transform(location);
+    public @NotNull Transform transform(@NotNull Key<Key.ModelTransform> key) {
+        Transform transform = compiled().transform(key);
         if (transform != null) {
             return transform;
         }
@@ -90,8 +90,8 @@ public final class ModelRenderer<U> implements StaticRenderer<Graphics3D, U> {
     }
 
     @Override
-    public @Nullable Vector3f light(@NotNull Location location) {
-        Vector3f light = compiled().light(location);
+    public @Nullable Vector3f light(@NotNull Key<Key.ModelLight> key) {
+        Vector3f light = compiled().light(key);
         return light == null ? null : new Vector3f(light);
     }
 
@@ -107,17 +107,17 @@ public final class ModelRenderer<U> implements StaticRenderer<Graphics3D, U> {
     private record CompiledModel(
             @NotNull List<@NotNull DrawCall<Graphics3D>> calls,
             @NotNull Map<@NotNull String, @NotNull Material<?>> materials,
-            @NotNull Map<@NotNull Location, @NotNull Transform> transforms,
+            @NotNull Map<@NotNull Key<Key.ModelTransform>, @NotNull Transform> transforms,
             boolean shade,
-            @NotNull Map<@NotNull Location, @NotNull Vector3f> lights
+            @NotNull Map<@NotNull Key<Key.ModelLight>, @NotNull Vector3f> lights
     ) {
 
-        public @Nullable Transform transform(@NotNull Location location) {
-            return transforms.get(location);
+        public @Nullable Transform transform(@NotNull Key<Key.ModelTransform> key) {
+            return transforms.get(key);
         }
 
-        public @Nullable Vector3f light(@NotNull Location location) {
-            return lights.get(location);
+        public @Nullable Vector3f light(@NotNull Key<Key.ModelLight> key) {
+            return lights.get(key);
         }
     }
 }

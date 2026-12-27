@@ -5,6 +5,7 @@ import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.biome.BiomeUnit;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -36,15 +37,15 @@ public abstract class BiomeBase extends Feature<BiomeBase, BiomeUnit> {
         return 0.5F;
     }
 
-    public @Nullable Location precipitation() {
+    public @Nullable Key<Key.BiomePrecipitation> precipitation() {
         return null;
     }
 
-    public @Nullable Integer color(@NotNull Location type) {
+    public @Nullable Integer color(@NotNull Key<Key.BiomeColor> type) {
         return null;
     }
 
-    public @Nullable SoundUnit sound(@NotNull Location type) {
+    public @Nullable SoundUnit sound(@NotNull Key<Key.BiomeSound> type) {
         return null;
     }
 
@@ -101,7 +102,7 @@ public abstract class BiomeBase extends Feature<BiomeBase, BiomeUnit> {
 
     public record Spawn(
             @NotNull Location entity,
-            @NotNull Location category,
+            @NotNull Key<Key.SpawnCategory> category,
             int weight,
             int minCount,
             int maxCount
