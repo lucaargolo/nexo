@@ -2,26 +2,24 @@ package dev.lucaargolo.nexo.api.feature.world.biome;
 
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
-import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
+import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 public final class SimpleBiome extends BiomeBase {
 
     private final float temperature;
     private final float humidity;
-    private final int fog;
-    private final int water;
-    private final int waterFog;
-    private final int sky;
-    private final @Nullable Integer foliage;
-    private final @Nullable Integer grass;
-    private final @Nullable SoundBase ambient;
+    private final @Nullable Location precipitation;
+    private final @NotNull Map<@NotNull Location, @NotNull Integer> colors;
+    private final @NotNull Map<@NotNull Location, @NotNull SoundUnit> sounds;
     private final @Nullable BlockBase surface;
     private final @Nullable BlockBase subsurface;
     private final int depth;
@@ -31,13 +29,9 @@ public final class SimpleBiome extends BiomeBase {
     private SimpleBiome(@NotNull Builder builder) {
         this.temperature = builder.temperature;
         this.humidity = builder.humidity;
-        this.fog = builder.fog;
-        this.water = builder.water;
-        this.waterFog = builder.waterFog;
-        this.sky = builder.sky;
-        this.foliage = builder.foliage;
-        this.grass = builder.grass;
-        this.ambient = builder.ambient;
+        this.precipitation = builder.precipitation;
+        this.colors = Map.copyOf(builder.colors);
+        this.sounds = Map.copyOf(builder.sounds);
         this.surface = builder.surface;
         this.subsurface = builder.subsurface;
         this.depth = builder.depth;
@@ -53,6 +47,11 @@ public final class SimpleBiome extends BiomeBase {
     @Override
     public float humidity() {
         return humidity;
+    }
+
+    @Override
+    public @Nullable Location precipitation() {
+        return precipitation;
     }
 
     @Override
@@ -76,38 +75,13 @@ public final class SimpleBiome extends BiomeBase {
     }
 
     @Override
-    public int fogColor() {
-        return fog;
+    public @Nullable Integer color(@NotNull Location type) {
+        return colors.get(type);
     }
 
     @Override
-    public int waterColor() {
-        return water;
-    }
-
-    @Override
-    public int waterFogColor() {
-        return waterFog;
-    }
-
-    @Override
-    public int skyColor() {
-        return sky;
-    }
-
-    @Override
-    public @Nullable Integer foliageColor() {
-        return foliage;
-    }
-
-    @Override
-    public @Nullable Integer grassColor() {
-        return grass;
-    }
-
-    @Override
-    public @Nullable SoundBase ambientSound() {
-        return ambient;
+    public @Nullable SoundUnit sound(@NotNull Location type) {
+        return sounds.get(type);
     }
 
     @Override
@@ -123,18 +97,19 @@ public final class SimpleBiome extends BiomeBase {
 
         private float temperature = 10.0F;
         private float humidity = 0.5F;
-        private int fog = 0xC0D8FF;
-        private int water = 0x3F76E4;
-        private int waterFog = 0x050533;
-        private int sky = 0x78A7FF;
-        private @Nullable Integer foliage;
-        private @Nullable Integer grass;
-        private @Nullable SoundBase ambient;
+        private @Nullable Location precipitation;
+        private final @NotNull Map<@NotNull Location, @NotNull Integer> colors = new LinkedHashMap<>();
+        private final @NotNull Map<@NotNull Location, @NotNull SoundUnit> sounds = new LinkedHashMap<>();
         private @Nullable BlockBase surface;
         private @Nullable BlockBase subsurface;
         private int depth = 3;
         private final @NotNull List<@NotNull Spawn> spawns = new ArrayList<>();
         private final @NotNull List<@NotNull Placement> placements = new ArrayList<>();
+
+        public @NotNull Builder precipitation(@Nullable Location value) {
+            this.precipitation = value;
+            return this;
+        }
 
         public @NotNull Builder climate(float temperature, float humidity) {
             this.temperature = temperature;
@@ -152,38 +127,13 @@ public final class SimpleBiome extends BiomeBase {
             return this;
         }
 
-        public @NotNull Builder skyColor(int value) {
-            this.sky = value;
+        public @NotNull Builder color(@NotNull Location type, int value) {
+            this.colors.put(Objects.requireNonNull(type, "type"), value);
             return this;
         }
 
-        public @NotNull Builder fogColor(int value) {
-            this.fog = value;
-            return this;
-        }
-
-        public @NotNull Builder waterColor(int value) {
-            this.water = value;
-            return this;
-        }
-
-        public @NotNull Builder waterFogColor(int value) {
-            this.waterFog = value;
-            return this;
-        }
-
-        public @NotNull Builder foliageColor(int value) {
-            this.foliage = value;
-            return this;
-        }
-
-        public @NotNull Builder grassColor(int value) {
-            this.grass = value;
-            return this;
-        }
-
-        public @NotNull Builder ambientSound(@NotNull SoundBase value) {
-            this.ambient = value;
+        public @NotNull Builder sound(@NotNull Location type, @NotNull SoundUnit value) {
+            this.sounds.put(Objects.requireNonNull(type, "type"), Objects.requireNonNull(value, "value"));
             return this;
         }
 
@@ -192,11 +142,11 @@ public final class SimpleBiome extends BiomeBase {
             return this;
         }
 
-        public @NotNull Builder spawn(@NotNull Location entity, @NotNull Spawn.Category category, int weight, int minCount, int maxCount) {
+        public @NotNull Builder spawn(@NotNull Location entity, @NotNull Location category, int weight, int minCount, int maxCount) {
             return spawn(new Spawn(entity, category, weight, minCount, maxCount));
         }
 
-        public @NotNull Builder spawn(@NotNull EntityBase entity, @NotNull Spawn.Category category, int weight, int minCount, int maxCount) {
+        public @NotNull Builder spawn(@NotNull EntityBase entity, @NotNull Location category, int weight, int minCount, int maxCount) {
             return spawn(new Spawn(entity.location(), category, weight, minCount, maxCount));
         }
 

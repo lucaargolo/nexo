@@ -5,6 +5,7 @@ import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
+import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
@@ -105,8 +106,12 @@ public class MinecraftFluid extends FluidBase {
         return this.holder.value();
     }
 
-    protected @Nullable SoundBase wrapSound(@Nullable SoundEvent sound) {
-        return sound != null ? MinecraftFeature.SOUND.convert(this.nexo, sound) : null;
+    protected @Nullable SoundUnit wrapSound(@Nullable SoundEvent sound) {
+        if (sound == null) {
+            return null;
+        }
+        SoundBase wrapped = MinecraftFeature.SOUND.convert(this.nexo, sound);
+        return this.nexo.unit(wrapped);
     }
 
     public static FluidBase register(NexoMinecraft nexo, FluidBase fluid) {

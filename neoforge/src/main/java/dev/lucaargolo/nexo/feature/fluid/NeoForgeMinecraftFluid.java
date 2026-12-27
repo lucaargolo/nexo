@@ -1,8 +1,11 @@
 package dev.lucaargolo.nexo.feature.fluid;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
+import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
+import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -21,13 +24,17 @@ public class NeoForgeMinecraftFluid extends MinecraftFluid {
     }
 
     @Override
-    public @Nullable SoundBase fillSound() {
-        return this.wrapSound(this.fluid().getFluidType().getSound(SoundActions.BUCKET_FILL));
-    }
-
-    @Override
-    public @Nullable SoundBase emptySound() {
-        return this.wrapSound(this.fluid().getFluidType().getSound(SoundActions.BUCKET_EMPTY));
+    public @Nullable SoundUnit sound(@NotNull Location type, @NotNull FluidUnit unit) {
+        if (type.equals(MinecraftSound.FLUID_FILL)) {
+            return this.wrapSound(this.fluid().getFluidType().getSound(SoundActions.BUCKET_FILL));
+        }
+        if (type.equals(MinecraftSound.FLUID_EMPTY)) {
+            return this.wrapSound(this.fluid().getFluidType().getSound(SoundActions.BUCKET_EMPTY));
+        }
+        if (type.equals(MinecraftSound.FLUID_VAPORIZE)) {
+            return this.wrapSound(this.fluid().getFluidType().getSound(SoundActions.FLUID_VAPORIZE));
+        }
+        return null;
     }
 
     @Override

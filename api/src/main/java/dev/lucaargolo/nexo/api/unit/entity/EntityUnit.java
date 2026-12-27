@@ -2,7 +2,6 @@ package dev.lucaargolo.nexo.api.unit.entity;
 
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.Universe;
-import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.DataProvider;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.SideProvider;
@@ -18,6 +17,7 @@ import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Raycast;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
@@ -123,9 +123,9 @@ public abstract class EntityUnit extends Unit<EntityBase> implements SideProvide
 
     public abstract boolean teleport(@NotNull WorldUnit world, @NotNull Vector3d position);
 
-    public abstract @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull SoundChannel channel, float volume, float pitch, boolean looping);
+    public abstract @Nullable SoundUnit playSound(@NotNull SoundBase sound, @Nullable Location channel, float volume, float pitch, boolean looping);
 
-    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull SoundChannel channel, float volume, float pitch) {
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @Nullable Location channel, float volume, float pitch) {
         return playSound(sound, channel, volume, pitch, false);
     }
 
@@ -137,7 +137,7 @@ public abstract class EntityUnit extends Unit<EntityBase> implements SideProvide
         return playSound(sound, sound.channel(), 1.0F, 1.0F, false);
     }
 
-    public @Nullable SoundUnit sendSound(@NotNull SoundBase sound, @NotNull SoundChannel channel, float volume, float pitch, boolean looping) {
+    public @Nullable SoundUnit sendSound(@NotNull SoundBase sound, @Nullable Location channel, float volume, float pitch, boolean looping) {
         return nexo.playSound(this, sound, channel, volume, pitch, looping);
     }
 

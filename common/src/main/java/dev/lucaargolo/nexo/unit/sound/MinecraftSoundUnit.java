@@ -2,11 +2,11 @@ package dev.lucaargolo.nexo.unit.sound;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.audio.SoundAttenuation;
-import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
+import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import net.minecraft.sounds.SoundEvent;
@@ -21,7 +21,7 @@ public final class MinecraftSoundUnit extends SoundUnit implements MinecraftUnit
 
     private final @NotNull NexoMinecraft nexo;
     private final @NotNull UUID playbackId;
-    private final @NotNull SoundChannel channel;
+    private final @Nullable Location channel;
     private float volume;
     private float pitch;
     private boolean looping;
@@ -39,7 +39,7 @@ public final class MinecraftSoundUnit extends SoundUnit implements MinecraftUnit
             @NotNull SoundBase feature,
             @Nullable Role role,
             @NotNull UUID playbackId,
-            @NotNull SoundChannel channel,
+            @Nullable Location channel,
             float volume,
             float pitch,
             boolean looping,
@@ -53,7 +53,7 @@ public final class MinecraftSoundUnit extends SoundUnit implements MinecraftUnit
         super(nexo, feature, role);
         this.nexo = nexo;
         this.playbackId = Objects.requireNonNull(playbackId, "playbackId");
-        this.channel = Objects.requireNonNull(channel, "channel");
+        this.channel = channel;
         this.volume = Math.max(0.0F, volume);
         this.pitch = Math.max(0.01F, pitch);
         this.looping = looping;
@@ -77,7 +77,7 @@ public final class MinecraftSoundUnit extends SoundUnit implements MinecraftUnit
     }
 
     @Override
-    public @NotNull SoundChannel channel() {
+    public @Nullable Location channel() {
         return channel;
     }
 

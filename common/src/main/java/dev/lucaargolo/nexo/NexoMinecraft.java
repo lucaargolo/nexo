@@ -3,7 +3,6 @@ package dev.lucaargolo.nexo;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.Codec;
 import dev.lucaargolo.nexo.api.Nexo;
-import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.event.Event;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Ticker;
@@ -508,28 +507,28 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     @Override
-    public @NotNull SoundUnit unit(@NotNull SoundBase sound) {
+    public @NotNull SoundUnit unit(@NotNull SoundBase sound, float volume, float pitch) {
         Objects.requireNonNull(sound, "sound");
-        return this.audioHandler.createUnit(sound);
+        return this.audioHandler.createUnit(sound, volume, pitch);
     }
 
     @Override
-    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull SoundChannel channel, float volume, float pitch, boolean looping) {
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @Nullable Location channel, float volume, float pitch, boolean looping) {
         return this.audioHandler.playLocal(sound, channel, volume, pitch, looping);
     }
 
     @Override
-    public @Nullable SoundUnit playSound(@NotNull PacketReceiver receiver, @NotNull SoundBase sound, @NotNull SoundChannel channel, float volume, float pitch, boolean looping) {
+    public @Nullable SoundUnit playSound(@NotNull PacketReceiver receiver, @NotNull SoundBase sound, @Nullable Location channel, float volume, float pitch, boolean looping) {
         return this.audioHandler.playReceiver(receiver, sound, channel, volume, pitch, looping);
     }
 
     @Override
-    public void stopSound(@Nullable SoundBase sound, @Nullable SoundChannel channel) {
+    public void stopSound(@Nullable SoundBase sound, @Nullable Location channel) {
         this.audioHandler.stopLocal(sound, channel);
     }
 
     @Override
-    public void stopSound(@NotNull PacketReceiver receiver, @Nullable SoundBase sound, @Nullable SoundChannel channel) {
+    public void stopSound(@NotNull PacketReceiver receiver, @Nullable SoundBase sound, @Nullable Location channel) {
         this.audioHandler.stopReceiver(receiver, sound, channel);
     }
 

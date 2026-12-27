@@ -1,7 +1,10 @@
 package dev.lucaargolo.nexo.feature.fluid;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
+import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
+import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
+import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes;
 import net.minecraft.core.Holder;
@@ -16,15 +19,18 @@ public class FabricMinecraftFluid extends MinecraftFluid {
     }
 
     @Override
-    public @Nullable SoundBase fillSound() {
+    public @Nullable SoundUnit sound(@NotNull Location type, @NotNull FluidUnit unit) {
         FluidVariant variant = FluidVariant.of(this.fluid());
-        return variant.isBlank() ? null : this.wrapSound(FluidVariantAttributes.getFillSound(variant));
-    }
-
-    @Override
-    public @Nullable SoundBase emptySound() {
-        FluidVariant variant = FluidVariant.of(this.fluid());
-        return variant.isBlank() ? null : this.wrapSound(FluidVariantAttributes.getEmptySound(variant));
+        if (variant.isBlank()) {
+            return null;
+        }
+        if (type.equals(MinecraftSound.FLUID_FILL)) {
+            return this.wrapSound(FluidVariantAttributes.getFillSound(variant));
+        }
+        if (type.equals(MinecraftSound.FLUID_EMPTY)) {
+            return this.wrapSound(FluidVariantAttributes.getEmptySound(variant));
+        }
+        return null;
     }
 
 }

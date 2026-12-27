@@ -5,10 +5,10 @@ import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
-import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.feature.test.SimpleTest;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
+import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.test.NexoTestMod;
@@ -37,13 +37,15 @@ public final class WorldFluidTest {
                     BlockBase shortGrass = Objects.requireNonNull(nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "short_grass")));
                     BlockBase oakStairs = Objects.requireNonNull(nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "oak_stairs")));
 
-                    // 1. FluidBase fillSound() and emptySound()
-                    SoundBase waterFill = TestAssertions.assertNotNull(water.fillSound(), "Water fillSound() should not be null");
-                    SoundBase waterEmpty = TestAssertions.assertNotNull(water.emptySound(), "Water emptySound() should not be null");
-                    SoundBase lavaFill = TestAssertions.assertNotNull(lava.fillSound(), "Lava fillSound() should not be null");
-                    SoundBase lavaEmpty = TestAssertions.assertNotNull(lava.emptySound(), "Lava emptySound() should not be null");
-                    TestAssertions.assertTrue(!waterFill.equals(lavaFill), "Water and lava fill sounds should differ");
-                    TestAssertions.assertTrue(!waterEmpty.equals(lavaEmpty), "Water and lava empty sounds should differ");
+                    // 1. FluidBase sound(Location, FluidUnit)
+                    Location fillKey = Location.of("minecraft", "fill");
+                    Location emptyKey = Location.of("minecraft", "empty");
+                    SoundUnit waterFill = TestAssertions.assertNotNull(water.sound(fillKey, nexo.unit(water)), "Water fill sound should not be null");
+                    SoundUnit waterEmpty = TestAssertions.assertNotNull(water.sound(emptyKey, nexo.unit(water)), "Water empty sound should not be null");
+                    SoundUnit lavaFill = TestAssertions.assertNotNull(lava.sound(fillKey, nexo.unit(lava)), "Lava fill sound should not be null");
+                    SoundUnit lavaEmpty = TestAssertions.assertNotNull(lava.sound(emptyKey, nexo.unit(lava)), "Lava empty sound should not be null");
+                    TestAssertions.assertTrue(!waterFill.feature().equals(lavaFill.feature()), "Water and lava fill sounds should differ");
+                    TestAssertions.assertTrue(!waterEmpty.feature().equals(lavaEmpty.feature()), "Water and lava empty sounds should differ");
 
                     // 2. FluidBase.evaporates(WorldUnit)
                     TestAssertions.assertTrue(!water.evaporates(overworld), "Water should not evaporate in overworld");

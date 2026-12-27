@@ -97,10 +97,10 @@ public final class WorldGenerationTest {
         nexo.tag(leaves, Feature.Tag.of("minecraft", "leaves"));
         BiomeBase grove = nexo.registerFeature(SimpleBiome.builder()
                 .climate(15.0F, 0.8F)
-                .foliageColor(0xD15A73)
-                .grassColor(0x87DBAC)
+                .color(Location.of("minecraft", "foliage"), 0xD15A73)
+                .color(Location.of("minecraft", "grass"), 0x87DBAC)
                 .surface(grass, dirt, 3)
-                .spawn(Location.of("minecraft", "sheep"), BiomeBase.Spawn.Category.CREATURE, 12, 2, 4)
+                .spawn(Location.of("minecraft", "sheep"), Location.of("minecraft", "creature"), 12, 2, 4)
                 .inject(new BiomeBase.Placement.Replace(Location.of("minecraft", "overworld"), FOREST, 0.15))
                 .build(), GROVE);
         TreeDecoration rubyTree = nexo.registerFeature(TreeDecoration.builder(trunk, leaves)

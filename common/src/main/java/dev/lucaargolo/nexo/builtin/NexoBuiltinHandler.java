@@ -3,14 +3,12 @@ package dev.lucaargolo.nexo.builtin;
 import dev.lucaargolo.nexo.MinecraftRegistryHandler;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
-import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.data.ArrayData;
 import dev.lucaargolo.nexo.api.feature.data.BooleanData;
 import dev.lucaargolo.nexo.api.feature.data.ByteData;
 import dev.lucaargolo.nexo.api.feature.data.CharacterData;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.data.DoubleData;
-import dev.lucaargolo.nexo.api.feature.data.EnumData;
 import dev.lucaargolo.nexo.api.feature.data.FloatData;
 import dev.lucaargolo.nexo.api.feature.data.IntegerData;
 import dev.lucaargolo.nexo.api.feature.data.LongData;
@@ -168,8 +166,6 @@ public final class NexoBuiltinHandler {
         this.nexo.registerFeature(SimpleData.MATRIX3D, Location.of(Nexo.MOD_ID, "matrix3d"));
         this.nexo.registerFeature(SimpleData.MATRIX4D, Location.of(Nexo.MOD_ID, "matrix4d"));
 
-        EnumData<SoundChannel> soundChannel = this.nexo.registerFeature(new EnumData<>(SoundChannel.class), Location.of(NexoMinecraft.MOD_ID, "sound_channel"));
-
         DataBase<UniverseSyncPayload> universeSyncData = this.nexo.registerFeature(UniverseSyncPayload.data(), Location.of(NexoMinecraft.MOD_ID, "universe_sync_data"));
         this.universeSync = this.nexo.registerFeature(
                 SimplePacket.builder(universeSyncData, EntityUnit.class)
@@ -178,7 +174,7 @@ public final class NexoBuiltinHandler {
                 Location.of(NexoMinecraft.MOD_ID, "universe_sync")
         );
 
-        DataBase<PlaySoundPayload> playSoundData = this.nexo.registerFeature(PlaySoundPayload.data(soundChannel), Location.of(NexoMinecraft.MOD_ID, "sound_play_data"));
+        DataBase<PlaySoundPayload> playSoundData = this.nexo.registerFeature(PlaySoundPayload.data(), Location.of(NexoMinecraft.MOD_ID, "sound_play_data"));
         this.playSound = this.nexo.registerFeature(
                 SimplePacket.builder(playSoundData, EntityUnit.class)
                         .handler(PlaySoundPayload::handle)
@@ -186,7 +182,7 @@ public final class NexoBuiltinHandler {
                 Location.of(NexoMinecraft.MOD_ID, "sound_play")
         );
 
-        DataBase<StopSoundPayload> stopSoundData = this.nexo.registerFeature(StopSoundPayload.data(soundChannel), Location.of(NexoMinecraft.MOD_ID, "sound_stop_data"));
+        DataBase<StopSoundPayload> stopSoundData = this.nexo.registerFeature(StopSoundPayload.data(), Location.of(NexoMinecraft.MOD_ID, "sound_stop_data"));
         this.stopSound = this.nexo.registerFeature(
                 SimplePacket.builder(stopSoundData, EntityUnit.class)
                         .handler(StopSoundPayload::handle)

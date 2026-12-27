@@ -15,6 +15,7 @@ import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
+import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.util.Interaction;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Orientation;
@@ -37,6 +38,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -186,38 +188,24 @@ public class MinecraftBlock extends BlockBase {
     }
 
     @Override
-    public @Nullable SoundBase breakSound(@NotNull BlockUnit block) {
-        return MinecraftFeature.SOUND.convert(this.nexo, ((MinecraftBlockUnit) block).get().getSoundType().getBreakSound());
-    }
-
-    @Override
-    public @Nullable SoundBase placeSound(@NotNull BlockUnit block) {
-        return MinecraftFeature.SOUND.convert(this.nexo, ((MinecraftBlockUnit) block).get().getSoundType().getPlaceSound());
-    }
-
-    @Override
-    public @Nullable SoundBase hitSound(@NotNull BlockUnit block) {
-        return MinecraftFeature.SOUND.convert(this.nexo, ((MinecraftBlockUnit) block).get().getSoundType().getHitSound());
-    }
-
-    @Override
-    public @Nullable SoundBase stepSound(@NotNull BlockUnit block) {
-        return MinecraftFeature.SOUND.convert(this.nexo, ((MinecraftBlockUnit) block).get().getSoundType().getStepSound());
-    }
-
-    @Override
-    public @Nullable SoundBase fallSound(@NotNull BlockUnit block) {
-        return MinecraftFeature.SOUND.convert(this.nexo, ((MinecraftBlockUnit) block).get().getSoundType().getFallSound());
-    }
-
-    @Override
-    public float soundVolume(@NotNull BlockUnit block) {
-        return ((MinecraftBlockUnit) block).get().getSoundType().getVolume();
-    }
-
-    @Override
-    public float soundPitch(@NotNull BlockUnit block) {
-        return ((MinecraftBlockUnit) block).get().getSoundType().getPitch();
+    public @Nullable SoundUnit sound(@NotNull Location type, @NotNull BlockUnit block) {
+        SoundType soundType = ((MinecraftBlockUnit) block).get().getSoundType();
+        SoundEvent event;
+        if (type.equals(MinecraftSound.BLOCK_BREAK)) {
+            event = soundType.getBreakSound();
+        } else if (type.equals(MinecraftSound.BLOCK_STEP)) {
+            event = soundType.getStepSound();
+        } else if (type.equals(MinecraftSound.BLOCK_PLACE)) {
+            event = soundType.getPlaceSound();
+        } else if (type.equals(MinecraftSound.BLOCK_HIT)) {
+            event = soundType.getHitSound();
+        } else if (type.equals(MinecraftSound.BLOCK_FALL)) {
+            event = soundType.getFallSound();
+        } else {
+            return null;
+        }
+        SoundBase sound = MinecraftFeature.SOUND.convert(this.nexo, event);
+        return this.nexo.unit(sound, soundType.getVolume(), soundType.getPitch());
     }
 
     public static BlockBase register(NexoMinecraft nexo, BlockBase block) {
@@ -297,30 +285,40 @@ public class MinecraftBlock extends BlockBase {
             }
             return MinecraftLoot.generateBlockDrops(nexo, loot, state, builder);
         });
-        extender.override("getSoundType", SoundType.class, BlockState.class, (feature, superCall, state) -> {
-            SoundType base = superCall.apply(feature, state);
-            BlockUnit unit = nexo.stateToUnit(state);
-            SoundBase breakSound = block.breakSound(unit);
-            SoundBase stepSound = block.stepSound(unit);
-            SoundBase placeSound = block.placeSound(unit);
-            SoundBase hitSound = block.hitSound(unit);
-            SoundBase fallSound = block.fallSound(unit);
-            float volume = block.soundVolume(unit);
-            float pitch = block.soundPitch(unit);
-            if (breakSound == null && stepSound == null && placeSound == null && hitSound == null && fallSound == null
-                    && volume == 1.0F && pitch == 1.0F) {
-                return base;
-            }
-            return new SoundType(
-                    volume,
-                    pitch,
-                    breakSound != null ? MinecraftSound.event(breakSound) : base.getBreakSound(),
-                    stepSound != null ? MinecraftSound.event(stepSound) : base.getStepSound(),
-                    placeSound != null ? MinecraftSound.event(placeSound) : base.getPlaceSound(),
-                    hitSound != null ? MinecraftSound.event(hitSound) : base.getHitSound(),
-                    fallSound != null ? MinecraftSound.event(fallSound) : base.getFallSound()
-            );
-        });
+        boolean overridesSound;
+        try {
+            overridesSound = block.getClass().getMethod("sound", Location.class, BlockUnit.class).getDeclaringClass() != BlockBase.class;
+        } catch (NoSuchMethodException e) {
+            overridesSound = false;
+        }
+        if (overridesSound) {
+            extender.override("getSoundType", SoundType.class, BlockState.class, (feature, superCall, state) -> {
+                SoundType base = superCall.apply(feature, state);
+                BlockUnit unit = nexo.stateToUnit(state);
+                SoundUnit breakSound = block.sound(MinecraftSound.BLOCK_BREAK, unit);
+                SoundUnit stepSound = block.sound(MinecraftSound.BLOCK_STEP, unit);
+                SoundUnit placeSound = block.sound(MinecraftSound.BLOCK_PLACE, unit);
+                SoundUnit hitSound = block.sound(MinecraftSound.BLOCK_HIT, unit);
+                SoundUnit fallSound = block.sound(MinecraftSound.BLOCK_FALL, unit);
+                SoundUnit primary = breakSound != null ? breakSound
+                        : placeSound != null ? placeSound
+                        : stepSound != null ? stepSound
+                        : hitSound != null ? hitSound
+                        : fallSound;
+                if (primary == null) {
+                    return base;
+                }
+                return new SoundType(
+                        primary.volume(),
+                        primary.pitch(),
+                        breakSound != null ? MinecraftSound.event(breakSound.feature()) : base.getBreakSound(),
+                        stepSound != null ? MinecraftSound.event(stepSound.feature()) : base.getStepSound(),
+                        placeSound != null ? MinecraftSound.event(placeSound.feature()) : base.getPlaceSound(),
+                        hitSound != null ? MinecraftSound.event(hitSound.feature()) : base.getHitSound(),
+                        fallSound != null ? MinecraftSound.event(fallSound.feature()) : base.getFallSound()
+                );
+            });
+        }
         boolean overridesShape;
         try {
             overridesShape = block.getClass().getMethod("shape", Location.class, BlockUnit.class, EntityUnit.class).getDeclaringClass() != BlockBase.class;

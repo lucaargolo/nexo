@@ -2,7 +2,6 @@ package dev.lucaargolo.nexo.unit.world;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Universe;
-import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
 import dev.lucaargolo.nexo.api.feature.loot.LootBase;
@@ -610,7 +609,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     }
 
     @Override
-    public @Nullable SoundUnit playSound(@Nullable EntityUnit except, @NotNull SoundBase sound, @NotNull Vector3d pos, @NotNull SoundChannel channel, float volume, float pitch, boolean looping) {
+    public @Nullable SoundUnit playSound(@Nullable EntityUnit except, @NotNull SoundBase sound, @NotNull Vector3d pos, @Nullable Location channel, float volume, float pitch, boolean looping) {
         if (generating) {
             throw new UnsupportedOperationException("Cannot play sounds during generation");
         }

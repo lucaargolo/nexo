@@ -2,7 +2,6 @@ package dev.lucaargolo.nexo.api.unit.world;
 
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.Universe;
-import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.DataProvider;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.SideProvider;
@@ -133,9 +132,9 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
         return this.loot(loot, vaults, loot.role());
     }
 
-    public abstract @Nullable SoundUnit playSound(@Nullable EntityUnit except, @NotNull SoundBase sound, @NotNull Vector3d pos, @NotNull SoundChannel channel, float volume, float pitch, boolean looping);
+    public abstract @Nullable SoundUnit playSound(@Nullable EntityUnit except, @NotNull SoundBase sound, @NotNull Vector3d pos, @Nullable Location channel, float volume, float pitch, boolean looping);
 
-    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull Vector3d pos, @NotNull SoundChannel channel, float volume, float pitch) {
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull Vector3d pos, @Nullable Location channel, float volume, float pitch) {
         return playSound(null, sound, pos, channel, volume, pitch, false);
     }
 
@@ -147,7 +146,7 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
         return playSound(null, sound, pos, sound.channel(), 1.0F, 1.0F, false);
     }
 
-    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull Vector3i pos, @NotNull SoundChannel channel, float volume, float pitch) {
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull Vector3i pos, @Nullable Location channel, float volume, float pitch) {
         return playSound(null, sound, new Vector3d(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5), channel, volume, pitch, false);
     }
 

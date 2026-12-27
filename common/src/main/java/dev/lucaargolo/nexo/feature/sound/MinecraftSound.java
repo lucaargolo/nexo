@@ -2,8 +2,8 @@ package dev.lucaargolo.nexo.feature.sound;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
-import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
+import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
 import net.minecraft.core.Holder;
@@ -16,6 +16,21 @@ import org.jetbrains.annotations.Nullable;
 
 
 public final class MinecraftSound extends SoundBase {
+
+    public static final @NotNull Location BLOCK_BREAK = Location.of("minecraft", "break");
+    public static final @NotNull Location BLOCK_STEP = Location.of("minecraft", "step");
+    public static final @NotNull Location BLOCK_PLACE = Location.of("minecraft", "place");
+    public static final @NotNull Location BLOCK_HIT = Location.of("minecraft", "hit");
+    public static final @NotNull Location BLOCK_FALL = Location.of("minecraft", "fall");
+
+    public static final @NotNull Location FLUID_FILL = Location.of("minecraft", "fill");
+    public static final @NotNull Location FLUID_EMPTY = Location.of("minecraft", "empty");
+    public static final @NotNull Location FLUID_VAPORIZE = Location.of("minecraft", "vaporize");
+
+    public static final @NotNull Location BIOME_AMBIENT = Location.of("minecraft", "ambient");
+    public static final @NotNull Location BIOME_MOOD = Location.of("minecraft", "mood");
+    public static final @NotNull Location BIOME_ADDITIONS = Location.of("minecraft", "additions");
+    public static final @NotNull Location BIOME_MUSIC = Location.of("minecraft", "music");
 
     private MinecraftSound(@NotNull NexoMinecraft nexo, @NotNull Holder<SoundEvent> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.SOUND, holder));
@@ -56,30 +71,19 @@ public final class MinecraftSound extends SoundBase {
         return identity(sound).holder();
     }
 
-    public static @NotNull SoundSource toMinecraftSource(@NotNull SoundChannel channel) {
-        return switch (channel) {
-            case MASTER, UI -> SoundSource.MASTER;
-            case MUSIC -> SoundSource.MUSIC;
-            case AMBIENT -> SoundSource.AMBIENT;
-            case WORLD -> SoundSource.BLOCKS;
-            case ENTITY -> SoundSource.NEUTRAL;
-            case PLAYER -> SoundSource.PLAYERS;
-            case WEATHER -> SoundSource.WEATHER;
-            case VOICE -> SoundSource.VOICE;
-        };
+    public static @NotNull SoundSource toMinecraftSource(@Nullable Location channel) {
+        if (channel != null && channel.namespace().equals("minecraft")) {
+            for (SoundSource source : SoundSource.values()) {
+                if (source.getName().equals(channel.path())) {
+                    return source;
+                }
+            }
+        }
+        return SoundSource.MASTER;
     }
 
-    public static @NotNull SoundChannel fromMinecraftSource(@NotNull SoundSource source) {
-        return switch (source) {
-            case MASTER -> SoundChannel.MASTER;
-            case MUSIC, RECORDS -> SoundChannel.MUSIC;
-            case WEATHER -> SoundChannel.WEATHER;
-            case BLOCKS -> SoundChannel.WORLD;
-            case HOSTILE, NEUTRAL -> SoundChannel.ENTITY;
-            case PLAYERS -> SoundChannel.PLAYER;
-            case AMBIENT -> SoundChannel.AMBIENT;
-            case VOICE -> SoundChannel.VOICE;
-        };
+    public static @NotNull Location fromMinecraftSource(@NotNull SoundSource source) {
+        return Location.of("minecraft", source.getName());
     }
 
     private static @NotNull MinecraftFeature.Identity<SoundEvent> identity(@NotNull SoundBase sound) {

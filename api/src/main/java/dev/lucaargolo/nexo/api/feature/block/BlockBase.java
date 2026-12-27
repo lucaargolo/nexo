@@ -1,12 +1,12 @@
 package dev.lucaargolo.nexo.api.feature.block;
 
 import dev.lucaargolo.nexo.api.feature.*;
-import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.render.Graphics3D;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
+import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.util.Interaction;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.math.Shape;
@@ -49,32 +49,8 @@ public abstract class BlockBase extends Feature<BlockBase, BlockUnit> implements
         return this.shape(layer, block, null);
     }
 
-    public @Nullable SoundBase breakSound(@NotNull BlockUnit block) {
+    public @Nullable SoundUnit sound(@NotNull Location type, @NotNull BlockUnit block) {
         return null;
-    }
-
-    public @Nullable SoundBase placeSound(@NotNull BlockUnit block) {
-        return null;
-    }
-
-    public @Nullable SoundBase hitSound(@NotNull BlockUnit block) {
-        return null;
-    }
-
-    public @Nullable SoundBase stepSound(@NotNull BlockUnit block) {
-        return null;
-    }
-
-    public @Nullable SoundBase fallSound(@NotNull BlockUnit block) {
-        return null;
-    }
-
-    public float soundVolume(@NotNull BlockUnit block) {
-        return 1.0F;
-    }
-
-    public float soundPitch(@NotNull BlockUnit block) {
-        return 1.0F;
     }
 
 }

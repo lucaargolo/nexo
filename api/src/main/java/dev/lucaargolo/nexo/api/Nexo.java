@@ -1,6 +1,5 @@
 package dev.lucaargolo.nexo.api;
 
-import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.event.Event;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
@@ -140,7 +139,15 @@ public interface Nexo {
 
     @NotNull LootUnit unit(@NotNull LootBase loot, @NotNull VaultProvider vaults, @Nullable Role role);
 
-    @NotNull SoundUnit unit(@NotNull SoundBase sound);
+    default @NotNull SoundUnit unit(@NotNull SoundBase sound) {
+        return unit(sound, 1.0F, 1.0F);
+    }
+
+    default @NotNull SoundUnit unit(@NotNull SoundBase sound, float volume) {
+        return unit(sound, volume, 1.0F);
+    }
+
+    @NotNull SoundUnit unit(@NotNull SoundBase sound, float volume, float pitch);
 
     @NotNull ParticleUnit unit(@NotNull ParticleBase particle);
 
@@ -187,7 +194,7 @@ public interface Nexo {
 
     void clearParticles();
 
-    @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull SoundChannel channel, float volume, float pitch, boolean looping);
+    @Nullable SoundUnit playSound(@NotNull SoundBase sound, @Nullable Location channel, float volume, float pitch, boolean looping);
 
     default @Nullable SoundUnit playSound(@NotNull SoundBase sound, float volume, float pitch) {
         return playSound(sound, sound.channel(), volume, pitch, false);
@@ -197,7 +204,7 @@ public interface Nexo {
         return playSound(sound, sound.channel(), 1.0F, 1.0F, false);
     }
 
-    @Nullable SoundUnit playSound(@NotNull PacketReceiver receiver, @NotNull SoundBase sound, @NotNull SoundChannel channel, float volume, float pitch, boolean looping);
+    @Nullable SoundUnit playSound(@NotNull PacketReceiver receiver, @NotNull SoundBase sound, @Nullable Location channel, float volume, float pitch, boolean looping);
 
     default @Nullable SoundUnit playSound(@NotNull PacketReceiver receiver, @NotNull SoundBase sound, float volume, float pitch) {
         return playSound(receiver, sound, sound.channel(), volume, pitch, false);
@@ -207,7 +214,7 @@ public interface Nexo {
         return playSound(receiver, sound, sound.channel(), 1.0F, 1.0F, false);
     }
 
-    void stopSound(@Nullable SoundBase sound, @Nullable SoundChannel channel);
+    void stopSound(@Nullable SoundBase sound, @Nullable Location channel);
 
     default void stopSound(@Nullable SoundBase sound) {
         stopSound(sound, null);
@@ -217,7 +224,7 @@ public interface Nexo {
         stopSound((SoundBase) null, null);
     }
 
-    void stopSound(@NotNull PacketReceiver receiver, @Nullable SoundBase sound, @Nullable SoundChannel channel);
+    void stopSound(@NotNull PacketReceiver receiver, @Nullable SoundBase sound, @Nullable Location channel);
 
     default void stopSound(@NotNull PacketReceiver receiver, @Nullable SoundBase sound) {
         stopSound(receiver, sound, null);

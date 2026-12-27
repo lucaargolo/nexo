@@ -4,7 +4,6 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.builtin.network.PlaySoundPayload;
 import dev.lucaargolo.nexo.builtin.network.StopSoundPayload;
 import dev.lucaargolo.nexo.api.audio.SoundAttenuation;
-import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.event.SoundPlayEvent;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.packet.PacketBase;
@@ -67,15 +66,15 @@ public class MinecraftAudioHandler {
         return registeredResources.get(location);
     }
 
-    public @NotNull SoundUnit createUnit(@NotNull SoundBase sound) {
+    public @NotNull SoundUnit createUnit(@NotNull SoundBase sound, float volume, float pitch) {
         return new MinecraftSoundUnit(
                 nexo,
                 sound,
                 sound.role(),
                 UUID.randomUUID(),
                 sound.channel(),
-                1.0F,
-                1.0F,
+                volume,
+                pitch,
                 false,
                 0,
                 SoundAttenuation.NONE,
@@ -88,13 +87,12 @@ public class MinecraftAudioHandler {
 
     public @Nullable SoundUnit playLocal(
             @NotNull SoundBase sound,
-            @NotNull SoundChannel channel,
+            @Nullable Location channel,
             float volume,
             float pitch,
             boolean looping
     ) {
         Objects.requireNonNull(sound, "sound");
-        Objects.requireNonNull(channel, "channel");
         if (!nexo.getSide().isClient()) {
             return null;
         }
@@ -128,14 +126,13 @@ public class MinecraftAudioHandler {
     public @Nullable SoundUnit playReceiver(
             @NotNull PacketReceiver receiver,
             @NotNull SoundBase sound,
-            @NotNull SoundChannel channel,
+            @Nullable Location channel,
             float volume,
             float pitch,
             boolean looping
     ) {
         Objects.requireNonNull(receiver, "receiver");
         Objects.requireNonNull(sound, "sound");
-        Objects.requireNonNull(channel, "channel");
 
         if (receiver == PacketReceiver.server()) {
             nexo.getLogger().error("Cannot send sound {} from client to server", sound.location());
@@ -200,7 +197,7 @@ public class MinecraftAudioHandler {
             @Nullable EntityUnit except,
             @NotNull SoundBase sound,
             @NotNull Vector3d pos,
-            @NotNull SoundChannel channel,
+            @Nullable Location channel,
             float volume,
             float pitch,
             boolean looping
@@ -208,7 +205,6 @@ public class MinecraftAudioHandler {
         Objects.requireNonNull(level, "level");
         Objects.requireNonNull(sound, "sound");
         Objects.requireNonNull(pos, "pos");
-        Objects.requireNonNull(channel, "channel");
 
         UUID playbackId = UUID.randomUUID();
         long seed = level.random.nextLong();
@@ -266,14 +262,13 @@ public class MinecraftAudioHandler {
             @NotNull Entity entity,
             @NotNull EntityUnit entityUnit,
             @NotNull SoundBase sound,
-            @NotNull SoundChannel channel,
+            @Nullable Location channel,
             float volume,
             float pitch,
             boolean looping
     ) {
         Objects.requireNonNull(entity, "entity");
         Objects.requireNonNull(sound, "sound");
-        Objects.requireNonNull(channel, "channel");
 
         Level level = entity.level();
         UUID playbackId = UUID.randomUUID();
@@ -325,11 +320,11 @@ public class MinecraftAudioHandler {
         return null;
     }
 
-    public void stopLocal(@Nullable SoundBase sound, @Nullable SoundChannel channel) {
+    public void stopLocal(@Nullable SoundBase sound, @Nullable Location channel) {
         stopClient(sound != null ? sound.location() : null, channel);
     }
 
-    public void stopReceiver(@NotNull PacketReceiver receiver, @Nullable SoundBase sound, @Nullable SoundChannel channel) {
+    public void stopReceiver(@NotNull PacketReceiver receiver, @Nullable SoundBase sound, @Nullable Location channel) {
         Objects.requireNonNull(receiver, "receiver");
         Location soundLocation = sound != null ? sound.location() : null;
 
@@ -438,7 +433,7 @@ public class MinecraftAudioHandler {
 
     }
 
-    protected void stopClient(@Nullable Location soundLocation, @Nullable SoundChannel channel) {
+    protected void stopClient(@Nullable Location soundLocation, @Nullable Location channel) {
 
     }
 
@@ -446,8 +441,8 @@ public class MinecraftAudioHandler {
         return null;
     }
 
-    private @NotNull SoundUnit playLocalClient(@NotNull MinecraftSoundUnit soundUnit, @NotNull SoundChannel effectiveChannel) {
-        MinecraftSoundUnit toPlay = effectiveChannel == soundUnit.channel() ? soundUnit : new MinecraftSoundUnit(
+    private @NotNull SoundUnit playLocalClient(@NotNull MinecraftSoundUnit soundUnit, @Nullable Location effectiveChannel) {
+        MinecraftSoundUnit toPlay = Objects.equals(effectiveChannel, soundUnit.channel()) ? soundUnit : new MinecraftSoundUnit(
                 nexo,
                 soundUnit.feature(),
                 soundUnit.role(),

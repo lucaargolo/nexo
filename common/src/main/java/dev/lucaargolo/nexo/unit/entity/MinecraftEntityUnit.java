@@ -1,7 +1,6 @@
 package dev.lucaargolo.nexo.unit.entity;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
@@ -23,6 +22,7 @@ import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.feature.data.MinecraftAttributeData;
+import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
 import dev.lucaargolo.nexo.mixin.unit.AbstractHorseAccessor;
 import dev.lucaargolo.nexo.mixin.unit.AttributeInstanceAccessor;
 import dev.lucaargolo.nexo.render.font.MinecraftText;
@@ -203,7 +203,7 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
     }
 
     @Override
-    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull SoundChannel channel, float volume, float pitch, boolean looping) {
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @Nullable Location channel, float volume, float pitch, boolean looping) {
         return this.nexo.getAudioHandler().playEntity(this.entity, this, sound, channel, volume, pitch, looping);
     }
 
@@ -279,9 +279,9 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
     }
 
     protected void playFluidInteractSound(@NotNull Player player, @NotNull FluidUnit fluid, boolean emptying) {
-        SoundBase sound = emptying ? fluid.feature().emptySound() : fluid.feature().fillSound();
+        SoundUnit sound = fluid.feature().sound(emptying ? MinecraftSound.FLUID_EMPTY : MinecraftSound.FLUID_FILL, fluid);
         if (sound != null) {
-            this.playSound(sound);
+            this.playSound(sound.feature(), sound.channel(), sound.volume(), sound.pitch(), sound.looping());
         }
     }
 

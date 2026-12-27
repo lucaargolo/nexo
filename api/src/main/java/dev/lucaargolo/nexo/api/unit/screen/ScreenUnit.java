@@ -1,7 +1,6 @@
 package dev.lucaargolo.nexo.api.unit.screen;
 
 import dev.lucaargolo.nexo.api.Nexo;
-import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.feature.screen.widget.Widget;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
@@ -105,7 +104,7 @@ public abstract class ScreenUnit<D> extends Unit<ScreenBase<D>> {
     }
 
     public @Nullable SoundUnit playSound(@NotNull SoundBase sound, float volume, float pitch) {
-        return nexo.playSound(sound, SoundChannel.UI, volume, pitch, false);
+        return nexo.playSound(sound, sound.channel(), volume, pitch, false);
     }
 
     public @Nullable SoundUnit playSound(@NotNull SoundBase sound) {

@@ -1,7 +1,6 @@
 package dev.lucaargolo.nexo.builtin.network;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.data.SimpleData;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
@@ -15,16 +14,16 @@ import java.util.UUID;
 public record StopSoundPayload(
         @Nullable UUID playbackId,
         @Nullable Location sound,
-        @Nullable SoundChannel channel
+        @Nullable Location channel
 ) {
 
     public static final @NotNull StopSoundPayload INITIAL = new StopSoundPayload(null, null, null);
 
-    public static @NotNull DataBase<StopSoundPayload> data(@NotNull DataBase<SoundChannel> soundChannel) {
+    public static @NotNull DataBase<StopSoundPayload> data() {
         return SimpleData.builder(INITIAL)
                 .nullableField("playbackId", SimpleData.UUID, StopSoundPayload::playbackId)
                 .nullableField("sound", SimpleData.LOCATION, StopSoundPayload::sound)
-                .nullableField("channel", soundChannel, StopSoundPayload::channel)
+                .nullableField("channel", SimpleData.LOCATION, StopSoundPayload::channel)
                 .apply(StopSoundPayload::new)
                 .build();
     }

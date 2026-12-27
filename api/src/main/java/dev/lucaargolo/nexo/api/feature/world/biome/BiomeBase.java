@@ -2,8 +2,8 @@ package dev.lucaargolo.nexo.api.feature.world.biome;
 
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
-import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.role.Role;
+import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.biome.BiomeUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
@@ -36,38 +36,15 @@ public abstract class BiomeBase extends Feature<BiomeBase, BiomeUnit> {
         return 0.5F;
     }
 
-    public @NotNull Precipitation precipitation() {
-        if (humidity() <= 0.0F) {
-            return Precipitation.NONE;
-        }
-        return temperature() < 0.0F ? Precipitation.SNOW : Precipitation.RAIN;
-    }
-
-    public int fogColor() {
-        return 0xC0D8FF;
-    }
-
-    public int waterColor() {
-        return 0x3F76E4;
-    }
-
-    public int waterFogColor() {
-        return 0x050533;
-    }
-
-    public int skyColor() {
-        return 0x78A7FF;
-    }
-
-    public @Nullable Integer foliageColor() {
+    public @Nullable Location precipitation() {
         return null;
     }
 
-    public @Nullable Integer grassColor() {
+    public @Nullable Integer color(@NotNull Location type) {
         return null;
     }
 
-    public @Nullable SoundBase ambientSound() {
+    public @Nullable SoundUnit sound(@NotNull Location type) {
         return null;
     }
 
@@ -89,12 +66,6 @@ public abstract class BiomeBase extends Feature<BiomeBase, BiomeUnit> {
 
     public @NotNull List<@NotNull Placement> placements() {
         return List.of();
-    }
-
-    public enum Precipitation {
-        NONE,
-        RAIN,
-        SNOW
     }
 
     public sealed interface Placement {
@@ -130,7 +101,7 @@ public abstract class BiomeBase extends Feature<BiomeBase, BiomeUnit> {
 
     public record Spawn(
             @NotNull Location entity,
-            @NotNull Category category,
+            @NotNull Location category,
             int weight,
             int minCount,
             int maxCount
@@ -145,14 +116,6 @@ public abstract class BiomeBase extends Feature<BiomeBase, BiomeUnit> {
             if (minCount < 1 || maxCount < minCount) {
                 throw new IllegalArgumentException("Invalid spawn group count range");
             }
-        }
-
-        public enum Category {
-            CREATURE,
-            MONSTER,
-            AMBIENT,
-            WATER,
-            MISC
         }
 
     }

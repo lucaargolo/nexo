@@ -1,6 +1,5 @@
 package dev.lucaargolo.nexo.api.feature.sound;
 
-import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -15,7 +14,7 @@ import java.util.function.Supplier;
 public class SimpleSound extends SoundBase {
 
     private final @NotNull List<@NotNull Clip> clips;
-    private final @NotNull SoundChannel channel;
+    private final @Nullable Location channel;
     private final @Nullable Text subtitle;
     private final @Nullable Float fixedRange;
     private final @NotNull List<@NotNull Tag> tags;
@@ -23,14 +22,14 @@ public class SimpleSound extends SoundBase {
     protected SimpleSound(
             @NotNull Supplier<Role> role,
             @NotNull List<@NotNull Clip> clips,
-            @NotNull SoundChannel channel,
+            @Nullable Location channel,
             @Nullable Text subtitle,
             @Nullable Float fixedRange,
             @NotNull List<@NotNull Tag> tags
     ) {
         super(role);
         this.clips = List.copyOf(Objects.requireNonNull(clips, "clips"));
-        this.channel = Objects.requireNonNull(channel, "channel");
+        this.channel = channel;
         this.subtitle = subtitle;
         this.fixedRange = fixedRange;
         this.tags = List.copyOf(Objects.requireNonNull(tags, "tags"));
@@ -42,7 +41,7 @@ public class SimpleSound extends SoundBase {
     }
 
     @Override
-    public @NotNull SoundChannel channel() {
+    public @Nullable Location channel() {
         return channel;
     }
 
@@ -65,7 +64,7 @@ public class SimpleSound extends SoundBase {
         return builder().clip(audio).build();
     }
 
-    public static @NotNull SimpleSound of(@NotNull Location audio, @NotNull SoundChannel channel) {
+    public static @NotNull SimpleSound of(@NotNull Location audio, @Nullable Location channel) {
         return builder().clip(audio).channel(channel).build();
     }
 
@@ -85,7 +84,7 @@ public class SimpleSound extends SoundBase {
 
         private final @NotNull Supplier<Role> role;
         private final @NotNull List<@NotNull Clip> clips = new ArrayList<>();
-        private @NotNull SoundChannel channel = SoundChannel.MASTER;
+        private @Nullable Location channel;
         private @Nullable Text subtitle;
         private @Nullable Float fixedRange;
         private final @NotNull List<@NotNull Tag> tags = new ArrayList<>();
@@ -94,8 +93,8 @@ public class SimpleSound extends SoundBase {
             this.role = Objects.requireNonNull(role, "role");
         }
 
-        public @NotNull Builder channel(@NotNull SoundChannel channel) {
-            this.channel = Objects.requireNonNull(channel, "channel");
+        public @NotNull Builder channel(@Nullable Location channel) {
+            this.channel = channel;
             return this;
         }
 

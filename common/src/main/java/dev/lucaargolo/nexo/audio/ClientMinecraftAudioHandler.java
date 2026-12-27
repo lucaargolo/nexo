@@ -5,7 +5,6 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.audio.Audio;
 import dev.lucaargolo.nexo.api.audio.AudioStream;
 import dev.lucaargolo.nexo.api.audio.SoundAttenuation;
-import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.resource.Resource;
@@ -38,6 +37,7 @@ import javax.sound.sampled.AudioFormat;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
@@ -104,7 +104,7 @@ public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
     }
 
     @Override
-    protected void stopClient(@Nullable Location soundLocation, @Nullable SoundChannel channel) {
+    protected void stopClient(@Nullable Location soundLocation, @Nullable Location channel) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft == null) {
             return;
@@ -115,7 +115,7 @@ public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
         activeSounds.entrySet().removeIf(entry -> {
             NexoSoundInstance inst = entry.getValue();
             boolean matchesSound = mcSound == null || inst.getLocation().equals(mcSound);
-            boolean matchesChannel = channel == null || inst.unit.channel() == channel;
+            boolean matchesChannel = channel == null || Objects.equals(inst.unit.channel(), channel);
             if (matchesSound && matchesChannel) {
                 inst.stopNow();
                 return true;

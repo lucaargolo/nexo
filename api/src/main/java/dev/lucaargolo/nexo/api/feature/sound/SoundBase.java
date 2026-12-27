@@ -1,6 +1,5 @@
 package dev.lucaargolo.nexo.api.feature.sound;
 
-import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.role.Role;
@@ -31,8 +30,8 @@ public abstract class SoundBase extends Feature<SoundBase, SoundUnit> {
         return List.of();
     }
 
-    public @NotNull SoundChannel channel() {
-        return SoundChannel.MASTER;
+    public @Nullable Location channel() {
+        return null;
     }
 
     public @Nullable Text subtitle() {
