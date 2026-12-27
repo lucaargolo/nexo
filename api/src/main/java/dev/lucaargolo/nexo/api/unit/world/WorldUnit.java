@@ -88,7 +88,7 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
 
     public abstract @Nullable FluidUnit getFluid(@NotNull Vector3i pos);
 
-    public abstract boolean setFluid(@NotNull Vector3i pos, @NotNull FluidUnit fluid);
+    public abstract boolean setFluid(@NotNull Vector3i pos, @Nullable FluidUnit fluid);
 
     public abstract @Nullable Raycast.Hit raycast(
             @NotNull Vector3d start,

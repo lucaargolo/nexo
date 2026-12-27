@@ -17,6 +17,7 @@ import dev.lucaargolo.test.test.ScreenTest;
 import dev.lucaargolo.test.test.SoundTest;
 import dev.lucaargolo.test.test.TagTest;
 import dev.lucaargolo.test.test.VaultTest;
+import dev.lucaargolo.test.test.WorldFluidTest;
 import dev.lucaargolo.test.test.WorldGenerationTest;
 import org.jetbrains.annotations.NotNull;
 
@@ -43,6 +44,7 @@ public class NexoTestMod {
         ScreenTest.register(nexo, category);
         RaycastTest.register(nexo, category);
         VaultTest.register(nexo, category);
+        WorldFluidTest.register(nexo, category);
     }
 
     public static @NotNull Location id(@NotNull String path) {

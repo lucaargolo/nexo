@@ -3,17 +3,22 @@ package dev.lucaargolo.nexo.feature.fluid;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
+import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
+import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.data.MinecraftPropertyData;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
+import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
@@ -85,8 +90,23 @@ public class MinecraftFluid extends FluidBase {
         return this.fluid().isSame(Fluids.LAVA) ? 0xFFFFFFFF : 0xFF3F76E4;
     }
 
+    @Override
+    public boolean evaporates(@NotNull WorldUnit world) {
+        if (world instanceof MinecraftWorldUnit mcWorld) {
+            Level live = mcWorld.liveLevel();
+            if (live != null) {
+                return live.dimensionType().ultraWarm() && this.holder.is(FluidTags.WATER);
+            }
+        }
+        return false;
+    }
+
     public @NotNull Fluid fluid() {
         return this.holder.value();
+    }
+
+    protected @Nullable SoundBase wrapSound(@Nullable SoundEvent sound) {
+        return sound != null ? MinecraftFeature.SOUND.convert(this.nexo, sound) : null;
     }
 
     public static FluidBase register(NexoMinecraft nexo, FluidBase fluid) {

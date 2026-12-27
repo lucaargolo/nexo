@@ -25,11 +25,15 @@ public final class FabricMinecraftFluidUnit extends MinecraftFluidUnit implement
     private final int amount;
 
     public FabricMinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull FluidState state) {
-        this(nexo, feature, role, world, position, variant(state), amount(state));
+        this(nexo, feature, role, world, position, variant(state), amount(state), state.isSource());
     }
 
     public FabricMinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull FluidVariant variant, long amount) {
-        super(nexo, feature, role, world, position);
+        this(nexo, feature, role, world, position, variant, amount, !variant.isBlank() && amount >= DIVISOR);
+    }
+
+    public FabricMinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull FluidVariant variant, long amount, boolean source) {
+        super(nexo, feature, role, world, position, source);
         if (amount < 0 || amount > Integer.MAX_VALUE) {
             throw new IllegalArgumentException("Fluid amount exceeds Fabric droplet range");
         }
@@ -72,7 +76,7 @@ public final class FabricMinecraftFluidUnit extends MinecraftFluidUnit implement
 
     @Override
     public @NotNull FluidUnit copy() {
-        return new FabricMinecraftFluidUnit(this.nexo, this.feature, this.role, this.world, this.position, this.variant, this.amount);
+        return new FabricMinecraftFluidUnit(this.nexo, this.feature, this.role, this.world, this.position, this.variant, this.amount, this.source());
     }
 
     @Override
@@ -141,7 +145,11 @@ public final class FabricMinecraftFluidUnit extends MinecraftFluidUnit implement
     }
 
     private static @NotNull FluidVariant variant(@NotNull FluidState state) {
-        return state.isEmpty() ? FluidVariant.blank() : FluidVariant.of(state.getType());
+        if (state.isEmpty()) {
+            return FluidVariant.blank();
+        }
+        Fluid fluid = state.getType() instanceof FlowingFluid flowing ? flowing.getSource() : state.getType();
+        return FluidVariant.of(fluid);
     }
 
     private static int amount(@NotNull FluidState state) {

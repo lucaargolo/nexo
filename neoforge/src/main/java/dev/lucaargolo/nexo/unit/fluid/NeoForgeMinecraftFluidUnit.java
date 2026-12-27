@@ -24,11 +24,15 @@ public final class NeoForgeMinecraftFluidUnit extends MinecraftFluidUnit impleme
     private final @NotNull FluidStack stack;
 
     public NeoForgeMinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull FluidState state) {
-        this(nexo, feature, role, world, position, stack(state));
+        this(nexo, feature, role, world, position, stack(state), state.isSource());
     }
 
     public NeoForgeMinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull FluidStack stack) {
-        super(nexo, feature, role, world, position);
+        this(nexo, feature, role, world, position, stack, !stack.isEmpty() && stack.getAmount() >= DIVISOR);
+    }
+
+    public NeoForgeMinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, @NotNull FluidStack stack, boolean source) {
+        super(nexo, feature, role, world, position, source);
         this.stack = stack.isEmpty() ? FluidStack.EMPTY : stack.copy();
     }
 
@@ -64,7 +68,7 @@ public final class NeoForgeMinecraftFluidUnit extends MinecraftFluidUnit impleme
 
     @Override
     public @NotNull FluidUnit copy() {
-        return new NeoForgeMinecraftFluidUnit(this.nexo, this.feature, this.role, this.world, this.position, this.stack);
+        return new NeoForgeMinecraftFluidUnit(this.nexo, this.feature, this.role, this.world, this.position, this.stack, this.source());
     }
 
     @Override
@@ -151,7 +155,8 @@ public final class NeoForgeMinecraftFluidUnit extends MinecraftFluidUnit impleme
         if (numerator % FluidState.AMOUNT_FULL != 0) {
             throw new IllegalArgumentException("FluidState amount cannot be represented by NeoForge millibuckets");
         }
-        return new FluidStack(state.getType(), Math.toIntExact(numerator / FluidState.AMOUNT_FULL));
+        Fluid fluid = state.getType() instanceof FlowingFluid flowing ? flowing.getSource() : state.getType();
+        return new FluidStack(fluid, Math.toIntExact(numerator / FluidState.AMOUNT_FULL));
     }
 
 }

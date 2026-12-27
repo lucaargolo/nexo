@@ -279,7 +279,10 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
     }
 
     protected void playFluidInteractSound(@NotNull Player player, @NotNull FluidUnit fluid, boolean emptying) {
-
+        SoundBase sound = emptying ? fluid.feature().emptySound() : fluid.feature().fillSound();
+        if (sound != null) {
+            this.playSound(sound);
+        }
     }
 
     private <U extends Unit<?>> boolean transferVaults(@NotNull Vault<U> from, @NotNull Vault<U> to, boolean emptying) {

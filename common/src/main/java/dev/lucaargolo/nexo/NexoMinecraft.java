@@ -103,6 +103,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -688,7 +689,8 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     public @NotNull FluidUnit fluidToUnit(@Nullable MinecraftWorldUnit world, @Nullable BlockPos pos, @NotNull FluidState state) {
-        FluidBase fluid = MinecraftFeature.FLUID.convert(this, state.getType());
+        Fluid mcFluid = state.getType() instanceof FlowingFluid flowing ? flowing.getSource() : state.getType();
+        FluidBase fluid = MinecraftFeature.FLUID.convert(this, mcFluid);
         if (world == null && pos == null) {
             UnitCacheMixed cache = (UnitCacheMixed) (Object) state;
             MinecraftFluidUnit cached = (MinecraftFluidUnit) cache.nexo$getUnit();

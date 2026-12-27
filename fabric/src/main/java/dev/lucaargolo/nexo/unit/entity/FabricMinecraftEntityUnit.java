@@ -21,19 +21,15 @@ import dev.lucaargolo.nexo.unit.FabricItemStorageVault;
 import dev.lucaargolo.nexo.unit.FabricVaultFluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorageUtil;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -198,17 +194,6 @@ public class FabricMinecraftEntityUnit<E extends Entity> extends MinecraftEntity
             return null;
         }
         return FluidStorageUtil.interactWithFluidStorage(targetStorage, player, hand);
-    }
-
-    @Override
-    protected void playFluidInteractSound(@NotNull Player player, @NotNull FluidUnit fluid, boolean emptying) {
-        Fluid mcFluid = MinecraftFeature.FLUID.convert(fluid.feature());
-        FluidVariant variant = FluidVariant.of(mcFluid);
-        if (variant.isBlank()) {
-            return;
-        }
-        SoundEvent sound = emptying ? FluidVariantAttributes.getEmptySound(variant) : FluidVariantAttributes.getFillSound(variant);
-        player.level().playSound(null, player.getX(), player.getY() + 0.5, player.getZ(), sound, SoundSource.BLOCKS, 1.0F, 1.0F);
     }
 
     private @Nullable Storage<ItemVariant> itemStorage() {

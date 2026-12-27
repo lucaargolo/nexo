@@ -24,4 +24,6 @@ public abstract class FluidUnit extends Unit<FluidBase>  implements DataProvider
 
     public abstract @Nullable Vector3i position();
 
+    public abstract boolean source();
+
 }

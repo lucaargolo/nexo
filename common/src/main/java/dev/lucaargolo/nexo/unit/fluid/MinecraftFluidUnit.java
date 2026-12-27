@@ -29,13 +29,15 @@ public abstract class MinecraftFluidUnit extends FluidUnit implements DataModifi
     protected final @Nullable MinecraftWorldUnit world;
     protected final @Nullable BlockPos position;
 
+    private final boolean source;
     private @Nullable Map<Location, Map<Location, DataModifier<?>>> transientModifiers;
 
-    protected MinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position) {
+    protected MinecraftFluidUnit(@NotNull NexoMinecraft nexo, @NotNull FluidBase feature, @Nullable Role role, @Nullable MinecraftWorldUnit world, @Nullable BlockPos position, boolean source) {
         super(nexo, feature, role);
         this.nexo = nexo;
         this.world = world;
         this.position = position;
+        this.source = source;
     }
 
     @Override
@@ -46,6 +48,11 @@ public abstract class MinecraftFluidUnit extends FluidUnit implements DataModifi
     @Override
     public @Nullable Vector3i position() {
         return this.position != null ? new Vector3i(this.position.getX(), this.position.getY(), this.position.getZ()) : null;
+    }
+
+    @Override
+    public boolean source() {
+        return this.source;
     }
 
     @Override

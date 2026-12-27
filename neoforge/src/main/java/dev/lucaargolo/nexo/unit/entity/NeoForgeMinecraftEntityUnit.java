@@ -20,16 +20,12 @@ import dev.lucaargolo.nexo.unit.NeoForgeItemHandlerVault;
 import dev.lucaargolo.nexo.unit.NeoForgeVaultFluidHandler;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -197,15 +193,6 @@ public class NeoForgeMinecraftEntityUnit<E extends Entity> extends MinecraftEnti
             return null;
         }
         return FluidUtil.interactWithFluidHandler(player, hand, targetHandler);
-    }
-
-    @Override
-    protected void playFluidInteractSound(@NotNull Player player, @NotNull FluidUnit fluid, boolean emptying) {
-        Fluid mcFluid = MinecraftFeature.FLUID.convert(fluid.feature());
-        SoundEvent sound = mcFluid.getFluidType().getSound(emptying ? SoundActions.BUCKET_EMPTY : SoundActions.BUCKET_FILL);
-        if (sound != null) {
-            player.level().playSound(null, player.getX(), player.getY() + 0.5, player.getZ(), sound, SoundSource.BLOCKS, 1.0F, 1.0F);
-        }
     }
 
     private @Nullable IItemHandler itemHandler() {

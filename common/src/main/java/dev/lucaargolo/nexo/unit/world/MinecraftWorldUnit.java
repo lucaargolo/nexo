@@ -63,6 +63,9 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BucketPickup;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -75,6 +78,7 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.loot.LootTable;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -404,22 +408,27 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     @Override
     public @Nullable FluidUnit getFluid(@NotNull Vector3i pos) {
         BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
-        if (!canRead(mcPos)) {
-            return null;
+        if (liveLevel() instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+            return serverLevel.getServer().submit(() -> getFluidOnThread(mcPos)).join();
         }
-        FluidState state = accessor.getFluidState(mcPos);
-        if (state.isEmpty()) {
-            return null;
-        }
-        return this.nexo.fluidToUnit(this, mcPos, state);
+        return getFluidOnThread(mcPos);
     }
 
     @Override
-    public boolean setFluid(@NotNull Vector3i pos, @NotNull FluidUnit fluid) {
-        if (!(fluid instanceof MinecraftFluidUnit minecraftFluid)) {
+    public boolean setFluid(@NotNull Vector3i pos, @Nullable FluidUnit fluid) {
+        FluidState state;
+        if (fluid == null) {
+            state = Fluids.EMPTY.defaultFluidState();
+        } else if (fluid instanceof MinecraftFluidUnit minecraftFluid) {
+            state = minecraftFluid.getState();
+        } else {
             throw new IllegalArgumentException("MinecraftWorldUnit only accepts MinecraftFluidUnit instances");
         }
-        return setFluid(new BlockPos(pos.x, pos.y, pos.z), minecraftFluid.getState());
+        BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
+        if (liveLevel() instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+            return serverLevel.getServer().submit(() -> setFluid(mcPos, state)).join();
+        }
+        return setFluid(mcPos, state);
     }
 
     @Override
@@ -652,16 +661,17 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
         }
         Fluid mcFluid = fluidState.getType();
         BlockState blockState = level.getBlockState(pos);
-        // Removing fluid from a waterlogged block
+        // Removing fluid from a waterlogged block or liquid block
         if (fluidState.isEmpty()) {
             if (blockState.hasProperty(BlockStateProperties.WATERLOGGED) && blockState.getValue(BlockStateProperties.WATERLOGGED)) {
-
-                return level.setBlockAndUpdate(
-                        pos,
-                        blockState.setValue(BlockStateProperties.WATERLOGGED, false)
-                );
+                return level.setBlockAndUpdate(pos, blockState.setValue(BlockStateProperties.WATERLOGGED, false));
             }
-
+            if (blockState.getBlock() instanceof LiquidBlock) {
+                return level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+            }
+            if (blockState.getBlock() instanceof BucketPickup pickup) {
+                return !pickup.pickupBlock(null, level, pos, blockState).isEmpty();
+            }
             return false;
         }
 
@@ -674,6 +684,9 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
 
         // If the block can simply be replaced by the fluid
         if (blockState.canBeReplaced(mcFluid)) {
+            if (!blockState.isAir() && !(blockState.getBlock() instanceof LiquidBlock)) {
+                level.destroyBlock(pos, true);
+            }
             return level.setBlockAndUpdate(pos, fluidState.createLegacyBlock());
         }
 
@@ -696,6 +709,17 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
             return null;
         }
         return nexo.createBlockUnit(this, mcPos, state, state.hasBlockEntity() ? accessor.getBlockEntity(mcPos) : null, null);
+    }
+
+    private @Nullable FluidUnit getFluidOnThread(@NotNull BlockPos mcPos) {
+        if (!canRead(mcPos)) {
+            return null;
+        }
+        FluidState state = accessor.getFluidState(mcPos);
+        if (state.isEmpty()) {
+            return null;
+        }
+        return this.nexo.fluidToUnit(this, mcPos, state);
     }
 
     private boolean canRead(@NotNull BlockPos pos) {

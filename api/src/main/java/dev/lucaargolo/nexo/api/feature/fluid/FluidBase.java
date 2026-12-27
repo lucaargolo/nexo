@@ -2,10 +2,13 @@ package dev.lucaargolo.nexo.api.feature.fluid;
 
 import dev.lucaargolo.nexo.api.feature.DataInitializer;
 import dev.lucaargolo.nexo.api.feature.Feature;
+import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
+import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Supplier;
 
@@ -27,5 +30,17 @@ public abstract class FluidBase extends Feature<FluidBase, FluidUnit> implements
     public abstract @NotNull Location sprite();
 
     public abstract int color(@NotNull FluidUnit unit);
+
+    public @Nullable SoundBase fillSound() {
+        return null;
+    }
+
+    public @Nullable SoundBase emptySound() {
+        return null;
+    }
+
+    public boolean evaporates(@NotNull WorldUnit world) {
+        return false;
+    }
 
 }
