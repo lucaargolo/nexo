@@ -35,6 +35,14 @@ public final class MinecraftRenderLayer {
         return SOLID;
     }
 
+    public static boolean isKnown(@Nullable Location layer) {
+        return SOLID.equals(layer)
+                || CUTOUT.equals(layer)
+                || CUTOUT_MIPPED.equals(layer)
+                || TRANSLUCENT.equals(layer)
+                || TRIPWIRE.equals(layer);
+    }
+
     public static int rank(@Nullable Location layer) {
         if (TRANSLUCENT.equals(layer)) {
             return 2;

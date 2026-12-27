@@ -16,9 +16,12 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.Musics;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.AmbientAdditionsSettings;
+import net.minecraft.world.level.biome.AmbientMoodSettings;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeGenerationSettings;
 import net.minecraft.world.level.biome.BiomeSpecialEffects;
@@ -201,6 +204,18 @@ public class MinecraftBiome extends BiomeBase {
         SoundUnit ambient = biome.sound(MinecraftSound.BIOME_AMBIENT);
         if (ambient != null) {
             effects.ambientLoopSound(MinecraftFeature.SOUND.holder(ambient.feature()));
+        }
+        SoundUnit mood = biome.sound(MinecraftSound.BIOME_MOOD);
+        if (mood != null) {
+            effects.ambientMoodSound(new AmbientMoodSettings(MinecraftFeature.SOUND.holder(mood.feature()), 6000, 8, 2.0));
+        }
+        SoundUnit additions = biome.sound(MinecraftSound.BIOME_ADDITIONS);
+        if (additions != null) {
+            effects.ambientAdditionsSound(new AmbientAdditionsSettings(MinecraftFeature.SOUND.holder(additions.feature()), 0.0111));
+        }
+        SoundUnit music = biome.sound(MinecraftSound.BIOME_MUSIC);
+        if (music != null) {
+            effects.backgroundMusic(Musics.createGameMusic(MinecraftFeature.SOUND.holder(music.feature())));
         }
         MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
         for (Spawn spawn : biome.spawns()) {

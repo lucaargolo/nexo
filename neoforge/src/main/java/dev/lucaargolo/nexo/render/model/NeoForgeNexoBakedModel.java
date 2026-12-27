@@ -66,8 +66,23 @@ public final class NeoForgeNexoBakedModel<M, U> extends NexoBakedModel<M, U> {
         if (renderType == null) {
             return graphics.quads(side);
         }
-        Location layer = MinecraftRenderLayer.fromRenderType(renderType);
-        return layer != null ? graphics.quads(layer, side) : List.of();
+        List<BakedQuad> result = null;
+        for (Location layer : graphics.layers()) {
+            if (MinecraftRenderLayer.toRenderType(layer) == renderType) {
+                List<BakedQuad> quads = graphics.quads(layer, side);
+                if (!quads.isEmpty()) {
+                    if (result == null) {
+                        result = quads;
+                    } else {
+                        List<BakedQuad> combined = new ArrayList<>(result.size() + quads.size());
+                        combined.addAll(result);
+                        combined.addAll(quads);
+                        result = combined;
+                    }
+                }
+            }
+        }
+        return result != null ? result : List.of();
     }
 
     @Override

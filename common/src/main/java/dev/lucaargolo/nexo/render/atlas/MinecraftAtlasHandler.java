@@ -235,6 +235,10 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
             }
         }
 
+        Location current = material.layer();
+        if (current != null && !MinecraftRenderLayer.isKnown(current)) {
+            return;
+        }
         if (MinecraftRenderLayer.rank(inferred) > MinecraftRenderLayer.rank(MinecraftRenderLayer.resolve(material))) {
             material.withLayer(inferred);
         }
