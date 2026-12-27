@@ -22,6 +22,7 @@ import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.item.MinecraftItemCategory;
 import dev.lucaargolo.nexo.feature.screen.MinecraftScreen;
 import dev.lucaargolo.nexo.unit.FabricAttachmentData;
+import dev.lucaargolo.nexo.unit.FabricItemContextStorage;
 import dev.lucaargolo.nexo.unit.FabricVaultFluidStorage;
 import dev.lucaargolo.nexo.unit.FabricVaultItemStorage;
 import dev.lucaargolo.nexo.unit.screen.MinecraftScreenUnit;
@@ -198,10 +199,16 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
         } else if (type.minecraftType() == Item.class) {
             Item item = (Item) value;
             if (!itemFactories.isEmpty()) {
-                ItemStorage.ITEM.registerForItems((stack, context) -> this.createVaultCapability(feature, () -> this.createVaultStorage(this.createVaults(this.nexo().stackToUnit(stack), itemFactories))), item);
+                ItemStorage.ITEM.registerForItems((stack, context) -> this.createVaultCapability(feature, () -> {
+                    Storage<ItemVariant> storage = this.createVaultStorage(this.createVaults(this.nexo().stackToUnit(stack), itemFactories));
+                    return storage != null ? new FabricItemContextStorage<>(storage, stack, context) : null;
+                }), item);
             }
             if (!fluidFactories.isEmpty()) {
-                FluidStorage.ITEM.registerForItems((stack, context) -> this.createVaultCapability(feature, () -> this.createFluidVaultStorage(this.createVaults(this.nexo().stackToUnit(stack), fluidFactories))), item);
+                FluidStorage.ITEM.registerForItems((stack, context) -> this.createVaultCapability(feature, () -> {
+                    Storage<FluidVariant> storage = this.createFluidVaultStorage(this.createVaults(this.nexo().stackToUnit(stack), fluidFactories));
+                    return storage != null ? new FabricItemContextStorage<>(storage, stack, context) : null;
+                }), item);
             }
         } else if (type.minecraftType() == EntityType.class) {
             EntityType<?> entityType = (EntityType<?>) value;

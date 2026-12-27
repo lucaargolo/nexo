@@ -89,12 +89,21 @@ public final class NeoForgeMinecraftFluidUnit extends MinecraftFluidUnit impleme
 
     @Override
     public boolean equals(Object object) {
-        return this == object || object instanceof NeoForgeMinecraftFluidUnit unit && this.stack.equals(unit.stack);
+        if (this == object) {
+            return true;
+        }
+        if (!(object instanceof NeoForgeMinecraftFluidUnit unit)) {
+            return false;
+        }
+        if (this.stack.isEmpty() && unit.stack.isEmpty()) {
+            return true;
+        }
+        return FluidStack.isSameFluidSameComponents(this.stack, unit.stack);
     }
 
     @Override
     public int hashCode() {
-        return this.stack.hashCode();
+        return this.stack.isEmpty() ? 0 : FluidStack.hashFluidAndComponents(this.stack);
     }
 
     @Override

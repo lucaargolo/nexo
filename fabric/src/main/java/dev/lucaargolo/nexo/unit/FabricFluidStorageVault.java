@@ -14,6 +14,7 @@ import net.fabricmc.fabric.api.transfer.v1.storage.SlottedStorage;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.NotNull;
@@ -27,12 +28,26 @@ public class FabricFluidStorageVault implements Vault<FluidUnit> {
     protected final @NotNull NexoMinecraft nexo;
     protected final @NotNull Storage<FluidVariant> storage;
     protected final @NotNull FluidUnit empty;
+    protected final @Nullable ItemStack itemStack;
 
     public FabricFluidStorageVault(@NotNull NexoMinecraft nexo, @NotNull Storage<FluidVariant> storage) {
+        this(nexo, storage, null);
+    }
+
+    public FabricFluidStorageVault(@NotNull NexoMinecraft nexo, @NotNull Storage<FluidVariant> storage, @Nullable ItemStack itemStack) {
         this.nexo = nexo;
         this.storage = storage;
         FluidUnit water = nexo.unit(MinecraftFeature.FLUID.convert(nexo, Fluids.WATER));
         this.empty = water.decrement(water.amount(), water.divisor());
+        this.itemStack = itemStack;
+    }
+
+    public @NotNull Storage<FluidVariant> storage() {
+        return this.storage;
+    }
+
+    public @Nullable ItemStack itemStack() {
+        return this.itemStack;
     }
 
     @Override
@@ -190,6 +205,10 @@ public class FabricFluidStorageVault implements Vault<FluidUnit> {
     }
 
     public static @Nullable <U extends Unit<?>> Vault<U> create(@NotNull NexoMinecraft nexo, @NotNull Class<U> type, @Nullable Storage<FluidVariant> storage) {
+        return create(nexo, type, storage, null);
+    }
+
+    public static @Nullable <U extends Unit<?>> Vault<U> create(@NotNull NexoMinecraft nexo, @NotNull Class<U> type, @Nullable Storage<FluidVariant> storage, @Nullable ItemStack itemStack) {
         if (storage == null) {
             return null;
         }
@@ -200,9 +219,9 @@ public class FabricFluidStorageVault implements Vault<FluidUnit> {
         Vault<FluidUnit> vault;
         if (storage instanceof SlottedStorage<?> slottedStorage) {
             Class<SlottedStorage<FluidVariant>> slottedStorageType = Nexo.type(SlottedStorage.class);
-            vault = new Slotted(nexo, slottedStorageType.cast(slottedStorage));
+            vault = new Slotted(nexo, slottedStorageType.cast(slottedStorage), itemStack);
         } else {
-            vault = new FabricFluidStorageVault(nexo, storage);
+            vault = new FabricFluidStorageVault(nexo, storage, itemStack);
         }
         return Nexo.<Vault<U>>type(Vault.class).cast(vault);
     }
@@ -262,7 +281,11 @@ public class FabricFluidStorageVault implements Vault<FluidUnit> {
         private final @NotNull SlottedStorage<FluidVariant> slottedStorage;
 
         public Slotted(@NotNull NexoMinecraft nexo, @NotNull SlottedStorage<FluidVariant> storage) {
-            super(nexo, storage);
+            this(nexo, storage, null);
+        }
+
+        public Slotted(@NotNull NexoMinecraft nexo, @NotNull SlottedStorage<FluidVariant> storage, @Nullable ItemStack itemStack) {
+            super(nexo, storage, itemStack);
             this.slottedStorage = storage;
         }
 

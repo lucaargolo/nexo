@@ -29,7 +29,11 @@ public class FabricMinecraftItemUnit extends MinecraftItemUnit {
 
     @Override
     public @NotNull <U extends Unit<?>> Set<String> vaults(@NotNull Class<U> type) {
-        if(type == ItemUnit.class) {
+        Set<String> base = super.vaults(type);
+        if (!base.isEmpty()) {
+            return base;
+        }
+        if (type == ItemUnit.class) {
             if (this.itemStorage() != null) {
                 return Set.of("inventory");
             }
@@ -39,18 +43,22 @@ public class FabricMinecraftItemUnit extends MinecraftItemUnit {
                 return Set.of("fluid");
             }
         }
-        return Set.of();
+        return base;
     }
 
     @Override
     public @Nullable <U extends Unit<?>> Vault<U> vault(@NotNull Class<U> type, @NotNull String key) {
-        if(type == ItemUnit.class) {
+        Vault<U> base = super.vault(type, key);
+        if (base != null) {
+            return base;
+        }
+        if (type == ItemUnit.class) {
             if (key.equals("inventory")) {
                 return FabricItemStorageVault.create(this.nexo, type, this.itemStorage());
             }
         }
-        if(type == FluidUnit.class && key.equals("fluid")) {
-            return FabricFluidStorageVault.create(this.nexo, type, this.fluidStorage());
+        if (type == FluidUnit.class && key.equals("fluid")) {
+            return FabricFluidStorageVault.create(this.nexo, type, this.fluidStorage(), this.get());
         }
         return null;
     }

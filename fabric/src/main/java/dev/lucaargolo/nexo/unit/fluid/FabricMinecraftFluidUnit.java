@@ -97,12 +97,12 @@ public final class FabricMinecraftFluidUnit extends MinecraftFluidUnit implement
 
     @Override
     public boolean equals(Object object) {
-        return this == object || object instanceof FabricMinecraftFluidUnit unit && this.amount == unit.amount && this.variant.equals(unit.variant);
+        return this == object || object instanceof FabricMinecraftFluidUnit unit && this.variant.equals(unit.variant);
     }
 
     @Override
     public int hashCode() {
-        return 31 * this.variant.hashCode() + this.amount;
+        return this.variant.hashCode();
     }
 
     @Override

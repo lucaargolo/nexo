@@ -26,7 +26,11 @@ public class NeoForgeMinecraftItemUnit extends MinecraftItemUnit {
 
     @Override
     public @NotNull <U extends Unit<?>> Set<String> vaults(@NotNull Class<U> type) {
-        if(type == ItemUnit.class) {
+        Set<String> base = super.vaults(type);
+        if (!base.isEmpty()) {
+            return base;
+        }
+        if (type == ItemUnit.class) {
             if (this.itemHandler() != null) {
                 return Set.of("inventory");
             }
@@ -36,18 +40,22 @@ public class NeoForgeMinecraftItemUnit extends MinecraftItemUnit {
                 return Set.of("fluid");
             }
         }
-        return Set.of();
+        return base;
     }
 
     @Override
     public @Nullable <U extends Unit<?>> Vault<U> vault(@NotNull Class<U> type, @NotNull String key) {
-        if(type == ItemUnit.class) {
+        Vault<U> base = super.vault(type, key);
+        if (base != null) {
+            return base;
+        }
+        if (type == ItemUnit.class) {
             if (key.equals("inventory")) {
                 return NeoForgeItemHandlerVault.create(this.nexo, type, this.itemHandler());
             }
         }
-        if(type == FluidUnit.class && key.equals("fluid")) {
-            return NeoForgeFluidHandlerVault.create(this.nexo, type, this.fluidHandler());
+        if (type == FluidUnit.class && key.equals("fluid")) {
+            return NeoForgeFluidHandlerVault.create(this.nexo, type, this.fluidHandler(), this.get());
         }
         return null;
     }

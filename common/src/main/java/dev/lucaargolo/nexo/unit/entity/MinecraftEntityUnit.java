@@ -12,8 +12,10 @@ import dev.lucaargolo.nexo.api.feature.particle.EmitterBase;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.role.entity.PlayerRole;
+import dev.lucaargolo.nexo.api.unit.Stackable;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
+import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
@@ -32,6 +34,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -39,6 +42,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -50,6 +54,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit implements MinecraftUnit<E> {
@@ -162,6 +167,24 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
     }
 
     @Override
+    @SuppressWarnings("unchecked")
+    public <U extends Unit<?>> boolean interact(@NotNull Vault<U> vault, @NotNull Vault<U> other) {
+        if (vault == other) {
+            return false;
+        }
+        if (vault.empty() instanceof FluidUnit && this.entity instanceof Player player) {
+            Boolean handled = this.interactFluidVault((Vault<FluidUnit>) vault, player, (Vault<FluidUnit>) other);
+            if (handled != null) {
+                return handled;
+            }
+        }
+        if (this.transferVaults(other, vault, true)) {
+            return true;
+        }
+        return this.transferVaults(vault, other, false);
+    }
+
+    @Override
     public void sendMessage(@NotNull Text message, boolean overlay) {
         if (this.entity instanceof Player player) {
             player.displayClientMessage(MinecraftText.component(this.nexo, message), overlay);
@@ -251,6 +274,55 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
         }
     }
 
+    protected @Nullable Boolean interactFluidVault(@NotNull Vault<FluidUnit> vault, @NotNull Player player, @NotNull Vault<FluidUnit> other) {
+        return null;
+    }
+
+    protected void playFluidInteractSound(@NotNull Player player, @NotNull FluidUnit fluid, boolean emptying) {
+
+    }
+
+    private <U extends Unit<?>> boolean transferVaults(@NotNull Vault<U> from, @NotNull Vault<U> to, boolean emptying) {
+        if (!from.canExtract() || !to.canInsert()) {
+            return false;
+        }
+        U empty = from.empty();
+        for (U unit : from) {
+            if (Objects.equals(unit, empty)) {
+                continue;
+            }
+            int available = unit instanceof Stackable<?> stack ? stack.amount() : 1;
+            if (available <= 0) {
+                continue;
+            }
+            int canExtract = from.extract(unit, available, true);
+            if (canExtract <= 0) {
+                continue;
+            }
+            int canInsert = to.insert(unit, canExtract, true);
+            if (canInsert <= 0) {
+                continue;
+            }
+            int extracted = from.extract(unit, canInsert, false);
+            if (extracted <= 0) {
+                continue;
+            }
+            int inserted = to.insert(unit, extracted, false);
+            if (inserted < extracted) {
+                from.insert(unit, extracted - inserted, false);
+            }
+            if (inserted > 0) {
+                from.changed();
+                to.changed();
+                if (unit instanceof FluidUnit fluid && this.entity instanceof Player player) {
+                    this.playFluidInteractSound(player, fluid, emptying);
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
     private @Nullable Container container() {
         if (this.entity instanceof Player player) {
             return player.getInventory();
@@ -259,6 +331,22 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
             return container;
         }
         return this.entity instanceof AbstractHorse horse ? ((AbstractHorseAccessor) horse).nexo$getInventory() : null;
+    }
+
+    protected static @Nullable InteractionHand findHeldHand(@NotNull Player player, @NotNull ItemStack stack) {
+        if (player.getMainHandItem() == stack) {
+            return InteractionHand.MAIN_HAND;
+        }
+        if (player.getOffhandItem() == stack) {
+            return InteractionHand.OFF_HAND;
+        }
+        if (!stack.isEmpty() && ItemStack.isSameItemSameComponents(player.getMainHandItem(), stack) && player.getMainHandItem().getCount() == stack.getCount()) {
+            return InteractionHand.MAIN_HAND;
+        }
+        if (!stack.isEmpty() && ItemStack.isSameItemSameComponents(player.getOffhandItem(), stack) && player.getOffhandItem().getCount() == stack.getCount()) {
+            return InteractionHand.OFF_HAND;
+        }
+        return null;
     }
 
 }

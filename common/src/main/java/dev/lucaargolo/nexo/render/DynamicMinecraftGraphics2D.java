@@ -154,7 +154,7 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
             throw MinecraftGraphics2D.unsupported("texture wrapping other than CLAMP");
         }
         state().material = material;
-        state().color = material.colorData().clone();
+        state().color = material.color();
     }
 
     @Override

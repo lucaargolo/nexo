@@ -17,11 +17,20 @@ import dev.lucaargolo.nexo.feature.data.MinecraftAttributeData;
 import dev.lucaargolo.nexo.unit.NeoForgeAttachmentData;
 import dev.lucaargolo.nexo.unit.NeoForgeFluidHandlerVault;
 import dev.lucaargolo.nexo.unit.NeoForgeItemHandlerVault;
+import dev.lucaargolo.nexo.unit.NeoForgeVaultFluidHandler;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.SoundActions;
+import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.NotNull;
@@ -164,6 +173,39 @@ public class NeoForgeMinecraftEntityUnit<E extends Entity> extends MinecraftEnti
             return fluidVault != null ? fluidVault : super.vault(type, key);
         }
         return super.vault(type, key);
+    }
+
+    @Override
+    protected @Nullable Boolean interactFluidVault(@NotNull Vault<FluidUnit> vault, @NotNull Player player, @NotNull Vault<FluidUnit> other) {
+        if (!(other instanceof NeoForgeFluidHandlerVault itemVault)) {
+            return null;
+        }
+        ItemStack stack = itemVault.itemStack();
+        if (stack == null) {
+            return null;
+        }
+        InteractionHand hand = findHeldHand(player, stack);
+        if (hand == null) {
+            return null;
+        }
+        IFluidHandler targetHandler;
+        if (vault instanceof NeoForgeFluidHandlerVault fluidHandlerVault) {
+            targetHandler = fluidHandlerVault.handler();
+        } else if (vault instanceof Vault.Slotted<FluidUnit> slotted) {
+            targetHandler = new NeoForgeVaultFluidHandler(this.nexo, List.of(slotted));
+        } else {
+            return null;
+        }
+        return FluidUtil.interactWithFluidHandler(player, hand, targetHandler);
+    }
+
+    @Override
+    protected void playFluidInteractSound(@NotNull Player player, @NotNull FluidUnit fluid, boolean emptying) {
+        Fluid mcFluid = MinecraftFeature.FLUID.convert(fluid.feature());
+        SoundEvent sound = mcFluid.getFluidType().getSound(emptying ? SoundActions.BUCKET_EMPTY : SoundActions.BUCKET_FILL);
+        if (sound != null) {
+            player.level().playSound(null, player.getX(), player.getY() + 0.5, player.getZ(), sound, SoundSource.BLOCKS, 1.0F, 1.0F);
+        }
     }
 
     private @Nullable IItemHandler itemHandler() {

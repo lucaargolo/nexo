@@ -7,6 +7,7 @@ import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.unit.fluid.NeoForgeMinecraftFluidUnit;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -23,12 +24,26 @@ public class NeoForgeFluidHandlerVault implements Vault<FluidUnit> {
     protected final @NotNull NexoMinecraft nexo;
     protected final @NotNull IFluidHandler handler;
     protected final @NotNull FluidUnit empty;
+    protected final @Nullable ItemStack itemStack;
 
     public NeoForgeFluidHandlerVault(@NotNull NexoMinecraft nexo, @NotNull IFluidHandler handler) {
+        this(nexo, handler, null);
+    }
+
+    public NeoForgeFluidHandlerVault(@NotNull NexoMinecraft nexo, @NotNull IFluidHandler handler, @Nullable ItemStack itemStack) {
         this.nexo = nexo;
         this.handler = handler;
         FluidUnit water = nexo.unit(MinecraftFeature.FLUID.convert(nexo, Fluids.WATER));
         this.empty = water.decrement(water.amount(), water.divisor());
+        this.itemStack = itemStack;
+    }
+
+    public @NotNull IFluidHandler handler() {
+        return this.handler;
+    }
+
+    public @Nullable ItemStack itemStack() {
+        return this.itemStack;
     }
 
     @Override
@@ -160,13 +175,17 @@ public class NeoForgeFluidHandlerVault implements Vault<FluidUnit> {
     }
 
     public static @Nullable <U extends Unit<?>> Vault<U> create(@NotNull NexoMinecraft nexo, @NotNull Class<U> type, @Nullable IFluidHandler handler) {
+        return create(nexo, type, handler, null);
+    }
+
+    public static @Nullable <U extends Unit<?>> Vault<U> create(@NotNull NexoMinecraft nexo, @NotNull Class<U> type, @Nullable IFluidHandler handler, @Nullable ItemStack itemStack) {
         if (handler == null) {
             return null;
         }
         if (type != FluidUnit.class) {
             throw new IllegalArgumentException("Tried to create non FluidUnit NeoForgeFluidHandlerVault");
         }
-        return Nexo.<Vault<U>>type(Vault.class).cast(new NeoForgeFluidHandlerVault(nexo, handler));
+        return Nexo.<Vault<U>>type(Vault.class).cast(new NeoForgeFluidHandlerVault(nexo, handler, itemStack));
     }
 
     protected static long externalAmount(int divisor, long amount) {

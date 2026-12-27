@@ -6,6 +6,7 @@ import dev.lucaargolo.nexo.api.audio.SoundChannel;
 import dev.lucaargolo.nexo.api.feature.DataProvider;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.SideProvider;
+import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
@@ -107,6 +108,8 @@ public abstract class EntityUnit extends Unit<EntityBase> implements SideProvide
     public @Nullable Raycast.Hit raycast(@NotNull Feature.Type<?, ?> @NotNull ... types) {
         return raycast(unit -> true, types);
     }
+
+    public abstract <U extends Unit<?>> boolean interact(@NotNull Vault<U> vault, @NotNull Vault<U> other);
 
     public abstract boolean crouching();
 

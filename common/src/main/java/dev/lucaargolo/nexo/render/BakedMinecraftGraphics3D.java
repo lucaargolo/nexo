@@ -124,7 +124,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
             throw MinecraftGraphics2D.unsupported("texture wrapping other than CLAMP");
         }
         state().material = material;
-        state().color = material.colorData().clone();
+        state().color = material.color();
     }
 
     @Override

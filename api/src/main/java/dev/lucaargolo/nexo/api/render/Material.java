@@ -4,7 +4,6 @@ import dev.lucaargolo.nexo.api.render.shader.Shader;
 import dev.lucaargolo.nexo.api.render.util.*;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Pair;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -146,11 +145,6 @@ public final class Material<T> {
                 ", magFilter=" + magFilter +
                 ", wrapS=" + wrapS +
                 ", wrapT=" + wrapT + ']';
-    }
-
-    @ApiStatus.Internal
-    public float @NotNull [] colorData() {
-        return color;
     }
 
     public @NotNull Material<T> withCullMode(@NotNull CullMode cullMode) {

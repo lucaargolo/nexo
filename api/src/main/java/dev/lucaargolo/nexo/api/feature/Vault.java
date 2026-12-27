@@ -2,6 +2,7 @@ package dev.lucaargolo.nexo.api.feature;
 
 import dev.lucaargolo.nexo.api.unit.Stackable;
 import dev.lucaargolo.nexo.api.unit.Unit;
+import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Iterator;
@@ -28,6 +29,14 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
 
     default void changed() {
 
+    }
+
+    default boolean interact(@NotNull EntityUnit entity) {
+        return false;
+    }
+
+    default boolean interact(@NotNull EntityUnit entity, @NotNull Vault<U> other) {
+        return entity.interact(this, other);
     }
 
     interface Slotted<U extends Unit<?>> extends Vault<U> {
@@ -487,6 +496,11 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
         @Override
         public void changed() {
             this.vault.changed();
+        }
+
+        @Override
+        public boolean interact(@NotNull EntityUnit entity) {
+            return this.vault.interact(entity);
         }
 
         public @NotNull U get() {

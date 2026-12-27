@@ -2,10 +2,12 @@ package dev.lucaargolo.nexo.unit.item;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.data.DataModifier;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.role.Role;
+import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
@@ -24,6 +26,8 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Set;
+import java.util.function.Function;
 
 public abstract class MinecraftItemUnit extends ItemUnit implements MinecraftUnit<ItemStack> {
 
@@ -162,6 +166,20 @@ public abstract class MinecraftItemUnit extends ItemUnit implements MinecraftUni
             this.setModifierStore(store.withoutAll(data.location()));
         }
         return this;
+    }
+
+    @Override
+    public @NotNull <U extends Unit<?>> Set<String> vaults(@NotNull Class<U> type) {
+        return this.feature.vaults(type).keySet();
+    }
+
+    @Override
+    public @Nullable <U extends Unit<?>> Vault<U> vault(@NotNull Class<U> type, @NotNull String key) {
+        Function<ItemUnit, ? extends Vault.Slotted<U>> factory = this.feature.vaults(type).get(key);
+        if (factory != null) {
+            return factory.apply(this);
+        }
+        return null;
     }
 
     @Override
