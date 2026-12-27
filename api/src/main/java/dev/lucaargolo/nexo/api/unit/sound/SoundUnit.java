@@ -1,7 +1,7 @@
 package dev.lucaargolo.nexo.api.unit.sound;
 
 import dev.lucaargolo.nexo.api.Nexo;
-import dev.lucaargolo.nexo.api.audio.SoundAttenuation;
+import dev.lucaargolo.nexo.api.util.math.FloatCurve;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
@@ -40,7 +40,7 @@ public abstract class SoundUnit extends Unit<SoundBase> {
 
     public abstract int repeatDelay();
 
-    public abstract @NotNull SoundAttenuation attenuation();
+    public abstract @NotNull FloatCurve falloff();
 
     public abstract @Nullable Vector3d position();
 

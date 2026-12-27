@@ -9,6 +9,7 @@ import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.util.Interaction;
 import dev.lucaargolo.nexo.api.util.Key;
+import dev.lucaargolo.nexo.api.util.Light;
 import dev.lucaargolo.nexo.api.util.math.Shape;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -56,6 +57,10 @@ public abstract class BlockBase extends Feature<BlockBase, BlockUnit> implements
 
     public @Nullable SoundUnit sound(@NotNull Key<Key.BlockSound> type, @NotNull BlockUnit block) {
         return null;
+    }
+
+    public @NotNull Light light(@NotNull BlockUnit block) {
+        return Light.NONE;
     }
 
 }

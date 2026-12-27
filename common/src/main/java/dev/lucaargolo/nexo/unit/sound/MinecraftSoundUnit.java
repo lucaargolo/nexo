@@ -1,7 +1,7 @@
 package dev.lucaargolo.nexo.unit.sound;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.audio.SoundAttenuation;
+import dev.lucaargolo.nexo.api.util.math.FloatCurve;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
@@ -26,7 +26,7 @@ public final class MinecraftSoundUnit extends SoundUnit implements MinecraftUnit
     private float pitch;
     private boolean looping;
     private final int repeatDelay;
-    private final @NotNull SoundAttenuation attenuation;
+    private final @NotNull FloatCurve falloff;
     private @Nullable Vector3d position;
     private final @Nullable EntityUnit entity;
     private final long seed;
@@ -44,7 +44,7 @@ public final class MinecraftSoundUnit extends SoundUnit implements MinecraftUnit
             float pitch,
             boolean looping,
             int repeatDelay,
-            @NotNull SoundAttenuation attenuation,
+            @NotNull FloatCurve falloff,
             @Nullable Vector3d position,
             @Nullable EntityUnit entity,
             long seed,
@@ -58,7 +58,7 @@ public final class MinecraftSoundUnit extends SoundUnit implements MinecraftUnit
         this.pitch = Math.max(0.01F, pitch);
         this.looping = looping;
         this.repeatDelay = Math.max(0, repeatDelay);
-        this.attenuation = Objects.requireNonNull(attenuation, "attenuation");
+        this.falloff = Objects.requireNonNull(falloff, "falloff");
         this.position = position != null ? new Vector3d(position) : null;
         this.entity = entity;
         this.seed = seed;
@@ -117,8 +117,8 @@ public final class MinecraftSoundUnit extends SoundUnit implements MinecraftUnit
     }
 
     @Override
-    public @NotNull SoundAttenuation attenuation() {
-        return attenuation;
+    public @NotNull FloatCurve falloff() {
+        return falloff;
     }
 
     @Override

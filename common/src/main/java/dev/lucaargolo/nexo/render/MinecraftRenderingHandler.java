@@ -95,6 +95,9 @@ public abstract class MinecraftRenderingHandler {
         nexo.on(FeatureRegisteredEvent.class, Event.Priority.NORMAL, event -> {
             Feature<?, ?> feature = event.value();
             if (MinecraftFeature.isMinecraft(feature)) {
+                if (feature instanceof BlockBase block && MinecraftFluid.entry(nexo, feature.location()) != null) {
+                    this.registerFluidBlock(block);
+                }
                 return true;
             }
             switch (feature) {

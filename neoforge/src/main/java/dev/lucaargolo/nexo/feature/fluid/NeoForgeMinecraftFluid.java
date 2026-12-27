@@ -5,8 +5,10 @@ import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Key;
+import dev.lucaargolo.nexo.api.util.Light;
 import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
+import dev.lucaargolo.nexo.util.MinecraftLight;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.Level;
@@ -46,6 +48,11 @@ public class NeoForgeMinecraftFluid extends MinecraftFluid {
             }
         }
         return super.evaporates(world);
+    }
+
+    @Override
+    public @NotNull Light light(@NotNull FluidUnit unit) {
+        return MinecraftLight.fromEmission(this.fluid().getFluidType().getLightLevel());
     }
 
 }

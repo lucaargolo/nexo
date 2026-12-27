@@ -4,7 +4,6 @@ import com.mojang.blaze3d.audio.SoundBuffer;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.audio.Audio;
 import dev.lucaargolo.nexo.api.audio.AudioStream;
-import dev.lucaargolo.nexo.api.audio.SoundAttenuation;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.resource.Resource;
@@ -285,10 +284,11 @@ public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
             this.entity = unit.entity() instanceof MinecraftEntityUnit<?> entityUnit ? entityUnit.get() : null;
             this.looping = unit.looping();
             this.delay = unit.repeatDelay();
-            this.attenuation = unit.attenuation() == SoundAttenuation.NONE
+            boolean constant = unit.falloff().keys().size() == 1;
+            this.attenuation = constant
                     ? SoundInstance.Attenuation.NONE
                     : SoundInstance.Attenuation.LINEAR;
-            this.relative = unit.attenuation() == SoundAttenuation.NONE;
+            this.relative = constant;
             syncFromUnit();
         }
 

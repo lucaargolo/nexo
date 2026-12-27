@@ -29,6 +29,7 @@ import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.decoration.DecorationUnit;
 import dev.lucaargolo.nexo.api.unit.world.structure.StructureUnit;
 import dev.lucaargolo.nexo.api.util.Key;
+import dev.lucaargolo.nexo.api.util.Light;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Raycast;
 import org.jetbrains.annotations.ApiStatus;
@@ -89,6 +90,10 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
     public abstract @Nullable FluidUnit getFluid(@NotNull Vector3i pos);
 
     public abstract boolean setFluid(@NotNull Vector3i pos, @Nullable FluidUnit fluid);
+
+    public abstract @NotNull Light light(@NotNull Key<Key.LightLayer> layer, @NotNull Vector3i pos);
+
+    public abstract @NotNull Light light(@NotNull Vector3i pos);
 
     public abstract @Nullable Raycast.Hit raycast(
             @NotNull Vector3d start,

@@ -27,10 +27,12 @@ import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.unit.world.decoration.DecorationUnit;
 import dev.lucaargolo.nexo.api.unit.world.structure.StructureUnit;
 import dev.lucaargolo.nexo.api.util.Key;
+import dev.lucaargolo.nexo.api.util.Light;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Raycast;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
+import dev.lucaargolo.nexo.feature.block.NexoLightBlock;
 import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
 import dev.lucaargolo.nexo.feature.recipe.MinecraftRecipe;
 import dev.lucaargolo.nexo.feature.world.decoration.MinecraftDecoration;
@@ -43,6 +45,7 @@ import dev.lucaargolo.nexo.unit.loot.MinecraftLootUnit;
 import dev.lucaargolo.nexo.unit.recipe.MinecraftRecipeUnit;
 import dev.lucaargolo.nexo.unit.world.decoration.MinecraftDecorationUnit;
 import dev.lucaargolo.nexo.unit.world.structure.MinecraftStructureUnit;
+import dev.lucaargolo.nexo.util.MinecraftLight;
 import dev.lucaargolo.nexo.util.MinecraftRaycast;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.core.BlockPos;
@@ -60,6 +63,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
@@ -409,7 +413,12 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
         if (!(block instanceof MinecraftBlockUnit minecraftBlock)) {
             throw new IllegalArgumentException("MinecraftWorldUnit only accepts MinecraftBlockUnit instances");
         }
-        return setBlock(new BlockPos(pos.x, pos.y, pos.z), minecraftBlock.get());
+        BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
+        BlockState state = minecraftBlock.get();
+        if (liveLevel() instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+            return serverLevel.getServer().submit(() -> setBlock(mcPos, state)).join();
+        }
+        return setBlock(mcPos, state);
     }
 
     @Override
@@ -436,6 +445,28 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
             return serverLevel.getServer().submit(() -> setFluid(mcPos, state)).join();
         }
         return setFluid(mcPos, state);
+    }
+
+    @Override
+    public @NotNull Light light(@NotNull Key<Key.LightLayer> layer, @NotNull Vector3i pos) {
+        LightLayer mcLayer = MinecraftLight.toLightLayer(layer);
+        if (mcLayer == null) {
+            return Light.NONE;
+        }
+        BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
+        if (liveLevel() instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+            return serverLevel.getServer().submit(() -> MinecraftLight.fromEmission(accessor.getBrightness(mcLayer, mcPos))).join();
+        }
+        return MinecraftLight.fromEmission(accessor.getBrightness(mcLayer, mcPos));
+    }
+
+    @Override
+    public @NotNull Light light(@NotNull Vector3i pos) {
+        BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
+        if (liveLevel() instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+            return serverLevel.getServer().submit(() -> MinecraftLight.fromEmission(accessor.getMaxLocalRawBrightness(mcPos))).join();
+        }
+        return MinecraftLight.fromEmission(accessor.getMaxLocalRawBrightness(mcPos));
     }
 
     @Override
@@ -720,7 +751,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
             return null;
         }
         BlockState state = accessor.getBlockState(mcPos);
-        if (state.isAir()) {
+        if (state.isAir() || state.getBlock() instanceof NexoLightBlock) {
             return null;
         }
         return nexo.createBlockUnit(this, mcPos, state, state.hasBlockEntity() ? accessor.getBlockEntity(mcPos) : null, null);

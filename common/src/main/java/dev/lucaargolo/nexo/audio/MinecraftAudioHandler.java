@@ -3,7 +3,7 @@ package dev.lucaargolo.nexo.audio;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.builtin.network.PlaySoundPayload;
 import dev.lucaargolo.nexo.builtin.network.StopSoundPayload;
-import dev.lucaargolo.nexo.api.audio.SoundAttenuation;
+import dev.lucaargolo.nexo.api.util.math.FloatCurve;
 import dev.lucaargolo.nexo.api.event.SoundPlayEvent;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.packet.PacketBase;
@@ -78,7 +78,7 @@ public class MinecraftAudioHandler {
                 pitch,
                 false,
                 0,
-                SoundAttenuation.NONE,
+                FloatCurve.constant(1.0F),
                 null,
                 null,
                 ThreadLocalRandom.current().nextLong(),
@@ -109,7 +109,7 @@ public class MinecraftAudioHandler {
                 pitch,
                 looping,
                 0,
-                SoundAttenuation.NONE,
+                FloatCurve.constant(1.0F),
                 null,
                 null,
                 seed,
@@ -147,7 +147,7 @@ public class MinecraftAudioHandler {
             if (unit.get() instanceof ServerPlayer) {
                 MinecraftSoundUnit soundUnit = new MinecraftSoundUnit(
                         nexo, sound, sound.role(), playbackId, channel, volume, pitch, looping,
-                        0, SoundAttenuation.NONE, null, null, seed, true
+                        0, FloatCurve.constant(1.0F), null, null, seed, true
                 );
                 SoundPlayEvent event = new SoundPlayEvent(soundUnit);
                 if (nexo.emit(event) == null) {
@@ -170,7 +170,7 @@ public class MinecraftAudioHandler {
             if (world.get() instanceof ServerLevel) {
                 MinecraftSoundUnit soundUnit = new MinecraftSoundUnit(
                         nexo, sound, sound.role(), playbackId, channel, volume, pitch, looping,
-                        0, SoundAttenuation.NONE, null, null, seed, true
+                        0, FloatCurve.constant(1.0F), null, null, seed, true
                 );
                 SoundPlayEvent event = new SoundPlayEvent(soundUnit);
                 if (nexo.emit(event) == null) {
@@ -221,7 +221,7 @@ public class MinecraftAudioHandler {
                 pitch,
                 looping,
                 0,
-                SoundAttenuation.LINEAR,
+                FloatCurve.linear(1.0F, 0.0F),
                 pos,
                 null,
                 seed,
@@ -287,7 +287,7 @@ public class MinecraftAudioHandler {
                 pitch,
                 looping,
                 0,
-                SoundAttenuation.LINEAR,
+                FloatCurve.linear(1.0F, 0.0F),
                 pos,
                 entityUnit,
                 seed,
@@ -388,7 +388,9 @@ public class MinecraftAudioHandler {
         }
         EntityUnit entityUnit = payload.entityId() >= 0 ? resolveClientEntity(payload.entityId()) : null;
         Vector3d pos = payload.hasPosition() ? new Vector3d(payload.x(), payload.y(), payload.z()) : null;
-        SoundAttenuation attenuation = (payload.hasPosition() || payload.entityId() >= 0) ? SoundAttenuation.LINEAR : SoundAttenuation.NONE;
+        FloatCurve falloff = (payload.hasPosition() || payload.entityId() >= 0)
+                ? FloatCurve.linear(1.0F, 0.0F)
+                : FloatCurve.constant(1.0F);
 
         MinecraftSoundUnit unit = new MinecraftSoundUnit(
                 nexo,
@@ -400,7 +402,7 @@ public class MinecraftAudioHandler {
                 payload.pitch(),
                 payload.looping(),
                 0,
-                attenuation,
+                falloff,
                 pos,
                 entityUnit,
                 payload.seed(),
@@ -453,7 +455,7 @@ public class MinecraftAudioHandler {
                 soundUnit.pitch(),
                 soundUnit.looping(),
                 soundUnit.repeatDelay(),
-                soundUnit.attenuation(),
+                soundUnit.falloff(),
                 soundUnit.position(),
                 soundUnit.entity(),
                 soundUnit.seed(),

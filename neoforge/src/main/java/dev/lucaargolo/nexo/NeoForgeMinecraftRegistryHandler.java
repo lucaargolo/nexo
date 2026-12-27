@@ -7,6 +7,7 @@ import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.VaultFactory;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
+import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.feature.world.decoration.DecorationBase;
@@ -25,6 +26,7 @@ import dev.lucaargolo.nexo.unit.NeoForgeVaultFluidHandler;
 import dev.lucaargolo.nexo.unit.NeoForgeVaultItemHandler;
 import dev.lucaargolo.nexo.unit.screen.MinecraftScreenUnit;
 import dev.lucaargolo.nexo.util.DynamicRegistryView;
+import dev.lucaargolo.nexo.util.MinecraftLight;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
@@ -192,17 +194,22 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
     @Override
     public void registerFluidType(@NotNull MinecraftFluid.Entry entry) {
         ResourceLocation id = NexoMinecraft.rl(entry.location());
-        this.registerDeferred(NeoForgeRegistries.FLUID_TYPES, id, () -> new FluidType(FluidType.Properties.create()
-                .descriptionId(entry.location().namespace() + ".fluid." + entry.location().path().replace('/', '.'))
-                .fallDistanceModifier(0.0F)
-                .canExtinguish(true)
-                .canConvertToSource(false)
-                .canSwim(true)
-                .canDrown(true)
-                .supportsBoating(true)
-                .density(1000)
-                .temperature(300)
-                .viscosity(1000)));
+        this.registerDeferred(NeoForgeRegistries.FLUID_TYPES, id, () -> {
+            FluidBase fluid = this.nexo().getFeature(Feature.Type.FLUID, entry.location());
+            int lightLevel = fluid != null ? MinecraftLight.toEmission(fluid.light(this.nexo().unit(fluid))) : 0;
+            return new FluidType(FluidType.Properties.create()
+                    .descriptionId(entry.location().namespace() + ".fluid." + entry.location().path().replace('/', '.'))
+                    .fallDistanceModifier(0.0F)
+                    .canExtinguish(true)
+                    .canConvertToSource(false)
+                    .canSwim(true)
+                    .canDrown(true)
+                    .supportsBoating(true)
+                    .density(1000)
+                    .temperature(300)
+                    .viscosity(1000)
+                    .lightLevel(lightLevel));
+        });
     }
 
     @Override

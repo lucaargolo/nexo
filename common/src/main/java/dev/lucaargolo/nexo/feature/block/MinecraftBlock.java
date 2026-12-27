@@ -18,6 +18,7 @@ import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.util.Interaction;
 import dev.lucaargolo.nexo.api.util.Key;
+import dev.lucaargolo.nexo.api.util.Light;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Orientation;
 import dev.lucaargolo.nexo.api.util.math.Shape;
@@ -26,19 +27,22 @@ import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.data.MinecraftPropertyData;
 import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
 import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
+import dev.lucaargolo.nexo.mixed.ExtendedLightMixed;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
 import dev.lucaargolo.nexo.unit.block.MinecraftBlockUnit;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
-import dev.lucaargolo.nexo.util.Utils;
+import dev.lucaargolo.nexo.util.MinecraftLight;
 import dev.lucaargolo.nexo.util.MinecraftShape;
+import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -60,6 +64,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -79,6 +84,8 @@ import java.util.List;
 import java.util.function.Function;
 
 public class MinecraftBlock extends BlockBase {
+
+    private static final @NotNull IntegerProperty LIGHT_EMISSION = IntegerProperty.create("nexo_light", 0, 15);
 
     private final @NotNull NexoMinecraft nexo;
     private final @NotNull List<@NotNull DataBase<?>> initialData;
@@ -214,6 +221,11 @@ public class MinecraftBlock extends BlockBase {
         return this.nexo.unit(sound, soundType.getVolume(), soundType.getPitch());
     }
 
+    @Override
+    public @NotNull Light light(@NotNull BlockUnit block) {
+        return MinecraftLight.fromEmission(((MinecraftBlockUnit) block).get().getLightEmission());
+    }
+
     public static BlockBase register(NexoMinecraft nexo, BlockBase block) {
         ResourceLocation id = NexoMinecraft.rl(block.location());
         Holder<Block> blockHolder = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.BLOCK, id, MinecraftFeature.BLOCK.craft(nexo, block));
@@ -237,6 +249,15 @@ public class MinecraftBlock extends BlockBase {
             @Nullable Function<BlockBehaviour.Properties, M> factory,
             BlockBase block
     ) {
+        boolean lightOverride;
+        try {
+            lightOverride = block.getClass().getMethod("light", BlockUnit.class).getDeclaringClass() != BlockBase.class;
+        } catch (NoSuchMethodException e) {
+            lightOverride = false;
+        }
+        boolean overridesLight = lightOverride;
+        boolean dynamicBlock = MinecraftBlock.isDynamicBlock(block);
+        boolean dynamicLight = overridesLight && dynamicBlock;
         List<MinecraftDataProperty<?>> dataProperties = new ArrayList<>();
         for (DataBase<?> data : block.initialData()) {
             if (data instanceof DataBase.Constrained<?> constrained) {
@@ -248,6 +269,9 @@ public class MinecraftBlock extends BlockBase {
             for (MinecraftDataProperty<?> property : dataProperties) {
                 state = property.setDefault(state);
             }
+            if (dynamicLight) {
+                state = state.setValue(LIGHT_EMISSION, 0);
+            }
             feature.registerDefaultState(state);
             return null;
         });
@@ -255,6 +279,9 @@ public class MinecraftBlock extends BlockBase {
             superCall.apply(feature, builder);
             for (MinecraftDataProperty<?> property : dataProperties) {
                 builder.add(property);
+            }
+            if (dynamicLight) {
+                builder.add(LIGHT_EMISSION);
             }
             return null;
         });
@@ -284,11 +311,30 @@ public class MinecraftBlock extends BlockBase {
         });
         extender.override("onRemove", void.class, BlockState.class, Level.class, BlockPos.class, BlockState.class, boolean.class, (feature, superCall, state, level, pos, newState, isMoving) -> {
             if (state.getBlock() != newState.getBlock() && !level.isClientSide) {
+                if (overridesLight && level instanceof ServerLevel serverLevel) {
+                    ((ExtendedLightMixed) serverLevel).nexo$lightTracker().removeSource(serverLevel, pos);
+                }
                 block.onBreak(nexo.blockToUnit(level, pos, state, level.getBlockEntity(pos)));
             }
             superCall.apply(feature, state, level, pos, newState, isMoving);
             return null;
         });
+        if (overridesLight && !dynamicBlock) {
+            extender.override("onPlace", void.class, BlockState.class, Level.class, BlockPos.class, BlockState.class, boolean.class, (feature, superCall, state, level, pos, oldState, movedByPiston) -> {
+                superCall.apply(feature, state, level, pos, oldState, movedByPiston);
+                if (level instanceof ServerLevel serverLevel) {
+                    Light current = block.light(nexo.blockToUnit(serverLevel, pos, state));
+                    ((ExtendedLightMixed) serverLevel).nexo$lightTracker().updateSource(
+                            serverLevel,
+                            pos,
+                            feature,
+                            nexo.getBuiltinHandler().lightBlock(),
+                            current
+                    );
+                }
+                return null;
+            });
+        }
         extender.override("getDrops", Nexo.<List<ItemStack>>type(List.class), BlockState.class, LootParams.Builder.class, (feature, superCall, state, builder) -> {
             LootBase loot = block.loot();
             if (loot == null) {
@@ -367,7 +413,7 @@ public class MinecraftBlock extends BlockBase {
             extender.override("useShapeForLightOcclusion", boolean.class, BlockState.class, (feature, superCall, state) -> true);
             extender.override("hasDynamicShape", boolean.class, (feature, superCall) -> true);
         }
-        if (MinecraftBlock.isDynamicBlock(block)) {
+        if (dynamicBlock) {
             extender.implement(EntityBlock.class, feature -> new EntityBlock() {
                 private @Nullable BlockEntityType<?> blockEntityType;
 
@@ -387,10 +433,33 @@ public class MinecraftBlock extends BlockBase {
                         @NotNull BlockEntityType<T> type
                 ) {
                     Ticker<BlockUnit> ticker = block.ticker();
-                    if (ticker == null || type != blockEntityType()) {
+                    boolean checkLight = dynamicLight && !level.isClientSide;
+                    if ((ticker == null && !checkLight) || type != blockEntityType()) {
                         return null;
                     }
-                    return (tickerLevel, pos, tickerState, entity) -> ticker.tick(nexo.blockToUnit(level, pos, state, entity));
+                    return (tickerLevel, pos, tickerState, entity) -> {
+                        BlockUnit unit = nexo.blockToUnit(tickerLevel, pos, tickerState, entity);
+                        if (ticker != null) {
+                            ticker.tick(unit);
+                        }
+                        if (checkLight && entity instanceof Entity lightEntity && tickerLevel instanceof ServerLevel serverLevel) {
+                            Light current = block.light(unit);
+                            if (!current.equals(lightEntity.lastLight)) {
+                                lightEntity.lastLight = current;
+                                int emission = MinecraftLight.toBlockEmission(current);
+                                if (emission != tickerState.getValue(LIGHT_EMISSION)) {
+                                    tickerLevel.setBlock(pos, tickerState.setValue(LIGHT_EMISSION, emission), Block.UPDATE_ALL);
+                                }
+                                ((ExtendedLightMixed) serverLevel).nexo$lightTracker().updateSource(
+                                        serverLevel,
+                                        pos,
+                                        tickerState.getBlock(),
+                                        nexo.getBuiltinHandler().lightBlock(),
+                                        current
+                                );
+                            }
+                        }
+                    };
                 }
 
                 private @NotNull BlockEntityType<?> blockEntityType() {
@@ -401,13 +470,22 @@ public class MinecraftBlock extends BlockBase {
                 }
 
                 class Entity extends BlockEntity {
+
+                    private @Nullable Light lastLight;
+
                     Entity(BlockPos pPos, BlockState pBlockState) {
                         super(blockEntityType(), pPos, pBlockState);
                     }
+
                 }
             });
         }
         BlockBehaviour.Properties properties = BlockBehaviour.Properties.of();
+        if (dynamicLight) {
+            properties.lightLevel(state -> state.getValue(LIGHT_EMISSION));
+        } else if (overridesLight) {
+            properties.lightLevel(state -> MinecraftLight.toBlockEmission(block.light(nexo.stateToUnit(state))));
+        }
         if (factory != null) {
             return factory.apply(properties);
         }

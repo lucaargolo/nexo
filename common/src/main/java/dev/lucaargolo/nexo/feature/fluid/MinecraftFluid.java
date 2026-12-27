@@ -7,11 +7,13 @@ import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Light;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.data.MinecraftPropertyData;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
+import dev.lucaargolo.nexo.util.MinecraftLight;
 import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -102,6 +104,11 @@ public class MinecraftFluid extends FluidBase {
         return false;
     }
 
+    @Override
+    public @NotNull Light light(@NotNull FluidUnit unit) {
+        return MinecraftLight.fromEmission(this.fluid().defaultFluidState().createLegacyBlock().getLightEmission());
+    }
+
     public @NotNull Fluid fluid() {
         return this.holder.value();
     }
@@ -122,7 +129,7 @@ public class MinecraftFluid extends FluidBase {
         Holder<Fluid> source = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.FLUID, id, entry::source);
         identity(fluid).bind(source);
         nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.FLUID, flowingId, entry::flowing);
-        Holder<Block> block = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.BLOCK, id, () -> new RegisteredFluidBlock(entry.source()));
+        Holder<Block> block = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.BLOCK, id, () -> new RegisteredFluidBlock(nexo, fluid, entry.source()));
         entry.setBlock(block);
         return fluid;
     }
@@ -336,13 +343,14 @@ public class MinecraftFluid extends FluidBase {
 
     private static final class RegisteredFluidBlock extends LiquidBlock {
 
-        private RegisteredFluidBlock(@NotNull FlowingFluid fluid) {
+        private RegisteredFluidBlock(@NotNull NexoMinecraft nexo, @NotNull FluidBase fluidBase, @NotNull FlowingFluid fluid) {
             super(fluid, BlockBehaviour.Properties.of()
                     .replaceable()
                     .noCollission()
                     .strength(100.0F)
                     .pushReaction(PushReaction.DESTROY)
                     .noLootTable()
+                    .lightLevel(state -> MinecraftLight.toEmission(fluidBase.light(nexo.unit(fluidBase))))
                     .liquid());
         }
 

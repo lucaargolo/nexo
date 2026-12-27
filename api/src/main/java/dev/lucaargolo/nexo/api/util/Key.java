@@ -66,4 +66,6 @@ public final class Key<T> extends Location {
 
     public interface ModelLight { }
 
+    public interface LightLayer { }
+
 }

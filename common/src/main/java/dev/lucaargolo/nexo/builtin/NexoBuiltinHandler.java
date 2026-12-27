@@ -26,6 +26,7 @@ import dev.lucaargolo.nexo.builtin.network.SpawnEmitterPayload;
 import dev.lucaargolo.nexo.builtin.network.SpawnParticlePayload;
 import dev.lucaargolo.nexo.builtin.network.StopSoundPayload;
 import dev.lucaargolo.nexo.builtin.network.UniverseSyncPayload;
+import dev.lucaargolo.nexo.feature.block.NexoLightBlock;
 import dev.lucaargolo.nexo.feature.recipe.MinecraftRecipe;
 import dev.lucaargolo.nexo.feature.world.NexoChunkGenerator;
 import dev.lucaargolo.nexo.feature.world.biome.NexoBiomeSource;
@@ -39,6 +40,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import org.jetbrains.annotations.NotNull;
@@ -64,6 +66,7 @@ public final class NexoBuiltinHandler {
     private @Nullable NexoDecorationFeature decorationFeature;
     private @Nullable StructureType<NexoStructure> structureType;
     private @Nullable StructurePieceType structurePieceType;
+    private @Nullable Holder<Block> lightBlock;
 
     public NexoBuiltinHandler(@NotNull NexoMinecraft nexo) {
         this.nexo = nexo;
@@ -123,6 +126,10 @@ public final class NexoBuiltinHandler {
 
     public @NotNull StructurePieceType structurePieceType() {
         return Objects.requireNonNull(this.structurePieceType, "Nexo structure piece type is not initialized");
+    }
+
+    public @NotNull NexoLightBlock lightBlock() {
+        return (NexoLightBlock) Objects.requireNonNull(this.lightBlock, "Nexo light block is not initialized").value();
     }
 
     public void init() {
@@ -222,11 +229,11 @@ public final class NexoBuiltinHandler {
         );
 
         MinecraftRegistryHandler handler = this.nexo.getRegistryHandler();
-        ResourceLocation recipeId = NexoMinecraft.rl(Location.of(Nexo.MOD_ID, "recipe"));
+        ResourceLocation recipeId = NexoMinecraft.rl(Location.of(NexoMinecraft.MOD_ID, "recipe"));
         this.recipeType = handler.registerBuiltinFeature(BuiltInRegistries.RECIPE_TYPE, recipeId, () -> MinecraftRecipe.createRecipeType(recipeId));
         this.recipeSerializer = handler.registerBuiltinFeature(BuiltInRegistries.RECIPE_SERIALIZER, recipeId, () -> MinecraftRecipe.createSerializer(this.nexo));
 
-        ResourceLocation worldgenId = NexoMinecraft.rl(Location.of(Nexo.MOD_ID, "worldgen"));
+        ResourceLocation worldgenId = NexoMinecraft.rl(Location.of(NexoMinecraft.MOD_ID, "worldgen"));
         this.biomeSourceCodec = NexoBiomeSource.codec(this.nexo);
         this.chunkGeneratorCodec = NexoChunkGenerator.codec(this.biomeSourceCodec);
         this.decorationFeature = new NexoDecorationFeature(this.nexo);
@@ -238,6 +245,9 @@ public final class NexoBuiltinHandler {
         handler.registerBuiltinFeature(BuiltInRegistries.PLACEMENT_MODIFIER_TYPE, worldgenId, () -> NexoWorldFilter.TYPE);
         handler.registerBuiltinFeature(BuiltInRegistries.STRUCTURE_TYPE, worldgenId, () -> this.structureType);
         handler.registerBuiltinFeature(BuiltInRegistries.STRUCTURE_PIECE, worldgenId, () -> this.structurePieceType);
+
+        ResourceLocation lightId = NexoMinecraft.rl(Location.of(NexoMinecraft.MOD_ID, "light"));
+        this.lightBlock = handler.registerBuiltinFeature(BuiltInRegistries.BLOCK, lightId, NexoLightBlock::new);
     }
 
     public boolean hasRecipeBuiltins() {
