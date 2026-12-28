@@ -56,6 +56,10 @@ public class MinecraftInventoryRole {
                 int leftPos = containerScreen.leftPos;
                 int topPos = containerScreen.topPos;
 
+                if (nexo.getRenderingHandler() != null) {
+                    nexo.getRenderingHandler().renderScreen(screen, base, graphics, mouseX, mouseY);
+                }
+
                 DynamicMinecraftGraphics2D g = new DynamicMinecraftGraphics2D(nexo, graphics.pose(), graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                 try {
                     for (Slot slot : containerScreen.getMenu().slots) {
@@ -259,7 +263,9 @@ public class MinecraftInventoryRole {
                     int slotCount = slotted.slots();
                     for (int index = 0; index < slotCount; index++) {
                         Vector2i position = fluidInventory.position(index, slotCount);
-                        menu.addSlot(Utils.loadPlatformClass(nexo, MinecraftVaultFluidSlot.class, nexo, slotted, index, position.x(), position.y(), fluidInventory.slotWidth(), fluidInventory.slotHeight(), fluidInventory.slotRenderer()));
+                        if (position != null) {
+                            menu.addSlot(Utils.loadPlatformClass(nexo, MinecraftVaultFluidSlot.class, nexo, slotted, index, position.x(), position.y(), fluidInventory.slotWidth(), fluidInventory.slotHeight(), fluidInventory.slotRenderer()));
+                        }
                     }
                 }
             } else if (inventory instanceof InventoryRole.ItemInventory itemInventory) {
@@ -269,7 +275,9 @@ public class MinecraftInventoryRole {
                     int slotCount = container.getContainerSize();
                     for (int index = 0; index < slotCount; index++) {
                         Vector2i position = itemInventory.position(index, slotCount);
-                        menu.addSlot(new MinecraftVaultItemSlot(nexo, container, inventory.target(), index, position.x(), position.y(), itemInventory.slotWidth(), itemInventory.slotHeight(), itemInventory.slotRenderer()));
+                        if (position != null) {
+                            menu.addSlot(new MinecraftVaultItemSlot(nexo, container, inventory.target(), index, position.x(), position.y(), itemInventory.slotWidth(), itemInventory.slotHeight(), itemInventory.slotRenderer()));
+                        }
                     }
                 }
             }

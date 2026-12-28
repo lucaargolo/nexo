@@ -5,6 +5,7 @@ import dev.lucaargolo.nexo.api.util.SideExclusive;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.render.util.CullMode;
+import dev.lucaargolo.nexo.api.render.util.DepthMode;
 import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
 import dev.lucaargolo.nexo.api.render.util.VertexLayout;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -24,6 +25,7 @@ public final class DynamicMinecraftGraphics3D extends DynamicMinecraftGraphics2D
             int packedOverlay
     ) {
         super(nexo, poses, buffers, packedLight, packedOverlay);
+        state().depth = DepthMode.ENABLED;
     }
 
     @Override

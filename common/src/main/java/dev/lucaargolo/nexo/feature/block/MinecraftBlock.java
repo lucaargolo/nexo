@@ -40,6 +40,8 @@ import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -600,6 +602,17 @@ public class MinecraftBlock extends BlockBase {
                         super(blockEntityType(), pPos, pBlockState);
                     }
 
+                    @Override
+                    protected void collectImplicitComponents(@NotNull DataComponentMap.Builder components) {
+                        super.collectImplicitComponents(components);
+                        if (this.level != null && !block.initialData().isEmpty()) {
+                            BlockUnit unit = nexo.blockToUnit(this.level, this.worldPosition, this.getBlockState(), this);
+                            for (DataBase<?> data : block.initialData()) {
+                                collectComponent(unit, components, data);
+                            }
+                        }
+                    }
+
                 }
             });
         }
@@ -654,6 +667,19 @@ public class MinecraftBlock extends BlockBase {
             return block.setData(data, value);
         }
         return block;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <D> void collectComponent(
+            @NotNull BlockUnit unit,
+            @NotNull DataComponentMap.Builder components,
+            @NotNull DataBase<D> data
+    ) {
+        D value = unit.getBaseData(data);
+        if (value != null) {
+            DataComponentType<D> type = (DataComponentType<D>) MinecraftFeature.DATA.convert(data);
+            components.set(type, value);
+        }
     }
 
     private static @NotNull BlockUnit blockUnitForShape(

@@ -1,0 +1,10 @@
+{
+    "vertex": "nexo_test:mc_format2",
+    "fragment": "nexo_test:mc_format2",
+    "defines": {
+        "flags": [ "USE_TINT" ],
+        "values": {
+            "TINT_SCALE": "0.5"
+        }
+    }
+}

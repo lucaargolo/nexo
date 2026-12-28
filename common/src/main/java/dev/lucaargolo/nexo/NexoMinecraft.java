@@ -1,8 +1,9 @@
 package dev.lucaargolo.nexo;
 
-import com.google.gson.JsonParser;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.Universe;
 import dev.lucaargolo.nexo.api.event.Event;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Ticker;
@@ -93,6 +94,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.PackType;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
@@ -608,6 +610,30 @@ public abstract class NexoMinecraft implements Nexo {
         this.particleHandler.clearLocal();
     }
 
+    @Override
+    public @Nullable Universe universe(@NotNull Side side) {
+        if (side.isServer()) {
+            MinecraftServer server = this.getServer();
+            return server != null ? this.serverToUniverse(server) : null;
+        }
+        if (this.getSide().isClient()) {
+            return this.clientUniverse;
+        }
+        return null;
+    }
+
+    @Override
+    public @Nullable Universe universe() {
+        MinecraftServer server = this.getServer();
+        if (server != null && server.isSameThread()) {
+            return this.serverToUniverse(server);
+        }
+        if (this.getSide().isClient() && this.clientUniverse != null) {
+            return this.clientUniverse;
+        }
+        return server != null ? this.serverToUniverse(server) : null;
+    }
+
     @SuppressWarnings("unchecked")
     public <R extends Resource<R>> @NotNull Map<Location, R> getResources(@NotNull Resource.Type<R> type) {
         return (Map<Location, R>) this.resources.computeIfAbsent(type, k -> new ConcurrentHashMap<>());
@@ -933,9 +959,23 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     public static <D> Codec<D> codec(DataBase<D> data) {
-        return Codec.STRING.xmap(
-                str -> data.deserialize(JsonParser.parseString(str)),
-                obj -> data.serialize(obj).toString()
+        return ExtraCodecs.JSON.flatXmap(
+                json -> {
+                    try {
+                        return DataResult.success(data.deserialize(json));
+                    } catch (RuntimeException exception) {
+                        LOGGER.error("Failed to deserialize data {}", data.location(), exception);
+                        return DataResult.error(() -> "Failed to deserialize data " + data.location() + ": " + exception.getMessage());
+                    }
+                },
+                value -> {
+                    try {
+                        return DataResult.success(data.serialize(value));
+                    } catch (RuntimeException exception) {
+                        LOGGER.error("Failed to serialize data {}", data.location(), exception);
+                        return DataResult.error(() -> "Failed to serialize data " + data.location() + ": " + exception.getMessage());
+                    }
+                }
         );
     }
 

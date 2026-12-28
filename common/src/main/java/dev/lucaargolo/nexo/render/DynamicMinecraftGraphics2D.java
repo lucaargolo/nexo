@@ -7,16 +7,18 @@ import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat.Mode;
+import com.mojang.blaze3d.vertex.VertexFormatElement;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.render.shader.Shader;
-import dev.lucaargolo.nexo.api.render.shader.ShaderSource;
 import dev.lucaargolo.nexo.api.render.util.*;
+import dev.lucaargolo.nexo.api.resource.shader.ShaderResource;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.render.font.MinecraftText;
-import dev.lucaargolo.nexo.render.shader.MinecraftShader;
+import dev.lucaargolo.nexo.render.shader.MinecraftShaderProgram;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -136,17 +138,17 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
     }
 
     @Override
-    public @NotNull Shader createShader(@NotNull ShaderSource source) {
-        return nexo.getRenderingHandler().shaderHandler().createShader(source);
+    public @NotNull Shader createShader(@NotNull ShaderResource resource) {
+        return nexo.getRenderingHandler().shaderHandler().createShader(resource);
     }
 
     @Override
     public void bindMaterial(@NotNull Material<?> material) {
         var shader = material.shader();
-        if (shader != null && !(shader instanceof MinecraftShader)) {
+        if (shader != null && !(shader instanceof MinecraftShaderProgram)) {
             throw new IllegalArgumentException("Shader was created by another rendering backend");
         }
-        if (shader instanceof MinecraftShader minecraftShader && minecraftShader.closed()) {
+        if (shader instanceof MinecraftShaderProgram minecraftShader && minecraftShader.closed()) {
             throw new IllegalStateException("Cannot bind a material with a closed shader");
         }
         requireOutsidePrimitive("bind a material");
@@ -241,7 +243,7 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         activeRenderType = renderType(type);
         if (shader() != null && nexo.getRenderingHandler().shaderHandler().deferred()) {
             deferredAllocation = new ByteBufferBuilder(262144);
-            deferredBuilder = new BufferBuilder(deferredAllocation, mode(type), NexoRenderType.customVertexFormat(format));
+            deferredBuilder = new BufferBuilder(deferredAllocation, mode(type), activeRenderType.format());
             consumer = deferredBuilder;
         } else {
             consumer = buffers.getBuffer(activeRenderType);
@@ -585,6 +587,36 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         Location texture = texture();
         TextureAtlasSprite sprite = texture == null ? null : sprite(texture);
         boolean textured = texture != null;
+        if (shader() != null && activeRenderType != null) {
+            VertexFormat vertexFormat = activeRenderType.format();
+            actualConsumer.addVertex(poses.last(), data[0], data[1], data[2]);
+            if (vertexFormat.contains(VertexFormatElement.COLOR)) {
+                actualConsumer.setColor(r, g, b, a);
+            }
+            if (vertexFormat.contains(VertexFormatElement.UV0)) {
+                float u = textureOffset >= 0 ? data[textureOffset] : 0.0F;
+                float v = textureOffset >= 0 ? data[textureOffset + 1] : 0.0F;
+                if (textured && sprite != null) {
+                    u = sprite.getU(u);
+                    v = sprite.getV(v);
+                }
+                actualConsumer.setUv(u, v);
+            }
+            if (vertexFormat.contains(VertexFormatElement.UV1)) {
+                actualConsumer.setOverlay(packedOverlay);
+            }
+            if (vertexFormat.contains(VertexFormatElement.UV2)) {
+                int light = state.light != NO_LIGHT_OVERRIDE ? state.light : packedLight;
+                actualConsumer.setLight(light);
+            }
+            if (vertexFormat.contains(VertexFormatElement.NORMAL)) {
+                Vector3f normal = normalOffset >= 0
+                        ? new Vector3f(data[normalOffset], data[normalOffset + 1], data[normalOffset + 2])
+                        : state.normal;
+                actualConsumer.setNormal(poses.last(), normal.x(), normal.y(), normal.z());
+            }
+            return;
+        }
         boolean defaultTexturedShader = shader() == null && textured;
         actualConsumer.addVertex(poses.last(), data[0], data[1], data[2]).setColor(r, g, b, a);
         if (textureOffset >= 0) {

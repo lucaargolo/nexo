@@ -1,7 +1,5 @@
 package dev.lucaargolo.nexo.render.shader;
 
-import dev.lucaargolo.nexo.api.util.Side;
-import dev.lucaargolo.nexo.api.util.SideExclusive;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.pipeline.TextureTarget;
 import com.mojang.blaze3d.platform.GlConst;
@@ -12,15 +10,22 @@ import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.blaze3d.vertex.VertexSorting;
 import dev.lucaargolo.nexo.api.render.shader.Shader;
-import dev.lucaargolo.nexo.api.render.shader.ShaderSource;
+import dev.lucaargolo.nexo.api.resource.shader.ShaderResource;
+import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
+import dev.lucaargolo.nexo.resource.shader.MinecraftShaderResource;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.ShaderInstance;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.Objects;
+import java.util.function.Supplier;
 
 @SideExclusive(Side.CLIENT)
 public final class MinecraftShaderHandler {
@@ -129,8 +134,15 @@ public final class MinecraftShaderHandler {
         }
     }
 
-    public @NotNull Shader createShader(@NotNull ShaderSource source) {
-        return new MinecraftShader(source, this);
+    public @NotNull Shader createShader(@NotNull ShaderResource resource) {
+        Objects.requireNonNull(resource, "resource");
+        if (resource instanceof MinecraftShaderResource mcResource && mcResource.builtinVanilla()) {
+            Supplier<@Nullable ShaderInstance> builtin = builtinSupplier(coreShaderName(resource.location().path()));
+            if (builtin != null) {
+                return new MinecraftBuiltinShader(builtin, this);
+            }
+        }
+        return new MinecraftShader(resource.source(), this);
     }
 
     private @NotNull TextureTarget prepareSceneTexture(@NotNull RenderTarget main) {
@@ -144,6 +156,48 @@ public final class MinecraftShaderHandler {
             texture.setFilterMode(GlConst.GL_LINEAR);
         }
         return texture;
+    }
+
+    private static @NotNull String coreShaderName(@NotNull String path) {
+        String name = path;
+        if (name.startsWith("shaders/core/")) {
+            name = name.substring("shaders/core/".length());
+        } else if (name.startsWith("core/")) {
+            name = name.substring("core/".length());
+        } else if (name.startsWith("shaders/")) {
+            name = name.substring("shaders/".length());
+        }
+        int dot = name.lastIndexOf('.');
+        if (dot >= 0) {
+            name = name.substring(0, dot);
+        }
+        return name;
+    }
+
+    private static @Nullable Supplier<@Nullable ShaderInstance> builtinSupplier(@NotNull String name) {
+        return switch (name) {
+            case "rendertype_end_portal" -> GameRenderer::getRendertypeEndPortalShader;
+            case "rendertype_end_gateway" -> GameRenderer::getRendertypeEndGatewayShader;
+            case "rendertype_solid" -> GameRenderer::getRendertypeSolidShader;
+            case "rendertype_cutout" -> GameRenderer::getRendertypeCutoutShader;
+            case "rendertype_cutout_mipped" -> GameRenderer::getRendertypeCutoutMippedShader;
+            case "rendertype_translucent" -> GameRenderer::getRendertypeTranslucentShader;
+            case "rendertype_entity_solid" -> GameRenderer::getRendertypeEntitySolidShader;
+            case "rendertype_entity_cutout" -> GameRenderer::getRendertypeEntityCutoutShader;
+            case "rendertype_entity_translucent" -> GameRenderer::getRendertypeEntityTranslucentShader;
+            case "rendertype_eyes" -> GameRenderer::getRendertypeEyesShader;
+            case "rendertype_energy_swirl" -> GameRenderer::getRendertypeEnergySwirlShader;
+            case "rendertype_beacon_beam" -> GameRenderer::getRendertypeBeaconBeamShader;
+            case "rendertype_glint" -> GameRenderer::getRendertypeGlintShader;
+            case "rendertype_entity_glint" -> GameRenderer::getRendertypeEntityGlintShader;
+            case "rendertype_lightning" -> GameRenderer::getRendertypeLightningShader;
+            case "rendertype_lines" -> GameRenderer::getRendertypeLinesShader;
+            case "position" -> GameRenderer::getPositionShader;
+            case "position_color" -> GameRenderer::getPositionColorShader;
+            case "position_tex" -> GameRenderer::getPositionTexShader;
+            case "position_tex_color" -> GameRenderer::getPositionTexColorShader;
+            default -> null;
+        };
     }
 
     private static void copyColor(@NotNull RenderTarget source, @NotNull RenderTarget destination) {
@@ -166,10 +220,13 @@ public final class MinecraftShaderHandler {
             @NotNull Matrix4f projection,
             @NotNull VertexSorting sorting
     ) implements AutoCloseable {
+
         @Override
         public void close() {
             mesh.close();
             allocation.close();
         }
+
     }
+
 }

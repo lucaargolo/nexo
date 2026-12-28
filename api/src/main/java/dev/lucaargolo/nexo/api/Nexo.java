@@ -30,6 +30,7 @@ import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Side;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -50,6 +51,10 @@ public interface Nexo {
     @NotNull String MOD_ID = "nexo";
 
     @NotNull Platform getPlatform();
+
+    @Nullable Universe universe(@NotNull Side side);
+
+    @Nullable Universe universe();
 
     @NotNull Logger getLogger();
 

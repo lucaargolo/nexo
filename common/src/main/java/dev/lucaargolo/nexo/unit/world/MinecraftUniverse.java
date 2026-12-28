@@ -281,7 +281,13 @@ public final class MinecraftUniverse implements Universe {
                     storage.modifiers = MinecraftDataModifiers.fromTag(element);
                     continue;
                 }
-                Location location = Location.parse(key);
+                Location location;
+                try {
+                    location = Location.parse(key);
+                } catch (RuntimeException exception) {
+                    NexoMinecraft.LOGGER.error("Ignoring malformed universe data key '{}'", key, exception);
+                    continue;
+                }
                 DataBase<?> data = nexo.getFeature(Feature.Type.data(), location);
                 if (data != null && data.persistent()) {
                     decode(storage, location, data, ops, element);

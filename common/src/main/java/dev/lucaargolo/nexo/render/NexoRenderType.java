@@ -11,7 +11,7 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.util.*;
 import dev.lucaargolo.nexo.api.util.Location;
-import dev.lucaargolo.nexo.render.shader.MinecraftShader;
+import dev.lucaargolo.nexo.render.shader.MinecraftShaderProgram;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.RenderStateShard;
 import net.minecraft.client.renderer.RenderType;
@@ -37,7 +37,7 @@ final class NexoRenderType extends RenderType {
             @NotNull Mode mode,
             boolean textured,
             @NotNull BlendMode blendMode,
-            @Nullable MinecraftShader shader,
+            @Nullable MinecraftShaderProgram shader,
             @NotNull VertexLayout layout,
             @NotNull List<RenderStateShard> states
     ) {
@@ -66,12 +66,21 @@ final class NexoRenderType extends RenderType {
         BlendMode blendMode = material == null ? BlendMode.DISABLED : material.blendMode();
         TextureFilter minFilter = material == null ? TextureFilter.NEAREST : material.minFilter();
         TextureFilter magFilter = material == null ? TextureFilter.NEAREST : material.magFilter();
-        MinecraftShader shader = material == null ? null : (MinecraftShader) material.shader();
-        Map<String, MinecraftShader.UniformValue> uniforms = shader == null ? Map.of() : shader.uniforms();
+        MinecraftShaderProgram shader = material == null ? null : (MinecraftShaderProgram) material.shader();
+        Map<String, MinecraftShaderProgram.UniformValue> uniforms = shader == null ? Map.of() : shader.uniforms();
 
+        boolean lit = shader == null && textured && hasNormals(layout);
         List<RenderStateShard> states = new ArrayList<>();
         if (shader == null) {
-            states.add(textured ? new ShaderStateShard(GameRenderer::getRendertypeTextShader) : POSITION_COLOR_SHADER);
+            if (lit) {
+                states.add(new ShaderStateShard(
+                        blendMode == BlendMode.DISABLED
+                                ? GameRenderer::getRendertypeEntityCutoutShader
+                                : GameRenderer::getRendertypeEntityTranslucentShader
+                ));
+            } else {
+                states.add(textured ? new ShaderStateShard(GameRenderer::getRendertypeTextShader) : POSITION_COLOR_SHADER);
+            }
         } else {
             states.add(new ShaderStateShard(() -> {
                 ShaderInstance instance = shader.instance(minecraftFormat(textured, shader, layout));
@@ -93,6 +102,9 @@ final class NexoRenderType extends RenderType {
                     mipmapped(minFilter)
             ));
             states.add(LIGHTMAP);
+            if (lit) {
+                states.add(OVERLAY);
+            }
         }
         return new NexoRenderType(
                 mode,
@@ -112,15 +124,22 @@ final class NexoRenderType extends RenderType {
         };
     }
 
+    private static boolean hasNormals(@NotNull VertexLayout layout) {
+        return layout == VertexLayout.POSITION_TEX_NORMAL || layout == VertexLayout.POSITION_COLOR_TEX_NORMAL;
+    }
+
     private static @NotNull VertexFormat minecraftFormat(
             boolean textured,
-            @Nullable MinecraftShader shader,
+            @Nullable MinecraftShaderProgram shader,
             @NotNull VertexLayout layout
     ) {
         if (shader == null) {
-            return textured ? DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP : DefaultVertexFormat.POSITION_COLOR;
+            if (textured) {
+                return hasNormals(layout) ? DefaultVertexFormat.NEW_ENTITY : DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP;
+            }
+            return DefaultVertexFormat.POSITION_COLOR;
         }
-        return customVertexFormat(layout);
+        return shader.vertexFormat(layout);
     }
 
     private static boolean blurred(@NotNull TextureFilter min, @NotNull TextureFilter mag) {

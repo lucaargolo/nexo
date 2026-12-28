@@ -1,25 +1,34 @@
 package dev.lucaargolo.nexo.render.shader;
 
-import dev.lucaargolo.nexo.api.util.Side;
-import dev.lucaargolo.nexo.api.util.SideExclusive;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.mojang.blaze3d.shaders.Uniform;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.lucaargolo.nexo.api.NexoException;
-import dev.lucaargolo.nexo.api.render.shader.Shader;
 import dev.lucaargolo.nexo.api.render.shader.ShaderBuiltins;
 import dev.lucaargolo.nexo.api.render.shader.ShaderSource;
+import dev.lucaargolo.nexo.api.render.util.VertexLayout;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.SideExclusive;
+import dev.lucaargolo.nexo.mixin.render.RenderSystemAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceProvider;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
-import org.joml.*;
+import org.joml.Matrix2f;
+import org.joml.Matrix2fc;
+import org.joml.Matrix3f;
+import org.joml.Matrix3fc;
+import org.joml.Matrix4f;
+import org.joml.Matrix4fc;
+import org.joml.Vector3f;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -34,7 +43,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 @SideExclusive(Side.CLIENT)
-public final class MinecraftShader implements Shader {
+public final class MinecraftShader implements MinecraftShaderProgram {
 
     private static final AtomicLong NEXT_ID = new AtomicLong();
     private static final Pattern BLOCK_COMMENT = Pattern.compile("/\\*.*?\\*/", Pattern.DOTALL);
@@ -53,6 +62,8 @@ public final class MinecraftShader implements Shader {
             ShaderBuiltins.POSITION, "Position",
             ShaderBuiltins.COLOR, "Color",
             ShaderBuiltins.TEX_COORD_0, "UV0",
+            ShaderBuiltins.TEX_COORD_1, "UV1",
+            ShaderBuiltins.TEX_COORD_2, "UV2",
             ShaderBuiltins.NORMAL, "Normal"
     );
 
@@ -60,6 +71,8 @@ public final class MinecraftShader implements Shader {
     private final byte @NotNull [] vertexSource;
     private final byte @NotNull [] fragmentSource;
     private final @NotNull Map<String, String> uniformTypes;
+    private final @NotNull Map<String, ShaderSource.UniformDefault> defaults;
+    private final boolean usesOverlayOrLightmap;
     private final @NotNull MinecraftShaderHandler handler;
     private final @NotNull ConcurrentHashMap<VertexFormat, ShaderInstance> variants = new ConcurrentHashMap<>();
     private final @NotNull ConcurrentHashMap<String, UniformValue> values = new ConcurrentHashMap<>();
@@ -69,18 +82,47 @@ public final class MinecraftShader implements Shader {
         Objects.requireNonNull(source, "source");
         this.handler = handler;
         this.uniformTypes = discoverUniforms(source);
+        this.defaults = source.defaults();
+        this.usesOverlayOrLightmap = source.vertexSource().contains(ShaderBuiltins.TEX_COORD_1)
+                || source.vertexSource().contains(ShaderBuiltins.TEX_COORD_2);
         requireBuiltinType(ShaderBuiltins.MODEL_VIEW, "mat4");
         requireBuiltinType(ShaderBuiltins.PROJECTION, "mat4");
+        requireBuiltinType(ShaderBuiltins.TEXTURE_MATRIX, "mat4");
+        requireBuiltinType(ShaderBuiltins.COLOR_MODULATOR, "vec4");
+        requireBuiltinType(ShaderBuiltins.MODEL_OFFSET, "vec3");
         requireBuiltinType(ShaderBuiltins.RESOLUTION, "vec3");
         requireBuiltinType(ShaderBuiltins.TIME, "float");
         requireBuiltinType(ShaderBuiltins.TIME_DELTA, "float");
         requireBuiltinType(ShaderBuiltins.FRAME, "int");
+        requireBuiltinType(ShaderBuiltins.FOG_COLOR, "vec4");
+        requireBuiltinType(ShaderBuiltins.FOG_START, "float");
+        requireBuiltinType(ShaderBuiltins.FOG_END, "float");
+        requireBuiltinType(ShaderBuiltins.FOG_SHAPE, "int");
+        requireBuiltinType(ShaderBuiltins.LIGHT_0_DIRECTION, "vec3");
+        requireBuiltinType(ShaderBuiltins.LIGHT_1_DIRECTION, "vec3");
+        requireBuiltinType(ShaderBuiltins.LINE_WIDTH, "float");
+        requireBuiltinType(ShaderBuiltins.EFFECT_ALPHA, "float");
+        requireBuiltinType(ShaderBuiltins.CAMERA_BLOCK_POS, "ivec3");
+        requireBuiltinType(ShaderBuiltins.CAMERA_OFFSET, "vec3");
         this.vertexSource = minecraftSource(mapVertexAttributes(source.vertexSource()));
         this.fragmentSource = minecraftSource(source.fragmentSource());
     }
 
+    @Override
     public boolean closed() {
         return closed;
+    }
+
+    @Override
+    public @NotNull VertexFormat vertexFormat(@NotNull VertexLayout layout) {
+        if (usesOverlayOrLightmap) {
+            return DefaultVertexFormat.NEW_ENTITY;
+        }
+        return switch (layout) {
+            case POSITION, POSITION_COLOR -> DefaultVertexFormat.POSITION_COLOR;
+            case POSITION_TEX, POSITION_COLOR_TEX -> DefaultVertexFormat.POSITION_TEX_COLOR;
+            case POSITION_TEX_NORMAL, POSITION_COLOR_TEX_NORMAL -> DefaultVertexFormat.POSITION_TEX_COLOR_NORMAL;
+        };
     }
 
     @Override
@@ -190,20 +232,25 @@ public final class MinecraftShader implements Shader {
         values.clear();
     }
 
+    @Override
     public @NotNull Map<String, UniformValue> uniforms() {
         requireOpen();
         return Map.copyOf(values);
     }
 
+    @Override
     public @NotNull ShaderInstance instance(@NotNull VertexFormat format) {
         requireOpen();
         return variants.computeIfAbsent(format, this::compile);
     }
 
+    @Override
     public void apply(@NotNull ShaderInstance instance, @NotNull Map<String, UniformValue> uniforms) {
-        uniforms.forEach((uniformName, value) -> value.apply(instance, uniformName));
         set(instance, ShaderBuiltins.MODEL_VIEW, RenderSystem.getModelViewMatrix());
         set(instance, ShaderBuiltins.PROJECTION, RenderSystem.getProjectionMatrix());
+        set(instance, ShaderBuiltins.TEXTURE_MATRIX, RenderSystem.getTextureMatrix());
+        set(instance, ShaderBuiltins.COLOR_MODULATOR, RenderSystem.getShaderColor());
+        set(instance, ShaderBuiltins.MODEL_OFFSET, 0.0F, 0.0F, 0.0F);
 
         Uniform resolution = instance.getUniform(ShaderBuiltins.RESOLUTION);
         if (resolution != null) {
@@ -213,6 +260,40 @@ public final class MinecraftShader implements Shader {
         set(instance, ShaderBuiltins.TIME, handler.time());
         set(instance, ShaderBuiltins.TIME_DELTA, handler.timeDelta());
         set(instance, ShaderBuiltins.FRAME, handler.frame());
+
+        set(instance, ShaderBuiltins.FOG_COLOR, RenderSystem.getShaderFogColor());
+        set(instance, ShaderBuiltins.FOG_START, RenderSystem.getShaderFogStart());
+        set(instance, ShaderBuiltins.FOG_END, RenderSystem.getShaderFogEnd());
+        set(instance, ShaderBuiltins.FOG_SHAPE, RenderSystem.getShaderFogShape().getIndex());
+
+        Vector3f[] lights = RenderSystemAccessor.nexo$getShaderLightDirections();
+        if (lights.length >= 2) {
+            if (lights[0] != null) {
+                set(instance, ShaderBuiltins.LIGHT_0_DIRECTION, lights[0]);
+            }
+            if (lights[1] != null) {
+                set(instance, ShaderBuiltins.LIGHT_1_DIRECTION, lights[1]);
+            }
+        }
+        set(instance, ShaderBuiltins.LINE_WIDTH, RenderSystem.getShaderLineWidth());
+        set(instance, ShaderBuiltins.EFFECT_ALPHA, RenderSystem.getShaderGlintAlpha());
+
+        Uniform cameraBlock = instance.getUniform(ShaderBuiltins.CAMERA_BLOCK_POS);
+        Uniform cameraOffset = instance.getUniform(ShaderBuiltins.CAMERA_OFFSET);
+        if (cameraBlock != null || cameraOffset != null) {
+            Vec3 pos = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+            int bx = (int) Math.floor(pos.x);
+            int by = (int) Math.floor(pos.y);
+            int bz = (int) Math.floor(pos.z);
+            if (cameraBlock != null) {
+                cameraBlock.set(bx, by, bz);
+            }
+            if (cameraOffset != null) {
+                cameraOffset.set((float) (pos.x - bx), (float) (pos.y - by), (float) (pos.z - bz));
+            }
+        }
+
+        uniforms.forEach((uniformName, value) -> value.apply(instance, uniformName));
     }
 
     private @NotNull ShaderInstance compile(@NotNull VertexFormat format) {
@@ -254,11 +335,25 @@ public final class MinecraftShader implements Shader {
                 samplers.add(entry);
                 return;
             }
+            int count = componentCount(type);
             entry.addProperty("type", minecraftType(type));
-            entry.addProperty("count", componentCount(type));
-            JsonArray defaults = new JsonArray();
-            defaults.add(0.0F);
-            entry.add("values", defaults);
+            entry.addProperty("count", count);
+            JsonArray defaultArray = new JsonArray();
+            ShaderSource.UniformDefault configured = defaults.get(uniformName);
+            if (configured instanceof ShaderSource.Ints ints) {
+                for (int value : ints.values()) {
+                    defaultArray.add(value);
+                }
+            } else if (configured instanceof ShaderSource.Floats floats) {
+                for (float value : floats.values()) {
+                    defaultArray.add(value);
+                }
+            } else {
+                for (int i = 0; i < count; i++) {
+                    defaultArray.add(0.0F);
+                }
+            }
+            entry.add("values", defaultArray);
             uniforms.add(entry);
         });
         root.add("samplers", samplers);
@@ -379,6 +474,27 @@ public final class MinecraftShader implements Shader {
         }
     }
 
+    private static void set(@NotNull ShaderInstance shader, @NotNull String name, float x, float y, float z) {
+        Uniform uniform = shader.getUniform(name);
+        if (uniform != null) {
+            uniform.set(x, y, z);
+        }
+    }
+
+    private static void set(@NotNull ShaderInstance shader, @NotNull String name, float @NotNull [] values) {
+        Uniform uniform = shader.getUniform(name);
+        if (uniform != null) {
+            uniform.set(values);
+        }
+    }
+
+    private static void set(@NotNull ShaderInstance shader, @NotNull String name, @NotNull Vector3f value) {
+        Uniform uniform = shader.getUniform(name);
+        if (uniform != null) {
+            uniform.set(value);
+        }
+    }
+
     private static void set(@NotNull ShaderInstance shader, @NotNull String name, int value) {
         Uniform uniform = shader.getUniform(name);
         if (uniform != null) {
@@ -415,11 +531,6 @@ public final class MinecraftShader implements Shader {
             mapped = mapped.replaceAll("\\b" + Pattern.quote(attribute.getKey()) + "\\b", attribute.getValue());
         }
         return mapped;
-    }
-
-    @FunctionalInterface
-    public interface UniformValue {
-        void apply(@NotNull ShaderInstance shader, @NotNull String name);
     }
 
 }

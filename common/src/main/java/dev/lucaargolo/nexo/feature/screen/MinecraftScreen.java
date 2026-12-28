@@ -13,6 +13,7 @@ import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.input.GlfwKeyConversions;
+import dev.lucaargolo.nexo.mixin.render.AbstractContainerScreenAccessor;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
 import dev.lucaargolo.nexo.unit.screen.MinecraftScreenUnit;
@@ -119,7 +120,9 @@ public final class MinecraftScreen extends ScreenBase<Text> {
         });
         extender.override("render", void.class, GuiGraphics.class, int.class, int.class, float.class, (screen, superCall, graphics, mouseX, mouseY, partialTick) -> {
             superCall.apply(screen, graphics, mouseX, mouseY, partialTick);
-            if (nexo.getRenderingHandler() != null) {
+            if (screen instanceof AbstractContainerScreen<?> containerScreen) {
+                ((AbstractContainerScreenAccessor) containerScreen).nexo$renderTooltip(graphics, mouseX, mouseY);
+            } else if (nexo.getRenderingHandler() != null) {
                 nexo.getRenderingHandler().renderScreen(screen, feature, graphics, mouseX, mouseY);
             }
             return null;

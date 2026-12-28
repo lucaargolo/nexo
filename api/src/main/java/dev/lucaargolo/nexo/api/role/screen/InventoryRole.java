@@ -50,14 +50,14 @@ public record InventoryRole(@NotNull List<@NotNull Inventory> inventories) imple
             return null;
         }
 
-        default @NotNull Vector2i position(int index, int slotCount) {
+        default @Nullable Vector2i position(int index, int slotCount) {
             if (slotCount < 0) {
                 throw new IllegalArgumentException("Slot count must not be negative");
             }
             if (index < 0 || index >= slotCount) {
                 throw new IndexOutOfBoundsException("Slot index " + index + " outside slot count " + slotCount);
             }
-            return Objects.requireNonNull(distribution().position(index, slotCount, slotWidth(), slotHeight()), "Slot distribution returned null");
+            return distribution().position(index, slotCount, slotWidth(), slotHeight());
         }
 
     }
@@ -65,12 +65,12 @@ public record InventoryRole(@NotNull List<@NotNull Inventory> inventories) imple
     @FunctionalInterface
     public interface SlotDistribution {
 
-        @NotNull Vector2i position(int index, int slotCount, int slotWidth, int slotHeight);
+        @Nullable Vector2i position(int index, int slotCount, int slotWidth, int slotHeight);
 
         default @NotNull SlotDistribution margin(int x, int y) {
             return (index, slotCount, width, height) -> {
                 Vector2i position = position(index, slotCount, width, height);
-                return new Vector2i(position.x() + x, position.y() + y);
+                return position != null ? new Vector2i(position.x() + x, position.y() + y) : null;
             };
         }
 

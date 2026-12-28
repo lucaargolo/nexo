@@ -17,6 +17,7 @@ import dev.lucaargolo.test.test.ParticleTest;
 import dev.lucaargolo.test.test.RaycastTest;
 import dev.lucaargolo.test.test.RecipeTest;
 import dev.lucaargolo.test.test.ScreenTest;
+import dev.lucaargolo.test.test.ShaderLoaderTest;
 import dev.lucaargolo.test.test.SoundTest;
 import dev.lucaargolo.test.test.TagTest;
 import dev.lucaargolo.test.test.VaultTest;
@@ -45,6 +46,7 @@ public class NexoTestMod {
         AttributeModifierTest.register(nexo, category);
         WorldGenerationTest.register(nexo, category);
         ScreenTest.register(nexo, category);
+        ShaderLoaderTest.register(nexo, category);
         RaycastTest.register(nexo, category);
         VaultTest.register(nexo, category);
         WorldFluidTest.register(nexo, category);

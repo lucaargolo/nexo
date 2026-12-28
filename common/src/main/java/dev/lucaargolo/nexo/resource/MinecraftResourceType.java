@@ -45,6 +45,7 @@ public class MinecraftResourceType<T extends Resource<T>> {
     public static final @NotNull MinecraftResourceType<ShaderResource> SHADER = new MinecraftResourceType<>(
             Resource.Type.SHADER,
             MinecraftShaderResource::lookup,
+            MinecraftShaderResource::register,
             MinecraftShaderResource::register
     );
 

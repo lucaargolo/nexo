@@ -1,9 +1,9 @@
 package dev.lucaargolo.nexo.api.render;
 
 import dev.lucaargolo.nexo.api.render.shader.Shader;
-import dev.lucaargolo.nexo.api.render.shader.ShaderSource;
 import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
 import dev.lucaargolo.nexo.api.render.util.VertexLayout;
+import dev.lucaargolo.nexo.api.resource.shader.ShaderResource;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -18,7 +18,7 @@ public interface Graphics2D {
     void pushState();
     void popState();
 
-    @NotNull Shader createShader(@NotNull ShaderSource source);
+    @NotNull Shader createShader(@NotNull ShaderResource resource);
 
     void translate(float x, float y);
     void rotate(float angle);
