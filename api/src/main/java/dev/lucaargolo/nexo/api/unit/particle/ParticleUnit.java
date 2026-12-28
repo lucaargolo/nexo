@@ -6,6 +6,7 @@ import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Color;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -64,9 +65,9 @@ public abstract class ParticleUnit extends Unit<ParticleBase> implements DataPro
         scale(new Vector3f(size, size, size));
     }
 
-    public abstract int color();
+    public abstract @NotNull Color color();
 
-    public abstract void color(int argb);
+    public abstract void color(@NotNull Color color);
 
     public abstract int age();
 
@@ -94,7 +95,7 @@ public abstract class ParticleUnit extends Unit<ParticleBase> implements DataPro
 
     public abstract @NotNull List<@NotNull TrailPoint> trail();
 
-    public record TrailPoint(@NotNull Vector3d position, float width, int color, int age) {
+    public record TrailPoint(@NotNull Vector3d position, float width, @NotNull Color color, int age) {
 
     }
 

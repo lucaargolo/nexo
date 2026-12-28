@@ -9,7 +9,7 @@ import org.joml.Vector3fc;
 import java.util.Objects;
 
 public record Light(
-        int color,
+        @NotNull Color color,
         float intensity,
         float radius,
         @NotNull FloatCurve falloff,
@@ -22,10 +22,10 @@ public record Light(
     private static final @NotNull FloatCurve LINEAR_FALLOFF = FloatCurve.linear(1.0F, 0.0F);
     private static final @NotNull FloatCurve EASE_FALLOFF = FloatCurve.ease(1.0F, 0.0F);
 
-    public static final @NotNull Light NONE = new Light(0x000000, 0.0F, 0.0F, LINEAR_FALLOFF, null, null, false);
+    public static final @NotNull Light NONE = new Light(Color.BLACK, 0.0F, 0.0F, LINEAR_FALLOFF, null, null, false);
 
     public Light {
-        color = color & 0x00FFFFFF;
+        color = Objects.requireNonNull(color, "color").opaque();
         if (Float.isNaN(intensity) || intensity < 0.0F) {
             throw new IllegalArgumentException("Light intensity must be non-negative: " + intensity);
         }
@@ -38,10 +38,10 @@ public record Light(
     }
 
     public boolean isEmpty() {
-        return this.intensity <= 0.0F || this.radius <= 0.0F || this.color == 0;
+        return this.intensity <= 0.0F || this.radius <= 0.0F || isDark(this.color);
     }
 
-    public @NotNull Light withColor(int color) {
+    public @NotNull Light withColor(@NotNull Color color) {
         return new Light(color, this.intensity, this.radius, this.falloff, this.cone, this.area, this.shadows);
     }
 
@@ -70,11 +70,11 @@ public record Light(
     }
 
     public static @NotNull Light simple(float intensity) {
-        return simple(0xFFFFFF, intensity);
+        return simple(Color.WHITE, intensity);
     }
 
-    public static @NotNull Light simple(int color, float intensity) {
-        if (intensity <= 0.0F || (color & 0x00FFFFFF) == 0) {
+    public static @NotNull Light simple(@NotNull Color color, float intensity) {
+        if (intensity <= 0.0F || isDark(color)) {
             return NONE;
         }
         return new Light(color, intensity, intensity * 15.0F, LINEAR_FALLOFF, null, null, true);
@@ -88,22 +88,22 @@ public record Light(
         return simple(clamped / 15.0F);
     }
 
-    public static @NotNull Light point(int color, float intensity, float radius, @NotNull FloatCurve falloff) {
-        if (intensity <= 0.0F || radius <= 0.0F || (color & 0x00FFFFFF) == 0) {
+    public static @NotNull Light point(@NotNull Color color, float intensity, float radius, @NotNull FloatCurve falloff) {
+        if (intensity <= 0.0F || radius <= 0.0F || isDark(color)) {
             return NONE;
         }
         return new Light(color, intensity, radius, falloff, null, null, true);
     }
 
     public static @NotNull Light spot(
-            int color,
+            @NotNull Color color,
             float intensity,
             float radius,
             @NotNull Vector3fc direction,
             float innerAngle,
             float outerAngle
     ) {
-        if (intensity <= 0.0F || radius <= 0.0F || (color & 0x00FFFFFF) == 0) {
+        if (intensity <= 0.0F || radius <= 0.0F || isDark(color)) {
             return NONE;
         }
         Cone cone = new Cone(direction.x(), direction.y(), direction.z(), innerAngle, outerAngle);
@@ -111,26 +111,30 @@ public record Light(
     }
 
     public static @NotNull Light area(
-            int color,
+            @NotNull Color color,
             float intensity,
             float radius,
             float width,
             float height,
             float depth
     ) {
-        if (intensity <= 0.0F || radius <= 0.0F || (color & 0x00FFFFFF) == 0) {
+        if (intensity <= 0.0F || radius <= 0.0F || isDark(color)) {
             return NONE;
         }
         Area area = new Area(width, height, depth);
         return new Light(color, intensity, radius, EASE_FALLOFF, null, area, true);
     }
 
-    public static @NotNull Light directional(int color, float intensity, @NotNull Vector3fc direction) {
-        if (intensity <= 0.0F || (color & 0x00FFFFFF) == 0) {
+    public static @NotNull Light directional(@NotNull Color color, float intensity, @NotNull Vector3fc direction) {
+        if (intensity <= 0.0F || isDark(color)) {
             return NONE;
         }
         Cone cone = new Cone(direction.x(), direction.y(), direction.z(), (float) Math.PI, (float) Math.PI);
         return new Light(color, intensity, Float.POSITIVE_INFINITY, CONSTANT_FALLOFF, cone, null, true);
+    }
+
+    private static boolean isDark(@NotNull Color color) {
+        return color.r() <= 0.0F && color.g() <= 0.0F && color.b() <= 0.0F;
     }
 
     private static float normalizeZero(float value) {

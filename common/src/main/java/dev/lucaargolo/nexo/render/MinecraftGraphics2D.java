@@ -6,6 +6,7 @@ import dev.lucaargolo.nexo.api.render.Graphics2D;
 import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.shader.Shader;
 import dev.lucaargolo.nexo.api.render.util.*;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -49,23 +50,18 @@ public interface MinecraftGraphics2D extends Graphics2D {
     @Override
     default void color(float r, float g, float b, float a) {
         requireOutsidePrimitive("change render state");
-        state().color[0] = r;
-        state().color[1] = g;
-        state().color[2] = b;
-        state().color[3] = a;
+        state().color = Color.of(r, g, b, a);
     }
 
     @Override
-    default void color(float @NotNull [] rgba) {
-        if (rgba.length != 4) {
-            throw new IllegalArgumentException("A color requires exactly four components");
-        }
-        color(rgba[0], rgba[1], rgba[2], rgba[3]);
+    default void color(@NotNull Color color) {
+        requireOutsidePrimitive("change render state");
+        state().color = color;
     }
 
     @Override
-    default float @NotNull [] color() {
-        return state().color.clone();
+    default @NotNull Color color() {
+        return state().color;
     }
 
     @Override
@@ -267,7 +263,7 @@ public interface MinecraftGraphics2D extends Graphics2D {
     final class State {
 
         @Nullable Material<?> material;
-        float[] color = {1.0F, 1.0F, 1.0F, 1.0F};
+        @NotNull Color color = Color.WHITE;
         float width = 1.0F;
 
         DepthMode depth = DepthMode.ENABLED;
@@ -280,7 +276,7 @@ public interface MinecraftGraphics2D extends Graphics2D {
 
         State(@NotNull State other) {
             material = other.material;
-            color = other.color.clone();
+            color = other.color;
             width = other.width;
             depth = other.depth;
             light = other.light;

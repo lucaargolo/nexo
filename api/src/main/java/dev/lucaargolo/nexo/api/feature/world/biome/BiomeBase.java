@@ -5,6 +5,7 @@ import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.biome.BiomeUnit;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
@@ -41,7 +42,7 @@ public abstract class BiomeBase extends Feature<BiomeBase, BiomeUnit> {
         return null;
     }
 
-    public @Nullable Integer color(@NotNull Key<Key.BiomeColor> type) {
+    public @Nullable Color color(@NotNull Key<Key.BiomeColor> type) {
         return null;
     }
 

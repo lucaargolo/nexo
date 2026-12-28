@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.api.event;
 
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
+import dev.lucaargolo.nexo.api.util.Color;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3d;
 
@@ -52,12 +53,12 @@ public final class ParticleSpawnEvent implements Event<ParticleUnit> {
         particle.size(Math.max(0.0F, size));
     }
 
-    public int color() {
+    public @NotNull Color color() {
         return particle.color();
     }
 
-    public void color(int argb) {
-        particle.color(argb);
+    public void color(@NotNull Color color) {
+        particle.color(Objects.requireNonNull(color, "color"));
     }
 
     public int lifetime() {

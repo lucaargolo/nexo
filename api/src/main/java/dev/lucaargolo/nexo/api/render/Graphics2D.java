@@ -4,6 +4,7 @@ import dev.lucaargolo.nexo.api.render.shader.Shader;
 import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
 import dev.lucaargolo.nexo.api.render.util.VertexLayout;
 import dev.lucaargolo.nexo.api.resource.shader.ShaderResource;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -27,8 +28,8 @@ public interface Graphics2D {
     @NotNull Matrix4f matrix();
 
     void color(float r, float g, float b, float a);
-    void color(float @NotNull [] rgba);
-    float @NotNull [] color();
+    void color(@NotNull Color color);
+    @NotNull Color color();
 
     void bindMaterial(@NotNull Material<?> material);
     @Nullable Material<?> material();

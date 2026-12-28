@@ -6,6 +6,7 @@ import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Light;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -31,7 +32,7 @@ public abstract class FluidBase extends Feature<FluidBase, FluidUnit> implements
 
     public abstract @NotNull Location sprite();
 
-    public abstract int color(@NotNull FluidUnit unit);
+    public abstract @NotNull Color color(@NotNull FluidUnit unit);
 
     public @Nullable SoundUnit sound(@NotNull Key<Key.FluidSound> type, @NotNull FluidUnit unit) {
         return null;

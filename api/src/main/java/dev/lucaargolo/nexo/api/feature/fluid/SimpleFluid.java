@@ -2,6 +2,7 @@ package dev.lucaargolo.nexo.api.feature.fluid;
 
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 
@@ -10,9 +11,9 @@ import java.util.List;
 public class SimpleFluid extends FluidBase {
 
     private final @NotNull Location sprite;
-    private final int color;
+    private final @NotNull Color color;
 
-    public SimpleFluid(@NotNull Location sprite, int color) {
+    public SimpleFluid(@NotNull Location sprite, @NotNull Color color) {
         this.sprite = sprite;
         this.color = color;
     }
@@ -23,7 +24,7 @@ public class SimpleFluid extends FluidBase {
     }
 
     @Override
-    public int color(@NotNull FluidUnit unit) {
+    public @NotNull Color color(@NotNull FluidUnit unit) {
         return this.color;
     }
 

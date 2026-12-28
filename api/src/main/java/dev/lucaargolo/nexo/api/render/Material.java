@@ -2,19 +2,19 @@ package dev.lucaargolo.nexo.api.render;
 
 import dev.lucaargolo.nexo.api.render.shader.Shader;
 import dev.lucaargolo.nexo.api.render.util.*;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Pair;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Arrays;
 import java.util.Objects;
 
 public final class Material<T> {
 
     private final @Nullable Pair<Location, T> texture;
-    private final float @NotNull [] color;
+    private final @NotNull Color color;
     private @NotNull CullMode cullMode;
     private @NotNull BlendMode blendMode;
     private @Nullable Key<Key.RenderLayer> layer;
@@ -26,7 +26,7 @@ public final class Material<T> {
 
     public Material(
             @Nullable Pair<Location, T> texture,
-            float @NotNull [] color,
+            @NotNull Color color,
             @NotNull CullMode cullMode,
             @NotNull BlendMode blendMode,
             @Nullable Key<Key.RenderLayer> layer,
@@ -37,10 +37,7 @@ public final class Material<T> {
             @NotNull TextureWrap wrapT
     ) {
         this.texture = texture;
-        this.color = Objects.requireNonNull(color, "color").clone();
-        if (this.color.length != 4) {
-            throw new IllegalArgumentException("Material color must contain 4 values");
-        }
+        this.color = Objects.requireNonNull(color, "color");
         this.cullMode = Objects.requireNonNull(cullMode, "cullMode");
         this.blendMode = Objects.requireNonNull(blendMode, "blendMode");
         this.layer = layer;
@@ -53,7 +50,7 @@ public final class Material<T> {
 
     public Material(
             @Nullable Pair<Location, T> texture,
-            float @NotNull [] color,
+            @NotNull Color color,
             @NotNull CullMode cullMode,
             @NotNull BlendMode blendMode,
             @Nullable Key<Key.RenderLayer> layer
@@ -63,7 +60,7 @@ public final class Material<T> {
 
     public Material(
             @Nullable Pair<Location, T> texture,
-            float @NotNull [] color,
+            @NotNull Color color,
             @NotNull CullMode cullMode,
             @NotNull BlendMode blendMode
     ) {
@@ -73,7 +70,7 @@ public final class Material<T> {
     public Material(
             @NotNull Location location,
             @NotNull T texture,
-            float @NotNull [] color,
+            @NotNull Color color,
             @NotNull CullMode cullMode,
             @NotNull BlendMode blendMode
     ) {
@@ -83,7 +80,7 @@ public final class Material<T> {
     public Material(
             @NotNull Location location,
             @NotNull T texture,
-            float @NotNull [] color,
+            @NotNull Color color,
             @NotNull CullMode cullMode,
             @NotNull BlendMode blendMode,
             @Nullable Key<Key.RenderLayer> layer
@@ -95,8 +92,8 @@ public final class Material<T> {
         return texture;
     }
 
-    public float @NotNull [] color() {
-        return color.clone();
+    public @NotNull Color color() {
+        return color;
     }
 
     public @NotNull CullMode cullMode() {
@@ -141,7 +138,7 @@ public final class Material<T> {
         }
         var that = (Material<?>) obj;
         return Objects.equals(this.texture, that.texture) &&
-                Arrays.equals(this.color, that.color) &&
+                Objects.equals(this.color, that.color) &&
                 Objects.equals(this.cullMode, that.cullMode) &&
                 Objects.equals(this.blendMode, that.blendMode) &&
                 Objects.equals(this.layer, that.layer) &&
@@ -154,14 +151,14 @@ public final class Material<T> {
 
     @Override
     public int hashCode() {
-        return Objects.hash(texture, Arrays.hashCode(color), cullMode, blendMode, layer, shader, minFilter, magFilter, wrapS, wrapT);
+        return Objects.hash(texture, color, cullMode, blendMode, layer, shader, minFilter, magFilter, wrapS, wrapT);
     }
 
     @Override
     public @NotNull String toString() {
         return "Material[" +
                 "texture=" + texture + ", " +
-                "color=" + Arrays.toString(color) + ", " +
+                "color=" + color + ", " +
                 "cullMode=" + cullMode + ", " +
                 "blendMode=" + blendMode +
                 ", layer=" + layer +
@@ -213,11 +210,11 @@ public final class Material<T> {
     }
 
     public static @NotNull Material<Location> of(@NotNull Location location) {
-        return new Material<>(location, location, new float[]{1.0F, 1.0F, 1.0F, 1.0F}, CullMode.BACK, BlendMode.DISABLED);
+        return new Material<>(location, location, Color.WHITE, CullMode.BACK, BlendMode.DISABLED);
     }
 
     public static @NotNull Material<Void> untextured() {
-        return new Material<>(null, new float[]{1.0F, 1.0F, 1.0F, 1.0F}, CullMode.BACK, BlendMode.DISABLED);
+        return new Material<>(null, Color.WHITE, CullMode.BACK, BlendMode.DISABLED);
     }
 
 }

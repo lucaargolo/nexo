@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.util;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Light;
 import dev.lucaargolo.nexo.api.util.math.FloatCurve;
@@ -20,11 +21,8 @@ public final class MinecraftLight {
         if (light.isEmpty()) {
             return 0;
         }
-        int color = light.color();
-        float r = ((color >> 16) & 0xFF) / 255.0F;
-        float g = ((color >> 8) & 0xFF) / 255.0F;
-        float b = (color & 0xFF) / 255.0F;
-        float maxChannel = Math.max(r, Math.max(g, b));
+        Color color = light.color();
+        float maxChannel = Math.max(color.r(), Math.max(color.g(), color.b()));
         float effective = Math.clamp(light.intensity() * maxChannel, 0.0F, 1.0F);
         return Math.clamp(Math.round(effective * 15.0F), 0, 15);
     }

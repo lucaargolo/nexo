@@ -54,6 +54,7 @@ import dev.lucaargolo.nexo.api.unit.test.TestUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Interaction;
 import dev.lucaargolo.nexo.api.util.Key;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.test.NexoTestMod;
 import dev.lucaargolo.test.util.ImageAssertions;
@@ -1243,7 +1244,7 @@ public final class RecipeTest {
             float u1,
             float v1
     ) {
-        Material<Location> mat = new Material<>(texture, texture, new float[]{1.0F, 1.0F, 1.0F, 1.0F}, CullMode.DISABLED, BlendMode.ALPHA);
+        Material<Location> mat = new Material<>(texture, texture, Color.WHITE, CullMode.DISABLED, BlendMode.ALPHA);
         graphics.bindMaterial(mat);
         graphics.color(1.0F, 1.0F, 1.0F, 1.0F);
         graphics.begin(PrimitiveType.QUADS, VertexLayout.POSITION_TEX);

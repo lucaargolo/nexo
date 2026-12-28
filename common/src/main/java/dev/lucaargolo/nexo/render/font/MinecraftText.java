@@ -131,7 +131,7 @@ public final class MinecraftText {
             result = result.withFont(NexoMinecraft.rl(style.font()));
         }
         if (style.color() != null) {
-            result = result.withColor(TextColor.fromRgb(style.color()));
+            result = result.withColor(TextColor.fromRgb(style.color().rgb()));
         }
         return result;
     }

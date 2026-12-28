@@ -14,6 +14,7 @@ import dev.lucaargolo.nexo.api.render.model.ModelResources;
 import dev.lucaargolo.nexo.api.render.util.BlendMode;
 import dev.lucaargolo.nexo.api.render.util.CullMode;
 import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Pair;
 import org.jetbrains.annotations.NotNull;
@@ -136,7 +137,8 @@ public final class GltfModelLoader implements ModelLoader {
             materialKeys.put(material, name);
             if (material instanceof MaterialModelV2 pbr) {
                 Pair<Location, ?> texture = textureLocation(modelPath, pbr.getBaseColorTexture(), gltf, imageLocations, externalImageUris);
-                float[] factor = pbr.getBaseColorFactor().clone();
+                float[] raw = pbr.getBaseColorFactor();
+                Color factor = Color.of(raw[0], raw[1], raw[2], raw[3]);
                 CullMode cull = pbr.isDoubleSided() ? CullMode.DISABLED : CullMode.BACK;
                 BlendMode blend = pbr.getAlphaMode() == MaterialModelV2.AlphaMode.BLEND ? BlendMode.ALPHA : BlendMode.DISABLED;
                 if (texture != null) {

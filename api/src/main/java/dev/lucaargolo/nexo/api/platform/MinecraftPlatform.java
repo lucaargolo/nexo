@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.api.platform;
 
+import dev.lucaargolo.nexo.api.platform.minecraft.color.MinecraftColors;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.block.MinecraftBlocks;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.data.MinecraftAttributes;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.data.MinecraftData;
@@ -125,5 +126,7 @@ public interface MinecraftPlatform {
     @NotNull MinecraftBiomeTags biomeTags();
 
     @NotNull MinecraftStructureTags structureTags();
+
+    @NotNull MinecraftColors colors();
 
 }

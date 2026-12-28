@@ -7,8 +7,10 @@ import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
+import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.event.AtlasStitchedCallback;
 import dev.lucaargolo.nexo.event.InjectOnAtlasStitchCallback;
@@ -127,17 +129,22 @@ public class FabricMinecraftRenderingHandler extends MinecraftRenderingHandler {
         if (entry == null) {
             return;
         }
+        FluidBase fluid = this.nexo.getFeature(Feature.Type.FLUID, block.location());
+        Color defaultColor = fluid != null ? fluid.color(this.nexo.unit(fluid)) : Color.ofRgb(0x3F76E4);
         this.collectModel(block, NexoMinecraft.rl(block.location()), () -> BlockModel.fromString("{\"textures\":{\"particle\":\"minecraft:block/water_still\"}}"));
         BlockRenderLayerMap.INSTANCE.putFluids(RenderType.translucent(), entry.source(), entry.flowing());
         FluidRenderHandlerRegistry.INSTANCE.register(entry.source(), entry.flowing(), new SimpleFluidRenderHandler(
                 SimpleFluidRenderHandler.WATER_STILL,
                 SimpleFluidRenderHandler.WATER_FLOWING,
                 SimpleFluidRenderHandler.WATER_OVERLAY,
-                0x3f76e4
+                defaultColor.rgb()
         ) {
             @Override
             public int getFluidColor(@Nullable BlockAndTintGetter view, @Nullable BlockPos pos, @NotNull FluidState state) {
-                return view != null && pos != null ? BiomeColors.getAverageWaterColor(view, pos) : 0x3f76e4;
+                if (fluid != null) {
+                    return fluid.color(FabricMinecraftRenderingHandler.this.nexo.unit(fluid)).rgb();
+                }
+                return view != null && pos != null ? BiomeColors.getAverageWaterColor(view, pos) : defaultColor.rgb();
             }
         });
     }

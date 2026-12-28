@@ -4,13 +4,14 @@ import dev.lucaargolo.nexo.api.input.Input;
 import dev.lucaargolo.nexo.api.render.Graphics2D;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
+import dev.lucaargolo.nexo.api.util.Color;
 import org.jetbrains.annotations.NotNull;
 
 public class Button extends Widget {
 
-    private static final float @NotNull [] BASE_COLOR = {0.25F, 0.25F, 0.35F, 0.85F};
-    private static final float @NotNull [] HOVER_COLOR = {0.35F, 0.35F, 0.5F, 0.9F};
-    private static final float @NotNull [] TEXT_COLOR = {1.0F, 1.0F, 1.0F, 1.0F};
+    private static final @NotNull Color BASE_COLOR = Color.of(0.25F, 0.25F, 0.35F, 0.85F);
+    private static final @NotNull Color HOVER_COLOR = Color.of(0.35F, 0.35F, 0.5F, 0.9F);
+    private static final @NotNull Color TEXT_COLOR = Color.WHITE;
 
     private final @NotNull Runnable action;
 

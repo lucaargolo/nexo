@@ -7,6 +7,7 @@ import dev.lucaargolo.nexo.api.feature.data.ArrayData;
 import dev.lucaargolo.nexo.api.feature.data.BooleanData;
 import dev.lucaargolo.nexo.api.feature.data.ByteData;
 import dev.lucaargolo.nexo.api.feature.data.CharacterData;
+import dev.lucaargolo.nexo.api.feature.data.ColorData;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.data.DoubleData;
 import dev.lucaargolo.nexo.api.feature.data.FloatData;
@@ -143,6 +144,7 @@ public final class NexoBuiltinHandler {
         this.nexo.registerFeature(CharacterData.CHAR, Location.of(Nexo.MOD_ID, "char"));
         this.nexo.registerFeature(StringData.STRING, Location.of(Nexo.MOD_ID, "string"));
         this.nexo.registerFeature(TextData.TEXT, Location.of(Nexo.MOD_ID, "text"));
+        this.nexo.registerFeature(ColorData.COLOR, Location.of(Nexo.MOD_ID, "color"));
         this.nexo.registerFeature(ArrayData.BOOLEAN, Location.of(Nexo.MOD_ID, "boolean_array"));
         this.nexo.registerFeature(ArrayData.BYTES, Location.of(Nexo.MOD_ID, "byte_array"));
         this.nexo.registerFeature(ArrayData.SHORT, Location.of(Nexo.MOD_ID, "short_array"));

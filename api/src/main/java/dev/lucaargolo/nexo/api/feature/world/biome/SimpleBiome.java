@@ -3,6 +3,7 @@ package dev.lucaargolo.nexo.api.feature.world.biome;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
@@ -19,7 +20,7 @@ public final class SimpleBiome extends BiomeBase {
     private final float temperature;
     private final float humidity;
     private final @Nullable Key<Key.BiomePrecipitation> precipitation;
-    private final @NotNull Map<@NotNull Key<Key.BiomeColor>, @NotNull Integer> colors;
+    private final @NotNull Map<@NotNull Key<Key.BiomeColor>, @NotNull Color> colors;
     private final @NotNull Map<@NotNull Key<Key.BiomeSound>, @NotNull SoundUnit> sounds;
     private final @Nullable BlockBase surface;
     private final @Nullable BlockBase subsurface;
@@ -76,7 +77,7 @@ public final class SimpleBiome extends BiomeBase {
     }
 
     @Override
-    public @Nullable Integer color(@NotNull Key<Key.BiomeColor> type) {
+    public @Nullable Color color(@NotNull Key<Key.BiomeColor> type) {
         return colors.get(type);
     }
 
@@ -99,7 +100,7 @@ public final class SimpleBiome extends BiomeBase {
         private float temperature = 10.0F;
         private float humidity = 0.5F;
         private @Nullable Key<Key.BiomePrecipitation> precipitation;
-        private final @NotNull Map<@NotNull Key<Key.BiomeColor>, @NotNull Integer> colors = new LinkedHashMap<>();
+        private final @NotNull Map<@NotNull Key<Key.BiomeColor>, @NotNull Color> colors = new LinkedHashMap<>();
         private final @NotNull Map<@NotNull Key<Key.BiomeSound>, @NotNull SoundUnit> sounds = new LinkedHashMap<>();
         private @Nullable BlockBase surface;
         private @Nullable BlockBase subsurface;
@@ -128,8 +129,8 @@ public final class SimpleBiome extends BiomeBase {
             return this;
         }
 
-        public @NotNull Builder color(@NotNull Key<Key.BiomeColor> type, int value) {
-            this.colors.put(Objects.requireNonNull(type, "type"), value);
+        public @NotNull Builder color(@NotNull Key<Key.BiomeColor> type, @NotNull Color value) {
+            this.colors.put(Objects.requireNonNull(type, "type"), Objects.requireNonNull(value, "value"));
             return this;
         }
 

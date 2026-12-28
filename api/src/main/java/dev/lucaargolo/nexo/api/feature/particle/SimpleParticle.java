@@ -11,6 +11,7 @@ import dev.lucaargolo.nexo.api.render.util.CullMode;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.math.FloatCurve;
 import dev.lucaargolo.nexo.api.util.math.FloatRange;
 import dev.lucaargolo.nexo.api.util.math.Gradient;
@@ -265,7 +266,7 @@ public class SimpleParticle extends ParticleBase {
         private @NotNull FloatRange lifetime = FloatRange.constant(20.0F);
         private @NotNull FloatRange speed = FloatRange.constant(0.0F);
         private @NotNull FloatRange size = FloatRange.constant(0.2F);
-        private @NotNull Gradient startColor = Gradient.constant(0xFFFFFFFF);
+        private @NotNull Gradient startColor = Gradient.constant(Color.WHITE);
         private @NotNull FloatRange startRotation = FloatRange.constant(0.0F);
         private @NotNull FloatRange angularVelocity = FloatRange.constant(0.0F);
         private float gravity = 0.0F;
@@ -469,8 +470,8 @@ public class SimpleParticle extends ParticleBase {
             return this;
         }
 
-        public @NotNull Builder color(int argb) {
-            this.startColor = Gradient.constant(argb);
+        public @NotNull Builder color(@NotNull Color color) {
+            this.startColor = Gradient.constant(color);
             return this;
         }
 
@@ -495,7 +496,7 @@ public class SimpleParticle extends ParticleBase {
             this.material = new Material<>(
                     Objects.requireNonNull(texture, "texture"),
                     texture,
-                    new float[]{1.0F, 1.0F, 1.0F, 1.0F},
+                    Color.WHITE,
                     CullMode.DISABLED,
                     BlendMode.ALPHA
             );
@@ -506,7 +507,7 @@ public class SimpleParticle extends ParticleBase {
             this.material = new Material<>(
                     Objects.requireNonNull(texture, "texture"),
                     texture,
-                    new float[]{1.0F, 1.0F, 1.0F, 1.0F},
+                    Color.WHITE,
                     CullMode.DISABLED,
                     Objects.requireNonNull(blendMode, "blendMode")
             );

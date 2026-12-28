@@ -7,6 +7,7 @@ import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.feature.world.biome.BiomeBase;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
@@ -41,10 +42,10 @@ import java.util.Set;
 
 public class MinecraftBiome extends BiomeBase {
 
-    private static final int DEFAULT_FOG_COLOR = 0xC0D8FF;
-    private static final int DEFAULT_WATER_COLOR = 0x3F76E4;
-    private static final int DEFAULT_WATER_FOG_COLOR = 0x050533;
-    private static final int DEFAULT_SKY_COLOR = 0x78A7FF;
+    private static final @NotNull Color DEFAULT_FOG_COLOR = Color.ofRgb(0xC0D8FF);
+    private static final @NotNull Color DEFAULT_WATER_COLOR = Color.ofRgb(0x3F76E4);
+    private static final @NotNull Color DEFAULT_WATER_FOG_COLOR = Color.ofRgb(0x050533);
+    private static final @NotNull Color DEFAULT_SKY_COLOR = Color.ofRgb(0x78A7FF);
 
     private MinecraftBiome(@NotNull NexoMinecraft nexo, @NotNull Holder<Biome> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.BIOME, holder));
@@ -77,26 +78,26 @@ public class MinecraftBiome extends BiomeBase {
     }
 
     @Override
-    public @Nullable Integer color(@NotNull Key<Key.BiomeColor> type) {
+    public @Nullable Color color(@NotNull Key<Key.BiomeColor> type) {
         Biome biome = MinecraftFeature.BIOME.convert(this);
         var colors = nexo().minecraft().biomeColors();
         if (type.equals(colors.fog())) {
-            return biome.getFogColor();
+            return Color.ofRgb(biome.getFogColor());
         }
         if (type.equals(colors.water())) {
-            return biome.getWaterColor();
+            return Color.ofRgb(biome.getWaterColor());
         }
         if (type.equals(colors.waterFog())) {
-            return biome.getWaterFogColor();
+            return Color.ofRgb(biome.getWaterFogColor());
         }
         if (type.equals(colors.sky())) {
-            return biome.getSkyColor();
+            return Color.ofRgb(biome.getSkyColor());
         }
         if (type.equals(colors.foliage())) {
-            return biome.getFoliageColor();
+            return Color.ofRgb(biome.getFoliageColor());
         }
         if (type.equals(colors.grass())) {
-            return biome.getGrassColor(0, 0);
+            return Color.ofRgb(biome.getGrassColor(0, 0));
         }
         return null;
     }
@@ -194,22 +195,22 @@ public class MinecraftBiome extends BiomeBase {
         var colors = nexo.minecraft().biomeColors();
         var sounds = nexo.minecraft().biomeSounds();
         var precipitations = nexo.minecraft().biomePrecipitations();
-        Integer fog = biome.color(Objects.requireNonNull(colors.fog()));
-        Integer water = biome.color(Objects.requireNonNull(colors.water()));
-        Integer waterFog = biome.color(Objects.requireNonNull(colors.waterFog()));
-        Integer sky = biome.color(Objects.requireNonNull(colors.sky()));
+        Color fog = biome.color(Objects.requireNonNull(colors.fog()));
+        Color water = biome.color(Objects.requireNonNull(colors.water()));
+        Color waterFog = biome.color(Objects.requireNonNull(colors.waterFog()));
+        Color sky = biome.color(Objects.requireNonNull(colors.sky()));
         BiomeSpecialEffects.Builder effects = new BiomeSpecialEffects.Builder()
-                .fogColor(fog != null ? fog : DEFAULT_FOG_COLOR)
-                .waterColor(water != null ? water : DEFAULT_WATER_COLOR)
-                .waterFogColor(waterFog != null ? waterFog : DEFAULT_WATER_FOG_COLOR)
-                .skyColor(sky != null ? sky : DEFAULT_SKY_COLOR);
-        Integer foliage = biome.color(Objects.requireNonNull(colors.foliage()));
+                .fogColor((fog != null ? fog : DEFAULT_FOG_COLOR).rgb())
+                .waterColor((water != null ? water : DEFAULT_WATER_COLOR).rgb())
+                .waterFogColor((waterFog != null ? waterFog : DEFAULT_WATER_FOG_COLOR).rgb())
+                .skyColor((sky != null ? sky : DEFAULT_SKY_COLOR).rgb());
+        Color foliage = biome.color(Objects.requireNonNull(colors.foliage()));
         if (foliage != null) {
-            effects.foliageColorOverride(foliage);
+            effects.foliageColorOverride(foliage.rgb());
         }
-        Integer grass = biome.color(Objects.requireNonNull(colors.grass()));
+        Color grass = biome.color(Objects.requireNonNull(colors.grass()));
         if (grass != null) {
-            effects.grassColorOverride(grass);
+            effects.grassColorOverride(grass.rgb());
         }
         SoundUnit ambient = biome.sound(Objects.requireNonNull(sounds.ambient()));
         if (ambient != null) {

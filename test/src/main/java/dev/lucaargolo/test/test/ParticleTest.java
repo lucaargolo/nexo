@@ -18,6 +18,7 @@ import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
 import dev.lucaargolo.nexo.api.unit.test.TestUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.math.Curve;
 import dev.lucaargolo.nexo.api.util.math.DoubleCurve;
@@ -64,14 +65,14 @@ public final class ParticleTest {
                 .lifetime(10, 20)
                 .speed(0.1F, 0.3F)
                 .size(0.15F, 0.3F)
-                .color(0xFFFFAA00)
+                .color(Color.ofArgb(0xFFFFAA00))
                 .gravity(0.02F)
                 .drag(0.05F)
                 .emissive(true)
                 .billboard(ParticleBase.Billboard.VELOCITY)
                 .stretched(2.0F, 1.0F)
                 .sizeOverLifetime(FloatCurve.linear(1.0F, 0.0F))
-                .colorOverLifetime(Gradient.fadeOut(0xFFFFFFFF))
+                .colorOverLifetime(Gradient.fadeOut(Color.WHITE))
                 .noise(ParticleBase.Noise.of(0.02F, 1.5F, 0.1F, 2))
                 .collision(ParticleBase.Collision.bounce(0.6F, 0.2F))
                 .sortMode(ParticleBase.SortMode.DISTANCE)
@@ -83,13 +84,13 @@ public final class ParticleTest {
                 .texture(NexoTestMod.id("custom_png"), BlendMode.ALPHA)
                 .lifetime(30)
                 .size(0.25F)
-                .color(0xFF44CCFF)
+                .color(Color.ofArgb(0xFF44CCFF))
                 .spriteSheet(ParticleBase.SpriteSheet.grid(2, 2))
                 .trail(ParticleBase.Trail.builder()
                         .maxPoints(12)
                         .minVertexDistance(0.1F)
                         .widthOverTrail(FloatCurve.linear(1.0F, 0.0F))
-                        .colorOverTrail(Gradient.fadeOut(0xFFFFFFFF))
+                        .colorOverTrail(Gradient.fadeOut(Color.WHITE))
                         .build())
                 .subEmitter(ParticleBase.SubEmitter.of(ParticleBase.SubEmitter.Trigger.DEATH, SPARK_PARTICLE, 3))
                 .build(), TRAIL_PARTICLE);
@@ -109,7 +110,7 @@ public final class ParticleTest {
         ParticleBase visualUntextured = nexo.registerFeature(SimpleParticle.builder()
                 .lifetime(200)
                 .size(0.65F)
-                .color(0xFF00DDFF)
+                .color(Color.ofArgb(0xFF00DDFF))
                 .emissive(true)
                 .billboard(ParticleBase.Billboard.CAMERA)
                 .build(), VISUAL_UNTEXTURED_PARTICLE);
@@ -118,7 +119,7 @@ public final class ParticleTest {
                 .texture(NexoTestMod.id("custom_png"), BlendMode.ALPHA)
                 .lifetime(200)
                 .size(0.65F)
-                .color(0xFFFFFFFF)
+                .color(Color.WHITE)
                 .emissive(true)
                 .billboard(ParticleBase.Billboard.CAMERA)
                 .build(), VISUAL_ALPHA_PARTICLE);
@@ -127,7 +128,7 @@ public final class ParticleTest {
                 .texture(NexoTestMod.id("custom_png"), BlendMode.ADD)
                 .lifetime(200)
                 .size(0.7F)
-                .color(0xFFFF8800)
+                .color(Color.ofArgb(0xFFFF8800))
                 .emissive(true)
                 .billboard(ParticleBase.Billboard.CAMERA)
                 .build(), VISUAL_ADDITIVE_PARTICLE);
@@ -136,7 +137,7 @@ public final class ParticleTest {
                 .texture(NexoTestMod.id("custom_png"), BlendMode.ALPHA)
                 .lifetime(200)
                 .size(0.65F)
-                .color(0xFFFFFFFF)
+                .color(Color.WHITE)
                 .emissive(true)
                 .billboard(ParticleBase.Billboard.CAMERA)
                 .spriteSheet(ParticleBase.SpriteSheet.grid(2, 2))
@@ -145,7 +146,7 @@ public final class ParticleTest {
         ParticleBase visualRibbon = nexo.registerFeature(SimpleParticle.builder()
                 .lifetime(200)
                 .size(0.4F)
-                .color(0xFF44CCFF)
+                .color(Color.ofArgb(0xFF44CCFF))
                 .emissive(true)
                 .billboard(ParticleBase.Billboard.VELOCITY)
                 .stretched(1.5F, 1.0F)
@@ -154,7 +155,7 @@ public final class ParticleTest {
                         .minVertexDistance(0.08F)
                         .widthMultiplier(1.0F)
                         .widthOverTrail(FloatCurve.linear(1.0F, 0.1F))
-                        .colorOverTrail(Gradient.fadeOut(0xFFFFFFFF))
+                        .colorOverTrail(Gradient.fadeOut(Color.WHITE))
                         .build())
                 .build(), VISUAL_RIBBON_PARTICLE);
 
@@ -162,7 +163,7 @@ public final class ParticleTest {
                 .texture(NexoTestMod.id("custom_png"), BlendMode.ALPHA)
                 .lifetime(200)
                 .size(1.1F)
-                .color(0xFF66FF88)
+                .color(Color.ofArgb(0xFF66FF88))
                 .emissive(true)
                 .billboard(ParticleBase.Billboard.WORLD)
                 .build(), VISUAL_WORLD_DECAL_PARTICLE);
@@ -193,9 +194,9 @@ public final class ParticleTest {
                     TestAssertions.assertEquals(8.0, doubleRange.sample(0.0, 0.5), "DoubleRange midpoint");
 
                     // Gradient
-                    Gradient fade = Gradient.fadeOut(0xFFFF0000);
-                    TestAssertions.assertEquals(0xFFFF0000, fade.sample(0.0F), "FadeOut start");
-                    TestAssertions.assertEquals(0x00FF0000, fade.sample(1.0F), "FadeOut end");
+                    Gradient fade = Gradient.fadeOut(Color.RED);
+                    TestAssertions.assertEquals(Color.RED, fade.sample(0.0F), "FadeOut start");
+                    TestAssertions.assertEquals(Color.RED.withAlpha(0.0F), fade.sample(1.0F), "FadeOut end");
 
                     // SpriteSheet UVs
                     ParticleBase.SpriteSheet sheet = ParticleBase.SpriteSheet.grid(2, 2);

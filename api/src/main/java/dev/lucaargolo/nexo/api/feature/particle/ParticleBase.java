@@ -10,6 +10,7 @@ import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Renderer;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.math.FloatCurve;
 import dev.lucaargolo.nexo.api.util.math.FloatRange;
@@ -28,7 +29,7 @@ public abstract class ParticleBase extends Feature<ParticleBase, ParticleUnit> i
     private static final @NotNull FloatRange DEFAULT_SPEED = FloatRange.constant(0.0F);
     private static final @NotNull FloatRange DEFAULT_SIZE = FloatRange.constant(0.2F);
     private static final @NotNull FloatRange DEFAULT_ZERO = FloatRange.constant(0.0F);
-    private static final @NotNull Gradient DEFAULT_COLOR = Gradient.constant(0xFFFFFFFF);
+    private static final @NotNull Gradient DEFAULT_COLOR = Gradient.constant(Color.WHITE);
 
     public ParticleBase() {
 

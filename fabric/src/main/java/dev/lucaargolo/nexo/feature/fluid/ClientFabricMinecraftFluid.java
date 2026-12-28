@@ -4,6 +4,7 @@ import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.unit.fluid.MinecraftFluidUnit;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler;
@@ -37,7 +38,7 @@ public final class ClientFabricMinecraftFluid extends FabricMinecraftFluid {
     }
 
     @Override
-    public int color(@Nullable FluidUnit unit) {
+    public @NotNull Color color(@Nullable FluidUnit unit) {
         Fluid fluid = this.fluid();
         FluidRenderHandler handler = FluidRenderHandlerRegistry.INSTANCE.get(fluid);
         if (handler != null) {
@@ -47,13 +48,13 @@ public final class ClientFabricMinecraftFluid extends FabricMinecraftFluid {
                 if (level != null && blockPos != null) {
                     int color = handler.getFluidColor(level, blockPos, level.getFluidState(blockPos));
                     if (color != -1) {
-                        return 0xFF000000 | color;
+                        return Color.ofRgb(color);
                     }
                 }
             }
             int color = handler.getFluidColor(null, null, fluid.defaultFluidState());
             if (color != -1) {
-                return 0xFF000000 | color;
+                return Color.ofRgb(color);
             }
         }
         return super.color(unit);

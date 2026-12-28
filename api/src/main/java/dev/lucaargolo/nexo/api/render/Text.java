@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.api.render;
 
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -8,23 +9,23 @@ import java.util.*;
 
 public final class Text {
 
-    private static final @NotNull Map<String, Integer> NAMED_COLORS = Map.ofEntries(
-            Map.entry("black", 0x000000),
-            Map.entry("dark_blue", 0x0000AA),
-            Map.entry("dark_green", 0x00AA00),
-            Map.entry("dark_aqua", 0x00AAAA),
-            Map.entry("dark_red", 0xAA0000),
-            Map.entry("dark_purple", 0xAA00AA),
-            Map.entry("gold", 0xFFAA00),
-            Map.entry("gray", 0xAAAAAA),
-            Map.entry("dark_gray", 0x555555),
-            Map.entry("blue", 0x5555FF),
-            Map.entry("green", 0x55FF55),
-            Map.entry("aqua", 0x55FFFF),
-            Map.entry("red", 0xFF5555),
-            Map.entry("light_purple", 0xFF55FF),
-            Map.entry("yellow", 0xFFFF55),
-            Map.entry("white", 0xFFFFFF)
+    private static final @NotNull Map<String, Color> NAMED_COLORS = Map.ofEntries(
+            Map.entry("black", Color.ofRgb(0x000000)),
+            Map.entry("dark_blue", Color.ofRgb(0x0000AA)),
+            Map.entry("dark_green", Color.ofRgb(0x00AA00)),
+            Map.entry("dark_aqua", Color.ofRgb(0x00AAAA)),
+            Map.entry("dark_red", Color.ofRgb(0xAA0000)),
+            Map.entry("dark_purple", Color.ofRgb(0xAA00AA)),
+            Map.entry("gold", Color.ofRgb(0xFFAA00)),
+            Map.entry("gray", Color.ofRgb(0xAAAAAA)),
+            Map.entry("dark_gray", Color.ofRgb(0x555555)),
+            Map.entry("blue", Color.ofRgb(0x5555FF)),
+            Map.entry("green", Color.ofRgb(0x55FF55)),
+            Map.entry("aqua", Color.ofRgb(0x55FFFF)),
+            Map.entry("red", Color.ofRgb(0xFF5555)),
+            Map.entry("light_purple", Color.ofRgb(0xFF55FF)),
+            Map.entry("yellow", Color.ofRgb(0xFFFF55)),
+            Map.entry("white", Color.ofRgb(0xFFFFFF))
     );
 
     public static final float DEFAULT_SIZE = 9.0F;
@@ -202,24 +203,11 @@ public final class Text {
                         yield null;
                     }
                     String normalized = tag.value().trim().toLowerCase(Locale.ROOT);
-                    Integer color = NAMED_COLORS.get(normalized);
+                    Color color = NAMED_COLORS.get(normalized);
                     if (color == null) {
-                        if (normalized.startsWith("#")) {
-                            normalized = normalized.substring(1);
-                        } else if (normalized.startsWith("0x")) {
-                            normalized = normalized.substring(2);
-                        }
-                        if (normalized.length() == 3) {
-                            normalized = "" + normalized.charAt(0) + normalized.charAt(0)
-                                    + normalized.charAt(1) + normalized.charAt(1)
-                                    + normalized.charAt(2) + normalized.charAt(2);
-                        }
-                        if (normalized.length() != 6) {
-                            yield null;
-                        }
                         try {
-                            color = Integer.parseInt(normalized, 16);
-                        } catch (NumberFormatException ignored) {
+                            color = Color.parse(normalized);
+                        } catch (IllegalArgumentException ignored) {
                             yield null;
                         }
                     }
@@ -286,7 +274,7 @@ public final class Text {
     public record Style(
             @Nullable Location font,
             float size,
-            @Nullable Integer color,
+            @Nullable Color color,
             boolean bold,
             boolean italic,
             boolean underlined,

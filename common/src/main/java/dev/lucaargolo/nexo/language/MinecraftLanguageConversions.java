@@ -231,7 +231,7 @@ public final class MinecraftLanguageConversions {
 
     private static void appendMinecraftStyle(@NotNull StringBuilder result, @NotNull Text.Style style) {
         if (style.color() != null) {
-            String color = String.format(Locale.ROOT, "%06x", style.color() & 0xFFFFFF);
+            String color = String.format(Locale.ROOT, "%06x", style.color().rgb());
             result.append('§').append('x');
             for (int index = 0; index < color.length(); index++) {
                 result.append('§').append(color.charAt(index));

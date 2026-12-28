@@ -11,6 +11,7 @@ import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
 import dev.lucaargolo.nexo.api.render.util.VertexLayout;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -161,13 +162,13 @@ public record InventoryRole(@NotNull List<@NotNull Inventory> inventories) imple
                 graphics.pushState();
                 try {
                     graphics.bindMaterial(Material.untextured().withCullMode(CullMode.DISABLED));
-                    graphics.color(0x37 / 255.0F, 0x37 / 255.0F, 0x37 / 255.0F, 1.0F);
+                    graphics.color(Color.ofRgb(0x373737));
                     graphics.fillRect(0, 0, width, 1);
                     graphics.fillRect(0, 0, 1, height);
-                    graphics.color(1.0F, 1.0F, 1.0F, 1.0F);
+                    graphics.color(Color.WHITE);
                     graphics.fillRect(width - 1, 1, 1, height - 1);
                     graphics.fillRect(1, height - 1, width - 1, 1);
-                    graphics.color(0x8B / 255.0F, 0x8B / 255.0F, 0x8B / 255.0F, 1.0F);
+                    graphics.color(Color.ofRgb(0x8B8B8B));
                     graphics.fillRect(1, 1, width - 2, height - 2);
                 } finally {
                     graphics.popState();
@@ -219,13 +220,13 @@ public record InventoryRole(@NotNull List<@NotNull Inventory> inventories) imple
                 graphics.pushState();
                 try {
                     graphics.bindMaterial(Material.untextured().withCullMode(CullMode.DISABLED));
-                    graphics.color(0x37 / 255.0F, 0x37 / 255.0F, 0x37 / 255.0F, 1.0F);
+                    graphics.color(Color.ofRgb(0x373737));
                     graphics.fillRect(0, 0, width - 1, 1);
                     graphics.fillRect(0, 0, 1, height - 1);
-                    graphics.color(1.0F, 1.0F, 1.0F, 1.0F);
+                    graphics.color(Color.WHITE);
                     graphics.fillRect(width - 1, 0, 1, height);
                     graphics.fillRect(0, height - 1, width, 1);
-                    graphics.color(0x8B / 255.0F, 0x8B / 255.0F, 0x8B / 255.0F, 1.0F);
+                    graphics.color(Color.ofRgb(0x8B8B8B));
                     graphics.fillRect(1, 1, width - 2, height - 2);
 
                     int innerX = 1;
@@ -246,16 +247,12 @@ public record InventoryRole(@NotNull List<@NotNull Inventory> inventories) imple
                                 int fluidY = innerY + innerH - fluidH;
                                 FluidBase fluid = unit.feature();
                                 Location sprite = fluid.sprite();
-                                int color = fluid.color(unit);
-                                float a = ((color >> 24) & 0xFF) / 255.0F;
-                                if (a == 0.0F) {
-                                    a = 1.0F;
+                                Color color = fluid.color(unit);
+                                if (color.a() == 0.0F) {
+                                    color = color.opaque();
                                 }
-                                float r = ((color >> 16) & 0xFF) / 255.0F;
-                                float g = ((color >> 8) & 0xFF) / 255.0F;
-                                float b = (color & 0xFF) / 255.0F;
 
-                                Material<Location> material = new Material<>(sprite, sprite, new float[]{r, g, b, a}, CullMode.DISABLED, BlendMode.ALPHA);
+                                Material<Location> material = new Material<>(sprite, sprite, color, CullMode.DISABLED, BlendMode.ALPHA);
                                 graphics.bindMaterial(material);
 
                                 for (int tx = innerX; tx < innerX + innerW; tx += 16) {
@@ -282,7 +279,7 @@ public record InventoryRole(@NotNull List<@NotNull Inventory> inventories) imple
                     }
 
                     graphics.bindMaterial(Material.untextured().withCullMode(CullMode.DISABLED));
-                    graphics.color(0x80 / 255.0F, 0.0F, 0.0F, 1.0F);
+                    graphics.color(Color.ofRgb(0x800000));
                     for (int i = 1; i <= 9; i++) {
                         int tickY = innerY + innerH - (int) Math.round(i * innerH / 10.0);
                         int tickW = (i == 5) ? innerW : Math.min(7, innerW);

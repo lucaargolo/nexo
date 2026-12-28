@@ -2,6 +2,7 @@ package dev.lucaargolo.nexo.feature.fluid;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
@@ -25,7 +26,7 @@ public final class ClientNeoForgeMinecraftFluid extends NeoForgeMinecraftFluid {
     @Override
     public @NotNull Location sprite() {
         Fluid fluid = this.fluid();
-        IClientFluidTypeExtensions extensions = IClientFluidTypeExtensions.of(fluid);
+        IClientFluidTypeExtensions extensions = extensions(fluid);
         if (extensions != IClientFluidTypeExtensions.DEFAULT) {
             ResourceLocation still = extensions.getStillTexture();
             if (still != null) {
@@ -36,22 +37,30 @@ public final class ClientNeoForgeMinecraftFluid extends NeoForgeMinecraftFluid {
     }
 
     @Override
-    public int color(@Nullable FluidUnit unit) {
+    public @NotNull Color color(@Nullable FluidUnit unit) {
         Fluid fluid = this.fluid();
-        IClientFluidTypeExtensions extensions = IClientFluidTypeExtensions.of(fluid);
+        IClientFluidTypeExtensions extensions = extensions(fluid);
         if (extensions != IClientFluidTypeExtensions.DEFAULT) {
             if (unit instanceof MinecraftFluidUnit minecraftFluidUnit) {
                 Level level = minecraftFluidUnit.level();
                 BlockPos blockPos = minecraftFluidUnit.blockPos();
                 if (level != null && blockPos != null) {
                     int tint = extensions.getTintColor(level.getFluidState(blockPos), level, blockPos);
-                    return (tint & 0xFF000000) == 0 ? (0xFF000000 | tint) : tint;
+                    return (tint & 0xFF000000) == 0 ? Color.ofRgb(tint) : Color.ofArgb(tint);
                 }
             }
             int tint = extensions.getTintColor();
-            return (tint & 0xFF000000) == 0 ? (0xFF000000 | tint) : tint;
+            return (tint & 0xFF000000) == 0 ? Color.ofRgb(tint) : Color.ofArgb(tint);
         }
         return super.color(unit);
+    }
+
+    private static @NotNull IClientFluidTypeExtensions extensions(@NotNull Fluid fluid) {
+        try {
+            return IClientFluidTypeExtensions.of(fluid);
+        } catch (NullPointerException ignored) {
+            return IClientFluidTypeExtensions.DEFAULT;
+        }
     }
 
 }

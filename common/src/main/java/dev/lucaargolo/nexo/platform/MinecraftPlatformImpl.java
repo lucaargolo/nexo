@@ -2,6 +2,7 @@ package dev.lucaargolo.nexo.platform;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
+import dev.lucaargolo.nexo.api.platform.minecraft.color.MinecraftColors;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.block.MinecraftBlocks;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.data.MinecraftAttributes;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.data.MinecraftData;
@@ -43,6 +44,7 @@ import dev.lucaargolo.nexo.api.platform.minecraft.tag.recipe.MinecraftRecipeTags
 import dev.lucaargolo.nexo.api.platform.minecraft.tag.world.biome.MinecraftBiomeTags;
 import dev.lucaargolo.nexo.api.platform.minecraft.tag.world.structure.MinecraftStructureTags;
 import dev.lucaargolo.nexo.api.util.Key;
+import dev.lucaargolo.nexo.platform.minecraft.color.MinecraftColorsImpl;
 import dev.lucaargolo.nexo.platform.minecraft.feature.block.MinecraftBlocksImpl;
 import dev.lucaargolo.nexo.platform.minecraft.feature.data.MinecraftAttributesImpl;
 import dev.lucaargolo.nexo.platform.minecraft.feature.data.MinecraftDataImpl;
@@ -118,6 +120,8 @@ public final class MinecraftPlatformImpl implements MinecraftPlatform {
     private final @NotNull MinecraftBiomeTags biomeTags;
     private final @NotNull MinecraftStructureTags structureTags;
 
+    private final @NotNull MinecraftColors colors;
+
     public MinecraftPlatformImpl(@NotNull NexoMinecraft nexo) {
         this.blocks = new MinecraftBlocksImpl(nexo);
         this.data = new MinecraftDataImpl(nexo);
@@ -159,6 +163,7 @@ public final class MinecraftPlatformImpl implements MinecraftPlatform {
         this.recipeTags = new MinecraftRecipeTagsImpl();
         this.biomeTags = new MinecraftBiomeTagsImpl();
         this.structureTags = new MinecraftStructureTagsImpl();
+        this.colors = new MinecraftColorsImpl(nexo);
     }
 
     @Override
@@ -359,6 +364,11 @@ public final class MinecraftPlatformImpl implements MinecraftPlatform {
     @Override
     public @NotNull MinecraftStructureTags structureTags() {
         return this.structureTags;
+    }
+
+    @Override
+    public @NotNull MinecraftColors colors() {
+        return this.colors;
     }
 
     private static final class BlockShapes implements MinecraftBlockShapes {

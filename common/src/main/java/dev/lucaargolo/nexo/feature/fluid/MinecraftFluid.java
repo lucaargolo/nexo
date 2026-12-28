@@ -7,6 +7,7 @@ import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Light;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
@@ -89,8 +90,8 @@ public class MinecraftFluid extends FluidBase {
     }
 
     @Override
-    public int color(@NotNull FluidUnit unit) {
-        return this.fluid().isSame(Fluids.LAVA) ? 0xFFFFFFFF : 0xFF3F76E4;
+    public @NotNull Color color(@NotNull FluidUnit unit) {
+        return this.fluid().isSame(Fluids.LAVA) ? Color.WHITE : Color.ofRgb(0x3F76E4);
     }
 
     @Override

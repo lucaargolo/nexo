@@ -3,12 +3,14 @@ package dev.lucaargolo.nexo.builtin.network;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.data.BooleanData;
+import dev.lucaargolo.nexo.api.feature.data.ColorData;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.data.IntegerData;
 import dev.lucaargolo.nexo.api.feature.data.LongData;
 import dev.lucaargolo.nexo.api.feature.data.SimpleData;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.packet.PacketUnit;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.unit.particle.MinecraftParticleUnit;
 import org.jetbrains.annotations.NotNull;
@@ -22,7 +24,7 @@ public record SpawnParticlePayload(
         int count,
         @NotNull Vector3d spread,
         boolean force,
-        int color,
+        @NotNull Color color,
         @NotNull Vector3f scale,
         int lifetime,
         long seed
@@ -35,7 +37,7 @@ public record SpawnParticlePayload(
             1,
             new Vector3d(),
             false,
-            0xFFFFFFFF,
+            Color.WHITE,
             new Vector3f(0.2F, 0.2F, 0.2F),
             20,
             0L
@@ -49,7 +51,7 @@ public record SpawnParticlePayload(
                 .field("count", IntegerData.INT, SpawnParticlePayload::count)
                 .field("spread", SimpleData.VECTOR3D, SpawnParticlePayload::spread)
                 .field("force", BooleanData.BOOLEAN, SpawnParticlePayload::force)
-                .field("color", IntegerData.INT, SpawnParticlePayload::color)
+                .field("color", ColorData.COLOR, SpawnParticlePayload::color)
                 .field("scale", SimpleData.VECTOR3F, SpawnParticlePayload::scale)
                 .field("lifetime", IntegerData.INT, SpawnParticlePayload::lifetime)
                 .field("seed", LongData.LONG, SpawnParticlePayload::seed)

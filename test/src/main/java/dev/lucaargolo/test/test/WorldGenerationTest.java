@@ -28,6 +28,7 @@ import dev.lucaargolo.nexo.api.feature.world.decoration.SpringDecoration;
 import dev.lucaargolo.nexo.api.feature.world.decoration.TreeDecoration;
 import dev.lucaargolo.nexo.api.feature.world.structure.SimpleStructure;
 import dev.lucaargolo.nexo.api.feature.world.structure.StructureBase;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.feature.world.structure.StructureTemplate;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.role.loot.BlockLootRole;
@@ -97,8 +98,8 @@ public final class WorldGenerationTest {
         nexo.tag(leaves, requireNonNull(nexo.minecraft().blockTags().leaves()));
         BiomeBase grove = nexo.registerFeature(SimpleBiome.builder()
                 .climate(15.0F, 0.8F)
-                .color(requireNonNull(nexo.minecraft().biomeColors().foliage()), 0xD15A73)
-                .color(requireNonNull(nexo.minecraft().biomeColors().grass()), 0x87DBAC)
+                .color(requireNonNull(nexo.minecraft().biomeColors().foliage()), Color.ofRgb(0xD15A73))
+                .color(requireNonNull(nexo.minecraft().biomeColors().grass()), Color.ofRgb(0x87DBAC))
                 .surface(grass, dirt, 3)
                 .spawn(requireNonNull(nexo.minecraft().entities().sheep(), "sheep").location(), requireNonNull(nexo.minecraft().spawnCategories().creature()), 12, 2, 4)
                 .inject(new BiomeBase.Placement.Replace(overworld, forest, 0.15))

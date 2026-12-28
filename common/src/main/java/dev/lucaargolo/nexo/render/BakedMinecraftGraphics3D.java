@@ -259,12 +259,12 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
 
         float[] color = colorOffset >= 0
                 ? new float[]{
-                        data[colorOffset] * state.color[0],
-                        data[colorOffset + 1] * state.color[1],
-                        data[colorOffset + 2] * state.color[2],
-                        data[colorOffset + 3] * state.color[3]
+                        data[colorOffset] * state.color.r(),
+                        data[colorOffset + 1] * state.color.g(),
+                        data[colorOffset + 2] * state.color.b(),
+                        data[colorOffset + 3] * state.color.a()
                 }
-                : state.color.clone();
+                : state.color.toArray();
         float u = texture() == null ? 0.5F : (textureOffset >= 0 ? data[textureOffset] : 0.0F);
         float v = texture() == null ? 0.5F : (textureOffset >= 0 ? data[textureOffset + 1] : 0.0F);
         Vector3f normal = normalOffset >= 0

@@ -300,7 +300,7 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
     public void drawText(@NotNull Text text, float x, float y) {
         requireOutsidePrimitive("draw text");
         Font minecraftFont = Minecraft.getInstance().font;
-        int color = packColor(state.color);
+        int color = state.color.argb();
         int light = state.light != NO_LIGHT_OVERRIDE ? state.light : packedLight;
         float cursorX = x;
         float cursorY = y;
@@ -572,10 +572,10 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
             }
         }
 
-        float r = state.color[0];
-        float g = state.color[1];
-        float b = state.color[2];
-        float a = state.color[3];
+        float r = state.color.r();
+        float g = state.color.g();
+        float b = state.color.b();
+        float a = state.color.a();
         if (colorOffset >= 0) {
             r *= data[colorOffset];
             g *= data[colorOffset + 1];
@@ -700,14 +700,6 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         return resolved;
     }
 
-    public static int packColor(float @NotNull [] color) {
-        int red = channel(color[0]);
-        int green = channel(color[1]);
-        int blue = channel(color[2]);
-        int alpha = channel(color[3]);
-        return red | green << 8 | blue << 16 | alpha << 24;
-    }
-
     private static float clampRadius(float radius, float width, float height) {
         return Math.max(0.0F, Math.min(radius, Math.min(Math.abs(width), Math.abs(height)) * 0.5F));
     }
@@ -764,10 +756,6 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
             case QUADS -> Mode.QUADS;
             case POINTS -> throw MinecraftGraphics2D.unsupported("point primitives");
         };
-    }
-
-    private static int channel(float value) {
-        return Math.round(Math.clamp(value, 0.0F, 1.0F) * 255.0F);
     }
 
     private record RenderTypeKey(

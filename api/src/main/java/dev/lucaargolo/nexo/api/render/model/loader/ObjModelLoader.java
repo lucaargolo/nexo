@@ -7,6 +7,7 @@ import dev.lucaargolo.nexo.api.render.model.Mesh;
 import dev.lucaargolo.nexo.api.render.model.Model;
 import dev.lucaargolo.nexo.api.render.model.ModelResources;
 import dev.lucaargolo.nexo.api.render.util.*;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
@@ -71,9 +72,9 @@ public final class ObjModelLoader implements ModelLoader {
                 FloatTuple diffuse = material.getKd();
                 Float dissolve = material.getD();
                 float opacity = dissolve == null ? 1.0F : dissolve;
-                float[] color = diffuse == null
-                        ? new float[]{1, 1, 1, opacity}
-                        : new float[]{diffuse.getX(), diffuse.getY(), diffuse.getZ(), opacity};
+                Color color = diffuse == null
+                        ? Color.of(1.0F, 1.0F, 1.0F, opacity)
+                        : Color.of(diffuse.getX(), diffuse.getY(), diffuse.getZ(), opacity);
                 String mapKd = material.getMapKd();
                 Location texture = mapKd == null ? null : ModelResources.resolve(mtlPath, mapKd);
                 BlendMode blend = opacity < 1.0F ? BlendMode.ALPHA : BlendMode.DISABLED;

@@ -20,6 +20,7 @@ import dev.lucaargolo.nexo.api.resource.model.ModelResource;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Raycast;
@@ -550,11 +551,11 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
         boolean translucent = material == null || material.blendMode() != BlendMode.DISABLED || (translucentLayer != null && translucentLayer.equals(material.layer()));
         boolean textured = material != null && material.location() != null;
 
-        int argb = unit.color();
-        float a = ((argb >>> 24) & 0xFF) / 255.0F;
-        float r = ((argb >>> 16) & 0xFF) / 255.0F;
-        float g = ((argb >>> 8) & 0xFF) / 255.0F;
-        float b = (argb & 0xFF) / 255.0F;
+        Color color = unit.color();
+        float r = color.r();
+        float g = color.g();
+        float b = color.b();
+        float a = color.a();
 
         DynamicMinecraftGraphics3D graphics = new DynamicMinecraftGraphics3D(
                 (NexoMinecraft) unit.nexo(),
@@ -568,7 +569,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
             if (material != null) {
                 graphics.bindMaterial(material);
             } else {
-                graphics.bindMaterial(new Material<>(null, new float[]{1.0F, 1.0F, 1.0F, 1.0F}, CullMode.DISABLED, BlendMode.ALPHA, unit.nexo().minecraft().renderLayers().translucent()));
+                graphics.bindMaterial(new Material<>(null, Color.WHITE, CullMode.DISABLED, BlendMode.ALPHA, unit.nexo().minecraft().renderLayers().translucent()));
             }
             graphics.begin(PrimitiveType.QUADS, textured ? VertexLayout.POSITION_COLOR_TEX : VertexLayout.POSITION_COLOR);
             if (textured) {
@@ -702,7 +703,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
             if (material != null) {
                 graphics.bindMaterial(material);
             } else {
-                graphics.bindMaterial(new Material<>(null, new float[]{1.0F, 1.0F, 1.0F, 1.0F}, CullMode.DISABLED, BlendMode.ALPHA, unit.nexo().minecraft().renderLayers().translucent()));
+                graphics.bindMaterial(new Material<>(null, Color.WHITE, CullMode.DISABLED, BlendMode.ALPHA, unit.nexo().minecraft().renderLayers().translucent()));
             }
             graphics.begin(PrimitiveType.QUADS, textured ? VertexLayout.POSITION_COLOR_TEX : VertexLayout.POSITION_COLOR);
             int count = points.size();
@@ -718,8 +719,8 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
                 float w0 = p0.width() * 0.5F * (widthCurve != null ? widthCurve.sample(t0) : 1.0F);
                 float w1 = p1.width() * 0.5F * (widthCurve != null ? widthCurve.sample(t1) : 1.0F);
 
-                int c0 = trailColor(trail, p0.color(), colorGrad, t0);
-                int c1 = trailColor(trail, p1.color(), colorGrad, t1);
+                Color c0 = trailColor(trail, p0.color(), colorGrad, t0);
+                Color c1 = trailColor(trail, p1.color(), colorGrad, t1);
 
                 float x0 = (float) (p0.position().x - camPos.x);
                 float y0 = (float) (p0.position().y - camPos.y);
@@ -746,14 +747,14 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
                     side.normalize();
                 }
 
-                float r0 = ((c0 >>> 16) & 0xFF) / 255.0F;
-                float g0 = ((c0 >>> 8) & 0xFF) / 255.0F;
-                float b0 = (c0 & 0xFF) / 255.0F;
-                float a0 = ((c0 >>> 24) & 0xFF) / 255.0F;
-                float r1 = ((c1 >>> 16) & 0xFF) / 255.0F;
-                float g1 = ((c1 >>> 8) & 0xFF) / 255.0F;
-                float b1 = (c1 & 0xFF) / 255.0F;
-                float a1 = ((c1 >>> 24) & 0xFF) / 255.0F;
+                float r0 = c0.r();
+                float g0 = c0.g();
+                float b0 = c0.b();
+                float a0 = c0.a();
+                float r1 = c1.r();
+                float g1 = c1.g();
+                float b1 = c1.b();
+                float a1 = c1.a();
 
                 if (textured) {
                     graphics.vertex(x0 - side.x * w0, y0 - side.y * w0, z0 - side.z * w0, r0, g0, b0, a0, t0, 0.0F);
@@ -773,12 +774,17 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
         }
     }
 
-    private static int trailColor(@NotNull ParticleBase.Trail trail, int particleColor, @Nullable Gradient gradient, float t) {
-        int base = trail.inheritParticleColor() ? particleColor : 0xFFFFFFFF;
+    private static @NotNull Color trailColor(
+            @NotNull ParticleBase.Trail trail,
+            @NotNull Color particleColor,
+            @Nullable Gradient gradient,
+            float t
+    ) {
+        Color base = trail.inheritParticleColor() ? particleColor : Color.WHITE;
         if (gradient == null) {
             return base;
         }
-        return Gradient.multiply(base, gradient.sample(t));
+        return base.multiply(gradient.sample(t));
     }
 
     private static @Nullable Vector3d intersectEmitterShape(

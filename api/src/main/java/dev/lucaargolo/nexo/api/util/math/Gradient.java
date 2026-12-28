@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.api.util.math;
 
+import dev.lucaargolo.nexo.api.util.Color;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -41,15 +42,15 @@ public final class Gradient {
         return Objects.hash(stops);
     }
 
-    public int sample(float t) {
+    public @NotNull Color sample(float t) {
         float clamped = Math.clamp(t, 0.0F, 1.0F);
         int size = stops.size();
         if (size == 1 || clamped <= stops.get(0).time()) {
-            return stops.get(0).argb();
+            return stops.get(0).color();
         }
         Stop last = stops.get(size - 1);
         if (clamped >= last.time()) {
-            return last.argb();
+            return last.color();
         }
         for (int i = 0; i < size - 1; i++) {
             Stop a = stops.get(i);
@@ -57,58 +58,58 @@ public final class Gradient {
             if (clamped >= a.time() && clamped <= b.time()) {
                 float span = b.time() - a.time();
                 if (span <= 0.0F) {
-                    return b.argb();
+                    return b.color();
                 }
                 float f = (clamped - a.time()) / span;
-                return lerp(a.argb(), b.argb(), f);
+                return a.color().lerp(b.color(), f);
             }
         }
-        return last.argb();
+        return last.color();
     }
 
-    public static int lerp(int a, int b, float t) {
-        float f = Math.clamp(t, 0.0F, 1.0F);
-        int aa = (a >>> 24) & 0xFF;
-        int ar = (a >>> 16) & 0xFF;
-        int ag = (a >>> 8) & 0xFF;
-        int ab = a & 0xFF;
-        int ba = (b >>> 24) & 0xFF;
-        int br = (b >>> 16) & 0xFF;
-        int bg = (b >>> 8) & 0xFF;
-        int bb = b & 0xFF;
-        int ca = Math.round(aa + (ba - aa) * f);
-        int cr = Math.round(ar + (br - ar) * f);
-        int cg = Math.round(ag + (bg - ag) * f);
-        int cb = Math.round(ab + (bb - ab) * f);
-        return (ca << 24) | (cr << 16) | (cg << 8) | cb;
+    public @NotNull Color sampleOklab(float t) {
+        float clamped = Math.clamp(t, 0.0F, 1.0F);
+        int size = stops.size();
+        if (size == 1 || clamped <= stops.get(0).time()) {
+            return stops.get(0).color();
+        }
+        Stop last = stops.get(size - 1);
+        if (clamped >= last.time()) {
+            return last.color();
+        }
+        for (int i = 0; i < size - 1; i++) {
+            Stop a = stops.get(i);
+            Stop b = stops.get(i + 1);
+            if (clamped >= a.time() && clamped <= b.time()) {
+                float span = b.time() - a.time();
+                if (span <= 0.0F) {
+                    return b.color();
+                }
+                float f = (clamped - a.time()) / span;
+                return a.color().lerpOklab(b.color(), f);
+            }
+        }
+        return last.color();
     }
 
-    public static int multiply(int a, int b) {
-        int aa = ((a >>> 24) & 0xFF) * ((b >>> 24) & 0xFF) / 255;
-        int ar = ((a >>> 16) & 0xFF) * ((b >>> 16) & 0xFF) / 255;
-        int ag = ((a >>> 8) & 0xFF) * ((b >>> 8) & 0xFF) / 255;
-        int ab = (a & 0xFF) * (b & 0xFF) / 255;
-        return (aa << 24) | (ar << 16) | (ag << 8) | ab;
+    public static @NotNull Gradient constant(@NotNull Color color) {
+        return new Gradient(List.of(new Stop(0.0F, color)));
     }
 
-    public static @NotNull Gradient constant(int argb) {
-        return new Gradient(List.of(new Stop(0.0F, argb)));
+    public static @NotNull Gradient between(@NotNull Color start, @NotNull Color end) {
+        return new Gradient(List.of(new Stop(0.0F, start), new Stop(1.0F, end)));
     }
 
-    public static @NotNull Gradient between(int startArgb, int endArgb) {
-        return new Gradient(List.of(new Stop(0.0F, startArgb), new Stop(1.0F, endArgb)));
+    public static @NotNull Gradient fadeOut(@NotNull Color color) {
+        return new Gradient(List.of(new Stop(0.0F, color), new Stop(1.0F, color.withAlpha(0.0F))));
     }
 
-    public static @NotNull Gradient fadeOut(int argb) {
-        return new Gradient(List.of(new Stop(0.0F, argb), new Stop(1.0F, argb & 0x00FFFFFF)));
-    }
-
-    public static @NotNull Gradient fadeInOut(int argb) {
-        int transparent = argb & 0x00FFFFFF;
+    public static @NotNull Gradient fadeInOut(@NotNull Color color) {
+        Color transparent = color.withAlpha(0.0F);
         return new Gradient(List.of(
                 new Stop(0.0F, transparent),
-                new Stop(0.2F, argb),
-                new Stop(0.8F, argb),
+                new Stop(0.2F, color),
+                new Stop(0.8F, color),
                 new Stop(1.0F, transparent)
         ));
     }
@@ -117,12 +118,13 @@ public final class Gradient {
         return new Builder();
     }
 
-    public record Stop(float time, int argb) {
+    public record Stop(float time, @NotNull Color color) {
 
         public Stop {
             if (Float.isNaN(time) || time < 0.0F || time > 1.0F) {
                 throw new IllegalArgumentException("Gradient stop time must be in [0, 1], got: " + time);
             }
+            Objects.requireNonNull(color, "color");
         }
 
     }
@@ -131,8 +133,8 @@ public final class Gradient {
 
         private final List<@NotNull Stop> stops = new ArrayList<>();
 
-        public @NotNull Builder stop(float time, int argb) {
-            this.stops.add(new Stop(time, argb));
+        public @NotNull Builder stop(float time, @NotNull Color color) {
+            this.stops.add(new Stop(time, color));
             return this;
         }
 

@@ -5,6 +5,7 @@ import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.math.Gradient;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
@@ -69,18 +70,18 @@ public final class MinecraftParticle extends ParticleBase {
         if (type instanceof SimpleParticleType simple) {
             return simple;
         }
-        int argb = unit != null ? unit.color() : particle.startColor().sample(0.0F);
+        Color color = unit != null ? unit.color() : particle.startColor().sample(0.0F);
         float scale = unit != null ? Math.clamp(unit.size(), 0.01F, 4.0F) : 1.0F;
         if (type == ParticleTypes.DUST) {
-            return new DustParticleOptions(argbToVec3f(argb), scale);
+            return new DustParticleOptions(colorToVec3f(color), scale);
         }
         if (type == ParticleTypes.DUST_COLOR_TRANSITION) {
             Gradient grad = particle.colorOverLifetime();
-            int endArgb = grad != null ? grad.sample(1.0F) : argb;
-            return new DustColorTransitionOptions(argbToVec3f(argb), argbToVec3f(endArgb), scale);
+            Color endColor = grad != null ? grad.sample(1.0F) : color;
+            return new DustColorTransitionOptions(colorToVec3f(color), colorToVec3f(endColor), scale);
         }
         if (type == ParticleTypes.ENTITY_EFFECT) {
-            return ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, argb);
+            return ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, color.argb());
         }
         if (type == ParticleTypes.SCULK_CHARGE) {
             float roll = unit != null ? unit.rotation().z : 0.0F;
@@ -108,11 +109,8 @@ public final class MinecraftParticle extends ParticleBase {
         return null;
     }
 
-    private static @NotNull Vector3f argbToVec3f(int argb) {
-        float r = ((argb >>> 16) & 0xFF) / 255.0F;
-        float g = ((argb >>> 8) & 0xFF) / 255.0F;
-        float b = (argb & 0xFF) / 255.0F;
-        return new Vector3f(r, g, b);
+    private static @NotNull Vector3f colorToVec3f(@NotNull Color color) {
+        return new Vector3f(color.r(), color.g(), color.b());
     }
 
     private static @NotNull ItemStack resolveItemStack(@Nullable ParticleUnit unit) {

@@ -10,6 +10,7 @@ import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.math.FloatCurve;
 import dev.lucaargolo.nexo.api.util.math.Gradient;
@@ -50,8 +51,8 @@ public final class MinecraftParticleUnit extends ParticleUnit {
     private final @NotNull Deque<@NotNull TrailPoint> trailPoints = new ArrayDeque<>();
     private final @NotNull Map<@NotNull DataBase<?>, @Nullable Object> dataValues = new LinkedHashMap<>();
     private final @NotNull Map<@NotNull DataBase<?>, Map<@NotNull Location, @NotNull DataModifier<?>>> dataModifiers = new LinkedHashMap<>();
-    private int baseColor;
-    private int color;
+    private @NotNull Color baseColor;
+    private @NotNull Color color;
     private int age;
     private int lifetime;
     private float partialTick;
@@ -179,14 +180,15 @@ public final class MinecraftParticleUnit extends ParticleUnit {
     }
 
     @Override
-    public int color() {
+    public @NotNull Color color() {
         return color;
     }
 
     @Override
-    public void color(int argb) {
-        this.baseColor = argb;
-        this.color = argb;
+    public void color(@NotNull Color color) {
+        Objects.requireNonNull(color, "color");
+        this.baseColor = color;
+        this.color = color;
     }
 
     @Override
@@ -508,7 +510,7 @@ public final class MinecraftParticleUnit extends ParticleUnit {
         // Color over lifetime
         Gradient colorCurve = feature.colorOverLifetime();
         if (colorCurve != null) {
-            this.color = Gradient.multiply(this.baseColor, colorCurve.sample(t));
+            this.color = this.baseColor.multiply(colorCurve.sample(t));
         }
 
         // Trail recording

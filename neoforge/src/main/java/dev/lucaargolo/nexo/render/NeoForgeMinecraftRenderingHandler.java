@@ -10,8 +10,11 @@ import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
+import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
+import dev.lucaargolo.nexo.api.util.Color;
+import dev.lucaargolo.nexo.api.util.Pair;
 import dev.lucaargolo.nexo.event.AtlasStitchedEvent;
 import dev.lucaargolo.nexo.event.InjectOnAtlasStitchEvent;
 import dev.lucaargolo.nexo.event.ModelLoadingQueryEvent;
@@ -47,6 +50,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.GameShuttingDownEvent;
 import net.neoforged.neoforge.fluids.FluidType;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,34 +62,7 @@ import java.util.function.Supplier;
 @SideExclusive(Side.CLIENT)
 public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler {
 
-    private static final IClientFluidTypeExtensions FLUID_EXTENSIONS = new IClientFluidTypeExtensions() {
-        private static final int WATER_TINT = 0xFF3F76E4;
-
-        @Override
-        public ResourceLocation getStillTexture() {
-            return ResourceLocation.withDefaultNamespace("block/water_still");
-        }
-
-        @Override
-        public ResourceLocation getFlowingTexture() {
-            return ResourceLocation.withDefaultNamespace("block/water_flow");
-        }
-
-        @Override
-        public ResourceLocation getOverlayTexture() {
-            return ResourceLocation.withDefaultNamespace("block/water_overlay");
-        }
-
-        @Override
-        public int getTintColor() {
-            return WATER_TINT;
-        }
-
-        @Override
-        public int getTintColor(FluidState state, BlockAndTintGetter getter, BlockPos pos) {
-            return getter != null && pos != null ? BiomeColors.getAverageWaterColor(getter, pos) : WATER_TINT;
-        }
-    };
+    private static final @NotNull Color DEFAULT_WATER_TINT = Color.ofRgb(0x3F76E4);
 
     private final Map<ResourceLocation, Supplier<UnbakedModel>> customModels = new ConcurrentHashMap<>();
     private final Map<ResourceLocation, Supplier<UnbakedModel>> blockModels = new ConcurrentHashMap<>();
@@ -94,7 +71,7 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
     private final List<BlockBase> blocksToRegister = new ArrayList<>();
     private final List<EntityBase> entitiesToRegister = new ArrayList<>();
     private final List<Consumer<RegisterMenuScreensEvent>> menuScreensToRegister = new ArrayList<>();
-    private final List<Supplier<FluidType>> fluidTypesToRegister = new ArrayList<>();
+    private final List<Pair<@Nullable FluidBase, @NotNull Supplier<FluidType>>> fluidTypesToRegister = new ArrayList<>();
 
     public NeoForgeMinecraftRenderingHandler(NeoForgeNexoMinecraft nexo) {
         super(nexo);
@@ -132,8 +109,8 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
                 IClientItemExtensions extensions = createItemExtensions(this.nexo, base);
                 event.registerItem(extensions, item);
             }
-            for (Supplier<FluidType> type : fluidTypesToRegister) {
-                event.registerFluidType(FLUID_EXTENSIONS, type.get());
+            for (Pair<@Nullable FluidBase, @NotNull Supplier<FluidType>> entry : fluidTypesToRegister) {
+                event.registerFluidType(createFluidExtensions(entry.left()), entry.right().get());
             }
         });
         nexo.modBus().addListener(EntityRenderersEvent.RegisterRenderers.class, event -> {
@@ -209,8 +186,9 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
         if (entry == null) {
             return;
         }
+        FluidBase fluid = this.nexo.getFeature(Feature.Type.FLUID, block.location());
         NeoForgeMinecraftRegistryHandler registryHandler = (NeoForgeMinecraftRegistryHandler) this.nexo.getRegistryHandler();
-        this.fluidTypesToRegister.add(() -> registryHandler.getFluidType(entry));
+        this.fluidTypesToRegister.add(new Pair<>(fluid, () -> registryHandler.getFluidType(entry)));
         this.blockModels.put(NexoMinecraft.rl(block.location()), () -> BlockModel.fromString("{\"textures\":{\"particle\":\"minecraft:block/water_still\"}}"));
         ItemBlockRenderTypes.setRenderLayer(entry.source(), RenderType.translucent());
         ItemBlockRenderTypes.setRenderLayer(entry.flowing(), RenderType.translucent());
@@ -263,6 +241,38 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
             @Override
             public @NotNull BlockEntityWithoutLevelRenderer getCustomRenderer() {
                 return customRenderer;
+            }
+        };
+    }
+
+    private @NotNull IClientFluidTypeExtensions createFluidExtensions(@Nullable FluidBase fluid) {
+        return new IClientFluidTypeExtensions() {
+            @Override
+            public @NotNull ResourceLocation getStillTexture() {
+                return ResourceLocation.withDefaultNamespace("block/water_still");
+            }
+
+            @Override
+            public @NotNull ResourceLocation getFlowingTexture() {
+                return ResourceLocation.withDefaultNamespace("block/water_flow");
+            }
+
+            @Override
+            public @NotNull ResourceLocation getOverlayTexture() {
+                return ResourceLocation.withDefaultNamespace("block/water_overlay");
+            }
+
+            @Override
+            public int getTintColor() {
+                return (fluid != null ? fluid.color(NeoForgeMinecraftRenderingHandler.this.nexo.unit(fluid)) : DEFAULT_WATER_TINT).argb();
+            }
+
+            @Override
+            public int getTintColor(@NotNull FluidState state, @NotNull BlockAndTintGetter getter, @NotNull BlockPos pos) {
+                if (fluid != null) {
+                    return fluid.color(NeoForgeMinecraftRenderingHandler.this.nexo.unit(fluid)).argb();
+                }
+                return BiomeColors.getAverageWaterColor(getter, pos);
             }
         };
     }

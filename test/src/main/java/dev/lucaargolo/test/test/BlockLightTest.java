@@ -12,6 +12,7 @@ import dev.lucaargolo.nexo.api.feature.test.SimpleTest;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Light;
 import dev.lucaargolo.nexo.api.util.math.FloatCurve;
@@ -60,11 +61,11 @@ public final class BlockLightTest {
 
         FluidBase luminousFluid = nexo.registerFeature(new SimpleFluid(
                 Objects.requireNonNull(nexo.minecraft().fluids().lava()).sprite(),
-                0xFFFF4400
+                Color.ofArgb(0xFFFF4400)
         ) {
             @Override
             public @NotNull Light light(@NotNull FluidUnit unit) {
-                return Light.simple(0xFF4400, 1.0F);
+                return Light.simple(Color.ofRgb(0xFF4400), 1.0F);
             }
         }, NexoTestMod.id("luminous_fluid"));
 
@@ -92,19 +93,19 @@ public final class BlockLightTest {
                         TestAssertions.assertEquals(Light.simple(1.0F), Light.minecraft(15), "Light.minecraft(15) should equal Light.simple(1.0F)");
                         TestAssertions.assertEquals(Light.minecraft(15), Light.minecraft(99), "Light.minecraft(>15) should clamp to 15");
 
-                        Light a = Light.point(0xFF8800, 0.8F, 12.0F, FloatCurve.ease(1.0F, 0.0F));
-                        Light b = Light.point(0xFFFF8800, 0.8F, 12.0F, FloatCurve.ease(1.0F, 0.0F));
-                        TestAssertions.assertEquals(a, b, "Light should mask alpha channel deterministically");
+                        Light a = Light.point(Color.ofRgb(0xFF8800), 0.8F, 12.0F, FloatCurve.ease(1.0F, 0.0F));
+                        Light b = Light.point(Color.ofArgb(0x80FF8800), 0.8F, 12.0F, FloatCurve.ease(1.0F, 0.0F));
+                        TestAssertions.assertEquals(a, b, "Light should normalize alpha channel deterministically");
                         TestAssertions.assertEquals(a.hashCode(), b.hashCode(), "Equal lights must have equal hashCodes");
 
-                        Light spot = Light.spot(0x00FFAA, 1.0F, 16.0F, new Vector3f(0.0F, -2.0F, 0.0F), 0.2F, 0.5F);
+                        Light spot = Light.spot(Color.ofRgb(0x00FFAA), 1.0F, 16.0F, new Vector3f(0.0F, -2.0F, 0.0F), 0.2F, 0.5F);
                         TestAssertions.assertNotNull(spot.cone(), "Spot light should have a cone");
                         TestAssertions.assertEquals(-1.0F, Objects.requireNonNull(spot.cone()).dirY(), "Spot cone direction should be normalized");
 
-                        Light area = Light.area(0xFFFFFF, 1.0F, 10.0F, 2.0F, 1.0F, 0.5F);
+                        Light area = Light.area(Color.WHITE, 1.0F, 10.0F, 2.0F, 1.0F, 0.5F);
                         TestAssertions.assertNotNull(area.area(), "Area light should have an area");
 
-                        Light directional = Light.directional(0xFFF4D6, 1.0F, new Vector3f(0.0F, -1.0F, 0.0F));
+                        Light directional = Light.directional(Color.ofRgb(0xFFF4D6), 1.0F, new Vector3f(0.0F, -1.0F, 0.0F));
                         TestAssertions.assertEquals(FloatCurve.constant(1.0F), directional.falloff(), "Directional light should have constant falloff");
                         TestAssertions.assertTrue(Float.isInfinite(directional.radius()), "Directional light should have infinite radius");
 
@@ -147,7 +148,7 @@ public final class BlockLightTest {
                         TestAssertions.assertEquals(Light.NONE, overworld.light(blockLight, dynamicPos), "Dynamic lamp reset to 0 should clear block light");
 
                         // 5. Custom luminous fluid placed in world
-                        TestAssertions.assertEquals(Light.simple(0xFF4400, 1.0F), luminousFluid.light(nexo.unit(luminousFluid)), "Luminous fluid should report its Light");
+                        TestAssertions.assertEquals(Light.simple(Color.ofRgb(0xFF4400), 1.0F), luminousFluid.light(nexo.unit(luminousFluid)), "Luminous fluid should report its Light");
                         overworld.setFluid(fluidPos, nexo.unit(luminousFluid));
                         test.waitTicks(5);
 
@@ -165,21 +166,21 @@ public final class BlockLightTest {
         BlockBase farLamp = nexo.registerFeature(new SimpleBlock(null) {
             @Override
             public @NotNull Light light(@NotNull BlockUnit block) {
-                return Light.point(0xFFFFFF, 0.5F, 24.0F, FloatCurve.constant(1.0F));
+                return Light.point(Color.WHITE, 0.5F, 24.0F, FloatCurve.constant(1.0F));
             }
         }, NexoTestMod.id("far_lamp"));
 
         BlockBase spotLamp = nexo.registerFeature(new SimpleBlock(null) {
             @Override
             public @NotNull Light light(@NotNull BlockUnit block) {
-                return Light.spot(0xFFFFFF, 1.0F, 16.0F, new Vector3f(1.0F, 0.0F, 0.0F), 0.25F, 0.45F);
+                return Light.spot(Color.WHITE, 1.0F, 16.0F, new Vector3f(1.0F, 0.0F, 0.0F), 0.25F, 0.45F);
             }
         }, NexoTestMod.id("spot_lamp"));
 
         BlockBase xrayLamp = nexo.registerFeature(new SimpleBlock(null) {
             @Override
             public @NotNull Light light(@NotNull BlockUnit block) {
-                return Light.point(0xFFFFFF, 1.0F, 12.0F, FloatCurve.constant(1.0F)).withShadows(false);
+                return Light.point(Color.WHITE, 1.0F, 12.0F, FloatCurve.constant(1.0F)).withShadows(false);
             }
         }, NexoTestMod.id("xray_lamp"));
 
