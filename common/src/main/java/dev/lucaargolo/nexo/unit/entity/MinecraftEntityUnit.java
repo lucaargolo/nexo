@@ -23,7 +23,6 @@ import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.feature.data.MinecraftAttributeData;
-import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
 import dev.lucaargolo.nexo.mixin.unit.AbstractHorseAccessor;
 import dev.lucaargolo.nexo.mixin.unit.AttributeInstanceAccessor;
 import dev.lucaargolo.nexo.render.font.MinecraftText;
@@ -293,7 +292,9 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
     }
 
     protected void playFluidInteractSound(@NotNull Player player, @NotNull FluidUnit fluid, boolean emptying) {
-        SoundUnit sound = fluid.feature().sound(emptying ? MinecraftSound.FLUID_EMPTY : MinecraftSound.FLUID_FILL, fluid);
+        var fluidSounds = this.nexo.minecraft().fluidSounds();
+        Key<Key.FluidSound> soundKey = emptying ? fluidSounds.empty() : fluidSounds.fill();
+        SoundUnit sound = soundKey != null ? fluid.feature().sound(soundKey, fluid) : null;
         if (sound != null) {
             this.playSound(sound.feature(), sound.channel(), sound.volume(), sound.pitch(), sound.looping());
         }

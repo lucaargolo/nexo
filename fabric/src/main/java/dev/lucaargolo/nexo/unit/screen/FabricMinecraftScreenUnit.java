@@ -55,6 +55,9 @@ public class FabricMinecraftScreenUnit<D> extends MinecraftScreenUnit<D> {
         if (!(entity instanceof MinecraftEntityUnit<?> minecraftEntity) || !(minecraftEntity.get() instanceof ServerPlayer player)) {
             throw new IllegalArgumentException("Minecraft dynamic screens can only be opened by minecraft server players");
         }
+        if (!player.server.isSameThread()) {
+            return player.server.submit(() -> this.open(entity, data, owner)).join();
+        }
         this.setContext(data, owner);
         Class<MinecraftScreen.ExtendedMenuType<D>> type = Nexo.type(MinecraftScreen.ExtendedMenuType.class);
         MinecraftScreen.ExtendedMenuType<D> menuType = type.cast(MinecraftScreen.menuHolder(feature).value());

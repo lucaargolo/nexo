@@ -13,7 +13,6 @@ import dev.lucaargolo.nexo.api.render.model.Model;
 import dev.lucaargolo.nexo.api.render.util.BlendMode;
 import dev.lucaargolo.nexo.api.render.util.CullMode;
 import dev.lucaargolo.nexo.api.render.util.DepthMode;
-import dev.lucaargolo.nexo.render.MinecraftRenderLayer;
 import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
 import dev.lucaargolo.nexo.api.render.util.VertexLayout;
 import dev.lucaargolo.nexo.api.resource.Resource;
@@ -22,6 +21,7 @@ import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Raycast;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
@@ -546,7 +546,8 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
         }
 
         Material<?> material = feature.material();
-        boolean translucent = material == null || material.blendMode() != BlendMode.DISABLED || MinecraftRenderLayer.TRANSLUCENT.equals(material.layer());
+        Key<Key.RenderLayer> translucentLayer = unit.nexo().minecraft().renderLayers().translucent();
+        boolean translucent = material == null || material.blendMode() != BlendMode.DISABLED || (translucentLayer != null && translucentLayer.equals(material.layer()));
         boolean textured = material != null && material.location() != null;
 
         int argb = unit.color();
@@ -567,7 +568,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
             if (material != null) {
                 graphics.bindMaterial(material);
             } else {
-                graphics.bindMaterial(new Material<>(null, new float[]{1.0F, 1.0F, 1.0F, 1.0F}, CullMode.DISABLED, BlendMode.ALPHA, MinecraftRenderLayer.TRANSLUCENT));
+                graphics.bindMaterial(new Material<>(null, new float[]{1.0F, 1.0F, 1.0F, 1.0F}, CullMode.DISABLED, BlendMode.ALPHA, unit.nexo().minecraft().renderLayers().translucent()));
             }
             graphics.begin(PrimitiveType.QUADS, textured ? VertexLayout.POSITION_COLOR_TEX : VertexLayout.POSITION_COLOR);
             if (textured) {
@@ -701,7 +702,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
             if (material != null) {
                 graphics.bindMaterial(material);
             } else {
-                graphics.bindMaterial(new Material<>(null, new float[]{1.0F, 1.0F, 1.0F, 1.0F}, CullMode.DISABLED, BlendMode.ALPHA, MinecraftRenderLayer.TRANSLUCENT));
+                graphics.bindMaterial(new Material<>(null, new float[]{1.0F, 1.0F, 1.0F, 1.0F}, CullMode.DISABLED, BlendMode.ALPHA, unit.nexo().minecraft().renderLayers().translucent()));
             }
             graphics.begin(PrimitiveType.QUADS, textured ? VertexLayout.POSITION_COLOR_TEX : VertexLayout.POSITION_COLOR);
             int count = points.size();

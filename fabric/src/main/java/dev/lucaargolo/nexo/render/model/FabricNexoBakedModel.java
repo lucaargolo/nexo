@@ -1,10 +1,10 @@
 package dev.lucaargolo.nexo.render.model;
 
+import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.render.BakedMinecraftGraphics3D;
-import dev.lucaargolo.nexo.render.MinecraftRenderLayer;
 import net.fabricmc.fabric.api.renderer.v1.Renderer;
 import net.fabricmc.fabric.api.renderer.v1.RendererAccess;
 import net.fabricmc.fabric.api.renderer.v1.material.BlendMode;
@@ -104,18 +104,19 @@ public final class FabricNexoBakedModel<M, U> extends NexoBakedModel<M, U> imple
     private @NotNull RenderMaterial materialFor(@NotNull Key<Key.RenderLayer> layer) {
         return materials.computeIfAbsent(layer, key -> {
             MaterialFinder finder = renderer.materialFinder();
-            return finder.clear().blendMode(toBlendMode(key)).find();
+            return finder.clear().blendMode(toBlendMode(model.nexo, key)).find();
         });
     }
 
-    private static @NotNull BlendMode toBlendMode(@NotNull Key<Key.RenderLayer> layer) {
-        if (MinecraftRenderLayer.CUTOUT.equals(layer)) {
+    private static @NotNull BlendMode toBlendMode(@NotNull NexoMinecraft nexo, @NotNull Key<Key.RenderLayer> layer) {
+        var layers = nexo.minecraft().renderLayers();
+        if (layer.equals(layers.cutout())) {
             return BlendMode.CUTOUT;
         }
-        if (MinecraftRenderLayer.CUTOUT_MIPPED.equals(layer)) {
+        if (layer.equals(layers.cutoutMipped())) {
             return BlendMode.CUTOUT_MIPPED;
         }
-        if (MinecraftRenderLayer.TRANSLUCENT.equals(layer)) {
+        if (layer.equals(layers.translucent())) {
             return BlendMode.TRANSLUCENT;
         }
         return BlendMode.SOLID;

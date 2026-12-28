@@ -1,7 +1,6 @@
 package dev.lucaargolo.test.test;
 
 import dev.lucaargolo.nexo.api.Nexo;
-import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
@@ -20,7 +19,6 @@ import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
-import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.test.NexoTestMod;
 import dev.lucaargolo.test.util.TestAssertions;
 import org.jetbrains.annotations.NotNull;
@@ -201,12 +199,13 @@ public final class ScreenTest {
 
                     WorldUnit world = test.world();
                     TestAssertions.assertNotNull(world, "Expected server world");
-                    BlockBase stone = nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "stone"));
-                    BlockBase air = nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "air"));
+                    BlockBase stone = nexo.minecraft().blocks().stone();
+                    BlockBase air = nexo.minecraft().blocks().air();
                     TestAssertions.assertNotNull(stone, "Expected vanilla stone block");
                     TestAssertions.assertNotNull(air, "Expected vanilla air block");
                     Vector3i blockPos = new Vector3i(0, -63, 2);
                     world.setBlock(blockPos, nexo.unit(stone));
+                    test.waitTicks(2);
                     BlockUnit blockOwner = world.getBlock(blockPos);
 
                     boolean openedForInvalidation = nexo.unit(dynamicScreen).open(player, "block-invalidation", blockOwner);

@@ -14,6 +14,7 @@ import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
 import dev.lucaargolo.nexo.unit.sound.MinecraftSoundUnit;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
@@ -397,7 +398,7 @@ public class MinecraftAudioHandler {
                 sound,
                 sound.role(),
                 payload.playbackId(),
-                payload.channel() != null ? Key.create(payload.channel()) : null,
+                MinecraftSound.channel(nexo, payload.channel()),
                 payload.volume(),
                 payload.pitch(),
                 payload.looping(),
@@ -424,7 +425,7 @@ public class MinecraftAudioHandler {
         if (payload.playbackId() != null) {
             stopClient(payload.playbackId());
         } else {
-            stopClient(payload.sound(), payload.channel() != null ? Key.create(payload.channel()) : null);
+            stopClient(payload.sound(), MinecraftSound.channel(nexo, payload.channel()));
         }
     }
 

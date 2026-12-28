@@ -93,18 +93,15 @@ public final class RecipeTest {
     public static final Location TEST_CATALYST = NexoTestMod.id("recipe_test_catalyst");
 
     public static final Feature.Tag MIXING_TAG = new Feature.Tag(NexoTestMod.id("mixing"));
-    public static final Feature.Tag BLASTING_TAG = new Feature.Tag(Location.of("minecraft", "blasting"));
-    public static final Feature.Tag SMOKING_TAG = new Feature.Tag(Location.of("minecraft", "smoking"));
-    public static final Feature.Tag CAMPFIRE_TAG = new Feature.Tag(Location.of("minecraft", "campfire_cooking"));
-    public static final Feature.Tag SMELTING_TAG = new Feature.Tag(Location.of("minecraft", "smelting"));
-    public static final Feature.Tag CRAFTING_TAG = new Feature.Tag(Location.of("minecraft", "crafting"));
-    public static final Feature.Tag STONECUTTING_TAG = new Feature.Tag(Location.of("minecraft", "stonecutting"));
-    public static final Feature.Tag SMITHING_TAG = new Feature.Tag(Location.of("minecraft", "smithing"));
 
     private RecipeTest() {
     }
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
+        Feature.Tag smeltingTag = Objects.requireNonNull(nexo.minecraft().recipeTags().smelting());
+        Feature.Tag blastingTag = Objects.requireNonNull(nexo.minecraft().recipeTags().blasting());
+        Feature.Tag stonecuttingTag = Objects.requireNonNull(nexo.minecraft().recipeTags().stonecutting());
+        Feature.Tag smithingTag = Objects.requireNonNull(nexo.minecraft().recipeTags().smithing());
         // Custom portable textures for slots & station GUIs (zero vanilla GUI dependency)
         Location slotTexture = NexoTestMod.id("recipe_slot");
         Location craftingGuiTexture = NexoTestMod.id("crafting_station_gui");
@@ -137,13 +134,13 @@ public final class RecipeTest {
         ModelResource blockModelA = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom.json"));
         ModelResource blockModelB = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom_rotated.json"));
         ModelResource craftingStationModel = nexo.getPlatform().is("minecraft")
-                ? ModelTestHelper.model(nexo, Location.of("minecraft", "block/crafting_table"))
+                ? TestAssertions.assertNotNull(nexo.minecraft().models().blockCraftingTable(), "Missing block/crafting_table model")
                 : blockModelA;
         ModelResource furnaceOffModel = nexo.getPlatform().is("minecraft")
-                ? ModelTestHelper.model(nexo, Location.of("minecraft", "block/furnace"))
+                ? TestAssertions.assertNotNull(nexo.minecraft().models().blockFurnace(), "Missing block/furnace model")
                 : blockModelB;
         ModelResource furnaceOnModel = nexo.getPlatform().is("minecraft")
-                ? ModelTestHelper.model(nexo, Location.of("minecraft", "block/furnace_on"))
+                ? TestAssertions.assertNotNull(nexo.minecraft().models().blockFurnaceOn(), "Missing block/furnace_on model")
                 : blockModelA;
 
         ItemBase testIngot = nexo.registerFeature(new SimpleItem(itemModelA, category), TEST_INGOT);
@@ -260,7 +257,7 @@ public final class RecipeTest {
         // 3. Programmatic Nexo Smelting, Blasting, Cutting, Smithing recipes
         Location customSmeltingId = NexoTestMod.id("custom_smelting");
         RecipeBase customSmelting = nexo.registerFeature(SimpleRecipe.builder(() -> new SmeltingRole(100))
-                .tag(SMELTING_TAG)
+                .tag(smeltingTag)
                 .matches((recipe, world) -> {
                     Vault<ItemUnit> input = findFirstItemVault(recipe);
                     if (!(input instanceof Vault.Slotted<ItemUnit> slotted)) {
@@ -291,7 +288,7 @@ public final class RecipeTest {
 
         Location customBlastingId = NexoTestMod.id("custom_blasting");
         nexo.registerFeature(SimpleRecipe.builder(() -> new SmeltingRole(50))
-                .tag(BLASTING_TAG)
+                .tag(blastingTag)
                 .matches((recipe, world) -> {
                     Vault<ItemUnit> input = findFirstItemVault(recipe);
                     return input instanceof Vault.Slotted<ItemUnit> slotted && !slotted.isEmpty(0) && Ingredient.of(testNugget).test(slotted.get(0));
@@ -319,7 +316,7 @@ public final class RecipeTest {
 
         Location customCuttingId = NexoTestMod.id("custom_cutting");
         nexo.registerFeature(SimpleRecipe.builder(CuttingRole::new)
-                .tag(STONECUTTING_TAG)
+                .tag(stonecuttingTag)
                 .matches((recipe, world) -> {
                     Vault<ItemUnit> input = findFirstItemVault(recipe);
                     return input instanceof Vault.Slotted<ItemUnit> slotted && !slotted.isEmpty(0) && Ingredient.of(testIngot).test(slotted.get(0));
@@ -347,7 +344,7 @@ public final class RecipeTest {
 
         Location customSmithingId = NexoTestMod.id("custom_smithing");
         nexo.registerFeature(SimpleRecipe.builder(SmithingRole::new)
-                .tag(SMITHING_TAG)
+                .tag(smithingTag)
                 .matches((recipe, world) -> {
                     Vault<ItemUnit> input = findFirstItemVault(recipe);
                     return input instanceof Vault.Slotted<ItemUnit> slotted
@@ -719,7 +716,7 @@ public final class RecipeTest {
                     mixInput.set(1, api.unit(testCatalyst, 1));
                     TestAssertions.assertTrue(world.findRecipe(MIXING_TAG, mixProvider).isEmpty(), "Mixing must not match without fluid");
 
-                    FluidBase water = TestAssertions.assertNotNull(api.getFeature(Feature.Type.FLUID, Location.of("minecraft", "water")), "Missing water fluid");
+                    FluidBase water = TestAssertions.assertNotNull(api.minecraft().fluids().water(), "Missing water fluid");
                     FluidUnit waterUnit = api.unit(water).increment(1999, 1); // ensure >= 2000 mB regardless of initial amount
                     mixTank.set(0, waterUnit);
                     int beforeFluid = mixTank.get(0).amount();
@@ -755,22 +752,22 @@ public final class RecipeTest {
                         WorldUnit world = TestAssertions.assertNotNull(ctx.world(), "Server world must not be null");
                         Nexo api = ctx.nexo();
 
-                        ItemBase oakLog = requireItem(api, "oak_log");
-                        ItemBase oakPlanks = requireItem(api, "oak_planks");
-                        ItemBase chest = requireItem(api, "chest");
-                        ItemBase milkBucket = requireItem(api, "milk_bucket");
-                        ItemBase sugar = requireItem(api, "sugar");
-                        ItemBase wheat = requireItem(api, "wheat");
-                        ItemBase egg = requireItem(api, "egg");
-                        ItemBase bucket = requireItem(api, "bucket");
-                        ItemBase cake = requireItem(api, "cake");
-                        ItemBase rawIron = requireItem(api, "raw_iron");
-                        ItemBase ironIngot = requireItem(api, "iron_ingot");
-                        ItemBase stone = requireItem(api, "stone");
-                        ItemBase netheriteUpgrade = requireItem(api, "netherite_upgrade_smithing_template");
-                        ItemBase diamondChestplate = requireItem(api, "diamond_chestplate");
-                        ItemBase netheriteIngot = requireItem(api, "netherite_ingot");
-                        ItemBase netheriteChestplate = requireItem(api, "netherite_chestplate");
+                        ItemBase oakLog = TestAssertions.assertNotNull(api.minecraft().items().oakLog(), "Missing minecraft:oak_log");
+                        ItemBase oakPlanks = TestAssertions.assertNotNull(api.minecraft().items().oakPlanks(), "Missing minecraft:oak_planks");
+                        ItemBase chest = TestAssertions.assertNotNull(api.minecraft().items().chest(), "Missing minecraft:chest");
+                        ItemBase milkBucket = TestAssertions.assertNotNull(api.minecraft().items().milkBucket(), "Missing minecraft:milk_bucket");
+                        ItemBase sugar = TestAssertions.assertNotNull(api.minecraft().items().sugar(), "Missing minecraft:sugar");
+                        ItemBase wheat = TestAssertions.assertNotNull(api.minecraft().items().wheat(), "Missing minecraft:wheat");
+                        ItemBase egg = TestAssertions.assertNotNull(api.minecraft().items().egg(), "Missing minecraft:egg");
+                        ItemBase bucket = TestAssertions.assertNotNull(api.minecraft().items().bucket(), "Missing minecraft:bucket");
+                        ItemBase cake = TestAssertions.assertNotNull(api.minecraft().items().cake(), "Missing minecraft:cake");
+                        ItemBase rawIron = TestAssertions.assertNotNull(api.minecraft().items().rawIron(), "Missing minecraft:raw_iron");
+                        ItemBase ironIngot = TestAssertions.assertNotNull(api.minecraft().items().ironIngot(), "Missing minecraft:iron_ingot");
+                        ItemBase stone = TestAssertions.assertNotNull(api.minecraft().items().stone(), "Missing minecraft:stone");
+                        ItemBase netheriteUpgrade = TestAssertions.assertNotNull(api.minecraft().items().netheriteUpgradeSmithingTemplate(), "Missing minecraft:netherite_upgrade_smithing_template");
+                        ItemBase diamondChestplate = TestAssertions.assertNotNull(api.minecraft().items().diamondChestplate(), "Missing minecraft:diamond_chestplate");
+                        ItemBase netheriteIngot = TestAssertions.assertNotNull(api.minecraft().items().netheriteIngot(), "Missing minecraft:netherite_ingot");
+                        ItemBase netheriteChestplate = TestAssertions.assertNotNull(api.minecraft().items().netheriteChestplate(), "Missing minecraft:netherite_chestplate");
 
                         // 2a. Vanilla Shapeless: oak_log -> 4 oak_planks
                         TestVaults.MemoryItemGridVault logGrid = new TestVaults.MemoryItemGridVault(api, 3, 3);
@@ -832,8 +829,8 @@ public final class RecipeTest {
                         TestVaults.MapVaultProvider smeltVaults = new TestVaults.MapVaultProvider()
                                 .put(ItemUnit.class, "input", smeltIn)
                                 .put(ItemUnit.class, "output", smeltOut);
-                        RecipeUnit smeltingUnit = world.findRecipe(SMELTING_TAG, smeltVaults).orElseThrow();
-                        RecipeUnit blastingUnit = world.findRecipe(BLASTING_TAG, smeltVaults).orElseThrow();
+                        RecipeUnit smeltingUnit = world.findRecipe(smeltingTag, smeltVaults).orElseThrow();
+                        RecipeUnit blastingUnit = world.findRecipe(blastingTag, smeltVaults).orElseThrow();
                         TestAssertions.assertTrue(smeltingUnit.has(SmeltingRole.class), "Vanilla smelting must have SmeltingRole");
                         TestAssertions.assertTrue(blastingUnit.has(SmeltingRole.class), "Vanilla blasting must have SmeltingRole");
                         TestAssertions.assertTrue(blastingUnit.get(SmeltingRole.class).duration() < smeltingUnit.get(SmeltingRole.class).duration(), "Blasting must be faster than smelting");
@@ -1077,12 +1074,12 @@ public final class RecipeTest {
                         Vault.Grid<ItemUnit> grid = (Vault.Grid<ItemUnit>) TestAssertions.assertNotNull(station.vault(ItemUnit.class, "grid"), "Station must have grid vault");
                         Vault.Slotted<ItemUnit> output = (Vault.Slotted<ItemUnit>) TestAssertions.assertNotNull(station.vault(ItemUnit.class, "output"), "Station must have output vault");
 
-                        ItemBase milkBucket = requireItem(api, "milk_bucket");
-                        ItemBase sugar = requireItem(api, "sugar");
-                        ItemBase egg = requireItem(api, "egg");
-                        ItemBase wheat = requireItem(api, "wheat");
-                        ItemBase bucket = requireItem(api, "bucket");
-                        ItemBase cake = requireItem(api, "cake");
+                        ItemBase milkBucket = TestAssertions.assertNotNull(api.minecraft().items().milkBucket(), "Missing minecraft:milk_bucket");
+                        ItemBase sugar = TestAssertions.assertNotNull(api.minecraft().items().sugar(), "Missing minecraft:sugar");
+                        ItemBase egg = TestAssertions.assertNotNull(api.minecraft().items().egg(), "Missing minecraft:egg");
+                        ItemBase wheat = TestAssertions.assertNotNull(api.minecraft().items().wheat(), "Missing minecraft:wheat");
+                        ItemBase bucket = TestAssertions.assertNotNull(api.minecraft().items().bucket(), "Missing minecraft:bucket");
+                        ItemBase cake = TestAssertions.assertNotNull(api.minecraft().items().cake(), "Missing minecraft:cake");
 
                         grid.set(0, 0, api.unit(milkBucket, 1));
                         grid.set(1, 0, api.unit(milkBucket, 1));
@@ -1160,8 +1157,8 @@ public final class RecipeTest {
                         Vault.Slotted<ItemUnit> input = (Vault.Slotted<ItemUnit>) TestAssertions.assertNotNull(furnace.vault(ItemUnit.class, "input"), "Fast furnace must have input vault");
                         Vault.Slotted<ItemUnit> output = (Vault.Slotted<ItemUnit>) TestAssertions.assertNotNull(furnace.vault(ItemUnit.class, "output"), "Fast furnace must have output vault");
 
-                        ItemBase rawIron = requireItem(api, "raw_iron");
-                        ItemBase ironIngot = requireItem(api, "iron_ingot");
+                        ItemBase rawIron = TestAssertions.assertNotNull(api.minecraft().items().rawIron(), "Missing minecraft:raw_iron");
+                        ItemBase ironIngot = TestAssertions.assertNotNull(api.minecraft().items().ironIngot(), "Missing minecraft:iron_ingot");
 
                         ctx.waitUntil(() -> !ctx.players().isEmpty());
                         ctx.waitTicks(5);
@@ -1255,10 +1252,6 @@ public final class RecipeTest {
         graphics.vertex(x + width, y, 0.0F, u1, v0);
         graphics.vertex(x, y, 0.0F, u0, v0);
         graphics.end();
-    }
-
-    private static @NotNull ItemBase requireItem(@NotNull Nexo nexo, @NotNull String path) {
-        return TestAssertions.assertNotNull(nexo.getFeature(Feature.Type.ITEM, Location.of("minecraft", path)), "Missing minecraft:" + path);
     }
 
     private static @Nullable Vault.Grid<ItemUnit> findGrid(@NotNull RecipeUnit recipe) {

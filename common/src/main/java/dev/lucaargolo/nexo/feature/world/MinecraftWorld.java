@@ -55,6 +55,14 @@ public class MinecraftWorld extends WorldBase {
         return new MinecraftWorld(nexo, location);
     }
 
+    public static @NotNull WorldBase reference(@NotNull NexoMinecraft nexo, @NotNull Location location) {
+        WorldBase existing = MinecraftFeature.WORLD.lookup(location);
+        if (existing != null) {
+            return existing;
+        }
+        return MinecraftFeature.WORLD.index(new MinecraftWorld(nexo, location));
+    }
+
     public static DimensionType craftType(NexoMinecraft nexo, WorldBase world) {
         int height = world.maxY() - world.minY();
         if (world.minY() % 16 != 0 || height % 16 != 0 || height < 16 || height > 4064 || world.minY() < -2032 || world.maxY() > 2032) {

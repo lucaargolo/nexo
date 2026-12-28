@@ -68,7 +68,7 @@ public final class RaycastTest {
 
         BiomeBase biomeA = nexo.registerFeature(SimpleBiome.builder().climate(10.0F, 0.5F).build(), NexoTestMod.id("raycast_biome_a"));
         BiomeBase biomeB = nexo.registerFeature(SimpleBiome.builder().climate(20.0F, 0.1F).build(), NexoTestMod.id("raycast_biome_b"));
-        BlockBase stoneForWorld = nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "stone"));
+        BlockBase stoneForWorld = nexo.minecraft().blocks().stone();
         Location biomeWorldId = NexoTestMod.id("raycast_biome_world");
         if (stoneForWorld != null) {
             BiomeProvider splitBiomes = BiomeProvider.of(Set.of(biomeA, biomeB), (x, y, z, seed) -> x < 0 ? biomeA : biomeB);
@@ -101,7 +101,7 @@ public final class RaycastTest {
                     TestAssertions.assertEquals(nexoParticle, pHit.particle().feature(), "ParticleHit should wrap the Nexo particle feature");
 
                     // 2. Vanilla ParticleHit on client (via ParticleMixin + ParticleEngineTypeMixin)
-                    ParticleBase flame = nexo.getFeature(Feature.Type.PARTICLE, Location.of("minecraft", "flame"));
+                    ParticleBase flame = nexo.minecraft().particles().flame();
                     TestAssertions.assertNotNull(flame, "Expected vanilla flame particle");
                     Vector3d vanillaPartPos = new Vector3d(14.5, -60.5, 10.5);
                     clientWorld.spawnParticle(flame, vanillaPartPos, new Vector3d(), 1, new Vector3d(), true);
@@ -150,11 +150,11 @@ public final class RaycastTest {
                     EntityUnit player = test.player(0);
                     TestAssertions.assertNotNull(world, "Expected server world");
 
-                    BlockBase stone = nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "stone"));
-                    BlockBase glass = nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "glass"));
-                    BlockBase air = nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "air"));
-                    BlockBase stoneBricks = nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "stone_bricks"));
-                    FluidBase water = nexo.getFeature(Feature.Type.FLUID, Location.of("minecraft", "water"));
+                    BlockBase stone = nexo.minecraft().blocks().stone();
+                    BlockBase glass = nexo.minecraft().blocks().glass();
+                    BlockBase air = nexo.minecraft().blocks().air();
+                    BlockBase stoneBricks = nexo.minecraft().blocks().stoneBricks();
+                    FluidBase water = nexo.minecraft().fluids().water();
                     TestAssertions.assertNotNull(stone, "Expected stone block");
                     TestAssertions.assertNotNull(glass, "Expected glass block");
                     TestAssertions.assertNotNull(air, "Expected air block");
@@ -304,9 +304,9 @@ public final class RaycastTest {
                     TestAssertions.assertEquals(rubyTree, ((Raycast.DecorationHit) treeDecHit).decoration().feature(), "DecorationHit should wrap ruby_tree");
 
                     // 10. Vanilla NoiseBasedChunkGenerator DecorationHit (minecraft:the_nether)
-                    WorldUnit nether = test.world(Location.of("minecraft", "the_nether"));
+                    WorldUnit nether = test.world(TestAssertions.assertNotNull(nexo.minecraft().worlds().theNether(), "Missing the_nether world feature").location());
                     TestAssertions.assertNotNull(nether, "Expected vanilla the_nether world");
-                    BlockBase quartzOre = nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "nether_quartz_ore"));
+                    BlockBase quartzOre = nexo.minecraft().blocks().netherQuartzOre();
                     TestAssertions.assertNotNull(quartzOre, "Expected nether_quartz_ore block");
                     Vector3i quartzPos = null;
                     for (int x = 0; x < 16 && quartzPos == null; x++) {

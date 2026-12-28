@@ -1,7 +1,6 @@
 package dev.lucaargolo.test.test;
 
 import dev.lucaargolo.nexo.api.Nexo;
-import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.block.SimpleBlock;
@@ -14,7 +13,6 @@ import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Key;
-import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Orientation;
 import dev.lucaargolo.test.NexoTestMod;
 import dev.lucaargolo.test.util.TestAssertions;
@@ -29,17 +27,14 @@ import java.util.concurrent.atomic.AtomicReference;
 
 public final class BlockSignalTest {
 
-    //TODO: Replace these with proper api provided keys when those are available
-    private static final @NotNull Key<Key.Signal> REDSTONE_WEAK = Key.create("minecraft", "redstone_weak");
-    private static final @NotNull Key<Key.Signal> REDSTONE_STRONG = Key.create("minecraft", "redstone_strong");
-    private static final @NotNull Key<Key.Signal> ANALOG = Key.create("minecraft", "analog");
-    private static final @NotNull Key<Key.Signal> UNKNOWN = Key.create(NexoTestMod.id("unknown_signal"));
-
     private BlockSignalTest() {
 
     }
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
+        Key<Key.Signal> REDSTONE_WEAK = Objects.requireNonNull(nexo.minecraft().signals().redstoneWeak());
+        Key<Key.Signal> REDSTONE_STRONG = Objects.requireNonNull(nexo.minecraft().signals().redstoneStrong());
+        Key<Key.Signal> ANALOG = Objects.requireNonNull(nexo.minecraft().signals().analog());
         DataBase<Integer> analogLevel = nexo.registerFeature(
                 new IntegerData(0),
                 NexoTestMod.id("analog_emitter_level")
@@ -86,13 +81,13 @@ public final class BlockSignalTest {
                 .onClient(test -> test.await("done"))
                 .onServer(test -> {
                     WorldUnit overworld = Objects.requireNonNull(test.world());
-                    BlockBase air = Objects.requireNonNull(nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "air")));
-                    BlockBase stone = Objects.requireNonNull(nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "stone")));
-                    BlockBase redstoneBlock = Objects.requireNonNull(nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "redstone_block")));
-                    BlockBase chest = Objects.requireNonNull(nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "chest")));
-                    BlockBase comparator = Objects.requireNonNull(nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "comparator")));
-                    BlockBase redstoneWire = Objects.requireNonNull(nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "redstone_wire")));
-                    ItemBase diamond = Objects.requireNonNull(nexo.getFeature(Feature.Type.ITEM, Location.of("minecraft", "diamond")));
+                    BlockBase air = Objects.requireNonNull(nexo.minecraft().blocks().air());
+                    BlockBase stone = Objects.requireNonNull(nexo.minecraft().blocks().stone());
+                    BlockBase redstoneBlock = Objects.requireNonNull(nexo.minecraft().blocks().redstoneBlock());
+                    BlockBase chest = Objects.requireNonNull(nexo.minecraft().blocks().chest());
+                    BlockBase comparator = Objects.requireNonNull(nexo.minecraft().blocks().comparator());
+                    BlockBase redstoneWire = Objects.requireNonNull(nexo.minecraft().blocks().redstoneWire());
+                    ItemBase diamond = Objects.requireNonNull(nexo.minecraft().items().diamond());
 
                     Duration timeout = Duration.ofSeconds(5);
                     Vector3i base = new Vector3i(10, 70, 10);
@@ -110,7 +105,6 @@ public final class BlockSignalTest {
                         BlockUnit rsUnit = TestAssertions.assertNotNull(overworld.getBlock(rsPos), "Redstone block should exist");
                         TestAssertions.assertEquals(1.0F, redstoneBlock.signal(REDSTONE_WEAK, rsUnit, Orientation.EAST), "Redstone block should emit weak signal 1.0");
                         TestAssertions.assertEquals(1.0F, overworld.signal(REDSTONE_WEAK, rsAdj, Orientation.WEST), "World should read weak signal 1.0 from west");
-                        TestAssertions.assertEquals(0.0F, overworld.signal(UNKNOWN, rsAdj), "Unknown signal key should return 0.0");
 
                         BlockUnit chestUnit = TestAssertions.assertNotNull(overworld.getBlock(chestPos), "Chest should exist");
                         TestAssertions.assertEquals(0.0F, overworld.signal(ANALOG, chestPos), "Empty chest analog signal should be 0.0");

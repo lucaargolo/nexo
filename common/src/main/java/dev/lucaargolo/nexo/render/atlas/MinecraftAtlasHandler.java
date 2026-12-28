@@ -28,6 +28,7 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.util.Objects;
 import net.minecraft.util.Unit;
 import java.io.InputStream;
 import java.util.*;
@@ -141,7 +142,7 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
                 ImageResource resource = nexo.getResource(Resource.Type.IMAGE, location);
                 if (resource != null) {
                     image = NativeImage.read(resource.data());
-                    classify(material, image);
+                    classify(nexo, material, image);
                     FrameSize dimensions = new FrameSize(image.getWidth(), image.getHeight());
                     SpriteContents spriteContents = new SpriteContents(id, dimensions, image, ResourceMetadata.EMPTY);
                     list.add(spriteContents);
@@ -169,7 +170,7 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
                 try (InputStream in = new ByteArrayInputStream(pngData)) {
                     image = NativeImage.read(in);
                 }
-                classify(material, image);
+                classify(nexo, material, image);
                 FrameSize dimensions = new FrameSize(image.getWidth(), image.getHeight());
                 list.add(new SpriteContents(id, dimensions, image, ResourceMetadata.EMPTY));
                 image = null;
@@ -217,30 +218,31 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
         }
     }
 
-    private static void classify(Material<?> material, NativeImage image) {
+    private static void classify(@NotNull NexoMinecraft nexo, Material<?> material, NativeImage image) {
         int width = image.getWidth();
         int height = image.getHeight();
 
-        Key<Key.RenderLayer> inferred = MinecraftRenderLayer.SOLID;
+        var layers = nexo.minecraft().renderLayers();
+        Key<Key.RenderLayer> inferred = Objects.requireNonNull(layers.solid());
         scan:
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 int alpha = image.getLuminanceOrAlpha(x, y) & 0xFF;
 
                 if (alpha > 0 && alpha < 255) {
-                    inferred = MinecraftRenderLayer.TRANSLUCENT;
+                    inferred = Objects.requireNonNull(layers.translucent());
                     break scan;
                 } else if (alpha == 0) {
-                    inferred = MinecraftRenderLayer.CUTOUT;
+                    inferred = Objects.requireNonNull(layers.cutout());
                 }
             }
         }
 
         Key<Key.RenderLayer> current = material.layer();
-        if (current != null && !MinecraftRenderLayer.isKnown(current)) {
+        if (current != null && !MinecraftRenderLayer.isKnown(nexo, current)) {
             return;
         }
-        if (MinecraftRenderLayer.rank(inferred) > MinecraftRenderLayer.rank(MinecraftRenderLayer.resolve(material))) {
+        if (MinecraftRenderLayer.rank(nexo, inferred) > MinecraftRenderLayer.rank(nexo, MinecraftRenderLayer.resolve(nexo, material))) {
             material.withLayer(inferred);
         }
     }

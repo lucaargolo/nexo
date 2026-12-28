@@ -1,3 +1,5 @@
+import dev.lucaargolo.nexo.codegen.GenerateMinecraftTask
+
 plugins {
     id 'multiloader-common'
     id 'net.neoforged.moddev'
@@ -14,6 +16,19 @@ neoForge {
         minecraftVersion = parchment_minecraft
         mappingsVersion = parchment_version
     }
+}
+
+tasks.register('generateMinecraft', GenerateMinecraftTask) {
+    dependsOn('createMinecraftArtifacts')
+    minecraftVersion = minecraft_version
+    currentJavaVersion = java_version as int
+    commonClasspath.from(configurations.runtimeClasspath)
+    commonClasspath.from(fileTree(layout.buildDirectory.dir('moddev/artifacts')) {
+        include '*-minecraft-resources-*.jar'
+    })
+    cacheDir = new File(gradle.gradleUserHomeDir, 'caches/nexo/codegen/minecraft')
+    apiOutputDir = project(':api').layout.projectDirectory.dir('src/main/java')
+    commonOutputDir = layout.projectDirectory.dir('src/main/java')
 }
 
 dependencies {

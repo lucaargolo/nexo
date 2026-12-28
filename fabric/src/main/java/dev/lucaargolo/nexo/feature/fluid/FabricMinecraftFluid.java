@@ -5,7 +5,6 @@ import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Light;
-import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
 import dev.lucaargolo.nexo.util.MinecraftLight;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes;
@@ -26,10 +25,11 @@ public class FabricMinecraftFluid extends MinecraftFluid {
         if (variant.isBlank()) {
             return null;
         }
-        if (type.equals(MinecraftSound.FLUID_FILL)) {
+        var fluidSounds = this.nexo().minecraft().fluidSounds();
+        if (type.equals(fluidSounds.fill())) {
             return this.wrapSound(FluidVariantAttributes.getFillSound(variant));
         }
-        if (type.equals(MinecraftSound.FLUID_EMPTY)) {
+        if (type.equals(fluidSounds.empty())) {
             return this.wrapSound(FluidVariantAttributes.getEmptySound(variant));
         }
         return null;

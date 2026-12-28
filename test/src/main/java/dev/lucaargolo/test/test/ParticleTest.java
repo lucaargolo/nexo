@@ -175,8 +175,8 @@ public final class ParticleTest {
                     TestAssertions.assertEquals(customRenderParticle, nexo.getFeature(Feature.Type.PARTICLE, CUSTOM_RENDER_PARTICLE), "Custom render particle must be registered");
                     TestAssertions.assertTrue(sparkParticle.is(VFX_TAG), "Spark particle must carry VFX_TAG");
 
-                    ParticleBase vanillaFlame = nexo.getFeature(Feature.Type.PARTICLE, Location.of("minecraft", "flame"));
-                    ParticleBase vanillaDust = nexo.getFeature(Feature.Type.PARTICLE, Location.of("minecraft", "dust"));
+                    ParticleBase vanillaFlame = nexo.minecraft().particles().flame();
+                    ParticleBase vanillaDust = nexo.minecraft().particles().dust();
                     TestAssertions.assertNotNull(vanillaFlame, "Vanilla minecraft:flame particle must be indexed");
                     TestAssertions.assertNotNull(vanillaDust, "Vanilla minecraft:dust particle must be indexed");
 
@@ -284,10 +284,10 @@ public final class ParticleTest {
                         TestAssertions.assertNotNull(customSpawned, "Nexo.spawnParticle(world, ...) must return ParticleUnit");
 
                         // Vanilla particle bridge (simple + parameterized + emitter)
-                        ParticleBase vanillaFlame = nexo.getFeature(Feature.Type.PARTICLE, Location.of("minecraft", "flame"));
-                        ParticleBase vanillaDust = nexo.getFeature(Feature.Type.PARTICLE, Location.of("minecraft", "dust"));
-                        ParticleBase vanillaEffect = nexo.getFeature(Feature.Type.PARTICLE, Location.of("minecraft", "entity_effect"));
-                        ParticleBase vanillaBlock = nexo.getFeature(Feature.Type.PARTICLE, Location.of("minecraft", "block"));
+                        ParticleBase vanillaFlame = nexo.minecraft().particles().flame();
+                        ParticleBase vanillaDust = nexo.minecraft().particles().dust();
+                        ParticleBase vanillaEffect = nexo.minecraft().particles().entityEffect();
+                        ParticleBase vanillaBlock = nexo.minecraft().particles().block();
                         TestAssertions.assertNotNull(vanillaFlame, "minecraft:flame must exist");
                         TestAssertions.assertNotNull(vanillaDust, "minecraft:dust must exist");
                         TestAssertions.assertNotNull(vanillaEffect, "minecraft:entity_effect must exist");

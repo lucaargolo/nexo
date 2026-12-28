@@ -105,9 +105,12 @@ public final class MinecraftModelLoader implements ModelLoader {
                     : chain.get(i).has("transforms") ? chain.get(i).getAsJsonObject("transforms") : null;
             if (display != null) {
                 for (var entry : display.entrySet()) {
+                    Key<Key.ModelTransform> transformKey = modelTransformKey(nexo, entry.getKey());
+                    if (transformKey == null) {
+                        continue;
+                    }
                     JsonObject value = entry.getValue().getAsJsonObject();
-                    //TODO: Replace these with proper api provided keys when those are available
-                    transforms.put(Key.create("minecraft", entry.getKey()), new Transform(
+                    transforms.put(transformKey, new Transform(
                             parseFloat3(value, "rotation", 0),
                             parseFloat3(value, "translation", 0),
                             parseFloat3(value, "scale", 1)
@@ -133,8 +136,10 @@ public final class MinecraftModelLoader implements ModelLoader {
             }
         }
         if (guiLightDirection != null) {
-            //TODO: Replace these with proper api provided keys when those are available
-            lights.put(Key.create("minecraft", "gui"), guiLightDirection);
+            Key<Key.ModelLight> guiLightKey = nexo.minecraft().modelLights().gui();
+            if (guiLightKey != null) {
+                lights.put(guiLightKey, guiLightDirection);
+            }
         }
         return new Model(data, meshes, materials, transforms, shade, lights);
     }
@@ -186,8 +191,10 @@ public final class MinecraftModelLoader implements ModelLoader {
             if (material == null) {
                 continue;
             }
-            //TODO: Replace these with proper api provided keys when those are available
-            material.withLayer(Key.create("minecraft", "cutout"));
+            Key<Key.RenderLayer> cutout = nexo.minecraft().renderLayers().cutout();
+            if (cutout != null) {
+                material.withLayer(cutout);
+            }
             float zOffset = layer * 0.02F;
             float zMin = 7.5F - zOffset;
             float zMax = 8.5F + zOffset;
@@ -514,6 +521,22 @@ public final class MinecraftModelLoader implements ModelLoader {
             throw new JsonParseException("Expected 3 values for '" + key + "'");
         }
         return new Vector3f(values.get(0).getAsFloat(), values.get(1).getAsFloat(), values.get(2).getAsFloat());
+    }
+
+    private static @Nullable Key<Key.ModelTransform> modelTransformKey(@NotNull Nexo nexo, @NotNull String name) {
+        return switch (name.toLowerCase(Locale.ROOT)) {
+            case "none" -> nexo.minecraft().modelTransforms().none();
+            case "thirdperson_lefthand" -> nexo.minecraft().modelTransforms().thirdpersonLefthand();
+            case "thirdperson_righthand" -> nexo.minecraft().modelTransforms().thirdpersonRighthand();
+            case "firstperson_lefthand" -> nexo.minecraft().modelTransforms().firstpersonLefthand();
+            case "firstperson_righthand" -> nexo.minecraft().modelTransforms().firstpersonRighthand();
+            case "head" -> nexo.minecraft().modelTransforms().head();
+            case "gui" -> nexo.minecraft().modelTransforms().gui();
+            case "ground" -> nexo.minecraft().modelTransforms().ground();
+            case "fixed" -> nexo.minecraft().modelTransforms().fixed();
+            case "on_shelf" -> nexo.minecraft().modelTransforms().onShelf();
+            default -> null;
+        };
     }
 
 }

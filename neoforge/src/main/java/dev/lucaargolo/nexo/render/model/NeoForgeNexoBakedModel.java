@@ -53,13 +53,16 @@ public final class NeoForgeNexoBakedModel<M, U> extends NexoBakedModel<M, U> {
             return super.getRenderTypes(state, random, data);
         }
         Set<Key<Key.RenderLayer>> layers = new LinkedHashSet<>();
-        model.renderer.materials().values().forEach(material -> layers.add(MinecraftRenderLayer.resolve(material)));
+        model.renderer.materials().values().forEach(material -> layers.add(MinecraftRenderLayer.resolve(model.nexo, material)));
         if (layers.isEmpty()) {
-            layers.add(MinecraftRenderLayer.SOLID);
+            Key<Key.RenderLayer> solid = model.nexo.minecraft().renderLayers().solid();
+            if (solid != null) {
+                layers.add(solid);
+            }
         }
         List<RenderType> renderTypes = new ArrayList<>(layers.size());
         for (Key<Key.RenderLayer> layer : layers) {
-            renderTypes.add(MinecraftRenderLayer.toRenderType(layer));
+            renderTypes.add(MinecraftRenderLayer.toRenderType(model.nexo, layer));
         }
         return ChunkRenderTypeSet.of(renderTypes);
     }
@@ -81,7 +84,7 @@ public final class NeoForgeNexoBakedModel<M, U> extends NexoBakedModel<M, U> {
         }
         List<BakedQuad> result = null;
         for (Key<Key.RenderLayer> layer : graphics.layers()) {
-            if (MinecraftRenderLayer.toRenderType(layer) == renderType) {
+            if (MinecraftRenderLayer.toRenderType(model.nexo, layer) == renderType) {
                 List<BakedQuad> quads = graphics.quads(layer, side);
                 if (!quads.isEmpty()) {
                     if (result == null) {

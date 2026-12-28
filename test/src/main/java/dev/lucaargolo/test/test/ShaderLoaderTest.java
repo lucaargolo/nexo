@@ -11,10 +11,10 @@ import dev.lucaargolo.nexo.api.render.shader.Shader;
 import dev.lucaargolo.nexo.api.render.shader.ShaderBuiltins;
 import dev.lucaargolo.nexo.api.render.shader.ShaderSource;
 import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.image.ImageResource;
 import dev.lucaargolo.nexo.api.resource.shader.ShaderResource;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
-import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.test.NexoTestMod;
 import dev.lucaargolo.test.util.TestAssertions;
 import org.jetbrains.annotations.NotNull;
@@ -24,10 +24,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
 public final class ShaderLoaderTest {
-
-    private static final @NotNull Location END_PORTAL_SHADER = Location.of("minecraft", "shaders/core/rendertype_end_portal");
-    private static final @NotNull Location END_SKY_TEXTURE = Location.of("minecraft", "textures/environment/end_sky.png");
-    private static final @NotNull Location END_PORTAL_TEXTURE = Location.of("minecraft", "textures/entity/end_portal.png");
 
     private ShaderLoaderTest() {
 
@@ -54,7 +50,9 @@ public final class ShaderLoaderTest {
                     ShaderResource mcFormat2 = nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format2"));
                     ShaderResource mcFormat4 = nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format4"));
                     ShaderResource mcFormat5 = nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format5"));
-                    ShaderResource vanillaPortal = nexo.getResource(Resource.Type.SHADER, END_PORTAL_SHADER);
+                    ShaderResource vanillaPortal = nexo.minecraft().shaders().rendertypeEndPortal();
+                    ImageResource endSky = TestAssertions.assertNotNull(nexo.minecraft().images().environmentEndSky(), "Expected end_sky image resource");
+                    ImageResource endPortal = TestAssertions.assertNotNull(nexo.minecraft().images().entityEndPortal(), "Expected end_portal image resource");
 
                     TestAssertions.assertTrue(nexoResource != null && nexoResource.resolved(), "Expected nexo_tint shader to resolve");
                     TestAssertions.assertTrue(mcFormat1 != null && mcFormat1.resolved(), "Expected mc_format1 shader to resolve");
@@ -70,9 +68,9 @@ public final class ShaderLoaderTest {
                          Shader format5Shader = graphics.createShader(mcFormat5);
                          Shader portalShader = graphics.createShader(vanillaPortal)) {
                         nexoShader.uniform("uTint", 1.0F, 0.5F, 0.25F, 1.0F);
-                        format1Shader.uniform(ShaderBuiltins.CHANNEL_0, END_SKY_TEXTURE);
-                        portalShader.uniform(ShaderBuiltins.CHANNEL_0, END_SKY_TEXTURE);
-                        portalShader.uniform(ShaderBuiltins.CHANNEL_1, END_PORTAL_TEXTURE);
+                        format1Shader.uniform(ShaderBuiltins.CHANNEL_0, endSky.location());
+                        portalShader.uniform(ShaderBuiltins.CHANNEL_0, endSky.location());
+                        portalShader.uniform(ShaderBuiltins.CHANNEL_1, endPortal.location());
 
                         graphics.bindMaterial(Material.untextured().withShader(nexoShader));
                         graphics.fillRect(4, 4, 8, 8);
@@ -194,7 +192,7 @@ public final class ShaderLoaderTest {
     }
 
     private static void verifyVanillaEndPortal(@NotNull Nexo nexo) {
-        ShaderResource resource = nexo.getResource(Resource.Type.SHADER, END_PORTAL_SHADER);
+        ShaderResource resource = nexo.minecraft().shaders().rendertypeEndPortal();
         TestAssertions.assertTrue(resource != null && resource.resolved(), "Expected vanilla rendertype_end_portal shader to resolve");
         ShaderSource source = resource.source();
         TestAssertions.assertTrue(source.vertexSource().contains(ShaderBuiltins.MODEL_VIEW), "Vanilla end portal should normalize ModelViewMat");

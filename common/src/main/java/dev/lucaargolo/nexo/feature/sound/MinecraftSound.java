@@ -4,6 +4,7 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.util.Key;
+import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
 import net.minecraft.core.Holder;
@@ -15,23 +16,9 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 
+import java.util.Objects;
+
 public final class MinecraftSound extends SoundBase {
-
-    //TODO: Replace these with proper api provided keys when those are available
-    public static final @NotNull Key<Key.BlockSound> BLOCK_BREAK = Key.create("minecraft", "break");
-    public static final @NotNull Key<Key.BlockSound> BLOCK_STEP = Key.create("minecraft", "step");
-    public static final @NotNull Key<Key.BlockSound> BLOCK_PLACE = Key.create("minecraft", "place");
-    public static final @NotNull Key<Key.BlockSound> BLOCK_HIT = Key.create("minecraft", "hit");
-    public static final @NotNull Key<Key.BlockSound> BLOCK_FALL = Key.create("minecraft", "fall");
-
-    public static final @NotNull Key<Key.FluidSound> FLUID_FILL = Key.create("minecraft", "fill");
-    public static final @NotNull Key<Key.FluidSound> FLUID_EMPTY = Key.create("minecraft", "empty");
-    public static final @NotNull Key<Key.FluidSound> FLUID_VAPORIZE = Key.create("minecraft", "vaporize");
-
-    public static final @NotNull Key<Key.BiomeSound> BIOME_AMBIENT = Key.create("minecraft", "ambient");
-    public static final @NotNull Key<Key.BiomeSound> BIOME_MOOD = Key.create("minecraft", "mood");
-    public static final @NotNull Key<Key.BiomeSound> BIOME_ADDITIONS = Key.create("minecraft", "additions");
-    public static final @NotNull Key<Key.BiomeSound> BIOME_MUSIC = Key.create("minecraft", "music");
 
     private MinecraftSound(@NotNull NexoMinecraft nexo, @NotNull Holder<SoundEvent> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.SOUND, holder));
@@ -83,8 +70,31 @@ public final class MinecraftSound extends SoundBase {
         return SoundSource.MASTER;
     }
 
-    public static @NotNull Key<Key.SoundChannel> fromMinecraftSource(@NotNull SoundSource source) {
-        return Key.create("minecraft", source.getName());
+    public static @NotNull Key<Key.SoundChannel> fromMinecraftSource(@NotNull Nexo nexo, @NotNull SoundSource source) {
+        var channels = nexo.minecraft().soundChannels();
+        return Objects.requireNonNull(switch (source) {
+            case MASTER -> channels.master();
+            case MUSIC -> channels.music();
+            case RECORDS -> channels.records();
+            case WEATHER -> channels.weather();
+            case BLOCKS -> channels.blocks();
+            case HOSTILE -> channels.hostile();
+            case NEUTRAL -> channels.neutral();
+            case PLAYERS -> channels.players();
+            case AMBIENT -> channels.ambient();
+            case VOICE -> channels.voice();
+        });
+    }
+
+    public static @Nullable Key<Key.SoundChannel> channel(@NotNull Nexo nexo, @Nullable Location location) {
+        if (location != null && location.namespace().equals("minecraft")) {
+            for (SoundSource source : SoundSource.values()) {
+                if (source.getName().equals(location.path())) {
+                    return fromMinecraftSource(nexo, source);
+                }
+            }
+        }
+        return null;
     }
 
     private static @NotNull MinecraftFeature.Identity<SoundEvent> identity(@NotNull SoundBase sound) {

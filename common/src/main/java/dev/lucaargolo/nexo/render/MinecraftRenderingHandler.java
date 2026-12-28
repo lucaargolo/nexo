@@ -116,7 +116,7 @@ public abstract class MinecraftRenderingHandler {
                                 staticRenderer
                         ));
                     } else if (renderer != null) {
-                        this.collectModel(feature, modelId, () -> NexoUnbakedModel.builtin(renderer));
+                        this.collectModel(feature, modelId, () -> NexoUnbakedModel.builtin(this.nexo, renderer));
                         this.registerBlockRenderer(block);
                     } else if (MinecraftFluid.entry(nexo, feature.location()) != null) {
                         this.registerFluidBlock(block);
@@ -137,7 +137,7 @@ public abstract class MinecraftRenderingHandler {
                                 staticRenderer
                         ));
                     } else if (renderer != null) {
-                        this.collectModel(feature, modelId, () -> NexoUnbakedModel.builtin(renderer));
+                        this.collectModel(feature, modelId, () -> NexoUnbakedModel.builtin(this.nexo, renderer));
                         this.registerItemRenderer(item);
                     } else {
                         this.registerItemRenderer(item);

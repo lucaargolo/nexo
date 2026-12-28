@@ -1,17 +1,10 @@
 package dev.lucaargolo.nexo.util;
 
-import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Orientation;
 import net.minecraft.core.Direction;
 import org.jetbrains.annotations.NotNull;
 
 public final class MinecraftSignal {
-
-
-    //TODO: Replace these with proper api provided keys when those are available
-    public static final @NotNull Key<Key.Signal> REDSTONE_WEAK = Key.create("minecraft", "redstone_weak");
-    public static final @NotNull Key<Key.Signal> REDSTONE_STRONG = Key.create("minecraft", "redstone_strong");
-    public static final @NotNull Key<Key.Signal> ANALOG = Key.create("minecraft", "analog");
 
     private MinecraftSignal() {
 

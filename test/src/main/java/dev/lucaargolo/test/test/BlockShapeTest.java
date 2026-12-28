@@ -13,7 +13,6 @@ import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Key;
-import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Raycast;
 import dev.lucaargolo.nexo.api.util.math.Shape;
 import dev.lucaargolo.test.NexoTestMod;
@@ -27,13 +26,6 @@ import java.util.Objects;
 
 public final class BlockShapeTest {
 
-    //TODO: Replace these with proper api provided keys when those are available
-    private static final @NotNull Key<Key.BlockShape> OUTLINE = Key.create("minecraft", "outline");
-    private static final @NotNull Key<Key.BlockShape> COLLISION = Key.create("minecraft", "collision");
-    private static final @NotNull Key<Key.BlockShape> OCCLUSION = Key.create("minecraft", "occlusion");
-    private static final @NotNull Key<Key.BlockShape> SUPPORT = Key.create("minecraft", "support");
-    private static final @NotNull Key<Key.BlockShape> INTERACTION = Key.create("minecraft", "interaction");
-
     private static final @NotNull Shape BASE_SHAPE = Shape.box(1.0, 0.0, 1.0, 15.0, 15.0, 15.0, 16.0);
     private static final @NotNull Shape RUNE_CAP = Shape.box(6.0, 15.0, 6.0, 10.0, 16.0, 10.0, 16.0);
     private static final @NotNull Shape EXPANDED_SHAPE = BASE_SHAPE.union(RUNE_CAP);
@@ -44,6 +36,11 @@ public final class BlockShapeTest {
     }
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
+        Key<Key.BlockShape> OUTLINE = Objects.requireNonNull(nexo.minecraft().blockShapes().outline());
+        Key<Key.BlockShape> COLLISION = Objects.requireNonNull(nexo.minecraft().blockShapes().collision());
+        Key<Key.BlockShape> OCCLUSION = Objects.requireNonNull(nexo.minecraft().blockShapes().occlusion());
+        Key<Key.BlockShape> SUPPORT = Objects.requireNonNull(nexo.minecraft().blockShapes().support());
+        Key<Key.BlockShape> INTERACTION = Objects.requireNonNull(nexo.minecraft().blockShapes().interaction());
         BlockBase shapedBlock = nexo.registerFeature(new SimpleBlock(null) {
             @Override
             public @NotNull Shape shape(@NotNull Key<Key.BlockShape> layer, @NotNull BlockUnit block, @Nullable EntityUnit entity) {
@@ -64,10 +61,10 @@ public final class BlockShapeTest {
                 .onClient(test -> test.await("done"))
                 .onServer(test -> {
                     WorldUnit overworld = Objects.requireNonNull(test.world());
-                    BlockBase air = Objects.requireNonNull(nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "air")));
-                    BlockBase stone = Objects.requireNonNull(nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "stone")));
-                    BlockBase oakSlab = Objects.requireNonNull(nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "oak_slab")));
-                    ItemBase diamond = Objects.requireNonNull(nexo.getFeature(Feature.Type.ITEM, Location.of("minecraft", "diamond")));
+                    BlockBase air = Objects.requireNonNull(nexo.minecraft().blocks().air());
+                    BlockBase stone = Objects.requireNonNull(nexo.minecraft().blocks().stone());
+                    BlockBase oakSlab = Objects.requireNonNull(nexo.minecraft().blocks().oakSlab());
+                    ItemBase diamond = Objects.requireNonNull(nexo.minecraft().items().diamond());
                     EntityUnit player = test.player(0);
 
                     Vector3i shapedPos = new Vector3i(4, 65, 4);
@@ -121,7 +118,6 @@ public final class BlockShapeTest {
                         TestAssertions.assertTrue(stone.shape(COLLISION, stoneUnit).isFull(), "Stone collision should be full");
                         TestAssertions.assertTrue(stone.shape(OCCLUSION, stoneUnit).isFull(), "Stone occlusion should be full");
                         TestAssertions.assertTrue(stone.shape(INTERACTION, stoneUnit).isEmpty(), "Stone interaction shape should be empty");
-                        TestAssertions.assertTrue(stone.shape(Key.create(NexoTestMod.id("unknown_layer")), stoneUnit).isEmpty(), "Unknown layer on vanilla block should be empty");
 
                         BlockUnit airUnit = nexo.unit(air);
                         TestAssertions.assertTrue(air.shape(OUTLINE, airUnit).isEmpty(), "Air outline should be empty");
@@ -150,7 +146,7 @@ public final class BlockShapeTest {
         if (!(vault instanceof Vault.Slotted<ItemUnit> inventory)) {
             return false;
         }
-        ItemBase diamond = nexo.getFeature(Feature.Type.ITEM, Location.of("minecraft", "diamond"));
+        ItemBase diamond = nexo.minecraft().items().diamond();
         if (diamond == null) {
             return false;
         }

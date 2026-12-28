@@ -20,7 +20,6 @@ import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
-import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.mixed.RecipeManagerMixed;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
@@ -70,10 +69,6 @@ import java.util.Objects;
 import java.util.Set;
 
 public final class MinecraftRecipe extends RecipeBase {
-
-    private static final Feature.Tag BLASTING_TAG = new Feature.Tag(Location.of("minecraft", "blasting"));
-    private static final Feature.Tag SMOKING_TAG = new Feature.Tag(Location.of("minecraft", "smoking"));
-    private static final Feature.Tag CAMPFIRE_TAG = new Feature.Tag(Location.of("minecraft", "campfire_cooking"));
 
     private final @NotNull NexoMinecraft nexo;
     private final @NotNull RecipeHolder<?> holder;
@@ -318,13 +313,17 @@ public final class MinecraftRecipe extends RecipeBase {
         }
         if (recipe.has(SmeltingRole.class)) {
             SmeltingRole smelting = recipe.get(SmeltingRole.class);
-            if (recipe.is(BLASTING_TAG)) {
+            var recipeTags = nexo.minecraft().recipeTags();
+            Feature.Tag blasting = recipeTags.blasting();
+            if (blasting != null && recipe.is(blasting)) {
                 return new NexoBlastingRecipe(nexo, recipe, smelting.duration());
             }
-            if (recipe.is(SMOKING_TAG)) {
+            Feature.Tag smoking = recipeTags.smoking();
+            if (smoking != null && recipe.is(smoking)) {
                 return new NexoSmokingRecipe(nexo, recipe, smelting.duration());
             }
-            if (recipe.is(CAMPFIRE_TAG)) {
+            Feature.Tag campfire = recipeTags.campfireCooking();
+            if (campfire != null && recipe.is(campfire)) {
                 return new NexoCampfireRecipe(nexo, recipe, smelting.duration());
             }
             return new NexoSmeltingRecipe(nexo, recipe, smelting.duration());

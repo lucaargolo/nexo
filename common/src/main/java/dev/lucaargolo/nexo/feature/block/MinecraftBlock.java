@@ -84,6 +84,7 @@ import org.joml.Vector3i;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Function;
 
 public class MinecraftBlock extends BlockBase {
@@ -182,22 +183,23 @@ public class MinecraftBlock extends BlockBase {
         BlockGetter getter = world != null ? world.get() : EmptyBlockGetter.INSTANCE;
         BlockPos blockPos = pos != null ? new BlockPos(pos.x(), pos.y(), pos.z()) : BlockPos.ZERO;
         CollisionContext context = entity != null ? CollisionContext.of(((MinecraftEntityUnit<?>) entity).get()) : CollisionContext.empty();
-        if (type.equals(MinecraftShape.OUTLINE)) {
+        var shapes = this.nexo.minecraft().blockShapes();
+        if (type.equals(shapes.outline())) {
             return MinecraftShape.fromVoxelShape(state.getShape(getter, blockPos, context));
         }
-        if (type.equals(MinecraftShape.COLLISION)) {
+        if (type.equals(shapes.collision())) {
             return MinecraftShape.fromVoxelShape(state.getCollisionShape(getter, blockPos, context));
         }
-        if (type.equals(MinecraftShape.OCCLUSION)) {
+        if (type.equals(shapes.occlusion())) {
             return MinecraftShape.fromVoxelShape(state.getOcclusionShape(getter, blockPos));
         }
-        if (type.equals(MinecraftShape.SUPPORT)) {
+        if (type.equals(shapes.support())) {
             return MinecraftShape.fromVoxelShape(state.getBlockSupportShape(getter, blockPos));
         }
-        if (type.equals(MinecraftShape.VISUAL)) {
+        if (type.equals(shapes.visual())) {
             return MinecraftShape.fromVoxelShape(state.getVisualShape(getter, blockPos, context));
         }
-        if (type.equals(MinecraftShape.INTERACTION)) {
+        if (type.equals(shapes.interaction())) {
             return MinecraftShape.fromVoxelShape(state.getInteractionShape(getter, blockPos));
         }
         return Shape.EMPTY;
@@ -206,16 +208,17 @@ public class MinecraftBlock extends BlockBase {
     @Override
     public @Nullable SoundUnit sound(@NotNull Key<Key.BlockSound> type, @NotNull BlockUnit block) {
         SoundType soundType = ((MinecraftBlockUnit) block).get().getSoundType();
+        var blockSounds = this.nexo.minecraft().blockSounds();
         SoundEvent event;
-        if (type.equals(MinecraftSound.BLOCK_BREAK)) {
+        if (type.equals(blockSounds.breakSound())) {
             event = soundType.getBreakSound();
-        } else if (type.equals(MinecraftSound.BLOCK_STEP)) {
+        } else if (type.equals(blockSounds.step())) {
             event = soundType.getStepSound();
-        } else if (type.equals(MinecraftSound.BLOCK_PLACE)) {
+        } else if (type.equals(blockSounds.place())) {
             event = soundType.getPlaceSound();
-        } else if (type.equals(MinecraftSound.BLOCK_HIT)) {
+        } else if (type.equals(blockSounds.hit())) {
             event = soundType.getHitSound();
-        } else if (type.equals(MinecraftSound.BLOCK_FALL)) {
+        } else if (type.equals(blockSounds.fall())) {
             event = soundType.getFallSound();
         } else {
             return null;
@@ -237,13 +240,14 @@ public class MinecraftBlock extends BlockBase {
         Vector3i pos = minecraftBlock.position();
         BlockGetter getter = world != null ? world.get() : EmptyBlockGetter.INSTANCE;
         BlockPos blockPos = pos != null ? new BlockPos(pos.x(), pos.y(), pos.z()) : BlockPos.ZERO;
-        if (type.equals(MinecraftSignal.ANALOG)) {
+        var signals = this.nexo.minecraft().signals();
+        if (type.equals(signals.analog())) {
             if (world != null && world.liveLevel() != null && pos != null) {
                 return MinecraftSignal.fromRedstone(state.getAnalogOutputSignal(world.liveLevel(), blockPos));
             }
             return 0.0F;
         }
-        if (type.equals(MinecraftSignal.REDSTONE_WEAK)) {
+        if (type.equals(signals.redstoneWeak())) {
             if (side != null) {
                 return MinecraftSignal.fromRedstone(state.getSignal(getter, blockPos, MinecraftSignal.toDirection(side).getOpposite()));
             }
@@ -253,7 +257,7 @@ public class MinecraftBlock extends BlockBase {
             }
             return MinecraftSignal.fromRedstone(max);
         }
-        if (type.equals(MinecraftSignal.REDSTONE_STRONG)) {
+        if (type.equals(signals.redstoneStrong())) {
             if (side != null) {
                 return MinecraftSignal.fromRedstone(state.getDirectSignal(getter, blockPos, MinecraftSignal.toDirection(side).getOpposite()));
             }
@@ -414,11 +418,12 @@ public class MinecraftBlock extends BlockBase {
             extender.override("getSoundType", SoundType.class, BlockState.class, (feature, superCall, state) -> {
                 SoundType base = superCall.apply(feature, state);
                 BlockUnit unit = nexo.stateToUnit(state);
-                SoundUnit breakSound = block.sound(MinecraftSound.BLOCK_BREAK, unit);
-                SoundUnit stepSound = block.sound(MinecraftSound.BLOCK_STEP, unit);
-                SoundUnit placeSound = block.sound(MinecraftSound.BLOCK_PLACE, unit);
-                SoundUnit hitSound = block.sound(MinecraftSound.BLOCK_HIT, unit);
-                SoundUnit fallSound = block.sound(MinecraftSound.BLOCK_FALL, unit);
+                var blockSounds = nexo.minecraft().blockSounds();
+                SoundUnit breakSound = block.sound(Objects.requireNonNull(blockSounds.breakSound()), unit);
+                SoundUnit stepSound = block.sound(Objects.requireNonNull(blockSounds.step()), unit);
+                SoundUnit placeSound = block.sound(Objects.requireNonNull(blockSounds.place()), unit);
+                SoundUnit hitSound = block.sound(Objects.requireNonNull(blockSounds.hit()), unit);
+                SoundUnit fallSound = block.sound(Objects.requireNonNull(blockSounds.fall()), unit);
                 SoundUnit primary = breakSound != null ? breakSound
                         : placeSound != null ? placeSound
                         : stepSound != null ? stepSound
@@ -445,51 +450,62 @@ public class MinecraftBlock extends BlockBase {
             overridesShape = false;
         }
         if (overridesShape) {
+            var blockShapes = nexo.minecraft().blockShapes();
+            Key<Key.BlockShape> outline = Objects.requireNonNull(blockShapes.outline());
+            Key<Key.BlockShape> collision = Objects.requireNonNull(blockShapes.collision());
+            Key<Key.BlockShape> occlusion = Objects.requireNonNull(blockShapes.occlusion());
+            Key<Key.BlockShape> support = Objects.requireNonNull(blockShapes.support());
+            Key<Key.BlockShape> visual = Objects.requireNonNull(blockShapes.visual());
+            Key<Key.BlockShape> interaction = Objects.requireNonNull(blockShapes.interaction());
             extender.override("getShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, CollisionContext.class, (feature, superCall, state, level, pos, context) -> {
                 BlockUnit unit = blockUnitForShape(nexo, level, pos, state);
                 EntityUnit entity = extractEntity(nexo, context);
-                return MinecraftShape.toVoxelShape(block.shape(MinecraftShape.OUTLINE, unit, entity));
+                return MinecraftShape.toVoxelShape(block.shape(outline, unit, entity));
             });
             extender.override("getCollisionShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, CollisionContext.class, (feature, superCall, state, level, pos, context) -> {
                 BlockUnit unit = blockUnitForShape(nexo, level, pos, state);
                 EntityUnit entity = extractEntity(nexo, context);
-                return MinecraftShape.toVoxelShape(block.shape(MinecraftShape.COLLISION, unit, entity));
+                return MinecraftShape.toVoxelShape(block.shape(collision, unit, entity));
             });
             extender.override("getOcclusionShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, (feature, superCall, state, level, pos) -> {
                 BlockUnit unit = blockUnitForShape(nexo, level, pos, state);
-                return MinecraftShape.toVoxelShape(block.shape(MinecraftShape.OCCLUSION, unit, null));
+                return MinecraftShape.toVoxelShape(block.shape(occlusion, unit, null));
             });
             extender.override("getBlockSupportShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, (feature, superCall, state, level, pos) -> {
                 BlockUnit unit = blockUnitForShape(nexo, level, pos, state);
-                return MinecraftShape.toVoxelShape(block.shape(MinecraftShape.SUPPORT, unit, null));
+                return MinecraftShape.toVoxelShape(block.shape(support, unit, null));
             });
             extender.override("getVisualShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, CollisionContext.class, (feature, superCall, state, level, pos, context) -> {
                 BlockUnit unit = blockUnitForShape(nexo, level, pos, state);
                 EntityUnit entity = extractEntity(nexo, context);
-                return MinecraftShape.toVoxelShape(block.shape(MinecraftShape.VISUAL, unit, entity));
+                return MinecraftShape.toVoxelShape(block.shape(visual, unit, entity));
             });
             extender.override("getInteractionShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, (feature, superCall, state, level, pos) -> {
                 BlockUnit unit = blockUnitForShape(nexo, level, pos, state);
-                return MinecraftShape.toVoxelShape(block.shape(MinecraftShape.INTERACTION, unit, null));
+                return MinecraftShape.toVoxelShape(block.shape(interaction, unit, null));
             });
             extender.override("useShapeForLightOcclusion", boolean.class, BlockState.class, (feature, superCall, state) -> true);
             extender.override("hasDynamicShape", boolean.class, (feature, superCall) -> true);
         }
         if (overridesSignal) {
+            var signals = nexo.minecraft().signals();
+            Key<Key.Signal> redstoneWeak = Objects.requireNonNull(signals.redstoneWeak());
+            Key<Key.Signal> redstoneStrong = Objects.requireNonNull(signals.redstoneStrong());
+            Key<Key.Signal> analog = Objects.requireNonNull(signals.analog());
             extender.override("isSignalSource", boolean.class, BlockState.class, (feature, superCall, state) -> true);
             extender.override("getSignal", int.class, BlockState.class, BlockGetter.class, BlockPos.class, Direction.class, (feature, superCall, state, level, pos, dir) -> {
                 BlockUnit unit = blockUnitForSignal(nexo, level, pos, state, dynamicBlock);
                 if (unit == null) {
                     return 0;
                 }
-                return MinecraftSignal.toRedstone(block.signal(MinecraftSignal.REDSTONE_WEAK, unit, MinecraftSignal.fromDirection(dir.getOpposite())));
+                return MinecraftSignal.toRedstone(block.signal(redstoneWeak, unit, MinecraftSignal.fromDirection(dir.getOpposite())));
             });
             extender.override("getDirectSignal", int.class, BlockState.class, BlockGetter.class, BlockPos.class, Direction.class, (feature, superCall, state, level, pos, dir) -> {
                 BlockUnit unit = blockUnitForSignal(nexo, level, pos, state, dynamicBlock);
                 if (unit == null) {
                     return 0;
                 }
-                return MinecraftSignal.toRedstone(block.signal(MinecraftSignal.REDSTONE_STRONG, unit, MinecraftSignal.fromDirection(dir.getOpposite())));
+                return MinecraftSignal.toRedstone(block.signal(redstoneStrong, unit, MinecraftSignal.fromDirection(dir.getOpposite())));
             });
             extender.override("hasAnalogOutputSignal", boolean.class, BlockState.class, (feature, superCall, state) -> true);
             extender.override("getAnalogOutputSignal", int.class, BlockState.class, Level.class, BlockPos.class, (feature, superCall, state, level, pos) -> {
@@ -497,7 +513,7 @@ public class MinecraftBlock extends BlockBase {
                 if (unit == null) {
                     return 0;
                 }
-                return MinecraftSignal.toRedstone(block.signal(MinecraftSignal.ANALOG, unit, null));
+                return MinecraftSignal.toRedstone(block.signal(analog, unit, null));
             });
         }
         if (overridesNeighbor) {
@@ -556,7 +572,11 @@ public class MinecraftBlock extends BlockBase {
                             }
                         }
                         if (checkSignal && entity instanceof Entity signalEntity && tickerLevel instanceof ServerLevel serverLevel) {
-                            int analog = MinecraftSignal.toRedstone(block.signal(MinecraftSignal.ANALOG, unit, null));
+                            var signals = nexo.minecraft().signals();
+                            Key<Key.Signal> analogKey = Objects.requireNonNull(signals.analog());
+                            Key<Key.Signal> weakKey = Objects.requireNonNull(signals.redstoneWeak());
+                            Key<Key.Signal> strongKey = Objects.requireNonNull(signals.redstoneStrong());
+                            int analog = MinecraftSignal.toRedstone(block.signal(analogKey, unit, null));
                             if (analog != signalEntity.lastAnalog) {
                                 signalEntity.lastAnalog = analog;
                                 serverLevel.updateNeighbourForOutputSignal(pos, tickerState.getBlock());
@@ -565,8 +585,8 @@ public class MinecraftBlock extends BlockBase {
                             Orientation[] orientations = Orientation.values();
                             for (int i = 0; i < orientations.length; i++) {
                                 Orientation side = orientations[i];
-                                int weak = MinecraftSignal.toRedstone(block.signal(MinecraftSignal.REDSTONE_WEAK, unit, side));
-                                int strong = MinecraftSignal.toRedstone(block.signal(MinecraftSignal.REDSTONE_STRONG, unit, side));
+                                int weak = MinecraftSignal.toRedstone(block.signal(weakKey, unit, side));
+                                int strong = MinecraftSignal.toRedstone(block.signal(strongKey, unit, side));
                                 if (weak != signalEntity.lastWeak[i]) {
                                     signalEntity.lastWeak[i] = weak;
                                     neighborChanged = true;

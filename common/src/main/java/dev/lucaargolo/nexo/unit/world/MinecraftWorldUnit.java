@@ -452,7 +452,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
 
     @Override
     public @NotNull Light light(@NotNull Key<Key.LightLayer> layer, @NotNull Vector3i pos) {
-        LightLayer mcLayer = MinecraftLight.toLightLayer(layer);
+        LightLayer mcLayer = MinecraftLight.toLightLayer(this.nexo, layer);
         if (mcLayer == null) {
             return Light.NONE;
         }
@@ -763,17 +763,18 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
         if (live == null || !canRead(mcPos)) {
             return 0.0F;
         }
-        if (type.equals(MinecraftSignal.ANALOG)) {
+        var signals = this.nexo.minecraft().signals();
+        if (type.equals(signals.analog())) {
             return MinecraftSignal.fromRedstone(live.getBlockState(mcPos).getAnalogOutputSignal(live, mcPos));
         }
-        if (type.equals(MinecraftSignal.REDSTONE_WEAK)) {
+        if (type.equals(signals.redstoneWeak())) {
             if (side != null) {
                 Direction dir = MinecraftSignal.toDirection(side);
                 return MinecraftSignal.fromRedstone(live.getSignal(mcPos.relative(dir), dir));
             }
             return MinecraftSignal.fromRedstone(live.getBestNeighborSignal(mcPos));
         }
-        if (type.equals(MinecraftSignal.REDSTONE_STRONG)) {
+        if (type.equals(signals.redstoneStrong())) {
             if (side != null) {
                 Direction dir = MinecraftSignal.toDirection(side);
                 return MinecraftSignal.fromRedstone(live.getDirectSignal(mcPos.relative(dir), dir));

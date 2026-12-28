@@ -32,6 +32,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
 
     private static final Location WHITE_TEXTURE = Location.of("nexo", "white");
 
+    private final @NotNull NexoMinecraft nexo;
     private final @NotNull Function<Material, TextureAtlasSprite> textureGetter;
     private final @Nullable Vector3f light;
     private final Deque<Matrix4f> matrices = new ArrayDeque<>();
@@ -47,7 +48,12 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
     private Matrix4f matrix = new Matrix4f();
     private @Nullable TextureAtlasSprite particle;
 
-    private BakedMinecraftGraphics3D(@NotNull Function<Material, TextureAtlasSprite> textureGetter, @Nullable Vector3f light) {
+    private BakedMinecraftGraphics3D(
+            @NotNull NexoMinecraft nexo,
+            @NotNull Function<Material, TextureAtlasSprite> textureGetter,
+            @Nullable Vector3f light
+    ) {
+        this.nexo = nexo;
         this.textureGetter = textureGetter;
         if (light == null) {
             this.light = null;
@@ -283,7 +289,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
         if (particle == null) {
             particle = sprite;
         }
-        Key<Key.RenderLayer> layer = MinecraftRenderLayer.resolve(state.material);
+        Key<Key.RenderLayer> layer = MinecraftRenderLayer.resolve(nexo, state.material);
         switch (completed) {
             case QUADS -> {
                 requireVertexMultiple(completed, 4);
@@ -441,22 +447,24 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
     }
 
     public static <U> @NotNull BakedMinecraftGraphics3D bake(
+            @NotNull NexoMinecraft nexo,
             @NotNull StaticRenderer<Graphics3D, U> renderer,
             @NotNull U unit,
             @NotNull Function<Material, TextureAtlasSprite> textureGetter,
             @NotNull Matrix4f modelTransform
     ) {
-        return bake(renderer, unit, textureGetter, modelTransform, null);
+        return bake(nexo, renderer, unit, textureGetter, modelTransform, null);
     }
 
     public static <U> @NotNull BakedMinecraftGraphics3D bake(
+            @NotNull NexoMinecraft nexo,
             @NotNull StaticRenderer<Graphics3D, U> renderer,
             @NotNull U unit,
             @NotNull Function<Material, TextureAtlasSprite> textureGetter,
             @NotNull Matrix4f modelTransform,
             @Nullable Vector3f light
     ) {
-        BakedMinecraftGraphics3D graphics = new BakedMinecraftGraphics3D(textureGetter, light);
+        BakedMinecraftGraphics3D graphics = new BakedMinecraftGraphics3D(nexo, textureGetter, light);
         graphics.matrix.translate(0.5F, 0.5F, 0.5F)
                 .mul(modelTransform)
                 .translate(-0.5F, -0.5F, -0.5F);

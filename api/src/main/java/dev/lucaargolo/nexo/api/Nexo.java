@@ -15,6 +15,7 @@ import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.language.Language;
+import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
@@ -52,6 +53,8 @@ public interface Nexo {
 
     @NotNull Platform getPlatform();
 
+    @NotNull MinecraftPlatform minecraft();
+
     @Nullable Universe universe(@NotNull Side side);
 
     @Nullable Universe universe();
@@ -67,6 +70,8 @@ public interface Nexo {
     boolean validate(@NotNull Identity identity);
 
     boolean validate(@NotNull Unit<?> unit);
+
+    boolean validate(@NotNull Key<?> key);
 
     @Nullable <T extends Feature<T, U>, U extends Unit<T>> T getFeature(@NotNull Feature.Type<T, U> type, @NotNull Location location);
 

@@ -26,10 +26,6 @@ import java.util.function.Function;
 @SideExclusive(Side.CLIENT)
 public abstract class NexoBakedModel<M, U> implements BakedModel {
 
-    //TODO: Replace these with proper api provided keys when those are available
-    private static final @NotNull Key<Key.ModelLight> GUI_LOCATION = Key.create("minecraft", "gui");
-    private static final @NotNull Key<Key.ModelLight> BLOCK_LOCATION = Key.create("minecraft", "block");
-
     protected final @NotNull NexoUnbakedModel<M, U> model;
     protected final @NotNull Function<Material, TextureAtlasSprite> textureGetter;
     protected final @NotNull Matrix4f modelTransform;
@@ -90,7 +86,7 @@ public abstract class NexoBakedModel<M, U> implements BakedModel {
 
     @Override
     public final boolean usesBlockLight() {
-        return model.renderer.light(GUI_LOCATION) == null;
+        return guiLight() == null;
     }
 
     @Override
@@ -112,6 +108,11 @@ public abstract class NexoBakedModel<M, U> implements BakedModel {
         return model.renderer.light(key);
     }
 
+    public final @Nullable Vector3f guiLight() {
+        Key<Key.ModelLight> gui = model.nexo.minecraft().modelLights().gui();
+        return gui != null ? model.renderer.light(gui) : null;
+    }
+
     protected final @NotNull BakedMinecraftGraphics3D bake(@NotNull M value) {
         if (model.type == BlockState.class && value instanceof BlockState state) {
             return bakedByState.computeIfAbsent(state, ignored -> bakeUncached(value));
@@ -120,8 +121,10 @@ public abstract class NexoBakedModel<M, U> implements BakedModel {
     }
 
     private @NotNull BakedMinecraftGraphics3D bakeUncached(@NotNull M value) {
-        Vector3f blockLight = model.type == BlockState.class ? model.renderer.light(BLOCK_LOCATION) : null;
+        Key<Key.ModelLight> blockKey = model.nexo.minecraft().modelLights().block();
+        Vector3f blockLight = model.type == BlockState.class && blockKey != null ? model.renderer.light(blockKey) : null;
         return BakedMinecraftGraphics3D.bake(
+                model.nexo,
                 model.renderer,
                 model.factory.apply(value),
                 textureGetter,

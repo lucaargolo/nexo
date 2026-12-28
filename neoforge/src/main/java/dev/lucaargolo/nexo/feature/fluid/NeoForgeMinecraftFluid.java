@@ -6,7 +6,6 @@ import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Light;
-import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import dev.lucaargolo.nexo.util.MinecraftLight;
 import net.minecraft.core.BlockPos;
@@ -27,13 +26,14 @@ public class NeoForgeMinecraftFluid extends MinecraftFluid {
 
     @Override
     public @Nullable SoundUnit sound(@NotNull Key<Key.FluidSound> type, @NotNull FluidUnit unit) {
-        if (type.equals(MinecraftSound.FLUID_FILL)) {
+        var fluidSounds = this.nexo().minecraft().fluidSounds();
+        if (type.equals(fluidSounds.fill())) {
             return this.wrapSound(this.fluid().getFluidType().getSound(SoundActions.BUCKET_FILL));
         }
-        if (type.equals(MinecraftSound.FLUID_EMPTY)) {
+        if (type.equals(fluidSounds.empty())) {
             return this.wrapSound(this.fluid().getFluidType().getSound(SoundActions.BUCKET_EMPTY));
         }
-        if (type.equals(MinecraftSound.FLUID_VAPORIZE)) {
+        if (type.equals(fluidSounds.vaporize())) {
             return this.wrapSound(this.fluid().getFluidType().getSound(SoundActions.FLUID_VAPORIZE));
         }
         return null;

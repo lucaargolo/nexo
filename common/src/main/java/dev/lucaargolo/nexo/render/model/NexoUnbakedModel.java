@@ -33,12 +33,11 @@ import java.util.function.Function;
 @SideExclusive(Side.CLIENT)
 public final class NexoUnbakedModel<M, U> implements UnbakedModel {
 
+    final @NotNull NexoMinecraft nexo;
     final @NotNull Class<M> type;
     final @NotNull M base;
     final @NotNull Function<M, U> factory;
     final @NotNull StaticRenderer<Graphics3D, U> renderer;
-
-    private final @NotNull NexoMinecraft nexo;
 
     public NexoUnbakedModel(
             @NotNull NexoMinecraft nexo,
@@ -76,12 +75,13 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
                 textureGetter,
                 matrix,
                 renderer.shaded(),
-                getItemTransforms(renderer::transform),
+                getItemTransforms(nexo, renderer::transform),
                 getParticleSprite(renderer, textureGetter)
         );
     }
 
-    public static @NotNull UnbakedModel builtin(@NotNull Renderer<?, ?> renderer) {
+    public static @NotNull UnbakedModel builtin(@NotNull NexoMinecraft nexo, @NotNull Renderer<?, ?> renderer) {
+        Objects.requireNonNull(nexo, "nexo");
         Objects.requireNonNull(renderer, "renderer");
         return new UnbakedModel() {
             @Override
@@ -100,20 +100,23 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
                     @NotNull Function<Material, TextureAtlasSprite> pSpriteGetter,
                     @NotNull ModelState pState
             ) {
-                return new NexoBuiltInModel(getItemTransforms(renderer::transform), ItemOverrides.EMPTY, getParticleSprite(renderer, pSpriteGetter), renderer::light);
+                return new NexoBuiltInModel(nexo, getItemTransforms(nexo, renderer::transform), ItemOverrides.EMPTY, getParticleSprite(renderer, pSpriteGetter), renderer::light);
             }
         };
     }
 
-    public static @NotNull ItemTransforms getItemTransforms(@NotNull Function<Key<Key.ModelTransform>, Transform> function) {
-        ItemTransform thirdPersonRight = transform(function, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND);
-        ItemTransform thirdPersonLeft = transform(function, ItemDisplayContext.THIRD_PERSON_LEFT_HAND);
-        ItemTransform firstPersonRight = transform(function, ItemDisplayContext.FIRST_PERSON_RIGHT_HAND);
-        ItemTransform firstPersonLeft = transform(function, ItemDisplayContext.FIRST_PERSON_LEFT_HAND);
-        ItemTransform head = transform(function, ItemDisplayContext.HEAD);
-        ItemTransform gui = transform(function, ItemDisplayContext.GUI);
-        ItemTransform ground = transform(function, ItemDisplayContext.GROUND);
-        ItemTransform fixed = transform(function, ItemDisplayContext.FIXED);
+    public static @NotNull ItemTransforms getItemTransforms(
+            @NotNull NexoMinecraft nexo,
+            @NotNull Function<Key<Key.ModelTransform>, Transform> function
+    ) {
+        ItemTransform thirdPersonRight = transform(nexo, function, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND);
+        ItemTransform thirdPersonLeft = transform(nexo, function, ItemDisplayContext.THIRD_PERSON_LEFT_HAND);
+        ItemTransform firstPersonRight = transform(nexo, function, ItemDisplayContext.FIRST_PERSON_RIGHT_HAND);
+        ItemTransform firstPersonLeft = transform(nexo, function, ItemDisplayContext.FIRST_PERSON_LEFT_HAND);
+        ItemTransform head = transform(nexo, function, ItemDisplayContext.HEAD);
+        ItemTransform gui = transform(nexo, function, ItemDisplayContext.GUI);
+        ItemTransform ground = transform(nexo, function, ItemDisplayContext.GROUND);
+        ItemTransform fixed = transform(nexo, function, ItemDisplayContext.FIXED);
 
         if (ItemTransform.NO_TRANSFORM.equals(thirdPersonLeft)) {
             thirdPersonLeft = thirdPersonRight;
@@ -145,10 +148,22 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
     }
 
     private static @NotNull ItemTransform transform(
+            @NotNull NexoMinecraft nexo,
             @NotNull Function<Key<Key.ModelTransform>, Transform> function,
             @NotNull ItemDisplayContext context
     ) {
-        Key<Key.ModelTransform> key = Key.create("minecraft", context.getSerializedName());
+        var transforms = nexo.minecraft().modelTransforms();
+        Key<Key.ModelTransform> key = Objects.requireNonNull(switch (context) {
+            case NONE -> transforms.none();
+            case THIRD_PERSON_LEFT_HAND -> transforms.thirdpersonLefthand();
+            case THIRD_PERSON_RIGHT_HAND -> transforms.thirdpersonRighthand();
+            case FIRST_PERSON_LEFT_HAND -> transforms.firstpersonLefthand();
+            case FIRST_PERSON_RIGHT_HAND -> transforms.firstpersonRighthand();
+            case HEAD -> transforms.head();
+            case GUI -> transforms.gui();
+            case GROUND -> transforms.ground();
+            case FIXED -> transforms.fixed();
+        });
         Transform transform = function.apply(key);
         return new ItemTransform(
                 new Vector3f(transform.rotation()),
@@ -159,23 +174,37 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
 
     public static final class NexoBuiltInModel extends BuiltInModel {
 
-        private static final @NotNull Key<Key.ModelLight> GUI_LOCATION = Key.create("minecraft", "gui");
-
+        private final @NotNull NexoMinecraft nexo;
         private final @NotNull Function<Key<Key.ModelLight>, @Nullable Vector3f> light;
 
         private NexoBuiltInModel(
+                @NotNull NexoMinecraft nexo,
                 @NotNull ItemTransforms transforms,
                 @NotNull ItemOverrides overrides,
                 @NotNull TextureAtlasSprite particle,
                 @NotNull Function<Key<Key.ModelLight>, @Nullable Vector3f> light
         ) {
-            super(transforms, overrides, particle, light.apply(GUI_LOCATION) == null);
+            super(transforms, overrides, particle, guiLight(nexo, light) == null);
+            this.nexo = nexo;
             this.light = light;
         }
 
         public @Nullable Vector3f light(@NotNull Key<Key.ModelLight> key) {
             return light.apply(key);
         }
+
+        public @Nullable Vector3f guiLight() {
+            return guiLight(nexo, light);
+        }
+
+        private static @Nullable Vector3f guiLight(
+                @NotNull NexoMinecraft nexo,
+                @NotNull Function<Key<Key.ModelLight>, @Nullable Vector3f> light
+        ) {
+            Key<Key.ModelLight> gui = nexo.minecraft().modelLights().gui();
+            return gui != null ? light.apply(gui) : null;
+        }
+
     }
 
 }

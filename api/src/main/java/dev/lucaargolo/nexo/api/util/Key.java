@@ -4,13 +4,9 @@ import dev.lucaargolo.nexo.api.Nexo;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Map;
 import java.util.Objects;
-import java.util.concurrent.ConcurrentHashMap;
 
 public final class Key<T> extends Location {
-
-    private static final @NotNull Map<String, Map<String, Key<?>>> CACHE = new ConcurrentHashMap<>();
 
     private Key(@NotNull String namespace, @NotNull String path) {
         super(namespace, path);
@@ -21,27 +17,24 @@ public final class Key<T> extends Location {
     }
 
     @ApiStatus.Internal
-    public static <T> @NotNull Key<T> create(@NotNull String namespace, @NotNull String path) {
+    public static <T> @NotNull Key<T> create(@NotNull Nexo nexo, @NotNull String namespace, @NotNull String path) {
+        Objects.requireNonNull(nexo, "nexo");
         Objects.requireNonNull(namespace, "namespace");
         Objects.requireNonNull(path, "path");
         if (!Location.valid(namespace, false) || !Location.valid(path, true)) {
             throw new IllegalArgumentException("Invalid key: " + namespace + ":" + path);
         }
-        Key<?> key = CACHE
-            .computeIfAbsent(namespace, ns -> new ConcurrentHashMap<>())
-            .computeIfAbsent(path, p -> new Key<>(namespace, path));
-        Class<Key<T>> type = Nexo.type(Key.class);
-        return type.cast(key);
+        Key<T> key = new Key<>(namespace, path);
+        if (!nexo.validate(key)) {
+            throw new IllegalStateException("Key " + key + " is not valid for current platform");
+        }
+        return key;
     }
 
     @ApiStatus.Internal
-    public static <T> @NotNull Key<T> create(@NotNull Location location) {
+    public static <T> @NotNull Key<T> create(@NotNull Nexo nexo, @NotNull Location location) {
         Objects.requireNonNull(location, "location");
-        if (location instanceof Key<?> key) {
-            Class<Key<T>> type = Nexo.type(Key.class);
-            return type.cast(key);
-        }
-        return create(location.namespace(), location.path());
+        return create(nexo, location.namespace(), location.path());
     }
 
     public interface BlockShape { }

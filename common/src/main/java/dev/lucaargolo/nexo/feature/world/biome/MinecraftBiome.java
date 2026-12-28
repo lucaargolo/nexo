@@ -3,12 +3,13 @@ package dev.lucaargolo.nexo.feature.world.biome;
 import com.terraformersmc.biolith.api.biome.BiomePlacement;
 import com.terraformersmc.biolith.api.surface.SurfaceGeneration;
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.feature.world.biome.BiomeBase;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.util.Key;
+import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
-import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
 import dev.lucaargolo.nexo.mixin.world.BiomeAccessor;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
 import net.minecraft.core.Holder;
@@ -35,6 +36,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 public class MinecraftBiome extends BiomeBase {
@@ -44,21 +46,14 @@ public class MinecraftBiome extends BiomeBase {
     private static final int DEFAULT_WATER_FOG_COLOR = 0x050533;
     private static final int DEFAULT_SKY_COLOR = 0x78A7FF;
 
-    //TODO: Replace these with proper api provided keys when those are available
-    private static final @NotNull Key<Key.BiomeColor> FOG_COLOR = Key.create("minecraft", "fog");
-    private static final @NotNull Key<Key.BiomeColor> WATER_COLOR = Key.create("minecraft", "water");
-    private static final @NotNull Key<Key.BiomeColor> WATER_FOG_COLOR = Key.create("minecraft", "water_fog");
-    private static final @NotNull Key<Key.BiomeColor> SKY_COLOR = Key.create("minecraft", "sky");
-    private static final @NotNull Key<Key.BiomeColor> FOLIAGE_COLOR = Key.create("minecraft", "foliage");
-    private static final @NotNull Key<Key.BiomeColor> GRASS_COLOR = Key.create("minecraft", "grass");
-
-    private static final @NotNull Key<Key.BiomePrecipitation> PRECIPITATION_NONE = Key.create("minecraft", "none");
-    private static final @NotNull Key<Key.BiomePrecipitation> PRECIPITATION_RAIN = Key.create("minecraft", "rain");
-    private static final @NotNull Key<Key.BiomePrecipitation> PRECIPITATION_SNOW = Key.create("minecraft", "snow");
-
     private MinecraftBiome(@NotNull NexoMinecraft nexo, @NotNull Holder<Biome> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.BIOME, holder));
         MinecraftFeature.BIOME.identifyMinecraft(nexo, this, holder);
+    }
+
+    private MinecraftBiome(@NotNull NexoMinecraft nexo, @NotNull Location location) {
+        super(() -> null);
+        MinecraftFeature.BIOME.identify(nexo, this, location, true);
     }
 
     @Override
@@ -74,31 +69,33 @@ public class MinecraftBiome extends BiomeBase {
     @Override
     public @Nullable Key<Key.BiomePrecipitation> precipitation() {
         Biome biome = MinecraftFeature.BIOME.convert(this);
+        var precipitations = nexo().minecraft().biomePrecipitations();
         if (!biome.hasPrecipitation()) {
-            return PRECIPITATION_NONE;
+            return precipitations.none();
         }
-        return biome.getBaseTemperature() < 0.15F ? PRECIPITATION_SNOW : PRECIPITATION_RAIN;
+        return biome.getBaseTemperature() < 0.15F ? precipitations.snow() : precipitations.rain();
     }
 
     @Override
     public @Nullable Integer color(@NotNull Key<Key.BiomeColor> type) {
         Biome biome = MinecraftFeature.BIOME.convert(this);
-        if (type.equals(FOG_COLOR)) {
+        var colors = nexo().minecraft().biomeColors();
+        if (type.equals(colors.fog())) {
             return biome.getFogColor();
         }
-        if (type.equals(WATER_COLOR)) {
+        if (type.equals(colors.water())) {
             return biome.getWaterColor();
         }
-        if (type.equals(WATER_FOG_COLOR)) {
+        if (type.equals(colors.waterFog())) {
             return biome.getWaterFogColor();
         }
-        if (type.equals(SKY_COLOR)) {
+        if (type.equals(colors.sky())) {
             return biome.getSkyColor();
         }
-        if (type.equals(FOLIAGE_COLOR)) {
+        if (type.equals(colors.foliage())) {
             return biome.getFoliageColor();
         }
-        if (type.equals(GRASS_COLOR)) {
+        if (type.equals(colors.grass())) {
             return biome.getGrassColor(0, 0);
         }
         return null;
@@ -107,14 +104,15 @@ public class MinecraftBiome extends BiomeBase {
     @Override
     public @Nullable SoundUnit sound(@NotNull Key<Key.BiomeSound> type) {
         Biome biome = MinecraftFeature.BIOME.convert(this);
+        var sounds = nexo().minecraft().biomeSounds();
         Holder<SoundEvent> holder = null;
-        if (type.equals(MinecraftSound.BIOME_AMBIENT)) {
+        if (type.equals(sounds.ambient())) {
             holder = biome.getAmbientLoop().orElse(null);
-        } else if (type.equals(MinecraftSound.BIOME_MOOD)) {
+        } else if (type.equals(sounds.mood())) {
             holder = biome.getAmbientMood().map(mood -> mood.getSoundEvent()).orElse(null);
-        } else if (type.equals(MinecraftSound.BIOME_ADDITIONS)) {
+        } else if (type.equals(sounds.additions())) {
             holder = biome.getAmbientAdditions().map(additions -> additions.getSoundEvent()).orElse(null);
-        } else if (type.equals(MinecraftSound.BIOME_MUSIC)) {
+        } else if (type.equals(sounds.music())) {
             holder = biome.getBackgroundMusic().map(music -> music.getEvent()).orElse(null);
         }
         if (holder == null) {
@@ -129,7 +127,7 @@ public class MinecraftBiome extends BiomeBase {
         MobSpawnSettings settings = MinecraftFeature.BIOME.convert(this).getMobSettings();
         List<Spawn> result = new ArrayList<>();
         for (MobCategory mcCategory : MobCategory.values()) {
-            Key<Key.SpawnCategory> category = fromMobCategory(mcCategory);
+            Key<Key.SpawnCategory> category = fromMobCategory(nexo(), mcCategory);
             for (MobSpawnSettings.SpawnerData data : settings.getMobs(mcCategory).unwrap()) {
                 ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(data.type);
                 result.add(new Spawn(NexoMinecraft.id(key), category, data.getWeight().asInt(), data.minCount, data.maxCount));
@@ -184,37 +182,48 @@ public class MinecraftBiome extends BiomeBase {
         return new MinecraftBiome(nexo, holder);
     }
 
+    public static @NotNull BiomeBase reference(@NotNull NexoMinecraft nexo, @NotNull Location location) {
+        BiomeBase existing = MinecraftFeature.BIOME.lookup(location);
+        if (existing != null) {
+            return existing;
+        }
+        return MinecraftFeature.BIOME.index(new MinecraftBiome(nexo, location));
+    }
+
     public static Biome craft(NexoMinecraft nexo, BiomeBase biome) {
-        Integer fog = biome.color(FOG_COLOR);
-        Integer water = biome.color(WATER_COLOR);
-        Integer waterFog = biome.color(WATER_FOG_COLOR);
-        Integer sky = biome.color(SKY_COLOR);
+        var colors = nexo.minecraft().biomeColors();
+        var sounds = nexo.minecraft().biomeSounds();
+        var precipitations = nexo.minecraft().biomePrecipitations();
+        Integer fog = biome.color(Objects.requireNonNull(colors.fog()));
+        Integer water = biome.color(Objects.requireNonNull(colors.water()));
+        Integer waterFog = biome.color(Objects.requireNonNull(colors.waterFog()));
+        Integer sky = biome.color(Objects.requireNonNull(colors.sky()));
         BiomeSpecialEffects.Builder effects = new BiomeSpecialEffects.Builder()
                 .fogColor(fog != null ? fog : DEFAULT_FOG_COLOR)
                 .waterColor(water != null ? water : DEFAULT_WATER_COLOR)
                 .waterFogColor(waterFog != null ? waterFog : DEFAULT_WATER_FOG_COLOR)
                 .skyColor(sky != null ? sky : DEFAULT_SKY_COLOR);
-        Integer foliage = biome.color(FOLIAGE_COLOR);
+        Integer foliage = biome.color(Objects.requireNonNull(colors.foliage()));
         if (foliage != null) {
             effects.foliageColorOverride(foliage);
         }
-        Integer grass = biome.color(GRASS_COLOR);
+        Integer grass = biome.color(Objects.requireNonNull(colors.grass()));
         if (grass != null) {
             effects.grassColorOverride(grass);
         }
-        SoundUnit ambient = biome.sound(MinecraftSound.BIOME_AMBIENT);
+        SoundUnit ambient = biome.sound(Objects.requireNonNull(sounds.ambient()));
         if (ambient != null) {
             effects.ambientLoopSound(MinecraftFeature.SOUND.holder(ambient.feature()));
         }
-        SoundUnit mood = biome.sound(MinecraftSound.BIOME_MOOD);
+        SoundUnit mood = biome.sound(Objects.requireNonNull(sounds.mood()));
         if (mood != null) {
             effects.ambientMoodSound(new AmbientMoodSettings(MinecraftFeature.SOUND.holder(mood.feature()), 6000, 8, 2.0));
         }
-        SoundUnit additions = biome.sound(MinecraftSound.BIOME_ADDITIONS);
+        SoundUnit additions = biome.sound(Objects.requireNonNull(sounds.additions()));
         if (additions != null) {
             effects.ambientAdditionsSound(new AmbientAdditionsSettings(MinecraftFeature.SOUND.holder(additions.feature()), 0.0111));
         }
-        SoundUnit music = biome.sound(MinecraftSound.BIOME_MUSIC);
+        SoundUnit music = biome.sound(Objects.requireNonNull(sounds.music()));
         if (music != null) {
             effects.backgroundMusic(Musics.createGameMusic(MinecraftFeature.SOUND.holder(music.feature())));
         }
@@ -227,17 +236,17 @@ public class MinecraftBiome extends BiomeBase {
         Key<Key.BiomePrecipitation> precipitation = biome.precipitation();
         if (precipitation == null) {
             if (biome.humidity() <= 0.0F) {
-                precipitation = PRECIPITATION_NONE;
+                precipitation = Objects.requireNonNull(precipitations.none());
             } else {
-                precipitation = biome.temperature() < 0.0F ? PRECIPITATION_SNOW : PRECIPITATION_RAIN;
+                precipitation = Objects.requireNonNull(biome.temperature() < 0.0F ? precipitations.snow() : precipitations.rain());
             }
         }
         float temperature = (float) toMinecraft(biome.temperature());
-        if (precipitation.equals(PRECIPITATION_SNOW)) {
+        if (precipitation.equals(precipitations.snow())) {
             temperature = Math.min(0.14F, temperature);
         }
         return new Biome.BiomeBuilder()
-                .hasPrecipitation(!precipitation.equals(PRECIPITATION_NONE))
+                .hasPrecipitation(!precipitation.equals(precipitations.none()))
                 .temperature(temperature)
                 .downfall(biome.humidity())
                 .specialEffects(effects.build())
@@ -257,8 +266,18 @@ public class MinecraftBiome extends BiomeBase {
         return MobCategory.MISC;
     }
 
-    private static @NotNull Key<Key.SpawnCategory> fromMobCategory(@NotNull MobCategory category) {
-        return Key.create("minecraft", category.getName());
+    private static @NotNull Key<Key.SpawnCategory> fromMobCategory(@NotNull Nexo nexo, @NotNull MobCategory category) {
+        var categories = nexo.minecraft().spawnCategories();
+        return Objects.requireNonNull(switch (category) {
+            case MONSTER -> categories.monster();
+            case CREATURE -> categories.creature();
+            case AMBIENT -> categories.ambient();
+            case AXOLOTLS -> categories.axolotls();
+            case UNDERGROUND_WATER_CREATURE -> categories.undergroundWaterCreature();
+            case WATER_CREATURE -> categories.waterCreature();
+            case WATER_AMBIENT -> categories.waterAmbient();
+            case MISC -> categories.misc();
+        });
     }
 
     private static void registerSurface(BiomeBase biome, ResourceKey<Biome> key, Set<ResourceLocation> worlds) {

@@ -25,6 +25,7 @@ import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
 import dev.lucaargolo.nexo.api.language.Language;
+import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
 import dev.lucaargolo.nexo.api.render.Graphics2D;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.role.Role;
@@ -49,6 +50,7 @@ import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.audio.MinecraftAudioHandler;
 import dev.lucaargolo.nexo.builtin.NexoBuiltinHandler;
 import dev.lucaargolo.nexo.particle.MinecraftParticleHandler;
+import dev.lucaargolo.nexo.platform.MinecraftPlatformImpl;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.fluid.MinecraftFluid;
 import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
@@ -158,8 +160,11 @@ public abstract class NexoMinecraft implements Nexo {
     private final Map<Class<?>, Map<Event.Priority, CopyOnWriteArrayList<Predicate<?>>>> listeners = new ConcurrentHashMap<>();
     private final Map<ResourceKey<LootTable>, MinecraftLoot> wrappedLoots = new ConcurrentHashMap<>();
     private final Map<Resource.Type<?>, Map<Location, Resource<?>>> resources = new ConcurrentHashMap<>();
+    private final @NotNull Set<@NotNull Location> pendingKeys = ConcurrentHashMap.newKeySet();
+    private final @NotNull MinecraftPlatform minecraftPlatform;
 
     public NexoMinecraft() {
+        this.minecraftPlatform = new MinecraftPlatformImpl(this);
         this.builtinHandler = new NexoBuiltinHandler(this);
         this.discoveryHandler = Utils.loadPlatformClass(this, NexoModDiscoveryHandler.class, this);
         this.testHandler = Utils.loadPlatformClass(this, MinecraftTestHandler.class, this);
@@ -329,6 +334,11 @@ public abstract class NexoMinecraft implements Nexo {
                 || unit instanceof MinecraftParticleUnit
                 || unit instanceof MinecraftRecipeUnit
                 || unit instanceof MinecraftTestUnit;
+    }
+
+    @Override
+    public boolean validate(@NotNull Key<?> key) {
+        return this.pendingKeys.remove(Location.of(key.namespace(), key.path()));
     }
 
     @Override
@@ -611,6 +621,11 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     @Override
+    public @NotNull MinecraftPlatform minecraft() {
+        return this.minecraftPlatform;
+    }
+
+    @Override
     public @Nullable Universe universe(@NotNull Side side) {
         if (side.isServer()) {
             MinecraftServer server = this.getServer();
@@ -888,6 +903,16 @@ public abstract class NexoMinecraft implements Nexo {
             }
         }
         return false;
+    }
+
+    public <T> @NotNull Key<T> createKey(@NotNull String namespace, @NotNull String path) {
+        Location location = Location.of(namespace, path);
+        this.pendingKeys.add(location);
+        try {
+            return Key.create(this, namespace, path);
+        } finally {
+            this.pendingKeys.remove(location);
+        }
     }
 
     protected final void init() {

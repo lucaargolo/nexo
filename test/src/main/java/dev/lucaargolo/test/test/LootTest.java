@@ -88,7 +88,7 @@ public final class LootTest {
                 .build(), LOOT_BLOCK);
 
         // Multi-vault (item + fluid) loot table
-        FluidBase water = nexo.getFeature(Feature.Type.FLUID, Location.of("minecraft", "water"));
+        FluidBase water = nexo.minecraft().fluids().water();
         LootBase mixedLoot = nexo.registerFeature(SimpleLoot.builder()
                 .tag(CUSTOM_LOOT_TAG)
                 .pool(LootPool.builder()
@@ -199,11 +199,11 @@ public final class LootTest {
 
                         // Vanilla block loot via BlockBase.loot()
                         BlockBase dirtBlock = TestAssertions.assertNotNull(
-                                nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "dirt")),
+                                nexo.minecraft().blocks().dirt(),
                                 "Missing minecraft:dirt block"
                         );
                         ItemBase dirtItem = TestAssertions.assertNotNull(
-                                nexo.getFeature(Feature.Type.ITEM, Location.of("minecraft", "dirt")),
+                                nexo.minecraft().items().dirt(),
                                 "Missing minecraft:dirt item"
                         );
                         LootBase dirtLoot = TestAssertions.assertNotNull(dirtBlock.loot(), "minecraft:dirt must expose a LootBase");
@@ -220,14 +220,16 @@ public final class LootTest {
                         TestAssertions.assertTrue(dirtUnit.generate(new Random(42L)), "Vanilla dirt loot generation must succeed");
                         TestAssertions.assertEquals(1, countItem(dirtDrops, dirtItem), "Breaking dirt must generate 1x minecraft:dirt");
 
-                        // Vanilla chest loot via WorldUnit.loot(Location)
-                        Optional<LootBase> dungeonChest = world.loot(Location.of("minecraft", "chests/simple_dungeon"));
-                        TestAssertions.assertTrue(dungeonChest.isPresent(), "WorldUnit.loot must find minecraft:chests/simple_dungeon");
-                        TestAssertions.assertTrue(dungeonChest.get().has(ContainerLootRole.class), "Vanilla chest loot must carry ContainerLootRole");
+                        // Vanilla chest loot via MinecraftPlatform.loots()
+                        LootBase dungeonChest = TestAssertions.assertNotNull(
+                                nexo.minecraft().loots().chestsSimpleDungeon(),
+                                "MinecraftPlatform.loots() must expose minecraft:chests/simple_dungeon"
+                        );
+                        TestAssertions.assertTrue(dungeonChest.has(ContainerLootRole.class), "Vanilla chest loot must carry ContainerLootRole");
 
                         TestVaults.MemoryItemGridVault chestVault = new TestVaults.MemoryItemGridVault(nexo, 9, 3);
                         LootUnit chestUnit = world.loot(
-                                dungeonChest.get(),
+                                dungeonChest,
                                 new TestVaults.MapVaultProvider().put(ItemUnit.class, "inventory", chestVault),
                                 new ContainerLootRole(new Vector3i(0, 64, 0), null)
                         );

@@ -1,7 +1,6 @@
 package dev.lucaargolo.test.test;
 
 import dev.lucaargolo.nexo.api.Nexo;
-import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
@@ -11,7 +10,6 @@ import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Key;
-import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.test.NexoTestMod;
 import dev.lucaargolo.test.util.TestAssertions;
 import org.jetbrains.annotations.NotNull;
@@ -29,19 +27,18 @@ public final class WorldFluidTest {
         nexo.registerFeature(SimpleTest.server()
                 .onServer(test -> {
                     WorldUnit overworld = Objects.requireNonNull(test.world());
-                    WorldUnit nether = Objects.requireNonNull(test.world(Location.of("minecraft", "the_nether")));
-                    FluidBase water = Objects.requireNonNull(nexo.getFeature(Feature.Type.FLUID, Location.of("minecraft", "water")));
-                    FluidBase lava = Objects.requireNonNull(nexo.getFeature(Feature.Type.FLUID, Location.of("minecraft", "lava")));
-                    BlockBase air = Objects.requireNonNull(nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "air")));
-                    BlockBase stone = Objects.requireNonNull(nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "stone")));
-                    BlockBase grassBlock = Objects.requireNonNull(nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "grass_block")));
-                    BlockBase shortGrass = Objects.requireNonNull(nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "short_grass")));
-                    BlockBase oakStairs = Objects.requireNonNull(nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", "oak_stairs")));
+                    WorldUnit nether = Objects.requireNonNull(test.world(Objects.requireNonNull(nexo.minecraft().worlds().theNether()).location()));
+                    FluidBase water = Objects.requireNonNull(nexo.minecraft().fluids().water());
+                    FluidBase lava = Objects.requireNonNull(nexo.minecraft().fluids().lava());
+                    BlockBase air = Objects.requireNonNull(nexo.minecraft().blocks().air());
+                    BlockBase stone = Objects.requireNonNull(nexo.minecraft().blocks().stone());
+                    BlockBase grassBlock = Objects.requireNonNull(nexo.minecraft().blocks().grassBlock());
+                    BlockBase shortGrass = Objects.requireNonNull(nexo.minecraft().blocks().shortGrass());
+                    BlockBase oakStairs = Objects.requireNonNull(nexo.minecraft().blocks().oakStairs());
 
                     // 1. FluidBase sound(Key, FluidUnit)
-                    //TODO: Replace these with proper api provided keys when those are available
-                    Key<Key.FluidSound> fillKey = Key.create("minecraft", "fill");
-                    Key<Key.FluidSound> emptyKey = Key.create("minecraft", "empty");
+                    Key<Key.FluidSound> fillKey = Objects.requireNonNull(nexo.minecraft().fluidSounds().fill());
+                    Key<Key.FluidSound> emptyKey = Objects.requireNonNull(nexo.minecraft().fluidSounds().empty());
                     SoundUnit waterFill = TestAssertions.assertNotNull(water.sound(fillKey, nexo.unit(water)), "Water fill sound should not be null");
                     SoundUnit waterEmpty = TestAssertions.assertNotNull(water.sound(emptyKey, nexo.unit(water)), "Water empty sound should not be null");
                     SoundUnit lavaFill = TestAssertions.assertNotNull(lava.sound(fillKey, nexo.unit(lava)), "Lava fill sound should not be null");

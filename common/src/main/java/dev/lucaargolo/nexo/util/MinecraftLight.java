@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.util;
 
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Light;
 import dev.lucaargolo.nexo.api.util.math.FloatCurve;
@@ -10,10 +11,6 @@ import org.jetbrains.annotations.Nullable;
 public final class MinecraftLight {
 
     private static final @NotNull FloatCurve LINEAR_FALLOFF = FloatCurve.linear(1.0F, 0.0F);
-
-    //TODO: Replace these with proper api provided keys when those are available
-    public static final @NotNull Key<Key.LightLayer> BLOCK = Key.create("minecraft", "block");
-    public static final @NotNull Key<Key.LightLayer> SKY = Key.create("minecraft", "sky");
 
     private MinecraftLight() {
 
@@ -69,11 +66,11 @@ public final class MinecraftLight {
         return Light.minecraft(level);
     }
 
-    public static @Nullable LightLayer toLightLayer(@NotNull Key<Key.LightLayer> key) {
-        if (key.equals(BLOCK)) {
+    public static @Nullable LightLayer toLightLayer(@NotNull Nexo nexo, @NotNull Key<Key.LightLayer> key) {
+        if (key.equals(nexo.minecraft().lightLayers().block())) {
             return LightLayer.BLOCK;
         }
-        if (key.equals(SKY)) {
+        if (key.equals(nexo.minecraft().lightLayers().sky())) {
             return LightLayer.SKY;
         }
         return null;

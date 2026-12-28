@@ -22,10 +22,6 @@ import org.jetbrains.annotations.NotNull;
 
 public final class AttributeModifierTest {
 
-    public static final Location MAX_HEALTH = Location.of("minecraft", "generic/max_health");
-    public static final Location MOVEMENT_SPEED = Location.of("minecraft", "generic/movement_speed");
-    public static final Location INTERACTION_RANGE = Location.of("minecraft", "player/block_interaction_range");
-
     public static final Location POWER_DATA_ID = NexoTestMod.id("test_power");
     public static final Location LABEL_DATA_ID = NexoTestMod.id("test_label");
     public static final Location FLAG_DATA_ID = NexoTestMod.id("test_flag");
@@ -56,16 +52,16 @@ public final class AttributeModifierTest {
                             "nexo:data_modifiers must not be exposed as a DataBase feature"
                     );
 
-                    // 1. Vanilla attributes indexed with '/' instead of '.'
-                    DataBase<Double> maxHealth = (DataBase<Double>) nexo.getFeature(Feature.Type.data(), MAX_HEALTH);
-                    DataBase<Double> movementSpeed = (DataBase<Double>) nexo.getFeature(Feature.Type.data(), MOVEMENT_SPEED);
-                    DataBase<Double> interactionRange = (DataBase<Double>) nexo.getFeature(Feature.Type.data(), INTERACTION_RANGE);
+                    // 1. Vanilla attributes via MinecraftPlatform.data()
+                    DataBase<Double> maxHealth = nexo.minecraft().attributes().maxHealth();
+                    DataBase<Double> movementSpeed = nexo.minecraft().attributes().movementSpeed();
+                    DataBase<Double> interactionRange = nexo.minecraft().attributes().blockInteractionRange();
                     TestAssertions.assertTrue(maxHealth != null, "minecraft:generic/max_health must be indexed");
                     TestAssertions.assertTrue(movementSpeed != null, "minecraft:generic/movement_speed must be indexed");
                     TestAssertions.assertTrue(interactionRange != null, "minecraft:player/block_interaction_range must be indexed");
 
                     // 2. EntityBase.initialData() and EntityUnit.data() expose living entity attributes
-                    EntityBase playerType = nexo.getFeature(Feature.Type.ENTITY, Location.of("minecraft", "player"));
+                    EntityBase playerType = nexo.minecraft().entities().player();
                     TestAssertions.assertTrue(playerType != null, "minecraft:player entity must be indexed");
                     TestAssertions.assertTrue(playerType.initialData().contains(maxHealth), "Player initialData() must include max_health");
                     TestAssertions.assertTrue(player.data().contains(maxHealth), "Player unit data() must include max_health");
@@ -216,7 +212,7 @@ public final class AttributeModifierTest {
                     }
 
                     // 7. Generic modifiers on ItemUnit + WorldUnit + Universe
-                    ItemBase diamond = nexo.getFeature(Feature.Type.ITEM, Location.of("minecraft", "diamond"));
+                    ItemBase diamond = nexo.minecraft().items().diamond();
                     TestAssertions.assertTrue(diamond != null, "minecraft:diamond must be indexed");
                     ItemUnit stack = nexo.unit(diamond);
                     stack.setData(powerData, 10);
@@ -263,8 +259,8 @@ public final class AttributeModifierTest {
                     universe.setData(powerData, null);
                 })
                 .onClient(unit -> {
-                    DataBase<Double> maxHealth = (DataBase<Double>) nexo.getFeature(Feature.Type.data(), MAX_HEALTH);
-                    DataBase<Double> movementSpeed = (DataBase<Double>) nexo.getFeature(Feature.Type.data(), MOVEMENT_SPEED);
+                    DataBase<Double> maxHealth = nexo.minecraft().attributes().maxHealth();
+                    DataBase<Double> movementSpeed = nexo.minecraft().attributes().movementSpeed();
                     TestAssertions.assertTrue(maxHealth != null && movementSpeed != null, "Client must have attributes indexed");
 
                     unit.await("check_client_replace");

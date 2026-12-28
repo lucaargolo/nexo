@@ -1,7 +1,6 @@
 package dev.lucaargolo.test.util;
 
 import dev.lucaargolo.nexo.api.Nexo;
-import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.DataProvider;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
@@ -16,7 +15,6 @@ import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
-import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -35,12 +33,12 @@ public final class TestVaults {
     }
 
     public static @NotNull ItemUnit emptyItem(@NotNull Nexo nexo) {
-        ItemBase air = Objects.requireNonNull(nexo.getFeature(Feature.Type.ITEM, Location.of("minecraft", "air")), "Missing air item");
+        ItemBase air = Objects.requireNonNull(nexo.minecraft().items().air(), "Missing air item");
         return nexo.unit(air, 0);
     }
 
     public static @NotNull FluidUnit emptyFluid(@NotNull Nexo nexo) {
-        FluidBase empty = Objects.requireNonNull(nexo.getFeature(Feature.Type.FLUID, Location.of("minecraft", "empty")), "Missing empty fluid");
+        FluidBase empty = Objects.requireNonNull(nexo.minecraft().fluids().empty(), "Missing empty fluid");
         return nexo.unit(empty);
     }
 
