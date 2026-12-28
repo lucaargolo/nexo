@@ -18,14 +18,7 @@ public class Button extends Widget {
     private @NotNull Text text;
     private boolean hovered = false;
 
-    public Button(
-            float x,
-            float y,
-            float width,
-            float height,
-            @NotNull Text text,
-            @NotNull Runnable action
-    ) {
+    public Button(float x, float y, float width, float height, @NotNull Text text, @NotNull Runnable action) {
         super(x, y, width, height);
         this.text = text;
         this.action = action;

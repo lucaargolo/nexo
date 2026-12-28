@@ -115,11 +115,7 @@ public final class MinecraftLanguageHandler implements Language {
         entries = Map.copyOf(merged);
     }
 
-    private void loadPackagedLocale(
-            @NotNull Nexo.Mod mod,
-            @NotNull String locale,
-            @NotNull Map<String, String> loaded
-    ) {
+    private void loadPackagedLocale(@NotNull Nexo.Mod mod, @NotNull String locale, @NotNull Map<String, String> loaded) {
         if (Nexo.MOD_ID.equals(mod.value())) {
             return;
         }

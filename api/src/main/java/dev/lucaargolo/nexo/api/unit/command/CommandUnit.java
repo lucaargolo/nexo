@@ -30,13 +30,7 @@ public abstract class CommandUnit extends Unit<CommandBase> implements SideProvi
     private final @NotNull Map<@NotNull String, @NotNull Object> arguments = new LinkedHashMap<>();
 
     @ApiStatus.Internal
-    protected CommandUnit(
-            @NotNull Nexo nexo,
-            @NotNull CommandBase feature,
-            @Nullable Node node,
-            @NotNull String input,
-            @NotNull Map<@NotNull String, ?> arguments
-    ) {
+    protected CommandUnit(@NotNull Nexo nexo, @NotNull CommandBase feature, @Nullable Node node, @NotNull String input, @NotNull Map<@NotNull String, ?> arguments) {
         super(nexo, feature, feature.role());
         this.node = node;
         this.input = Objects.requireNonNull(input, "input");

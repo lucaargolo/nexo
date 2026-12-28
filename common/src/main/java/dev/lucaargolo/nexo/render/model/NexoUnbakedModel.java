@@ -63,11 +63,7 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
     }
 
     @Override
-    public @NotNull BakedModel bake(
-            @NotNull ModelBaker baker,
-            @NotNull Function<Material, TextureAtlasSprite> textureGetter,
-            @NotNull ModelState modelState
-    ) {
+    public @NotNull BakedModel bake(@NotNull ModelBaker baker, @NotNull Function<Material, TextureAtlasSprite> textureGetter, @NotNull ModelState modelState) {
         Transformation transformation = modelState.getRotation();
         Matrix4f matrix = transformation.getMatrix();
         return Utils.loadPlatformClass(this.nexo, NexoBakedModel.class,
@@ -95,20 +91,13 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
             }
 
             @Override
-            public BakedModel bake(
-                    @NotNull ModelBaker pBaker,
-                    @NotNull Function<Material, TextureAtlasSprite> pSpriteGetter,
-                    @NotNull ModelState pState
-            ) {
+            public BakedModel bake(@NotNull ModelBaker pBaker, @NotNull Function<Material, TextureAtlasSprite> pSpriteGetter, @NotNull ModelState pState) {
                 return new NexoBuiltInModel(nexo, getItemTransforms(nexo, renderer::transform), ItemOverrides.EMPTY, getParticleSprite(renderer, pSpriteGetter), renderer::light);
             }
         };
     }
 
-    public static @NotNull ItemTransforms getItemTransforms(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Function<Key<Key.ModelTransform>, Transform> function
-    ) {
+    public static @NotNull ItemTransforms getItemTransforms(@NotNull NexoMinecraft nexo, @NotNull Function<Key<Key.ModelTransform>, Transform> function) {
         ItemTransform thirdPersonRight = transform(nexo, function, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND);
         ItemTransform thirdPersonLeft = transform(nexo, function, ItemDisplayContext.THIRD_PERSON_LEFT_HAND);
         ItemTransform firstPersonRight = transform(nexo, function, ItemDisplayContext.FIRST_PERSON_RIGHT_HAND);
@@ -137,10 +126,7 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
         );
     }
 
-    private static @NotNull TextureAtlasSprite getParticleSprite(
-            @NotNull Renderer<?, ?> renderer,
-            @NotNull Function<Material, TextureAtlasSprite> textureGetter
-    ) {
+    private static @NotNull TextureAtlasSprite getParticleSprite(@NotNull Renderer<?, ?> renderer, @NotNull Function<Material, TextureAtlasSprite> textureGetter) {
         @SuppressWarnings("checkstyle:NoFullyQualifiedClassName")
         dev.lucaargolo.nexo.api.render.Material<?> particle = renderer.material("particle");
         Location location = particle == null ? null : particle.location();
@@ -197,10 +183,7 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
             return guiLight(nexo, light);
         }
 
-        private static @Nullable Vector3f guiLight(
-                @NotNull NexoMinecraft nexo,
-                @NotNull Function<Key<Key.ModelLight>, @Nullable Vector3f> light
-        ) {
+        private static @Nullable Vector3f guiLight(@NotNull NexoMinecraft nexo, @NotNull Function<Key<Key.ModelLight>, @Nullable Vector3f> light) {
             Key<Key.ModelLight> gui = nexo.minecraft().modelLights().gui();
             return gui != null ? light.apply(gui) : null;
         }

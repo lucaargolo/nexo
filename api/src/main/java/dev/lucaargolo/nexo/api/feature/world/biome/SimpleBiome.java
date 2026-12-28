@@ -144,23 +144,11 @@ public final class SimpleBiome extends BiomeBase {
             return this;
         }
 
-        public @NotNull Builder spawn(
-                @NotNull Location entity,
-                @NotNull Key<Key.SpawnCategory> category,
-                int weight,
-                int minCount,
-                int maxCount
-        ) {
+        public @NotNull Builder spawn(@NotNull Location entity, @NotNull Key<Key.SpawnCategory> category, int weight, int minCount, int maxCount) {
             return spawn(new Spawn(entity, category, weight, minCount, maxCount));
         }
 
-        public @NotNull Builder spawn(
-                @NotNull EntityBase entity,
-                @NotNull Key<Key.SpawnCategory> category,
-                int weight,
-                int minCount,
-                int maxCount
-        ) {
+        public @NotNull Builder spawn(@NotNull EntityBase entity, @NotNull Key<Key.SpawnCategory> category, int weight, int minCount, int maxCount) {
             return spawn(new Spawn(entity.location(), category, weight, minCount, maxCount));
         }
 

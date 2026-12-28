@@ -12,30 +12,27 @@ import java.util.List;
  * constructors, and records:
  * - Empty parameter lists must stay on a single line.
  * - Non-empty parameter lists must be either:
- *   1. All on one line (within maxSingleLineLength and maxSingleLineParameters), or
- *   2. Wrapped with '(' on the declaration line, each parameter on its own line,
- *      and ')' on its own line after the last parameter.
- * - Single-parameter lists that fit within maxSingleLineLength must not be wrapped.
+ *   1. All on one line (within maxSingleLineLength), or
+ *   2. Wrapped with '(' on the declaration line, each parameter on its own line
+ *      (except intentional groups of unannotated parameters sharing the same
+ *      primitive type, within maxSingleLineLength), and ')' on its own line
+ *      after the last parameter.
+ * - Parameter lists that fit within maxSingleLineLength must not be wrapped.
  */
 public class ParameterWrappingCheck extends AbstractCheck {
 
-    private int maxSingleLineLength = 140;
-    private int maxSingleLineParameters = 5;
+    private int maxSingleLineLength = 165;
 
     public void setMaxSingleLineLength(int maxSingleLineLength) {
         this.maxSingleLineLength = maxSingleLineLength;
     }
 
-    public void setMaxSingleLineParameters(int maxSingleLineParameters) {
-        this.maxSingleLineParameters = maxSingleLineParameters;
-    }
-
     @Override
     public int[] getDefaultTokens() {
         return new int[]{
-                TokenTypes.METHOD_DEF,
-                TokenTypes.CTOR_DEF,
-                TokenTypes.RECORD_DEF
+            TokenTypes.METHOD_DEF,
+            TokenTypes.CTOR_DEF,
+            TokenTypes.RECORD_DEF
         };
     }
 
@@ -84,10 +81,7 @@ public class ParameterWrappingCheck extends AbstractCheck {
 
         if (openLine == closeLine) {
             int lineLength = getLine(openLine - 1).length();
-            if (params.size() > maxSingleLineParameters) {
-                log(lparen, "Parameter list has {0} parameters (max {1} on a single line); wrap one parameter per line.",
-                        params.size(), maxSingleLineParameters);
-            } else if (lineLength > maxSingleLineLength) {
+            if (lineLength > maxSingleLineLength) {
                 log(lparen, "Single-line parameter declaration is {0} chars (max {1}); wrap one parameter per line.",
                         lineLength, maxSingleLineLength);
             }
@@ -95,34 +89,106 @@ public class ParameterWrappingCheck extends AbstractCheck {
         }
 
         // Multi-line layout checks
-        if (params.size() == 1) {
-            int openLineLen = getLine(openLine - 1).length();
-            int paramLineLen = getLine(minLine(params.get(0)) - 1).trim().length();
-            int closeLineLen = getLine(closeLine - 1).trim().length();
-            if (openLineLen + paramLineLen + closeLineLen <= maxSingleLineLength) {
-                log(lparen, "Single-parameter list fits on one line (max {0} chars); do not wrap.",
-                        maxSingleLineLength);
-                return;
+        boolean canCollapse = true;
+        String openText = getLine(openLine - 1);
+        String closeText = getLine(closeLine - 1).trim();
+        if (openText.contains("//") || openText.contains("/*")) {
+            canCollapse = false;
+        }
+        int collapsedLength = openText.length() + closeText.length();
+        int countedLines = 0;
+        int lastCountedLine = -1;
+        for (int i = 0; i < params.size() && canCollapse; i++) {
+            DetailAST param = params.get(i);
+            int paramStart = minLine(param);
+            int paramEnd = maxLine(param);
+            if (paramStart != paramEnd) {
+                canCollapse = false;
+                break;
             }
+            if (paramStart == lastCountedLine) {
+                continue;
+            }
+            lastCountedLine = paramStart;
+            String lineText = getLine(paramStart - 1).trim();
+            if (lineText.contains("//") || lineText.contains("/*")) {
+                canCollapse = false;
+                break;
+            }
+            collapsedLength += lineText.length();
+            if (countedLines > 0) {
+                collapsedLength += 1;
+            }
+            countedLines++;
+        }
+        if (canCollapse && collapsedLength <= maxSingleLineLength) {
+            log(lparen, "Parameter list fits on one line ({0} chars, max {1}); do not wrap.",
+                    collapsedLength, maxSingleLineLength);
+            return;
         }
 
         int prevEndLine = openLine;
+        int groupLine = -1;
+        int groupPrimitiveType = -1;
+        int lastCheckedGroupedLine = -1;
         for (DetailAST param : params) {
             int paramStart = minLine(param);
             int paramEnd = maxLine(param);
+            int primType = paramStart == paramEnd ? primitiveTypeToken(param) : -1;
             if (paramStart <= prevEndLine) {
                 if (prevEndLine == openLine) {
                     log(param, "First parameter in a multi-line parameter list must start on a new line after '('.");
-                } else {
-                    log(param, "Each parameter in a multi-line parameter list must be on its own line.");
+                } else if (paramStart != groupLine || primType == -1 || primType != groupPrimitiveType) {
+                    log(param, "Each parameter in a multi-line parameter list must be on its own line, "
+                            + "unless grouping unannotated parameters of the same primitive type.");
+                } else if (paramStart != lastCheckedGroupedLine) {
+                    lastCheckedGroupedLine = paramStart;
+                    int lineLength = getLine(paramStart - 1).length();
+                    if (lineLength > maxSingleLineLength) {
+                        log(param, "Grouped parameter line is {0} chars (max {1}).",
+                                lineLength, maxSingleLineLength);
+                    }
                 }
+            } else {
+                groupLine = paramStart;
+                groupPrimitiveType = primType;
             }
-            prevEndLine = paramEnd;
+            prevEndLine = Math.max(prevEndLine, paramEnd);
         }
 
         if (closeLine <= prevEndLine) {
             log(rparen, "Closing ')' of a multi-line parameter list must be on its own line.");
         }
+    }
+
+    private static int primitiveTypeToken(DetailAST param) {
+        if (param.findFirstToken(TokenTypes.ELLIPSIS) != null) {
+            return -1;
+        }
+        DetailAST modifiers = param.findFirstToken(TokenTypes.MODIFIERS);
+        if (modifiers != null && modifiers.findFirstToken(TokenTypes.ANNOTATION) != null) {
+            return -1;
+        }
+        DetailAST annotations = param.findFirstToken(TokenTypes.ANNOTATIONS);
+        if (annotations != null && annotations.findFirstToken(TokenTypes.ANNOTATION) != null) {
+            return -1;
+        }
+        DetailAST type = param.findFirstToken(TokenTypes.TYPE);
+        if (type == null || type.getChildCount() != 1) {
+            return -1;
+        }
+        int tokenType = type.getFirstChild().getType();
+        return switch (tokenType) {
+            case TokenTypes.LITERAL_BOOLEAN,
+                    TokenTypes.LITERAL_BYTE,
+                    TokenTypes.LITERAL_CHAR,
+                    TokenTypes.LITERAL_SHORT,
+                    TokenTypes.LITERAL_INT,
+                    TokenTypes.LITERAL_LONG,
+                    TokenTypes.LITERAL_FLOAT,
+                    TokenTypes.LITERAL_DOUBLE -> tokenType;
+            default -> -1;
+        };
     }
 
     private static int minLine(DetailAST node) {

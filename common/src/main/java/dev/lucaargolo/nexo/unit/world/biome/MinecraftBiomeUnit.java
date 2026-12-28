@@ -14,13 +14,7 @@ public final class MinecraftBiomeUnit extends BiomeUnit {
     private final @Nullable WorldUnit world;
     private final @Nullable Vector3i position;
 
-    public MinecraftBiomeUnit(
-            @NotNull NexoMinecraft nexo,
-            @NotNull BiomeBase feature,
-            @Nullable Role role,
-            @Nullable WorldUnit world,
-            @Nullable Vector3i position
-    ) {
+    public MinecraftBiomeUnit(@NotNull NexoMinecraft nexo, @NotNull BiomeBase feature, @Nullable Role role, @Nullable WorldUnit world, @Nullable Vector3i position) {
         super(nexo, feature, role);
         this.world = world;
         this.position = position != null ? new Vector3i(position) : null;

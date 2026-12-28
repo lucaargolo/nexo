@@ -142,7 +142,7 @@ public class NeoForgeMinecraftEntityUnit<E extends Entity> extends MinecraftEnti
 
     @Override
     public @NotNull <U extends Unit<?>> Set<String> vaults(@NotNull Class<U> type) {
-        if(type == ItemUnit.class) {
+        if (type == ItemUnit.class) {
             if (this.itemHandler() != null) {
                 return ImmutableSet.<String>builder()
                         .addAll(super.vaults(type))
@@ -158,7 +158,7 @@ public class NeoForgeMinecraftEntityUnit<E extends Entity> extends MinecraftEnti
 
     @Override
     public @Nullable <U extends Unit<?>> Vault<U> vault(@NotNull Class<U> type, @NotNull String key) {
-        if(type == ItemUnit.class) {
+        if (type == ItemUnit.class) {
             if (key.equals("inventory")) {
                 Vault<U> vault = NeoForgeItemHandlerVault.create(this.nexo, type, this.itemHandler());
                 return vault != null ? vault : super.vault(type, key);
@@ -172,11 +172,7 @@ public class NeoForgeMinecraftEntityUnit<E extends Entity> extends MinecraftEnti
     }
 
     @Override
-    protected @Nullable Boolean interactFluidVault(
-            @NotNull Vault<FluidUnit> vault,
-            @NotNull Player player,
-            @NotNull Vault<FluidUnit> other
-    ) {
+    protected @Nullable Boolean interactFluidVault(@NotNull Vault<FluidUnit> vault, @NotNull Player player, @NotNull Vault<FluidUnit> other) {
         if (!(other instanceof NeoForgeFluidHandlerVault itemVault)) {
             return null;
         }

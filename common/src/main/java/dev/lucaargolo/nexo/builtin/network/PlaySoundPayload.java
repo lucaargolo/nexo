@@ -25,9 +25,7 @@ public record PlaySoundPayload(
         float pitch,
         boolean looping,
         boolean hasPosition,
-        double x,
-        double y,
-        double z,
+        double x, double y, double z,
         int entityId,
         long seed
 ) {
@@ -79,9 +77,7 @@ public record PlaySoundPayload(
             float volume,
             float pitch,
             boolean looping,
-            double x,
-            double y,
-            double z,
+            double x, double y, double z,
             long seed
     ) {
         return new PlaySoundPayload(id, sound, channel, volume, pitch, looping, true, x, y, z, -1, seed);

@@ -25,24 +25,13 @@ public class NeoForgeMinecraftVaultFluidSlot extends MinecraftVaultFluidSlot {
             @NotNull NexoMinecraft nexo,
             @NotNull Vault.Slotted<FluidUnit> vault,
             int slot,
-            int x,
-            int y,
-            int width,
-            int height,
+            int x, int y, int width, int height,
             @Nullable Renderer<Graphics2D, Vault.Slot<?>> slotRenderer
     ) {
         super(nexo, vault, slot, x, y, width, height, slotRenderer);
     }
 
-    public NeoForgeMinecraftVaultFluidSlot(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Vault.Slotted<FluidUnit> vault,
-            int slot,
-            int x,
-            int y,
-            int width,
-            int height
-    ) {
+    public NeoForgeMinecraftVaultFluidSlot(@NotNull NexoMinecraft nexo, @NotNull Vault.Slotted<FluidUnit> vault, int slot, int x, int y, int width, int height) {
         super(nexo, vault, slot, x, y, width, height);
     }
 

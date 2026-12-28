@@ -34,12 +34,7 @@ public final class StructureTemplate {
         return entries;
     }
 
-    public boolean place(
-            @NotNull WorldUnit world,
-            @NotNull Vector3i origin,
-            @NotNull Orientation orientation,
-            @NotNull RandomGenerator random
-    ) {
+    public boolean place(@NotNull WorldUnit world, @NotNull Vector3i origin, @NotNull Orientation orientation, @NotNull RandomGenerator random) {
         return place(world, origin, orientation, random, null);
     }
 
@@ -105,13 +100,7 @@ public final class StructureTemplate {
     @FunctionalInterface
     public interface BlockCallback {
 
-        void onPlaced(
-                @NotNull WorldUnit world,
-                @NotNull Vector3i pos,
-                @NotNull BlockBase block,
-                @Nullable String marker,
-                @NotNull RandomGenerator random
-        );
+        void onPlaced(@NotNull WorldUnit world, @NotNull Vector3i pos, @NotNull BlockBase block, @Nullable String marker, @NotNull RandomGenerator random);
 
     }
 

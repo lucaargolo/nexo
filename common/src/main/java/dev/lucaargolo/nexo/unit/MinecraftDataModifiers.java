@@ -89,11 +89,7 @@ public final class MinecraftDataModifiers {
         return modifiers.isEmpty() ? null : DataModifier.apply(value, modifiers);
     }
 
-    public static <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(
-            @NotNull Object target,
-            @Nullable Store persistent,
-            @NotNull DataBase<D> data
-    ) {
+    public static <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull Object target, @Nullable Store persistent, @NotNull DataBase<D> data) {
         return getModifiersById((DataModifierTargetMixed) target, persistent, data.location());
     }
 

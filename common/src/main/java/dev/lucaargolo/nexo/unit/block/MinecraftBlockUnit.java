@@ -91,7 +91,7 @@ public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftU
             }
             return Collections.unmodifiableSet(keys);
         }
-        if(type == ItemUnit.class) {
+        if (type == ItemUnit.class) {
             if (this.container() != null) {
                 return Set.of("inventory");
             }
@@ -108,7 +108,7 @@ public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftU
         if (factory != null) {
             return factory.apply(this);
         }
-        if(type == ItemUnit.class) {
+        if (type == ItemUnit.class) {
             if (key.equals("inventory")) {
                 return MinecraftContainerVault.create(this.nexo, type, this.container());
             }

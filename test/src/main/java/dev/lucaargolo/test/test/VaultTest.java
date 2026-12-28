@@ -127,97 +127,97 @@ public final class VaultTest {
                     try {
                         EntityUnit player = test.player(0);
                         FluidBase water = Objects.requireNonNull(nexo.minecraft().fluids().water());
-                    int bucket = nexo.unit(water).divisor();
-                    ItemBase emptyBucket = Objects.requireNonNull(nexo.minecraft().items().bucket());
-                    ItemBase waterBucket = Objects.requireNonNull(nexo.minecraft().items().waterBucket());
+                        int bucket = nexo.unit(water).divisor();
+                        ItemBase emptyBucket = Objects.requireNonNull(nexo.minecraft().items().bucket());
+                        ItemBase waterBucket = Objects.requireNonNull(nexo.minecraft().items().waterBucket());
 
-                    @SuppressWarnings("unchecked")
-                    Vault.Slotted<ItemUnit> inventory = (Vault.Slotted<ItemUnit>) Objects.requireNonNull(player.vault(ItemUnit.class, "inventory"));
-                    inventory.clear();
-
-                    // 1. Creative mode: water bucket fills tank without consuming the bucket
-                    TestVaults.MemoryFluidVault tank = new TestVaults.MemoryFluidVault(nexo, 1, bucket * 4);
-                    inventory.set(0, nexo.unit(waterBucket));
-                    ItemUnit held = inventory.get(0);
-                    TestAssertions.assertTrue(held.vaults(FluidUnit.class).contains("fluid"), "Vanilla water bucket should expose fluid vault");
-                    Vault<FluidUnit> bucketVault = Objects.requireNonNull(held.vault(FluidUnit.class, "fluid"));
-                    TestAssertions.assertTrue(tank.interact(player, bucketVault), "Creative water bucket should empty into tank");
-                    TestAssertions.assertEquals(bucket, tank.get(0).amount(), "Tank should hold 1 bucket after creative water bucket");
-                    TestAssertions.assertEquals(waterBucket, inventory.get(0).feature(), "Creative water bucket should not be consumed");
-
-                    test.runCommand("gamemode survival @a");
-                    try {
-                        // 2. Survival mode: vanilla water bucket -> empty into tank
-                        tank.clear();
+                        @SuppressWarnings("unchecked")
+                        Vault.Slotted<ItemUnit> inventory = (Vault.Slotted<ItemUnit>) Objects.requireNonNull(player.vault(ItemUnit.class, "inventory"));
                         inventory.clear();
+
+                        // 1. Creative mode: water bucket fills tank without consuming the bucket
+                        TestVaults.MemoryFluidVault tank = new TestVaults.MemoryFluidVault(nexo, 1, bucket * 4);
                         inventory.set(0, nexo.unit(waterBucket));
-                        held = inventory.get(0);
-                        bucketVault = Objects.requireNonNull(held.vault(FluidUnit.class, "fluid"));
-                        TestAssertions.assertTrue(tank.interact(player, bucketVault), "Water bucket should empty into tank");
-                        TestAssertions.assertEquals(bucket, tank.get(0).amount(), "Tank should hold 1 bucket after emptying water bucket");
-                        TestAssertions.assertEquals(water, tank.get(0).feature(), "Tank fluid should be water");
-                        TestAssertions.assertEquals(emptyBucket, inventory.get(0).feature(), "Water bucket should become empty bucket");
+                        ItemUnit held = inventory.get(0);
+                        TestAssertions.assertTrue(held.vaults(FluidUnit.class).contains("fluid"), "Vanilla water bucket should expose fluid vault");
+                        Vault<FluidUnit> bucketVault = Objects.requireNonNull(held.vault(FluidUnit.class, "fluid"));
+                        TestAssertions.assertTrue(tank.interact(player, bucketVault), "Creative water bucket should empty into tank");
+                        TestAssertions.assertEquals(bucket, tank.get(0).amount(), "Tank should hold 1 bucket after creative water bucket");
+                        TestAssertions.assertEquals(waterBucket, inventory.get(0).feature(), "Creative water bucket should not be consumed");
 
-                        // 3. Survival mode: vanilla empty bucket -> fill from tank
-                        held = inventory.get(0);
-                        bucketVault = Objects.requireNonNull(held.vault(FluidUnit.class, "fluid"));
-                        TestAssertions.assertTrue(tank.interact(player, bucketVault), "Empty bucket should fill from tank");
-                        TestAssertions.assertTrue(tank.isEmpty(), "Tank should be empty after filling bucket");
-                        TestAssertions.assertEquals(waterBucket, inventory.get(0).feature(), "Empty bucket should become water bucket");
+                        test.runCommand("gamemode survival @a");
+                        try {
+                            // 2. Survival mode: vanilla water bucket -> empty into tank
+                            tank.clear();
+                            inventory.clear();
+                            inventory.set(0, nexo.unit(waterBucket));
+                            held = inventory.get(0);
+                            bucketVault = Objects.requireNonNull(held.vault(FluidUnit.class, "fluid"));
+                            TestAssertions.assertTrue(tank.interact(player, bucketVault), "Water bucket should empty into tank");
+                            TestAssertions.assertEquals(bucket, tank.get(0).amount(), "Tank should hold 1 bucket after emptying water bucket");
+                            TestAssertions.assertEquals(water, tank.get(0).feature(), "Tank fluid should be water");
+                            TestAssertions.assertEquals(emptyBucket, inventory.get(0).feature(), "Water bucket should become empty bucket");
 
-                        // 4. Survival mode: stacked empty buckets -> shrink stack and stow filled bucket
-                        inventory.clear();
-                        tank.insert(nexo.unit(water), bucket, false);
-                        inventory.set(0, nexo.unit(emptyBucket, 4));
-                        held = inventory.get(0);
-                        bucketVault = Objects.requireNonNull(held.vault(FluidUnit.class, "fluid"));
-                        TestAssertions.assertTrue(tank.interact(player, bucketVault), "Stacked empty buckets should fill one bucket from tank");
-                        TestAssertions.assertTrue(tank.isEmpty(), "Tank should be empty after filling from stacked buckets");
-                        TestAssertions.assertEquals(emptyBucket, inventory.get(0).feature(), "Main hand should still hold empty buckets");
-                        TestAssertions.assertEquals(3, inventory.get(0).amount(), "Empty bucket stack should shrink from 4 to 3");
-                        boolean foundFilled = false;
-                        for (int slot = 0; slot < inventory.slots(); slot++) {
-                            ItemUnit stack = inventory.get(slot);
-                            if (stack.feature() == waterBucket && stack.amount() == 1) {
-                                foundFilled = true;
-                                break;
+                            // 3. Survival mode: vanilla empty bucket -> fill from tank
+                            held = inventory.get(0);
+                            bucketVault = Objects.requireNonNull(held.vault(FluidUnit.class, "fluid"));
+                            TestAssertions.assertTrue(tank.interact(player, bucketVault), "Empty bucket should fill from tank");
+                            TestAssertions.assertTrue(tank.isEmpty(), "Tank should be empty after filling bucket");
+                            TestAssertions.assertEquals(waterBucket, inventory.get(0).feature(), "Empty bucket should become water bucket");
+
+                            // 4. Survival mode: stacked empty buckets -> shrink stack and stow filled bucket
+                            inventory.clear();
+                            tank.insert(nexo.unit(water), bucket, false);
+                            inventory.set(0, nexo.unit(emptyBucket, 4));
+                            held = inventory.get(0);
+                            bucketVault = Objects.requireNonNull(held.vault(FluidUnit.class, "fluid"));
+                            TestAssertions.assertTrue(tank.interact(player, bucketVault), "Stacked empty buckets should fill one bucket from tank");
+                            TestAssertions.assertTrue(tank.isEmpty(), "Tank should be empty after filling from stacked buckets");
+                            TestAssertions.assertEquals(emptyBucket, inventory.get(0).feature(), "Main hand should still hold empty buckets");
+                            TestAssertions.assertEquals(3, inventory.get(0).amount(), "Empty bucket stack should shrink from 4 to 3");
+                            boolean foundFilled = false;
+                            for (int slot = 0; slot < inventory.slots(); slot++) {
+                                ItemUnit stack = inventory.get(slot);
+                                if (stack.feature() == waterBucket && stack.amount() == 1) {
+                                    foundFilled = true;
+                                    break;
+                                }
                             }
+                            TestAssertions.assertTrue(foundFilled, "Filled water bucket should be stowed in player inventory");
+                        } finally {
+                            test.runCommand("gamemode creative @a");
                         }
-                        TestAssertions.assertTrue(foundFilled, "Filled water bucket should be stowed in player inventory");
-                    } finally {
-                        test.runCommand("gamemode creative @a");
-                    }
 
-                    // 5. Custom Nexo component-backed fluid item (custom vault key + Vault.interact)
-                    ItemUnit portableUnit = nexo.unit(portableTank);
-                    TestAssertions.assertEquals(Set.of("tank"), portableUnit.vaults(FluidUnit.class), "Custom Nexo fluid item should expose its VaultFactory key");
-                    Vault<FluidUnit> portableVault = Objects.requireNonNull(portableUnit.vault(FluidUnit.class, "tank"));
-                    int inserted = portableVault.insert(nexo.unit(water), bucket * 2, false);
-                    TestAssertions.assertEquals(bucket * 2, inserted, "Portable tank should accept 2 buckets of water");
-                    TestAssertions.assertEquals(bucket * 2, portableUnit.getData(storedFluidAmount), "Portable tank data should persist amount");
+                        // 5. Custom Nexo component-backed fluid item (custom vault key + Vault.interact)
+                        ItemUnit portableUnit = nexo.unit(portableTank);
+                        TestAssertions.assertEquals(Set.of("tank"), portableUnit.vaults(FluidUnit.class), "Custom Nexo fluid item should expose its VaultFactory key");
+                        Vault<FluidUnit> portableVault = Objects.requireNonNull(portableUnit.vault(FluidUnit.class, "tank"));
+                        int inserted = portableVault.insert(nexo.unit(water), bucket * 2, false);
+                        TestAssertions.assertEquals(bucket * 2, inserted, "Portable tank should accept 2 buckets of water");
+                        TestAssertions.assertEquals(bucket * 2, portableUnit.getData(storedFluidAmount), "Portable tank data should persist amount");
 
-                    TestAssertions.assertTrue(tank.interact(player, portableVault), "Portable tank should transfer fluid into block tank");
-                    TestAssertions.assertEquals(bucket * 2, tank.get(0).amount(), "Block tank should receive 2 buckets from portable tank");
-                    TestAssertions.assertTrue(portableVault.isEmpty(), "Portable tank should be empty after transfer");
-                    TestAssertions.assertEquals(0, portableUnit.getData(storedFluidAmount), "Portable tank data should be cleared");
+                        TestAssertions.assertTrue(tank.interact(player, portableVault), "Portable tank should transfer fluid into block tank");
+                        TestAssertions.assertEquals(bucket * 2, tank.get(0).amount(), "Block tank should receive 2 buckets from portable tank");
+                        TestAssertions.assertTrue(portableVault.isEmpty(), "Portable tank should be empty after transfer");
+                        TestAssertions.assertEquals(0, portableUnit.getData(storedFluidAmount), "Portable tank data should be cleared");
 
-                    TestAssertions.assertTrue(tank.interact(player, portableVault), "Empty portable tank should refill from block tank");
-                    TestAssertions.assertTrue(tank.isEmpty(), "Block tank should be empty after refilling portable tank");
-                    TestAssertions.assertEquals(bucket * 2, portableUnit.getData(storedFluidAmount), "Portable tank data should persist refilled amount");
+                        TestAssertions.assertTrue(tank.interact(player, portableVault), "Empty portable tank should refill from block tank");
+                        TestAssertions.assertTrue(tank.isEmpty(), "Block tank should be empty after refilling portable tank");
+                        TestAssertions.assertEquals(bucket * 2, portableUnit.getData(storedFluidAmount), "Portable tank data should persist refilled amount");
 
-                    // 6. Single-vault Vault.interact(EntityUnit) default and override
-                    TestAssertions.assertTrue(!tank.interact(player), "Default Vault.interact(EntityUnit) should return false");
-                    AtomicInteger customCalls = new AtomicInteger();
-                    DataFluidVault drinkable = new DataFluidVault(nexo, portableUnit, storedFluidId, storedFluidAmount, bucket * 4) {
-                        @Override
-                        public boolean interact(@NotNull EntityUnit entity) {
-                            customCalls.incrementAndGet();
-                            return true;
-                        }
-                    };
-                    TestAssertions.assertTrue(drinkable.interact(player), "Overridden Vault.interact(EntityUnit) should return true");
-                    TestAssertions.assertTrue(drinkable.slot(0).interact(player), "Vault.Slot.interact(EntityUnit) should delegate to parent vault");
-                    TestAssertions.assertEquals(2, customCalls.get(), "Custom interact(EntityUnit) should be invoked twice");
+                        // 6. Single-vault Vault.interact(EntityUnit) default and override
+                        TestAssertions.assertTrue(!tank.interact(player), "Default Vault.interact(EntityUnit) should return false");
+                        AtomicInteger customCalls = new AtomicInteger();
+                        DataFluidVault drinkable = new DataFluidVault(nexo, portableUnit, storedFluidId, storedFluidAmount, bucket * 4) {
+                            @Override
+                            public boolean interact(@NotNull EntityUnit entity) {
+                                customCalls.incrementAndGet();
+                                return true;
+                            }
+                        };
+                        TestAssertions.assertTrue(drinkable.interact(player), "Overridden Vault.interact(EntityUnit) should return true");
+                        TestAssertions.assertTrue(drinkable.slot(0).interact(player), "Vault.Slot.interact(EntityUnit) should delegate to parent vault");
+                        TestAssertions.assertEquals(2, customCalls.get(), "Custom interact(EntityUnit) should be invoked twice");
                     } finally {
                         test.signal("done");
                     }
@@ -237,41 +237,41 @@ public final class VaultTest {
                     try {
                         EntityUnit player = test.player(0);
                         ItemBase diamond = Objects.requireNonNull(nexo.minecraft().items().diamond());
-                    ItemBase emerald = Objects.requireNonNull(nexo.minecraft().items().emerald());
+                        ItemBase emerald = Objects.requireNonNull(nexo.minecraft().items().emerald());
 
-                    // 1. Custom Nexo component-backed item vault (custom key + insert/extract persistence)
-                    ItemUnit pouchUnit = nexo.unit(itemPouch);
-                    TestAssertions.assertEquals(Set.of("pouch"), pouchUnit.vaults(ItemUnit.class), "Custom Nexo item container should expose its VaultFactory key");
-                    Vault<ItemUnit> pouchVault = Objects.requireNonNull(pouchUnit.vault(ItemUnit.class, "pouch"));
-                    TestAssertions.assertTrue(pouchVault.isEmpty(), "Fresh pouch vault should be empty");
+                        // 1. Custom Nexo component-backed item vault (custom key + insert/extract persistence)
+                        ItemUnit pouchUnit = nexo.unit(itemPouch);
+                        TestAssertions.assertEquals(Set.of("pouch"), pouchUnit.vaults(ItemUnit.class), "Custom Nexo item container should expose its VaultFactory key");
+                        Vault<ItemUnit> pouchVault = Objects.requireNonNull(pouchUnit.vault(ItemUnit.class, "pouch"));
+                        TestAssertions.assertTrue(pouchVault.isEmpty(), "Fresh pouch vault should be empty");
 
-                    int inserted = pouchVault.insert(nexo.unit(diamond), 12, false);
-                    TestAssertions.assertEquals(12, inserted, "Pouch vault should accept 12 diamonds");
-                    TestAssertions.assertEquals("minecraft:diamond", pouchUnit.getData(storedItemId), "Pouch data should persist stored item id");
-                    TestAssertions.assertEquals(12, pouchUnit.getData(storedItemCount), "Pouch data should persist stored count");
+                        int inserted = pouchVault.insert(nexo.unit(diamond), 12, false);
+                        TestAssertions.assertEquals(12, inserted, "Pouch vault should accept 12 diamonds");
+                        TestAssertions.assertEquals("minecraft:diamond", pouchUnit.getData(storedItemId), "Pouch data should persist stored item id");
+                        TestAssertions.assertEquals(12, pouchUnit.getData(storedItemCount), "Pouch data should persist stored count");
 
-                    // 2. Vault.interact(EntityUnit, Vault) between item vault and target item vault
-                    TestVaults.MemoryItemGridVault bin = new TestVaults.MemoryItemGridVault(nexo, 2, 1);
-                    TestAssertions.assertTrue(bin.interact(player, pouchVault), "Pouch should empty into item bin");
-                    TestAssertions.assertEquals(diamond, bin.get(0).feature(), "Bin should hold diamonds from pouch");
-                    TestAssertions.assertEquals(12, bin.get(0).amount(), "Bin should hold 12 diamonds");
-                    TestAssertions.assertTrue(pouchVault.isEmpty(), "Pouch should be empty after emptying into bin");
-                    TestAssertions.assertEquals(0, pouchUnit.getData(storedItemCount), "Pouch count data should be 0");
+                        // 2. Vault.interact(EntityUnit, Vault) between item vault and target item vault
+                        TestVaults.MemoryItemGridVault bin = new TestVaults.MemoryItemGridVault(nexo, 2, 1);
+                        TestAssertions.assertTrue(bin.interact(player, pouchVault), "Pouch should empty into item bin");
+                        TestAssertions.assertEquals(diamond, bin.get(0).feature(), "Bin should hold diamonds from pouch");
+                        TestAssertions.assertEquals(12, bin.get(0).amount(), "Bin should hold 12 diamonds");
+                        TestAssertions.assertTrue(pouchVault.isEmpty(), "Pouch should be empty after emptying into bin");
+                        TestAssertions.assertEquals(0, pouchUnit.getData(storedItemCount), "Pouch count data should be 0");
 
-                    TestAssertions.assertTrue(bin.interact(player, pouchVault), "Empty pouch should refill from item bin");
-                    TestAssertions.assertTrue(bin.isEmpty(), "Bin should be empty after refilling pouch");
-                    TestAssertions.assertEquals(12, pouchUnit.getData(storedItemCount), "Pouch should hold 12 diamonds again");
+                        TestAssertions.assertTrue(bin.interact(player, pouchVault), "Empty pouch should refill from item bin");
+                        TestAssertions.assertTrue(bin.isEmpty(), "Bin should be empty after refilling pouch");
+                        TestAssertions.assertEquals(12, pouchUnit.getData(storedItemCount), "Pouch should hold 12 diamonds again");
 
-                    // 3. Vault.interact(EntityUnit, Vault) with player inventory vault
-                    @SuppressWarnings("unchecked")
-                    Vault.Slotted<ItemUnit> inventory = (Vault.Slotted<ItemUnit>) Objects.requireNonNull(player.vault(ItemUnit.class, "inventory"));
-                    inventory.clear();
-                    inventory.set(0, nexo.unit(emerald, 5));
-                    pouchVault.clear();
-                    TestAssertions.assertTrue(pouchVault.interact(player, inventory), "Pouch should pull emeralds from player inventory");
-                    TestAssertions.assertEquals("minecraft:emerald", pouchUnit.getData(storedItemId), "Pouch should now store emeralds");
-                    TestAssertions.assertEquals(5, pouchUnit.getData(storedItemCount), "Pouch should hold 5 emeralds");
-                    TestAssertions.assertTrue(inventory.isEmpty(0), "Player inventory slot 0 should be empty after transfer");
+                        // 3. Vault.interact(EntityUnit, Vault) with player inventory vault
+                        @SuppressWarnings("unchecked")
+                        Vault.Slotted<ItemUnit> inventory = (Vault.Slotted<ItemUnit>) Objects.requireNonNull(player.vault(ItemUnit.class, "inventory"));
+                        inventory.clear();
+                        inventory.set(0, nexo.unit(emerald, 5));
+                        pouchVault.clear();
+                        TestAssertions.assertTrue(pouchVault.interact(player, inventory), "Pouch should pull emeralds from player inventory");
+                        TestAssertions.assertEquals("minecraft:emerald", pouchUnit.getData(storedItemId), "Pouch should now store emeralds");
+                        TestAssertions.assertEquals(5, pouchUnit.getData(storedItemCount), "Pouch should hold 5 emeralds");
+                        TestAssertions.assertTrue(inventory.isEmpty(0), "Player inventory slot 0 should be empty after transfer");
                     } finally {
                         test.signal("done");
                     }
@@ -279,11 +279,7 @@ public final class VaultTest {
                 .build(), NexoTestMod.id("item_item_vaults"));
     }
 
-    private static void registerBlockItemVaults(
-            @NotNull Nexo nexo,
-            @NotNull BlockBase itemCrate,
-            @NotNull DataBase<Integer> storedItemCount
-    ) {
+    private static void registerBlockItemVaults(@NotNull Nexo nexo, @NotNull BlockBase itemCrate, @NotNull DataBase<Integer> storedItemCount) {
         nexo.registerFeature(SimpleTest.multiplayer(1)
                 .onClient(test -> test.await("done"))
                 .onServer(test -> {
@@ -335,11 +331,7 @@ public final class VaultTest {
                 .build(), NexoTestMod.id("block_item_vaults"));
     }
 
-    private static void registerBlockFluidVaults(
-            @NotNull Nexo nexo,
-            @NotNull BlockBase fluidTank,
-            @NotNull DataBase<Integer> storedFluidAmount
-    ) {
+    private static void registerBlockFluidVaults(@NotNull Nexo nexo, @NotNull BlockBase fluidTank, @NotNull DataBase<Integer> storedFluidAmount) {
         nexo.registerFeature(SimpleTest.multiplayer(1)
                 .onClient(test -> test.await("done"))
                 .onServer(test -> {
@@ -488,12 +480,7 @@ public final class VaultTest {
         private final @NotNull DataBase<Integer> countData;
         private final @NotNull ItemUnit empty;
 
-        private DataItemVault(
-                @NotNull Nexo nexo,
-                @NotNull DataProvider<?> holder,
-                @NotNull DataBase<String> itemIdData,
-                @NotNull DataBase<Integer> countData
-        ) {
+        private DataItemVault(@NotNull Nexo nexo, @NotNull DataProvider<?> holder, @NotNull DataBase<String> itemIdData, @NotNull DataBase<Integer> countData) {
             this.nexo = nexo;
             this.holder = holder;
             this.itemIdData = itemIdData;

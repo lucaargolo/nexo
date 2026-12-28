@@ -116,12 +116,7 @@ public class MinecraftBlock extends BlockBase {
     }
 
     @Override
-    public @NotNull Interaction onInteract(
-            @NotNull BlockUnit block,
-            @NotNull EntityUnit entity,
-            @NotNull Vector3d location,
-            @NotNull ItemUnit item
-    ) {
+    public @NotNull Interaction onInteract(@NotNull BlockUnit block, @NotNull EntityUnit entity, @NotNull Vector3d location, @NotNull ItemUnit item) {
         MinecraftBlockUnit minecraftBlock = (MinecraftBlockUnit) block;
         MinecraftWorldUnit world = minecraftBlock.world();
         Vector3i pos = minecraftBlock.position();
@@ -690,11 +685,7 @@ public class MinecraftBlock extends BlockBase {
     }
 
     @SuppressWarnings("unchecked")
-    private static <D> void collectComponent(
-            @NotNull BlockUnit unit,
-            @NotNull DataComponentMap.Builder components,
-            @NotNull DataBase<D> data
-    ) {
+    private static <D> void collectComponent(@NotNull BlockUnit unit, @NotNull DataComponentMap.Builder components, @NotNull DataBase<D> data) {
         D value = unit.getBaseData(data);
         if (value != null) {
             DataComponentType<D> type = (DataComponentType<D>) MinecraftFeature.DATA.convert(data);
@@ -702,12 +693,7 @@ public class MinecraftBlock extends BlockBase {
         }
     }
 
-    private static @NotNull BlockUnit blockUnitForShape(
-            @NotNull NexoMinecraft nexo,
-            @NotNull BlockGetter level,
-            @NotNull BlockPos pos,
-            @NotNull BlockState state
-    ) {
+    private static @NotNull BlockUnit blockUnitForShape(@NotNull NexoMinecraft nexo, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull BlockState state) {
         if (level instanceof Level actualLevel) {
             return nexo.blockToUnit(actualLevel, pos, state);
         }

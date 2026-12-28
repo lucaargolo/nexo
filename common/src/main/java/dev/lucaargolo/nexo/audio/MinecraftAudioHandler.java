@@ -87,13 +87,7 @@ public class MinecraftAudioHandler {
         );
     }
 
-    public @Nullable SoundUnit playLocal(
-            @NotNull SoundBase sound,
-            @Nullable Key<Key.SoundChannel> channel,
-            float volume,
-            float pitch,
-            boolean looping
-    ) {
+    public @Nullable SoundUnit playLocal(@NotNull SoundBase sound, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch, boolean looping) {
         Objects.requireNonNull(sound, "sound");
         if (!nexo.getSide().isClient()) {
             return null;

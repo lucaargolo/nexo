@@ -147,16 +147,7 @@ public final class ImageAssertions {
         }
     }
 
-    public record Diff(
-            int width,
-            int height,
-            int expectedWidth,
-            int expectedHeight,
-            int totalPixels,
-            int differentPixels,
-            double ratio,
-            @Nullable Image diffImage
-    ) {
+    public record Diff(int width, int height, int expectedWidth, int expectedHeight, int totalPixels, int differentPixels, double ratio, @Nullable Image diffImage) {
     }
 
     public static final class Decoded {

@@ -41,21 +41,11 @@ public final class NexoMixinPlugin implements IMixinConfigPlugin {
     }
 
     @Override
-    public void preApply(
-            @NotNull String targetClassName,
-            @NotNull ClassNode targetClass,
-            @NotNull String mixinClassName,
-            @NotNull IMixinInfo mixinInfo
-    ) {
+    public void preApply(@NotNull String targetClassName, @NotNull ClassNode targetClass, @NotNull String mixinClassName, @NotNull IMixinInfo mixinInfo) {
     }
 
     @Override
-    public void postApply(
-            @NotNull String targetClassName,
-            @NotNull ClassNode targetClass,
-            @NotNull String mixinClassName,
-            @NotNull IMixinInfo mixinInfo
-    ) {
+    public void postApply(@NotNull String targetClassName, @NotNull ClassNode targetClass, @NotNull String mixinClassName, @NotNull IMixinInfo mixinInfo) {
     }
 
 }

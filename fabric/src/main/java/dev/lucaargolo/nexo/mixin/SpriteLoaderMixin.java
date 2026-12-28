@@ -35,5 +35,4 @@ public class SpriteLoaderMixin {
         return augmented;
     }
 
-
 }

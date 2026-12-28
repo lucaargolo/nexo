@@ -40,12 +40,7 @@ public abstract class ModelBakeryMixin {
             target = "Lnet/minecraft/client/resources/model/ModelBakery;registerModel(Lnet/minecraft/client/resources/model/ModelResourceLocation;Lnet/minecraft/client/resources/model/UnbakedModel;)V"
         )
     )
-    private void nexo$replaceBlockStateModel(
-            ModelBakery instance,
-            ModelResourceLocation mrl,
-            UnbakedModel model,
-            Operation<Void> original
-    ) {
+    private void nexo$replaceBlockStateModel(ModelBakery instance, ModelResourceLocation mrl, UnbakedModel model, Operation<Void> original) {
         ModelLoadingQueryEvent query = ModLoader.postEventWithReturn(new ModelLoadingQueryEvent(mrl.id()));
         UnbakedModel customModel = query.getResult();
         if (customModel != null) {

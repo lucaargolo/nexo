@@ -186,9 +186,7 @@ public final class MinecraftScreen extends ScreenBase<Text> {
         return identity(screen).menuHolder();
     }
 
-    private static <M extends ExtendedMenu<?>> MinecraftScreen.MenuCrafter<?> menuCrafter(
-            @NotNull Function<MenuParameters<?>, M> menuFactory
-    ) {
+    private static <M extends ExtendedMenu<?>> MinecraftScreen.MenuCrafter<?> menuCrafter(@NotNull Function<MenuParameters<?>, M> menuFactory) {
         return parameters -> Nexo.<ExtendedMenu<Object>>type(ExtendedMenu.class).cast(menuFactory.apply(parameters));
     }
 
@@ -271,13 +269,7 @@ public final class MinecraftScreen extends ScreenBase<Text> {
 
     }
 
-    public record MenuParameters<D>(
-            @NotNull MenuType<?> type,
-            int id,
-            @NotNull Inventory inventory,
-            @NotNull D data,
-            @Nullable Unit<?> owner
-    ) {
+    public record MenuParameters<D>(@NotNull MenuType<?> type, int id, @NotNull Inventory inventory, @NotNull D data, @Nullable Unit<?> owner) {
 
     }
 

@@ -45,19 +45,11 @@ public final class MinecraftImageResource extends ImageResource {
         return register(nexo, location, Image.load(nexo, location));
     }
 
-    public static @NotNull ImageResource register(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Location location,
-            byte @NotNull [] data
-    ) {
+    public static @NotNull ImageResource register(@NotNull NexoMinecraft nexo, @NotNull Location location, byte @NotNull [] data) {
         return register(nexo, location, Image.load(nexo, location, data));
     }
 
-    private static @NotNull ImageResource register(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Location location,
-            @Nullable Image loaded
-    ) {
+    private static @NotNull ImageResource register(@NotNull NexoMinecraft nexo, @NotNull Location location, @Nullable Image loaded) {
         if (loaded == null) {
             throw new IllegalArgumentException("Could not load image " + location);
         }

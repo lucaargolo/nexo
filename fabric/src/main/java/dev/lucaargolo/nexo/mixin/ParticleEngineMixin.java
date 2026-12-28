@@ -21,12 +21,8 @@ public abstract class ParticleEngineMixin {
     @Inject(method = "createParticle", at = @At("HEAD"), cancellable = true)
     private void nexo$createParticle(
             ParticleOptions particleData,
-            double x,
-            double y,
-            double z,
-            double xSpeed,
-            double ySpeed,
-            double zSpeed,
+            double x, double y, double z,
+            double xSpeed, double ySpeed, double zSpeed,
             CallbackInfoReturnable<Particle> cir
     ) {
         if (particleData instanceof MinecraftParticle.NexoSimpleParticleType nexoType) {

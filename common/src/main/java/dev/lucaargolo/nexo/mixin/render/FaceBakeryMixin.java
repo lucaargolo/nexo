@@ -22,11 +22,7 @@ public class FaceBakeryMixin {
     private static final float RESCALE_45 = 1.0F / (float) Math.cos(Math.PI / 4.0) - 1.0F;
 
     @Inject(method = "applyElementRotation", at = @At("HEAD"), cancellable = true)
-    private void nexo$onApplyElementRotation(
-            Vector3f vertex,
-            BlockElementRotation rotation,
-            CallbackInfo ci
-    ) {
+    private void nexo$onApplyElementRotation(Vector3f vertex, BlockElementRotation rotation, CallbackInfo ci) {
         if (rotation == null) {
             return;
         }

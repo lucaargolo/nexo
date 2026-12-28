@@ -77,10 +77,7 @@ public interface Nexo {
 
     @NotNull <T extends Feature<T, U>, U extends Unit<T>> Collection<@NotNull T> getFeatures(@NotNull Feature.Type<T, U> type);
 
-    @NotNull <T extends Feature<T, U>, U extends Unit<T>> Collection<@NotNull T> getFeatures(
-            @NotNull Feature.Type<T, U> type,
-            @NotNull Feature.Tag tag
-    );
+    @NotNull <T extends Feature<T, U>, U extends Unit<T>> Collection<@NotNull T> getFeatures(@NotNull Feature.Type<T, U> type, @NotNull Feature.Tag tag);
 
     @NotNull Set<Feature.@NotNull Tag> getTags(@NotNull Feature<?, ?> feature);
 
@@ -102,11 +99,7 @@ public interface Nexo {
         }
     }
 
-    default <T extends Feature<T, U>, U extends Unit<T>> void tag(
-            @NotNull Feature.Type<T, U> type,
-            @NotNull Feature.Tag parent,
-            @NotNull Feature.Tag... children
-    ) {
+    default <T extends Feature<T, U>, U extends Unit<T>> void tag(@NotNull Feature.Type<T, U> type, @NotNull Feature.Tag parent, @NotNull Feature.Tag... children) {
         Objects.requireNonNull(type, "type");
         Objects.requireNonNull(parent, "parent");
         Objects.requireNonNull(children, "children");
@@ -217,22 +210,11 @@ public interface Nexo {
 
     @Nullable EmitterUnit spawnEmitter(@NotNull EmitterBase emitter, @NotNull Vector3d pos);
 
-    @Nullable EmitterUnit spawnEmitter(
-            @NotNull PacketReceiver receiver,
-            @NotNull EmitterBase emitter,
-            @NotNull Vector3d pos,
-            boolean force
-    );
+    @Nullable EmitterUnit spawnEmitter(@NotNull PacketReceiver receiver, @NotNull EmitterBase emitter, @NotNull Vector3d pos, boolean force);
 
     void clearParticles();
 
-    @Nullable SoundUnit playSound(
-            @NotNull SoundBase sound,
-            @Nullable Key<Key.SoundChannel> channel,
-            float volume,
-            float pitch,
-            boolean looping
-    );
+    @Nullable SoundUnit playSound(@NotNull SoundBase sound, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch, boolean looping);
 
     default @Nullable SoundUnit playSound(@NotNull SoundBase sound, float volume, float pitch) {
         return playSound(sound, sound.channel(), volume, pitch, false);

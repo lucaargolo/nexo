@@ -59,12 +59,7 @@ public record SpawnParticlePayload(
                 .build();
     }
 
-    public static @NotNull SpawnParticlePayload from(
-            @NotNull MinecraftParticleUnit unit,
-            int count,
-            @NotNull Vector3d spread,
-            boolean force
-    ) {
+    public static @NotNull SpawnParticlePayload from(@NotNull MinecraftParticleUnit unit, int count, @NotNull Vector3d spread, boolean force) {
         return new SpawnParticlePayload(
                 unit.feature().location(),
                 new Vector3d(unit.position()),

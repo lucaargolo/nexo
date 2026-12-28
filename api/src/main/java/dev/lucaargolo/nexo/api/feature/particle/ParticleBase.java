@@ -183,14 +183,7 @@ public abstract class ParticleBase extends Feature<ParticleBase, ParticleUnit> i
         DISTANCE
     }
 
-    public record SpriteSheet(
-            int columns,
-            int rows,
-            int frameCount,
-            float cycles,
-            boolean randomStartFrame,
-            @Nullable FloatCurve frameOverLifetime
-    ) {
+    public record SpriteSheet(int columns, int rows, int frameCount, float cycles, boolean randomStartFrame, @Nullable FloatCurve frameOverLifetime) {
 
         public SpriteSheet {
             if (columns <= 0) {
@@ -244,15 +237,7 @@ public abstract class ParticleBase extends Feature<ParticleBase, ParticleUnit> i
 
     }
 
-    public record Noise(
-            float strength,
-            float frequency,
-            float scrollSpeed,
-            int octaves,
-            float positionAmount,
-            float rotationAmount,
-            float sizeAmount
-    ) {
+    public record Noise(float strength, float frequency, float scrollSpeed, int octaves, float positionAmount, float rotationAmount, float sizeAmount) {
 
         public Noise {
             if (frequency <= 0.0F) {
@@ -273,12 +258,7 @@ public abstract class ParticleBase extends Feature<ParticleBase, ParticleUnit> i
 
     }
 
-    public record Collision(
-            float bounce,
-            float dampen,
-            float lifetimeLoss,
-            boolean killOnCollide
-    ) {
+    public record Collision(float bounce, float dampen, float lifetimeLoss, boolean killOnCollide) {
 
         public Collision {
             if (bounce < 0.0F) {

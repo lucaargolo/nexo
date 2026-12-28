@@ -56,10 +56,10 @@ public final class SpringDecoration extends DecorationBase {
         int rockCount = 0;
         int airCount = 0;
         Vector3i[] sides = {
-                new Vector3i(origin.x - 1, origin.y, origin.z),
-                new Vector3i(origin.x + 1, origin.y, origin.z),
-                new Vector3i(origin.x, origin.y, origin.z - 1),
-                new Vector3i(origin.x, origin.y, origin.z + 1)
+            new Vector3i(origin.x - 1, origin.y, origin.z),
+            new Vector3i(origin.x + 1, origin.y, origin.z),
+            new Vector3i(origin.x, origin.y, origin.z - 1),
+            new Vector3i(origin.x, origin.y, origin.z + 1)
         };
         for (Vector3i side : sides) {
             BlockUnit neighbor = world.getBlock(side);

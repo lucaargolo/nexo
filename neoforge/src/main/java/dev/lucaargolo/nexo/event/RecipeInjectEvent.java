@@ -15,10 +15,7 @@ public class RecipeInjectEvent extends Event {
     private @NotNull Multimap<RecipeType<?>, RecipeHolder<?>> byType;
     private @NotNull Map<ResourceLocation, RecipeHolder<?>> byName;
 
-    public RecipeInjectEvent(
-            @NotNull Multimap<RecipeType<?>, RecipeHolder<?>> byType,
-            @NotNull Map<ResourceLocation, RecipeHolder<?>> byName
-    ) {
+    public RecipeInjectEvent(@NotNull Multimap<RecipeType<?>, RecipeHolder<?>> byType, @NotNull Map<ResourceLocation, RecipeHolder<?>> byName) {
         this.byType = byType;
         this.byName = byName;
     }

@@ -41,15 +41,7 @@ public abstract class MinecraftVaultFluidSlot extends Slot implements MinecraftV
         this.slotRenderer = slotRenderer;
     }
 
-    public MinecraftVaultFluidSlot(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Vault.Slotted<FluidUnit> vault,
-            int slot,
-            int x,
-            int y,
-            int width,
-            int height
-    ) {
+    public MinecraftVaultFluidSlot(@NotNull NexoMinecraft nexo, @NotNull Vault.Slotted<FluidUnit> vault, int slot, int x, int y, int width, int height) {
         this(nexo, vault, slot, x, y, width, height, null);
     }
 

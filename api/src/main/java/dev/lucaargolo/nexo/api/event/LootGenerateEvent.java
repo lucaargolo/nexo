@@ -8,11 +8,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Objects;
 import java.util.random.RandomGenerator;
 
-public record LootGenerateEvent(
-        @NotNull LootUnit loot,
-        @Nullable WorldUnit world,
-        @NotNull RandomGenerator random
-) implements Event<LootUnit> {
+public record LootGenerateEvent(@NotNull LootUnit loot, @Nullable WorldUnit world, @NotNull RandomGenerator random) implements Event<LootUnit> {
 
     public LootGenerateEvent {
         Objects.requireNonNull(loot, "loot");

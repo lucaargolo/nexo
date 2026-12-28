@@ -293,11 +293,7 @@ public final class MinecraftLoot extends LootBase {
         return null;
     }
 
-    private static @Nullable ServerLevel resolveServerLevel(
-            @NotNull NexoMinecraft nexo,
-            @NotNull LootUnit loot,
-            @Nullable WorldUnit world
-    ) {
+    private static @Nullable ServerLevel resolveServerLevel(@NotNull NexoMinecraft nexo, @NotNull LootUnit loot, @Nullable WorldUnit world) {
         if (world instanceof MinecraftWorldUnit mcWorld && mcWorld.get() instanceof ServerLevel sl) {
             return sl;
         }
@@ -315,11 +311,7 @@ public final class MinecraftLoot extends LootBase {
         return server != null ? server.overworld() : null;
     }
 
-    private static @Nullable LootParams buildLootParams(
-            @NotNull ServerLevel level,
-            @NotNull LootContextParamSet paramSet,
-            @NotNull LootUnit loot
-    ) {
+    private static @Nullable LootParams buildLootParams(@NotNull ServerLevel level, @NotNull LootContextParamSet paramSet, @NotNull LootUnit loot) {
         LootParams.Builder builder = new LootParams.Builder(level);
         Role role = loot.role();
 
@@ -425,12 +417,7 @@ public final class MinecraftLoot extends LootBase {
         }
     }
 
-    private static boolean insertIntoVaults(
-            @NotNull NexoMinecraft nexo,
-            @NotNull LootUnit loot,
-            @NotNull List<ItemStack> items,
-            boolean simulate
-    ) {
+    private static boolean insertIntoVaults(@NotNull NexoMinecraft nexo, @NotNull LootUnit loot, @NotNull List<ItemStack> items, boolean simulate) {
         Set<String> keys = loot.vaults(ItemUnit.class);
         if (keys.isEmpty()) {
             return false;
@@ -467,11 +454,7 @@ public final class MinecraftLoot extends LootBase {
         return insertedAny;
     }
 
-    private static <U extends Unit<?>> @NotNull VaultProvider singleVaultProvider(
-            @NotNull Class<U> type,
-            @NotNull String key,
-            @NotNull Vault<U> vault
-    ) {
+    private static <U extends Unit<?>> @NotNull VaultProvider singleVaultProvider(@NotNull Class<U> type, @NotNull String key, @NotNull Vault<U> vault) {
         return new VaultProvider() {
             @Override
             public @NotNull <T extends Unit<?>> Set<String> vaults(@NotNull Class<T> requested) {

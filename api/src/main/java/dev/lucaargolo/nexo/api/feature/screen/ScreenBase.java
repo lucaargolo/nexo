@@ -73,5 +73,4 @@ public abstract class ScreenBase<D> extends Feature<ScreenBase<D>, ScreenUnit<D>
         return false;
     }
 
-
 }

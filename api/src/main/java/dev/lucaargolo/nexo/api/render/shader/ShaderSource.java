@@ -111,12 +111,7 @@ public record ShaderSource(
         return null;
     }
 
-    private static @Nullable ShaderSource load(
-            @NotNull ShaderLoader loader,
-            @NotNull Nexo nexo,
-            @NotNull Location path,
-            byte @NotNull [] data
-    ) {
+    private static @Nullable ShaderSource load(@NotNull ShaderLoader loader, @NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
         try {
             return loader.load(nexo, path, data);
         } catch (Exception e) {

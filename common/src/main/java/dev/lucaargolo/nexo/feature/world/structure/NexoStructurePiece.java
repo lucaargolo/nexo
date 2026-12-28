@@ -28,14 +28,7 @@ public final class NexoStructurePiece extends StructurePiece {
     private final Orientation rotation;
     private final long seed;
 
-    public NexoStructurePiece(
-            @NotNull NexoMinecraft nexo,
-            ResourceLocation id,
-            BlockPos origin,
-            Vector3i size,
-            Orientation rotation,
-            long seed
-    ) {
+    public NexoStructurePiece(@NotNull NexoMinecraft nexo, ResourceLocation id, BlockPos origin, Vector3i size, Orientation rotation, long seed) {
         super(nexo.getBuiltinHandler().structurePieceType(), 0, bounds(origin, size, rotation));
         this.nexo = nexo;
         this.id = id;

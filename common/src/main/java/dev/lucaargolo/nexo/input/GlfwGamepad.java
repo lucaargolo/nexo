@@ -15,12 +15,12 @@ import java.nio.FloatBuffer;
 public final class GlfwGamepad {
 
     private static final Input.Axis[] AXIS_BY_INDEX = {
-            Input.Axis.GAMEPAD_LEFT_X,
-            Input.Axis.GAMEPAD_LEFT_Y,
-            Input.Axis.GAMEPAD_RIGHT_X,
-            Input.Axis.GAMEPAD_RIGHT_Y,
-            Input.Axis.GAMEPAD_LEFT_TRIGGER,
-            Input.Axis.GAMEPAD_RIGHT_TRIGGER
+        Input.Axis.GAMEPAD_LEFT_X,
+        Input.Axis.GAMEPAD_LEFT_Y,
+        Input.Axis.GAMEPAD_RIGHT_X,
+        Input.Axis.GAMEPAD_RIGHT_Y,
+        Input.Axis.GAMEPAD_LEFT_TRIGGER,
+        Input.Axis.GAMEPAD_RIGHT_TRIGGER
     };
 
     private final @NotNull ScreenUnit<?> unit;

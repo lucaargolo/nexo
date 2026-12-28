@@ -459,14 +459,7 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         }
     }
 
-    private void roundedRect(
-            float x,
-            float y,
-            float width,
-            float height,
-            float radius,
-            PrimitiveType type
-    ) {
+    private void roundedRect(float x, float y, float width, float height, float radius, PrimitiveType type) {
         float actualRadius = clampRadius(radius, width, height);
         beginShape(type);
         if (type == PrimitiveType.TRIANGLE_FAN) {
@@ -517,31 +510,13 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         end();
     }
 
-    private float @NotNull [] @NotNull [] arcPoints(
-            float x,
-            float y,
-            float radius,
-            float startAngle,
-            float endAngle,
-            int segments
-    ) {
+    private float @NotNull [] @NotNull [] arcPoints(float x, float y, float radius, float startAngle, float endAngle, int segments) {
         float @NotNull [] @NotNull [] points = new float[segments + 1][2];
         arcPoints(points, 0, x, y, radius, startAngle, endAngle, segments);
         return points;
     }
 
-    private void arcVertices(
-            float x,
-            float y,
-            float radius,
-            float startAngle,
-            float endAngle,
-            int segments,
-            float minX,
-            float minY,
-            float maxX,
-            float maxY
-    ) {
+    private void arcVertices(float x, float y, float radius, float startAngle, float endAngle, int segments, float minX, float minY, float maxX, float maxY) {
         for (int i = 0; i <= segments; i++) {
             double angle = Math.toRadians(startAngle + (endAngle - startAngle) * i / segments);
             shapeVertex(x + (float) Math.cos(angle) * radius, y + (float) Math.sin(angle) * radius, minX, minY, maxX, maxY);
@@ -704,16 +679,7 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         return Math.max(0.0F, Math.min(radius, Math.min(Math.abs(width), Math.abs(height)) * 0.5F));
     }
 
-    private static int arcPoints(
-            float @NotNull [] @NotNull [] points,
-            int index,
-            float x,
-            float y,
-            float radius,
-            float startAngle,
-            float endAngle,
-            int segments
-    ) {
+    private static int arcPoints(float @NotNull [] @NotNull [] points, int index, float x, float y, float radius, float startAngle, float endAngle, int segments) {
         for (int i = 0; i <= segments; i++) {
             double angle = Math.toRadians(startAngle + (endAngle - startAngle) * i / segments);
             points[index][0] = x + (float) Math.cos(angle) * radius;

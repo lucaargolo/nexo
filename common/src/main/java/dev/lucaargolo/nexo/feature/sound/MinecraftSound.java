@@ -15,7 +15,6 @@ import net.minecraft.sounds.SoundSource;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-
 import java.util.Objects;
 
 public final class MinecraftSound extends SoundBase {

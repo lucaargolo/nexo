@@ -44,19 +44,11 @@ public final class MinecraftAudioResource extends AudioResource {
         return register(nexo, location, Audio.load(nexo, location));
     }
 
-    public static @NotNull AudioResource register(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Location location,
-            byte @NotNull [] data
-    ) {
+    public static @NotNull AudioResource register(@NotNull NexoMinecraft nexo, @NotNull Location location, byte @NotNull [] data) {
         return register(nexo, location, Audio.load(nexo, location, data));
     }
 
-    private static @NotNull AudioResource register(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Location location,
-            @Nullable Audio loaded
-    ) {
+    private static @NotNull AudioResource register(@NotNull NexoMinecraft nexo, @NotNull Location location, @Nullable Audio loaded) {
         if (loaded == null) {
             throw new IllegalArgumentException("Could not load audio " + location);
         }

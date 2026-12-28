@@ -130,12 +130,7 @@ public sealed interface DataModifier<D> permits DataModifier.Numeric, DataModifi
         MULTIPLY_TOTAL
     }
 
-    record Numeric<D extends Number>(
-            @NotNull Location id,
-            double amount,
-            @NotNull Operation operation,
-            boolean persistent
-    ) implements DataModifier<D> {
+    record Numeric<D extends Number>(@NotNull Location id, double amount, @NotNull Operation operation, boolean persistent) implements DataModifier<D> {
 
         public Numeric {
             Objects.requireNonNull(id, "id");
@@ -147,11 +142,7 @@ public sealed interface DataModifier<D> permits DataModifier.Numeric, DataModifi
 
     }
 
-    record Replace<D>(
-            @NotNull Location id,
-            @Nullable D value,
-            boolean persistent
-    ) implements DataModifier<D> {
+    record Replace<D>(@NotNull Location id, @Nullable D value, boolean persistent) implements DataModifier<D> {
 
         public Replace {
             Objects.requireNonNull(id, "id");
@@ -159,10 +150,7 @@ public sealed interface DataModifier<D> permits DataModifier.Numeric, DataModifi
 
     }
 
-    record Custom<D>(
-            @NotNull Location id,
-            @NotNull BiFunction<@Nullable D, @Nullable D, @Nullable D> function
-    ) implements DataModifier<D> {
+    record Custom<D>(@NotNull Location id, @NotNull BiFunction<@Nullable D, @Nullable D, @Nullable D> function) implements DataModifier<D> {
 
         public Custom {
             Objects.requireNonNull(id, "id");

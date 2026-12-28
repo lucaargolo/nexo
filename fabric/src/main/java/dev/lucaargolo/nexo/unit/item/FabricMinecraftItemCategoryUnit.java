@@ -14,12 +14,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class FabricMinecraftItemCategoryUnit extends MinecraftItemCategoryUnit {
 
-    public FabricMinecraftItemCategoryUnit(
-            @NotNull NexoMinecraft nexo,
-            @NotNull ItemCategoryBase feature,
-            @Nullable Role role,
-            @NotNull CreativeModeTab tab
-    ) {
+    public FabricMinecraftItemCategoryUnit(@NotNull NexoMinecraft nexo, @NotNull ItemCategoryBase feature, @Nullable Role role, @NotNull CreativeModeTab tab) {
         super(nexo, feature, role, tab);
         ResourceKey<CreativeModeTab> tabKey = BuiltInRegistries.CREATIVE_MODE_TAB.getResourceKey(tab).orElseThrow();
         ItemGroupEvents.modifyEntriesEvent(tabKey).register(entries -> {

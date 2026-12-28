@@ -24,11 +24,7 @@ public abstract class SoundBufferLibraryMixin {
     }
 
     @Inject(method = "getStream", at = @At("HEAD"), cancellable = true)
-    private void nexo$getStream(
-            ResourceLocation resourceLocation,
-            boolean isWrapper,
-            CallbackInfoReturnable<CompletableFuture<AudioStream>> cir
-    ) {
+    private void nexo$getStream(ResourceLocation resourceLocation, boolean isWrapper, CallbackInfoReturnable<CompletableFuture<AudioStream>> cir) {
         CompletableFuture<AudioStream> resolved = SoundEngineCallback.STREAM.invoker().resolve(resourceLocation, isWrapper);
         if (resolved != null) {
             cir.setReturnValue(resolved);

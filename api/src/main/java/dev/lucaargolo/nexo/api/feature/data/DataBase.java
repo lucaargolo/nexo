@@ -71,10 +71,7 @@ public abstract class DataBase<T> extends Feature<DataBase<?>, Unit<DataBase<?>>
         throw new UnsupportedOperationException("Can't cast value for non-constrained data");
     }
 
-    public <R> @NotNull DataBase<R> map(
-            @NotNull Function<@NotNull T, @NotNull R> decode,
-            @NotNull Function<@NotNull R, @NotNull T> encode
-    ) {
+    public <R> @NotNull DataBase<R> map(@NotNull Function<@NotNull T, @NotNull R> decode, @NotNull Function<@NotNull R, @NotNull T> encode) {
         Objects.requireNonNull(decode, "decode");
         return map(() -> decode.apply(this.initial()), decode, encode);
     }
@@ -134,17 +131,11 @@ public abstract class DataBase<T> extends Feature<DataBase<?>, Unit<DataBase<?>>
         return new SetData<>(data);
     }
 
-    public static <K, V> @NotNull MapData<@NotNull K, @NotNull V> map(
-            @NotNull DataBase<@NotNull K> keyData,
-            @NotNull DataBase<@NotNull V> valueData
-    ) {
+    public static <K, V> @NotNull MapData<@NotNull K, @NotNull V> map(@NotNull DataBase<@NotNull K> keyData, @NotNull DataBase<@NotNull V> valueData) {
         return new MapData<>(keyData, valueData);
     }
 
-    public static <D> @NotNull ArrayData<@NotNull D> array(
-            @NotNull DataBase<@NotNull D> data,
-            @NotNull IntFunction<@NotNull D @NotNull []> factory
-    ) {
+    public static <D> @NotNull ArrayData<@NotNull D> array(@NotNull DataBase<@NotNull D> data, @NotNull IntFunction<@NotNull D @NotNull []> factory) {
         return new ArrayData<>(data, factory);
     }
 

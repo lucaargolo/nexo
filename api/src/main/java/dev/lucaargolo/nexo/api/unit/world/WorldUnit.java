@@ -109,11 +109,7 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
             @NotNull Feature.Type<?, ?> @NotNull ... types
     );
 
-    public @Nullable Raycast.Hit raycast(
-            @NotNull Vector3d start,
-            @NotNull Vector3d end,
-            @NotNull Feature.Type<?, ?> @NotNull ... types
-    ) {
+    public @Nullable Raycast.Hit raycast(@NotNull Vector3d start, @NotNull Vector3d end, @NotNull Feature.Type<?, ?> @NotNull ... types) {
         return raycast(start, end, unit -> true, types);
     }
 
@@ -155,13 +151,7 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
             boolean looping
     );
 
-    public @Nullable SoundUnit playSound(
-            @NotNull SoundBase sound,
-            @NotNull Vector3d pos,
-            @Nullable Key<Key.SoundChannel> channel,
-            float volume,
-            float pitch
-    ) {
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull Vector3d pos, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch) {
         return playSound(null, sound, pos, channel, volume, pitch, false);
     }
 
@@ -173,13 +163,7 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
         return playSound(null, sound, pos, sound.channel(), 1.0F, 1.0F, false);
     }
 
-    public @Nullable SoundUnit playSound(
-            @NotNull SoundBase sound,
-            @NotNull Vector3i pos,
-            @Nullable Key<Key.SoundChannel> channel,
-            float volume,
-            float pitch
-    ) {
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull Vector3i pos, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch) {
         return playSound(null, sound, new Vector3d(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5), channel, volume, pitch, false);
     }
 
@@ -235,12 +219,7 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
         return spawnParticle(null, particle, new Vector3d(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5), new Vector3d(), 1, new Vector3d(), false, null);
     }
 
-    public abstract @Nullable EmitterUnit spawnEmitter(
-            @Nullable EntityUnit except,
-            @NotNull EmitterBase emitter,
-            @NotNull Vector3d pos,
-            boolean force
-    );
+    public abstract @Nullable EmitterUnit spawnEmitter(@Nullable EntityUnit except, @NotNull EmitterBase emitter, @NotNull Vector3d pos, boolean force);
 
     public @Nullable EmitterUnit spawnEmitter(@NotNull EmitterBase emitter, @NotNull Vector3d pos) {
         return spawnEmitter(null, emitter, pos, false);

@@ -5,11 +5,7 @@ import org.joml.Vector3f;
 
 import java.util.Objects;
 
-public record Transform(
-        @NotNull Vector3f rotation,
-        @NotNull Vector3f translation,
-        @NotNull Vector3f scale
-) {
+public record Transform(@NotNull Vector3f rotation, @NotNull Vector3f translation, @NotNull Vector3f scale) {
 
     public Transform {
         rotation = new Vector3f(Objects.requireNonNull(rotation, "rotation"));

@@ -84,14 +84,7 @@ public abstract class BiomeBase extends Feature<BiomeBase, BiomeUnit> {
 
         }
 
-        record Climate(
-                @NotNull Location world,
-                float temperature,
-                float humidity,
-                float elevation,
-                float ruggedness,
-                float depth
-        ) implements Placement {
+        record Climate(@NotNull Location world, float temperature, float humidity, float elevation, float ruggedness, float depth) implements Placement {
 
             public Climate(@NotNull Location world, float temperature, float humidity) {
                 this(world, temperature, humidity, 0.0F, 0.0F, 0.0F);
@@ -101,13 +94,7 @@ public abstract class BiomeBase extends Feature<BiomeBase, BiomeUnit> {
 
     }
 
-    public record Spawn(
-            @NotNull Location entity,
-            @NotNull Key<Key.SpawnCategory> category,
-            int weight,
-            int minCount,
-            int maxCount
-    ) {
+    public record Spawn(@NotNull Location entity, @NotNull Key<Key.SpawnCategory> category, int weight, int minCount, int maxCount) {
 
         public Spawn {
             Objects.requireNonNull(entity, "entity");

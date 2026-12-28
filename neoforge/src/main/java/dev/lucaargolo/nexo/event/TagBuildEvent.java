@@ -50,11 +50,7 @@ public final class TagBuildEvent {
         private @NotNull Map<ResourceLocation, Collection<Object>> built;
         private final @Nullable Object pendingRemovals;
 
-        public After(
-                @NotNull String directory,
-                @NotNull Map<ResourceLocation, Collection<Object>> built,
-                @Nullable Object pendingRemovals
-        ) {
+        public After(@NotNull String directory, @NotNull Map<ResourceLocation, Collection<Object>> built, @Nullable Object pendingRemovals) {
             this.directory = directory;
             this.built = built;
             this.pendingRemovals = pendingRemovals;

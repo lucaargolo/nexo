@@ -7,12 +7,7 @@ import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3i;
 
-public record BlockLootRole(
-        @Nullable BlockUnit block,
-        @Nullable Vector3i position,
-        @Nullable EntityUnit entity,
-        @Nullable ItemUnit tool
-) implements Role {
+public record BlockLootRole(@Nullable BlockUnit block, @Nullable Vector3i position, @Nullable EntityUnit entity, @Nullable ItemUnit tool) implements Role {
 
     public BlockLootRole() {
         this(null, null, null, null);

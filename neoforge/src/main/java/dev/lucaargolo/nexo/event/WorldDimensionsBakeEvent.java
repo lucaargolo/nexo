@@ -13,10 +13,7 @@ public class WorldDimensionsBakeEvent extends Event {
     private final @NotNull Registry<@NotNull LevelStem> registry;
     private final @NotNull Map<@NotNull ResourceKey<LevelStem>, @NotNull LevelStem> dimensions;
 
-    public WorldDimensionsBakeEvent(
-            @NotNull Registry<@NotNull LevelStem> registry,
-            @NotNull Map<@NotNull ResourceKey<LevelStem>, @NotNull LevelStem> dimensions
-    ) {
+    public WorldDimensionsBakeEvent(@NotNull Registry<@NotNull LevelStem> registry, @NotNull Map<@NotNull ResourceKey<LevelStem>, @NotNull LevelStem> dimensions) {
         this.registry = registry;
         this.dimensions = dimensions;
     }

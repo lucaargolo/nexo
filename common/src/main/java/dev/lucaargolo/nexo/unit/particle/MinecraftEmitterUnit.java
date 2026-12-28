@@ -13,12 +13,7 @@ public abstract class MinecraftEmitterUnit extends EmitterUnit {
 
     protected final @NotNull UUID id;
 
-    protected MinecraftEmitterUnit(
-            @NotNull NexoMinecraft nexo,
-            @NotNull EmitterBase feature,
-            @Nullable Role role,
-            @NotNull UUID id
-    ) {
+    protected MinecraftEmitterUnit(@NotNull NexoMinecraft nexo, @NotNull EmitterBase feature, @Nullable Role role, @NotNull UUID id) {
         super(nexo, feature, role);
         this.id = id;
     }

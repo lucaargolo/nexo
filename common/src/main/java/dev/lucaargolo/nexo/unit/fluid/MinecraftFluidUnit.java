@@ -147,5 +147,4 @@ public abstract class MinecraftFluidUnit extends FluidUnit implements DataModifi
 
     protected abstract @NotNull MinecraftFluidUnit setState(@NotNull FluidState state);
 
-
 }

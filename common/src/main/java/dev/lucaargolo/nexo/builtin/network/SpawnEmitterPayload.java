@@ -14,13 +14,7 @@ import org.joml.Vector3d;
 
 import java.util.UUID;
 
-public record SpawnEmitterPayload(
-        @NotNull UUID id,
-        @NotNull Location emitter,
-        @NotNull Vector3d pos,
-        int attachedEntityId,
-        boolean force
-) {
+public record SpawnEmitterPayload(@NotNull UUID id, @NotNull Location emitter, @NotNull Vector3d pos, int attachedEntityId, boolean force) {
 
     public static final @NotNull SpawnEmitterPayload INITIAL = new SpawnEmitterPayload(
             new UUID(0L, 0L),

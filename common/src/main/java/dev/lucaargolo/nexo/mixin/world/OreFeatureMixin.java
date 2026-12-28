@@ -23,9 +23,7 @@ public abstract class OreFeatureMixin {
     )
     private BlockState nexo$recordOreBlock(
             LevelChunkSection section,
-            int x,
-            int y,
-            int z,
+            int x, int y, int z,
             BlockState state,
             boolean useLocks,
             Operation<BlockState> original,

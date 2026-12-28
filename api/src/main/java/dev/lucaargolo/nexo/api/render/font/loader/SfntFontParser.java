@@ -15,8 +15,6 @@ public final class SfntFontParser {
     private static final int CFF_SIGNATURE = 0x4F54544F;
     private static final int CMAP_TAG = 0x636D6170;
 
-
-
     private SfntFontParser() {
     }
 
@@ -228,12 +226,7 @@ public final class SfntFontParser {
         return glyphs.toArray();
     }
 
-    private static int @NotNull [] parseFormat12(
-            byte @NotNull [] data,
-            int offset,
-            int tableEnd,
-            boolean constantGlyph
-    ) throws IOException {
+    private static int @NotNull [] parseFormat12(byte @NotNull [] data, int offset, int tableEnd, boolean constantGlyph) throws IOException {
         long length = readUnsignedInt(data, offset + 4);
         if (length > Integer.MAX_VALUE) {
             throw new IOException("cmap format 12/13 subtable is too large");
@@ -264,14 +257,7 @@ public final class SfntFontParser {
         return glyphs.toArray();
     }
 
-    private static void requireSubtable(
-            byte @NotNull [] data,
-            int offset,
-            int length,
-            int tableEnd,
-            int minimumLength,
-            @NotNull String name
-    ) throws IOException {
+    private static void requireSubtable(byte @NotNull [] data, int offset, int length, int tableEnd, int minimumLength, @NotNull String name) throws IOException {
         if (length < minimumLength || offset < 0 || offset > tableEnd || length > tableEnd - offset) {
             throw new IOException(name + " exceeds the cmap table");
         }

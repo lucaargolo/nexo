@@ -151,11 +151,7 @@ public final class NeoForgeItemHandlerVault implements Vault.Slotted<ItemUnit> {
         }
     }
 
-    public static @Nullable <U extends Unit<?>> Vault<U> create(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Class<U> type,
-            @Nullable IItemHandler handler
-    ) {
+    public static @Nullable <U extends Unit<?>> Vault<U> create(@NotNull NexoMinecraft nexo, @NotNull Class<U> type, @Nullable IItemHandler handler) {
         if (handler == null) {
             return null;
         }

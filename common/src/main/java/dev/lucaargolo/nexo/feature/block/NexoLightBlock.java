@@ -60,12 +60,7 @@ public final class NexoLightBlock extends Block implements SimpleWaterloggedBloc
     }
 
     @Override
-    protected @NotNull VoxelShape getShape(
-            @NotNull BlockState state,
-            @NotNull BlockGetter level,
-            @NotNull BlockPos pos,
-            @NotNull CollisionContext context
-    ) {
+    protected @NotNull VoxelShape getShape(@NotNull BlockState state, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull CollisionContext context) {
         return Shapes.empty();
     }
 
@@ -95,12 +90,7 @@ public final class NexoLightBlock extends Block implements SimpleWaterloggedBloc
     }
 
     @Override
-    protected void randomTick(
-            @NotNull BlockState state,
-            @NotNull ServerLevel level,
-            @NotNull BlockPos pos,
-            @NotNull RandomSource random
-    ) {
+    protected void randomTick(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, @NotNull RandomSource random) {
         if (!((ExtendedLightMixed) level).nexo$lightTracker().isOwnedNode(pos)) {
             BlockState replacement = state.getValue(WATERLOGGED)
                     ? Blocks.WATER.defaultBlockState()

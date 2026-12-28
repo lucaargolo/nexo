@@ -184,9 +184,9 @@ public abstract class MinecraftItemUnit extends ItemUnit implements MinecraftUni
 
     @Override
     public boolean equals(Object object) {
-        if(object instanceof MinecraftItemUnit unit) {
+        if (object instanceof MinecraftItemUnit unit) {
             return ItemStack.isSameItemSameComponents(this.stack, unit.stack);
-        }else{
+        } else {
             return false;
         }
     }

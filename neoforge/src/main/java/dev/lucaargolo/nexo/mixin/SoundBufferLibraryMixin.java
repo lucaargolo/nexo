@@ -26,11 +26,7 @@ public abstract class SoundBufferLibraryMixin {
     }
 
     @Inject(method = "getStream", at = @At("HEAD"), cancellable = true)
-    private void nexo$getStream(
-            ResourceLocation resourceLocation,
-            boolean isWrapper,
-            CallbackInfoReturnable<CompletableFuture<AudioStream>> cir
-    ) {
+    private void nexo$getStream(ResourceLocation resourceLocation, boolean isWrapper, CallbackInfoReturnable<CompletableFuture<AudioStream>> cir) {
         SoundEngineEvent.Stream event = new SoundEngineEvent.Stream(resourceLocation, isWrapper);
         NeoForge.EVENT_BUS.post(event);
         if (event.resolved() != null) {

@@ -5,7 +5,6 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
 
-
 public final class Mesh {
 
     public static final int VERTEX_STRIDE = 12;
@@ -14,11 +13,7 @@ public final class Mesh {
     private final @NotNull String material;
     private final float @NotNull [] vertices;
 
-    public Mesh(
-            @NotNull PrimitiveType primitiveType,
-            @NotNull String material,
-            float @NotNull [] vertices
-    ) {
+    public Mesh(@NotNull PrimitiveType primitiveType, @NotNull String material, float @NotNull [] vertices) {
         this.primitiveType = Objects.requireNonNull(primitiveType, "primitiveType");
         this.material = Objects.requireNonNull(material, "material");
         Objects.requireNonNull(vertices, "vertices");

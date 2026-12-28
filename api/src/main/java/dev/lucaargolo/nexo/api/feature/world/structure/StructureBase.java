@@ -19,12 +19,7 @@ public abstract class StructureBase extends Feature<StructureBase, StructureUnit
         return Type.STRUCTURE;
     }
 
-    public abstract boolean generate(
-            @NotNull WorldUnit world,
-            @NotNull Vector3i origin,
-            @NotNull Orientation orientation,
-            @NotNull RandomGenerator random
-    );
+    public abstract boolean generate(@NotNull WorldUnit world, @NotNull Vector3i origin, @NotNull Orientation orientation, @NotNull RandomGenerator random);
 
     public abstract @NotNull Vector3i size();
 
@@ -90,12 +85,7 @@ public abstract class StructureBase extends Feature<StructureBase, StructureUnit
     @FunctionalInterface
     public interface Generator {
 
-        boolean generate(
-                @NotNull WorldUnit world,
-                @NotNull Vector3i origin,
-                @NotNull Orientation orientation,
-                @NotNull RandomGenerator random
-        );
+        boolean generate(@NotNull WorldUnit world, @NotNull Vector3i origin, @NotNull Orientation orientation, @NotNull RandomGenerator random);
 
     }
 

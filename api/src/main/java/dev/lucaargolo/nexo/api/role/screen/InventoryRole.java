@@ -143,13 +143,7 @@ public record InventoryRole(@NotNull List<@NotNull Inventory> inventories) imple
             }
         }
 
-        public ItemInventory(
-                @NotNull Target target,
-                @NotNull String key,
-                @NotNull SlotDistribution distribution,
-                int slotWidth,
-                int slotHeight
-        ) {
+        public ItemInventory(@NotNull Target target, @NotNull String key, @NotNull SlotDistribution distribution, int slotWidth, int slotHeight) {
             this(target, key, distribution, slotWidth, slotHeight, defaultRenderer(slotWidth, slotHeight));
         }
 
@@ -201,13 +195,7 @@ public record InventoryRole(@NotNull List<@NotNull Inventory> inventories) imple
             }
         }
 
-        public FluidInventory(
-                @NotNull Target target,
-                @NotNull String key,
-                @NotNull SlotDistribution distribution,
-                int slotWidth,
-                int slotHeight
-        ) {
+        public FluidInventory(@NotNull Target target, @NotNull String key, @NotNull SlotDistribution distribution, int slotWidth, int slotHeight) {
             this(target, key, distribution, slotWidth, slotHeight, defaultRenderer(slotWidth, slotHeight));
         }
 

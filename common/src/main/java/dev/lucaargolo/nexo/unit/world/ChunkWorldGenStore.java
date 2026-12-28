@@ -609,12 +609,7 @@ public final class ChunkWorldGenStore {
 
     }
 
-    public record StructureEntry(
-            @NotNull ResourceLocation id,
-            @NotNull Vector3i min,
-            @NotNull Vector3i max,
-            @NotNull List<StructureUnit.@NotNull Piece> pieces
-    ) {
+    public record StructureEntry(@NotNull ResourceLocation id, @NotNull Vector3i min, @NotNull Vector3i max, @NotNull List<StructureUnit.@NotNull Piece> pieces) {
 
         public static @Nullable StructureEntry fromStart(@NotNull ResourceLocation id, @NotNull StructureStart start) {
             List<StructurePiece> mcPieces = start.getPieces();
@@ -632,10 +627,7 @@ public final class ChunkWorldGenStore {
             return fromPieces(id, pieces);
         }
 
-        public static @Nullable StructureEntry fromPieces(
-                @NotNull ResourceLocation id,
-                @NotNull List<StructureUnit.@NotNull Piece> pieces
-        ) {
+        public static @Nullable StructureEntry fromPieces(@NotNull ResourceLocation id, @NotNull List<StructureUnit.@NotNull Piece> pieces) {
             if (pieces.isEmpty()) {
                 return null;
             }

@@ -121,12 +121,7 @@ public final class Audio {
         return null;
     }
 
-    private static @Nullable Audio load(
-            @NotNull AudioLoader loader,
-            @NotNull Nexo nexo,
-            @NotNull Location path,
-            byte @NotNull [] data
-    ) {
+    private static @Nullable Audio load(@NotNull AudioLoader loader, @NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
         try {
             return loader.load(nexo, path, data);
         } catch (Exception e) {

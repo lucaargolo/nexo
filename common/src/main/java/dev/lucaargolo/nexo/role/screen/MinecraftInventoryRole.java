@@ -164,11 +164,7 @@ public class MinecraftInventoryRole {
         return original;
     }
 
-    private static boolean moveToTarget(
-            @NotNull MinecraftScreen.ExtendedMenu<?> menu,
-            @NotNull ItemStack stack,
-            @NotNull InventoryRole.Target destination
-    ) {
+    private static boolean moveToTarget(@NotNull MinecraftScreen.ExtendedMenu<?> menu, @NotNull ItemStack stack, @NotNull InventoryRole.Target destination) {
         boolean moved = false;
         if (stack.isStackable()) {
             for (Slot candidate : menu.slots) {
@@ -244,11 +240,7 @@ public class MinecraftInventoryRole {
         return true;
     }
 
-    private static void addSlots(
-            @NotNull NexoMinecraft nexo,
-            @NotNull MinecraftScreen.ExtendedMenu<?> menu,
-            @NotNull List<InventoryRole.Inventory> inventories
-    ) {
+    private static void addSlots(@NotNull NexoMinecraft nexo, @NotNull MinecraftScreen.ExtendedMenu<?> menu, @NotNull List<InventoryRole.Inventory> inventories) {
         for (InventoryRole.Inventory inventory : inventories) {
             VaultProvider target = switch (inventory.target()) {
                 case ENTITY -> nexo.entityToUnit(menu.inventory().player);

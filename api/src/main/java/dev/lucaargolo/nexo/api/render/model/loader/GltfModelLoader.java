@@ -192,11 +192,7 @@ public final class GltfModelLoader implements ModelLoader {
         return pair;
     }
 
-    private static void appendNodeMeshes(
-            @NotNull NodeModel node,
-            @NotNull Map<MaterialModel, String> materialKeys,
-            @NotNull List<Mesh> meshes
-    ) {
+    private static void appendNodeMeshes(@NotNull NodeModel node, @NotNull Map<MaterialModel, String> materialKeys, @NotNull List<Mesh> meshes) {
         Matrix4f transform = new Matrix4f().set(node.computeGlobalTransform(null));
         Matrix3f normalTransform = new Matrix3f(transform).invert().transpose();
         for (MeshModel mesh : node.getMeshModels()) {
@@ -402,13 +398,7 @@ public final class GltfModelLoader implements ModelLoader {
         return new Mesh(primitiveType, materialKey, vertices);
     }
 
-    private static void validateAttribute(
-            @NotNull String name,
-            @Nullable AccessorModel accessor,
-            int expectedCount,
-            int minimumComponents,
-            int maximumComponents
-    ) {
+    private static void validateAttribute(@NotNull String name, @Nullable AccessorModel accessor, int expectedCount, int minimumComponents, int maximumComponents) {
         if (accessor == null) {
             return;
         }
@@ -430,11 +420,7 @@ public final class GltfModelLoader implements ModelLoader {
         }
     }
 
-    private record MorphTarget(
-            float weight,
-            @Nullable FloatAccessor positions,
-            @Nullable FloatAccessor normals
-    ) {
+    private record MorphTarget(float weight, @Nullable FloatAccessor positions, @Nullable FloatAccessor normals) {
     }
 
     private static final class FloatAccessor {

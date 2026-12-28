@@ -33,13 +33,7 @@ public abstract class WorldGenRegionMixin implements WorldGenCaptureMixed {
                     target = "Lnet/minecraft/world/level/chunk/ChunkAccess;setBlockState(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Z)Lnet/minecraft/world/level/block/state/BlockState;"
             )
     )
-    private BlockState nexo$captureBlock(
-            ChunkAccess chunk,
-            BlockPos pos,
-            BlockState state,
-            boolean isMoving,
-            Operation<BlockState> original
-    ) {
+    private BlockState nexo$captureBlock(ChunkAccess chunk, BlockPos pos, BlockState state, boolean isMoving, Operation<BlockState> original) {
         if (!this.nexo$capture.isActive()) {
             return original.call(chunk, pos, state, isMoving);
         }

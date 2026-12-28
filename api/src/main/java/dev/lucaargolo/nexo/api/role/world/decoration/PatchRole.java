@@ -8,13 +8,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
 
-public record PatchRole(
-        @NotNull BlockBase block,
-        int tries,
-        int spreadXZ,
-        int spreadY,
-        @Nullable Tag groundTag
-) implements Role {
+public record PatchRole(@NotNull BlockBase block, int tries, int spreadXZ, int spreadY, @Nullable Tag groundTag) implements Role {
 
     public PatchRole {
         Objects.requireNonNull(block, "block");

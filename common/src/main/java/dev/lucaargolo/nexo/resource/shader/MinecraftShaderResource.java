@@ -90,19 +90,11 @@ public final class MinecraftShaderResource extends ShaderResource {
         return register(nexo, location, ShaderSource.load(nexo, location));
     }
 
-    public static @NotNull ShaderResource register(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Location location,
-            byte @NotNull [] data
-    ) {
+    public static @NotNull ShaderResource register(@NotNull NexoMinecraft nexo, @NotNull Location location, byte @NotNull [] data) {
         return register(nexo, location, ShaderSource.load(nexo, location, data));
     }
 
-    private static @NotNull ShaderResource register(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Location location,
-            @Nullable ShaderSource loaded
-    ) {
+    private static @NotNull ShaderResource register(@NotNull NexoMinecraft nexo, @NotNull Location location, @Nullable ShaderSource loaded) {
         if (loaded == null) {
             throw new IllegalArgumentException("Could not load shader " + location);
         }

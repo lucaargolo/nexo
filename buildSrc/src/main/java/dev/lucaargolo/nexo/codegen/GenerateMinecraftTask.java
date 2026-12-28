@@ -109,12 +109,6 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
     @Internal
     public abstract DirectoryProperty getCommonOutputDir();
 
-    @Inject
-    protected abstract JavaToolchainService getToolchainService();
-
-    @Inject
-    protected abstract ExecOperations getExecOperations();
-
     @TaskAction
     public void generate() throws Exception {
         File cache = getCacheDir().get().getAsFile();
@@ -351,6 +345,12 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
         getLogger().lifecycle("Generated Minecraft platform ({} + {}) into api/ and common/ src/main/java", currentVersion, latestVersion);
     }
 
+    @Inject
+    protected abstract JavaToolchainService getToolchainService();
+
+    @Inject
+    protected abstract ExecOperations getExecOperations();
+
     private Map<String, Map<String, String>> resolveDfuRenames(
             File cache,
             File latestRunDir,
@@ -562,12 +562,7 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
         return result;
     }
 
-    private static void collectAssetIndexLanguages(
-            File cache,
-            String version,
-            JsonObject versionMeta,
-            Set<String> target
-    ) throws IOException {
+    private static void collectAssetIndexLanguages(File cache, String version, JsonObject versionMeta, Set<String> target) throws IOException {
         JsonObject assetIndex = versionMeta.getAsJsonObject("assetIndex");
         if (assetIndex == null || !assetIndex.has("url")) {
             return;
@@ -886,12 +881,7 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
         Files.writeString(new File(commonSubDir, implName + ".java").toPath(), implSb.toString(), StandardCharsets.UTF_8);
     }
 
-    private static void generateCommonResourceImpl(
-            File file,
-            ResourceSpec spec,
-            Map<String, String> idToMethod,
-            Set<String> currentIds
-    ) throws IOException {
+    private static void generateCommonResourceImpl(File file, ResourceSpec spec, Map<String, String> idToMethod, Set<String> currentIds) throws IOException {
         StringBuilder sb = new StringBuilder();
         sb.append("package dev.lucaargolo.nexo.platform.minecraft.resource.").append(spec.pkg()).append(";\n\n");
         sb.append("import dev.lucaargolo.nexo.NexoMinecraft;\n");
@@ -924,12 +914,7 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
         Files.writeString(file.toPath(), sb.toString(), StandardCharsets.UTF_8);
     }
 
-    private static void generateCommonTagImpl(
-            File file,
-            TagSpec spec,
-            Map<String, String> idToMethod,
-            Set<String> currentIds
-    ) throws IOException {
+    private static void generateCommonTagImpl(File file, TagSpec spec, Map<String, String> idToMethod, Set<String> currentIds) throws IOException {
         StringBuilder sb = new StringBuilder();
         sb.append("package dev.lucaargolo.nexo.platform.minecraft.tag.").append(spec.pkg()).append(";\n\n");
         sb.append("import dev.lucaargolo.nexo.api.feature.Feature;\n");
@@ -955,18 +940,7 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
         Files.writeString(file.toPath(), sb.toString(), StandardCharsets.UTF_8);
     }
 
-    private record FeatureSpec(
-            String key,
-            String pkg,
-            String iface,
-            String impl,
-            String imp,
-            String type,
-            String ftype,
-            String reg,
-            String jarPrefix,
-            String dfu
-    ) {
+    private record FeatureSpec(String key, String pkg, String iface, String impl, String imp, String type, String ftype, String reg, String jarPrefix, String dfu) {
 
     }
 
@@ -986,22 +960,11 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
 
     }
 
-    private record TagSpec(
-            String key,
-            String pkg,
-            String iface,
-            String impl,
-            String reg,
-            String jarPrefix
-    ) {
+    private record TagSpec(String key, String pkg, String iface, String impl, String reg, String jarPrefix) {
 
     }
 
-    private record DataEntries(
-            Set<String> components,
-            Set<String> attributes,
-            Set<String> properties
-    ) {
+    private record DataEntries(Set<String> components, Set<String> attributes, Set<String> properties) {
 
     }
 

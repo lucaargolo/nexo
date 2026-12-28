@@ -109,10 +109,7 @@ public record ChunkWorldGenSyncPayload(int chunkX, int chunkZ, byte @Nullable []
         }
     }
 
-    private static @NotNull List<ChunkWorldGenStore.@NotNull StructureEntry> collectStructures(
-            @NotNull ServerLevel level,
-            @NotNull LevelChunk chunk
-    ) {
+    private static @NotNull List<ChunkWorldGenStore.@NotNull StructureEntry> collectStructures(@NotNull ServerLevel level, @NotNull LevelChunk chunk) {
         Map<Structure, LongSet> refs = chunk.getAllReferences();
         if (refs.isEmpty()) {
             return List.of();

@@ -8,15 +8,7 @@ import org.joml.Vector3fc;
 
 import java.util.Objects;
 
-public record Light(
-        @NotNull Color color,
-        float intensity,
-        float radius,
-        @NotNull FloatCurve falloff,
-        @Nullable Cone cone,
-        @Nullable Area area,
-        boolean shadows
-) {
+public record Light(@NotNull Color color, float intensity, float radius, @NotNull FloatCurve falloff, @Nullable Cone cone, @Nullable Area area, boolean shadows) {
 
     private static final @NotNull FloatCurve CONSTANT_FALLOFF = FloatCurve.constant(1.0F);
     private static final @NotNull FloatCurve LINEAR_FALLOFF = FloatCurve.linear(1.0F, 0.0F);
@@ -95,14 +87,7 @@ public record Light(
         return new Light(color, intensity, radius, falloff, null, null, true);
     }
 
-    public static @NotNull Light spot(
-            @NotNull Color color,
-            float intensity,
-            float radius,
-            @NotNull Vector3fc direction,
-            float innerAngle,
-            float outerAngle
-    ) {
+    public static @NotNull Light spot(@NotNull Color color, float intensity, float radius, @NotNull Vector3fc direction, float innerAngle, float outerAngle) {
         if (intensity <= 0.0F || radius <= 0.0F || isDark(color)) {
             return NONE;
         }
@@ -110,14 +95,7 @@ public record Light(
         return new Light(color, intensity, radius, EASE_FALLOFF, cone, null, true);
     }
 
-    public static @NotNull Light area(
-            @NotNull Color color,
-            float intensity,
-            float radius,
-            float width,
-            float height,
-            float depth
-    ) {
+    public static @NotNull Light area(@NotNull Color color, float intensity, float radius, float width, float height, float depth) {
         if (intensity <= 0.0F || radius <= 0.0F || isDark(color)) {
             return NONE;
         }

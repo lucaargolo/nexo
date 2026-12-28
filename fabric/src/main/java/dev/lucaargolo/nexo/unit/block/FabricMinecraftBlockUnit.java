@@ -37,7 +37,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 
-public class FabricMinecraftBlockUnit extends MinecraftBlockUnit{
+public class FabricMinecraftBlockUnit extends MinecraftBlockUnit {
 
     public FabricMinecraftBlockUnit(
             @NotNull NexoMinecraft nexo,
@@ -148,7 +148,7 @@ public class FabricMinecraftBlockUnit extends MinecraftBlockUnit{
         if (!base.isEmpty()) {
             return base;
         }
-        if(type == ItemUnit.class) {
+        if (type == ItemUnit.class) {
             if (this.itemStorage() != null) {
                 return Set.of("inventory");
             }
@@ -161,7 +161,7 @@ public class FabricMinecraftBlockUnit extends MinecraftBlockUnit{
 
     @Override
     public @Nullable <U extends Unit<?>> Vault<U> vault(@NotNull Class<U> type, @NotNull String key) {
-        if(type == ItemUnit.class) {
+        if (type == ItemUnit.class) {
             if (key.equals("inventory")) {
                 Vault<U> vault = FabricItemStorageVault.create(this.nexo, type, this.itemStorage());
                 return vault != null ? vault : super.vault(type, key);

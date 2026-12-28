@@ -78,13 +78,7 @@ public abstract class DecorationBase extends Feature<DecorationBase, DecorationU
 
     }
 
-    public record Placement(
-            int count,
-            int rarity,
-            @Nullable Integer minY,
-            @Nullable Integer maxY,
-            @NotNull Distribution distribution
-    ) {
+    public record Placement(int count, int rarity, @Nullable Integer minY, @Nullable Integer maxY, @NotNull Distribution distribution) {
 
         public Placement {
             Objects.requireNonNull(distribution, "distribution");

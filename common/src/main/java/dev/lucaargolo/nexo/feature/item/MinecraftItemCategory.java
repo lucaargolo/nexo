@@ -13,7 +13,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import org.jetbrains.annotations.NotNull;
 
-
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 

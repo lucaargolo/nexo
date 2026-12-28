@@ -54,11 +54,7 @@ public final class TagLoadEvent implements Event<Feature.Type<?, ?>> {
         }
     }
 
-    public <T extends Feature<T, U>, U extends Unit<T>> void tag(
-            @NotNull Feature.Type<T, U> type,
-            @NotNull Feature.Tag parent,
-            @NotNull Feature.Tag... children
-    ) {
+    public <T extends Feature<T, U>, U extends Unit<T>> void tag(@NotNull Feature.Type<T, U> type, @NotNull Feature.Tag parent, @NotNull Feature.Tag... children) {
         Objects.requireNonNull(type, "type");
         Objects.requireNonNull(parent, "parent");
         Objects.requireNonNull(children, "children");

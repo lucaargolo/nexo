@@ -13,10 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class GlyphRenderTypesMixin {
 
     @Inject(method = "createForIntensityTexture", at = @At("RETURN"), cancellable = true)
-    private static void useLinearFiltering(
-            ResourceLocation fontId,
-            CallbackInfoReturnable<GlyphRenderTypes> callbackInfo
-    ) {
+    private static void useLinearFiltering(ResourceLocation fontId, CallbackInfoReturnable<GlyphRenderTypes> callbackInfo) {
         GlyphRenderTypes original = callbackInfo.getReturnValue();
         FontEvent.GlyphTypes event = new FontEvent.GlyphTypes(fontId, original);
         NeoForge.EVENT_BUS.post(event);

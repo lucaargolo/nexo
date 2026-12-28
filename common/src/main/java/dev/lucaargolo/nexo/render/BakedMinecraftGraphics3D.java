@@ -48,11 +48,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
     private Matrix4f matrix = new Matrix4f();
     private @Nullable TextureAtlasSprite particle;
 
-    private BakedMinecraftGraphics3D(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Function<Material, TextureAtlasSprite> textureGetter,
-            @Nullable Vector3f light
-    ) {
+    private BakedMinecraftGraphics3D(@NotNull NexoMinecraft nexo, @NotNull Function<Material, TextureAtlasSprite> textureGetter, @Nullable Vector3f light) {
         this.nexo = nexo;
         this.textureGetter = textureGetter;
         if (light == null) {
@@ -387,14 +383,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
     }
 
     @Override
-    public void drawLine(
-            float x1,
-            float y1,
-            float z1,
-            float x2,
-            float y2,
-            float z2
-    ) {
+    public void drawLine(float x1, float y1, float z1, float x2, float y2, float z2) {
         throw unsupported("lines");
     }
 
@@ -567,20 +556,10 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
         return new UnsupportedOperationException("Minecraft baked rendering does not support " + operation);
     }
 
-    private record Vertex(
-            @NotNull Vector3f position,
-            float @NotNull [] color,
-            float u,
-            float v,
-            @NotNull Vector3f normal
-    ) {
+    private record Vertex(@NotNull Vector3f position, float @NotNull [] color, float u, float v, @NotNull Vector3f normal) {
     }
 
-    private record Quad(
-            @NotNull BakedQuad quad,
-            @NotNull Key<Key.RenderLayer> layer,
-            @Nullable Direction direction
-    ) {
+    private record Quad(@NotNull BakedQuad quad, @NotNull Key<Key.RenderLayer> layer, @Nullable Direction direction) {
 
     }
 }

@@ -204,11 +204,7 @@ public class FabricFluidStorageVault implements Vault<FluidUnit> {
         return FluidVariant.of(fluid);
     }
 
-    public static @Nullable <U extends Unit<?>> Vault<U> create(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Class<U> type,
-            @Nullable Storage<FluidVariant> storage
-    ) {
+    public static @Nullable <U extends Unit<?>> Vault<U> create(@NotNull NexoMinecraft nexo, @NotNull Class<U> type, @Nullable Storage<FluidVariant> storage) {
         return create(nexo, type, storage, null);
     }
 

@@ -419,14 +419,7 @@ public abstract class EmitterBase extends Feature<EmitterBase, EmitterUnit> {
 
     }
 
-    public record Burst(
-            int delayTicks,
-            int minCount,
-            int maxCount,
-            int cycles,
-            int intervalTicks,
-            float probability
-    ) {
+    public record Burst(int delayTicks, int minCount, int maxCount, int cycles, int intervalTicks, float probability) {
 
         public Burst {
             if (delayTicks < 0) {

@@ -45,19 +45,11 @@ public final class MinecraftModelResource extends ModelResource {
         return register(nexo, location, Model.load(nexo, location));
     }
 
-    public static @NotNull ModelResource register(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Location location,
-            byte @NotNull [] data
-    ) {
+    public static @NotNull ModelResource register(@NotNull NexoMinecraft nexo, @NotNull Location location, byte @NotNull [] data) {
         return register(nexo, location, Model.load(nexo, location, data));
     }
 
-    private static @NotNull ModelResource register(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Location location,
-            @Nullable Model loaded
-    ) {
+    private static @NotNull ModelResource register(@NotNull NexoMinecraft nexo, @NotNull Location location, @Nullable Model loaded) {
         if (loaded == null) {
             throw new IllegalArgumentException("Could not load model " + location);
         }

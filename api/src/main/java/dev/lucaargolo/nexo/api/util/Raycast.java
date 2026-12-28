@@ -65,13 +65,7 @@ public final class Raycast {
         private final @NotNull Orientation face;
         private final boolean inside;
 
-        public BlockHit(
-                @NotNull WorldUnit world,
-                @NotNull BlockUnit block,
-                @NotNull Vector3d location,
-                @NotNull Orientation face,
-                boolean inside
-        ) {
+        public BlockHit(@NotNull WorldUnit world, @NotNull BlockUnit block, @NotNull Vector3d location, @NotNull Orientation face, boolean inside) {
             super(world, location);
             this.block = Objects.requireNonNull(block, "block");
             this.face = Objects.requireNonNull(face, "face");
@@ -235,12 +229,7 @@ public final class Raycast {
         private final @NotNull StructureUnit structure;
         private final @NotNull Orientation face;
 
-        public StructureHit(
-                @NotNull WorldUnit world,
-                @NotNull StructureUnit structure,
-                @NotNull Vector3d location,
-                @NotNull Orientation face
-        ) {
+        public StructureHit(@NotNull WorldUnit world, @NotNull StructureUnit structure, @NotNull Vector3d location, @NotNull Orientation face) {
             super(world, location);
             this.structure = Objects.requireNonNull(structure, "structure");
             this.face = Objects.requireNonNull(face, "face");
@@ -266,12 +255,7 @@ public final class Raycast {
         private final @NotNull DecorationUnit decoration;
         private final @NotNull Orientation face;
 
-        public DecorationHit(
-                @NotNull WorldUnit world,
-                @NotNull DecorationUnit decoration,
-                @NotNull Vector3d location,
-                @NotNull Orientation face
-        ) {
+        public DecorationHit(@NotNull WorldUnit world, @NotNull DecorationUnit decoration, @NotNull Vector3d location, @NotNull Orientation face) {
             super(world, location);
             this.decoration = Objects.requireNonNull(decoration, "decoration");
             this.face = Objects.requireNonNull(face, "face");

@@ -74,11 +74,7 @@ public final class FabricNexoBakedModel<M, U> extends NexoBakedModel<M, U> imple
     }
 
     @Override
-    public void emitItemQuads(
-            @NotNull ItemStack stack,
-            @NotNull Supplier<RandomSource> randomSupplier,
-            @NotNull RenderContext context
-    ) {
+    public void emitItemQuads(@NotNull ItemStack stack, @NotNull Supplier<RandomSource> randomSupplier, @NotNull RenderContext context) {
         if (model.type == ItemStack.class) {
             emit(bake(model.type.cast(stack)), context);
         } else {

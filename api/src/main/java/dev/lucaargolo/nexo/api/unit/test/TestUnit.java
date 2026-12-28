@@ -81,14 +81,7 @@ public abstract class TestUnit extends Unit<TestBase> implements SideProvider {
         setCamera(x, y, z, yaw, pitch, 0.0F);
     }
 
-    public abstract void setCamera(
-            double x,
-            double y,
-            double z,
-            float yaw,
-            float pitch,
-            float roll
-    );
+    public abstract void setCamera(double x, double y, double z, float yaw, float pitch, float roll);
 
     public abstract void setFov(float fov);
 

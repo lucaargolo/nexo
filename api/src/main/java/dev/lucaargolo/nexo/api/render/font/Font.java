@@ -27,20 +27,11 @@ public final class Font {
     private final boolean trueTypeOutlines;
     private final boolean linearFiltering;
 
-    public Font(
-            byte @NotNull [] vectorData,
-            int @NotNull [] supportedGlyphs,
-            boolean trueTypeOutlines
-    ) {
+    public Font(byte @NotNull [] vectorData, int @NotNull [] supportedGlyphs, boolean trueTypeOutlines) {
         this(vectorData, supportedGlyphs, trueTypeOutlines, true);
     }
 
-    public Font(
-            byte @NotNull [] vectorData,
-            int @NotNull [] supportedGlyphs,
-            boolean trueTypeOutlines,
-            boolean linearFiltering
-    ) {
+    public Font(byte @NotNull [] vectorData, int @NotNull [] supportedGlyphs, boolean trueTypeOutlines, boolean linearFiltering) {
         Objects.requireNonNull(vectorData, "vectorData");
         Objects.requireNonNull(supportedGlyphs, "supportedGlyphs");
         if (vectorData.length == 0) {
@@ -126,12 +117,7 @@ public final class Font {
         return null;
     }
 
-    private static @Nullable Font load(
-            @NotNull FontLoader loader,
-            @NotNull Nexo nexo,
-            @NotNull Location path,
-            byte @NotNull [] data
-    ) {
+    private static @Nullable Font load(@NotNull FontLoader loader, @NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
         try {
             return loader.load(nexo, path, data);
         } catch (Exception e) {

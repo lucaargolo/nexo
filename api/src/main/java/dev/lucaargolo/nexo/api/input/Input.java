@@ -2,7 +2,6 @@ package dev.lucaargolo.nexo.api.input;
 
 import org.jetbrains.annotations.NotNull;
 
-
 public record Input(@NotNull Type type, @NotNull Key key) {
 
     @Override

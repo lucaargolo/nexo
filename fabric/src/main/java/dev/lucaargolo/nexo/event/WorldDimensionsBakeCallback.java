@@ -17,9 +17,6 @@ public interface WorldDimensionsBakeCallback  {
         }
     });
 
-    void onBake(
-            @NotNull Registry<@NotNull LevelStem> registry,
-            @NotNull Map<@NotNull ResourceKey<@NotNull LevelStem>, @NotNull LevelStem> dimensions
-    );
+    void onBake(@NotNull Registry<@NotNull LevelStem> registry, @NotNull Map<@NotNull ResourceKey<@NotNull LevelStem>, @NotNull LevelStem> dimensions);
 
 }

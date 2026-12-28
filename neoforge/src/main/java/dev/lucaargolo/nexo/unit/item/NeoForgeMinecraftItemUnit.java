@@ -20,12 +20,7 @@ import java.util.Set;
 
 public class NeoForgeMinecraftItemUnit extends MinecraftItemUnit {
 
-    public NeoForgeMinecraftItemUnit(
-            @NotNull NexoMinecraft nexo,
-            @NotNull ItemBase feature,
-            @Nullable Role role,
-            @NotNull ItemStack stack
-    ) {
+    public NeoForgeMinecraftItemUnit(@NotNull NexoMinecraft nexo, @NotNull ItemBase feature, @Nullable Role role, @NotNull ItemStack stack) {
         super(nexo, feature, role, stack);
     }
 

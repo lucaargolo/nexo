@@ -216,12 +216,13 @@ public final class MinecraftLanguageConversions {
                 tagName = tagName.substring(0, separator).trim();
             }
             tagName = tagName.toLowerCase(Locale.ROOT);
-            if (switch (tagName) {
+            boolean supportedTag = switch (tagName) {
                 case "b", "bold", "i", "italic", "u", "underline", "underlined",
                      "s", "strike", "strikethrough", "o", "obfuscated", "color",
                      "plain", "br", "newline", "reset" -> true;
                 default -> false;
-            }) {
+            };
+            if (supportedTag) {
                 result.append(value, index, close + 1);
             }
             index = close + 1;

@@ -144,14 +144,7 @@ public final class MinecraftModelLoader implements ModelLoader {
         return new Model(data, meshes, materials, transforms, shade, lights);
     }
 
-    public static float @NotNull [] boxVertices(
-            float fromX,
-            float fromY,
-            float fromZ,
-            float toX,
-            float toY,
-            float toZ
-    ) {
+    public static float @NotNull [] boxVertices(float fromX, float fromY, float fromZ, float toX, float toY, float toZ) {
         Vector3f from = new Vector3f(fromX, fromY, fromZ);
         Vector3f to = new Vector3f(toX, toY, toZ);
         FloatBuilder vertices = new FloatBuilder();
@@ -311,11 +304,7 @@ public final class MinecraftModelLoader implements ModelLoader {
         return face;
     }
 
-    private static @NotNull List<JsonObject> loadParentChain(
-            @NotNull Nexo nexo,
-            @NotNull Location path,
-            @NotNull JsonObject root
-    ) {
+    private static @NotNull List<JsonObject> loadParentChain(@NotNull Nexo nexo, @NotNull Location path, @NotNull JsonObject root) {
         List<JsonObject> chain = new ArrayList<>();
         Set<Location> visited = new LinkedHashSet<>();
         visited.add(normalizeModelPath(path));
@@ -352,10 +341,7 @@ public final class MinecraftModelLoader implements ModelLoader {
         return Location.of(path.namespace(), value);
     }
 
-    private static void parseMaterials(
-            @NotNull List<JsonObject> chain,
-            @NotNull Map<String, Material<?>> materials
-    ) {
+    private static void parseMaterials(@NotNull List<JsonObject> chain, @NotNull Map<String, Material<?>> materials) {
         Map<String, String> values = new LinkedHashMap<>();
         for (int i = chain.size() - 1; i >= 0; i--) {
             JsonObject root = chain.get(i);
@@ -379,11 +365,7 @@ public final class MinecraftModelLoader implements ModelLoader {
         }
     }
 
-    private static @Nullable Location resolveTexture(
-            @NotNull String key,
-            @NotNull Map<String, String> values,
-            @NotNull List<String> chain
-    ) {
+    private static @Nullable Location resolveTexture(@NotNull String key, @NotNull Map<String, String> values, @NotNull List<String> chain) {
         if (chain.contains(key)) {
             throw new JsonParseException("Cyclic texture reference: " + String.join(" -> ", chain) + " -> " + key);
         }

@@ -7,11 +7,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
 
-public record SpringRole(
-        @NotNull FluidBase fluid,
-        @NotNull Tag validBlocks,
-        boolean requiresBlockBelow
-) implements Role {
+public record SpringRole(@NotNull FluidBase fluid, @NotNull Tag validBlocks, boolean requiresBlockBelow) implements Role {
 
     public SpringRole {
         Objects.requireNonNull(fluid, "fluid");

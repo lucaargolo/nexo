@@ -380,14 +380,7 @@ public final class Utils {
 
     @FunctionalInterface
     public interface Function5<T, P1, P2, P3, P4, P5, R> {
-        @Nullable R apply(
-                @NotNull T instance,
-                @Nullable P1 p1,
-                @Nullable P2 p2,
-                @Nullable P3 p3,
-                @Nullable P4 p4,
-                @Nullable P5 p5
-        ) throws Throwable;
+        @Nullable R apply(@NotNull T instance, @Nullable P1 p1, @Nullable P2 p2, @Nullable P3 p3, @Nullable P4 p4, @Nullable P5 p5) throws Throwable;
     }
 
     @FunctionalInterface
@@ -480,11 +473,7 @@ public final class Utils {
 
     @FunctionalInterface
     public interface Override1<T, P1, R> {
-        @Nullable R apply(
-                @NotNull T instance,
-                @NotNull Function1<? super T, ? super P1, ? extends R> superCall,
-                @Nullable P1 p1
-        ) throws Throwable;
+        @Nullable R apply(@NotNull T instance, @NotNull Function1<? super T, ? super P1, ? extends R> superCall, @Nullable P1 p1) throws Throwable;
 
         default @RuntimeType @Nullable R intercept(
                 @This @NotNull T instance,
@@ -829,11 +818,7 @@ public final class Utils {
             return this;
         }
 
-        public <R> @NotNull Extender<T> override(
-                @NotNull String memberName,
-                @NotNull Class<R> returnType,
-                @NotNull Override0<? super T, R> implementation
-        ) {
+        public <R> @NotNull Extender<T> override(@NotNull String memberName, @NotNull Class<R> returnType, @NotNull Override0<? super T, R> implementation) {
             return override(memberName, returnType, new Class<?>[0], implementation, Override0.class);
         }
 
@@ -1108,13 +1093,7 @@ public final class Utils {
         }
     }
 
-    private record PlatformClassKey(
-            @NotNull Class<?> base,
-            @NotNull String loader,
-            @Nullable String mod,
-            boolean modLoaded,
-            boolean client
-    ) {
+    private record PlatformClassKey(@NotNull Class<?> base, @NotNull String loader, @Nullable String mod, boolean modLoaded, boolean client) {
 
     }
 

@@ -160,11 +160,7 @@ public class FabricItemStorageVault implements Vault<ItemUnit> {
         return ItemVariant.of(unit.get());
     }
 
-    public static @Nullable <U extends Unit<?>> Vault<U> create(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Class<U> type,
-            @Nullable Storage<ItemVariant> storage
-    ) {
+    public static @Nullable <U extends Unit<?>> Vault<U> create(@NotNull NexoMinecraft nexo, @NotNull Class<U> type, @Nullable Storage<ItemVariant> storage) {
         if (storage == null) {
             return null;
         }

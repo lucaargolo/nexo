@@ -23,10 +23,7 @@ public class WorldDimensionsMixin {
     private @NotNull Map<@NotNull ResourceKey<@NotNull LevelStem>, @NotNull LevelStem> dimensions;
 
     @Inject(at = @At("RETURN"), method = "bake")
-    private void nexo$indexBakedRegistry(
-            @NotNull Registry<@NotNull LevelStem> pStemRegistry,
-            @NotNull CallbackInfoReturnable<WorldDimensions.Complete> cir
-    ) {
+    private void nexo$indexBakedRegistry(@NotNull Registry<@NotNull LevelStem> pStemRegistry, @NotNull CallbackInfoReturnable<WorldDimensions.Complete> cir) {
         @NotNull WorldDimensions.Complete complete = cir.getReturnValue();
         @NotNull Registry<@NotNull LevelStem> registry = complete.dimensions();
         WorldDimensionsBakeCallback.EVENT.invoker().onBake(registry, dimensions);

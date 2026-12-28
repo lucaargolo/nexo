@@ -73,7 +73,7 @@ public abstract class MinecraftRegistryHandler {
     public void finish() {
         this.active = false;
         Iterator<Feature<?, ?>> iterator = this.pendingFeatures.iterator();
-        while(iterator.hasNext()) {
+        while (iterator.hasNext()) {
             FeatureRegisteredEvent event = new FeatureRegisteredEvent(iterator.next());
             this.nexo.emit(event);
             iterator.remove();
@@ -92,11 +92,7 @@ public abstract class MinecraftRegistryHandler {
         }
     }
 
-    public abstract <T> @NotNull Holder<T> registerBuiltinFeature(
-            @NotNull Registry<T> registry,
-            @NotNull ResourceLocation id,
-            @NotNull Supplier<T> feature
-    );
+    public abstract <T> @NotNull Holder<T> registerBuiltinFeature(@NotNull Registry<T> registry, @NotNull ResourceLocation id, @NotNull Supplier<T> feature);
 
     public final <T> @NotNull Holder<T> registerBuiltinFeature(
             @NotNull ResourceKey<Registry<T>> registryKey,
@@ -106,11 +102,7 @@ public abstract class MinecraftRegistryHandler {
         return registerBuiltinFeature(getOrCreateRegistry(registryKey), id, feature);
     }
 
-    public <T> void registerDynamicFeature(
-            @NotNull ResourceKey<? extends Registry<T>> registryKey,
-            @NotNull ResourceLocation id,
-            @NotNull Supplier<T> feature
-    ) {
+    public <T> void registerDynamicFeature(@NotNull ResourceKey<? extends Registry<T>> registryKey, @NotNull ResourceLocation id, @NotNull Supplier<T> feature) {
         this.registerDynamicFeature(registryKey, id, context -> feature.get());
     }
 
@@ -138,10 +130,7 @@ public abstract class MinecraftRegistryHandler {
 
     public abstract @NotNull CreativeModeTab craftCreativeTab(@NotNull ItemCategoryBase category);
 
-    public abstract <D> MinecraftScreen.ExtendedMenuType<D> craftMenuType(
-            @NotNull ScreenBase<D> screen,
-            @NotNull MinecraftScreen.MenuCrafter<D> menuCrafter
-    );
+    public abstract <D> MinecraftScreen.ExtendedMenuType<D> craftMenuType(@NotNull ScreenBase<D> screen, @NotNull MinecraftScreen.MenuCrafter<D> menuCrafter);
 
     public abstract @NotNull MinecraftFluid.ExtendedFluid craftFluid(@NotNull MinecraftFluid.Entry entry, boolean source);
 

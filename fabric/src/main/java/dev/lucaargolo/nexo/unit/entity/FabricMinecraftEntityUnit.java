@@ -143,7 +143,7 @@ public class FabricMinecraftEntityUnit<E extends Entity> extends MinecraftEntity
 
     @Override
     public @NotNull <U extends Unit<?>> Set<String> vaults(@NotNull Class<U> type) {
-        if(type == ItemUnit.class) {
+        if (type == ItemUnit.class) {
             if (this.itemStorage() != null) {
                 return ImmutableSet.<String>builder()
                         .addAll(super.vaults(type))
@@ -159,7 +159,7 @@ public class FabricMinecraftEntityUnit<E extends Entity> extends MinecraftEntity
 
     @Override
     public @Nullable <U extends Unit<?>> Vault<U> vault(@NotNull Class<U> type, @NotNull String key) {
-        if(type == ItemUnit.class) {
+        if (type == ItemUnit.class) {
             if (key.equals("inventory")) {
                 Vault<U> vault = FabricItemStorageVault.create(this.nexo, type, this.itemStorage());
                 return vault != null ? vault : super.vault(type, key);
@@ -173,11 +173,7 @@ public class FabricMinecraftEntityUnit<E extends Entity> extends MinecraftEntity
     }
 
     @Override
-    protected @Nullable Boolean interactFluidVault(
-            @NotNull Vault<FluidUnit> vault,
-            @NotNull Player player,
-            @NotNull Vault<FluidUnit> other
-    ) {
+    protected @Nullable Boolean interactFluidVault(@NotNull Vault<FluidUnit> vault, @NotNull Player player, @NotNull Vault<FluidUnit> other) {
         if (!(other instanceof FabricFluidStorageVault itemVault)) {
             return null;
         }
@@ -207,6 +203,5 @@ public class FabricMinecraftEntityUnit<E extends Entity> extends MinecraftEntity
     private @Nullable Storage<FluidVariant> fluidStorage() {
         return FabricMinecraftRegistryHandler.ENTITY_FLUID_STORAGE.find(this.entity, null);
     }
-
 
 }

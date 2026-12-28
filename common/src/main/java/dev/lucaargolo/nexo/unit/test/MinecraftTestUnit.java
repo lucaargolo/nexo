@@ -57,30 +57,15 @@ public class MinecraftTestUnit extends TestUnit {
     private final int clientIndex;
     private final @NotNull MinecraftTestHandler handler;
 
-    public MinecraftTestUnit(
-            @NotNull NexoMinecraft nexo,
-            @NotNull TestBase feature,
-            @NotNull Side side,
-            @NotNull MinecraftTestHandler handler
-    ) {
+    public MinecraftTestUnit(@NotNull NexoMinecraft nexo, @NotNull TestBase feature, @NotNull Side side, @NotNull MinecraftTestHandler handler) {
         this(nexo, feature, side, null, -1, handler);
     }
 
-    public MinecraftTestUnit(
-            @NotNull NexoMinecraft nexo,
-            @NotNull TestBase feature,
-            @NotNull MinecraftServer server,
-            @NotNull MinecraftTestHandler handler
-    ) {
+    public MinecraftTestUnit(@NotNull NexoMinecraft nexo, @NotNull TestBase feature, @NotNull MinecraftServer server, @NotNull MinecraftTestHandler handler) {
         this(nexo, feature, Side.SERVER, server, -1, handler);
     }
 
-    public MinecraftTestUnit(
-            @NotNull NexoMinecraft nexo,
-            @NotNull TestBase feature,
-            int clientIndex,
-            @NotNull MinecraftTestHandler handler
-    ) {
+    public MinecraftTestUnit(@NotNull NexoMinecraft nexo, @NotNull TestBase feature, int clientIndex, @NotNull MinecraftTestHandler handler) {
         this(nexo, feature, Side.CLIENT, null, clientIndex, handler);
     }
 
@@ -245,14 +230,7 @@ public class MinecraftTestUnit extends TestUnit {
     }
 
     @Override
-    public void setCamera(
-            double x,
-            double y,
-            double z,
-            float yaw,
-            float pitch,
-            float roll
-    ) {
+    public void setCamera(double x, double y, double z, float yaw, float pitch, float roll) {
         requireClient("setCamera");
         clientSetCamera(x, y, z, yaw, pitch, roll);
     }
@@ -420,14 +398,7 @@ public class MinecraftTestUnit extends TestUnit {
     }
 
     @SideExclusive(Side.CLIENT)
-    private void clientSetCamera(
-            double x,
-            double y,
-            double z,
-            float yaw,
-            float pitch,
-            float roll
-    ) {
+    private void clientSetCamera(double x, double y, double z, float yaw, float pitch, float roll) {
         onClientThread(() -> {
             MinecraftTestHandler.setCamera(x, y, z, yaw, pitch, roll);
             LocalPlayer player = Minecraft.getInstance().player;
@@ -571,12 +542,7 @@ public class MinecraftTestUnit extends TestUnit {
         return awaitFuture(mc.submit(supplier), "client thread");
     }
 
-    private static <D> void openScreenFor(
-            @NotNull ScreenUnit<D> screen,
-            @NotNull EntityUnit player,
-            @Nullable Unit<?> owner,
-            @Nullable D data
-    ) {
+    private static <D> void openScreenFor(@NotNull ScreenUnit<D> screen, @NotNull EntityUnit player, @Nullable Unit<?> owner, @Nullable D data) {
         if (data != null) {
             screen.open(player, data, owner);
         } else if (owner != null) {

@@ -487,12 +487,7 @@ public final class MinecraftRecipe extends RecipeBase {
         return null;
     }
 
-    private static boolean evalMatches(
-            @NotNull NexoMinecraft nexo,
-            @NotNull RecipeBase recipe,
-            @NotNull SimpleItemArrayVault inputVault,
-            @Nullable Level level
-    ) {
+    private static boolean evalMatches(@NotNull NexoMinecraft nexo, @NotNull RecipeBase recipe, @NotNull SimpleItemArrayVault inputVault, @Nullable Level level) {
         SimpleItemArrayVault outputVault = SimpleItemArrayVault.single(nexo, ItemStack.EMPTY);
         WorldUnit world = level != null ? nexo.levelToUnit(level) : null;
         RecipeUnit unit = new MinecraftRecipeUnit(nexo, recipe, recipe.role(), world, new SimpleVaultProvider(inputVault, outputVault));
@@ -514,11 +509,7 @@ public final class MinecraftRecipe extends RecipeBase {
         return outputVault.raw(0).copy();
     }
 
-    private static @NotNull NonNullList<ItemStack> evalRemainders(
-            @NotNull NexoMinecraft nexo,
-            @NotNull RecipeBase recipe,
-            @NotNull CraftingInput input
-    ) {
+    private static @NotNull NonNullList<ItemStack> evalRemainders(@NotNull NexoMinecraft nexo, @NotNull RecipeBase recipe, @NotNull CraftingInput input) {
         SimpleItemArrayVault inputVault = SimpleItemArrayVault.fromGrid(nexo, input);
         SimpleItemArrayVault outputVault = SimpleItemArrayVault.single(nexo, ItemStack.EMPTY);
         RecipeUnit unit = new MinecraftRecipeUnit(nexo, recipe, recipe.role(), null, new SimpleVaultProvider(inputVault, outputVault));
@@ -546,27 +537,13 @@ public final class MinecraftRecipe extends RecipeBase {
 
     }
 
-    public record InjectionResult(
-            @NotNull Multimap<RecipeType<?>, RecipeHolder<?>> byType,
-            @NotNull Map<ResourceLocation, RecipeHolder<?>> byName
-    ) {
+    public record InjectionResult(@NotNull Multimap<RecipeType<?>, RecipeHolder<?>> byType, @NotNull Map<ResourceLocation, RecipeHolder<?>> byName) {
     }
 
-    private record GridExtraction(
-            @NotNull String key,
-            @NotNull Vault.Slotted<ItemUnit> vault,
-            @NotNull CraftingInput input,
-            int @NotNull [] slotIndices
-    ) {
+    private record GridExtraction(@NotNull String key, @NotNull Vault.Slotted<ItemUnit> vault, @NotNull CraftingInput input, int @NotNull [] slotIndices) {
     }
 
-    private record SingleExtraction(
-            @NotNull String key,
-            @NotNull Vault<ItemUnit> vault,
-            int slot,
-            @NotNull ItemUnit unit,
-            @NotNull SingleRecipeInput input
-    ) {
+    private record SingleExtraction(@NotNull String key, @NotNull Vault<ItemUnit> vault, int slot, @NotNull ItemUnit unit, @NotNull SingleRecipeInput input) {
     }
 
     private record SlotRef(@NotNull Vault.Slotted<ItemUnit> vault, int slot) {

@@ -28,12 +28,7 @@ public abstract class RecipeManagerMixin {
     private Map<ResourceLocation, RecipeHolder<?>> byName;
 
     @Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V", at = @At("TAIL"))
-    private void nexo$injectRecipes(
-            Map<ResourceLocation, JsonElement> object,
-            ResourceManager resourceManager,
-            ProfilerFiller profiler,
-            CallbackInfo ci
-    ) {
+    private void nexo$injectRecipes(Map<ResourceLocation, JsonElement> object, ResourceManager resourceManager, ProfilerFiller profiler, CallbackInfo ci) {
         MinecraftRecipe.InjectionResult injected = RecipeInjectCallback.EVENT.invoker().onInject(this.byType, this.byName);
         this.byType = injected.byType();
         this.byName = injected.byName();

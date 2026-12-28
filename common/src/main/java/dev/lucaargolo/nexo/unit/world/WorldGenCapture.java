@@ -66,14 +66,7 @@ public final class WorldGenCapture {
         }
     }
 
-    public void record(
-            @NotNull ChunkAccess chunk,
-            int x,
-            int y,
-            int z,
-            @Nullable BlockState previous,
-            @NotNull BlockState current
-    ) {
+    public void record(@NotNull ChunkAccess chunk, int x, int y, int z, @Nullable BlockState previous, @NotNull BlockState current) {
         if (!this.active || this.featureId == null || this.stage == null || previous == null) {
             return;
         }

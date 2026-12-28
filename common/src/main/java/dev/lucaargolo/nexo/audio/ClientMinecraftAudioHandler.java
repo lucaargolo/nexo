@@ -200,10 +200,7 @@ public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
     }
 
     @SuppressWarnings("checkstyle:NoFullyQualifiedClassName")
-    public @Nullable CompletableFuture<net.minecraft.client.sounds.AudioStream> resolveAudioStream(
-            @NotNull ResourceLocation path,
-            boolean loop
-    ) {
+    public @Nullable CompletableFuture<net.minecraft.client.sounds.AudioStream> resolveAudioStream(@NotNull ResourceLocation path, boolean loop) {
         AudioResource resource = resolveAudioResource(path);
         if (resource == null) {
             return null;

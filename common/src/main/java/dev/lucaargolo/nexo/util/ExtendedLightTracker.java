@@ -43,13 +43,7 @@ public final class ExtendedLightTracker {
         return this.nodeOwners.containsKey(pos);
     }
 
-    public void updateSource(
-            @NotNull ServerLevel level,
-            @NotNull BlockPos pos,
-            @NotNull Block block,
-            @NotNull NexoLightBlock lightBlock,
-            @NotNull Light light
-    ) {
+    public void updateSource(@NotNull ServerLevel level, @NotNull BlockPos pos, @NotNull Block block, @NotNull NexoLightBlock lightBlock, @NotNull Light light) {
         BlockPos immutablePos = pos.immutable();
         if (!MinecraftLight.needsExtendedLight(light)) {
             this.removeSource(level, immutablePos);
@@ -157,25 +151,14 @@ public final class ExtendedLightTracker {
         }
     }
 
-    private void claimNode(
-            @NotNull ServerLevel level,
-            @NotNull BlockPos sourcePos,
-            @NotNull BlockPos nodePos,
-            int nodeLevel,
-            @NotNull NexoLightBlock lightBlock
-    ) {
+    private void claimNode(@NotNull ServerLevel level, @NotNull BlockPos sourcePos, @NotNull BlockPos nodePos, int nodeLevel, @NotNull NexoLightBlock lightBlock) {
         Map<BlockPos, Integer> owners = this.nodeOwners.computeIfAbsent(nodePos, p -> new HashMap<>());
         owners.put(sourcePos, nodeLevel);
         int maxLevel = maxOwnedLevel(owners);
         this.placeOrUpdateNode(level, nodePos, maxLevel, lightBlock);
     }
 
-    private void releaseNode(
-            @NotNull ServerLevel level,
-            @NotNull BlockPos sourcePos,
-            @NotNull BlockPos nodePos,
-            @NotNull NexoLightBlock lightBlock
-    ) {
+    private void releaseNode(@NotNull ServerLevel level, @NotNull BlockPos sourcePos, @NotNull BlockPos nodePos, @NotNull NexoLightBlock lightBlock) {
         Map<BlockPos, Integer> owners = this.nodeOwners.get(nodePos);
         if (owners == null) {
             return;
@@ -189,12 +172,7 @@ public final class ExtendedLightTracker {
         }
     }
 
-    private void placeOrUpdateNode(
-            @NotNull ServerLevel level,
-            @NotNull BlockPos nodePos,
-            int targetLevel,
-            @NotNull NexoLightBlock lightBlock
-    ) {
+    private void placeOrUpdateNode(@NotNull ServerLevel level, @NotNull BlockPos nodePos, int targetLevel, @NotNull NexoLightBlock lightBlock) {
         if (!level.isLoaded(nodePos) || level.isOutsideBuildHeight(nodePos)) {
             return;
         }
@@ -300,11 +278,7 @@ public final class ExtendedLightTracker {
         );
     }
 
-    private static @NotNull Map<BlockPos, Integer> computeNodes(
-            @NotNull ServerLevel level,
-            @NotNull BlockPos origin,
-            @NotNull Light light
-    ) {
+    private static @NotNull Map<BlockPos, Integer> computeNodes(@NotNull ServerLevel level, @NotNull BlockPos origin, @NotNull Light light) {
         int maxEmission = MinecraftLight.toIntensityEmission(light);
         if (maxEmission <= 0) {
             return Map.of();
@@ -524,13 +498,7 @@ public final class ExtendedLightTracker {
         private @NotNull BoundingBox box;
         private final @NotNull Map<BlockPos, Integer> nodes = new HashMap<>();
 
-        private Source(
-                @NotNull BlockPos pos,
-                @NotNull Block block,
-                @NotNull NexoLightBlock lightBlock,
-                @NotNull Light light,
-                @NotNull BoundingBox box
-        ) {
+        private Source(@NotNull BlockPos pos, @NotNull Block block, @NotNull NexoLightBlock lightBlock, @NotNull Light light, @NotNull BoundingBox box) {
             this.pos = pos;
             this.block = block;
             this.lightBlock = lightBlock;

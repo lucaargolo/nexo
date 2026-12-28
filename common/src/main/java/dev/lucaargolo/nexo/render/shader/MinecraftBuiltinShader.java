@@ -36,10 +36,7 @@ public final class MinecraftBuiltinShader implements MinecraftShaderProgram {
     private final @NotNull MinecraftShaderHandler handler;
     private final @NotNull ConcurrentHashMap<String, UniformValue> values = new ConcurrentHashMap<>();
 
-    public MinecraftBuiltinShader(
-            @NotNull Supplier<@Nullable ShaderInstance> supplier,
-            @NotNull MinecraftShaderHandler handler
-    ) {
+    public MinecraftBuiltinShader(@NotNull Supplier<@Nullable ShaderInstance> supplier, @NotNull MinecraftShaderHandler handler) {
         this.supplier = Objects.requireNonNull(supplier, "supplier");
         this.handler = Objects.requireNonNull(handler, "handler");
     }

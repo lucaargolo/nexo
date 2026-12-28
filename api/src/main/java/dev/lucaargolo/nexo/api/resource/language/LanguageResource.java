@@ -20,11 +20,7 @@ public abstract class LanguageResource extends Resource<LanguageResource> {
     private final @NotNull Map<String, String> entries;
 
     @ApiStatus.Internal
-    protected LanguageResource(
-            @NotNull Location location,
-            @NotNull String locale,
-            @NotNull Map<String, String> entries
-    ) {
+    protected LanguageResource(@NotNull Location location, @NotNull String locale, @NotNull Map<String, String> entries) {
         super(location);
         this.locale = Objects.requireNonNull(locale, "locale");
         this.entries = new LinkedHashMap<>(Objects.requireNonNull(entries, "entries"));

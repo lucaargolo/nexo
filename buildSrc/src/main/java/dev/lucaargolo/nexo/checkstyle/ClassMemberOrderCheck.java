@@ -5,7 +5,6 @@ import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 
 import java.util.LinkedHashMap;
-import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -101,12 +100,7 @@ public class ClassMemberOrderCheck extends AbstractCheck {
         }
     }
 
-    private static MemberRank classify(
-            DetailAST node,
-            boolean inInterface,
-            Map<String, Integer> staticFields,
-            Map<String, Integer> instanceFields
-    ) {
+    private static MemberRank classify(DetailAST node, boolean inInterface, Map<String, Integer> staticFields, Map<String, Integer> instanceFields) {
         return switch (node.getType()) {
             case TokenTypes.VARIABLE_DEF -> classifyField(node, inInterface);
             case TokenTypes.STATIC_INIT -> new MemberRank(1, 0, 0, 0, "Static initializer");
@@ -139,21 +133,17 @@ public class ClassMemberOrderCheck extends AbstractCheck {
         return new MemberRank(4, vis, 0, 0, "Constructor (" + visibilityName(vis) + ")");
     }
 
-    private static MemberRank classifyMethod(
-            DetailAST node,
-            boolean inInterface,
-            Map<String, Integer> staticFields,
-            Map<String, Integer> instanceFields
-    ) {
+    private static MemberRank classifyMethod(DetailAST node, boolean inInterface, Map<String, Integer> staticFields, Map<String, Integer> instanceFields) {
         String name = identName(node);
         boolean isStatic = hasModifier(node, TokenTypes.LITERAL_STATIC);
         boolean isOverride = hasOverrideAnnotation(node);
         int vis = visibility(node, inInterface);
         int paramCount = countParameters(node);
         boolean isVoid = isVoidReturn(node);
+        boolean isBoolean = isBooleanReturn(node);
 
         Map<String, Integer> fields = isStatic ? staticFields : instanceFields;
-        AccessorMatch accessor = matchAccessor(name, paramCount, isVoid, fields);
+        AccessorMatch accessor = matchAccessor(name, paramCount, isVoid, isBoolean, fields);
 
         if (!isStatic) {
             if (accessor != null) {
@@ -197,7 +187,7 @@ public class ClassMemberOrderCheck extends AbstractCheck {
         return new MemberRank(7, vis, kindRank, 0, "Inner " + kindName + " '" + name + "' (" + visibilityName(vis) + ")");
     }
 
-    private static AccessorMatch matchAccessor(String methodName, int paramCount, boolean isVoid, Map<String, Integer> fields) {
+    private static AccessorMatch matchAccessor(String methodName, int paramCount, boolean isVoid, boolean isBoolean, Map<String, Integer> fields) {
         if (fields.isEmpty()) {
             return null;
         }
@@ -213,7 +203,7 @@ public class ClassMemberOrderCheck extends AbstractCheck {
                     return new AccessorMatch(candidate, idx, false);
                 }
             }
-            if (methodName.startsWith("is") && methodName.length() > 2 && Character.isUpperCase(methodName.charAt(2))) {
+            if (isBoolean && methodName.startsWith("is") && methodName.length() > 2 && Character.isUpperCase(methodName.charAt(2))) {
                 String candidate = decapitalize(methodName.substring(2));
                 Integer idx = fields.get(candidate);
                 if (idx != null) {
@@ -307,6 +297,18 @@ public class ClassMemberOrderCheck extends AbstractCheck {
     private static boolean isVoidReturn(DetailAST methodDef) {
         DetailAST type = methodDef.findFirstToken(TokenTypes.TYPE);
         return type != null && type.findFirstToken(TokenTypes.LITERAL_VOID) != null;
+    }
+
+    private static boolean isBooleanReturn(DetailAST methodDef) {
+        DetailAST type = methodDef.findFirstToken(TokenTypes.TYPE);
+        if (type == null) {
+            return false;
+        }
+        if (type.findFirstToken(TokenTypes.LITERAL_BOOLEAN) != null) {
+            return true;
+        }
+        DetailAST ident = type.findFirstToken(TokenTypes.IDENT);
+        return ident != null && "Boolean".equals(ident.getText());
     }
 
     private static String identName(DetailAST node) {

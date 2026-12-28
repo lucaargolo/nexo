@@ -43,15 +43,7 @@ public abstract class SoundBase extends Feature<SoundBase, SoundUnit> {
         return null;
     }
 
-    public record Clip(
-            @NotNull Location audio,
-            float volume,
-            float pitch,
-            int weight,
-            boolean stream,
-            boolean preload,
-            int attenuationDistance
-    ) {
+    public record Clip(@NotNull Location audio, float volume, float pitch, int weight, boolean stream, boolean preload, int attenuationDistance) {
 
         public static final int DEFAULT_ATTENUATION_DISTANCE = 16;
 

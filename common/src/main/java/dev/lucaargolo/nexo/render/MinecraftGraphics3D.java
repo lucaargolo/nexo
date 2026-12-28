@@ -64,16 +64,8 @@ public interface MinecraftGraphics3D extends MinecraftGraphics2D, Graphics3D {
         normal(normal.x(), normal.y(), normal.z());
     }
 
-
     @Override
-    default void drawBox(
-            float minX,
-            float minY,
-            float minZ,
-            float maxX,
-            float maxY,
-            float maxZ
-    ) {
+    default void drawBox(float minX, float minY, float minZ, float maxX, float maxY, float maxZ) {
         begin(PrimitiveType.LINES, VertexLayout.POSITION);
         vertex(minX, minY, minZ);
         vertex(maxX, minY, minZ);
@@ -105,14 +97,7 @@ public interface MinecraftGraphics3D extends MinecraftGraphics2D, Graphics3D {
     }
 
     @Override
-    default void drawCube(
-            float x,
-            float y,
-            float z,
-            float sizeX,
-            float sizeY,
-            float sizeZ
-    ) {
+    default void drawCube(float x, float y, float z, float sizeX, float sizeY, float sizeZ) {
         Vector3f p000 = new Vector3f(x, y, z);
         Vector3f p001 = new Vector3f(x, y, z + sizeZ);
         Vector3f p010 = new Vector3f(x, y + sizeY, z);
@@ -130,12 +115,7 @@ public interface MinecraftGraphics3D extends MinecraftGraphics2D, Graphics3D {
     }
 
     @Override
-    default void drawQuad(
-            @NotNull Vector3f v0,
-            @NotNull Vector3f v1,
-            @NotNull Vector3f v2,
-            @NotNull Vector3f v3
-    ) {
+    default void drawQuad(@NotNull Vector3f v0, @NotNull Vector3f v1, @NotNull Vector3f v2, @NotNull Vector3f v3) {
         Vector3f computedNormal = new Vector3f(v1).sub(v0).cross(new Vector3f(v2).sub(v0)).normalize();
         begin(PrimitiveType.QUADS, VertexLayout.POSITION_TEX_NORMAL);
         vertex(v0.x(), v0.y(), v0.z(), 0.0F, 1.0F, computedNormal.x(), computedNormal.y(), computedNormal.z());
@@ -145,21 +125,13 @@ public interface MinecraftGraphics3D extends MinecraftGraphics2D, Graphics3D {
         end();
     }
 
-
     @Override
     default void perspective(float fov, float aspect, float near, float far) {
         mulMatrix(new Matrix4f().perspective((float) Math.toRadians(fov), aspect, near, far));
     }
 
     @Override
-    default void ortho(
-            float left,
-            float right,
-            float bottom,
-            float top,
-            float near,
-            float far
-    ) {
+    default void ortho(float left, float right, float bottom, float top, float near, float far) {
         mulMatrix(new Matrix4f().ortho(left, right, bottom, top, near, far));
     }
 

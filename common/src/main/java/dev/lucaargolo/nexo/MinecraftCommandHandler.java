@@ -54,7 +54,7 @@ public abstract class MinecraftCommandHandler {
         }
         if (command.side().isClient()) {
             return this.executeClient(unit, input);
-        }else{
+        } else {
             return this.executeServer(unit, input);
         }
     }
@@ -69,7 +69,7 @@ public abstract class MinecraftCommandHandler {
 
     public final int executeServer(@NotNull CommandUnit unit, @NotNull String input) {
         MinecraftServer server = this.nexo.getServer();
-        if(server == null) {
+        if (server == null) {
             throw new IllegalStateException("Cannot execute server Minecraft command '" + input + "' without a running server");
         }
         CommandDispatcher<CommandSourceStack> dispatcher = server.getCommands().getDispatcher();
@@ -92,7 +92,7 @@ public abstract class MinecraftCommandHandler {
             Location location;
             try {
                 location = Location.parse(name);
-            }catch (IllegalArgumentException exception) {
+            } catch (IllegalArgumentException exception) {
                 location = Location.of("minecraft", name);
             }
             CommandBase existing = MinecraftFeature.COMMAND.lookup(location);

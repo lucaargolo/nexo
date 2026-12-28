@@ -115,7 +115,7 @@ public final class MinecraftEquipmentVault implements Vault.Slotted<ItemUnit> {
             @NotNull LivingEntity entity,
             @NotNull EquipmentSlot slot
     ) {
-        if(type != ItemUnit.class) {
+        if (type != ItemUnit.class) {
             throw new IllegalArgumentException("Tried to create non ItemUnit MinecraftEquipmentVault");
         }
         return Nexo.<Vault<U>>type(Vault.class).cast(new MinecraftEquipmentVault(nexo, entity, slot));

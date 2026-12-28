@@ -34,12 +34,7 @@ public final class ClientFabricMinecraftScreenUnit<D> extends FabricMinecraftScr
         this.screen = null;
     }
 
-    public ClientFabricMinecraftScreenUnit(
-            @NotNull NexoMinecraft nexo,
-            @NotNull ScreenBase<D> feature,
-            @Nullable Role role,
-            @NotNull Screen screen
-    ) {
+    public ClientFabricMinecraftScreenUnit(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> feature, @Nullable Role role, @NotNull Screen screen) {
         super(nexo, feature, role, screen);
         this.crafter = null;
         this.screen = screen;

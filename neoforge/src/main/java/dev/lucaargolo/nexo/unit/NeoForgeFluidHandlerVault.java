@@ -174,11 +174,7 @@ public class NeoForgeFluidHandlerVault implements Vault<FluidUnit> {
         return new FluidStack(fluid, Math.toIntExact(millibuckets));
     }
 
-    public static @Nullable <U extends Unit<?>> Vault<U> create(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Class<U> type,
-            @Nullable IFluidHandler handler
-    ) {
+    public static @Nullable <U extends Unit<?>> Vault<U> create(@NotNull NexoMinecraft nexo, @NotNull Class<U> type, @Nullable IFluidHandler handler) {
         return create(nexo, type, handler, null);
     }
 

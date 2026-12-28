@@ -68,10 +68,7 @@ public abstract class NexoModDiscoveryHandler {
         NexoMinecraft.LOGGER.info("Nexo mod initialization complete: {} mods initialized", initialized);
     }
 
-    protected final void init(
-            @NotNull Collection<@NotNull Path> jarPaths,
-            @NotNull Collection<@NotNull Path> dirPaths
-    ) {
+    protected final void init(@NotNull Collection<@NotNull Path> jarPaths, @NotNull Collection<@NotNull Path> dirPaths) {
         if (this.discoveryComplete) {
             throw new IllegalStateException("Nexo mod discovery has already completed");
         }
@@ -207,14 +204,6 @@ public abstract class NexoModDiscoveryHandler {
         }
     }
 
-    private record ModDescriptor(
-            String id,
-            String name,
-            String description,
-            String version,
-            List<String> authors,
-            String entrypoint,
-            Path sourcePath
-    ) {}
+    private record ModDescriptor(String id, String name, String description, String version, List<String> authors, String entrypoint, Path sourcePath) {}
 
 }

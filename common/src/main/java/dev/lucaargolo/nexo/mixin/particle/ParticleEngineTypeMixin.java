@@ -15,12 +15,8 @@ public abstract class ParticleEngineTypeMixin {
     @Inject(method = "createParticle", at = @At("RETURN"))
     private void nexo$recordParticleType(
             ParticleOptions particleData,
-            double x,
-            double y,
-            double z,
-            double xSpeed,
-            double ySpeed,
-            double zSpeed,
+            double x, double y, double z,
+            double xSpeed, double ySpeed, double zSpeed,
             CallbackInfoReturnable<Particle> cir
     ) {
         Particle particle = cir.getReturnValue();

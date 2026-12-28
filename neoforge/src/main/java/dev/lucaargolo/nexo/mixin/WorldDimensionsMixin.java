@@ -24,10 +24,7 @@ public class WorldDimensionsMixin {
     private @NotNull Map<@NotNull ResourceKey<LevelStem>, @NotNull LevelStem> dimensions;
 
     @Inject(at = @At("RETURN"), method = "bake")
-    private void nexo$bakeWorldDimensions(
-            @NotNull Registry<@NotNull LevelStem> pStemRegistry,
-            CallbackInfoReturnable<WorldDimensions.Complete> cir
-    ) {
+    private void nexo$bakeWorldDimensions(@NotNull Registry<@NotNull LevelStem> pStemRegistry, CallbackInfoReturnable<WorldDimensions.Complete> cir) {
         @NotNull WorldDimensions.Complete complete = cir.getReturnValue();
         @NotNull Registry<@NotNull LevelStem> registry = complete.dimensions();
         NeoForge.EVENT_BUS.post(new WorldDimensionsBakeEvent(registry, dimensions));

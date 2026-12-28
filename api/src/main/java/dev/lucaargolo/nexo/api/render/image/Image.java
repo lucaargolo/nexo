@@ -82,12 +82,7 @@ public record Image(byte @NotNull [] data) {
         return null;
     }
 
-    private static @Nullable Image load(
-            @NotNull ImageLoader loader,
-            @NotNull Nexo nexo,
-            @NotNull Location path,
-            byte @NotNull [] data
-    ) {
+    private static @Nullable Image load(@NotNull ImageLoader loader, @NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
         try {
             return loader.load(nexo, path, data);
         } catch (Exception e) {

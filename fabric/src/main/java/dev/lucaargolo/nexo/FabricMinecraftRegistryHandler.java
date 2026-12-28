@@ -116,11 +116,7 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     @Override
-    public void registerBiomeDecoration(
-            @NotNull DecorationBase decoration,
-            @NotNull ResourceKey<PlacedFeature> feature,
-            @NotNull GenerationStep.Decoration step
-    ) {
+    public void registerBiomeDecoration(@NotNull DecorationBase decoration, @NotNull ResourceKey<PlacedFeature> feature, @NotNull GenerationStep.Decoration step) {
         var tags = decoration.biomeTags().stream().map(tag -> TagKey.create(Registries.BIOME, NexoMinecraft.rl(tag.location()))).toList();
         BiomeModifications.addFeature(context -> (decoration.biomes().isEmpty() && tags.isEmpty())
                 || decoration.biomes().contains(NexoMinecraft.id(context.getBiomeKey().location()))
@@ -133,11 +129,7 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     @Override
-    public <T> @NotNull Holder<T> registerBuiltinFeature(
-            @NotNull Registry<T> registry,
-            @NotNull ResourceLocation id,
-            @NotNull Supplier<T> feature
-    ) {
+    public <T> @NotNull Holder<T> registerBuiltinFeature(@NotNull Registry<T> registry, @NotNull ResourceLocation id, @NotNull Supplier<T> feature) {
         return Registry.registerForHolder(registry, id, feature.get());
     }
 
@@ -176,10 +168,7 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     @Override
-    public <D> MinecraftScreen.ExtendedMenuType<D> craftMenuType(
-            @NotNull ScreenBase<D> screen,
-            @NotNull MinecraftScreen.MenuCrafter<D> menuCrafter
-    ) {
+    public <D> MinecraftScreen.ExtendedMenuType<D> craftMenuType(@NotNull ScreenBase<D> screen, @NotNull MinecraftScreen.MenuCrafter<D> menuCrafter) {
         return new ExtendedMenuTypeImpl<>(screen, menuCrafter);
     }
 
@@ -350,12 +339,7 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
         }
 
         @Override
-        public @NotNull MinecraftScreen.ExtendedMenu<D> craft(
-                int id,
-                @NotNull Inventory inventory,
-                @NotNull D data,
-                @Nullable Unit<?> owner
-        ) {
+        public @NotNull MinecraftScreen.ExtendedMenu<D> craft(int id, @NotNull Inventory inventory, @NotNull D data, @Nullable Unit<?> owner) {
             return this.menuCrafter.craft(new MinecraftScreen.MenuParameters<>(this, id, inventory, data, owner));
         }
 

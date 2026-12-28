@@ -134,12 +134,7 @@ public final class MinecraftShaderLoader implements ShaderLoader {
         return new ShaderSource(data, translated.vertex(), translated.fragment(), defaults, allSamplers);
     }
 
-    private static @Nullable ShaderSource loadStagePair(
-            @NotNull Nexo nexo,
-            @NotNull Location path,
-            byte @NotNull [] data,
-            boolean isVertex
-    ) {
+    private static @Nullable ShaderSource loadStagePair(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data, boolean isVertex) {
         Location base = path.withoutExtension();
         Location siblingPath = base.withPathSuffix(isVertex ? ".fsh" : ".vsh");
         byte[] siblingData = nexo.loadResource(siblingPath);
@@ -276,11 +271,7 @@ public final class MinecraftShaderLoader implements ShaderLoader {
         return Location.of("minecraft", path);
     }
 
-    private static @NotNull Location resolveQuotedInclude(
-            @NotNull Nexo nexo,
-            @NotNull Location currentPath,
-            @NotNull String ref
-    ) {
+    private static @NotNull Location resolveQuotedInclude(@NotNull Nexo nexo, @NotNull Location currentPath, @NotNull String ref) {
         String trimmed = ref.trim();
         if (trimmed.contains(":")) {
             Location parsed = Location.parse(trimmed);
@@ -452,11 +443,7 @@ public final class MinecraftShaderLoader implements ShaderLoader {
         return rewritten;
     }
 
-    private static @NotNull Location resolveStageLocation(
-            @NotNull Location jsonPath,
-            @NotNull String ref,
-            @NotNull String extension
-    ) {
+    private static @NotNull Location resolveStageLocation(@NotNull Location jsonPath, @NotNull String ref, @NotNull String extension) {
         String trimmed = ref.trim();
         if (trimmed.contains(":")) {
             Location parsed = Location.parse(trimmed);

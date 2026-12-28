@@ -86,12 +86,7 @@ public final class MinecraftStructure {
     private static final class VanillaStructure extends StructureBase {
 
         @Override
-        public boolean generate(
-                @NotNull WorldUnit world,
-                @NotNull Vector3i origin,
-                @NotNull Orientation orientation,
-                @NotNull RandomGenerator random
-        ) {
+        public boolean generate(@NotNull WorldUnit world, @NotNull Vector3i origin, @NotNull Orientation orientation, @NotNull RandomGenerator random) {
             return false;
         }
 

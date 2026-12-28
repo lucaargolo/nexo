@@ -711,14 +711,7 @@ public abstract class MinecraftTestHandler {
     }
 
     @SideExclusive(Side.CLIENT)
-    public static void setCamera(
-            double x,
-            double y,
-            double z,
-            float yaw,
-            float pitch,
-            float roll
-    ) {
+    public static void setCamera(double x, double y, double z, float yaw, float pitch, float roll) {
         ClientState.STATE.updateAndGet(state -> state.withCamera(x, y, z, yaw, pitch, roll));
     }
 
@@ -913,11 +906,7 @@ public abstract class MinecraftTestHandler {
         }
     }
 
-    private static void waitForServerPlayers(
-            @NotNull MinecraftServer server,
-            int expectedClients,
-            @NotNull Duration timeout
-    ) throws InterruptedException {
+    private static void waitForServerPlayers(@NotNull MinecraftServer server, int expectedClients, @NotNull Duration timeout) throws InterruptedException {
         long deadline = System.nanoTime() + timeout.toNanos();
         while (server.getPlayerList().getPlayers().size() < expectedClients) {
             if (System.nanoTime() > deadline) {
@@ -1180,34 +1169,20 @@ public abstract class MinecraftTestHandler {
 
     @SideExclusive(Side.CLIENT)
     private record RenderState(
-            int targetWidth,
-            int targetHeight,
+            int targetWidth, int targetHeight,
             boolean cameraOverride,
-            double cameraX,
-            double cameraY,
-            double cameraZ,
-            float cameraYaw,
-            float cameraPitch,
-            float cameraRoll,
+            double cameraX, double cameraY, double cameraZ,
+            float cameraYaw, float cameraPitch, float cameraRoll,
             float fov,
             boolean renderHand,
-            float backgroundRed,
-            float backgroundGreen,
-            float backgroundBlue
+            float backgroundRed, float backgroundGreen, float backgroundBlue
     ) {
 
         private @NotNull RenderState withResolution(int width, int height) {
             return new RenderState(width, height, this.cameraOverride, this.cameraX, this.cameraY, this.cameraZ, this.cameraYaw, this.cameraPitch, this.cameraRoll, this.fov, this.renderHand, this.backgroundRed, this.backgroundGreen, this.backgroundBlue);
         }
 
-        private @NotNull RenderState withCamera(
-                double x,
-                double y,
-                double z,
-                float yaw,
-                float pitch,
-                float roll
-        ) {
+        private @NotNull RenderState withCamera(double x, double y, double z, float yaw, float pitch, float roll) {
             return new RenderState(this.targetWidth, this.targetHeight, true, x, y, z, yaw, pitch, roll, this.fov, this.renderHand, this.backgroundRed, this.backgroundGreen, this.backgroundBlue);
         }
 

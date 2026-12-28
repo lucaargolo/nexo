@@ -152,11 +152,7 @@ public final class MinecraftContainerVault implements Vault.Slotted<ItemUnit> {
         return value instanceof MinecraftItemUnit unit ? Math.min(this.maxStackAmount(slot), unit.get().getMaxStackSize()) : 0;
     }
 
-    public static @Nullable <U extends Unit<?>> Vault<U> create(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Class<U> type,
-            @Nullable Container container
-    ) {
+    public static @Nullable <U extends Unit<?>> Vault<U> create(@NotNull NexoMinecraft nexo, @NotNull Class<U> type, @Nullable Container container) {
         if (container == null) {
             return null;
         }

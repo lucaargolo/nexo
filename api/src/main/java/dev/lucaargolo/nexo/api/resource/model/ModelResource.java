@@ -56,11 +56,7 @@ public abstract class ModelResource extends Resource<ModelResource> {
         return full(nexo, location.withoutExtension(), Material.of(location));
     }
 
-    public static @NotNull ModelResource full(
-            @NotNull Nexo nexo,
-            @NotNull Location location,
-            @NotNull Material<?> material
-    ) {
+    public static @NotNull ModelResource full(@NotNull Nexo nexo, @NotNull Location location, @NotNull Material<?> material) {
         float[] vertices = MinecraftModelLoader.boxVertices(0, 0, 0, 16, 16, 16);
         MinecraftModelTransforms mcTransforms = nexo.minecraft().modelTransforms();
         Map<Key<Key.ModelTransform>, Transform> transforms = new LinkedHashMap<>();
@@ -87,6 +83,5 @@ public abstract class ModelResource extends Resource<ModelResource> {
             transforms.put(key, transform);
         }
     }
-
 
 }

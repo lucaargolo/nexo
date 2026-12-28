@@ -36,23 +36,14 @@ public abstract class LevelRendererMixin {
             Matrix4f frustumMatrix,
             Matrix4f projectionMatrix,
             float partialTick,
-            double camX,
-            double camY,
-            double camZ,
+            double camX, double camY, double camZ,
             CallbackInfo ci
     ) {
         ci.cancel();
     }
 
     @Inject(method = "renderSnowAndRain", at = @At("HEAD"), cancellable = true)
-    private void nexo$disableWeather(
-            LightTexture lightTexture,
-            float partialTick,
-            double camX,
-            double camY,
-            double camZ,
-            CallbackInfo ci
-    ) {
+    private void nexo$disableWeather(LightTexture lightTexture, float partialTick, double camX, double camY, double camZ, CallbackInfo ci) {
         ci.cancel();
     }
 
@@ -66,9 +57,7 @@ public abstract class LevelRendererMixin {
             PoseStack poseStack,
             VertexConsumer consumer,
             Entity entity,
-            double camX,
-            double camY,
-            double camZ,
+            double camX, double camY, double camZ,
             BlockPos pos,
             BlockState state,
             CallbackInfo ci

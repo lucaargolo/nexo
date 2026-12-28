@@ -12,10 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class GlyphRenderTypesMixin {
 
     @Inject(method = "createForIntensityTexture", at = @At("RETURN"), cancellable = true)
-    private static void useLinearFiltering(
-            ResourceLocation fontId,
-            CallbackInfoReturnable<GlyphRenderTypes> callbackInfo
-    ) {
+    private static void useLinearFiltering(ResourceLocation fontId, CallbackInfoReturnable<GlyphRenderTypes> callbackInfo) {
         GlyphRenderTypes original = callbackInfo.getReturnValue();
         GlyphRenderTypes updated = FontCallback.GLYPH_TYPES.invoker().onCreate(fontId, original);
         if (updated != original) {

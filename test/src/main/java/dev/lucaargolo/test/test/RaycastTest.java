@@ -366,11 +366,7 @@ public final class RaycastTest {
         nexo.registerFeature(clientCmd.build(), NexoTestMod.id("raycast_client_command"));
     }
 
-    private static void addRaycastBranch(
-            @NotNull SimpleCommand.Builder root,
-            @NotNull String name,
-            @NotNull Feature.Type<?, ?> @NotNull ... types
-    ) {
+    private static void addRaycastBranch(@NotNull SimpleCommand.Builder root, @NotNull String name, @NotNull Feature.Type<?, ?> @NotNull ... types) {
         root.literal(name, branch -> branch
                 .executes(cmd -> runRaycastCommand(cmd, null, types))
                 .argument("distance", DoubleData.DOUBLE, dist -> dist

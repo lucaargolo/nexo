@@ -22,11 +22,7 @@ public final class MinecraftColorImpl implements MinecraftColor {
     private final @NotNull Color map;
     private final @NotNull Function<MinecraftItems, @Nullable ItemBase> dyeLookup;
 
-    public MinecraftColorImpl(
-            @NotNull NexoMinecraft nexo,
-            @NotNull DyeColor dyeColor,
-            @NotNull Function<MinecraftItems, @Nullable ItemBase> dyeLookup
-    ) {
+    public MinecraftColorImpl(@NotNull NexoMinecraft nexo, @NotNull DyeColor dyeColor, @NotNull Function<MinecraftItems, @Nullable ItemBase> dyeLookup) {
         this.nexo = nexo;
         this.dyeColor = dyeColor;
         this.color = Color.ofRgb(dyeColor.getTextureDiffuseColor());

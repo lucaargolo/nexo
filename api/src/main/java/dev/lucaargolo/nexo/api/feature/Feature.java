@@ -81,6 +81,7 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
     }
 
     @Override
+    @SuppressWarnings("checkstyle:EqualsHashCode")
     public final int hashCode() {
         int result = type().hashCode();
         result = 31 * result + identity().hashCode();
@@ -88,14 +89,14 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
     }
 
     public void identify(@NotNull Nexo nexo, @NotNull Nexo.Identity identity) {
-        if(this.identity == null) {
-            if(nexo.validate(identity)) {
+        if (this.identity == null) {
+            if (nexo.validate(identity)) {
                 INVALID.remove(this);
                 this.identity = identity;
-            }else{
+            } else {
                 throw new IllegalStateException("Feature identity is not valid for current platform");
             }
-        }else{
+        } else {
             throw new IllegalStateException("Feature already has an identity");
         }
     }
@@ -142,7 +143,7 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
     }
 
     public static void validateAll() {
-        if(!INVALID.isEmpty()) {
+        if (!INVALID.isEmpty()) {
             throw new IllegalStateException("Some features were not properly identified");
         }
     }

@@ -23,7 +23,7 @@ public final class MinecraftText {
 
     public static @NotNull MutableComponent component(@NotNull NexoMinecraft nexo, @NotNull Text text) {
         MutableComponent component = Component.empty();
-        for(Text.Run run : runs(nexo, text)) {
+        for (Text.Run run : runs(nexo, text)) {
             Style style = minecraftStyle(run.style());
             Component c = Component.literal(run.text()).withStyle(style);
             component.append(c);

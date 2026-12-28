@@ -27,11 +27,7 @@ public final class WebpImageLoader implements ImageLoader {
     }
 
     @Override
-    public @NotNull Image load(
-            @NotNull Nexo nexo,
-            @NotNull Location path,
-            byte @NotNull [] data
-    ) throws Exception {
+    public @NotNull Image load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) throws Exception {
         return ImageIoDecoder.convertToPng(data);
     }
 

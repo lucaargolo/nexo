@@ -693,12 +693,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     }
 
     @Override
-    public @Nullable EmitterUnit spawnEmitter(
-            @Nullable EntityUnit except,
-            @NotNull EmitterBase emitter,
-            @NotNull Vector3d pos,
-            boolean force
-    ) {
+    public @Nullable EmitterUnit spawnEmitter(@Nullable EntityUnit except, @NotNull EmitterBase emitter, @NotNull Vector3d pos, boolean force) {
         if (generating) {
             throw new UnsupportedOperationException("Cannot spawn particle emitters during generation");
         }

@@ -18,12 +18,7 @@ public final class LootPool {
     private final @NotNull BiPredicate<@NotNull LootUnit, @Nullable WorldUnit> condition;
     private final @NotNull List<@NotNull LootEntry> entries;
 
-    private LootPool(
-            int minRolls,
-            int maxRolls,
-            @NotNull BiPredicate<@NotNull LootUnit, @Nullable WorldUnit> condition,
-            @NotNull List<@NotNull LootEntry> entries
-    ) {
+    private LootPool(int minRolls, int maxRolls, @NotNull BiPredicate<@NotNull LootUnit, @Nullable WorldUnit> condition, @NotNull List<@NotNull LootEntry> entries) {
         if (minRolls < 0 || maxRolls < minRolls) {
             throw new IllegalArgumentException("Invalid loot pool roll range: [" + minRolls + ", " + maxRolls + "]");
         }

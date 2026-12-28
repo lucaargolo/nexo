@@ -1,10 +1,18 @@
 plugins {
     id 'groovy-gradle-plugin'
+    id 'checkstyle'
 }
 
 repositories {
     gradlePluginPortal()
     mavenCentral()
+}
+
+checkstyle {
+    toolVersion = '10.21.4'
+    maxWarnings = 0
+    ignoreFailures = false
+    configFile = file('src/main/resources/checkstyle.xml')
 }
 
 dependencies {
@@ -13,4 +21,15 @@ dependencies {
     implementation 'com.google.code.gson:gson:2.11.0'
     api 'org.ow2.asm:asm:9.7.1'
     api 'org.ow2.asm:asm-tree:9.7.1'
+    checkstyle "com.puppycrawl.tools:checkstyle:${checkstyle.toolVersion}"
+    checkstyle sourceSets.main.output
+}
+
+tasks.named('checkstyleMain') {
+    dependsOn 'compileJava'
+    source = fileTree('src/main/java')
+}
+
+tasks.named('compileJava') {
+    finalizedBy 'checkstyleMain'
 }

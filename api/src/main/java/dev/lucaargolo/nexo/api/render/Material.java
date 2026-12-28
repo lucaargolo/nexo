@@ -58,22 +58,11 @@ public final class Material<T> {
         this(texture, color, cullMode, blendMode, layer, null, TextureFilter.NEAREST, TextureFilter.NEAREST, TextureWrap.CLAMP, TextureWrap.CLAMP);
     }
 
-    public Material(
-            @Nullable Pair<Location, T> texture,
-            @NotNull Color color,
-            @NotNull CullMode cullMode,
-            @NotNull BlendMode blendMode
-    ) {
+    public Material(@Nullable Pair<Location, T> texture, @NotNull Color color, @NotNull CullMode cullMode, @NotNull BlendMode blendMode) {
         this(texture, color, cullMode, blendMode, null);
     }
 
-    public Material(
-            @NotNull Location location,
-            @NotNull T texture,
-            @NotNull Color color,
-            @NotNull CullMode cullMode,
-            @NotNull BlendMode blendMode
-    ) {
+    public Material(@NotNull Location location, @NotNull T texture, @NotNull Color color, @NotNull CullMode cullMode, @NotNull BlendMode blendMode) {
         this(new Pair<>(location, texture), color, cullMode, blendMode);
     }
 

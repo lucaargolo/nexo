@@ -21,11 +21,7 @@ public final class PngImageLoader implements ImageLoader {
     }
 
     @Override
-    public @NotNull Image load(
-            @NotNull Nexo nexo,
-            @NotNull Location path,
-            byte @NotNull [] data
-    ) throws Exception {
+    public @NotNull Image load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) throws Exception {
         ImageIoDecoder.read(data);
         return new Image(data);
     }

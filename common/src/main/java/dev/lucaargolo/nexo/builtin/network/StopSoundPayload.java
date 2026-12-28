@@ -11,11 +11,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
 
-public record StopSoundPayload(
-        @Nullable UUID playbackId,
-        @Nullable Location sound,
-        @Nullable Location channel
-) {
+public record StopSoundPayload(@Nullable UUID playbackId, @Nullable Location sound, @Nullable Location channel) {
 
     public static final @NotNull StopSoundPayload INITIAL = new StopSoundPayload(null, null, null);
 

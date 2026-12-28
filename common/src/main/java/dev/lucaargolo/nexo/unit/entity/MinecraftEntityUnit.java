@@ -92,7 +92,7 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
 
     @Override
     public @NotNull <U extends Unit<?>> Set<String> vaults(@NotNull Class<U> type) {
-        if(type == ItemUnit.class) {
+        if (type == ItemUnit.class) {
             Set<String> vaults = new HashSet<>();
             if (this.container() != null) {
                 vaults.add("inventory");
@@ -109,8 +109,8 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
 
     @Override
     public @Nullable <U extends Unit<?>> Vault<U> vault(@NotNull Class<U> type, @NotNull String key) {
-        if(type == ItemUnit.class) {
-            if(key.equals("inventory")) {
+        if (type == ItemUnit.class) {
+            if (key.equals("inventory")) {
                 return MinecraftContainerVault.create(this.nexo, type, this.container());
             }
             if (this.entity instanceof LivingEntity livingEntity) {
@@ -203,13 +203,7 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
     }
 
     @Override
-    public @Nullable SoundUnit playSound(
-            @NotNull SoundBase sound,
-            @Nullable Key<Key.SoundChannel> channel,
-            float volume,
-            float pitch,
-            boolean looping
-    ) {
+    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch, boolean looping) {
         return this.nexo.getAudioHandler().playEntity(this.entity, this, sound, channel, volume, pitch, looping);
     }
 
@@ -283,11 +277,7 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
         }
     }
 
-    protected @Nullable Boolean interactFluidVault(
-            @NotNull Vault<FluidUnit> vault,
-            @NotNull Player player,
-            @NotNull Vault<FluidUnit> other
-    ) {
+    protected @Nullable Boolean interactFluidVault(@NotNull Vault<FluidUnit> vault, @NotNull Player player, @NotNull Vault<FluidUnit> other) {
         return null;
     }
 

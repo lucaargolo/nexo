@@ -5,16 +5,57 @@
 <module name="Checker">
     <property name="charset" value="UTF-8"/>
     <module name="SuppressWarningsFilter"/>
+    <module name="FileTabCharacter">
+        <property name="eachLine" value="true"/>
+    </module>
+    <module name="RegexpSingleline">
+        <property name="id" value="NoTrailingWhitespace"/>
+        <property name="format" value="\s+$"/>
+        <property name="message" value="Line has trailing whitespace."/>
+    </module>
     <module name="TreeWalker">
         <module name="SuppressWarningsHolder"/>
         <module name="ModifierOrder"/>
         <module name="RedundantModifier"/>
+        <module name="MissingOverride"/>
+        <module name="OuterTypeFilename"/>
+        <module name="EqualsHashCode"/>
+        <module name="UpperEll"/>
+        <module name="ArrayTypeStyle"/>
+        <module name="EmptyStatement"/>
+        <module name="UnnecessarySemicolonAfterTypeMemberDeclaration"/>
+        <module name="DefaultComesLast"/>
+        <module name="FallThrough"/>
         <module name="RedundantImport"/>
         <module name="UnusedImports"/>
+        <module name="WhitespaceAfter"/>
+        <module name="WhitespaceAround">
+            <property name="allowEmptyConstructors" value="true"/>
+            <property name="allowEmptyMethods" value="true"/>
+            <property name="allowEmptyTypes" value="true"/>
+            <property name="allowEmptyLambdas" value="true"/>
+            <property name="allowEmptyLoops" value="true"/>
+            <property name="allowEmptyCatches" value="true"/>
+            <property name="allowEmptySwitchBlockStatements" value="true"/>
+        </module>
+        <module name="NoWhitespaceBefore">
+            <property name="tokens" value="COMMA, SEMI, POST_INC, POST_DEC, LABELED_STAT, METHOD_REF"/>
+        </module>
+        <module name="GenericWhitespace"/>
+        <module name="MethodParamPad"/>
+        <module name="ParenPad"/>
+        <module name="Indentation">
+            <property name="basicOffset" value="4"/>
+            <property name="braceAdjustment" value="0"/>
+            <property name="caseIndent" value="4"/>
+            <property name="throwsIndent" value="4"/>
+            <property name="lineWrappingIndentation" value="4"/>
+            <property name="arrayInitIndent" value="4"/>
+            <property name="forceStrictCondition" value="false"/>
+        </module>
         <module name="dev.lucaargolo.nexo.checkstyle.ClassMemberOrderCheck"/>
         <module name="dev.lucaargolo.nexo.checkstyle.ParameterWrappingCheck">
-            <property name="maxSingleLineLength" value="140"/>
-            <property name="maxSingleLineParameters" value="5"/>
+            <property name="maxSingleLineLength" value="165"/>
         </module>
         <module name="NeedBraces">
             <property name="allowSingleLineStatement" value="false"/>
@@ -26,12 +67,17 @@
         <module name="RightCurly">
             <property name="option" value="same"/>
         </module>
+        <module name="RightCurly">
+            <property name="id" value="RightCurlyAlone"/>
+            <property name="option" value="alone"/>
+            <property name="tokens" value="METHOD_DEF, CTOR_DEF, COMPACT_CTOR_DEF"/>
+        </module>
         <module name="OneStatementPerLine"/>
         <module name="EmptyLineSeparator">
-            <property name="tokens" value="CTOR_DEF, METHOD_DEF, STATIC_INIT, INSTANCE_INIT"/>
+            <property name="tokens" value="PACKAGE_DEF, IMPORT, STATIC_IMPORT, CLASS_DEF, INTERFACE_DEF, ENUM_DEF, RECORD_DEF, STATIC_INIT, INSTANCE_INIT, METHOD_DEF, CTOR_DEF"/>
             <property name="allowNoEmptyLineBetweenFields" value="true"/>
-            <property name="allowMultipleEmptyLines" value="true"/>
-            <property name="allowMultipleEmptyLinesInsideClassMembers" value="true"/>
+            <property name="allowMultipleEmptyLines" value="false"/>
+            <property name="allowMultipleEmptyLinesInsideClassMembers" value="false"/>
         </module>
         <module name="AnnotationLocation">
             <property name="tokens" value="CLASS_DEF, INTERFACE_DEF, ENUM_DEF, METHOD_DEF, CTOR_DEF, RECORD_DEF, COMPACT_CTOR_DEF, VARIABLE_DEF"/>
@@ -47,7 +93,7 @@
         </module>
         <module name="MatchXpath">
             <property name="id" value="NoFullyQualifiedClassName"/>
-            <property name="query" value="//DOT[not(ancestor::PACKAGE_DEF or ancestor::IMPORT or ancestor::STATIC_IMPORT) and ./IDENT[1][matches(@text, '^(java|javax|net|com|org|dev|io|it)$')] and ./IDENT[2][matches(@text, '^[a-z]')] and ancestor::DOT[./IDENT[matches(@text, '^[A-Z]')]]]"/>
+            <property name="query" value="//DOT[not(ancestor::PACKAGE_DEF or ancestor::IMPORT or ancestor::STATIC_IMPORT) and ./IDENT[1][matches(@text, '^(java|javax|jakarta|jdk|sun|net|com|org|dev|io|it|de|me|mcp|mojang)$')] and ./IDENT[2][matches(@text, '^[a-z]')] and ancestor::DOT[./IDENT[matches(@text, '^[A-Z]')]]]"/>
             <message key="matchxpath.match" value="Avoid inline fully-qualified class names; use an import statement instead."/>
         </module>
         <module name="MatchXpath">
@@ -66,6 +112,14 @@
         <module name="SuppressionXpathSingleFilter">
             <property name="checks" value="LeftCurly"/>
             <property name="query" value="//(CLASS_DEF|INTERFACE_DEF|RECORD_DEF)/OBJBLOCK[not(*[not(self::LCURLY) and not(self::RCURLY)])]/LCURLY"/>
+        </module>
+        <module name="SuppressionXpathSingleFilter">
+            <property name="checks" value="LeftCurly|RightCurly"/>
+            <property name="query" value="//(METHOD_DEF|CTOR_DEF|COMPACT_CTOR_DEF)/SLIST[count(*) = 1]"/>
+        </module>
+        <module name="SuppressionXpathSingleFilter">
+            <property name="checks" value="RightCurly"/>
+            <property name="query" value="//(METHOD_DEF|CTOR_DEF|COMPACT_CTOR_DEF)/SLIST[count(*) = 1]/RCURLY"/>
         </module>
     </module>
 </module>

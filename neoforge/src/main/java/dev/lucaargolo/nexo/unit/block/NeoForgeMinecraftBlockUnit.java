@@ -147,7 +147,7 @@ public class NeoForgeMinecraftBlockUnit extends MinecraftBlockUnit {
         if (!base.isEmpty()) {
             return base;
         }
-        if(type == ItemUnit.class) {
+        if (type == ItemUnit.class) {
             if (this.itemHandler() != null) {
                 return Set.of("inventory");
             }
@@ -160,7 +160,7 @@ public class NeoForgeMinecraftBlockUnit extends MinecraftBlockUnit {
 
     @Override
     public @Nullable <U extends Unit<?>> Vault<U> vault(@NotNull Class<U> type, @NotNull String key) {
-        if(type == ItemUnit.class) {
+        if (type == ItemUnit.class) {
             if (key.equals("inventory")) {
                 Vault<U> vault = NeoForgeItemHandlerVault.create(this.nexo, type, this.itemHandler());
                 return vault != null ? vault : super.vault(type, key);

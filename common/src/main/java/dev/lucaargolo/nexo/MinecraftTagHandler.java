@@ -132,10 +132,7 @@ public final class MinecraftTagHandler {
     }
 
     @SuppressWarnings("unchecked")
-    public <T extends Feature<T, U>, U extends Unit<T>> @NotNull Collection<@NotNull T> getFeatures(
-            @NotNull Feature.Type<T, U> type,
-            @NotNull Feature.Tag tag
-    ) {
+    public <T extends Feature<T, U>, U extends Unit<T>> @NotNull Collection<@NotNull T> getFeatures(@NotNull Feature.Type<T, U> type, @NotNull Feature.Tag tag) {
         Objects.requireNonNull(type, "type");
         Objects.requireNonNull(tag, "tag");
         MinecraftFeature.Type<T, Object> mcType = (MinecraftFeature.Type<T, Object>) MinecraftFeature.of(type);
@@ -164,10 +161,7 @@ public final class MinecraftTagHandler {
         return List.copyOf(result);
     }
 
-    public @Nullable Object beforeTagLoaderBuild(
-            @NotNull String directory,
-            @NotNull Map<ResourceLocation, List<TagLoader.EntryWithSource>> builders
-    ) {
+    public @Nullable Object beforeTagLoaderBuild(@NotNull String directory, @NotNull Map<ResourceLocation, List<TagLoader.EntryWithSource>> builders) {
         MinecraftFeature.Type<?, ?> mcType = this.directoryToType.get(directory);
         if (mcType == null) {
             return null;
@@ -230,11 +224,7 @@ public final class MinecraftTagHandler {
         return Collections.unmodifiableMap(updated);
     }
 
-    private void addMutation(
-            @NotNull Feature.Type<?, ?> type,
-            @NotNull Feature.Tag tag,
-            @NotNull Consumer<Feature.Tag.Builder<?>> consumer
-    ) {
+    private void addMutation(@NotNull Feature.Type<?, ?> type, @NotNull Feature.Tag tag, @NotNull Consumer<Feature.Tag.Builder<?>> consumer) {
         this.mutations
                 .computeIfAbsent(type, k -> new ConcurrentHashMap<>())
                 .computeIfAbsent(tag, k -> new CopyOnWriteArrayList<>())
@@ -331,10 +321,7 @@ public final class MinecraftTagHandler {
     }
 
     @SuppressWarnings("unchecked")
-    private static <T extends Feature<?, ?>, M> @Nullable Holder<M> holderOf(
-            @NotNull MinecraftFeature.Type<T, M> mcType,
-            @NotNull Feature<?, ?> feature
-    ) {
+    private static <T extends Feature<?, ?>, M> @Nullable Holder<M> holderOf(@NotNull MinecraftFeature.Type<T, M> mcType, @NotNull Feature<?, ?> feature) {
         return mcType.holderOrNull((T) feature);
     }
 

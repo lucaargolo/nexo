@@ -181,13 +181,7 @@ public abstract class MinecraftRenderingHandler {
 
     public abstract void registerModel(@NotNull ResourceLocation modelId, @NotNull Supplier<UnbakedModel> model);
 
-    public void renderScreen(
-            @NotNull Screen screen,
-            @NotNull ScreenBase<?> feature,
-            @NotNull GuiGraphics graphics,
-            int mouseX,
-            int mouseY
-    ) {
+    public void renderScreen(@NotNull Screen screen, @NotNull ScreenBase<?> feature, @NotNull GuiGraphics graphics, int mouseX, int mouseY) {
         DynamicMinecraftGraphics2D g = new DynamicMinecraftGraphics2D(nexo, graphics.pose(), graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         try {
             nexo.screenToUnit(screen, feature).mouse().set(mouseX, mouseY);
@@ -224,11 +218,7 @@ public abstract class MinecraftRenderingHandler {
         }
     }
 
-    protected abstract void collectModel(
-            @NotNull Feature<?, ?> feature,
-            @NotNull ResourceLocation modelId,
-            @NotNull Supplier<UnbakedModel> model
-    );
+    protected abstract void collectModel(@NotNull Feature<?, ?> feature, @NotNull ResourceLocation modelId, @NotNull Supplier<UnbakedModel> model);
 
     protected abstract void registerFluidBlock(@NotNull BlockBase block);
 
@@ -271,11 +261,7 @@ public abstract class MinecraftRenderingHandler {
 
     protected abstract void registerEntityRenderer(EntityBase entity);
 
-    protected <T extends Entity> void registerEntityRenderer(
-            EntityType<T> type,
-            EntityBase base,
-            BiConsumer<EntityType<T>, EntityRendererProvider<T>> registrar
-    ) {
+    protected <T extends Entity> void registerEntityRenderer(EntityType<T> type, EntityBase base, BiConsumer<EntityType<T>, EntityRendererProvider<T>> registrar) {
         Renderer<Graphics3D, EntityUnit> renderer = base.renderer();
         if (renderer == null) {
             registrar.accept(type, NoopRenderer::new);
@@ -344,14 +330,7 @@ public abstract class MinecraftRenderingHandler {
 
         };
 
-        void render(
-                ItemStack stack,
-                ItemDisplayContext mode,
-                PoseStack matrices,
-                MultiBufferSource vertexConsumers,
-                int light,
-                int overlay
-        );
+        void render(ItemStack stack, ItemDisplayContext mode, PoseStack matrices, MultiBufferSource vertexConsumers, int light, int overlay);
     }
 
 }

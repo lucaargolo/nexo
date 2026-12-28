@@ -35,12 +35,7 @@ public class FabricMinecraftScreenUnit<D> extends MinecraftScreenUnit<D> {
         super(nexo, feature, role);
     }
 
-    public FabricMinecraftScreenUnit(
-            @NotNull NexoMinecraft nexo,
-            @NotNull ScreenBase<D> feature,
-            @Nullable Role role,
-            @NotNull Object screen
-    ) {
+    public FabricMinecraftScreenUnit(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> feature, @Nullable Role role, @NotNull Object screen) {
         super(nexo, feature, role);
     }
 

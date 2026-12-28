@@ -32,7 +32,7 @@ public class SimpleBlock extends BlockBase {
 
     @Override
     public @Nullable ItemBase item() {
-        if(!this.computedItem) {
+        if (!this.computedItem) {
             this.computedItem = true;
             this.item = this.nexo().getFeature(Type.ITEM, this.location());
         }

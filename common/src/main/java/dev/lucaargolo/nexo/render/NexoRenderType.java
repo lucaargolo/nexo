@@ -128,11 +128,7 @@ final class NexoRenderType extends RenderType {
         return layout == VertexLayout.POSITION_TEX_NORMAL || layout == VertexLayout.POSITION_COLOR_TEX_NORMAL;
     }
 
-    private static @NotNull VertexFormat minecraftFormat(
-            boolean textured,
-            @Nullable MinecraftShaderProgram shader,
-            @NotNull VertexLayout layout
-    ) {
+    private static @NotNull VertexFormat minecraftFormat(boolean textured, @Nullable MinecraftShaderProgram shader, @NotNull VertexLayout layout) {
         if (shader == null) {
             if (textured) {
                 return hasNormals(layout) ? DefaultVertexFormat.NEW_ENTITY : DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP;

@@ -300,11 +300,7 @@ public class MinecraftParticleHandler {
         return null;
     }
 
-    public @Nullable EmitterUnit spawnEmitterEntity(
-            @NotNull Entity entity,
-            @NotNull EmitterBase emitter,
-            boolean force
-    ) {
+    public @Nullable EmitterUnit spawnEmitterEntity(@NotNull Entity entity, @NotNull EmitterBase emitter, boolean force) {
         Objects.requireNonNull(entity, "entity");
         Objects.requireNonNull(emitter, "emitter");
         UUID id = UUID.randomUUID();
@@ -331,12 +327,7 @@ public class MinecraftParticleHandler {
         return null;
     }
 
-    public @Nullable EmitterUnit spawnEmitterReceiver(
-            @NotNull PacketReceiver receiver,
-            @NotNull EmitterBase emitter,
-            @NotNull Vector3d pos,
-            boolean force
-    ) {
+    public @Nullable EmitterUnit spawnEmitterReceiver(@NotNull PacketReceiver receiver, @NotNull EmitterBase emitter, @NotNull Vector3d pos, boolean force) {
         Objects.requireNonNull(receiver, "receiver");
         Objects.requireNonNull(emitter, "emitter");
         Objects.requireNonNull(pos, "pos");
@@ -418,22 +409,11 @@ public class MinecraftParticleHandler {
 
     }
 
-    protected void spawnClientVanillaParticle(
-            @Nullable Level level,
-            @NotNull ParticleBase particle,
-            @NotNull MinecraftParticleUnit unit,
-            boolean force
-    ) {
+    protected void spawnClientVanillaParticle(@Nullable Level level, @NotNull ParticleBase particle, @NotNull MinecraftParticleUnit unit, boolean force) {
 
     }
 
-    protected void addClientEmitter(
-            @NotNull UUID id,
-            @NotNull EmitterBase emitter,
-            @NotNull Vector3d pos,
-            int attachedEntityId,
-            boolean force
-    ) {
+    protected void addClientEmitter(@NotNull UUID id, @NotNull EmitterBase emitter, @NotNull Vector3d pos, int attachedEntityId, boolean force) {
 
     }
 

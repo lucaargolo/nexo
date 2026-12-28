@@ -31,22 +31,12 @@ public final class ModelTestHelper {
         return requireNonNull(nexo.getResource(Resource.Type.MODEL, location), "Missing model resource: " + location);
     }
 
-    public static void registerBlock(
-            @NotNull Nexo nexo,
-            @NotNull ItemCategoryBase category,
-            @NotNull Location location,
-            @NotNull ModelResource model
-    ) {
+    public static void registerBlock(@NotNull Nexo nexo, @NotNull ItemCategoryBase category, @NotNull Location location, @NotNull ModelResource model) {
         BlockBase block = nexo.registerFeature(new SimpleBlock(model), location);
         nexo.registerFeature(new BlockItem(block, category), block.location());
     }
 
-    public static void registerItem(
-            @NotNull Nexo nexo,
-            @NotNull ItemCategoryBase category,
-            @NotNull Location location,
-            @NotNull ModelResource model
-    ) {
+    public static void registerItem(@NotNull Nexo nexo, @NotNull ItemCategoryBase category, @NotNull Location location, @NotNull ModelResource model) {
         ItemBase item = new SimpleItem(model, category);
         nexo.registerFeature(item, location);
     }

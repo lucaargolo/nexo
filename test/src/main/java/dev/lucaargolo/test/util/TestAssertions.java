@@ -45,11 +45,7 @@ public final class TestAssertions {
         }
     }
 
-    public static <T extends Throwable> @NotNull T assertThrows(
-            @NotNull Class<T> expectedType,
-            @NotNull ThrowingRunnable action,
-            @NotNull String message
-    ) {
+    public static <T extends Throwable> @NotNull T assertThrows(@NotNull Class<T> expectedType, @NotNull ThrowingRunnable action, @NotNull String message) {
         try {
             action.run();
         } catch (Throwable throwable) {

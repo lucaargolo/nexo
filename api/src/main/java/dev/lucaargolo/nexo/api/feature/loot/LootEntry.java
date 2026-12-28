@@ -99,11 +99,7 @@ public interface LootEntry {
         });
     }
 
-    static @NotNull LootEntry custom(
-            int weight,
-            @NotNull BiPredicate<@NotNull LootUnit, @Nullable WorldUnit> condition,
-            @NotNull SimpleLoot.GenerateAction action
-    ) {
+    static @NotNull LootEntry custom(int weight, @NotNull BiPredicate<@NotNull LootUnit, @Nullable WorldUnit> condition, @NotNull SimpleLoot.GenerateAction action) {
         validateWeight(weight);
         Objects.requireNonNull(condition, "condition");
         Objects.requireNonNull(action, "action");

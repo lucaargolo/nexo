@@ -16,11 +16,7 @@ import java.util.Map;
 
 public final class MinecraftLanguageResource extends LanguageResource {
 
-    private MinecraftLanguageResource(
-            @NotNull Location location,
-            @NotNull String locale,
-            @NotNull Map<String, String> entries
-    ) {
+    private MinecraftLanguageResource(@NotNull Location location, @NotNull String locale, @NotNull Map<String, String> entries) {
         super(location, locale, entries);
     }
 
@@ -44,10 +40,7 @@ public final class MinecraftLanguageResource extends LanguageResource {
         }
     }
 
-    public static @NotNull LanguageResource register(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Location location
-    ) {
+    public static @NotNull LanguageResource register(@NotNull NexoMinecraft nexo, @NotNull Location location) {
         LanguageResource resource = lookup(nexo, location);
         if (resource == null) {
             throw new IllegalArgumentException("Could not load language resource " + location);
@@ -55,11 +48,7 @@ public final class MinecraftLanguageResource extends LanguageResource {
         return register(nexo, resource);
     }
 
-    public static @NotNull LanguageResource register(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Location location,
-            byte @NotNull [] data
-    ) {
+    public static @NotNull LanguageResource register(@NotNull NexoMinecraft nexo, @NotNull Location location, byte @NotNull [] data) {
         return register(nexo, parse(location, data));
     }
 
@@ -82,10 +71,7 @@ public final class MinecraftLanguageResource extends LanguageResource {
         return new MinecraftLanguageResource(location, locale, entries);
     }
 
-    private static @NotNull LanguageResource register(
-            @NotNull NexoMinecraft nexo,
-            @NotNull LanguageResource resource
-    ) {
+    private static @NotNull LanguageResource register(@NotNull NexoMinecraft nexo, @NotNull LanguageResource resource) {
         nexo.getResources(Resource.Type.LANGUAGE).put(resource.location(), resource);
         nexo.getLanguageHandler().register(resource);
         return resource;
