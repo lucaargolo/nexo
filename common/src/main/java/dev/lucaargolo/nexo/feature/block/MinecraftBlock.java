@@ -35,6 +35,7 @@ import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import dev.lucaargolo.nexo.util.MinecraftLight;
 import dev.lucaargolo.nexo.util.MinecraftShape;
+import dev.lucaargolo.nexo.util.MinecraftSignal;
 import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -226,6 +227,43 @@ public class MinecraftBlock extends BlockBase {
         return MinecraftLight.fromEmission(((MinecraftBlockUnit) block).get().getLightEmission());
     }
 
+    @Override
+    public float signal(@NotNull Key<Key.Signal> type, @NotNull BlockUnit block, @Nullable Orientation side) {
+        MinecraftBlockUnit minecraftBlock = (MinecraftBlockUnit) block;
+        BlockState state = minecraftBlock.get();
+        MinecraftWorldUnit world = minecraftBlock.world();
+        Vector3i pos = minecraftBlock.position();
+        BlockGetter getter = world != null ? world.get() : EmptyBlockGetter.INSTANCE;
+        BlockPos blockPos = pos != null ? new BlockPos(pos.x(), pos.y(), pos.z()) : BlockPos.ZERO;
+        if (type.equals(MinecraftSignal.ANALOG)) {
+            if (world != null && world.liveLevel() != null && pos != null) {
+                return MinecraftSignal.fromRedstone(state.getAnalogOutputSignal(world.liveLevel(), blockPos));
+            }
+            return 0.0F;
+        }
+        if (type.equals(MinecraftSignal.REDSTONE_WEAK)) {
+            if (side != null) {
+                return MinecraftSignal.fromRedstone(state.getSignal(getter, blockPos, MinecraftSignal.toDirection(side).getOpposite()));
+            }
+            int max = 0;
+            for (Direction dir : Direction.values()) {
+                max = Math.max(max, state.getSignal(getter, blockPos, dir));
+            }
+            return MinecraftSignal.fromRedstone(max);
+        }
+        if (type.equals(MinecraftSignal.REDSTONE_STRONG)) {
+            if (side != null) {
+                return MinecraftSignal.fromRedstone(state.getDirectSignal(getter, blockPos, MinecraftSignal.toDirection(side).getOpposite()));
+            }
+            int max = 0;
+            for (Direction dir : Direction.values()) {
+                max = Math.max(max, state.getDirectSignal(getter, blockPos, dir));
+            }
+            return MinecraftSignal.fromRedstone(max);
+        }
+        return 0.0F;
+    }
+
     public static BlockBase register(NexoMinecraft nexo, BlockBase block) {
         ResourceLocation id = NexoMinecraft.rl(block.location());
         Holder<Block> blockHolder = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.BLOCK, id, MinecraftFeature.BLOCK.craft(nexo, block));
@@ -256,8 +294,23 @@ public class MinecraftBlock extends BlockBase {
             lightOverride = false;
         }
         boolean overridesLight = lightOverride;
+        boolean signalOverride;
+        try {
+            signalOverride = block.getClass().getMethod("signal", Key.class, BlockUnit.class, Orientation.class).getDeclaringClass() != BlockBase.class;
+        } catch (NoSuchMethodException e) {
+            signalOverride = false;
+        }
+        boolean overridesSignal = signalOverride;
+        boolean neighborOverride;
+        try {
+            neighborOverride = block.getClass().getMethod("onNeighborChange", BlockUnit.class, Vector3i.class).getDeclaringClass() != BlockBase.class;
+        } catch (NoSuchMethodException e) {
+            neighborOverride = false;
+        }
+        boolean overridesNeighbor = neighborOverride;
         boolean dynamicBlock = MinecraftBlock.isDynamicBlock(block);
         boolean dynamicLight = overridesLight && dynamicBlock;
+        boolean dynamicSignal = overridesSignal && dynamicBlock;
         List<MinecraftDataProperty<?>> dataProperties = new ArrayList<>();
         for (DataBase<?> data : block.initialData()) {
             if (data instanceof DataBase.Constrained<?> constrained) {
@@ -313,6 +366,13 @@ public class MinecraftBlock extends BlockBase {
             if (state.getBlock() != newState.getBlock() && !level.isClientSide) {
                 if (overridesLight && level instanceof ServerLevel serverLevel) {
                     ((ExtendedLightMixed) serverLevel).nexo$lightTracker().removeSource(serverLevel, pos);
+                }
+                if (overridesSignal) {
+                    level.updateNeighbourForOutputSignal(pos, feature);
+                    level.updateNeighborsAt(pos, feature);
+                    for (Direction dir : Direction.values()) {
+                        level.updateNeighborsAt(pos.relative(dir), feature);
+                    }
                 }
                 block.onBreak(nexo.blockToUnit(level, pos, state, level.getBlockEntity(pos)));
             }
@@ -413,6 +473,39 @@ public class MinecraftBlock extends BlockBase {
             extender.override("useShapeForLightOcclusion", boolean.class, BlockState.class, (feature, superCall, state) -> true);
             extender.override("hasDynamicShape", boolean.class, (feature, superCall) -> true);
         }
+        if (overridesSignal) {
+            extender.override("isSignalSource", boolean.class, BlockState.class, (feature, superCall, state) -> true);
+            extender.override("getSignal", int.class, BlockState.class, BlockGetter.class, BlockPos.class, Direction.class, (feature, superCall, state, level, pos, dir) -> {
+                BlockUnit unit = blockUnitForSignal(nexo, level, pos, state, dynamicBlock);
+                if (unit == null) {
+                    return 0;
+                }
+                return MinecraftSignal.toRedstone(block.signal(MinecraftSignal.REDSTONE_WEAK, unit, MinecraftSignal.fromDirection(dir.getOpposite())));
+            });
+            extender.override("getDirectSignal", int.class, BlockState.class, BlockGetter.class, BlockPos.class, Direction.class, (feature, superCall, state, level, pos, dir) -> {
+                BlockUnit unit = blockUnitForSignal(nexo, level, pos, state, dynamicBlock);
+                if (unit == null) {
+                    return 0;
+                }
+                return MinecraftSignal.toRedstone(block.signal(MinecraftSignal.REDSTONE_STRONG, unit, MinecraftSignal.fromDirection(dir.getOpposite())));
+            });
+            extender.override("hasAnalogOutputSignal", boolean.class, BlockState.class, (feature, superCall, state) -> true);
+            extender.override("getAnalogOutputSignal", int.class, BlockState.class, Level.class, BlockPos.class, (feature, superCall, state, level, pos) -> {
+                BlockUnit unit = blockUnitForSignal(nexo, level, pos, state, dynamicBlock);
+                if (unit == null) {
+                    return 0;
+                }
+                return MinecraftSignal.toRedstone(block.signal(MinecraftSignal.ANALOG, unit, null));
+            });
+        }
+        if (overridesNeighbor) {
+            extender.override("neighborChanged", void.class, BlockState.class, Level.class, BlockPos.class, Block.class, BlockPos.class, boolean.class, (feature, superCall, state, level, pos, neighborBlock, neighborPos, movedByPiston) -> {
+                superCall.apply(feature, state, level, pos, neighborBlock, neighborPos, movedByPiston);
+                BlockUnit unit = nexo.blockToUnit(level, pos, state);
+                block.onNeighborChange(unit, new Vector3i(neighborPos.getX(), neighborPos.getY(), neighborPos.getZ()));
+                return null;
+            });
+        }
         if (dynamicBlock) {
             extender.implement(EntityBlock.class, feature -> new EntityBlock() {
                 private @Nullable BlockEntityType<?> blockEntityType;
@@ -434,7 +527,8 @@ public class MinecraftBlock extends BlockBase {
                 ) {
                     Ticker<BlockUnit> ticker = block.ticker();
                     boolean checkLight = dynamicLight && !level.isClientSide;
-                    if ((ticker == null && !checkLight) || type != blockEntityType()) {
+                    boolean checkSignal = dynamicSignal && !level.isClientSide;
+                    if ((ticker == null && !checkLight && !checkSignal) || type != blockEntityType()) {
                         return null;
                     }
                     return (tickerLevel, pos, tickerState, entity) -> {
@@ -459,6 +553,32 @@ public class MinecraftBlock extends BlockBase {
                                 );
                             }
                         }
+                        if (checkSignal && entity instanceof Entity signalEntity && tickerLevel instanceof ServerLevel serverLevel) {
+                            int analog = MinecraftSignal.toRedstone(block.signal(MinecraftSignal.ANALOG, unit, null));
+                            if (analog != signalEntity.lastAnalog) {
+                                signalEntity.lastAnalog = analog;
+                                serverLevel.updateNeighbourForOutputSignal(pos, tickerState.getBlock());
+                            }
+                            boolean neighborChanged = false;
+                            Orientation[] orientations = Orientation.values();
+                            for (int i = 0; i < orientations.length; i++) {
+                                Orientation side = orientations[i];
+                                int weak = MinecraftSignal.toRedstone(block.signal(MinecraftSignal.REDSTONE_WEAK, unit, side));
+                                int strong = MinecraftSignal.toRedstone(block.signal(MinecraftSignal.REDSTONE_STRONG, unit, side));
+                                if (weak != signalEntity.lastWeak[i]) {
+                                    signalEntity.lastWeak[i] = weak;
+                                    neighborChanged = true;
+                                }
+                                if (strong != signalEntity.lastStrong[i]) {
+                                    signalEntity.lastStrong[i] = strong;
+                                    neighborChanged = true;
+                                    serverLevel.updateNeighborsAt(pos.relative(MinecraftSignal.toDirection(side)), tickerState.getBlock());
+                                }
+                            }
+                            if (neighborChanged) {
+                                serverLevel.updateNeighborsAt(pos, tickerState.getBlock());
+                            }
+                        }
                     };
                 }
 
@@ -472,6 +592,9 @@ public class MinecraftBlock extends BlockBase {
                 class Entity extends BlockEntity {
 
                     private @Nullable Light lastLight;
+                    private int lastAnalog;
+                    private final int[] lastWeak = new int[6];
+                    private final int[] lastStrong = new int[6];
 
                     Entity(BlockPos pPos, BlockState pBlockState) {
                         super(blockEntityType(), pPos, pBlockState);
@@ -543,6 +666,23 @@ public class MinecraftBlock extends BlockBase {
             return nexo.blockToUnit(actualLevel, pos, state);
         }
         return nexo.stateToUnit(state);
+    }
+
+    private static @Nullable BlockUnit blockUnitForSignal(
+            @NotNull NexoMinecraft nexo,
+            @NotNull BlockGetter level,
+            @NotNull BlockPos pos,
+            @NotNull BlockState state,
+            boolean dynamicBlock
+    ) {
+        if (level instanceof Level actualLevel) {
+            if (dynamicBlock) {
+                BlockEntity blockEntity = actualLevel.getBlockEntity(pos);
+                return blockEntity != null ? nexo.blockToUnit(actualLevel, pos, state, blockEntity) : null;
+            }
+            return nexo.blockToUnit(actualLevel, pos, state);
+        }
+        return dynamicBlock ? null : nexo.stateToUnit(state);
     }
 
     private static @Nullable EntityUnit extractEntity(@NotNull NexoMinecraft nexo, @NotNull CollisionContext context) {

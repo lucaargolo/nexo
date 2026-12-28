@@ -68,4 +68,6 @@ public final class Key<T> extends Location {
 
     public interface LightLayer { }
 
+    public interface Signal { }
+
 }

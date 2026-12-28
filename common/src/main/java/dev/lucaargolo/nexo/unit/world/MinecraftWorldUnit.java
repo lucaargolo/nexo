@@ -29,6 +29,7 @@ import dev.lucaargolo.nexo.api.unit.world.structure.StructureUnit;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Light;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Orientation;
 import dev.lucaargolo.nexo.api.util.Raycast;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
@@ -47,8 +48,10 @@ import dev.lucaargolo.nexo.unit.world.decoration.MinecraftDecorationUnit;
 import dev.lucaargolo.nexo.unit.world.structure.MinecraftStructureUnit;
 import dev.lucaargolo.nexo.util.MinecraftLight;
 import dev.lucaargolo.nexo.util.MinecraftRaycast;
+import dev.lucaargolo.nexo.util.MinecraftSignal;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
@@ -470,6 +473,15 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     }
 
     @Override
+    public float signal(@NotNull Key<Key.Signal> type, @NotNull Vector3i pos, @Nullable Orientation side) {
+        BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
+        if (liveLevel() instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+            return serverLevel.getServer().submit(() -> signalOnThread(type, mcPos, side)).join();
+        }
+        return signalOnThread(type, mcPos, side);
+    }
+
+    @Override
     public @Nullable Raycast.Hit raycast(
             @NotNull Vector3d start,
             @NotNull Vector3d end,
@@ -744,6 +756,31 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
             throw new UnsupportedOperationException("Global world data is read-only during generation");
         }
         return level;
+    }
+
+    private float signalOnThread(@NotNull Key<Key.Signal> type, @NotNull BlockPos mcPos, @Nullable Orientation side) {
+        Level live = liveLevel();
+        if (live == null || !canRead(mcPos)) {
+            return 0.0F;
+        }
+        if (type.equals(MinecraftSignal.ANALOG)) {
+            return MinecraftSignal.fromRedstone(live.getBlockState(mcPos).getAnalogOutputSignal(live, mcPos));
+        }
+        if (type.equals(MinecraftSignal.REDSTONE_WEAK)) {
+            if (side != null) {
+                Direction dir = MinecraftSignal.toDirection(side);
+                return MinecraftSignal.fromRedstone(live.getSignal(mcPos.relative(dir), dir));
+            }
+            return MinecraftSignal.fromRedstone(live.getBestNeighborSignal(mcPos));
+        }
+        if (type.equals(MinecraftSignal.REDSTONE_STRONG)) {
+            if (side != null) {
+                Direction dir = MinecraftSignal.toDirection(side);
+                return MinecraftSignal.fromRedstone(live.getDirectSignal(mcPos.relative(dir), dir));
+            }
+            return MinecraftSignal.fromRedstone(live.getDirectSignalTo(mcPos));
+        }
+        return 0.0F;
     }
 
     private @Nullable BlockUnit getBlockOnThread(@NotNull BlockPos mcPos) {

@@ -31,6 +31,7 @@ import dev.lucaargolo.nexo.api.unit.world.structure.StructureUnit;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Light;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.api.util.Orientation;
 import dev.lucaargolo.nexo.api.util.Raycast;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
@@ -94,6 +95,12 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
     public abstract @NotNull Light light(@NotNull Key<Key.LightLayer> layer, @NotNull Vector3i pos);
 
     public abstract @NotNull Light light(@NotNull Vector3i pos);
+
+    public abstract float signal(@NotNull Key<Key.Signal> type, @NotNull Vector3i pos, @Nullable Orientation side);
+
+    public float signal(@NotNull Key<Key.Signal> type, @NotNull Vector3i pos) {
+        return this.signal(type, pos, null);
+    }
 
     public abstract @Nullable Raycast.Hit raycast(
             @NotNull Vector3d start,
