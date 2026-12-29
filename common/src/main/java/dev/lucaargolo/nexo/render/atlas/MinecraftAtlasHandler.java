@@ -8,6 +8,7 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.render.MinecraftRenderLayer;
 import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.resource.image.ImageResource;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Color;
@@ -67,8 +68,12 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
             @NotNull Executor backgroundExecutor,
             @NotNull Executor gameExecutor
     ) {
+        this.nexo.clearResourceCache();
         TextureManager manager = Minecraft.getInstance().getTextureManager();
-        imagesToRegister.forEach((location, data) -> registerTexture(manager, location, data));
+        imagesToRegister.forEach((location, data) -> {
+            Image reloaded = Image.load(this.nexo, location);
+            registerTexture(manager, location, reloaded != null ? reloaded.data() : data);
+        });
 
         Set<Location> atlasesLocations = Sets.union(atlasRegistry.keySet(), atlasEmbeddedRegistry.keySet());
         List<CompletableFuture<Void>> reloads = new ArrayList<>();

@@ -65,14 +65,18 @@ public final class MinecraftShaderResource extends ShaderResource {
     }
 
     public static @NotNull ShaderResource lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
-        Map<Location, ShaderResource> resources = nexo.getResources(Resource.Type.SHADER);
-        ShaderResource existing = resources.get(location);
-        if (existing != null) {
-            return existing;
+        ShaderResource registered = nexo.getResources(Resource.Type.SHADER).get(location);
+        if (registered != null) {
+            return registered;
+        }
+        Map<Location, ShaderResource> cache = nexo.getResourceCache(Resource.Type.SHADER);
+        ShaderResource cached = cache.get(location);
+        if (cached != null) {
+            return cached;
         }
 
         Shader loaded = Shader.load(nexo, location);
-        return resources.computeIfAbsent(location, key -> new MinecraftShaderResource(
+        return cache.computeIfAbsent(location, key -> new MinecraftShaderResource(
                 nexo,
                 location,
                 loaded != null,
@@ -96,6 +100,7 @@ public final class MinecraftShaderResource extends ShaderResource {
 
         ShaderResource resource = new MinecraftShaderResource(nexo, location, true, true, () -> loaded);
         nexo.getResources(Resource.Type.SHADER).put(location, resource);
+        nexo.getResourceCache(Resource.Type.SHADER).remove(location);
         return resource;
     }
 

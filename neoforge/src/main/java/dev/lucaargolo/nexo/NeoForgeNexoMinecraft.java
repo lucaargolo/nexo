@@ -28,6 +28,7 @@ import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -41,11 +42,13 @@ import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.ChunkWatchEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -64,7 +67,10 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
         this.modBus = modBus;
         this.modBus.addListener(this::registerPackets);
         NeoForge.EVENT_BUS.addListener(LanguageLookupEvent.class, event -> event.translation(this.getLanguageHandler().translateNexo(event.key())));
-        NeoForge.EVENT_BUS.addListener(LanguageReloadEvent.class, event -> this.getLanguageHandler().select(event.locale()));
+        NeoForge.EVENT_BUS.addListener(LanguageReloadEvent.class, event -> {
+            this.clearResourceCache();
+            this.getLanguageHandler().select(event.locale());
+        });
         NeoForge.EVENT_BUS.addListener(TagBuildEvent.Before.class, event -> event.pendingRemovals(this.getTagHandler().beforeTagLoaderBuild(event.directory(), event.builders())));
         NeoForge.EVENT_BUS.addListener(TagBuildEvent.After.class, event -> event.built(this.getTagHandler().afterTagLoaderBuild(event.directory(), event.built(), event.pendingRemovals())));
         NeoForge.EVENT_BUS.addListener(RecipeInjectEvent.class, event -> event.apply(MinecraftRecipe.inject(this, event.byType(), event.byName())));
@@ -72,6 +78,8 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
         this.init();
         NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, event -> this.getCommandHandler().registerServer(event.getDispatcher()));
         NeoForge.EVENT_BUS.addListener(ServerStartedEvent.class, event -> this.getTestHandler().onServerStarted(event.getServer()));
+        NeoForge.EVENT_BUS.addListener(AddReloadListenerEvent.class, event -> event.addListener((ResourceManagerReloadListener) manager -> this.clearResourceCache()));
+        NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, event -> this.clearResourceCache());
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedInEvent.class, event -> {
             if (event.getEntity() instanceof ServerPlayer player && player.getServer() != null) {
                 this.serverToUniverse(player.getServer()).sync(player);

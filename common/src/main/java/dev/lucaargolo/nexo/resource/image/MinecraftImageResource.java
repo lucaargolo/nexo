@@ -27,14 +27,18 @@ public final class MinecraftImageResource extends ImageResource {
     }
 
     public static @NotNull ImageResource lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
-        Map<Location, ImageResource> resources = nexo.getResources(Resource.Type.IMAGE);
-        ImageResource registered = resources.get(location);
+        ImageResource registered = nexo.getResources(Resource.Type.IMAGE).get(location);
         if (registered != null) {
             return registered;
         }
+        Map<Location, ImageResource> cache = nexo.getResourceCache(Resource.Type.IMAGE);
+        ImageResource cached = cache.get(location);
+        if (cached != null) {
+            return cached;
+        }
 
         Image loaded = Image.load(nexo, location);
-        return resources.computeIfAbsent(location, key -> new MinecraftImageResource(
+        return cache.computeIfAbsent(location, key -> new MinecraftImageResource(
                 location,
                 loaded != null,
                 loaded != null ? () -> loaded : () -> Image.load(nexo, location)
@@ -56,6 +60,7 @@ public final class MinecraftImageResource extends ImageResource {
 
         ImageResource resource = new MinecraftImageResource(location, true, () -> loaded);
         nexo.getResources(Resource.Type.IMAGE).put(location, resource);
+        nexo.getResourceCache(Resource.Type.IMAGE).remove(location);
         if (nexo.getSide() == Side.CLIENT) {
             nexo.getRenderingHandler().atlasHandler().register(resource);
         }

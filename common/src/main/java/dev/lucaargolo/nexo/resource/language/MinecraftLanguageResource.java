@@ -26,14 +26,18 @@ public final class MinecraftLanguageResource extends LanguageResource {
     }
 
     public static @NotNull LanguageResource lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
-        Map<Location, LanguageResource> resources = nexo.getResources(Resource.Type.LANGUAGE);
-        LanguageResource registered = resources.get(location);
+        LanguageResource registered = nexo.getResources(Resource.Type.LANGUAGE).get(location);
         if (registered != null) {
             return registered;
         }
+        Map<Location, LanguageResource> cache = nexo.getResourceCache(Resource.Type.LANGUAGE);
+        LanguageResource cached = cache.get(location);
+        if (cached != null) {
+            return cached;
+        }
 
         Language loaded = Language.load(nexo, location);
-        return resources.computeIfAbsent(location, key -> new MinecraftLanguageResource(
+        return cache.computeIfAbsent(location, key -> new MinecraftLanguageResource(
                 location,
                 loaded != null,
                 loaded != null ? () -> loaded : () -> Language.load(nexo, location)
@@ -55,6 +59,7 @@ public final class MinecraftLanguageResource extends LanguageResource {
 
         LanguageResource resource = new MinecraftLanguageResource(location, true, () -> loaded);
         nexo.getResources(Resource.Type.LANGUAGE).put(location, resource);
+        nexo.getResourceCache(Resource.Type.LANGUAGE).remove(location);
         nexo.getLanguageHandler().register(resource);
         return resource;
     }

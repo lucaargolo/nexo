@@ -160,6 +160,7 @@ public abstract class NexoMinecraft implements Nexo {
     private final Map<Class<?>, Map<Event.Priority, CopyOnWriteArrayList<Predicate<?>>>> listeners = new ConcurrentHashMap<>();
     private final Map<ResourceKey<LootTable>, MinecraftLoot> wrappedLoots = new ConcurrentHashMap<>();
     private final Map<Resource.Type<?>, Map<Location, Resource<?>>> resources = new ConcurrentHashMap<>();
+    private final Map<Resource.Type<?>, Map<Location, Resource<?>>> resourceCache = new ConcurrentHashMap<>();
     private final @NotNull Set<@NotNull Location> pendingKeys = ConcurrentHashMap.newKeySet();
     private final @NotNull MinecraftPlatform minecraftPlatform;
 
@@ -243,7 +244,39 @@ public abstract class NexoMinecraft implements Nexo {
 
     @Override
     public byte @Nullable [] loadResource(@NotNull Location location) {
-        // 1. Try resources bundled with the Nexo API
+        ResourceLocation rl = NexoMinecraft.rl(location);
+
+        // 1. Try active Minecraft client ResourceManager (user resource packs override mod defaults)
+        if (this.getSide().isClient()) {
+            try {
+                Minecraft minecraft = Minecraft.getInstance();
+                var optResource = minecraft.getResourceManager().getResource(rl);
+                if (optResource.isPresent()) {
+                    try (InputStream is = optResource.get().open()) {
+                        return is.readAllBytes();
+                    }
+                }
+            } catch (Exception e) {
+                LOGGER.debug("Failed to read resource {} from Minecraft client resource manager", location);
+            }
+        }
+
+        // 2. Try active Minecraft server ResourceManager (datapacks override mod defaults)
+        MinecraftServer currentServer = this.getServer();
+        if (currentServer != null) {
+            try {
+                var optResource = currentServer.getResourceManager().getResource(rl);
+                if (optResource.isPresent()) {
+                    try (InputStream is = optResource.get().open()) {
+                        return is.readAllBytes();
+                    }
+                }
+            } catch (Exception e) {
+                LOGGER.debug("Failed to read resource {} from Minecraft server resource manager", location);
+            }
+        }
+
+        // 3. Try resources bundled with the Nexo API
         if (Nexo.MOD_ID.equals(location.namespace())) {
             try (InputStream is = Nexo.class.getResourceAsStream("/" + location.path())) {
                 if (is != null) {
@@ -254,7 +287,7 @@ public abstract class NexoMinecraft implements Nexo {
             }
         }
 
-        // 2. Try Nexo mod (directory or JAR)
+        // 4. Try Nexo mod (directory or JAR)
         Mod mod = getMod(location.namespace());
         if (mod != null) {
             String resource = location.path();
@@ -285,18 +318,10 @@ public abstract class NexoMinecraft implements Nexo {
             }
         }
 
-        // 3. Try Minecraft client assets (client resource manager, vanilla pack, or classpath /assets/)
-        ResourceLocation rl = NexoMinecraft.rl(location);
+        // 5. Try vanilla pack or classpath /assets/ and /data/ fallbacks
         if (this.getSide().isClient()) {
             try {
-                Minecraft minecraft = Minecraft.getInstance();
-                var optResource = minecraft.getResourceManager().getResource(rl);
-                if (optResource.isPresent()) {
-                    try (InputStream is = optResource.get().open()) {
-                        return is.readAllBytes();
-                    }
-                }
-                var vanillaPack = minecraft.getVanillaPackResources();
+                var vanillaPack = Minecraft.getInstance().getVanillaPackResources();
                 var supplier = vanillaPack.getResource(PackType.CLIENT_RESOURCES, rl);
                 if (supplier != null) {
                     try (InputStream is = supplier.get()) {
@@ -304,7 +329,7 @@ public abstract class NexoMinecraft implements Nexo {
                     }
                 }
             } catch (Exception e) {
-                LOGGER.debug("Failed to read resource {} from Minecraft client resource manager", location);
+                LOGGER.debug("Failed to read resource {} from Minecraft vanilla pack", location);
             }
             try (InputStream is = NexoMinecraft.class.getResourceAsStream("/assets/" + rl.getNamespace() + "/" + rl.getPath())) {
                 if (is != null) {
@@ -312,21 +337,6 @@ public abstract class NexoMinecraft implements Nexo {
                 }
             } catch (Exception e) {
                 LOGGER.debug("Failed to read asset {} from classpath", location);
-            }
-        }
-
-        // 4. Try Minecraft server data (server resource manager or classpath /data/)
-        MinecraftServer currentServer = this.getServer();
-        if (currentServer != null) {
-            try {
-                var optResource = currentServer.getResourceManager().getResource(rl);
-                if (optResource.isPresent()) {
-                    try (InputStream is = optResource.get().open()) {
-                        return is.readAllBytes();
-                    }
-                }
-            } catch (Exception e) {
-                LOGGER.debug("Failed to read resource {} from Minecraft server resource manager", location);
             }
         }
         try (InputStream is = NexoMinecraft.class.getResourceAsStream("/data/" + rl.getNamespace() + "/" + rl.getPath())) {
@@ -654,6 +664,14 @@ public abstract class NexoMinecraft implements Nexo {
 
     public <R extends Resource<R>> @NotNull Map<Location, R> getResources(@NotNull Resource.Type<R> type) {
         return Nexo.<Map<Location, R>>type(Map.class).cast(this.resources.computeIfAbsent(type, k -> new ConcurrentHashMap<>()));
+    }
+
+    public <R extends Resource<R>> @NotNull Map<Location, R> getResourceCache(@NotNull Resource.Type<R> type) {
+        return Nexo.<Map<Location, R>>type(Map.class).cast(this.resourceCache.computeIfAbsent(type, k -> new ConcurrentHashMap<>()));
+    }
+
+    public void clearResourceCache() {
+        this.resourceCache.values().forEach(Map::clear);
     }
 
     public @NotNull MinecraftUniverse serverToUniverse(@NotNull MinecraftServer server) {

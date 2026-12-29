@@ -60,7 +60,10 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
     @Override
     public void onInitialize() {
         LanguageLookupCallback.EVENT.register(this.getLanguageHandler()::translateNexo);
-        LanguageReloadCallback.EVENT.register(this.getLanguageHandler()::select);
+        LanguageReloadCallback.EVENT.register(locale -> {
+            this.clearResourceCache();
+            this.getLanguageHandler().select(locale);
+        });
         TagBuildCallback.BEFORE.register(this.getTagHandler()::beforeTagLoaderBuild);
         TagBuildCallback.AFTER.register(this.getTagHandler()::afterTagLoaderBuild);
         RecipeInjectCallback.EVENT.register((byType, byName) -> MinecraftRecipe.inject(this, byType, byName));
@@ -74,7 +77,11 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
         ChunkSentCallback.EVENT.register((player, chunk) -> ChunkWorldGenSyncPayload.send(this, player, chunk));
         ServerLifecycleEvents.SERVER_STARTING.register(server -> currentServer = server);
         ServerLifecycleEvents.SERVER_STARTED.register(server -> this.getTestHandler().onServerStarted(server));
-        ServerLifecycleEvents.SERVER_STOPPED.register(server -> currentServer = null);
+        ServerLifecycleEvents.START_DATA_PACK_RELOAD.register((server, resourceManager) -> this.clearResourceCache());
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+            currentServer = null;
+            this.clearResourceCache();
+        });
         ServerTickEvents.END_WORLD_TICK.register(this::tickWorld);
         UseBlockCallback.EVENT.register((player, level, hand, hitResult) -> {
             if (hand != InteractionHand.MAIN_HAND) {

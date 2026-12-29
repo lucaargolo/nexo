@@ -27,14 +27,18 @@ public final class MinecraftModelResource extends ModelResource {
     }
 
     public static @NotNull ModelResource lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
-        Map<Location, ModelResource> resources = nexo.getResources(Resource.Type.MODEL);
-        ModelResource registered = resources.get(location);
+        ModelResource registered = nexo.getResources(Resource.Type.MODEL).get(location);
         if (registered != null) {
             return registered;
         }
+        Map<Location, ModelResource> cache = nexo.getResourceCache(Resource.Type.MODEL);
+        ModelResource cached = cache.get(location);
+        if (cached != null) {
+            return cached;
+        }
 
         Model loaded = Model.load(nexo, location);
-        return resources.computeIfAbsent(location, key -> new MinecraftModelResource(
+        return cache.computeIfAbsent(location, key -> new MinecraftModelResource(
                 location,
                 loaded != null,
                 loaded != null ? () -> loaded : () -> Model.load(nexo, location)
@@ -56,6 +60,7 @@ public final class MinecraftModelResource extends ModelResource {
 
         ModelResource resource = new MinecraftModelResource(location, true, () -> loaded);
         nexo.getResources(Resource.Type.MODEL).put(location, resource);
+        nexo.getResourceCache(Resource.Type.MODEL).remove(location);
         if (nexo.getSide() == Side.CLIENT) {
             nexo.getRenderingHandler().registerModel(resource);
         }

@@ -26,14 +26,18 @@ public final class MinecraftAudioResource extends AudioResource {
     }
 
     public static @NotNull AudioResource lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
-        Map<Location, AudioResource> resources = nexo.getResources(Resource.Type.AUDIO);
-        AudioResource registered = resources.get(location);
+        AudioResource registered = nexo.getResources(Resource.Type.AUDIO).get(location);
         if (registered != null) {
             return registered;
         }
+        Map<Location, AudioResource> cache = nexo.getResourceCache(Resource.Type.AUDIO);
+        AudioResource cached = cache.get(location);
+        if (cached != null) {
+            return cached;
+        }
 
         Audio loaded = Audio.load(nexo, location);
-        return resources.computeIfAbsent(location, key -> new MinecraftAudioResource(
+        return cache.computeIfAbsent(location, key -> new MinecraftAudioResource(
                 location,
                 loaded != null,
                 loaded != null ? () -> loaded : () -> Audio.load(nexo, location)
@@ -55,6 +59,7 @@ public final class MinecraftAudioResource extends AudioResource {
 
         AudioResource resource = new MinecraftAudioResource(location, true, () -> loaded);
         nexo.getResources(Resource.Type.AUDIO).put(location, resource);
+        nexo.getResourceCache(Resource.Type.AUDIO).remove(location);
         nexo.getAudioHandler().registerResource(resource);
         return resource;
     }

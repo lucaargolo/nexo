@@ -27,14 +27,18 @@ public final class MinecraftFontResource extends FontResource {
     }
 
     public static @NotNull FontResource lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
-        Map<Location, FontResource> resources = nexo.getResources(Resource.Type.FONT);
-        FontResource registered = resources.get(location);
+        FontResource registered = nexo.getResources(Resource.Type.FONT).get(location);
         if (registered != null) {
             return registered;
         }
+        Map<Location, FontResource> cache = nexo.getResourceCache(Resource.Type.FONT);
+        FontResource cached = cache.get(location);
+        if (cached != null) {
+            return cached;
+        }
 
         Font loaded = Font.load(nexo, location);
-        return resources.computeIfAbsent(location, key -> new MinecraftFontResource(
+        return cache.computeIfAbsent(location, key -> new MinecraftFontResource(
                 location,
                 loaded != null,
                 loaded != null ? () -> loaded : () -> Font.load(nexo, location)
@@ -56,6 +60,7 @@ public final class MinecraftFontResource extends FontResource {
 
         FontResource resource = new MinecraftFontResource(location, true, () -> loaded);
         nexo.getResources(Resource.Type.FONT).put(location, resource);
+        nexo.getResourceCache(Resource.Type.FONT).remove(location);
         if (nexo.getSide() == Side.CLIENT) {
             nexo.getRenderingHandler().fontHandler().register(location, loaded);
         }
