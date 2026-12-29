@@ -98,11 +98,7 @@
             <property name="ignoreComments" value="true"/>
             <property name="message" value="@NotNull and @Nullable annotations must be inlined with the type."/>
         </module>
-        <module name="MatchXpath">
-            <property name="id" value="NoFullyQualifiedClassName"/>
-            <property name="query" value="//DOT[not(ancestor::PACKAGE_DEF or ancestor::IMPORT or ancestor::STATIC_IMPORT) and ./IDENT[1][matches(@text, '^(java|javax|jakarta|jdk|sun|net|com|org|dev|io|it|de|me|mcp|mojang)$')] and ./IDENT[2][matches(@text, '^[a-z]')] and ancestor::DOT[./IDENT[matches(@text, '^[A-Z]')]]]"/>
-            <message key="matchxpath.match" value="Avoid inline fully-qualified class names; use an import statement instead."/>
-        </module>
+        <module name="dev.lucaargolo.nexo.checkstyle.NoFullyQualifiedClassNameCheck"/>
         <module name="MatchXpath">
             <property name="id" value="DeclarationNullabilityBeforeOuterType"/>
             <property name="query" value="//DOT[not(ancestor::TYPE_ARGUMENT) and ./ANNOTATIONS/ANNOTATION/IDENT[@text='NotNull' or @text='Nullable']]"/>

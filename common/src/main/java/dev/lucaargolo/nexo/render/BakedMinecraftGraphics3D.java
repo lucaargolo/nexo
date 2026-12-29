@@ -4,6 +4,7 @@ import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.render.Graphics3D;
+import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.StaticRenderer;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.render.shader.Shader;
@@ -13,7 +14,6 @@ import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.Material;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
@@ -33,7 +33,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
     private static final Location WHITE_TEXTURE = Location.of("nexo", "white");
 
     private final @NotNull NexoMinecraft nexo;
-    private final @NotNull Function<Material, TextureAtlasSprite> textureGetter;
+    private final @NotNull Function<net.minecraft.client.resources.model.Material, TextureAtlasSprite> textureGetter;
     private final @Nullable Vector3f light;
     private final Deque<Matrix4f> matrices = new ArrayDeque<>();
     private final ArrayDeque<State> states = new ArrayDeque<>();
@@ -48,7 +48,11 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
     private Matrix4f matrix = new Matrix4f();
     private @Nullable TextureAtlasSprite particle;
 
-    private BakedMinecraftGraphics3D(@NotNull NexoMinecraft nexo, @NotNull Function<Material, TextureAtlasSprite> textureGetter, @Nullable Vector3f light) {
+    private BakedMinecraftGraphics3D(
+            @NotNull NexoMinecraft nexo,
+            @NotNull Function<net.minecraft.client.resources.model.Material, TextureAtlasSprite> textureGetter,
+            @Nullable Vector3f light
+    ) {
         this.nexo = nexo;
         this.textureGetter = textureGetter;
         if (light == null) {
@@ -108,8 +112,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
     }
 
     @Override
-    @SuppressWarnings("checkstyle:NoFullyQualifiedClassName")
-    public void bindMaterial(@NotNull dev.lucaargolo.nexo.api.render.Material<?> material) {
+    public void bindMaterial(@NotNull Material<?> material) {
         if (material.shader() != null) {
             throw unsupported("shaders while baking a model");
         }
@@ -398,7 +401,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
     private @NotNull TextureAtlasSprite sprite(@Nullable Location texture) {
         Location actual = texture != null ? texture.withoutExtension() : WHITE_TEXTURE;
         ResourceLocation location = NexoMinecraft.rl(actual);
-        Material material = new Material(InventoryMenu.BLOCK_ATLAS, location);
+        net.minecraft.client.resources.model.Material material = new net.minecraft.client.resources.model.Material(InventoryMenu.BLOCK_ATLAS, location);
         return Objects.requireNonNull(textureGetter.apply(material), "Texture getter returned null for " + location);
     }
 
@@ -425,7 +428,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
             @NotNull NexoMinecraft nexo,
             @NotNull StaticRenderer<Graphics3D, U> renderer,
             @NotNull U unit,
-            @NotNull Function<Material, TextureAtlasSprite> textureGetter,
+            @NotNull Function<net.minecraft.client.resources.model.Material, TextureAtlasSprite> textureGetter,
             @NotNull Matrix4f modelTransform
     ) {
         return bake(nexo, renderer, unit, textureGetter, modelTransform, null);
@@ -435,7 +438,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
             @NotNull NexoMinecraft nexo,
             @NotNull StaticRenderer<Graphics3D, U> renderer,
             @NotNull U unit,
-            @NotNull Function<Material, TextureAtlasSprite> textureGetter,
+            @NotNull Function<net.minecraft.client.resources.model.Material, TextureAtlasSprite> textureGetter,
             @NotNull Matrix4f modelTransform,
             @Nullable Vector3f light
     ) {

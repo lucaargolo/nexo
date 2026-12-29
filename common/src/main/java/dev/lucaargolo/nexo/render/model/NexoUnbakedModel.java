@@ -5,6 +5,7 @@ import dev.lucaargolo.nexo.api.util.SideExclusive;
 import com.mojang.math.Transformation;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.render.Graphics3D;
+import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Renderer;
 import dev.lucaargolo.nexo.api.render.StaticRenderer;
 import dev.lucaargolo.nexo.api.render.Transform;
@@ -62,7 +63,11 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
     public void resolveParents(@NotNull Function<ResourceLocation, UnbakedModel> resolver) {}
 
     @Override
-    public @NotNull BakedModel bake(@NotNull ModelBaker baker, @NotNull Function<Material, TextureAtlasSprite> textureGetter, @NotNull ModelState modelState) {
+    public @NotNull BakedModel bake(
+            @NotNull ModelBaker baker,
+            @NotNull Function<net.minecraft.client.resources.model.Material, TextureAtlasSprite> textureGetter,
+            @NotNull ModelState modelState
+    ) {
         Transformation transformation = modelState.getRotation();
         Matrix4f matrix = transformation.getMatrix();
         return Utils.loadPlatformClass(this.nexo, NexoBakedModel.class,
@@ -88,7 +93,11 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
             public void resolveParents(@NotNull Function<ResourceLocation, UnbakedModel> pResolver) {}
 
             @Override
-            public BakedModel bake(@NotNull ModelBaker pBaker, @NotNull Function<Material, TextureAtlasSprite> pSpriteGetter, @NotNull ModelState pState) {
+            public BakedModel bake(
+                    @NotNull ModelBaker pBaker,
+                    @NotNull Function<net.minecraft.client.resources.model.Material, TextureAtlasSprite> pSpriteGetter,
+                    @NotNull ModelState pState
+            ) {
                 return new NexoBuiltInModel(nexo, getItemTransforms(nexo, renderer::transform), ItemOverrides.EMPTY, getParticleSprite(renderer, pSpriteGetter), renderer::light);
             }
         };
@@ -114,11 +123,18 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
         return new ItemTransforms(thirdPersonLeft, thirdPersonRight, firstPersonLeft, firstPersonRight, head, gui, ground, fixed);
     }
 
-    private static @NotNull TextureAtlasSprite getParticleSprite(@NotNull Renderer<?, ?> renderer, @NotNull Function<Material, TextureAtlasSprite> textureGetter) {
-        @SuppressWarnings("checkstyle:NoFullyQualifiedClassName")
-        dev.lucaargolo.nexo.api.render.Material<?> particle = renderer.material("particle");
+    private static @NotNull TextureAtlasSprite getParticleSprite(
+            @NotNull Renderer<?, ?> renderer,
+            @NotNull Function<net.minecraft.client.resources.model.Material, TextureAtlasSprite> textureGetter
+    ) {
+        Material<?> particle = renderer.material("particle");
         Location location = particle == null ? null : particle.location();
-        return textureGetter.apply(new Material(InventoryMenu.BLOCK_ATLAS, location == null ? MissingTextureAtlasSprite.getLocation() : NexoMinecraft.rl(location)));
+        return textureGetter.apply(
+                new net.minecraft.client.resources.model.Material(
+                        InventoryMenu.BLOCK_ATLAS,
+                        location == null ? MissingTextureAtlasSprite.getLocation() : NexoMinecraft.rl(location)
+                )
+        );
     }
 
     private static @NotNull ItemTransform transform(

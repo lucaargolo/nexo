@@ -88,8 +88,7 @@ public final class MinecraftLanguageHandler implements Language {
         boolean previous = MINECRAFT_LOOKUP.get();
         MINECRAFT_LOOKUP.set(true);
         try {
-            @SuppressWarnings("checkstyle:NoFullyQualifiedClassName")
-        net.minecraft.locale.Language language = net.minecraft.locale.Language.getInstance();
+            net.minecraft.locale.Language language = net.minecraft.locale.Language.getInstance();
             return language.has(key) ? language.getOrDefault(key) : null;
         } finally {
             MINECRAFT_LOOKUP.set(previous);
