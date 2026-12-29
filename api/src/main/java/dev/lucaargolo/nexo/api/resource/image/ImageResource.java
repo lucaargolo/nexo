@@ -14,15 +14,15 @@ public abstract class ImageResource extends Resource<ImageResource> {
 
     protected @Nullable Image image;
 
-    private final @NotNull Supplier<Image> supplier;
+    private final @NotNull Supplier<@Nullable Image> supplier;
 
     @ApiStatus.Internal
-    public ImageResource(@NotNull Location location, @NotNull Supplier<Image> supplier) {
+    public ImageResource(@NotNull Location location, @NotNull Supplier<@Nullable Image> supplier) {
         super(location);
         this.supplier = Objects.requireNonNull(supplier, "supplier");
     }
 
-    public @NotNull Image image() {
+    public final @NotNull Image image() {
         if (image == null) {
             image = Objects.requireNonNull(supplier.get());
         }
@@ -35,7 +35,10 @@ public abstract class ImageResource extends Resource<ImageResource> {
     }
 
     @Override
-    public byte @NotNull [] data() {
+    public byte @Nullable [] data() {
+        if (!resolved()) {
+            return null;
+        }
         return image().data();
     }
 

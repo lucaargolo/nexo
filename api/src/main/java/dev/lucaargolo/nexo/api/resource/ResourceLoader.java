@@ -1,0 +1,124 @@
+package dev.lucaargolo.nexo.api.resource;
+
+import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.util.Location;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
+
+public interface ResourceLoader<T> {
+
+    boolean supports(@NotNull Location path);
+
+    default @NotNull List<@NotNull String> extensions() {
+        return List.of();
+    }
+
+    default @NotNull List<@NotNull Location> resolve(@NotNull Location path) {
+        if (supports(path)) {
+            return List.of(path);
+        }
+
+        int slash = path.path().lastIndexOf('/');
+        if (path.path().indexOf('.', slash + 1) >= 0) {
+            return List.of();
+        }
+        return extensions().stream().map(path::withPathSuffix).toList();
+    }
+
+    @Nullable T load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) throws Exception;
+
+    static <T> @Nullable T load(
+            @NotNull Nexo nexo,
+            @NotNull Location path,
+            @NotNull String prefix,
+            @NotNull String kind,
+            @NotNull List<? extends ResourceLoader<T>> loaders
+    ) {
+        T resource = loadResource(nexo, path, kind, loaders);
+        if (resource != null) {
+            return resource;
+        }
+
+        if (!path.path().startsWith(prefix)) {
+            resource = loadResource(nexo, path.withPathPrefix(prefix), kind, loaders);
+            if (resource != null) {
+                return resource;
+            }
+        }
+
+        nexo.getLogger().debug("Could not find {} for location {}", kind, path);
+        return null;
+    }
+
+    static <T> @Nullable T load(
+            @NotNull Nexo nexo,
+            @NotNull Location path,
+            byte @NotNull [] data,
+            @NotNull String kind,
+            @NotNull List<? extends ResourceLoader<T>> loaders,
+            boolean fallbackAll
+    ) {
+        for (ResourceLoader<T> loader : loaders) {
+            if (!loader.supports(path)) {
+                continue;
+            }
+            T resource = tryLoad(loader, nexo, path, data, kind, fallbackAll);
+            if (resource != null) {
+                return resource;
+            }
+        }
+        if (fallbackAll) {
+            for (ResourceLoader<T> loader : loaders) {
+                T resource = tryLoad(loader, nexo, path, data, kind, true);
+                if (resource != null) {
+                    return resource;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static <T> @Nullable T loadResource(
+            @NotNull Nexo nexo,
+            @NotNull Location path,
+            @NotNull String kind,
+            @NotNull List<? extends ResourceLoader<T>> loaders
+    ) {
+        for (ResourceLoader<T> loader : loaders) {
+            for (Location resolvedPath : loader.resolve(path)) {
+                byte[] data = nexo.loadResource(resolvedPath);
+                if (data == null) {
+                    continue;
+                }
+                T resource = tryLoad(loader, nexo, resolvedPath, data, kind, false);
+                if (resource != null) {
+                    return resource;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static <T> @Nullable T tryLoad(
+            @NotNull ResourceLoader<T> loader,
+            @NotNull Nexo nexo,
+            @NotNull Location path,
+            byte @NotNull [] data,
+            @NotNull String kind,
+            boolean debugOnly
+    ) {
+        try {
+            return loader.load(nexo, path, data);
+        } catch (Exception e) {
+            if (debugOnly) {
+                nexo.getLogger().debug("Failed to parse {} {} with {}: {}", kind, path, loader.getClass().getSimpleName(), e.getMessage());
+            } else {
+                nexo.getLogger().error("Failed to parse {} {} with {}", kind, path, loader.getClass().getSimpleName(), e);
+            }
+            return null;
+        }
+    }
+
+}

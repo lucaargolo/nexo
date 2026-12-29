@@ -96,7 +96,7 @@ public final class Material<T> {
         return layer;
     }
 
-    public @Nullable Program shader() {
+    public @Nullable Program program() {
         return program;
     }
 
@@ -150,7 +150,7 @@ public final class Material<T> {
                 "cullMode=" + cullMode + ", " +
                 "blendMode=" + blendMode +
                 ", layer=" + layer +
-                ", shader=" + program +
+                ", program=" + program +
                 ", minFilter=" + minFilter +
                 ", magFilter=" + magFilter +
                 ", wrapS=" + wrapS +
@@ -172,7 +172,7 @@ public final class Material<T> {
         return this;
     }
 
-    public @NotNull Material<T> withShader(@Nullable Program program) {
+    public @NotNull Material<T> withProgram(@Nullable Program program) {
         this.program = program;
         return this;
     }

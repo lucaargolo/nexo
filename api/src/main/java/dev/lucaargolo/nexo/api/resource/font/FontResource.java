@@ -14,15 +14,15 @@ public abstract class FontResource extends Resource<FontResource> {
 
     protected @Nullable Font font;
 
-    private final @NotNull Supplier<Font> supplier;
+    private final @NotNull Supplier<@Nullable Font> supplier;
 
     @ApiStatus.Internal
-    public FontResource(@NotNull Location location, @NotNull Supplier<Font> supplier) {
+    public FontResource(@NotNull Location location, @NotNull Supplier<@Nullable Font> supplier) {
         super(location);
         this.supplier = Objects.requireNonNull(supplier, "supplier");
     }
 
-    public @NotNull Font font() {
+    public final @NotNull Font font() {
         if (font == null) {
             font = Objects.requireNonNull(supplier.get());
         }
@@ -39,12 +39,7 @@ public abstract class FontResource extends Resource<FontResource> {
         if (!resolved()) {
             return null;
         }
-        return font().vectorData();
-    }
-
-    @Override
-    public boolean resolved() {
-        return font != null;
+        return font().data();
     }
 
 }

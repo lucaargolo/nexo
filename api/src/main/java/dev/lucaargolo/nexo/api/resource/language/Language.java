@@ -2,6 +2,7 @@ package dev.lucaargolo.nexo.api.resource.language;
 
 import com.google.gson.Gson;
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.resource.language.loader.JsonLanguageLoader;
 import dev.lucaargolo.nexo.api.resource.language.loader.LanguageLoader;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -25,15 +26,15 @@ public final class Language {
 
     private final @NotNull String locale;
     private final @NotNull Map<@NotNull String, @NotNull String> entries;
-    private final byte @NotNull [] sourceData;
+    private final byte @NotNull [] data;
     private final @Nullable Function<@NotNull String, @Nullable String> fallback;
 
     public Language(@NotNull String locale, @NotNull Map<@NotNull String, @NotNull String> entries) {
         this(locale, entries, new Gson().toJson(entries).getBytes(StandardCharsets.UTF_8), null);
     }
 
-    public Language(@NotNull String locale, @NotNull Map<@NotNull String, @NotNull String> entries, byte @NotNull [] sourceData) {
-        this(locale, entries, sourceData, null);
+    public Language(@NotNull String locale, @NotNull Map<@NotNull String, @NotNull String> entries, byte @NotNull [] data) {
+        this(locale, entries, data, null);
     }
 
     public Language(@NotNull String locale, @NotNull Map<@NotNull String, @NotNull String> entries, @Nullable Function<@NotNull String, @Nullable String> fallback) {
@@ -43,12 +44,12 @@ public final class Language {
     public Language(
             @NotNull String locale,
             @NotNull Map<@NotNull String, @NotNull String> entries,
-            byte @NotNull [] sourceData,
+            byte @NotNull [] data,
             @Nullable Function<@NotNull String, @Nullable String> fallback
     ) {
         this.locale = Objects.requireNonNull(locale, "locale");
         this.entries = Map.copyOf(Objects.requireNonNull(entries, "entries"));
-        this.sourceData = Objects.requireNonNull(sourceData, "sourceData").clone();
+        this.data = Objects.requireNonNull(data, "data").clone();
         this.fallback = fallback;
     }
 
@@ -60,8 +61,8 @@ public final class Language {
         return this.entries;
     }
 
-    public byte @NotNull [] sourceData() {
-        return this.sourceData.clone();
+    public byte @NotNull [] data() {
+        return this.data.clone();
     }
 
     public @Nullable String translate(@NotNull String key) {
@@ -76,61 +77,16 @@ public final class Language {
         return this.translate(key) != null;
     }
 
-    public static @Nullable Language load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
-        for (LanguageLoader loader : LOADERS) {
-            if (!loader.supports(path)) {
-                continue;
-            }
-            Language language = load(loader, nexo, path, data);
-            if (language != null) {
-                return language;
-            }
-        }
-        return null;
+    public static @Nullable Language load(@NotNull Nexo nexo, @NotNull Location path) {
+        return ResourceLoader.load(nexo, path, "lang/", "language", LOADERS);
     }
 
-    public static @Nullable Language load(@NotNull Nexo nexo, @NotNull Location path) {
-        Language language = loadResource(nexo, path);
-        if (language != null) {
-            return language;
-        }
-        if (!path.path().contains("lang/")) {
-            language = loadResource(nexo, path.withPathPrefix("lang/"));
-            if (language != null) {
-                return language;
-            }
-        }
-        nexo.getLogger().debug("Could not find language for location {}", path);
-        return null;
+    public static @Nullable Language load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
+        return ResourceLoader.load(nexo, path, data, "language", LOADERS, false);
     }
 
     public static void registerLoader(@NotNull LanguageLoader loader) {
         LOADERS.add(Objects.requireNonNull(loader, "loader"));
-    }
-
-    private static @Nullable Language loadResource(@NotNull Nexo nexo, @NotNull Location path) {
-        for (LanguageLoader loader : LOADERS) {
-            for (Location resolvedPath : loader.resolve(path)) {
-                byte[] data = nexo.loadResource(resolvedPath);
-                if (data == null) {
-                    continue;
-                }
-                Language language = load(loader, nexo, resolvedPath, data);
-                if (language != null) {
-                    return language;
-                }
-            }
-        }
-        return null;
-    }
-
-    private static @Nullable Language load(@NotNull LanguageLoader loader, @NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
-        try {
-            return loader.load(nexo, path, data);
-        } catch (Exception e) {
-            nexo.getLogger().error("Failed to parse language {} with {}", path, loader.getClass().getSimpleName(), e);
-            return null;
-        }
     }
 
 }

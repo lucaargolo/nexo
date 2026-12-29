@@ -118,9 +118,9 @@ public interface MinecraftGraphics2D extends Graphics2D {
         return material != null ? material.location() : null;
     }
 
-    default @Nullable Program shader() {
+    default @Nullable Program program() {
         Material<?> material = state().material;
-        return material != null ? material.shader() : null;
+        return material != null ? material.program() : null;
     }
 
     default @NotNull BlendMode blendMode() {

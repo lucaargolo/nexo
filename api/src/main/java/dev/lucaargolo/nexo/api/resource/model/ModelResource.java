@@ -3,11 +3,11 @@ package dev.lucaargolo.nexo.api.resource.model;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.platform.minecraft.key.render.MinecraftModelTransforms;
 import dev.lucaargolo.nexo.api.render.Material;
-import dev.lucaargolo.nexo.api.render.Transform;
 import dev.lucaargolo.nexo.api.render.Mesh;
-import dev.lucaargolo.nexo.api.resource.model.loader.MinecraftModelLoader;
+import dev.lucaargolo.nexo.api.render.Transform;
 import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
 import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.model.loader.MinecraftModelLoader;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.ApiStatus;
@@ -26,15 +26,15 @@ public abstract class ModelResource extends Resource<ModelResource> {
 
     protected @Nullable Model model;
 
-    private final @NotNull Supplier<Model> supplier;
+    private final @NotNull Supplier<@Nullable Model> supplier;
 
     @ApiStatus.Internal
-    public ModelResource(@NotNull Location location, @NotNull Supplier<Model> supplier) {
+    public ModelResource(@NotNull Location location, @NotNull Supplier<@Nullable Model> supplier) {
         super(location);
         this.supplier = Objects.requireNonNull(supplier, "supplier");
     }
 
-    public @NotNull Model model() {
+    public final @NotNull Model model() {
         if (model == null) {
             model = Objects.requireNonNull(supplier.get());
         }
@@ -48,7 +48,10 @@ public abstract class ModelResource extends Resource<ModelResource> {
 
     @Override
     public byte @Nullable [] data() {
-        return this.model().data();
+        if (!resolved()) {
+            return null;
+        }
+        return model().data();
     }
 
     public static @NotNull ModelResource full(@NotNull Nexo nexo, @NotNull Location location) {

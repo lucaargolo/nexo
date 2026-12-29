@@ -1,6 +1,7 @@
-package dev.lucaargolo.nexo.api.resource.model;
+package dev.lucaargolo.nexo.api.render;
 
-import dev.lucaargolo.nexo.api.render.*;
+import dev.lucaargolo.nexo.api.resource.model.Model;
+import dev.lucaargolo.nexo.api.resource.model.ModelResource;
 import dev.lucaargolo.nexo.api.util.Key;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;

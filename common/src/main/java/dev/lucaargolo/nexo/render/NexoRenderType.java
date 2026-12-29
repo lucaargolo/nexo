@@ -66,7 +66,7 @@ final class NexoRenderType extends RenderType {
         BlendMode blendMode = material == null ? BlendMode.DISABLED : material.blendMode();
         TextureFilter minFilter = material == null ? TextureFilter.NEAREST : material.minFilter();
         TextureFilter magFilter = material == null ? TextureFilter.NEAREST : material.magFilter();
-        MinecraftShaderProgram shader = material == null ? null : (MinecraftShaderProgram) material.shader();
+        MinecraftShaderProgram shader = material == null ? null : (MinecraftShaderProgram) material.program();
         Map<String, MinecraftShaderProgram.UniformValue> uniforms = shader == null ? Map.of() : shader.uniforms();
 
         boolean lit = shader == null && textured && hasNormals(layout);

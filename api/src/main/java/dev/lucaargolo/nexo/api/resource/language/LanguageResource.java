@@ -14,19 +14,19 @@ public abstract class LanguageResource extends Resource<LanguageResource> {
 
     protected @Nullable Language language;
 
-    private final @NotNull Supplier<Language> supplier;
+    private final @NotNull Supplier<@Nullable Language> supplier;
 
     @ApiStatus.Internal
-    public LanguageResource(@NotNull Location location, @NotNull Supplier<Language> supplier) {
+    public LanguageResource(@NotNull Location location, @NotNull Supplier<@Nullable Language> supplier) {
         super(location);
         this.supplier = Objects.requireNonNull(supplier, "supplier");
     }
 
-    public @NotNull Language language() {
-        if (this.language == null) {
-            this.language = Objects.requireNonNull(this.supplier.get());
+    public final @NotNull Language language() {
+        if (language == null) {
+            language = Objects.requireNonNull(supplier.get());
         }
-        return this.language;
+        return language;
     }
 
     @Override
@@ -36,15 +36,10 @@ public abstract class LanguageResource extends Resource<LanguageResource> {
 
     @Override
     public byte @Nullable [] data() {
-        if (!this.resolved()) {
+        if (!resolved()) {
             return null;
         }
-        return this.language().sourceData();
-    }
-
-    @Override
-    public boolean resolved() {
-        return this.language != null;
+        return language().data();
     }
 
 }

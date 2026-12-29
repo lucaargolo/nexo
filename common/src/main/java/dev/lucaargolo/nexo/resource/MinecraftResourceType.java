@@ -77,27 +77,6 @@ public class MinecraftResourceType<T extends Resource<T>> {
     private MinecraftResourceType(
             @NotNull Resource.Type<T> type,
             @NotNull BiFunction<@NotNull NexoMinecraft, @NotNull Location, @Nullable T> lookup,
-            @NotNull TriFunction<@NotNull NexoMinecraft, @NotNull Location, byte @NotNull [], @NotNull T> registrar
-    ) {
-        this.lookup = lookup;
-        this.registrar = (nexo, location) -> {
-            T resource = lookup.apply(nexo, location);
-            if (resource == null) {
-                throw new IllegalStateException("Could not register resource " + location);
-            }
-            byte[] data = resource.data();
-            if (data == null) {
-                throw new IllegalStateException("Could not register unresolved resource " + location);
-            }
-            return registrar.apply(nexo, location, data);
-        };
-        this.dataRegistrar = registrar;
-        TYPES.put(type, this);
-    }
-
-    private MinecraftResourceType(
-            @NotNull Resource.Type<T> type,
-            @NotNull BiFunction<@NotNull NexoMinecraft, @NotNull Location, @Nullable T> lookup,
             @NotNull BiFunction<@NotNull NexoMinecraft, @NotNull Location, @NotNull T> registrar,
             @NotNull TriFunction<@NotNull NexoMinecraft, @NotNull Location, byte @NotNull [], @NotNull T> dataRegistrar
     ) {

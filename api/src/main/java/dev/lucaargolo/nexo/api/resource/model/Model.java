@@ -4,6 +4,7 @@ import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Mesh;
 import dev.lucaargolo.nexo.api.render.Transform;
+import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.resource.model.loader.GltfModelLoader;
 import dev.lucaargolo.nexo.api.resource.model.loader.MinecraftModelLoader;
 import dev.lucaargolo.nexo.api.resource.model.loader.ModelLoader;
@@ -14,6 +15,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -21,22 +23,22 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-public record Model(
-        byte @NotNull [] data,
-        @NotNull List<@NotNull Mesh> meshes,
-        @NotNull Map<@NotNull String, @NotNull Material<?>> materials,
-        @NotNull Map<@NotNull Key<Key.ModelTransform>, @NotNull Transform> transforms,
-        boolean shade,
-        @NotNull Map<@NotNull Key<Key.ModelLight>, @NotNull Vector3f> lights
-) {
+public final class Model {
 
-    private static final @NotNull List<ModelLoader> LOADERS = new CopyOnWriteArrayList<>();
+    private static final @NotNull List<@NotNull ModelLoader> LOADERS = new CopyOnWriteArrayList<>();
 
     static {
         registerLoader(new MinecraftModelLoader());
         registerLoader(new ObjModelLoader());
         registerLoader(new GltfModelLoader());
     }
+
+    private final byte @NotNull [] data;
+    private final @NotNull List<@NotNull Mesh> meshes;
+    private final @NotNull Map<@NotNull String, @NotNull Material<?>> materials;
+    private final @NotNull Map<@NotNull Key<Key.ModelTransform>, @NotNull Transform> transforms;
+    private final boolean shade;
+    private final @NotNull Map<@NotNull Key<Key.ModelLight>, @NotNull Vector3f> lights;
 
     public Model(
             byte @NotNull [] data,
@@ -81,18 +83,59 @@ public record Model(
         this.lights = Collections.unmodifiableMap(lightCopy);
     }
 
-    @Override
     public byte @NotNull [] data() {
         return data.clone();
     }
 
-    @Override
+    public @NotNull List<@NotNull Mesh> meshes() {
+        return meshes;
+    }
+
+    public @NotNull Map<@NotNull String, @NotNull Material<?>> materials() {
+        return materials;
+    }
+
+    public @NotNull Map<@NotNull Key<Key.ModelTransform>, @NotNull Transform> transforms() {
+        return transforms;
+    }
+
+    public boolean shade() {
+        return shade;
+    }
+
     public @NotNull Map<@NotNull Key<Key.ModelLight>, @NotNull Vector3f> lights() {
         Map<Key<Key.ModelLight>, Vector3f> copy = new LinkedHashMap<>();
         for (Map.Entry<Key<Key.ModelLight>, Vector3f> entry : lights.entrySet()) {
             copy.put(entry.getKey(), new Vector3f(entry.getValue()));
         }
         return Collections.unmodifiableMap(copy);
+    }
+
+    @Override
+    public boolean equals(@Nullable Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Model other)) {
+            return false;
+        }
+        return shade == other.shade
+                && Arrays.equals(data, other.data)
+                && meshes.equals(other.meshes)
+                && materials.equals(other.materials)
+                && transforms.equals(other.transforms)
+                && lights.equals(other.lights);
+    }
+
+    @Override
+    public int hashCode() {
+        int result = Objects.hash(meshes, materials, transforms, shade, lights);
+        return 31 * result + Arrays.hashCode(data);
+    }
+
+    @Override
+    public @NotNull String toString() {
+        return "Model[meshes=" + meshes.size() + ", materials=" + materials.size() + ", shade=" + shade + "]";
     }
 
     public @Nullable Transform transform(@NotNull Key<Key.ModelTransform> key) {
@@ -105,61 +148,15 @@ public record Model(
     }
 
     public static @Nullable Model load(@NotNull Nexo nexo, @NotNull Location path) {
-        Model model = loadResource(nexo, path);
-        if (model != null) {
-            return model;
-        }
-
-        if (!path.path().contains("models/")) {
-            model = loadResource(nexo, path.withPathPrefix("models/"));
-            if (model != null) {
-                return model;
-            }
-        }
-
-        nexo.getLogger().debug("Could not find model for location {}", path);
-        return null;
+        return ResourceLoader.load(nexo, path, "models/", "model", LOADERS);
     }
 
     public static @Nullable Model load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
-        for (ModelLoader loader : LOADERS) {
-            if (!loader.supports(path)) {
-                continue;
-            }
-            Model model = load(loader, nexo, path, data);
-            if (model != null) {
-                return model;
-            }
-        }
-        return null;
+        return ResourceLoader.load(nexo, path, data, "model", LOADERS, false);
     }
 
     public static void registerLoader(@NotNull ModelLoader loader) {
-        LOADERS.add(loader);
+        LOADERS.add(Objects.requireNonNull(loader, "loader"));
     }
 
-    private static @Nullable Model loadResource(@NotNull Nexo nexo, @NotNull Location path) {
-        for (ModelLoader loader : LOADERS) {
-            for (Location resolvedPath : loader.resolve(path)) {
-                byte[] data = nexo.loadResource(resolvedPath);
-                if (data == null) {
-                    continue;
-                }
-                Model model = load(loader, nexo, resolvedPath, data);
-                if (model != null) {
-                    return model;
-                }
-            }
-        }
-        return null;
-    }
-
-    private static @Nullable Model load(@NotNull ModelLoader loader, @NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
-        try {
-            return loader.load(nexo, path, data);
-        } catch (Exception e) {
-            nexo.getLogger().error("Failed to parse model {} with {}", path, loader.getClass().getSimpleName(), e);
-            return null;
-        }
-    }
 }

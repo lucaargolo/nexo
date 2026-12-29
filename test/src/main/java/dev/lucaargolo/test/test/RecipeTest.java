@@ -31,7 +31,7 @@ import dev.lucaargolo.nexo.api.render.StaticRenderer;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.render.Transform;
 import dev.lucaargolo.nexo.api.resource.image.Image;
-import dev.lucaargolo.nexo.api.resource.model.ModelRenderer;
+import dev.lucaargolo.nexo.api.render.ModelRenderer;
 import dev.lucaargolo.nexo.api.render.util.BlendMode;
 import dev.lucaargolo.nexo.api.render.util.CullMode;
 import dev.lucaargolo.nexo.api.render.util.PrimitiveType;

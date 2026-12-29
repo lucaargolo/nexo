@@ -139,17 +139,17 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
 
     @Override
     public @NotNull Program createProgram(@NotNull ShaderResource resource) {
-        return nexo.getRenderingHandler().shaderHandler().createShader(resource);
+        return nexo.getRenderingHandler().shaderHandler().createProgram(resource);
     }
 
     @Override
     public void bindMaterial(@NotNull Material<?> material) {
-        var shader = material.shader();
-        if (shader != null && !(shader instanceof MinecraftShaderProgram)) {
-            throw new IllegalArgumentException("Shader was created by another rendering backend");
+        var program = material.program();
+        if (program != null && !(program instanceof MinecraftShaderProgram)) {
+            throw new IllegalArgumentException("Program was created by another rendering backend");
         }
-        if (shader instanceof MinecraftShaderProgram minecraftShader && minecraftShader.closed()) {
-            throw new IllegalStateException("Cannot bind a material with a closed shader");
+        if (program instanceof MinecraftShaderProgram minecraftProgram && minecraftProgram.closed()) {
+            throw new IllegalStateException("Cannot bind a material with a closed program");
         }
         requireOutsidePrimitive("bind a material");
         if (material.wrapS() != TextureWrap.CLAMP || material.wrapT() != TextureWrap.CLAMP) {
@@ -171,7 +171,7 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         this.format = format;
         this.drawn = true;
         activeRenderType = renderType(type);
-        if (hasShader() && nexo.getRenderingHandler().shaderHandler().deferred()) {
+        if (hasProgram() && nexo.getRenderingHandler().shaderHandler().deferred()) {
             deferredAllocation = new ByteBufferBuilder(262144);
             deferredBuilder = new BufferBuilder(deferredAllocation, mode(type), activeRenderType.format());
             consumer = deferredBuilder;
@@ -399,7 +399,7 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         Location texture = texture();
         TextureAtlasSprite sprite = texture == null ? null : sprite(texture);
         boolean textured = texture != null;
-        boolean hasShader = hasShader();
+        boolean hasShader = hasProgram();
         if (hasShader && activeRenderType != null) {
             VertexFormat vertexFormat = activeRenderType.format();
             actualConsumer.addVertex(poses.last(), data[0], data[1], data[2]);
@@ -451,8 +451,8 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         }
     }
 
-    private boolean hasShader() {
-        return state.material != null && state.material.shader() != null;
+    private boolean hasProgram() {
+        return state.material != null && state.material.program() != null;
     }
 
     private @NotNull RenderType renderType(@NotNull PrimitiveType type) {
@@ -464,7 +464,7 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         Mode mcMode = mode(type);
         CullMode cull = cullMode();
         float width = lineWidth();
-        if (hasShader()) {
+        if (hasProgram()) {
             return NexoRenderType.create(mcMode, textured, textureLocation, state.material, state.depth, cull, layout, width);
         }
         BlendMode blend = state.material == null ? BlendMode.DISABLED : state.material.blendMode();

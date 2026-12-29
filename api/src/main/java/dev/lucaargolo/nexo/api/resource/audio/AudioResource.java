@@ -14,15 +14,15 @@ public abstract class AudioResource extends Resource<AudioResource> {
 
     protected @Nullable Audio audio;
 
-    private final @NotNull Supplier<Audio> supplier;
+    private final @NotNull Supplier<@Nullable Audio> supplier;
 
     @ApiStatus.Internal
-    public AudioResource(@NotNull Location location, @NotNull Supplier<Audio> supplier) {
+    public AudioResource(@NotNull Location location, @NotNull Supplier<@Nullable Audio> supplier) {
         super(location);
         this.supplier = Objects.requireNonNull(supplier, "supplier");
     }
 
-    public @NotNull Audio audio() {
+    public final @NotNull Audio audio() {
         if (audio == null) {
             audio = Objects.requireNonNull(supplier.get());
         }
@@ -35,8 +35,11 @@ public abstract class AudioResource extends Resource<AudioResource> {
     }
 
     @Override
-    public byte @NotNull [] data() {
-        return audio().sourceData();
+    public byte @Nullable [] data() {
+        if (!resolved()) {
+            return null;
+        }
+        return audio().data();
     }
 
 }

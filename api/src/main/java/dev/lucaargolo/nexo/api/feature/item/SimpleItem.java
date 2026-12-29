@@ -3,7 +3,7 @@ package dev.lucaargolo.nexo.api.feature.item;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.render.Graphics3D;
 import dev.lucaargolo.nexo.api.render.Renderer;
-import dev.lucaargolo.nexo.api.resource.model.ModelRenderer;
+import dev.lucaargolo.nexo.api.render.ModelRenderer;
 import dev.lucaargolo.nexo.api.resource.model.ModelResource;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import org.jetbrains.annotations.NotNull;

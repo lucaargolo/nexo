@@ -134,7 +134,7 @@ public final class MinecraftShaderHandler {
         }
     }
 
-    public @NotNull Program createShader(@NotNull ShaderResource resource) {
+    public @NotNull Program createProgram(@NotNull ShaderResource resource) {
         Objects.requireNonNull(resource, "resource");
         if (resource instanceof MinecraftShaderResource mcResource && mcResource.builtinVanilla()) {
             Supplier<@Nullable ShaderInstance> builtin = builtinSupplier(coreShaderName(resource.location().path()));
@@ -142,7 +142,7 @@ public final class MinecraftShaderHandler {
                 return new MinecraftBuiltinProgram(builtin, this);
             }
         }
-        return new MinecraftProgram(resource.source(), this);
+        return new MinecraftProgram(resource.shader(), this);
     }
 
     private @NotNull TextureTarget prepareSceneTexture(@NotNull RenderTarget main) {

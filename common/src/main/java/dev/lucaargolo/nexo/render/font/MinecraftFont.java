@@ -188,7 +188,7 @@ public final class MinecraftFont {
             }
         }
 
-        return loadFreeTypeProvider(fontId, font.vectorData());
+        return loadFreeTypeProvider(fontId, font.data());
     }
 
     private static GlyphProvider loadFreeTypeProvider(ResourceLocation fontId, byte @NotNull [] data) {
@@ -349,7 +349,7 @@ public final class MinecraftFont {
         private @Nullable STBTTFontinfo fontInfo;
 
         private StbGlyphProvider(@NotNull Font font) {
-            byte[] data = font.vectorData();
+            byte[] data = font.data();
             ByteBuffer nativeData = MemoryUtil.memAlloc(data.length);
             STBTTFontinfo info = null;
             try {

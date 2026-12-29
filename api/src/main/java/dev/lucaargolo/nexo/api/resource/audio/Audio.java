@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.api.resource.audio;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.resource.audio.loader.AudioLoader;
 import dev.lucaargolo.nexo.api.resource.audio.loader.Mp3AudioLoader;
 import dev.lucaargolo.nexo.api.resource.audio.loader.OggAudioLoader;
@@ -18,7 +19,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
  */
 public final class Audio {
 
-    private static final @NotNull List<AudioLoader> LOADERS = new CopyOnWriteArrayList<>();
+    private static final @NotNull List<@NotNull AudioLoader> LOADERS = new CopyOnWriteArrayList<>();
 
     static {
         registerLoader(new OggAudioLoader());
@@ -28,12 +29,12 @@ public final class Audio {
 
     private final @NotNull Format format;
     private final byte @NotNull [] pcm;
-    private final byte @NotNull [] sourceData;
+    private final byte @NotNull [] data;
 
-    public Audio(@NotNull Format format, byte @NotNull [] pcm, byte @NotNull [] sourceData) {
+    public Audio(@NotNull Format format, byte @NotNull [] pcm, byte @NotNull [] data) {
         this.format = Objects.requireNonNull(format, "format");
         this.pcm = Objects.requireNonNull(pcm, "pcm").clone();
-        this.sourceData = Objects.requireNonNull(sourceData, "sourceData").clone();
+        this.data = Objects.requireNonNull(data, "data").clone();
     }
 
     public Audio(@NotNull Format format, byte @NotNull [] pcm) {
@@ -48,8 +49,8 @@ public final class Audio {
         return pcm.clone();
     }
 
-    public byte @NotNull [] sourceData() {
-        return sourceData.clone();
+    public byte @NotNull [] data() {
+        return data.clone();
     }
 
     public int pcmLength() {
@@ -65,69 +66,16 @@ public final class Audio {
         return AudioStream.fromPcm(format, pcm);
     }
 
-    public static @Nullable Audio load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
-        for (AudioLoader loader : LOADERS) {
-            if (!loader.supports(path)) {
-                continue;
-            }
-            Audio audio = load(loader, nexo, path, data);
-            if (audio != null) {
-                return audio;
-            }
-        }
-        for (AudioLoader loader : LOADERS) {
-            Audio audio = load(loader, nexo, path, data);
-            if (audio != null) {
-                return audio;
-            }
-        }
-        return null;
+    public static @Nullable Audio load(@NotNull Nexo nexo, @NotNull Location path) {
+        return ResourceLoader.load(nexo, path, "sounds/", "audio", LOADERS);
     }
 
-    public static @Nullable Audio load(@NotNull Nexo nexo, @NotNull Location path) {
-        Audio audio = loadResource(nexo, path);
-        if (audio != null) {
-            return audio;
-        }
-
-        if (!path.path().contains("sounds/")) {
-            audio = loadResource(nexo, path.withPathPrefix("sounds/"));
-            if (audio != null) {
-                return audio;
-            }
-        }
-
-        nexo.getLogger().debug("Could not find audio for location {}", path);
-        return null;
+    public static @Nullable Audio load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
+        return ResourceLoader.load(nexo, path, data, "audio", LOADERS, true);
     }
 
     public static void registerLoader(@NotNull AudioLoader loader) {
         LOADERS.add(Objects.requireNonNull(loader, "loader"));
-    }
-
-    private static @Nullable Audio loadResource(@NotNull Nexo nexo, @NotNull Location path) {
-        for (AudioLoader loader : LOADERS) {
-            for (Location resolvedPath : loader.resolve(path)) {
-                byte[] data = nexo.loadResource(resolvedPath);
-                if (data == null) {
-                    continue;
-                }
-                Audio audio = load(loader, nexo, resolvedPath, data);
-                if (audio != null) {
-                    return audio;
-                }
-            }
-        }
-        return null;
-    }
-
-    private static @Nullable Audio load(@NotNull AudioLoader loader, @NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
-        try {
-            return loader.load(nexo, path, data);
-        } catch (Exception e) {
-            nexo.getLogger().debug("Failed to parse audio {} with {}: {}", path, loader.getClass().getSimpleName(), e.getMessage());
-            return null;
-        }
     }
 
     public record Format(int sampleRate, int channels, int bitsPerSample) {

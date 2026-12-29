@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.api.resource.font;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.resource.font.loader.FontLoader;
 import dev.lucaargolo.nexo.api.resource.font.loader.OtfFontLoader;
 import dev.lucaargolo.nexo.api.resource.font.loader.TtfFontLoader;
@@ -15,44 +16,44 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 public final class Font {
 
-    private static final @NotNull List<FontLoader> LOADERS = new CopyOnWriteArrayList<>();
+    private static final @NotNull List<@NotNull FontLoader> LOADERS = new CopyOnWriteArrayList<>();
 
     static {
         registerLoader(new TtfFontLoader());
         registerLoader(new OtfFontLoader());
     }
 
-    private final byte @NotNull [] vectorData;
+    private final byte @NotNull [] data;
     private final int @NotNull [] supportedGlyphs;
     private final boolean trueTypeOutlines;
     private final boolean linearFiltering;
 
-    public Font(byte @NotNull [] vectorData, int @NotNull [] supportedGlyphs, boolean trueTypeOutlines) {
-        this(vectorData, supportedGlyphs, trueTypeOutlines, true);
+    public Font(byte @NotNull [] data, int @NotNull [] supportedGlyphs, boolean trueTypeOutlines) {
+        this(data, supportedGlyphs, trueTypeOutlines, true);
     }
 
-    public Font(byte @NotNull [] vectorData, int @NotNull [] supportedGlyphs, boolean trueTypeOutlines, boolean linearFiltering) {
-        Objects.requireNonNull(vectorData, "vectorData");
+    public Font(byte @NotNull [] data, int @NotNull [] supportedGlyphs, boolean trueTypeOutlines, boolean linearFiltering) {
+        Objects.requireNonNull(data, "data");
         Objects.requireNonNull(supportedGlyphs, "supportedGlyphs");
-        if (vectorData.length == 0) {
-            throw new IllegalArgumentException("Font vector data must not be empty");
+        if (data.length == 0) {
+            throw new IllegalArgumentException("Font data must not be empty");
         }
         this.supportedGlyphs = Arrays.stream(supportedGlyphs)
                 .filter(Character::isValidCodePoint)
                 .distinct()
                 .sorted()
                 .toArray();
-        this.vectorData = vectorData.clone();
+        this.data = data.clone();
         this.trueTypeOutlines = trueTypeOutlines;
         this.linearFiltering = linearFiltering;
     }
 
-    public Font(byte @NotNull [] vectorData, int @NotNull [] supportedGlyphs) {
-        this(vectorData, supportedGlyphs, true);
+    public Font(byte @NotNull [] data, int @NotNull [] supportedGlyphs) {
+        this(data, supportedGlyphs, true);
     }
 
-    public byte @NotNull [] vectorData() {
-        return vectorData.clone();
+    public byte @NotNull [] data() {
+        return data.clone();
     }
 
     public int @NotNull [] supportedGlyphs() {
@@ -67,63 +68,16 @@ public final class Font {
         return linearFiltering;
     }
 
-    public static @Nullable Font load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
-        for (FontLoader loader : LOADERS) {
-            if (!loader.supports(path)) {
-                continue;
-            }
-            Font font = load(loader, nexo, path, data);
-            if (font != null) {
-                return font;
-            }
-        }
-        return null;
+    public static @Nullable Font load(@NotNull Nexo nexo, @NotNull Location path) {
+        return ResourceLoader.load(nexo, path, "font/", "font", LOADERS);
     }
 
-    public static @Nullable Font load(@NotNull Nexo nexo, @NotNull Location path) {
-        Font font = loadResource(nexo, path);
-        if (font != null) {
-            return font;
-        }
-
-        if (!path.path().contains("font/")) {
-            font = loadResource(nexo, path.withPathPrefix("font/"));
-            if (font != null) {
-                return font;
-            }
-        }
-
-        nexo.getLogger().debug("Could not find font for location {}", path);
-        return null;
+    public static @Nullable Font load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
+        return ResourceLoader.load(nexo, path, data, "font", LOADERS, false);
     }
 
     public static void registerLoader(@NotNull FontLoader loader) {
-        LOADERS.add(loader);
-    }
-
-    private static @Nullable Font loadResource(@NotNull Nexo nexo, @NotNull Location path) {
-        for (FontLoader loader : LOADERS) {
-            for (Location resolvedPath : loader.resolve(path)) {
-                byte[] data = nexo.loadResource(resolvedPath);
-                if (data == null) {
-                    continue;
-                }
-                Font font = load(loader, nexo, resolvedPath, data);
-                if (font != null) {
-                    return font;
-                }
-            }
-        }
-        return null;
-    }
-
-    private static @Nullable Font load(@NotNull FontLoader loader, @NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
-        try {
-            return loader.load(nexo, path, data);
-        } catch (Exception e) {
-            nexo.getLogger().error("Failed to parse font {} with {}", path, loader.getClass().getSimpleName(), e);
-            return null;
-        }
+        LOADERS.add(Objects.requireNonNull(loader, "loader"));
     }
 
 }

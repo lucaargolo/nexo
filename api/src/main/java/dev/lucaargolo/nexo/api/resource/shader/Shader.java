@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.api.resource.shader;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.resource.shader.loader.MinecraftShaderLoader;
 import dev.lucaargolo.nexo.api.resource.shader.loader.NexoShaderLoader;
 import dev.lucaargolo.nexo.api.resource.shader.loader.ShaderLoader;
@@ -16,20 +17,20 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-public record Shader(
-        byte @NotNull [] data,
-        @NotNull String vertexSource,
-        @NotNull String fragmentSource,
-        @NotNull Map<@NotNull String, @NotNull UniformDefault> defaults,
-        @NotNull List<@NotNull String> samplers
-) {
+public final class Shader {
 
-    private static final @NotNull List<ShaderLoader> LOADERS = new CopyOnWriteArrayList<>();
+    private static final @NotNull List<@NotNull ShaderLoader> LOADERS = new CopyOnWriteArrayList<>();
 
     static {
         registerLoader(new MinecraftShaderLoader());
         registerLoader(new NexoShaderLoader());
     }
+
+    private final byte @NotNull [] data;
+    private final @NotNull String vertexSource;
+    private final @NotNull String fragmentSource;
+    private final @NotNull Map<@NotNull String, @NotNull UniformDefault> defaults;
+    private final @NotNull List<@NotNull String> samplers;
 
     public Shader(@NotNull String vertexSource, @NotNull String fragmentSource) {
         this(new byte[0], vertexSource, fragmentSource, Map.of(), List.of());
@@ -53,68 +54,62 @@ public record Shader(
         this.samplers = List.copyOf(Objects.requireNonNull(samplers, "samplers"));
     }
 
-    @Override
     public byte @NotNull [] data() {
         return data.clone();
     }
 
+    public @NotNull String vertexSource() {
+        return vertexSource;
+    }
+
+    public @NotNull String fragmentSource() {
+        return fragmentSource;
+    }
+
+    public @NotNull Map<@NotNull String, @NotNull UniformDefault> defaults() {
+        return defaults;
+    }
+
+    public @NotNull List<@NotNull String> samplers() {
+        return samplers;
+    }
+
+    @Override
+    public boolean equals(@Nullable Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Shader other)) {
+            return false;
+        }
+        return Arrays.equals(data, other.data)
+                && vertexSource.equals(other.vertexSource)
+                && fragmentSource.equals(other.fragmentSource)
+                && defaults.equals(other.defaults)
+                && samplers.equals(other.samplers);
+    }
+
+    @Override
+    public int hashCode() {
+        int result = Objects.hash(vertexSource, fragmentSource, defaults, samplers);
+        return 31 * result + Arrays.hashCode(data);
+    }
+
+    @Override
+    public @NotNull String toString() {
+        return "Shader[bytes=" + data.length + ", defaults=" + defaults.size() + ", samplers=" + samplers.size() + "]";
+    }
+
     public static @Nullable Shader load(@NotNull Nexo nexo, @NotNull Location path) {
-        Shader source = loadResource(nexo, path);
-        if (source != null) {
-            return source;
-        }
-
-        if (!path.path().contains("shaders/")) {
-            source = loadResource(nexo, path.withPathPrefix("shaders/"));
-            if (source != null) {
-                return source;
-            }
-        }
-
-        nexo.getLogger().debug("Could not find shader for location {}", path);
-        return null;
+        return ResourceLoader.load(nexo, path, "shaders/", "shader", LOADERS);
     }
 
     public static @Nullable Shader load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
-        for (ShaderLoader loader : LOADERS) {
-            if (!loader.supports(path)) {
-                continue;
-            }
-            Shader source = load(loader, nexo, path, data);
-            if (source != null) {
-                return source;
-            }
-        }
-        return null;
+        return ResourceLoader.load(nexo, path, data, "shader", LOADERS, false);
     }
 
     public static void registerLoader(@NotNull ShaderLoader loader) {
         LOADERS.add(Objects.requireNonNull(loader, "loader"));
-    }
-
-    private static @Nullable Shader loadResource(@NotNull Nexo nexo, @NotNull Location path) {
-        for (ShaderLoader loader : LOADERS) {
-            for (Location resolvedPath : loader.resolve(path)) {
-                byte[] data = nexo.loadResource(resolvedPath);
-                if (data == null) {
-                    continue;
-                }
-                Shader source = load(loader, nexo, resolvedPath, data);
-                if (source != null) {
-                    return source;
-                }
-            }
-        }
-        return null;
-    }
-
-    private static @Nullable Shader load(@NotNull ShaderLoader loader, @NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
-        try {
-            return loader.load(nexo, path, data);
-        } catch (Exception e) {
-            nexo.getLogger().error("Failed to parse shader {} with {}", path, loader.getClass().getSimpleName(), e);
-            return null;
-        }
     }
 
     public sealed interface UniformDefault permits Ints, Floats {}

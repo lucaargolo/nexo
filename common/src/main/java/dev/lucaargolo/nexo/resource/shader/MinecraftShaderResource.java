@@ -37,7 +37,7 @@ public final class MinecraftShaderResource extends ShaderResource {
 
     @Override
     public boolean resolved() {
-        return source != null || resolved;
+        return shader != null || resolved;
     }
 
     public boolean builtinVanilla() {
