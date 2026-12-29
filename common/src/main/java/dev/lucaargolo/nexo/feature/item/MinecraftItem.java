@@ -226,9 +226,9 @@ public class MinecraftItem extends ItemBase {
         });
 
         if (hasTemplateOverride(item, "extractability", ItemUnit.class, EntityUnit.class, BlockUnit.class)) {
-            extender.override("isCorrectToolForDrops", boolean.class, ItemStack.class, BlockState.class, (@NotNull var feature, @NotNull var superCall, @NotNull var stack, @NotNull var state) -> {
-                return item.extractability(nexo.stackToUnit(stack), null, nexo.stateToUnit(state)) > 0.0F;
-            });
+            extender.override("isCorrectToolForDrops", boolean.class, ItemStack.class, BlockState.class, (@NotNull var feature, @NotNull var superCall, @NotNull var stack, @NotNull var state) ->
+                    item.extractability(nexo.stackToUnit(stack), null, nexo.stateToUnit(state)) > 0.0F
+            );
             extender.override("getDestroySpeed", float.class, ItemStack.class, BlockState.class, (@NotNull var feature, @NotNull var superCall, @NotNull var stack, @NotNull var state) -> {
                 float extractability = item.extractability(nexo.stackToUnit(stack), null, nexo.stateToUnit(state));
                 return extractability > 0.0F ? extractability : 1.0F;

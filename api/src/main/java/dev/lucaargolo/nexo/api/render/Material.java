@@ -189,6 +189,10 @@ public final class Material<T> {
         return this;
     }
 
+    public boolean hasProgram() {
+        return program != null;
+    }
+
     public @Nullable Location location() {
         return texture != null ? texture.left() : null;
     }

@@ -194,7 +194,7 @@ public final class MinecraftColorsImpl implements MinecraftColors {
 
     @Override
     public @NotNull MinecraftColor nearest(@NotNull Color target) {
-        MinecraftColor best = this.all.get(0);
+        MinecraftColor best = this.all.getFirst();
         float bestDistance = target.distanceOklab(best.color());
         for (int i = 1; i < this.all.size(); i++) {
             MinecraftColor candidate = this.all.get(i);

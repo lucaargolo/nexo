@@ -480,7 +480,7 @@ public final class RaycastTest {
     }
 
     private static <T> @NotNull T assertInstanceOf(@Nullable Object value, @NotNull Class<T> type, @NotNull String message) {
-        if (value == null || !type.isInstance(value)) {
+        if (!type.isInstance(value)) {
             throw new AssertionError(message);
         }
         return Objects.requireNonNull(type.cast(value), "value");

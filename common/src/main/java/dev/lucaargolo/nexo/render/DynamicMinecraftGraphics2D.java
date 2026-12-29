@@ -452,7 +452,7 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
     }
 
     private boolean hasProgram() {
-        return state.material != null && state.material.program() != null;
+        return state.material != null && state.material.hasProgram();
     }
 
     private @NotNull RenderType renderType(@NotNull PrimitiveType type) {

@@ -241,8 +241,7 @@ public final class MinecraftTagHandler {
             }
         }
         if (mcType != null && mcType.featureType() == Feature.Type.BLOCK) {
-            Map<ResourceLocation, Collection<?>> snapshot = new HashMap<>(updated);
-            this.buildingBlockTags = snapshot;
+            this.buildingBlockTags = new HashMap<>(updated);
             try {
                 if (this.injectExtractabilityTags(updated)) {
                     modified = true;

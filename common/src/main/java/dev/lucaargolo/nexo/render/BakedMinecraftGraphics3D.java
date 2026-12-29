@@ -113,7 +113,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
 
     @Override
     public void bindMaterial(@NotNull Material<?> material) {
-        if (material.program() != null) {
+        if (material.hasProgram()) {
             throw unsupported("shaders while baking a model");
         }
         if (material.minFilter() != TextureFilter.NEAREST || material.magFilter() != TextureFilter.NEAREST) {

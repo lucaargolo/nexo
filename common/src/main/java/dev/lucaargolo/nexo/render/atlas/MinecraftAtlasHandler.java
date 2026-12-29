@@ -114,8 +114,7 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
     }
 
     public void register(ImageResource resource) {
-        byte[] data = resource.data();
-        imagesToRegister.put(resource.location(), data.clone());
+        imagesToRegister.put(resource.location(), resource.image().data());
     }
 
     public @Nullable Location findAtlas(@NotNull Location texture) {
@@ -155,8 +154,9 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
             NativeImage image = null;
             try {
                 ImageResource resource = nexo.getResource(Resource.Type.IMAGE, location);
-                if (resource != null) {
-                    image = NativeImage.read(resource.data());
+                byte[] data = resource != null ? resource.data() : null;
+                if (data != null) {
+                    image = NativeImage.read(data);
                     classify(nexo, material, image);
                     FrameSize dimensions = new FrameSize(image.getWidth(), image.getHeight());
                     SpriteContents spriteContents = new SpriteContents(id, dimensions, image, ResourceMetadata.EMPTY);
