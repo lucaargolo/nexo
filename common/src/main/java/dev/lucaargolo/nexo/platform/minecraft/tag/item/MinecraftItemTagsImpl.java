@@ -3,742 +3,741 @@ package dev.lucaargolo.nexo.platform.minecraft.tag.item;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.platform.minecraft.tag.item.MinecraftItemTags;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 public final class MinecraftItemTagsImpl implements MinecraftItemTags {
 
     @Override
-    public @Nullable Feature.Tag acaciaLogs() {
+    public @NotNull Feature.Tag acaciaLogs() {
         return get("acacia_logs");
     }
 
     @Override
-    public @Nullable Feature.Tag anvil() {
+    public @NotNull Feature.Tag anvil() {
         return get("anvil");
     }
 
     @Override
-    public @Nullable Feature.Tag armadilloFood() {
+    public @NotNull Feature.Tag armadilloFood() {
         return get("armadillo_food");
     }
 
     @Override
-    public @Nullable Feature.Tag arrows() {
+    public @NotNull Feature.Tag arrows() {
         return get("arrows");
     }
 
     @Override
-    public @Nullable Feature.Tag axes() {
+    public @NotNull Feature.Tag axes() {
         return get("axes");
     }
 
     @Override
-    public @Nullable Feature.Tag axolotlFood() {
+    public @NotNull Feature.Tag axolotlFood() {
         return get("axolotl_food");
     }
 
     @Override
-    public @Nullable Feature.Tag bambooBlocks() {
+    public @NotNull Feature.Tag bambooBlocks() {
         return get("bamboo_blocks");
     }
 
     @Override
-    public @Nullable Feature.Tag banners() {
+    public @NotNull Feature.Tag banners() {
         return get("banners");
     }
 
     @Override
-    public @Nullable Feature.Tag beaconPaymentItems() {
+    public @NotNull Feature.Tag beaconPaymentItems() {
         return get("beacon_payment_items");
     }
 
     @Override
-    public @Nullable Feature.Tag beds() {
+    public @NotNull Feature.Tag beds() {
         return get("beds");
     }
 
     @Override
-    public @Nullable Feature.Tag beeFood() {
+    public @NotNull Feature.Tag beeFood() {
         return get("bee_food");
     }
 
     @Override
-    public @Nullable Feature.Tag birchLogs() {
+    public @NotNull Feature.Tag birchLogs() {
         return get("birch_logs");
     }
 
     @Override
-    public @Nullable Feature.Tag boats() {
+    public @NotNull Feature.Tag boats() {
         return get("boats");
     }
 
     @Override
-    public @Nullable Feature.Tag bookshelfBooks() {
+    public @NotNull Feature.Tag bookshelfBooks() {
         return get("bookshelf_books");
     }
 
     @Override
-    public @Nullable Feature.Tag breaksDecoratedPots() {
+    public @NotNull Feature.Tag breaksDecoratedPots() {
         return get("breaks_decorated_pots");
     }
 
     @Override
-    public @Nullable Feature.Tag buttons() {
+    public @NotNull Feature.Tag buttons() {
         return get("buttons");
     }
 
     @Override
-    public @Nullable Feature.Tag camelFood() {
+    public @NotNull Feature.Tag camelFood() {
         return get("camel_food");
     }
 
     @Override
-    public @Nullable Feature.Tag candles() {
+    public @NotNull Feature.Tag candles() {
         return get("candles");
     }
 
     @Override
-    public @Nullable Feature.Tag catFood() {
+    public @NotNull Feature.Tag catFood() {
         return get("cat_food");
     }
 
     @Override
-    public @Nullable Feature.Tag cherryLogs() {
+    public @NotNull Feature.Tag cherryLogs() {
         return get("cherry_logs");
     }
 
     @Override
-    public @Nullable Feature.Tag chestArmor() {
+    public @NotNull Feature.Tag chestArmor() {
         return get("chest_armor");
     }
 
     @Override
-    public @Nullable Feature.Tag chestBoats() {
+    public @NotNull Feature.Tag chestBoats() {
         return get("chest_boats");
     }
 
     @Override
-    public @Nullable Feature.Tag chickenFood() {
+    public @NotNull Feature.Tag chickenFood() {
         return get("chicken_food");
     }
 
     @Override
-    public @Nullable Feature.Tag clusterMaxHarvestables() {
+    public @NotNull Feature.Tag clusterMaxHarvestables() {
         return get("cluster_max_harvestables");
     }
 
     @Override
-    public @Nullable Feature.Tag coalOres() {
+    public @NotNull Feature.Tag coalOres() {
         return get("coal_ores");
     }
 
     @Override
-    public @Nullable Feature.Tag coals() {
+    public @NotNull Feature.Tag coals() {
         return get("coals");
     }
 
     @Override
-    public @Nullable Feature.Tag compasses() {
+    public @NotNull Feature.Tag compasses() {
         return get("compasses");
     }
 
     @Override
-    public @Nullable Feature.Tag completesFindTreeTutorial() {
+    public @NotNull Feature.Tag completesFindTreeTutorial() {
         return get("completes_find_tree_tutorial");
     }
 
     @Override
-    public @Nullable Feature.Tag copperOres() {
+    public @NotNull Feature.Tag copperOres() {
         return get("copper_ores");
     }
 
     @Override
-    public @Nullable Feature.Tag cowFood() {
+    public @NotNull Feature.Tag cowFood() {
         return get("cow_food");
     }
 
     @Override
-    public @Nullable Feature.Tag creeperDropMusicDiscs() {
+    public @NotNull Feature.Tag creeperDropMusicDiscs() {
         return get("creeper_drop_music_discs");
     }
 
     @Override
-    public @Nullable Feature.Tag creeperIgniters() {
+    public @NotNull Feature.Tag creeperIgniters() {
         return get("creeper_igniters");
     }
 
     @Override
-    public @Nullable Feature.Tag crimsonStems() {
+    public @NotNull Feature.Tag crimsonStems() {
         return get("crimson_stems");
     }
 
     @Override
-    public @Nullable Feature.Tag dampensVibrations() {
+    public @NotNull Feature.Tag dampensVibrations() {
         return get("dampens_vibrations");
     }
 
     @Override
-    public @Nullable Feature.Tag darkOakLogs() {
+    public @NotNull Feature.Tag darkOakLogs() {
         return get("dark_oak_logs");
     }
 
     @Override
-    public @Nullable Feature.Tag decoratedPotIngredients() {
+    public @NotNull Feature.Tag decoratedPotIngredients() {
         return get("decorated_pot_ingredients");
     }
 
     @Override
-    public @Nullable Feature.Tag decoratedPotSherds() {
+    public @NotNull Feature.Tag decoratedPotSherds() {
         return get("decorated_pot_sherds");
     }
 
     @Override
-    public @Nullable Feature.Tag diamondOres() {
+    public @NotNull Feature.Tag diamondOres() {
         return get("diamond_ores");
     }
 
     @Override
-    public @Nullable Feature.Tag dirt() {
+    public @NotNull Feature.Tag dirt() {
         return get("dirt");
     }
 
     @Override
-    public @Nullable Feature.Tag doors() {
+    public @NotNull Feature.Tag doors() {
         return get("doors");
     }
 
     @Override
-    public @Nullable Feature.Tag dyeable() {
+    public @NotNull Feature.Tag dyeable() {
         return get("dyeable");
     }
 
     @Override
-    public @Nullable Feature.Tag emeraldOres() {
+    public @NotNull Feature.Tag emeraldOres() {
         return get("emerald_ores");
     }
 
     @Override
-    public @Nullable Feature.Tag enchantableArmor() {
+    public @NotNull Feature.Tag enchantableArmor() {
         return get("enchantable/armor");
     }
 
     @Override
-    public @Nullable Feature.Tag enchantableBow() {
+    public @NotNull Feature.Tag enchantableBow() {
         return get("enchantable/bow");
     }
 
     @Override
-    public @Nullable Feature.Tag enchantableChestArmor() {
+    public @NotNull Feature.Tag enchantableChestArmor() {
         return get("enchantable/chest_armor");
     }
 
     @Override
-    public @Nullable Feature.Tag enchantableCrossbow() {
+    public @NotNull Feature.Tag enchantableCrossbow() {
         return get("enchantable/crossbow");
     }
 
     @Override
-    public @Nullable Feature.Tag enchantableDurability() {
+    public @NotNull Feature.Tag enchantableDurability() {
         return get("enchantable/durability");
     }
 
     @Override
-    public @Nullable Feature.Tag enchantableEquippable() {
+    public @NotNull Feature.Tag enchantableEquippable() {
         return get("enchantable/equippable");
     }
 
     @Override
-    public @Nullable Feature.Tag enchantableFireAspect() {
+    public @NotNull Feature.Tag enchantableFireAspect() {
         return get("enchantable/fire_aspect");
     }
 
     @Override
-    public @Nullable Feature.Tag enchantableFishing() {
+    public @NotNull Feature.Tag enchantableFishing() {
         return get("enchantable/fishing");
     }
 
     @Override
-    public @Nullable Feature.Tag enchantableFootArmor() {
+    public @NotNull Feature.Tag enchantableFootArmor() {
         return get("enchantable/foot_armor");
     }
 
     @Override
-    public @Nullable Feature.Tag enchantableHeadArmor() {
+    public @NotNull Feature.Tag enchantableHeadArmor() {
         return get("enchantable/head_armor");
     }
 
     @Override
-    public @Nullable Feature.Tag enchantableLegArmor() {
+    public @NotNull Feature.Tag enchantableLegArmor() {
         return get("enchantable/leg_armor");
     }
 
     @Override
-    public @Nullable Feature.Tag enchantableMace() {
+    public @NotNull Feature.Tag enchantableMace() {
         return get("enchantable/mace");
     }
 
     @Override
-    public @Nullable Feature.Tag enchantableMining() {
+    public @NotNull Feature.Tag enchantableMining() {
         return get("enchantable/mining");
     }
 
     @Override
-    public @Nullable Feature.Tag enchantableMiningLoot() {
+    public @NotNull Feature.Tag enchantableMiningLoot() {
         return get("enchantable/mining_loot");
     }
 
     @Override
-    public @Nullable Feature.Tag enchantableSharpWeapon() {
+    public @NotNull Feature.Tag enchantableSharpWeapon() {
         return get("enchantable/sharp_weapon");
     }
 
     @Override
-    public @Nullable Feature.Tag enchantableSword() {
+    public @NotNull Feature.Tag enchantableSword() {
         return get("enchantable/sword");
     }
 
     @Override
-    public @Nullable Feature.Tag enchantableTrident() {
+    public @NotNull Feature.Tag enchantableTrident() {
         return get("enchantable/trident");
     }
 
     @Override
-    public @Nullable Feature.Tag enchantableVanishing() {
+    public @NotNull Feature.Tag enchantableVanishing() {
         return get("enchantable/vanishing");
     }
 
     @Override
-    public @Nullable Feature.Tag enchantableWeapon() {
+    public @NotNull Feature.Tag enchantableWeapon() {
         return get("enchantable/weapon");
     }
 
     @Override
-    public @Nullable Feature.Tag fenceGates() {
+    public @NotNull Feature.Tag fenceGates() {
         return get("fence_gates");
     }
 
     @Override
-    public @Nullable Feature.Tag fences() {
+    public @NotNull Feature.Tag fences() {
         return get("fences");
     }
 
     @Override
-    public @Nullable Feature.Tag fishes() {
+    public @NotNull Feature.Tag fishes() {
         return get("fishes");
     }
 
     @Override
-    public @Nullable Feature.Tag flowers() {
+    public @NotNull Feature.Tag flowers() {
         return get("flowers");
     }
 
     @Override
-    public @Nullable Feature.Tag footArmor() {
+    public @NotNull Feature.Tag footArmor() {
         return get("foot_armor");
     }
 
     @Override
-    public @Nullable Feature.Tag foxFood() {
+    public @NotNull Feature.Tag foxFood() {
         return get("fox_food");
     }
 
     @Override
-    public @Nullable Feature.Tag freezeImmuneWearables() {
+    public @NotNull Feature.Tag freezeImmuneWearables() {
         return get("freeze_immune_wearables");
     }
 
     @Override
-    public @Nullable Feature.Tag frogFood() {
+    public @NotNull Feature.Tag frogFood() {
         return get("frog_food");
     }
 
     @Override
-    public @Nullable Feature.Tag goatFood() {
+    public @NotNull Feature.Tag goatFood() {
         return get("goat_food");
     }
 
     @Override
-    public @Nullable Feature.Tag goldOres() {
+    public @NotNull Feature.Tag goldOres() {
         return get("gold_ores");
     }
 
     @Override
-    public @Nullable Feature.Tag hangingSigns() {
+    public @NotNull Feature.Tag hangingSigns() {
         return get("hanging_signs");
     }
 
     @Override
-    public @Nullable Feature.Tag headArmor() {
+    public @NotNull Feature.Tag headArmor() {
         return get("head_armor");
     }
 
     @Override
-    public @Nullable Feature.Tag hoes() {
+    public @NotNull Feature.Tag hoes() {
         return get("hoes");
     }
 
     @Override
-    public @Nullable Feature.Tag hoglinFood() {
+    public @NotNull Feature.Tag hoglinFood() {
         return get("hoglin_food");
     }
 
     @Override
-    public @Nullable Feature.Tag horseFood() {
+    public @NotNull Feature.Tag horseFood() {
         return get("horse_food");
     }
 
     @Override
-    public @Nullable Feature.Tag horseTemptItems() {
+    public @NotNull Feature.Tag horseTemptItems() {
         return get("horse_tempt_items");
     }
 
     @Override
-    public @Nullable Feature.Tag ignoredByPiglinBabies() {
+    public @NotNull Feature.Tag ignoredByPiglinBabies() {
         return get("ignored_by_piglin_babies");
     }
 
     @Override
-    public @Nullable Feature.Tag ironOres() {
+    public @NotNull Feature.Tag ironOres() {
         return get("iron_ores");
     }
 
     @Override
-    public @Nullable Feature.Tag jungleLogs() {
+    public @NotNull Feature.Tag jungleLogs() {
         return get("jungle_logs");
     }
 
     @Override
-    public @Nullable Feature.Tag lapisOres() {
+    public @NotNull Feature.Tag lapisOres() {
         return get("lapis_ores");
     }
 
     @Override
-    public @Nullable Feature.Tag leaves() {
+    public @NotNull Feature.Tag leaves() {
         return get("leaves");
     }
 
     @Override
-    public @Nullable Feature.Tag lecternBooks() {
+    public @NotNull Feature.Tag lecternBooks() {
         return get("lectern_books");
     }
 
     @Override
-    public @Nullable Feature.Tag legArmor() {
+    public @NotNull Feature.Tag legArmor() {
         return get("leg_armor");
     }
 
     @Override
-    public @Nullable Feature.Tag llamaFood() {
+    public @NotNull Feature.Tag llamaFood() {
         return get("llama_food");
     }
 
     @Override
-    public @Nullable Feature.Tag llamaTemptItems() {
+    public @NotNull Feature.Tag llamaTemptItems() {
         return get("llama_tempt_items");
     }
 
     @Override
-    public @Nullable Feature.Tag logs() {
+    public @NotNull Feature.Tag logs() {
         return get("logs");
     }
 
     @Override
-    public @Nullable Feature.Tag logsThatBurn() {
+    public @NotNull Feature.Tag logsThatBurn() {
         return get("logs_that_burn");
     }
 
     @Override
-    public @Nullable Feature.Tag mangroveLogs() {
+    public @NotNull Feature.Tag mangroveLogs() {
         return get("mangrove_logs");
     }
 
     @Override
-    public @Nullable Feature.Tag meat() {
+    public @NotNull Feature.Tag meat() {
         return get("meat");
     }
 
     @Override
-    public @Nullable Feature.Tag nonFlammableWood() {
+    public @NotNull Feature.Tag nonFlammableWood() {
         return get("non_flammable_wood");
     }
 
     @Override
-    public @Nullable Feature.Tag noteblockTopInstruments() {
+    public @NotNull Feature.Tag noteblockTopInstruments() {
         return get("noteblock_top_instruments");
     }
 
     @Override
-    public @Nullable Feature.Tag oakLogs() {
+    public @NotNull Feature.Tag oakLogs() {
         return get("oak_logs");
     }
 
     @Override
-    public @Nullable Feature.Tag ocelotFood() {
+    public @NotNull Feature.Tag ocelotFood() {
         return get("ocelot_food");
     }
 
     @Override
-    public @Nullable Feature.Tag pandaFood() {
+    public @NotNull Feature.Tag pandaFood() {
         return get("panda_food");
     }
 
     @Override
-    public @Nullable Feature.Tag parrotFood() {
+    public @NotNull Feature.Tag parrotFood() {
         return get("parrot_food");
     }
 
     @Override
-    public @Nullable Feature.Tag parrotPoisonousFood() {
+    public @NotNull Feature.Tag parrotPoisonousFood() {
         return get("parrot_poisonous_food");
     }
 
     @Override
-    public @Nullable Feature.Tag pickaxes() {
+    public @NotNull Feature.Tag pickaxes() {
         return get("pickaxes");
     }
 
     @Override
-    public @Nullable Feature.Tag pigFood() {
+    public @NotNull Feature.Tag pigFood() {
         return get("pig_food");
     }
 
     @Override
-    public @Nullable Feature.Tag piglinFood() {
+    public @NotNull Feature.Tag piglinFood() {
         return get("piglin_food");
     }
 
     @Override
-    public @Nullable Feature.Tag piglinLoved() {
+    public @NotNull Feature.Tag piglinLoved() {
         return get("piglin_loved");
     }
 
     @Override
-    public @Nullable Feature.Tag piglinRepellents() {
+    public @NotNull Feature.Tag piglinRepellents() {
         return get("piglin_repellents");
     }
 
     @Override
-    public @Nullable Feature.Tag planks() {
+    public @NotNull Feature.Tag planks() {
         return get("planks");
     }
 
     @Override
-    public @Nullable Feature.Tag rabbitFood() {
+    public @NotNull Feature.Tag rabbitFood() {
         return get("rabbit_food");
     }
 
     @Override
-    public @Nullable Feature.Tag rails() {
+    public @NotNull Feature.Tag rails() {
         return get("rails");
     }
 
     @Override
-    public @Nullable Feature.Tag redstoneOres() {
+    public @NotNull Feature.Tag redstoneOres() {
         return get("redstone_ores");
     }
 
     @Override
-    public @Nullable Feature.Tag sand() {
+    public @NotNull Feature.Tag sand() {
         return get("sand");
     }
 
     @Override
-    public @Nullable Feature.Tag saplings() {
+    public @NotNull Feature.Tag saplings() {
         return get("saplings");
     }
 
     @Override
-    public @Nullable Feature.Tag sheepFood() {
+    public @NotNull Feature.Tag sheepFood() {
         return get("sheep_food");
     }
 
     @Override
-    public @Nullable Feature.Tag shovels() {
+    public @NotNull Feature.Tag shovels() {
         return get("shovels");
     }
 
     @Override
-    public @Nullable Feature.Tag signs() {
+    public @NotNull Feature.Tag signs() {
         return get("signs");
     }
 
     @Override
-    public @Nullable Feature.Tag skulls() {
+    public @NotNull Feature.Tag skulls() {
         return get("skulls");
     }
 
     @Override
-    public @Nullable Feature.Tag slabs() {
+    public @NotNull Feature.Tag slabs() {
         return get("slabs");
     }
 
     @Override
-    public @Nullable Feature.Tag smallFlowers() {
+    public @NotNull Feature.Tag smallFlowers() {
         return get("small_flowers");
     }
 
     @Override
-    public @Nullable Feature.Tag smeltsToGlass() {
+    public @NotNull Feature.Tag smeltsToGlass() {
         return get("smelts_to_glass");
     }
 
     @Override
-    public @Nullable Feature.Tag snifferFood() {
+    public @NotNull Feature.Tag snifferFood() {
         return get("sniffer_food");
     }
 
     @Override
-    public @Nullable Feature.Tag soulFireBaseBlocks() {
+    public @NotNull Feature.Tag soulFireBaseBlocks() {
         return get("soul_fire_base_blocks");
     }
 
     @Override
-    public @Nullable Feature.Tag spruceLogs() {
+    public @NotNull Feature.Tag spruceLogs() {
         return get("spruce_logs");
     }
 
     @Override
-    public @Nullable Feature.Tag stairs() {
+    public @NotNull Feature.Tag stairs() {
         return get("stairs");
     }
 
     @Override
-    public @Nullable Feature.Tag stoneBricks() {
+    public @NotNull Feature.Tag stoneBricks() {
         return get("stone_bricks");
     }
 
     @Override
-    public @Nullable Feature.Tag stoneButtons() {
+    public @NotNull Feature.Tag stoneButtons() {
         return get("stone_buttons");
     }
 
     @Override
-    public @Nullable Feature.Tag stoneCraftingMaterials() {
+    public @NotNull Feature.Tag stoneCraftingMaterials() {
         return get("stone_crafting_materials");
     }
 
     @Override
-    public @Nullable Feature.Tag stoneToolMaterials() {
+    public @NotNull Feature.Tag stoneToolMaterials() {
         return get("stone_tool_materials");
     }
 
     @Override
-    public @Nullable Feature.Tag striderFood() {
+    public @NotNull Feature.Tag striderFood() {
         return get("strider_food");
     }
 
     @Override
-    public @Nullable Feature.Tag striderTemptItems() {
+    public @NotNull Feature.Tag striderTemptItems() {
         return get("strider_tempt_items");
     }
 
     @Override
-    public @Nullable Feature.Tag swords() {
+    public @NotNull Feature.Tag swords() {
         return get("swords");
     }
 
     @Override
-    public @Nullable Feature.Tag tallFlowers() {
+    public @NotNull Feature.Tag tallFlowers() {
         return get("tall_flowers");
     }
 
     @Override
-    public @Nullable Feature.Tag terracotta() {
+    public @NotNull Feature.Tag terracotta() {
         return get("terracotta");
     }
 
     @Override
-    public @Nullable Feature.Tag trapdoors() {
+    public @NotNull Feature.Tag trapdoors() {
         return get("trapdoors");
     }
 
     @Override
-    public @Nullable Feature.Tag trimMaterials() {
+    public @NotNull Feature.Tag trimMaterials() {
         return get("trim_materials");
     }
 
     @Override
-    public @Nullable Feature.Tag trimTemplates() {
+    public @NotNull Feature.Tag trimTemplates() {
         return get("trim_templates");
     }
 
     @Override
-    public @Nullable Feature.Tag trimmableArmor() {
+    public @NotNull Feature.Tag trimmableArmor() {
         return get("trimmable_armor");
     }
 
     @Override
-    public @Nullable Feature.Tag turtleFood() {
+    public @NotNull Feature.Tag turtleFood() {
         return get("turtle_food");
     }
 
     @Override
-    public @Nullable Feature.Tag villagerPlantableSeeds() {
+    public @NotNull Feature.Tag villagerPlantableSeeds() {
         return get("villager_plantable_seeds");
     }
 
     @Override
-    public @Nullable Feature.Tag walls() {
+    public @NotNull Feature.Tag walls() {
         return get("walls");
     }
 
     @Override
-    public @Nullable Feature.Tag warpedStems() {
+    public @NotNull Feature.Tag warpedStems() {
         return get("warped_stems");
     }
 
     @Override
-    public @Nullable Feature.Tag wartBlocks() {
+    public @NotNull Feature.Tag wartBlocks() {
         return get("wart_blocks");
     }
 
     @Override
-    public @Nullable Feature.Tag wolfFood() {
+    public @NotNull Feature.Tag wolfFood() {
         return get("wolf_food");
     }
 
     @Override
-    public @Nullable Feature.Tag woodenButtons() {
+    public @NotNull Feature.Tag woodenButtons() {
         return get("wooden_buttons");
     }
 
     @Override
-    public @Nullable Feature.Tag woodenDoors() {
+    public @NotNull Feature.Tag woodenDoors() {
         return get("wooden_doors");
     }
 
     @Override
-    public @Nullable Feature.Tag woodenFences() {
+    public @NotNull Feature.Tag woodenFences() {
         return get("wooden_fences");
     }
 
     @Override
-    public @Nullable Feature.Tag woodenPressurePlates() {
+    public @NotNull Feature.Tag woodenPressurePlates() {
         return get("wooden_pressure_plates");
     }
 
     @Override
-    public @Nullable Feature.Tag woodenSlabs() {
+    public @NotNull Feature.Tag woodenSlabs() {
         return get("wooden_slabs");
     }
 
     @Override
-    public @Nullable Feature.Tag woodenStairs() {
+    public @NotNull Feature.Tag woodenStairs() {
         return get("wooden_stairs");
     }
 
     @Override
-    public @Nullable Feature.Tag woodenTrapdoors() {
+    public @NotNull Feature.Tag woodenTrapdoors() {
         return get("wooden_trapdoors");
     }
 
     @Override
-    public @Nullable Feature.Tag wool() {
+    public @NotNull Feature.Tag wool() {
         return get("wool");
     }
 
     @Override
-    public @Nullable Feature.Tag woolCarpets() {
+    public @NotNull Feature.Tag woolCarpets() {
         return get("wool_carpets");
     }
 

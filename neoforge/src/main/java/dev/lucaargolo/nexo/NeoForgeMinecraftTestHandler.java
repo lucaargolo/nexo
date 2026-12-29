@@ -25,7 +25,7 @@ public class NeoForgeMinecraftTestHandler extends MinecraftTestHandler {
         if (launchTokens.isEmpty()) {
             throw new IllegalStateException("Could not determine NeoForge launch arguments from sun.java.command");
         }
-        command.add(launchTokens.get(0));
+        command.add(launchTokens.getFirst());
 
         for (int i = 1; i < launchTokens.size(); i++) {
             String token = launchTokens.get(i);

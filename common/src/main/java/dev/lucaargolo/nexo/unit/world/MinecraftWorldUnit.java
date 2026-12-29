@@ -160,7 +160,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
 
     @Override
     public @Nullable BiomeBase getBiome(@NotNull Vector3i pos) {
-        if (liveLevel() instanceof ServerLevel server && !server.getServer().isSameThread()) {
+        if (!generating && this.level instanceof ServerLevel server && !server.getServer().isSameThread()) {
             return server.getServer().submit(() -> getBiome(pos)).join();
         }
         if (generating && !accessor.hasChunk(pos.x >> 4, pos.z >> 4)) {
@@ -171,7 +171,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
 
     @Override
     public @Nullable Vector3i findBiome(@NotNull BiomeBase biome, @NotNull Vector3i origin, int radius) {
-        if (!(liveLevel() instanceof ServerLevel server)) {
+        if (generating || !(this.level instanceof ServerLevel server)) {
             return null;
         }
         if (!server.getServer().isSameThread()) {
@@ -188,7 +188,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
 
     @Override
     public @Nullable Vector3i findStructure(@NotNull StructureBase structure, @NotNull Vector3i origin, int radius) {
-        if (!(liveLevel() instanceof ServerLevel server)) {
+        if (generating || !(this.level instanceof ServerLevel server)) {
             return null;
         }
         if (!server.getServer().isSameThread()) {
@@ -210,7 +210,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
 
     @Override
     public @NotNull Collection<@NotNull StructureUnit> structures(@NotNull Vector3i min, @NotNull Vector3i max) {
-        Level live = liveLevel();
+        Level live = generating ? null : this.level;
         if (live instanceof ServerLevel server && !server.getServer().isSameThread()) {
             return server.getServer().submit(() -> structures(min, max)).join();
         }
@@ -290,7 +290,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
 
     @Override
     public @Nullable DecorationUnit getDecoration(@NotNull Vector3i pos) {
-        Level live = liveLevel();
+        Level live = generating ? null : this.level;
         if (live instanceof ServerLevel server && !server.getServer().isSameThread()) {
             return server.getServer().submit(() -> getDecoration(pos)).join();
         }
@@ -317,7 +317,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
 
     @Override
     public @NotNull Collection<@NotNull DecorationUnit> decorations(@NotNull Vector3i min, @NotNull Vector3i max) {
-        Level live = liveLevel();
+        Level live = generating ? null : this.level;
         if (live instanceof ServerLevel server && !server.getServer().isSameThread()) {
             return server.getServer().submit(() -> decorations(min, max)).join();
         }
@@ -360,7 +360,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
 
     @Override
     public boolean place(@NotNull DecorationBase decoration, @NotNull Vector3i origin, @NotNull RandomGenerator random) {
-        if (liveLevel() instanceof ServerLevel server) {
+        if (!generating && this.level instanceof ServerLevel server) {
             if (!server.getServer().isSameThread()) {
                 return server.getServer().submit(() -> place(decoration, origin, random)).join();
             }
@@ -375,7 +375,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
 
     @Override
     public int surfaceY(int x, int z) {
-        if (liveLevel() instanceof ServerLevel server && !server.getServer().isSameThread()) {
+        if (!generating && this.level instanceof ServerLevel server && !server.getServer().isSameThread()) {
             return server.getServer().submit(() -> surfaceY(x, z)).join();
         }
         if (generating) {
@@ -405,7 +405,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     @Override
     public @Nullable BlockUnit getBlock(@NotNull Vector3i pos) {
         BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
-        if (liveLevel() instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+        if (!generating && this.level instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
             return serverLevel.getServer().submit(() -> getBlockOnThread(mcPos)).join();
         }
         return getBlockOnThread(mcPos);
@@ -418,7 +418,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
         }
         BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
         BlockState state = minecraftBlock.get();
-        if (liveLevel() instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+        if (!generating && this.level instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
             return serverLevel.getServer().submit(() -> setBlock(mcPos, state)).join();
         }
         return setBlock(mcPos, state);
@@ -427,7 +427,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     @Override
     public @Nullable FluidUnit getFluid(@NotNull Vector3i pos) {
         BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
-        if (liveLevel() instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+        if (!generating && this.level instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
             return serverLevel.getServer().submit(() -> getFluidOnThread(mcPos)).join();
         }
         return getFluidOnThread(mcPos);
@@ -444,7 +444,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
             throw new IllegalArgumentException("MinecraftWorldUnit only accepts MinecraftFluidUnit instances");
         }
         BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
-        if (liveLevel() instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+        if (!generating && this.level instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
             return serverLevel.getServer().submit(() -> setFluid(mcPos, state)).join();
         }
         return setFluid(mcPos, state);
@@ -457,7 +457,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
             return Light.NONE;
         }
         BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
-        if (liveLevel() instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+        if (!generating && this.level instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
             return serverLevel.getServer().submit(() -> MinecraftLight.fromEmission(accessor.getBrightness(mcLayer, mcPos))).join();
         }
         return MinecraftLight.fromEmission(accessor.getBrightness(mcLayer, mcPos));
@@ -466,7 +466,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     @Override
     public @NotNull Light light(@NotNull Vector3i pos) {
         BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
-        if (liveLevel() instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+        if (!generating && this.level instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
             return serverLevel.getServer().submit(() -> MinecraftLight.fromEmission(accessor.getMaxLocalRawBrightness(mcPos))).join();
         }
         return MinecraftLight.fromEmission(accessor.getMaxLocalRawBrightness(mcPos));
@@ -475,7 +475,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     @Override
     public float signal(@NotNull Key<Key.Signal> type, @NotNull Vector3i pos, @Nullable Orientation side) {
         BlockPos mcPos = new BlockPos(pos.x, pos.y, pos.z);
-        if (liveLevel() instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+        if (!generating && this.level instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
             return serverLevel.getServer().submit(() -> signalOnThread(type, mcPos, side)).join();
         }
         return signalOnThread(type, mcPos, side);
@@ -533,7 +533,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     public @NotNull Optional<@NotNull RecipeUnit> findRecipe(@NotNull Feature.Tag tag, @NotNull VaultProvider vaults) {
         Objects.requireNonNull(tag, "tag");
         Objects.requireNonNull(vaults, "vaults");
-        if (liveLevel() instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+        if (!generating && this.level instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
             return serverLevel.getServer().submit(() -> findRecipe(tag, vaults)).join();
         }
         for (RecipeBase recipe : this.recipes(tag)) {
@@ -549,7 +549,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     public @NotNull List<@NotNull RecipeUnit> findRecipes(@NotNull Feature.Tag tag, @NotNull VaultProvider vaults) {
         Objects.requireNonNull(tag, "tag");
         Objects.requireNonNull(vaults, "vaults");
-        if (liveLevel() instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+        if (!generating && this.level instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
             return serverLevel.getServer().submit(() -> findRecipes(tag, vaults)).join();
         }
         List<RecipeUnit> matches = new ArrayList<>();
@@ -566,7 +566,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     public @NotNull Optional<@NotNull RecipeUnit> findRecipe(@NotNull Class<? extends Role> role, @NotNull VaultProvider vaults) {
         Objects.requireNonNull(role, "role");
         Objects.requireNonNull(vaults, "vaults");
-        if (liveLevel() instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+        if (!generating && this.level instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
             return serverLevel.getServer().submit(() -> findRecipe(role, vaults)).join();
         }
         for (RecipeBase recipe : this.recipes(role)) {
@@ -582,7 +582,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     public @NotNull List<@NotNull RecipeUnit> findRecipes(@NotNull Class<? extends Role> role, @NotNull VaultProvider vaults) {
         Objects.requireNonNull(role, "role");
         Objects.requireNonNull(vaults, "vaults");
-        if (liveLevel() instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
+        if (!generating && this.level instanceof ServerLevel serverLevel && !serverLevel.getServer().isSameThread()) {
             return serverLevel.getServer().submit(() -> findRecipes(role, vaults)).join();
         }
         List<RecipeUnit> matches = new ArrayList<>();
@@ -754,7 +754,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     }
 
     private float signalOnThread(@NotNull Key<Key.Signal> type, @NotNull BlockPos mcPos, @Nullable Orientation side) {
-        Level live = liveLevel();
+        Level live = generating ? null : this.level;
         if (live == null || !canRead(mcPos)) {
             return 0.0F;
         }

@@ -56,10 +56,10 @@ public final class FloatCurve implements Curve<Float> {
     public float sample(float t) {
         float clamped = Math.clamp(t, 0.0F, 1.0F);
         int size = keys.size();
-        if (size == 1 || clamped <= keys.get(0).time()) {
-            return keys.get(0).value();
+        if (size == 1 || clamped <= keys.getFirst().time()) {
+            return keys.getFirst().value();
         }
-        Key last = keys.get(size - 1);
+        Key last = keys.getLast();
         if (clamped >= last.time()) {
             return last.value();
         }

@@ -7,6 +7,7 @@ import dev.lucaargolo.nexo.api.resource.font.FontResource;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 import java.util.function.Supplier;
@@ -15,7 +16,7 @@ public final class MinecraftFontResource extends FontResource {
 
     private final boolean resolved;
 
-    private MinecraftFontResource(@NotNull Location location, boolean resolved, @NotNull Supplier<@NotNull Font> supplier) {
+    private MinecraftFontResource(@NotNull Location location, boolean resolved, @NotNull Supplier<@Nullable Font> supplier) {
         super(location, supplier);
         this.resolved = resolved;
     }

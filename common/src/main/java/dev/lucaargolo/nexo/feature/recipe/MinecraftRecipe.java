@@ -101,30 +101,37 @@ public final class MinecraftRecipe extends RecipeBase {
     @Override
     public boolean matches(@NotNull RecipeUnit recipe, @Nullable WorldUnit world) {
         Level level = levelOf(world);
-        Recipe<?> mcRecipe = this.holder.value();
-        if (mcRecipe instanceof CraftingRecipe craftingRecipe) {
-            GridExtraction grid = extractGrid(recipe);
-            return grid != null && craftingRecipe.matches(grid.input(), level);
+        if (level == null) {
+            return false;
         }
-        if (mcRecipe instanceof AbstractCookingRecipe cookingRecipe) {
-            SingleExtraction single = extractSingle(recipe);
-            return single != null && cookingRecipe.matches(single.input(), level);
-        }
-        if (mcRecipe instanceof StonecutterRecipe stonecutterRecipe) {
-            SingleExtraction single = extractSingle(recipe);
-            return single != null && stonecutterRecipe.matches(single.input(), level);
-        }
-        if (mcRecipe instanceof SmithingRecipe smithingRecipe) {
-            SmithingExtraction smithing = extractSmithing(recipe);
-            return smithing != null && smithingRecipe.matches(smithing.input(), level);
-        }
-        return false;
+        return switch (this.holder.value()) {
+            case CraftingRecipe craftingRecipe -> {
+                GridExtraction grid = extractGrid(recipe);
+                yield grid != null && craftingRecipe.matches(grid.input(), level);
+            }
+            case AbstractCookingRecipe cookingRecipe -> {
+                SingleExtraction single = extractSingle(recipe);
+                yield single != null && cookingRecipe.matches(single.input(), level);
+            }
+            case StonecutterRecipe stonecutterRecipe -> {
+                SingleExtraction single = extractSingle(recipe);
+                yield single != null && stonecutterRecipe.matches(single.input(), level);
+            }
+            case SmithingRecipe smithingRecipe -> {
+                SmithingExtraction smithing = extractSmithing(recipe);
+                yield smithing != null && smithingRecipe.matches(smithing.input(), level);
+            }
+            default -> false;
+        };
     }
 
     @Override
     public boolean craft(@NotNull RecipeUnit recipe, @Nullable WorldUnit world, boolean simulate) {
         Level level = levelOf(world);
-        HolderLookup.Provider registries = level != null ? level.registryAccess() : this.nexo.getRegistryHandler().access();
+        if (level == null) {
+            return false;
+        }
+        HolderLookup.Provider registries = level.registryAccess();
         Recipe<?> mcRecipe = this.holder.value();
 
         if (mcRecipe instanceof CraftingRecipe craftingRecipe) {
@@ -213,7 +220,7 @@ public final class MinecraftRecipe extends RecipeBase {
 
     private boolean craftSingle(
             @NotNull RecipeUnit recipe,
-            @Nullable Level level,
+            @NotNull Level level,
             @NotNull HolderLookup.Provider registries,
             @NotNull Recipe<SingleRecipeInput> mcRecipe,
             boolean simulate
@@ -339,22 +346,14 @@ public final class MinecraftRecipe extends RecipeBase {
     }
 
     private static @Nullable Role uncraftRole(@NotNull Recipe<?> recipe) {
-        if (recipe instanceof ShapedRecipe shaped) {
-            return new ShapedCraftingRole(shaped.getWidth(), shaped.getHeight(), true);
-        }
-        if (recipe instanceof ShapelessRecipe) {
-            return new ShapelessCraftingRole();
-        }
-        if (recipe instanceof AbstractCookingRecipe cooking) {
-            return new SmeltingRole(cooking.getCookingTime());
-        }
-        if (recipe instanceof StonecutterRecipe) {
-            return new CuttingRole();
-        }
-        if (recipe instanceof SmithingRecipe) {
-            return new SmithingRole();
-        }
-        return null;
+        return switch (recipe) {
+            case ShapedRecipe shaped -> new ShapedCraftingRole(shaped.getWidth(), shaped.getHeight(), true);
+            case ShapelessRecipe ignored -> new ShapelessCraftingRole();
+            case AbstractCookingRecipe cooking -> new SmeltingRole(cooking.getCookingTime());
+            case StonecutterRecipe ignored -> new CuttingRole();
+            case SmithingRecipe ignored -> new SmithingRole();
+            default -> null;
+        };
     }
 
     private static @Nullable Level levelOf(@Nullable WorldUnit world) {

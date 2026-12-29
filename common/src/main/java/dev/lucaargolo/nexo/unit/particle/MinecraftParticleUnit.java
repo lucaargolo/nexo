@@ -249,8 +249,7 @@ public final class MinecraftParticleUnit extends ParticleUnit {
         if (modifiers.isEmpty()) {
             return base;
         }
-        D modified = DataModifier.apply(base, modifiers);
-        return modified;
+        return DataModifier.apply(base, modifiers);
     }
 
     @Override

@@ -13,7 +13,7 @@ public abstract class ServerPlayerAttributeMixin {
     @Inject(method = "restoreFrom", at = @At("TAIL"))
     private void nexo$preservePermanentModifiers(ServerPlayer that, boolean keepEverything, CallbackInfo ci) {
         if (!keepEverything) {
-            ((AttributeOwnerMixed) that.getAttributes()).nexo$copyPermanentModifiersTo(((ServerPlayer) (Object) this).getAttributes());
+            ((AttributeOwnerMixed) that.getAttributes()).nexo$copyPermanentModifiersTo(ServerPlayer.class.cast(this).getAttributes());
         }
     }
 

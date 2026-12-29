@@ -97,10 +97,7 @@ public class MinecraftFluid extends FluidBase {
     @Override
     public boolean evaporates(@NotNull WorldUnit world) {
         if (world instanceof MinecraftWorldUnit mcWorld) {
-            Level live = mcWorld.liveLevel();
-            if (live != null) {
-                return live.dimensionType().ultraWarm() && this.holder.is(FluidTags.WATER);
-            }
+            return ultraWarm(mcWorld.liveLevel()) && this.holder.is(FluidTags.WATER);
         }
         return false;
     }
@@ -161,6 +158,10 @@ public class MinecraftFluid extends FluidBase {
             throw new IllegalStateException("Fluid " + fluid.location() + " does not have a valid fluid identity");
         }
         return identity;
+    }
+
+    private static boolean ultraWarm(@Nullable Level level) {
+        return level != null && level.dimensionType().ultraWarm();
     }
 
     public static class ExtendedFluid extends FlowingFluid {

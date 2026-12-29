@@ -187,9 +187,6 @@ public interface Graphics2D {
             int prev = closed ? (j - 1 + count) % count : j - 1;
             boolean hasPrev = prev >= 0;
             boolean hasNext = closed || j < segmentCount;
-            if (!hasPrev && !hasNext) {
-                continue;
-            }
             float pxn = hasPrev ? nx[prev] : 0.0F;
             float pyn = hasPrev ? ny[prev] : 0.0F;
             float qxn = hasNext ? nx[j] : 0.0F;
@@ -332,7 +329,7 @@ public interface Graphics2D {
     }
 
     private static float clampRadius(float radius, float width, float height) {
-        return Math.max(0.0F, Math.min(radius, Math.min(Math.abs(width), Math.abs(height)) * 0.5F));
+        return Math.clamp(radius, 0.0F, Math.min(Math.abs(width), Math.abs(height)) * 0.5F);
     }
 
 }

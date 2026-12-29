@@ -114,8 +114,10 @@ public final class SoundTest {
                     TestAssertions.assertEquals(0.6F, volPitchUnit.volume(), "Nexo.unit(sound, volume, pitch) must set volume");
                     TestAssertions.assertEquals(1.4F, volPitchUnit.pitch(), "Nexo.unit(sound, volume, pitch) must set pitch");
 
-                    SoundBase vanillaBreak = nexo.minecraft().sounds().blockStoneBreak();
-                    TestAssertions.assertNotNull(vanillaBreak, "Vanilla SoundEvent must be indexed as SoundBase");
+                    SoundBase vanillaBreak = TestAssertions.assertNotNull(
+                            nexo.minecraft().sounds().blockStoneBreak(),
+                            "Vanilla SoundEvent must be indexed as SoundBase"
+                    );
 
                     // Custom block default sounds
                     BlockUnit customBlockUnit = nexo.unit(soundBlock);
@@ -133,8 +135,7 @@ public final class SoundTest {
                     TestAssertions.assertEquals(1.25F, customBreak.pitch(), "Custom block break sound pitch");
 
                     // Wrapped vanilla block default sounds
-                    BlockBase stone = nexo.minecraft().blocks().stone();
-                    TestAssertions.assertNotNull(stone, "Vanilla stone block must exist");
+                    BlockBase stone = TestAssertions.assertNotNull(nexo.minecraft().blocks().stone(), "Vanilla stone block must exist");
                     BlockUnit stoneUnit = nexo.unit(stone);
                     SoundUnit stoneBreak = TestAssertions.assertNotNull(stone.sound(BREAK_SOUND, stoneUnit), "Vanilla stone break sound must be wrapped");
                     TestAssertions.assertEquals(vanillaBreak, stoneBreak.feature(), "Vanilla stone break sound must match minecraft:block.stone.break");
@@ -145,9 +146,8 @@ public final class SoundTest {
         // 2. Playback APIs (World, Entity, Server -> Client, SoundPlayEvent cancellation & modification, SoundUnit.stop)
         nexo.registerFeature(SimpleTest.multiplayer(1)
                 .onServer(ctx -> {
-                    WorldUnit world = ctx.world();
-                    EntityUnit player = ctx.player();
-                    TestAssertions.assertNotNull(player, "Multiplayer test must provide connected player");
+                    WorldUnit world = TestAssertions.assertNotNull(ctx.world(), "Multiplayer test must provide world");
+                    EntityUnit player = TestAssertions.assertNotNull(ctx.player(), "Multiplayer test must provide connected player");
 
                     AtomicInteger eventsSeen = new AtomicInteger();
                     AtomicBoolean cancelNext = new AtomicBoolean(false);
@@ -162,24 +162,29 @@ public final class SoundTest {
 
                     nexo.on(SoundPlayEvent.class, listener);
                     try {
-                        SoundUnit worldSound = world.playSound(wavSound, new Vector3i(0, 64, 0), 1.0F, 1.0F);
-                        TestAssertions.assertNotNull(worldSound, "WorldUnit.playSound must return SoundUnit");
+                        SoundUnit worldSound = TestAssertions.assertNotNull(
+                                world.playSound(wavSound, new Vector3i(0, 64, 0), 1.0F, 1.0F),
+                                "WorldUnit.playSound must return SoundUnit"
+                        );
                         TestAssertions.assertEquals(0.5F, worldSound.volume(), "SoundPlayEvent volume modification must apply");
                         worldSound.pitch(1.5F);
                         TestAssertions.assertEquals(1.5F, worldSound.pitch(), "SoundUnit.pitch mutation must apply");
                         worldSound.stop();
 
-                        SoundUnit entitySound = player.playSound(oggSound, NEUTRAL_CHANNEL, 1.0F, 1.0F, true);
-                        TestAssertions.assertNotNull(entitySound, "EntityUnit.playSound must return SoundUnit");
+                        SoundUnit entitySound = TestAssertions.assertNotNull(
+                                player.playSound(oggSound, NEUTRAL_CHANNEL, 1.0F, 1.0F, true),
+                                "EntityUnit.playSound must return SoundUnit"
+                        );
                         TestAssertions.assertTrue(entitySound.looping(), "EntityUnit looping flag must be preserved");
                         entitySound.stop();
 
-                        SoundUnit privateSound = player.sendSound(mp3Sound, 1.0F, 1.0F);
-                        TestAssertions.assertNotNull(privateSound, "EntityUnit.sendSound must return SoundUnit");
+                        SoundUnit privateSound = TestAssertions.assertNotNull(player.sendSound(mp3Sound, 1.0F, 1.0F), "EntityUnit.sendSound must return SoundUnit");
                         privateSound.stop();
 
-                        SoundUnit worldBroadcast = nexo.playSound(world, mp3Sound, MUSIC_CHANNEL, 0.8F, 1.0F, false);
-                        TestAssertions.assertNotNull(worldBroadcast, "Nexo.playSound(WorldUnit, ...) must return SoundUnit");
+                        TestAssertions.assertNotNull(
+                                nexo.playSound(world, mp3Sound, MUSIC_CHANNEL, 0.8F, 1.0F, false),
+                                "Nexo.playSound(WorldUnit, ...) must return SoundUnit"
+                        );
                         nexo.stopSound(world, mp3Sound, MUSIC_CHANNEL);
 
                         // Cannot send sound to server
@@ -195,8 +200,10 @@ public final class SoundTest {
                     }
                 })
                 .onClient(ctx -> {
-                    SoundUnit localUiSound = nexo.playSound(mp3Sound, MASTER_CHANNEL, 0.9F, 1.1F, false);
-                    TestAssertions.assertNotNull(localUiSound, "Client local UI playSound must return SoundUnit");
+                    SoundUnit localUiSound = TestAssertions.assertNotNull(
+                            nexo.playSound(mp3Sound, MASTER_CHANNEL, 0.9F, 1.1F, false),
+                            "Client local UI playSound must return SoundUnit"
+                    );
                     TestAssertions.assertEquals(0.9F, localUiSound.volume(), "Client UI sound volume");
                     TestAssertions.assertEquals(1.1F, localUiSound.pitch(), "Client UI sound pitch");
                     localUiSound.stop();

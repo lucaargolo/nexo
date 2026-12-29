@@ -374,10 +374,9 @@ public final class MinecraftDataModifiers {
             @Nullable Object value
     ) {
 
-        @SuppressWarnings({"rawtypes"})
         public @NotNull DataModifier<?> toModifier() {
             return switch (this.kind) {
-                case NUMERIC -> new DataModifier.Numeric(this.id, this.amount, Objects.requireNonNull(this.operation, "operation"), true);
+                case NUMERIC -> new DataModifier.Numeric<>(this.id, this.amount, Objects.requireNonNull(this.operation, "operation"), true);
                 case REPLACE -> new DataModifier.Replace<>(this.id, this.hasValue ? this.value : null, true);
             };
         }

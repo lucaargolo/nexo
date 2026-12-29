@@ -3,42 +3,41 @@ package dev.lucaargolo.nexo.platform.minecraft.tag.recipe;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.platform.minecraft.tag.recipe.MinecraftRecipeTags;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 public final class MinecraftRecipeTagsImpl implements MinecraftRecipeTags {
 
     @Override
-    public @Nullable Feature.Tag blasting() {
+    public @NotNull Feature.Tag blasting() {
         return get("blasting");
     }
 
     @Override
-    public @Nullable Feature.Tag campfireCooking() {
+    public @NotNull Feature.Tag campfireCooking() {
         return get("campfire_cooking");
     }
 
     @Override
-    public @Nullable Feature.Tag crafting() {
+    public @NotNull Feature.Tag crafting() {
         return get("crafting");
     }
 
     @Override
-    public @Nullable Feature.Tag smelting() {
+    public @NotNull Feature.Tag smelting() {
         return get("smelting");
     }
 
     @Override
-    public @Nullable Feature.Tag smithing() {
+    public @NotNull Feature.Tag smithing() {
         return get("smithing");
     }
 
     @Override
-    public @Nullable Feature.Tag smoking() {
+    public @NotNull Feature.Tag smoking() {
         return get("smoking");
     }
 
     @Override
-    public @Nullable Feature.Tag stonecutting() {
+    public @NotNull Feature.Tag stonecutting() {
         return get("stonecutting");
     }
 

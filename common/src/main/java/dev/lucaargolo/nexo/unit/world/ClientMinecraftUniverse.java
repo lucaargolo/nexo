@@ -72,25 +72,18 @@ public final class ClientMinecraftUniverse implements Universe, DataModifierTarg
     @Override
     public @Nullable WorldUnit world(@NotNull WorldBase world) {
         ClientLevel level = this.connection.getLevel();
-        if (level == null) {
-            return null;
-        }
         WorldUnit active = this.nexo.levelToUnit(level);
         return active.feature().equals(world) ? active : null;
     }
 
     @Override
     public @NotNull Collection<@NotNull WorldUnit> worlds() {
-        ClientLevel level = this.connection.getLevel();
-        return level != null ? List.of(this.nexo.levelToUnit(level)) : List.of();
+        return List.of(this.nexo.levelToUnit(this.connection.getLevel()));
     }
 
     @Override
     public @NotNull Collection<@NotNull EntityUnit> players() {
         ClientLevel level = this.connection.getLevel();
-        if (level == null) {
-            return List.of();
-        }
         List<@NotNull EntityUnit> result = new ArrayList<>();
         for (AbstractClientPlayer player : level.players()) {
             result.add(this.nexo.entityToUnit(player));

@@ -252,9 +252,8 @@ public final class ParticleTest {
         // 2. Runtime spawning, events, vanilla interop, and Shuriken emitters
         nexo.registerFeature(SimpleTest.multiplayer(1)
                 .onServer(ctx -> {
-                    WorldUnit world = ctx.world();
-                    EntityUnit player = ctx.player();
-                    TestAssertions.assertNotNull(player, "Multiplayer test must provide player");
+                    WorldUnit world = TestAssertions.assertNotNull(ctx.world(), "Multiplayer test must provide world");
+                    EntityUnit player = TestAssertions.assertNotNull(ctx.player(), "Multiplayer test must provide player");
 
                     AtomicInteger seen = new AtomicInteger();
                     AtomicBoolean cancelNext = new AtomicBoolean(false);
@@ -271,26 +270,25 @@ public final class ParticleTest {
                     nexo.on(ParticleSpawnEvent.class, listener);
                     try {
                         Vector3d pos = player.position().add(0.0, 1.5, 0.0);
-                        ParticleUnit spawned = world.spawnParticle(sparkParticle, pos, new Vector3d(0.0, 0.1, 0.0), 4, new Vector3d(0.2, 0.2, 0.2));
-                        TestAssertions.assertNotNull(spawned, "WorldUnit.spawnParticle must return ParticleUnit");
+                        ParticleUnit spawned = TestAssertions.assertNotNull(
+                                world.spawnParticle(sparkParticle, pos, new Vector3d(0.0, 0.1, 0.0), 4, new Vector3d(0.2, 0.2, 0.2)),
+                                "WorldUnit.spawnParticle must return ParticleUnit"
+                        );
                         TestAssertions.assertEquals(0.5F, spawned.size(), "ParticleSpawnEvent size override must apply");
                         TestAssertions.assertEquals(25, spawned.lifetime(), "ParticleSpawnEvent lifetime override must apply");
 
-                        ParticleUnit trailSpawned = nexo.spawnParticle(player, trailParticle, pos);
-                        TestAssertions.assertNotNull(trailSpawned, "Nexo.spawnParticle(player, ...) must return ParticleUnit");
+                        TestAssertions.assertNotNull(nexo.spawnParticle(player, trailParticle, pos), "Nexo.spawnParticle(player, ...) must return ParticleUnit");
 
-                        ParticleUnit customSpawned = nexo.spawnParticle(world, customRenderParticle, pos);
-                        TestAssertions.assertNotNull(customSpawned, "Nexo.spawnParticle(world, ...) must return ParticleUnit");
+                        TestAssertions.assertNotNull(
+                                nexo.spawnParticle(world, customRenderParticle, pos),
+                                "Nexo.spawnParticle(world, ...) must return ParticleUnit"
+                        );
 
                         // Vanilla particle bridge (simple + parameterized + emitter)
-                        ParticleBase vanillaFlame = nexo.minecraft().particles().flame();
-                        ParticleBase vanillaDust = nexo.minecraft().particles().dust();
-                        ParticleBase vanillaEffect = nexo.minecraft().particles().entityEffect();
-                        ParticleBase vanillaBlock = nexo.minecraft().particles().block();
-                        TestAssertions.assertNotNull(vanillaFlame, "minecraft:flame must exist");
-                        TestAssertions.assertNotNull(vanillaDust, "minecraft:dust must exist");
-                        TestAssertions.assertNotNull(vanillaEffect, "minecraft:entity_effect must exist");
-                        TestAssertions.assertNotNull(vanillaBlock, "minecraft:block must exist");
+                        ParticleBase vanillaFlame = TestAssertions.assertNotNull(nexo.minecraft().particles().flame(), "minecraft:flame must exist");
+                        ParticleBase vanillaDust = TestAssertions.assertNotNull(nexo.minecraft().particles().dust(), "minecraft:dust must exist");
+                        ParticleBase vanillaEffect = TestAssertions.assertNotNull(nexo.minecraft().particles().entityEffect(), "minecraft:entity_effect must exist");
+                        ParticleBase vanillaBlock = TestAssertions.assertNotNull(nexo.minecraft().particles().block(), "minecraft:block must exist");
                         TestAssertions.assertNotNull(world.spawnParticle(vanillaFlame, pos, new Vector3d(0.0, 0.05, 0.0)), "Spawning vanilla flame with directional velocity must succeed");
                         TestAssertions.assertNotNull(world.spawnParticle(vanillaDust, pos), "Spawning vanilla dust must succeed");
                         TestAssertions.assertNotNull(world.spawnParticle(vanillaEffect, pos), "Spawning vanilla entity_effect must succeed");
@@ -305,24 +303,32 @@ public final class ParticleTest {
                         TestAssertions.assertEquals(8, seen.get(), "All 8 valid particle spawns must emit ParticleSpawnEvent");
 
                         // Shuriken emitter (world + entity-attached + child + force field)
-                        EmitterUnit worldEmitter = world.spawnEmitter(compoundEmitter, pos);
-                        TestAssertions.assertNotNull(worldEmitter, "WorldUnit.spawnEmitter must return EmitterUnit");
+                        EmitterUnit worldEmitter = TestAssertions.assertNotNull(
+                                world.spawnEmitter(compoundEmitter, pos),
+                                "WorldUnit.spawnEmitter must return EmitterUnit"
+                        );
                         TestAssertions.assertTrue(worldEmitter.isActive(), "Emitter unit must start active");
                         worldEmitter.stop();
                         TestAssertions.assertTrue(!worldEmitter.isActive(), "Stopped emitter unit must be inactive");
 
-                        EmitterUnit entityEmitter = player.spawnEmitter(compoundEmitter);
-                        TestAssertions.assertNotNull(entityEmitter, "EntityUnit.spawnEmitter must return EmitterUnit");
+                        EmitterUnit entityEmitter = TestAssertions.assertNotNull(
+                                player.spawnEmitter(compoundEmitter),
+                                "EntityUnit.spawnEmitter must return EmitterUnit"
+                        );
                         entityEmitter.stop();
                     } finally {
                         nexo.off(ParticleSpawnEvent.class, listener);
                     }
                 })
                 .onClient(ctx -> {
-                    ParticleUnit local = nexo.spawnParticle(sparkParticle, new Vector3d(0.0, 65.0, 0.0), new Vector3d(0.0, 0.1, 0.0));
-                    TestAssertions.assertNotNull(local, "Client local spawnParticle must return ParticleUnit");
-                    EmitterUnit emitterUnit = nexo.spawnEmitter(localEmitter, new Vector3d(0.0, 65.0, 0.0));
-                    TestAssertions.assertNotNull(emitterUnit, "Client local spawnEmitter must return EmitterUnit");
+                    TestAssertions.assertNotNull(
+                            nexo.spawnParticle(sparkParticle, new Vector3d(0.0, 65.0, 0.0), new Vector3d(0.0, 0.1, 0.0)),
+                            "Client local spawnParticle must return ParticleUnit"
+                    );
+                    EmitterUnit emitterUnit = TestAssertions.assertNotNull(
+                            nexo.spawnEmitter(localEmitter, new Vector3d(0.0, 65.0, 0.0)),
+                            "Client local spawnEmitter must return EmitterUnit"
+                    );
                     TestAssertions.assertTrue(emitterUnit.isActive(), "Client emitter unit must be active");
                     emitterUnit.stop();
                     TestAssertions.assertTrue(!emitterUnit.isActive(), "Stopped client emitter unit must be inactive");

@@ -13,7 +13,7 @@ public abstract class MinecraftMixin {
 
     @Inject(method = "runTick", at = @At("RETURN"))
     private void nexo$afterRenderTick(boolean renderLevel, CallbackInfo ci) {
-        MinecraftTestHandler.onFrameRendered((Minecraft) (Object) this);
+        MinecraftTestHandler.onFrameRendered(Minecraft.class.cast(this));
     }
 
     @Inject(method = "isWindowActive", at = @At("HEAD"), cancellable = true)

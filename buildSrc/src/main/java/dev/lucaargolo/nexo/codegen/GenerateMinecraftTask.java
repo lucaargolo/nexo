@@ -112,7 +112,7 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
     @TaskAction
     public void generate() throws Exception {
         File cache = getCacheDir().get().getAsFile();
-        cache.mkdirs();
+        Files.createDirectories(cache.toPath());
 
         String currentVersion = getMinecraftVersion().get();
         File currentMcJar = findMinecraftJar(getCommonClasspath().getFiles());
@@ -120,7 +120,7 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
         File currentRunDir = new File(cache, "current-" + currentVersion);
         File currentReports = new File(currentRunDir, "generated/reports/registries.json");
         if (!currentReports.exists()) {
-            currentRunDir.mkdirs();
+            Files.createDirectories(currentRunDir.toPath());
             String javaExe = javaExecutable(getCurrentJavaVersion().get());
             getLogger().lifecycle("Running Minecraft {} data generator from NeoGradle classpath...", currentVersion);
             getExecOperations().exec(spec -> {
@@ -188,7 +188,7 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
             File latestRunDir = new File(cache, "run-" + latestVersion);
             File latestReports = new File(latestRunDir, "generated/reports/registries.json");
             if (!latestReports.exists()) {
-                latestRunDir.mkdirs();
+                Files.createDirectories(latestRunDir.toPath());
                 String javaExe = javaExecutable(latestJava);
                 getLogger().lifecycle("Running Minecraft {} data generator with Java {}...", latestVersion, latestJava);
                 getExecOperations().exec(spec -> {
@@ -242,8 +242,8 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
             String subPath = spec.pkg().replace('.', '/');
             File apiSubDir = new File(apiFeatureDir, subPath);
             File commonSubDir = new File(commonFeatureDir, subPath);
-            apiSubDir.mkdirs();
-            commonSubDir.mkdirs();
+            Files.createDirectories(apiSubDir.toPath());
+            Files.createDirectories(commonSubDir.toPath());
 
             generateApiInterface(
                     new File(apiSubDir, spec.iface() + ".java"),
@@ -270,8 +270,8 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
             String subPath = spec.pkg().replace('.', '/');
             File apiSubDir = new File(apiResourceDir, subPath);
             File commonSubDir = new File(commonResourceDir, subPath);
-            apiSubDir.mkdirs();
-            commonSubDir.mkdirs();
+            Files.createDirectories(apiSubDir.toPath());
+            Files.createDirectories(commonSubDir.toPath());
 
             generateApiInterface(
                     new File(apiSubDir, spec.iface() + ".java"),
@@ -296,8 +296,8 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
             String subPath = spec.pkg().replace('.', '/');
             File apiSubDir = new File(apiTagDir, subPath);
             File commonSubDir = new File(commonTagDir, subPath);
-            apiSubDir.mkdirs();
-            commonSubDir.mkdirs();
+            Files.createDirectories(apiSubDir.toPath());
+            Files.createDirectories(commonSubDir.toPath());
 
             generateApiInterface(
                     new File(apiSubDir, spec.iface() + ".java"),
@@ -358,7 +358,7 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
         String cp = String.join(File.pathSeparator, cpEntries);
 
         File probeDir = new File(cache, "dfu-probe");
-        probeDir.mkdirs();
+        Files.createDirectories(probeDir.toPath());
         File inFile = new File(probeDir, "input.tsv");
         File outFile = new File(probeDir, "output.tsv");
         Files.write(inFile.toPath(), probeLines, StandardCharsets.UTF_8);
@@ -607,6 +607,8 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
             Map<String, String> idToMethod,
             Map<String, String> canonicalToCurrent
     ) throws IOException {
+        boolean nonNull = spec.key().equals("biomes") || spec.key().equals("worlds") || spec.key().equals("loots");
+        String nullability = nonNull ? "NotNull" : "Nullable";
         StringBuilder sb = new StringBuilder();
         sb.append("package dev.lucaargolo.nexo.platform.minecraft.feature.").append(spec.pkg()).append(";\n\n");
         sb.append("import dev.lucaargolo.nexo.NexoMinecraft;\n");
@@ -618,18 +620,22 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
         if (!spec.key().equals("loots")) {
             sb.append("import dev.lucaargolo.nexo.api.util.Location;\n");
         }
-        if (spec.key().equals("biomes")) {
-            sb.append("import dev.lucaargolo.nexo.feature.world.biome.MinecraftBiome;\n");
-        } else if (spec.key().equals("worlds")) {
-            sb.append("import dev.lucaargolo.nexo.feature.world.MinecraftWorld;\n");
-        } else if (spec.key().equals("loots")) {
-            sb.append("import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;\n");
-            sb.append("import net.minecraft.core.registries.Registries;\n");
-            sb.append("import net.minecraft.resources.ResourceKey;\n");
-            sb.append("import net.minecraft.resources.ResourceLocation;\n");
+        switch (spec.key()) {
+            case "biomes" -> sb.append("import dev.lucaargolo.nexo.feature.world.biome.MinecraftBiome;\n");
+            case "worlds" -> sb.append("import dev.lucaargolo.nexo.feature.world.MinecraftWorld;\n");
+            case "loots" -> {
+                sb.append("import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;\n");
+                sb.append("import net.minecraft.core.registries.Registries;\n");
+                sb.append("import net.minecraft.resources.ResourceKey;\n");
+                sb.append("import net.minecraft.resources.ResourceLocation;\n");
+            }
+            default -> {}
         }
         sb.append("import org.jetbrains.annotations.NotNull;\n");
-        sb.append("import org.jetbrains.annotations.Nullable;\n\n");
+        if (!nonNull) {
+            sb.append("import org.jetbrains.annotations.Nullable;\n");
+        }
+        sb.append("\n");
         sb.append("public final class ").append(spec.impl()).append(" implements ").append(spec.iface()).append(" {\n\n");
         sb.append("    private final @NotNull NexoMinecraft nexo;\n\n");
         sb.append("    public ").append(spec.impl()).append("(@NotNull NexoMinecraft nexo) {\n");
@@ -641,21 +647,18 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
             String resolvedId = entry.getValue();
             sb.append("\n");
             sb.append("    @Override\n");
-            sb.append("    public @Nullable ").append(spec.type()).append(" ").append(method).append("() {\n");
+            sb.append("    public @").append(nullability).append(" ").append(spec.type()).append(" ").append(method).append("() {\n");
             sb.append("        return get(\"").append(resolvedId).append("\");\n");
             sb.append("    }\n");
         }
 
         sb.append("\n");
-        sb.append("    private @Nullable ").append(spec.type()).append(" get(@NotNull String id) {\n");
-        if (spec.key().equals("biomes")) {
-            sb.append("        return MinecraftBiome.reference(this.nexo, Location.of(\"minecraft\", id));\n");
-        } else if (spec.key().equals("worlds")) {
-            sb.append("        return MinecraftWorld.reference(this.nexo, Location.of(\"minecraft\", id));\n");
-        } else if (spec.key().equals("loots")) {
-            sb.append("        return MinecraftLoot.wrap(this.nexo, ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace(id)), null);\n");
-        } else {
-            sb.append("        return this.nexo.getFeature(").append(spec.ftype()).append(", Location.of(\"minecraft\", id));\n");
+        sb.append("    private @").append(nullability).append(" ").append(spec.type()).append(" get(@NotNull String id) {\n");
+        switch (spec.key()) {
+            case "biomes" -> sb.append("        return MinecraftBiome.reference(this.nexo, Location.of(\"minecraft\", id));\n");
+            case "worlds" -> sb.append("        return MinecraftWorld.reference(this.nexo, Location.of(\"minecraft\", id));\n");
+            case "loots" -> sb.append("        return MinecraftLoot.wrap(this.nexo, ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace(id)), null);\n");
+            default -> sb.append("        return this.nexo.getFeature(").append(spec.ftype()).append(", Location.of(\"minecraft\", id));\n");
         }
         sb.append("    }\n");
         sb.append("\n}\n");
@@ -702,8 +705,8 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
             DataEntries latestData,
             Map<String, String> blockOldToNew
     ) throws IOException {
-        apiSubDir.mkdirs();
-        commonSubDir.mkdirs();
+        Files.createDirectories(apiSubDir.toPath());
+        Files.createDirectories(commonSubDir.toPath());
 
         // 1. Data components -> MinecraftData
         Map<String, String> canonicalCompToCurrent = new TreeMap<>();
@@ -881,15 +884,14 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
         sb.append("package dev.lucaargolo.nexo.platform.minecraft.tag.").append(spec.pkg()).append(";\n\n");
         sb.append("import dev.lucaargolo.nexo.api.feature.Feature;\n");
         sb.append("import dev.lucaargolo.nexo.api.platform.minecraft.tag.").append(spec.pkg()).append('.').append(spec.iface()).append(";\n");
-        sb.append("import org.jetbrains.annotations.NotNull;\n");
-        sb.append("import org.jetbrains.annotations.Nullable;\n\n");
+        sb.append("import org.jetbrains.annotations.NotNull;\n\n");
         sb.append("public final class ").append(spec.impl()).append(" implements ").append(spec.iface()).append(" {\n");
 
         for (String id : currentIds) {
             String method = idToMethod.get(id);
             sb.append("\n");
             sb.append("    @Override\n");
-            sb.append("    public @Nullable Feature.Tag ").append(method).append("() {\n");
+            sb.append("    public @NotNull Feature.Tag ").append(method).append("() {\n");
             sb.append("        return get(\"").append(id).append("\");\n");
             sb.append("    }\n");
         }

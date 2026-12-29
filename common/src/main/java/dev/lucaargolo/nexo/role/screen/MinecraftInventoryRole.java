@@ -5,6 +5,8 @@ import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
+import dev.lucaargolo.nexo.api.render.Graphics2D;
+import dev.lucaargolo.nexo.api.render.Renderer;
 import dev.lucaargolo.nexo.api.role.screen.InventoryRole;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
@@ -51,7 +53,7 @@ public class MinecraftInventoryRole {
     ) {
         if (base.role() instanceof InventoryRole) {
             Utils.Extender<Screen> extender = Utils.extend(nexo, AbstractContainerScreen.class);
-            extender.override("renderBg", void.class, GuiGraphics.class, float.class, int.class, int.class, (screen, superCall, graphics, partial, mouseX, mouseY) -> {
+            extender.override("renderBg", void.class, GuiGraphics.class, float.class, int.class, int.class, (@NotNull var screen, @NotNull var superCall, @NotNull var graphics, @NotNull var partial, @NotNull var mouseX, @NotNull var mouseY) -> {
                 AbstractContainerScreen<?> containerScreen = (AbstractContainerScreen<?>) screen;
                 int leftPos = containerScreen.leftPos;
                 int topPos = containerScreen.topPos;
@@ -63,10 +65,14 @@ public class MinecraftInventoryRole {
                 DynamicMinecraftGraphics2D g = new DynamicMinecraftGraphics2D(nexo, graphics.pose(), graphics.bufferSource(), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
                 try {
                     for (Slot slot : containerScreen.getMenu().slots) {
-                        if (slot instanceof MinecraftVaultSlot vaultSlot && vaultSlot.slotRenderer() != null) {
+                        if (slot instanceof MinecraftVaultSlot vaultSlot) {
+                            Renderer<Graphics2D, Vault.Slot<?>> slotRenderer = vaultSlot.slotRenderer();
+                            if (slotRenderer == null) {
+                                continue;
+                            }
                             g.pushMatrix();
                             g.translate(leftPos + vaultSlot.renderX(), topPos + vaultSlot.renderY());
-                            vaultSlot.slotRenderer().render(vaultSlot.vaultSlot(), g);
+                            slotRenderer.render(vaultSlot.vaultSlot(), g);
                             g.popMatrix();
                         }
                     }
@@ -86,14 +92,14 @@ public class MinecraftInventoryRole {
                 }
                 return null;
             });
-            extender.override("renderLabels", void.class, GuiGraphics.class, int.class, int.class, (screen, superCall, graphics, mouseX, mouseY) -> null);
-            extender.override("renderSlot", void.class, GuiGraphics.class, Slot.class, (screen, superCall, graphics, slot) -> {
+            extender.override("renderLabels", void.class, GuiGraphics.class, int.class, int.class, (@NotNull var screen, @NotNull var superCall, @NotNull var graphics, @NotNull var mouseX, @NotNull var mouseY) -> null);
+            extender.override("renderSlot", void.class, GuiGraphics.class, Slot.class, (@NotNull var screen, @NotNull var superCall, @NotNull var graphics, @NotNull var slot) -> {
                 if (slot instanceof MinecraftVaultFluidSlot) {
                     return null;
                 }
                 return superCall.apply(screen, graphics, slot);
             });
-            extender.override("isHovering", boolean.class, Slot.class, double.class, double.class, (screen, superCall, slot, mouseX, mouseY) -> {
+            extender.override("isHovering", boolean.class, Slot.class, double.class, double.class, (@NotNull var screen, @NotNull var superCall, @NotNull var slot, @NotNull var mouseX, @NotNull var mouseY) -> {
                 AbstractContainerScreen<?> containerScreen = (AbstractContainerScreen<?>) screen;
                 if (slot instanceof MinecraftVaultFluidSlot fluidSlot) {
                     int leftPos = containerScreen.leftPos;
@@ -113,13 +119,13 @@ public class MinecraftInventoryRole {
             @NotNull NexoMinecraft nexo,
             @NotNull ScreenBase<?> base
     ) {
-        if (base.role() instanceof InventoryRole(@NotNull List<InventoryRole.Inventory> inventories)) {
+        if (base.role() instanceof InventoryRole(List<InventoryRole.Inventory> inventories)) {
             Utils.Extender<MinecraftScreen.ExtendedMenu<?>> extender = Utils.extend(nexo, Nexo.type(MinecraftScreen.ExtendedMenu.class));
             extender.initialize(menu -> {
                 addSlots(nexo, menu, inventories);
                 return null;
             });
-            extender.override("clicked", void.class, int.class, int.class, ClickType.class, Player.class, (menu, superCall, slotId, button, clickType, player) -> {
+            extender.override("clicked", void.class, int.class, int.class, ClickType.class, Player.class, (@NotNull var menu, @NotNull var superCall, @NotNull var slotId, @NotNull var button, @NotNull var clickType, @NotNull var player) -> {
                 if (slotId >= 0 && slotId < menu.slots.size() && menu.getSlot(slotId) instanceof MinecraftVaultFluidSlot fluidSlot) {
                     if (fluidSlot.interact(player, menu)) {
                         menu.broadcastChanges();
@@ -128,8 +134,8 @@ public class MinecraftInventoryRole {
                 }
                 return superCall.apply(menu, slotId, button, clickType, player);
             });
-            extender.override("quickMoveStack", ItemStack.class, Player.class, int.class, (menu, superCall, player, slotIndex) -> quickMoveStack(menu, player, slotIndex));
-            extender.override("stillValid", boolean.class, Player.class, (menu, superCall, player) -> stillValid(menu, player));
+            extender.override("quickMoveStack", ItemStack.class, Player.class, int.class, (@NotNull var menu, @NotNull var superCall, @NotNull var player, @NotNull var slotIndex) -> quickMoveStack(menu, player, slotIndex));
+            extender.override("stillValid", boolean.class, Player.class, (@NotNull var menu, @NotNull var superCall, @NotNull var player) -> stillValid(menu, player));
             return new MinecraftRoleType.Info<>(extender, extender::instantiate);
         }
         return null;

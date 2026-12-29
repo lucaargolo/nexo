@@ -2,6 +2,7 @@ package dev.lucaargolo.nexo.feature.entity;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.feature.Ticker;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import dev.lucaargolo.nexo.api.feature.loot.LootBase;
@@ -95,8 +96,9 @@ public final class MinecraftEntity extends EntityBase {
     ) {
         extender.override("tick", void.class, (feature, superCall) -> {
             superCall.apply(feature);
-            if (entity.ticker() != null) {
-                entity.ticker().tick(nexo.entityToUnit(feature));
+            Ticker<EntityUnit> ticker = entity.ticker();
+            if (ticker != null) {
+                ticker.tick(nexo.entityToUnit(feature));
             }
             return null;
         });

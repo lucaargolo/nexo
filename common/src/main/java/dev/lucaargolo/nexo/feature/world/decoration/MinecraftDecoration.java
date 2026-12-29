@@ -101,26 +101,25 @@ public final class MinecraftDecoration {
     }
 
     private static ConfiguredFeature<?, ?> configured(NexoMinecraft nexo, DecorationBase decoration) {
-        if (decoration.role() instanceof OreRole ore) {
+        if (decoration.role() instanceof OreRole(var roleTargets, int veinSize, float airExposureDiscard)) {
             List<OreConfiguration.TargetBlockState> targets = new ArrayList<>();
-            for (Map.Entry<Tag, BlockBase> entry : ore.targets().entrySet()) {
+            for (Map.Entry<Tag, BlockBase> entry : roleTargets.entrySet()) {
                 TagMatchTest test = new TagMatchTest(TagKey.create(Registries.BLOCK, NexoMinecraft.rl(entry.getKey().location())));
                 targets.add(OreConfiguration.target(test, MinecraftFeature.BLOCK.convert(entry.getValue()).defaultBlockState()));
             }
-            return new ConfiguredFeature<>(Feature.ORE, new OreConfiguration(targets, ore.veinSize(), ore.airExposureDiscard()));
+            return new ConfiguredFeature<>(Feature.ORE, new OreConfiguration(targets, veinSize, airExposureDiscard));
         }
-        if (decoration.role() instanceof TreeRole tree) {
-            int base = tree.minHeight();
-            int variance = tree.maxHeight() - base;
-            TrunkPlacer trunk = switch (tree.shape()) {
-                case SPREADING -> new FancyTrunkPlacer(base, variance, 0);
-                case WEEPING -> new CherryTrunkPlacer(base, variance, 0, UniformInt.of(2, 3), UniformInt.of(2, 3), UniformInt.of(-4, -2), UniformInt.of(-1, 1));
-                case GIANT -> new GiantTrunkPlacer(base, variance, 0);
-                default -> new StraightTrunkPlacer(base, variance, 0);
+        if (decoration.role() instanceof TreeRole(var trunkBlock, var foliageBlock, var shape, int minHeight, int maxHeight, var soil)) {
+            int variance = maxHeight - minHeight;
+            TrunkPlacer trunk = switch (shape) {
+                case SPREADING -> new FancyTrunkPlacer(minHeight, variance, 0);
+                case WEEPING -> new CherryTrunkPlacer(minHeight, variance, 0, UniformInt.of(2, 3), UniformInt.of(2, 3), UniformInt.of(-4, -2), UniformInt.of(-1, 1));
+                case GIANT -> new GiantTrunkPlacer(minHeight, variance, 0);
+                default -> new StraightTrunkPlacer(minHeight, variance, 0);
             };
             ConstantInt zero = ConstantInt.of(0);
             ConstantInt two = ConstantInt.of(2);
-            FoliagePlacer foliage = switch (tree.shape()) {
+            FoliagePlacer foliage = switch (shape) {
                 case ROUND -> new BlobFoliagePlacer(two, zero, 3);
                 case CONICAL -> new SpruceFoliagePlacer(two, zero, two);
                 case TALL -> new PineFoliagePlacer(ConstantInt.of(1), zero, ConstantInt.of(3));
@@ -129,42 +128,36 @@ public final class MinecraftDecoration {
                 case GIANT -> new BlobFoliagePlacer(ConstantInt.of(4), zero, 5);
             };
             TreeConfiguration.TreeConfigurationBuilder builder = new TreeConfiguration.TreeConfigurationBuilder(
-                    BlockStateProvider.simple(MinecraftFeature.BLOCK.convert(tree.trunk())),
+                    BlockStateProvider.simple(MinecraftFeature.BLOCK.convert(trunkBlock)),
                     trunk,
-                    BlockStateProvider.simple(MinecraftFeature.BLOCK.convert(tree.foliage())),
+                    BlockStateProvider.simple(MinecraftFeature.BLOCK.convert(foliageBlock)),
                     foliage,
                     new TwoLayersFeatureSize(1, 0, 1)
             );
-            if (tree.soil() != null) {
-                builder.dirt(BlockStateProvider.simple(MinecraftFeature.BLOCK.convert(tree.soil())));
+            if (soil != null) {
+                builder.dirt(BlockStateProvider.simple(MinecraftFeature.BLOCK.convert(soil)));
             }
             return new ConfiguredFeature<>(Feature.TREE, builder.build());
         }
-        if (decoration.role() instanceof PatchRole patch) {
-            Block block = MinecraftFeature.BLOCK.convert(patch.block());
+        if (decoration.role() instanceof PatchRole(var roleBlock, int tries, int spreadXZ, int spreadY, var groundTag)) {
+            Block block = MinecraftFeature.BLOCK.convert(roleBlock);
             SimpleBlockConfiguration blockConfig = new SimpleBlockConfiguration(BlockStateProvider.simple(block));
             Holder<PlacedFeature> placed;
-            if (patch.groundTag() != null) {
+            if (groundTag != null) {
                 BlockPredicate filter = BlockPredicate.allOf(
                         BlockPredicate.ONLY_IN_AIR_PREDICATE,
-                        BlockPredicate.matchesTag(Direction.DOWN.getNormal(), TagKey.create(Registries.BLOCK, NexoMinecraft.rl(patch.groundTag().location())))
+                        BlockPredicate.matchesTag(Direction.DOWN.getNormal(), TagKey.create(Registries.BLOCK, NexoMinecraft.rl(groundTag.location())))
                 );
                 placed = PlacementUtils.filtered(Feature.SIMPLE_BLOCK, blockConfig, filter);
             } else {
                 placed = PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, blockConfig);
             }
-            return new ConfiguredFeature<>(Feature.RANDOM_PATCH, new RandomPatchConfiguration(patch.tries(), patch.spreadXZ(), patch.spreadY(), placed));
+            return new ConfiguredFeature<>(Feature.RANDOM_PATCH, new RandomPatchConfiguration(tries, spreadXZ, spreadY, placed));
         }
-        if (decoration.role() instanceof SpringRole spring) {
-            TagKey<Block> validTag = TagKey.create(Registries.BLOCK, NexoMinecraft.rl(spring.validBlocks().location()));
+        if (decoration.role() instanceof SpringRole(var fluid, var validBlocksTag, boolean requiresBlockBelow)) {
+            TagKey<Block> validTag = TagKey.create(Registries.BLOCK, NexoMinecraft.rl(validBlocksTag.location()));
             HolderSet<Block> validBlocks = BuiltInRegistries.BLOCK.getOrCreateTag(validTag);
-            SpringConfiguration config = new SpringConfiguration(
-                    MinecraftFeature.FLUID.convert(spring.fluid()).defaultFluidState(),
-                    spring.requiresBlockBelow(),
-                    4,
-                    1,
-                    validBlocks
-            );
+            SpringConfiguration config = new SpringConfiguration(MinecraftFeature.FLUID.convert(fluid).defaultFluidState(), requiresBlockBelow, 4, 1, validBlocks);
             return new ConfiguredFeature<>(Feature.SPRING, config);
         }
         return new ConfiguredFeature<>(nexo.getBuiltinHandler().decorationFeature(), new NexoDecorationFeature.Config(NexoMinecraft.rl(decoration.location())));

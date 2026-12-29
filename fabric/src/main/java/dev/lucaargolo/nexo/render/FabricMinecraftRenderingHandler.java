@@ -85,11 +85,9 @@ public class FabricMinecraftRenderingHandler extends MinecraftRenderingHandler {
                 Block block = entry.getKey();
                 ResourceLocation modelId = entry.getValue();
 
-                pluginContext.registerBlockStateResolver(block, context -> {
-                    block.getStateDefinition().getPossibleStates().forEach(state -> {
-                        context.setModel(state, context.getOrLoadModel(modelId));
-                    });
-                });
+                pluginContext.registerBlockStateResolver(block, context ->
+                        block.getStateDefinition().getPossibleStates().forEach(state -> context.setModel(state, context.getOrLoadModel(modelId)))
+                );
             }
 
             pluginContext.resolveModel().register(context -> unbakedModels.get(context.id()));

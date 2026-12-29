@@ -109,8 +109,9 @@ public class MinecraftItem extends ItemBase {
 
     public static ItemBase register(NexoMinecraft nexo, ItemBase item) {
         ResourceLocation id = NexoMinecraft.rl(item.location());
-        if (item.category() != null) {
-            MinecraftItemCategory.add(item.category(), item);
+        ItemCategoryBase category = item.category();
+        if (category != null) {
+            MinecraftItemCategory.add(category, item);
         }
         Holder<Item> itemHolder = nexo.getRegistryHandler().registerBuiltinFeature(BuiltInRegistries.ITEM, id, MinecraftFeature.ITEM.craft(nexo, item));
         identity(item).bind(itemHolder);
@@ -128,7 +129,7 @@ public class MinecraftItem extends ItemBase {
             @Nullable Function<Item.Properties, M> factory,
             ItemBase item
     ) {
-        extender.override("inventoryTick", void.class, ItemStack.class, Level.class, Entity.class, int.class, boolean.class, (feature, superCall, stack, level, entity, slotId, selected) -> {
+        extender.override("inventoryTick", void.class, ItemStack.class, Level.class, Entity.class, int.class, boolean.class, (@NotNull var feature, @NotNull var superCall, @NotNull var stack, @NotNull var level, @NotNull var entity, @NotNull var slotId, @NotNull var selected) -> {
             superCall.apply(feature, stack, level, entity, slotId, selected);
             Ticker<ItemUnit> ticker = item.ticker();
             if (ticker != null) {
@@ -136,7 +137,7 @@ public class MinecraftItem extends ItemBase {
             }
             return null;
         });
-        extender.override("use", Nexo.<InteractionResultHolder<ItemStack>>type(InteractionResultHolder.class), Level.class, Player.class, InteractionHand.class, (feature, superCall, level, player, hand) -> {
+        extender.override("use", Nexo.<InteractionResultHolder<ItemStack>>type(InteractionResultHolder.class), Level.class, Player.class, InteractionHand.class, (@NotNull var feature, @NotNull var superCall, @NotNull var level, @NotNull var player, @NotNull var hand) -> {
             ItemStack stack = player.getItemInHand(hand);
             Interaction interaction = item.onUse(nexo.stackToUnit(stack), nexo.levelToUnit(level), nexo.entityToUnit(player));
             return switch (interaction) {
@@ -145,7 +146,7 @@ public class MinecraftItem extends ItemBase {
                 case SUCCESS -> InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
             };
         });
-        extender.override("useOn", InteractionResult.class, UseOnContext.class, (feature, superCall, context) -> {
+        extender.override("useOn", InteractionResult.class, UseOnContext.class, (@NotNull var feature, @NotNull var superCall, @NotNull var context) -> {
             Player player = context.getPlayer();
             if (player != null) {
                 Level level = context.getLevel();
@@ -167,7 +168,7 @@ public class MinecraftItem extends ItemBase {
             }
             return superCall.apply(feature, context);
         });
-        extender.override("appendHoverText", void.class, ItemStack.class, Item.TooltipContext.class, Nexo.<List<Component>>type(List.class), TooltipFlag.class, (feature, superCall, stack, context, tooltip, flag) -> {
+        extender.override("appendHoverText", void.class, ItemStack.class, Item.TooltipContext.class, Nexo.<List<Component>>type(List.class), TooltipFlag.class, (@NotNull var feature, @NotNull var superCall, @NotNull var stack, @NotNull var context, @NotNull var tooltip, @NotNull var flag) -> {
             superCall.apply(feature, stack, context, tooltip, flag);
             List<@NotNull Text> lines = new ArrayList<>();
             item.appendTooltip(nexo.stackToUnit(stack), lines);

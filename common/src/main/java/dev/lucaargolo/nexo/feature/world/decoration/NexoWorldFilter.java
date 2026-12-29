@@ -7,6 +7,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementFilter;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -23,12 +24,12 @@ public final class NexoWorldFilter extends PlacementFilter {
     }
 
     @Override
-    public PlacementModifierType<?> type() {
+    public @NotNull PlacementModifierType<?> type() {
         return TYPE;
     }
 
     @Override
-    protected boolean shouldPlace(PlacementContext context, RandomSource random, BlockPos pos) {
+    protected boolean shouldPlace(PlacementContext context, @NotNull RandomSource random, @NotNull BlockPos pos) {
         return worlds.contains(context.getLevel().getLevel().dimension().location());
     }
 }

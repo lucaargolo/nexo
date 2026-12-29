@@ -16,7 +16,7 @@ public final class MinecraftModelResource extends ModelResource {
 
     private final boolean resolved;
 
-    private MinecraftModelResource(@NotNull Location location, boolean resolved, @NotNull Supplier<@NotNull Model> supplier) {
+    private MinecraftModelResource(@NotNull Location location, boolean resolved, @NotNull Supplier<@Nullable Model> supplier) {
         super(location, supplier);
         this.resolved = resolved;
     }

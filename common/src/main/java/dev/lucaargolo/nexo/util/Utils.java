@@ -29,7 +29,6 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-@SuppressWarnings("unused")
 public final class Utils {
 
     // The generated class owns the cache, so handles cannot keep an unloaded mod class loader alive.
@@ -962,11 +961,11 @@ public final class Utils {
                 if (initializer != null) {
                     builder = builder.constructor(ElementMatchers.any()).intercept(SuperMethodCall.INSTANCE.andThen(initializer));
                 }
-                Class<? extends T> loaded = builder.make()
-                        .load(type.getClassLoader(), ClassLoadingStrategy.Default.INJECTION)
-                        .getLoaded();
-                generatedClass = loaded;
-                return loaded;
+                try (DynamicType.Unloaded<? extends T> unloaded = builder.make();
+                     DynamicType.Loaded<? extends T> loadedType = unloaded.load(type.getClassLoader(), ClassLoadingStrategy.Default.INJECTION)) {
+                    generatedClass = loadedType.getLoaded();
+                    return generatedClass;
+                }
             } catch (RuntimeException exception) {
                 throw new NexoException("Failed to create subclass of " + type.getName(), exception);
             }

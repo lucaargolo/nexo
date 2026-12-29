@@ -38,26 +38,18 @@ public class NeoForgeMinecraftCommandUnit extends MinecraftCommandUnit<CommandSo
 
     @Override
     public @Nullable EntityUnit entity() {
-        if (this.source instanceof CommandSourceStack stack) {
-            Entity entity = stack.getEntity();
-            return entity != null ? this.nexo.entityToUnit(entity) : null;
-        }
-        return null;
+        Entity entity = this.source.getEntity();
+        return entity != null ? this.nexo.entityToUnit(entity) : null;
     }
 
     @Override
     public @Nullable WorldUnit world() {
-        if (this.source instanceof CommandSourceStack stack) {
-            return this.nexo.levelToUnit(stack.getLevel());
-        }
-        return null;
+        return this.nexo.levelToUnit(this.source.getLevel());
     }
 
     @Override
     public void send(@NotNull Text text) {
-        if (this.source instanceof CommandSourceStack stack) {
-            stack.sendSystemMessage(MinecraftText.component(this.nexo, text));
-        }
+        this.source.sendSystemMessage(MinecraftText.component(this.nexo, text));
     }
 
 }

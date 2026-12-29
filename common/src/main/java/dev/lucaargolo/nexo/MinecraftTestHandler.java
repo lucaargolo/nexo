@@ -89,6 +89,7 @@ import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.locks.LockSupport;
 import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
@@ -333,10 +334,11 @@ public abstract class MinecraftTestHandler {
             passed = false;
             error = stackTrace(throwable);
         } finally {
+            MinecraftServer server = activeServer;
             if (role() == Role.CLIENT) {
                 cleanupClientAfterTest(tempClientWorld);
-            } else if (role() == Role.SERVER && test.clients() > 0 && activeServer != null) {
-                waitForServerDisconnect(activeServer, Duration.ofSeconds(10));
+            } else if (role() == Role.SERVER && test.clients() > 0 && server != null) {
+                waitForServerDisconnect(server, Duration.ofSeconds(10));
             }
         }
         sendResult(testId, passed, error, Duration.ofNanos(System.nanoTime() - start).toMillis());
@@ -363,7 +365,7 @@ public abstract class MinecraftTestHandler {
         return tempClientWorld;
     }
 
-    private int executeOrchestrator() throws Exception {
+    private int executeOrchestrator() {
         List<Map.Entry<Location, TestBase>> selected = tests.entrySet().stream()
                 .filter(e -> matchesFilter(e.getKey()))
                 .toList();
@@ -894,9 +896,8 @@ public abstract class MinecraftTestHandler {
     private static void waitForServerDisconnect(@NotNull MinecraftServer server, @NotNull Duration timeout) {
         long deadline = System.nanoTime() + timeout.toNanos();
         while (!server.getPlayerList().getPlayers().isEmpty() && System.nanoTime() < deadline) {
-            try {
-                Thread.sleep(25);
-            } catch (InterruptedException exception) {
+            LockSupport.parkNanos(TimeUnit.MILLISECONDS.toNanos(25));
+            if (Thread.interrupted()) {
                 Thread.currentThread().interrupt();
                 return;
             }
@@ -909,7 +910,10 @@ public abstract class MinecraftTestHandler {
             if (System.nanoTime() > deadline) {
                 throw new AssertionError("Timed out waiting for " + expectedClients + " test client(s) to join server");
             }
-            Thread.sleep(50);
+            LockSupport.parkNanos(TimeUnit.MILLISECONDS.toNanos(50));
+            if (Thread.interrupted()) {
+                throw new InterruptedException();
+            }
         }
     }
 
@@ -1093,7 +1097,10 @@ public abstract class MinecraftTestHandler {
             if (System.nanoTime() > deadline) {
                 throw new AssertionError("Timed out connecting headless client to test server on port " + serverPort);
             }
-            Thread.sleep(50);
+            LockSupport.parkNanos(TimeUnit.MILLISECONDS.toNanos(50));
+            if (Thread.interrupted()) {
+                throw new InterruptedException();
+            }
         }
     }
 
@@ -1107,7 +1114,10 @@ public abstract class MinecraftTestHandler {
             if (System.nanoTime() > deadline) {
                 throw new AssertionError("Timed out creating temporary void world '" + levelId + "'");
             }
-            Thread.sleep(50);
+            LockSupport.parkNanos(TimeUnit.MILLISECONDS.toNanos(50));
+            if (Thread.interrupted()) {
+                throw new InterruptedException();
+            }
         }
         MinecraftServer integrated = mc.getSingleplayerServer();
         if (integrated != null) {
@@ -1134,7 +1144,10 @@ public abstract class MinecraftTestHandler {
                 if (System.nanoTime() > deadline) {
                     break;
                 }
-                Thread.sleep(50);
+                LockSupport.parkNanos(TimeUnit.MILLISECONDS.toNanos(50));
+                if (Thread.interrupted()) {
+                    throw new InterruptedException();
+                }
             }
             if (tempClientWorld != null) {
                 deleteDirectory(mc.getLevelSource().getBaseDir().resolve(tempClientWorld));

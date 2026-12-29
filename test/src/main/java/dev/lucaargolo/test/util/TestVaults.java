@@ -19,6 +19,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -158,9 +159,7 @@ public final class TestVaults {
             this.allowExtract = allowExtract;
             this.maxStack = maxStack;
             this.slots = new ItemUnit[width * height];
-            for (int i = 0; i < this.slots.length; i++) {
-                this.slots[i] = this.empty;
-            }
+            Arrays.fill(this.slots, this.empty);
         }
 
         @Override

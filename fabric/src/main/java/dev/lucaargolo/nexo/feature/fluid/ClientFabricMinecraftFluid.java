@@ -15,7 +15,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 @SideExclusive(Side.CLIENT)
 public final class ClientFabricMinecraftFluid extends FabricMinecraftFluid {
@@ -38,7 +37,7 @@ public final class ClientFabricMinecraftFluid extends FabricMinecraftFluid {
     }
 
     @Override
-    public @NotNull Color color(@Nullable FluidUnit unit) {
+    public @NotNull Color color(@NotNull FluidUnit unit) {
         Fluid fluid = this.fluid();
         FluidRenderHandler handler = FluidRenderHandlerRegistry.INSTANCE.get(fluid);
         if (handler != null) {

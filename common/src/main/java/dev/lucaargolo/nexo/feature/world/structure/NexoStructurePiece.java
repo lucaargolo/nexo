@@ -48,13 +48,13 @@ public final class NexoStructurePiece extends StructurePiece {
 
     @Override
     public void postProcess(
-            WorldGenLevel level,
-            StructureManager manager,
-            ChunkGenerator generator,
-            RandomSource random,
-            BoundingBox chunkBounds,
-            ChunkPos chunk,
-            BlockPos pos
+            @NotNull WorldGenLevel level,
+            @NotNull StructureManager manager,
+            @NotNull ChunkGenerator generator,
+            @NotNull RandomSource random,
+            @NotNull BoundingBox chunkBounds,
+            @NotNull ChunkPos chunk,
+            @NotNull BlockPos pos
     ) {
         if (!boundingBox.intersects(chunkBounds)) {
             return;
@@ -72,7 +72,7 @@ public final class NexoStructurePiece extends StructurePiece {
     }
 
     @Override
-    protected void addAdditionalSaveData(StructurePieceSerializationContext context, CompoundTag tag) {
+    protected void addAdditionalSaveData(@NotNull StructurePieceSerializationContext context, CompoundTag tag) {
         tag.putString("Definition", id.toString());
         tag.putLong("Origin", origin.asLong());
         tag.putString("Rotation", rotation.name());

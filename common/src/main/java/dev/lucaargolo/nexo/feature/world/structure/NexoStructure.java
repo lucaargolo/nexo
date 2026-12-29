@@ -30,12 +30,12 @@ public final class NexoStructure extends Structure {
     }
 
     @Override
-    public StructureType<?> type() {
+    public @NotNull StructureType<?> type() {
         return this.nexo.getBuiltinHandler().structureType();
     }
 
     @Override
-    protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
+    protected @NotNull Optional<GenerationStub> findGenerationPoint(@NotNull GenerationContext context) {
         StructureBase feature = MinecraftStructure.resolve(id);
         if (!feature.worlds().isEmpty()) {
             var worlds = context.registryAccess().registryOrThrow(Registries.LEVEL_STEM);
@@ -51,11 +51,13 @@ public final class NexoStructure extends Structure {
         int min = context.heightAccessor().getMinBuildHeight();
         int max = context.heightAccessor().getMaxBuildHeight();
         int surface = context.chunkGenerator().getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
-        if (feature.minY() != null) {
-            min = Math.max(min, feature.minY());
+        Integer minY = feature.minY();
+        if (minY != null) {
+            min = Math.max(min, minY);
         }
-        if (feature.maxY() != null) {
-            max = Math.min(max, feature.maxY());
+        Integer maxY = feature.maxY();
+        if (maxY != null) {
+            max = Math.min(max, maxY);
         }
         if (feature.anchor() == StructureBase.Anchor.UNDERGROUND) {
             max = Math.min(max, surface - 1);

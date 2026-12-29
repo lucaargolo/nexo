@@ -169,7 +169,7 @@ public final class Text {
                 index = close + 1;
                 continue;
             }
-            flush(runs, content, stack.peek().style());
+            flush(runs, content, top(stack).style());
             if (tag.name().equals("br") || tag.name().equals("newline")) {
                 content.append('\n');
                 index = close + 1;
@@ -191,7 +191,7 @@ public final class Text {
                 continue;
             }
 
-            Style parent = stack.peek().style();
+            Style parent = top(stack).style();
             Style style = switch (tag.name()) {
                 case "b", "bold" -> new Style(parent.font(), parent.size(), parent.color(), true, parent.italic(), parent.underlined(), parent.strikethrough(), parent.obfuscated());
                 case "i", "italic" -> new Style(parent.font(), parent.size(), parent.color(), parent.bold(), true, parent.underlined(), parent.strikethrough(), parent.obfuscated());
@@ -246,12 +246,16 @@ public final class Text {
             }
             index = close + 1;
         }
-        flush(runs, content, stack.peek().style());
+        flush(runs, content, top(stack).style());
         return new Text(bbcode, runs, null);
     }
 
+    private static @NotNull Frame top(@NotNull ArrayDeque<Frame> stack) {
+        return Objects.requireNonNull(stack.peek(), "Text frame stack cannot be empty");
+    }
+
     private static void flush(@NotNull List<Run> runs, @NotNull StringBuilder content, @NotNull Style style) {
-        if (content.length() > 0) {
+        if (!content.isEmpty()) {
             runs.add(new Run(content.toString(), style));
             content.setLength(0);
         }

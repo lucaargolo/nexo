@@ -59,7 +59,7 @@ public final class Palette implements Iterable<@NotNull Color> {
     }
 
     public @NotNull Color nearest(@NotNull Color target) {
-        Color best = this.colors.get(0);
+        Color best = this.colors.getFirst();
         float bestDistance = target.distanceOklab(best);
         for (int i = 1; i < this.colors.size(); i++) {
             Color candidate = this.colors.get(i);
@@ -76,10 +76,10 @@ public final class Palette implements Iterable<@NotNull Color> {
         float clamped = Math.clamp(t, 0.0F, 1.0F);
         int size = this.colors.size();
         if (size == 1 || clamped <= 0.0F) {
-            return this.colors.get(0);
+            return this.colors.getFirst();
         }
         if (clamped >= 1.0F) {
-            return this.colors.get(size - 1);
+            return this.colors.getLast();
         }
         float scaled = clamped * (size - 1);
         int index = (int) scaled;
@@ -91,10 +91,10 @@ public final class Palette implements Iterable<@NotNull Color> {
         float clamped = Math.clamp(t, 0.0F, 1.0F);
         int size = this.colors.size();
         if (size == 1 || clamped <= 0.0F) {
-            return this.colors.get(0);
+            return this.colors.getFirst();
         }
         if (clamped >= 1.0F) {
-            return this.colors.get(size - 1);
+            return this.colors.getLast();
         }
         float scaled = clamped * (size - 1);
         int index = (int) scaled;
@@ -106,7 +106,7 @@ public final class Palette implements Iterable<@NotNull Color> {
         Gradient.Builder builder = Gradient.builder();
         int size = this.colors.size();
         if (size == 1) {
-            return Gradient.constant(this.colors.get(0));
+            return Gradient.constant(this.colors.getFirst());
         }
         for (int i = 0; i < size; i++) {
             builder.stop((float) i / (size - 1), this.colors.get(i));

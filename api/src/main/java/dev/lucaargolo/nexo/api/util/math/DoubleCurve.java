@@ -56,10 +56,10 @@ public final class DoubleCurve implements Curve<Double> {
     public double sample(double t) {
         double clamped = Math.clamp(t, 0.0, 1.0);
         int size = keys.size();
-        if (size == 1 || clamped <= keys.get(0).time()) {
-            return keys.get(0).value();
+        if (size == 1 || clamped <= keys.getFirst().time()) {
+            return keys.getFirst().value();
         }
-        Key last = keys.get(size - 1);
+        Key last = keys.getLast();
         if (clamped >= last.time()) {
             return last.value();
         }

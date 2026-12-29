@@ -62,6 +62,7 @@ import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Queue;
 import java.util.SplittableRandom;
@@ -120,43 +121,41 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
         }
 
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft != null && minecraft.particleEngine != null) {
-            Map<ParticleRenderType, Queue<Particle>> vanilla = ((ParticleEngineAccessor) minecraft.particleEngine).nexo$getParticles();
-            for (Queue<Particle> queue : vanilla.values()) {
-                for (Particle particle : queue) {
-                    if (!particle.isAlive()) {
-                        continue;
-                    }
-                    ParticleType<?> type = ((ParticleTypeMixed) particle).nexo$getParticleType();
-                    if (type == null) {
-                        continue;
-                    }
-                    AABB bb = particle.getBoundingBox();
-                    if (!rayBox.intersects(bb)) {
-                        continue;
-                    }
-                    Optional<Vec3> hit = bb.contains(from) ? Optional.of(from) : bb.clip(from, to);
-                    if (hit.isPresent()) {
-                        Vec3 loc = hit.get();
-                        double distSq = from.distanceToSqr(loc);
-                        if (distSq < closestDistSq) {
-                            ParticleBase feature = MinecraftFeature.PARTICLE.index(this.nexo, BuiltInRegistries.PARTICLE_TYPE.wrapAsHolder(type));
-                            Vec3 center = bb.getCenter();
-                            MinecraftParticleUnit unit = new MinecraftParticleUnit(
-                                    this.nexo,
-                                    feature,
-                                    feature.role(),
-                                    world,
-                                    new Vector3d(center.x, center.y, center.z),
-                                    new Vector3d(),
-                                    0L
-                            );
-                            float size = (float) Math.max(0.05, Math.max(bb.getXsize(), Math.max(bb.getYsize(), bb.getZsize())));
-                            unit.size(size);
-                            if (filter.test(unit)) {
-                                closestDistSq = distSq;
-                                closest = new Raycast.ParticleHit(world, unit, new Vector3d(loc.x, loc.y, loc.z));
-                            }
+        Map<ParticleRenderType, Queue<Particle>> vanilla = ((ParticleEngineAccessor) minecraft.particleEngine).nexo$getParticles();
+        for (Queue<Particle> queue : vanilla.values()) {
+            for (Particle particle : queue) {
+                if (!particle.isAlive()) {
+                    continue;
+                }
+                ParticleType<?> type = ((ParticleTypeMixed) particle).nexo$getParticleType();
+                if (type == null) {
+                    continue;
+                }
+                AABB bb = particle.getBoundingBox();
+                if (!rayBox.intersects(bb)) {
+                    continue;
+                }
+                Optional<Vec3> hit = bb.contains(from) ? Optional.of(from) : bb.clip(from, to);
+                if (hit.isPresent()) {
+                    Vec3 loc = hit.get();
+                    double distSq = from.distanceToSqr(loc);
+                    if (distSq < closestDistSq) {
+                        ParticleBase feature = MinecraftFeature.PARTICLE.index(this.nexo, BuiltInRegistries.PARTICLE_TYPE.wrapAsHolder(type));
+                        Vec3 center = bb.getCenter();
+                        MinecraftParticleUnit unit = new MinecraftParticleUnit(
+                                this.nexo,
+                                feature,
+                                feature.role(),
+                                world,
+                                new Vector3d(center.x, center.y, center.z),
+                                new Vector3d(),
+                                0L
+                        );
+                        float size = (float) Math.max(0.05, Math.max(bb.getXsize(), Math.max(bb.getYsize(), bb.getZsize())));
+                        unit.size(size);
+                        if (filter.test(unit)) {
+                            closestDistSq = distSq;
+                            closest = new Raycast.ParticleHit(world, unit, new Vector3d(loc.x, loc.y, loc.z));
                         }
                     }
                 }
@@ -197,9 +196,6 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
     @Override
     protected void addClientParticle(@NotNull MinecraftParticleUnit unit, boolean force) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft == null) {
-            return;
-        }
         if (!force) {
             ParticleStatus status = minecraft.options.particles().get();
             if (status == ParticleStatus.MINIMAL) {
@@ -210,7 +206,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
             }
         }
         if (activeParticles.size() >= GLOBAL_PARTICLE_CAP) {
-            activeParticles.remove(0);
+            activeParticles.removeFirst();
         }
         activeParticles.add(unit);
         List<@NotNull MinecraftParticleUnit> spawned = new ArrayList<>();
@@ -225,7 +221,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
         Level effectiveLevel = level;
         if (effectiveLevel == null) {
             Minecraft minecraft = Minecraft.getInstance();
-            effectiveLevel = minecraft != null ? minecraft.level : null;
+            effectiveLevel = minecraft.level;
         }
         if (effectiveLevel == null) {
             return;
@@ -286,7 +282,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
 
     public void spawnFromMinecraft(@NotNull ParticleBase particle, double x, double y, double z, double vx, double vy, double vz) {
         Minecraft minecraft = Minecraft.getInstance();
-        ClientLevel level = minecraft != null ? minecraft.level : null;
+        ClientLevel level = minecraft.level;
         MinecraftParticleUnit unit = new MinecraftParticleUnit(
                 nexo,
                 particle,
@@ -301,7 +297,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
 
     public void tick() {
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft == null || minecraft.level == null) {
+        if (minecraft.level == null) {
             return;
         }
         ClientLevel level = minecraft.level;
@@ -335,7 +331,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
             return;
         }
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft == null || minecraft.level == null) {
+        if (minecraft.level == null) {
             return;
         }
         ClientLevel level = minecraft.level;
@@ -393,8 +389,8 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
     }
 
     private void sampleShape(@NotNull EmitterBase.Shape shape, @NotNull SplittableRandom random, @NotNull Vector3d outOffset, @NotNull Vector3d outDir) {
-        if (shape instanceof EmitterBase.Shape.MeshSurface meshSurface) {
-            ModelResource resource = nexo.getResource(Resource.Type.MODEL, meshSurface.model());
+        if (shape instanceof EmitterBase.Shape.MeshSurface(var modelLocation)) {
+            ModelResource resource = nexo.getResource(Resource.Type.MODEL, modelLocation);
             if (resource != null) {
                 Model model = resource.model();
                 List<Mesh> meshes = model.meshes();
@@ -523,14 +519,12 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
         float b = color.b();
         float a = color.a();
 
-        DynamicMinecraftGraphics3D graphics = new DynamicMinecraftGraphics3D((NexoMinecraft) unit.nexo(), poses, buffers, packedLight, OverlayTexture.NO_OVERLAY);
-        try {
+        try (DynamicMinecraftGraphics3D graphics = new DynamicMinecraftGraphics3D((NexoMinecraft) unit.nexo(), poses, buffers, packedLight, OverlayTexture.NO_OVERLAY)) {
             graphics.depthMode(translucent ? DepthMode.READ_ONLY : DepthMode.ENABLED);
-            if (material != null) {
-                graphics.bindMaterial(material);
-            } else {
-                graphics.bindMaterial(new Material<>(null, Color.WHITE, CullMode.DISABLED, BlendMode.ALPHA, unit.nexo().minecraft().renderLayers().translucent()));
-            }
+            graphics.bindMaterial(Objects.requireNonNullElseGet(
+                    material,
+                    () -> new Material<>(null, Color.WHITE, CullMode.DISABLED, BlendMode.ALPHA, unit.nexo().minecraft().renderLayers().translucent())
+            ));
             graphics.begin(PrimitiveType.QUADS, textured ? VertexLayout.POSITION_COLOR_TEX : VertexLayout.POSITION_COLOR);
             if (textured) {
                 graphics.vertex(cx - rx - ux, cy - ry - uy, cz - rz - uz, r, g, b, a, u0, v1);
@@ -544,8 +538,6 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
                 graphics.vertex(cx - rx + ux, cy - ry + uy, cz - rz + uz, r, g, b, a);
             }
             graphics.end();
-        } finally {
-            graphics.finish();
         }
     }
 
@@ -649,14 +641,12 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
         Material<?> material = trail.material() != null ? trail.material() : unit.feature().material();
         boolean textured = material != null && material.location() != null;
 
-        DynamicMinecraftGraphics3D graphics = new DynamicMinecraftGraphics3D((NexoMinecraft) unit.nexo(), poses, buffers, packedLight, OverlayTexture.NO_OVERLAY);
-        try {
+        try (DynamicMinecraftGraphics3D graphics = new DynamicMinecraftGraphics3D((NexoMinecraft) unit.nexo(), poses, buffers, packedLight, OverlayTexture.NO_OVERLAY)) {
             graphics.depthMode(DepthMode.READ_ONLY);
-            if (material != null) {
-                graphics.bindMaterial(material);
-            } else {
-                graphics.bindMaterial(new Material<>(null, Color.WHITE, CullMode.DISABLED, BlendMode.ALPHA, unit.nexo().minecraft().renderLayers().translucent()));
-            }
+            graphics.bindMaterial(Objects.requireNonNullElseGet(
+                    material,
+                    () -> new Material<>(null, Color.WHITE, CullMode.DISABLED, BlendMode.ALPHA, unit.nexo().minecraft().renderLayers().translucent())
+            ));
             graphics.begin(PrimitiveType.QUADS, textured ? VertexLayout.POSITION_COLOR_TEX : VertexLayout.POSITION_COLOR);
             int count = points.size();
             FloatCurve widthCurve = trail.widthOverTrail();
@@ -721,8 +711,6 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
                 }
             }
             graphics.end();
-        } finally {
-            graphics.finish();
         }
     }
 

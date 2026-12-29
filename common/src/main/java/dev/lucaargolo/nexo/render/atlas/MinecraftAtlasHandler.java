@@ -28,7 +28,6 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.util.Objects;
 import net.minecraft.util.Unit;
 import java.io.InputStream;
 import java.util.*;
@@ -73,9 +72,9 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
         List<CompletableFuture<Void>> reloads = new ArrayList<>();
 
         for (Location atlasLocation : atlasesLocations) {
-            AbstractTexture texture = manager.getTexture(NexoMinecraft.rl(atlasLocation), null);
+            AbstractTexture texture = manager.getTexture(NexoMinecraft.rl(atlasLocation), MissingTextureAtlasSprite.getTexture());
 
-            if (texture == null) {
+            if (texture == MissingTextureAtlasSprite.getTexture()) {
                 ResourceLocation rl = NexoMinecraft.rl(atlasLocation);
                 TextureAtlas atlas = new TextureAtlas(rl);
                 manager.register(rl, atlas);

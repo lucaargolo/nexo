@@ -23,6 +23,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.MutableComponent;
@@ -169,7 +171,7 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         this.format = format;
         this.drawn = true;
         activeRenderType = renderType(type);
-        if (shader() != null && nexo.getRenderingHandler().shaderHandler().deferred()) {
+        if (hasShader() && nexo.getRenderingHandler().shaderHandler().deferred()) {
             deferredAllocation = new ByteBufferBuilder(262144);
             deferredBuilder = new BufferBuilder(deferredAllocation, mode(type), activeRenderType.format());
             consumer = deferredBuilder;
@@ -335,7 +337,7 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         if (atlas == null) {
             return null;
         }
-        return Minecraft.getInstance().getTextureManager().getTexture(NexoMinecraft.rl(atlas), null) instanceof TextureAtlas
+        return Minecraft.getInstance().getTextureManager().getTexture(NexoMinecraft.rl(atlas), MissingTextureAtlasSprite.getTexture()) instanceof TextureAtlas
                 ? atlas
                 : null;
     }
@@ -345,13 +347,18 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         if (atlas == null) {
             return null;
         }
-        if (!(Minecraft.getInstance().getTextureManager().getTexture(NexoMinecraft.rl(atlas), null) instanceof TextureAtlas textureAtlas)) {
+        AbstractTexture atlasTexture = Minecraft.getInstance().getTextureManager().getTexture(NexoMinecraft.rl(atlas), MissingTextureAtlasSprite.getTexture());
+        if (!(atlasTexture instanceof TextureAtlas textureAtlas)) {
             return null;
         }
         return textureAtlas.getSprite(NexoMinecraft.rl(texture.withoutExtension()));
     }
 
     private void emit(float @NotNull [] data) {
+        VertexLayout format = this.format;
+        if (format == null) {
+            throw new IllegalStateException("Cannot add a vertex outside begin/end");
+        }
         int colorOffset = -1;
         int textureOffset = -1;
         int normalOffset = -1;
@@ -386,10 +393,14 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         }
 
         VertexConsumer actualConsumer = consumer;
+        if (actualConsumer == null) {
+            throw new IllegalStateException("Cannot add a vertex outside begin/end");
+        }
         Location texture = texture();
         TextureAtlasSprite sprite = texture == null ? null : sprite(texture);
         boolean textured = texture != null;
-        if (shader() != null && activeRenderType != null) {
+        boolean hasShader = hasShader();
+        if (hasShader && activeRenderType != null) {
             VertexFormat vertexFormat = activeRenderType.format();
             actualConsumer.addVertex(poses.last(), data[0], data[1], data[2]);
             if (vertexFormat.contains(VertexFormatElement.COLOR)) {
@@ -419,7 +430,7 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
             }
             return;
         }
-        boolean defaultTexturedShader = shader() == null && textured;
+        boolean defaultTexturedShader = !hasShader && textured;
         actualConsumer.addVertex(poses.last(), data[0], data[1], data[2]).setColor(r, g, b, a);
         if (textureOffset >= 0) {
             float u = data[textureOffset];
@@ -440,6 +451,10 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         }
     }
 
+    private boolean hasShader() {
+        return state.material != null && state.material.shader() != null;
+    }
+
     private @NotNull RenderType renderType(@NotNull PrimitiveType type) {
         VertexLayout layout = Objects.requireNonNull(format);
         Location texture = texture();
@@ -449,7 +464,7 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         Mode mcMode = mode(type);
         CullMode cull = cullMode();
         float width = lineWidth();
-        if (shader() != null) {
+        if (hasShader()) {
             return NexoRenderType.create(mcMode, textured, textureLocation, state.material, state.depth, cull, layout, width);
         }
         BlendMode blend = state.material == null ? BlendMode.DISABLED : state.material.blendMode();

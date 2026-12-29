@@ -20,7 +20,7 @@ public class WorldDimensionsMixin {
 
     @Shadow
     @Final
-    private @NotNull Map<@NotNull ResourceKey<@NotNull LevelStem>, @NotNull LevelStem> dimensions;
+    private Map<ResourceKey<LevelStem>, LevelStem> dimensions;
 
     @Inject(at = @At("RETURN"), method = "bake")
     private void nexo$indexBakedRegistry(@NotNull Registry<@NotNull LevelStem> pStemRegistry, @NotNull CallbackInfoReturnable<WorldDimensions.Complete> cir) {

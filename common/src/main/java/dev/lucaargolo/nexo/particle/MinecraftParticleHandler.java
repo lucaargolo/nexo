@@ -164,7 +164,8 @@ public class MinecraftParticleHandler {
         }
 
         if (receiver instanceof MinecraftWorldUnit worldUnit) {
-            if (worldUnit.liveLevel() instanceof ServerLevel serverLevel) {
+            Level liveLevel = worldUnit.liveLevel();
+            if (liveLevel instanceof ServerLevel serverLevel) {
                 if (particle instanceof MinecraftParticle) {
                     for (ServerPlayer player : serverLevel.players()) {
                         sendVanillaToPlayer(player, particle, sampleUnit, count, spread, force);
@@ -331,9 +332,12 @@ public class MinecraftParticleHandler {
             sendEmitterPacket(entityUnit, new SpawnEmitterPayload(id, emitter.location(), new Vector3d(pos), -1, force));
             return new ServerEmitterUnit(emitter, id, List.of(entityUnit));
         }
-        if (receiver instanceof MinecraftWorldUnit worldUnit && worldUnit.liveLevel() instanceof ServerLevel) {
-            sendEmitterPacket(worldUnit, new SpawnEmitterPayload(id, emitter.location(), new Vector3d(pos), -1, force));
-            return new ServerEmitterUnit(emitter, id, List.of(worldUnit));
+        if (receiver instanceof MinecraftWorldUnit worldUnit) {
+            Level liveLevel = worldUnit.liveLevel();
+            if (liveLevel instanceof ServerLevel) {
+                sendEmitterPacket(worldUnit, new SpawnEmitterPayload(id, emitter.location(), new Vector3d(pos), -1, force));
+                return new ServerEmitterUnit(emitter, id, List.of(worldUnit));
+            }
         }
         if (nexo.getSide().isClient()) {
             addClientEmitter(id, emitter, pos, -1, force);
@@ -473,10 +477,11 @@ public class MinecraftParticleHandler {
         if (options != null) {
             Vector3d pos = unit.position();
             Vector3d vel = unit.velocity();
+            ServerLevel serverLevel = player.serverLevel();
             if (count == 1 && spread.lengthSquared() == 0.0 && vel.lengthSquared() > 0.0) {
-                player.serverLevel().sendParticles(player, options, force, pos.x, pos.y, pos.z, 0, vel.x, vel.y, vel.z, 1.0);
+                serverLevel.sendParticles(player, options, force, pos.x, pos.y, pos.z, 0, vel.x, vel.y, vel.z, 1.0);
             } else {
-                player.serverLevel().sendParticles(player, options, force, pos.x, pos.y, pos.z, count, spread.x, spread.y, spread.z, vel.length());
+                serverLevel.sendParticles(player, options, force, pos.x, pos.y, pos.z, count, spread.x, spread.y, spread.z, vel.length());
             }
         }
     }

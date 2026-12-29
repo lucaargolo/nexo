@@ -52,7 +52,7 @@ public final class WavAudioLoader implements AudioLoader {
             int chunkSize = buf.getInt(pos + 4);
             pos += 8;
             if (chunkSize < 0 || pos + chunkSize > data.length) {
-                chunkSize = Math.max(0, Math.min(chunkSize, data.length - pos));
+                chunkSize = Math.clamp(chunkSize, 0, data.length - pos);
             }
 
             // "fmt " in little-endian: 0x20746d66
@@ -123,7 +123,7 @@ public final class WavAudioLoader implements AudioLoader {
             ByteBuffer in = ByteBuffer.wrap(raw).order(ByteOrder.LITTLE_ENDIAN);
             byte[] out = new byte[samples * 2];
             for (int i = 0; i < samples; i++) {
-                float f = Math.max(-1.0F, Math.min(1.0F, in.getFloat(i * 4)));
+                float f = Math.clamp(in.getFloat(i * 4), -1.0F, 1.0F);
                 int sample = Math.round(f * 32767.0F);
                 out[i * 2] = (byte) (sample & 0xFF);
                 out[i * 2 + 1] = (byte) ((sample >> 8) & 0xFF);

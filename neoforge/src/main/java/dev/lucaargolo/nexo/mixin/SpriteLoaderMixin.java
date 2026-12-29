@@ -21,7 +21,7 @@ public class SpriteLoaderMixin {
 
     @Final
     @Shadow
-    private @NotNull ResourceLocation location;
+    private ResourceLocation location;
 
     @ModifyVariable(method = "stitch", at = @At("HEAD"), argsOnly = true)
     private @NotNull List<@NotNull SpriteContents> nexo$injectSprites(@NotNull List<@NotNull SpriteContents> contents) {

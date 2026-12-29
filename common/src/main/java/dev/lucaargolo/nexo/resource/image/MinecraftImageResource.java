@@ -16,7 +16,7 @@ public final class MinecraftImageResource extends ImageResource {
 
     private final boolean resolved;
 
-    private MinecraftImageResource(@NotNull Location location, boolean resolved, @NotNull Supplier<@NotNull Image> supplier) {
+    private MinecraftImageResource(@NotNull Location location, boolean resolved, @NotNull Supplier<@Nullable Image> supplier) {
         super(location, supplier);
         this.resolved = resolved;
     }

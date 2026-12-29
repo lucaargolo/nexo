@@ -24,6 +24,7 @@ import java.util.Map;
 @Mixin(AttributeMap.class)
 public abstract class AttributeMapMixin implements AttributeOwnerMixed {
 
+    @SuppressWarnings("MismatchedQueryAndUpdateOfCollection")
     @Shadow
     @Final
     private Map<Holder<Attribute>, AttributeInstance> attributes;

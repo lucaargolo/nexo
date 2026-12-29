@@ -171,7 +171,8 @@ public class SimpleData<T> extends DataBase<T> {
 
     private final @NotNull T initial;
     private final @NotNull List<@NotNull Entry<T, ?>> entries;
-    private final @NotNull Function<Object[], @NotNull T> factory;
+    private final @NotNull Function<@NotNull ByteBuffer, @NotNull T> reader;
+    private final @NotNull Function<@NotNull JsonObject, @NotNull T> deserializer;
     private final boolean persistent;
     private final boolean synced;
     private final @NotNull List<@NotNull Tag> tags;
@@ -180,7 +181,8 @@ public class SimpleData<T> extends DataBase<T> {
             @NotNull Supplier<Role> role,
             @NotNull T initial,
             @NotNull List<@NotNull Entry<T, ?>> entries,
-            @NotNull Function<Object[], @NotNull T> factory,
+            @NotNull Function<@NotNull ByteBuffer, @NotNull T> reader,
+            @NotNull Function<@NotNull JsonObject, @NotNull T> deserializer,
             boolean persistent,
             boolean synced,
             @NotNull List<@NotNull Tag> tags
@@ -188,7 +190,8 @@ public class SimpleData<T> extends DataBase<T> {
         super(role);
         this.initial = Objects.requireNonNull(initial, "initial");
         this.entries = List.copyOf(Objects.requireNonNull(entries, "entries"));
-        this.factory = Objects.requireNonNull(factory, "factory");
+        this.reader = Objects.requireNonNull(reader, "reader");
+        this.deserializer = Objects.requireNonNull(deserializer, "deserializer");
         this.persistent = persistent;
         this.synced = synced;
         this.tags = List.copyOf(Objects.requireNonNull(tags, "tags"));
@@ -228,11 +231,7 @@ public class SimpleData<T> extends DataBase<T> {
 
     @Override
     public @NotNull T read(@NotNull ByteBuffer buffer) {
-        Object[] values = new Object[this.entries.size()];
-        for (int i = 0; i < this.entries.size(); i++) {
-            values[i] = this.entries.get(i).read(buffer);
-        }
-        return this.factory.apply(values);
+        return this.reader.apply(buffer);
     }
 
     @Override
@@ -246,13 +245,7 @@ public class SimpleData<T> extends DataBase<T> {
 
     @Override
     public @NotNull T deserialize(@NotNull JsonElement element) {
-        JsonObject obj = element.getAsJsonObject();
-        Object[] values = new Object[this.entries.size()];
-        for (int i = 0; i < this.entries.size(); i++) {
-            Entry<T, ?> entry = this.entries.get(i);
-            values[i] = entry.deserialize(obj.get(entry.name()));
-        }
-        return this.factory.apply(values);
+        return this.deserializer.apply(element.getAsJsonObject());
     }
 
     @Override
@@ -264,64 +257,70 @@ public class SimpleData<T> extends DataBase<T> {
         return new Builder<>(initial);
     }
 
-    @SuppressWarnings({"unchecked", "TypeParameterUnusedInFormals", "NullAway"})
-    private static <F> @NotNull F unchecked(@Nullable Object value) {
-        return (F) value;
-    }
-
     @FunctionalInterface
     public interface Factory3<A, B, C, R> {
 
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c);
+        @NotNull R apply(@Nullable A a, @Nullable B b, @Nullable C c);
 
     }
 
     @FunctionalInterface
     public interface Factory4<A, B, C, D, R> {
 
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d);
+        @NotNull R apply(@Nullable A a, @Nullable B b, @Nullable C c, @Nullable D d);
 
     }
 
     @FunctionalInterface
     public interface Factory5<A, B, C, D, E, R> {
 
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e);
+        @NotNull R apply(@Nullable A a, @Nullable B b, @Nullable C c, @Nullable D d, @Nullable E e);
 
     }
 
     @FunctionalInterface
     public interface Factory6<A, B, C, D, E, F, R> {
 
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f);
+        @NotNull R apply(@Nullable A a, @Nullable B b, @Nullable C c, @Nullable D d, @Nullable E e, @Nullable F f);
 
     }
 
     @FunctionalInterface
     public interface Factory7<A, B, C, D, E, F, G, R> {
 
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f, @NotNull G g);
+        @NotNull R apply(@Nullable A a, @Nullable B b, @Nullable C c, @Nullable D d, @Nullable E e, @Nullable F f, @Nullable G g);
 
     }
 
     @FunctionalInterface
     public interface Factory8<A, B, C, D, E, F, G, H, R> {
 
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f, @NotNull G g, @NotNull H h);
+        @NotNull R apply(@Nullable A a, @Nullable B b, @Nullable C c, @Nullable D d, @Nullable E e, @Nullable F f, @Nullable G g, @Nullable H h);
 
     }
 
     @FunctionalInterface
     public interface Factory9<A, B, C, D, E, F, G, H, I, R> {
 
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f, @NotNull G g, @NotNull H h, @NotNull I i);
+        @NotNull R apply(@Nullable A a, @Nullable B b, @Nullable C c, @Nullable D d, @Nullable E e, @Nullable F f, @Nullable G g, @Nullable H h, @Nullable I i);
 
     }
 
     @FunctionalInterface
     public interface Factory10<A, B, C, D, E, F, G, H, I, J, R> {
 
-        @NotNull R apply(@NotNull A a, @NotNull B b, @NotNull C c, @NotNull D d, @NotNull E e, @NotNull F f, @NotNull G g, @NotNull H h, @NotNull I i, @NotNull J j);
+        @NotNull R apply(
+                @Nullable A a,
+                @Nullable B b,
+                @Nullable C c,
+                @Nullable D d,
+                @Nullable E e,
+                @Nullable F f,
+                @Nullable G g,
+                @Nullable H h,
+                @Nullable I i,
+                @Nullable J j
+        );
 
     }
 
@@ -329,17 +328,17 @@ public class SimpleData<T> extends DataBase<T> {
     public interface Factory11<A, B, C, D, E, F, G, H, I, J, K, R> {
 
         @NotNull R apply(
-                @NotNull A a,
-                @NotNull B b,
-                @NotNull C c,
-                @NotNull D d,
-                @NotNull E e,
-                @NotNull F f,
-                @NotNull G g,
-                @NotNull H h,
-                @NotNull I i,
-                @NotNull J j,
-                @NotNull K k
+                @Nullable A a,
+                @Nullable B b,
+                @Nullable C c,
+                @Nullable D d,
+                @Nullable E e,
+                @Nullable F f,
+                @Nullable G g,
+                @Nullable H h,
+                @Nullable I i,
+                @Nullable J j,
+                @Nullable K k
         );
 
     }
@@ -348,18 +347,18 @@ public class SimpleData<T> extends DataBase<T> {
     public interface Factory12<A, B, C, D, E, F, G, H, I, J, K, L, R> {
 
         @NotNull R apply(
-                @NotNull A a,
-                @NotNull B b,
-                @NotNull C c,
-                @NotNull D d,
-                @NotNull E e,
-                @NotNull F f,
-                @NotNull G g,
-                @NotNull H h,
-                @NotNull I i,
-                @NotNull J j,
-                @NotNull K k,
-                @NotNull L l
+                @Nullable A a,
+                @Nullable B b,
+                @Nullable C c,
+                @Nullable D d,
+                @Nullable E e,
+                @Nullable F f,
+                @Nullable G g,
+                @Nullable H h,
+                @Nullable I i,
+                @Nullable J j,
+                @Nullable K k,
+                @Nullable L l
         );
 
     }
@@ -369,7 +368,8 @@ public class SimpleData<T> extends DataBase<T> {
         private final @NotNull T initial;
         private final @NotNull List<@NotNull Entry<T, ?>> entries = new ArrayList<>();
         private final @NotNull Set<@NotNull String> names = new HashSet<>();
-        private @Nullable Function<Object[], @NotNull T> factory;
+        private @Nullable Function<@NotNull ByteBuffer, @NotNull T> reader;
+        private @Nullable Function<@NotNull JsonObject, @NotNull T> deserializer;
         private @NotNull Supplier<Role> role = () -> null;
         private boolean persistent = true;
         private boolean synced = true;
@@ -401,13 +401,11 @@ public class SimpleData<T> extends DataBase<T> {
         }
 
         public <A> @NotNull Step1<T, A> field(@NotNull String name, @NotNull DataBase<A> data, @NotNull Function<@NotNull T, @NotNull A> getter) {
-            this.add(name, data, getter, false);
-            return new Step1<>(this);
+            return new Step1<>(this, this.add(name, data, getter, false));
         }
 
         public <A> @NotNull Step1<T, @Nullable A> nullableField(@NotNull String name, @NotNull DataBase<A> data, @NotNull Function<@NotNull T, @Nullable A> getter) {
-            this.add(name, data, getter, true);
-            return new Step1<>(this);
+            return new Step1<>(this, this.add(name, data, getter, true));
         }
 
         public @NotNull Builder<T> tag(@NotNull Tag tag) {
@@ -416,24 +414,30 @@ public class SimpleData<T> extends DataBase<T> {
         }
 
         public @NotNull SimpleData<T> build() {
-            if (this.factory == null) {
+            if (this.reader == null || this.deserializer == null) {
                 throw new IllegalStateException("Data factory must be configured via apply(...)");
             }
-            return new SimpleData<>(this.role, this.initial, this.entries, this.factory, this.persistent, this.synced, this.tags);
+            return new SimpleData<>(this.role, this.initial, this.entries, this.reader, this.deserializer, this.persistent, this.synced, this.tags);
         }
 
-        private <F> void add(@NotNull String name, @NotNull DataBase<F> data, @NotNull Function<@NotNull T, @Nullable F> getter, boolean nullable) {
+        private <F> @NotNull Entry<T, F> add(@NotNull String name, @NotNull DataBase<F> data, @NotNull Function<@NotNull T, @Nullable F> getter, boolean nullable) {
             Objects.requireNonNull(name, "name");
             Objects.requireNonNull(data, "data");
             Objects.requireNonNull(getter, "getter");
             if (!this.names.add(name)) {
                 throw new IllegalArgumentException("Duplicate data field: " + name);
             }
-            this.entries.add(new Entry<>(name, data, getter, nullable));
+            Entry<T, F> entry = new Entry<>(name, data, getter, nullable);
+            this.entries.add(entry);
+            return entry;
         }
 
-        private @NotNull Builder<T> withFactory(@NotNull Function<Object[], @NotNull T> factory) {
-            this.factory = Objects.requireNonNull(factory, "factory");
+        private @NotNull Builder<T> withCodecs(
+                @NotNull Function<@NotNull ByteBuffer, @NotNull T> reader,
+                @NotNull Function<@NotNull JsonObject, @NotNull T> deserializer
+        ) {
+            this.reader = Objects.requireNonNull(reader, "reader");
+            this.deserializer = Objects.requireNonNull(deserializer, "deserializer");
             return this;
         }
 
@@ -442,14 +446,15 @@ public class SimpleData<T> extends DataBase<T> {
     public static final class Step1<T, A> {
 
         private final @NotNull Builder<T> builder;
+        private final @NotNull Entry<T, A> a;
 
-        private Step1(@NotNull Builder<T> builder) {
+        private Step1(@NotNull Builder<T> builder, @NotNull Entry<T, A> a) {
             this.builder = builder;
+            this.a = a;
         }
 
         public <B> @NotNull Step2<T, A, B> field(@NotNull String name, @NotNull DataBase<B> data, @NotNull Function<@NotNull T, @NotNull B> getter) {
-            this.builder.add(name, data, getter, false);
-            return new Step2<>(this.builder);
+            return new Step2<>(this.builder, this.a, this.builder.add(name, data, getter, false));
         }
 
         public <B> @NotNull Step2<T, A, @Nullable B> nullableField(
@@ -457,12 +462,11 @@ public class SimpleData<T> extends DataBase<T> {
                 @NotNull DataBase<B> data,
                 @NotNull Function<@NotNull T, @Nullable B> getter
         ) {
-            this.builder.add(name, data, getter, true);
-            return new Step2<>(this.builder);
+            return new Step2<>(this.builder, this.a, this.builder.add(name, data, getter, true));
         }
 
         public @NotNull Builder<T> apply(@NotNull Function<A, @NotNull T> factory) {
-            return this.builder.withFactory(v -> factory.apply(unchecked(v[0])));
+            return this.builder.withCodecs(buf -> factory.apply(this.a.read(buf)), obj -> factory.apply(this.a.deserialize(obj)));
         }
 
     }
@@ -470,14 +474,17 @@ public class SimpleData<T> extends DataBase<T> {
     public static final class Step2<T, A, B> {
 
         private final @NotNull Builder<T> builder;
+        private final @NotNull Entry<T, A> a;
+        private final @NotNull Entry<T, B> b;
 
-        private Step2(@NotNull Builder<T> builder) {
+        private Step2(@NotNull Builder<T> builder, @NotNull Entry<T, A> a, @NotNull Entry<T, B> b) {
             this.builder = builder;
+            this.a = a;
+            this.b = b;
         }
 
         public <C> @NotNull Step3<T, A, B, C> field(@NotNull String name, @NotNull DataBase<C> data, @NotNull Function<@NotNull T, @NotNull C> getter) {
-            this.builder.add(name, data, getter, false);
-            return new Step3<>(this.builder);
+            return new Step3<>(this.builder, this.a, this.b, this.builder.add(name, data, getter, false));
         }
 
         public <C> @NotNull Step3<T, A, B, @Nullable C> nullableField(
@@ -485,12 +492,14 @@ public class SimpleData<T> extends DataBase<T> {
                 @NotNull DataBase<C> data,
                 @NotNull Function<@NotNull T, @Nullable C> getter
         ) {
-            this.builder.add(name, data, getter, true);
-            return new Step3<>(this.builder);
+            return new Step3<>(this.builder, this.a, this.b, this.builder.add(name, data, getter, true));
         }
 
         public @NotNull Builder<T> apply(@NotNull BiFunction<A, B, @NotNull T> factory) {
-            return this.builder.withFactory(v -> factory.apply(unchecked(v[0]), unchecked(v[1])));
+            return this.builder.withCodecs(
+                    buf -> factory.apply(this.a.read(buf), this.b.read(buf)),
+                    obj -> factory.apply(this.a.deserialize(obj), this.b.deserialize(obj))
+            );
         }
 
     }
@@ -498,14 +507,19 @@ public class SimpleData<T> extends DataBase<T> {
     public static final class Step3<T, A, B, C> {
 
         private final @NotNull Builder<T> builder;
+        private final @NotNull Entry<T, A> a;
+        private final @NotNull Entry<T, B> b;
+        private final @NotNull Entry<T, C> c;
 
-        private Step3(@NotNull Builder<T> builder) {
+        private Step3(@NotNull Builder<T> builder, @NotNull Entry<T, A> a, @NotNull Entry<T, B> b, @NotNull Entry<T, C> c) {
             this.builder = builder;
+            this.a = a;
+            this.b = b;
+            this.c = c;
         }
 
         public <D> @NotNull Step4<T, A, B, C, D> field(@NotNull String name, @NotNull DataBase<D> data, @NotNull Function<@NotNull T, @NotNull D> getter) {
-            this.builder.add(name, data, getter, false);
-            return new Step4<>(this.builder);
+            return new Step4<>(this.builder, this.a, this.b, this.c, this.builder.add(name, data, getter, false));
         }
 
         public <D> @NotNull Step4<T, A, B, C, @Nullable D> nullableField(
@@ -513,12 +527,14 @@ public class SimpleData<T> extends DataBase<T> {
                 @NotNull DataBase<D> data,
                 @NotNull Function<@NotNull T, @Nullable D> getter
         ) {
-            this.builder.add(name, data, getter, true);
-            return new Step4<>(this.builder);
+            return new Step4<>(this.builder, this.a, this.b, this.c, this.builder.add(name, data, getter, true));
         }
 
         public @NotNull Builder<T> apply(@NotNull Factory3<A, B, C, T> factory) {
-            return this.builder.withFactory(v -> factory.apply(unchecked(v[0]), unchecked(v[1]), unchecked(v[2])));
+            return this.builder.withCodecs(
+                    buf -> factory.apply(this.a.read(buf), this.b.read(buf), this.c.read(buf)),
+                    obj -> factory.apply(this.a.deserialize(obj), this.b.deserialize(obj), this.c.deserialize(obj))
+            );
         }
 
     }
@@ -526,14 +542,21 @@ public class SimpleData<T> extends DataBase<T> {
     public static final class Step4<T, A, B, C, D> {
 
         private final @NotNull Builder<T> builder;
+        private final @NotNull Entry<T, A> a;
+        private final @NotNull Entry<T, B> b;
+        private final @NotNull Entry<T, C> c;
+        private final @NotNull Entry<T, D> d;
 
-        private Step4(@NotNull Builder<T> builder) {
+        private Step4(@NotNull Builder<T> builder, @NotNull Entry<T, A> a, @NotNull Entry<T, B> b, @NotNull Entry<T, C> c, @NotNull Entry<T, D> d) {
             this.builder = builder;
+            this.a = a;
+            this.b = b;
+            this.c = c;
+            this.d = d;
         }
 
         public <E> @NotNull Step5<T, A, B, C, D, E> field(@NotNull String name, @NotNull DataBase<E> data, @NotNull Function<@NotNull T, @NotNull E> getter) {
-            this.builder.add(name, data, getter, false);
-            return new Step5<>(this.builder);
+            return new Step5<>(this.builder, this.a, this.b, this.c, this.d, this.builder.add(name, data, getter, false));
         }
 
         public <E> @NotNull Step5<T, A, B, C, D, @Nullable E> nullableField(
@@ -541,12 +564,14 @@ public class SimpleData<T> extends DataBase<T> {
                 @NotNull DataBase<E> data,
                 @NotNull Function<@NotNull T, @Nullable E> getter
         ) {
-            this.builder.add(name, data, getter, true);
-            return new Step5<>(this.builder);
+            return new Step5<>(this.builder, this.a, this.b, this.c, this.d, this.builder.add(name, data, getter, true));
         }
 
         public @NotNull Builder<T> apply(@NotNull Factory4<A, B, C, D, T> factory) {
-            return this.builder.withFactory(v -> factory.apply(unchecked(v[0]), unchecked(v[1]), unchecked(v[2]), unchecked(v[3])));
+            return this.builder.withCodecs(
+                    buf -> factory.apply(this.a.read(buf), this.b.read(buf), this.c.read(buf), this.d.read(buf)),
+                    obj -> factory.apply(this.a.deserialize(obj), this.b.deserialize(obj), this.c.deserialize(obj), this.d.deserialize(obj))
+            );
         }
 
     }
@@ -554,14 +579,30 @@ public class SimpleData<T> extends DataBase<T> {
     public static final class Step5<T, A, B, C, D, E> {
 
         private final @NotNull Builder<T> builder;
+        private final @NotNull Entry<T, A> a;
+        private final @NotNull Entry<T, B> b;
+        private final @NotNull Entry<T, C> c;
+        private final @NotNull Entry<T, D> d;
+        private final @NotNull Entry<T, E> e;
 
-        private Step5(@NotNull Builder<T> builder) {
+        private Step5(
+                @NotNull Builder<T> builder,
+                @NotNull Entry<T, A> a,
+                @NotNull Entry<T, B> b,
+                @NotNull Entry<T, C> c,
+                @NotNull Entry<T, D> d,
+                @NotNull Entry<T, E> e
+        ) {
             this.builder = builder;
+            this.a = a;
+            this.b = b;
+            this.c = c;
+            this.d = d;
+            this.e = e;
         }
 
         public <F> @NotNull Step6<T, A, B, C, D, E, F> field(@NotNull String name, @NotNull DataBase<F> data, @NotNull Function<@NotNull T, @NotNull F> getter) {
-            this.builder.add(name, data, getter, false);
-            return new Step6<>(this.builder);
+            return new Step6<>(this.builder, this.a, this.b, this.c, this.d, this.e, this.builder.add(name, data, getter, false));
         }
 
         public <F> @NotNull Step6<T, A, B, C, D, E, @Nullable F> nullableField(
@@ -569,12 +610,14 @@ public class SimpleData<T> extends DataBase<T> {
                 @NotNull DataBase<F> data,
                 @NotNull Function<@NotNull T, @Nullable F> getter
         ) {
-            this.builder.add(name, data, getter, true);
-            return new Step6<>(this.builder);
+            return new Step6<>(this.builder, this.a, this.b, this.c, this.d, this.e, this.builder.add(name, data, getter, true));
         }
 
         public @NotNull Builder<T> apply(@NotNull Factory5<A, B, C, D, E, T> factory) {
-            return this.builder.withFactory(v -> factory.apply(unchecked(v[0]), unchecked(v[1]), unchecked(v[2]), unchecked(v[3]), unchecked(v[4])));
+            return this.builder.withCodecs(
+                    buf -> factory.apply(this.a.read(buf), this.b.read(buf), this.c.read(buf), this.d.read(buf), this.e.read(buf)),
+                    obj -> factory.apply(this.a.deserialize(obj), this.b.deserialize(obj), this.c.deserialize(obj), this.d.deserialize(obj), this.e.deserialize(obj))
+            );
         }
 
     }
@@ -582,14 +625,33 @@ public class SimpleData<T> extends DataBase<T> {
     public static final class Step6<T, A, B, C, D, E, F> {
 
         private final @NotNull Builder<T> builder;
+        private final @NotNull Entry<T, A> a;
+        private final @NotNull Entry<T, B> b;
+        private final @NotNull Entry<T, C> c;
+        private final @NotNull Entry<T, D> d;
+        private final @NotNull Entry<T, E> e;
+        private final @NotNull Entry<T, F> f;
 
-        private Step6(@NotNull Builder<T> builder) {
+        private Step6(
+                @NotNull Builder<T> builder,
+                @NotNull Entry<T, A> a,
+                @NotNull Entry<T, B> b,
+                @NotNull Entry<T, C> c,
+                @NotNull Entry<T, D> d,
+                @NotNull Entry<T, E> e,
+                @NotNull Entry<T, F> f
+        ) {
             this.builder = builder;
+            this.a = a;
+            this.b = b;
+            this.c = c;
+            this.d = d;
+            this.e = e;
+            this.f = f;
         }
 
         public <G> @NotNull Step7<T, A, B, C, D, E, F, G> field(@NotNull String name, @NotNull DataBase<G> data, @NotNull Function<@NotNull T, @NotNull G> getter) {
-            this.builder.add(name, data, getter, false);
-            return new Step7<>(this.builder);
+            return new Step7<>(this.builder, this.a, this.b, this.c, this.d, this.e, this.f, this.builder.add(name, data, getter, false));
         }
 
         public <G> @NotNull Step7<T, A, B, C, D, E, F, @Nullable G> nullableField(
@@ -597,12 +659,14 @@ public class SimpleData<T> extends DataBase<T> {
                 @NotNull DataBase<G> data,
                 @NotNull Function<@NotNull T, @Nullable G> getter
         ) {
-            this.builder.add(name, data, getter, true);
-            return new Step7<>(this.builder);
+            return new Step7<>(this.builder, this.a, this.b, this.c, this.d, this.e, this.f, this.builder.add(name, data, getter, true));
         }
 
         public @NotNull Builder<T> apply(@NotNull Factory6<A, B, C, D, E, F, T> factory) {
-            return this.builder.withFactory(v -> factory.apply(unchecked(v[0]), unchecked(v[1]), unchecked(v[2]), unchecked(v[3]), unchecked(v[4]), unchecked(v[5])));
+            return this.builder.withCodecs(
+                    buf -> factory.apply(this.a.read(buf), this.b.read(buf), this.c.read(buf), this.d.read(buf), this.e.read(buf), this.f.read(buf)),
+                    obj -> factory.apply(this.a.deserialize(obj), this.b.deserialize(obj), this.c.deserialize(obj), this.d.deserialize(obj), this.e.deserialize(obj), this.f.deserialize(obj))
+            );
         }
 
     }
@@ -610,9 +674,32 @@ public class SimpleData<T> extends DataBase<T> {
     public static final class Step7<T, A, B, C, D, E, F, G> {
 
         private final @NotNull Builder<T> builder;
+        private final @NotNull Entry<T, A> a;
+        private final @NotNull Entry<T, B> b;
+        private final @NotNull Entry<T, C> c;
+        private final @NotNull Entry<T, D> d;
+        private final @NotNull Entry<T, E> e;
+        private final @NotNull Entry<T, F> f;
+        private final @NotNull Entry<T, G> g;
 
-        private Step7(@NotNull Builder<T> builder) {
+        private Step7(
+                @NotNull Builder<T> builder,
+                @NotNull Entry<T, A> a,
+                @NotNull Entry<T, B> b,
+                @NotNull Entry<T, C> c,
+                @NotNull Entry<T, D> d,
+                @NotNull Entry<T, E> e,
+                @NotNull Entry<T, F> f,
+                @NotNull Entry<T, G> g
+        ) {
             this.builder = builder;
+            this.a = a;
+            this.b = b;
+            this.c = c;
+            this.d = d;
+            this.e = e;
+            this.f = f;
+            this.g = g;
         }
 
         public <H> @NotNull Step8<T, A, B, C, D, E, F, G, H> field(
@@ -620,8 +707,7 @@ public class SimpleData<T> extends DataBase<T> {
                 @NotNull DataBase<H> data,
                 @NotNull Function<@NotNull T, @NotNull H> getter
         ) {
-            this.builder.add(name, data, getter, false);
-            return new Step8<>(this.builder);
+            return new Step8<>(this.builder, this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.builder.add(name, data, getter, false));
         }
 
         public <H> @NotNull Step8<T, A, B, C, D, E, F, G, @Nullable H> nullableField(
@@ -629,12 +715,22 @@ public class SimpleData<T> extends DataBase<T> {
                 @NotNull DataBase<H> data,
                 @NotNull Function<@NotNull T, @Nullable H> getter
         ) {
-            this.builder.add(name, data, getter, true);
-            return new Step8<>(this.builder);
+            return new Step8<>(this.builder, this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.builder.add(name, data, getter, true));
         }
 
         public @NotNull Builder<T> apply(@NotNull Factory7<A, B, C, D, E, F, G, T> factory) {
-            return this.builder.withFactory(v -> factory.apply(unchecked(v[0]), unchecked(v[1]), unchecked(v[2]), unchecked(v[3]), unchecked(v[4]), unchecked(v[5]), unchecked(v[6])));
+            return this.builder.withCodecs(
+                    buf -> factory.apply(this.a.read(buf), this.b.read(buf), this.c.read(buf), this.d.read(buf), this.e.read(buf), this.f.read(buf), this.g.read(buf)),
+                    obj -> factory.apply(
+                            this.a.deserialize(obj),
+                            this.b.deserialize(obj),
+                            this.c.deserialize(obj),
+                            this.d.deserialize(obj),
+                            this.e.deserialize(obj),
+                            this.f.deserialize(obj),
+                            this.g.deserialize(obj)
+                    )
+            );
         }
 
     }
@@ -642,9 +738,35 @@ public class SimpleData<T> extends DataBase<T> {
     public static final class Step8<T, A, B, C, D, E, F, G, H> {
 
         private final @NotNull Builder<T> builder;
+        private final @NotNull Entry<T, A> a;
+        private final @NotNull Entry<T, B> b;
+        private final @NotNull Entry<T, C> c;
+        private final @NotNull Entry<T, D> d;
+        private final @NotNull Entry<T, E> e;
+        private final @NotNull Entry<T, F> f;
+        private final @NotNull Entry<T, G> g;
+        private final @NotNull Entry<T, H> h;
 
-        private Step8(@NotNull Builder<T> builder) {
+        private Step8(
+                @NotNull Builder<T> builder,
+                @NotNull Entry<T, A> a,
+                @NotNull Entry<T, B> b,
+                @NotNull Entry<T, C> c,
+                @NotNull Entry<T, D> d,
+                @NotNull Entry<T, E> e,
+                @NotNull Entry<T, F> f,
+                @NotNull Entry<T, G> g,
+                @NotNull Entry<T, H> h
+        ) {
             this.builder = builder;
+            this.a = a;
+            this.b = b;
+            this.c = c;
+            this.d = d;
+            this.e = e;
+            this.f = f;
+            this.g = g;
+            this.h = h;
         }
 
         public <I> @NotNull Step9<T, A, B, C, D, E, F, G, H, I> field(
@@ -652,8 +774,7 @@ public class SimpleData<T> extends DataBase<T> {
                 @NotNull DataBase<I> data,
                 @NotNull Function<@NotNull T, @NotNull I> getter
         ) {
-            this.builder.add(name, data, getter, false);
-            return new Step9<>(this.builder);
+            return new Step9<>(this.builder, this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.builder.add(name, data, getter, false));
         }
 
         public <I> @NotNull Step9<T, A, B, C, D, E, F, G, H, @Nullable I> nullableField(
@@ -661,12 +782,32 @@ public class SimpleData<T> extends DataBase<T> {
                 @NotNull DataBase<I> data,
                 @NotNull Function<@NotNull T, @Nullable I> getter
         ) {
-            this.builder.add(name, data, getter, true);
-            return new Step9<>(this.builder);
+            return new Step9<>(this.builder, this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.builder.add(name, data, getter, true));
         }
 
         public @NotNull Builder<T> apply(@NotNull Factory8<A, B, C, D, E, F, G, H, T> factory) {
-            return this.builder.withFactory(v -> factory.apply(unchecked(v[0]), unchecked(v[1]), unchecked(v[2]), unchecked(v[3]), unchecked(v[4]), unchecked(v[5]), unchecked(v[6]), unchecked(v[7])));
+            return this.builder.withCodecs(
+                    buf -> factory.apply(
+                            this.a.read(buf),
+                            this.b.read(buf),
+                            this.c.read(buf),
+                            this.d.read(buf),
+                            this.e.read(buf),
+                            this.f.read(buf),
+                            this.g.read(buf),
+                            this.h.read(buf)
+                    ),
+                    obj -> factory.apply(
+                            this.a.deserialize(obj),
+                            this.b.deserialize(obj),
+                            this.c.deserialize(obj),
+                            this.d.deserialize(obj),
+                            this.e.deserialize(obj),
+                            this.f.deserialize(obj),
+                            this.g.deserialize(obj),
+                            this.h.deserialize(obj)
+                    )
+            );
         }
 
     }
@@ -674,9 +815,38 @@ public class SimpleData<T> extends DataBase<T> {
     public static final class Step9<T, A, B, C, D, E, F, G, H, I> {
 
         private final @NotNull Builder<T> builder;
+        private final @NotNull Entry<T, A> a;
+        private final @NotNull Entry<T, B> b;
+        private final @NotNull Entry<T, C> c;
+        private final @NotNull Entry<T, D> d;
+        private final @NotNull Entry<T, E> e;
+        private final @NotNull Entry<T, F> f;
+        private final @NotNull Entry<T, G> g;
+        private final @NotNull Entry<T, H> h;
+        private final @NotNull Entry<T, I> i;
 
-        private Step9(@NotNull Builder<T> builder) {
+        private Step9(
+                @NotNull Builder<T> builder,
+                @NotNull Entry<T, A> a,
+                @NotNull Entry<T, B> b,
+                @NotNull Entry<T, C> c,
+                @NotNull Entry<T, D> d,
+                @NotNull Entry<T, E> e,
+                @NotNull Entry<T, F> f,
+                @NotNull Entry<T, G> g,
+                @NotNull Entry<T, H> h,
+                @NotNull Entry<T, I> i
+        ) {
             this.builder = builder;
+            this.a = a;
+            this.b = b;
+            this.c = c;
+            this.d = d;
+            this.e = e;
+            this.f = f;
+            this.g = g;
+            this.h = h;
+            this.i = i;
         }
 
         public <J> @NotNull Step10<T, A, B, C, D, E, F, G, H, I, J> field(
@@ -684,8 +854,7 @@ public class SimpleData<T> extends DataBase<T> {
                 @NotNull DataBase<J> data,
                 @NotNull Function<@NotNull T, @NotNull J> getter
         ) {
-            this.builder.add(name, data, getter, false);
-            return new Step10<>(this.builder);
+            return new Step10<>(this.builder, this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.builder.add(name, data, getter, false));
         }
 
         public <J> @NotNull Step10<T, A, B, C, D, E, F, G, H, I, @Nullable J> nullableField(
@@ -693,12 +862,34 @@ public class SimpleData<T> extends DataBase<T> {
                 @NotNull DataBase<J> data,
                 @NotNull Function<@NotNull T, @Nullable J> getter
         ) {
-            this.builder.add(name, data, getter, true);
-            return new Step10<>(this.builder);
+            return new Step10<>(this.builder, this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.builder.add(name, data, getter, true));
         }
 
         public @NotNull Builder<T> apply(@NotNull Factory9<A, B, C, D, E, F, G, H, I, T> factory) {
-            return this.builder.withFactory(v -> factory.apply(unchecked(v[0]), unchecked(v[1]), unchecked(v[2]), unchecked(v[3]), unchecked(v[4]), unchecked(v[5]), unchecked(v[6]), unchecked(v[7]), unchecked(v[8])));
+            return this.builder.withCodecs(
+                    buf -> factory.apply(
+                            this.a.read(buf),
+                            this.b.read(buf),
+                            this.c.read(buf),
+                            this.d.read(buf),
+                            this.e.read(buf),
+                            this.f.read(buf),
+                            this.g.read(buf),
+                            this.h.read(buf),
+                            this.i.read(buf)
+                    ),
+                    obj -> factory.apply(
+                            this.a.deserialize(obj),
+                            this.b.deserialize(obj),
+                            this.c.deserialize(obj),
+                            this.d.deserialize(obj),
+                            this.e.deserialize(obj),
+                            this.f.deserialize(obj),
+                            this.g.deserialize(obj),
+                            this.h.deserialize(obj),
+                            this.i.deserialize(obj)
+                    )
+            );
         }
 
     }
@@ -706,9 +897,41 @@ public class SimpleData<T> extends DataBase<T> {
     public static final class Step10<T, A, B, C, D, E, F, G, H, I, J> {
 
         private final @NotNull Builder<T> builder;
+        private final @NotNull Entry<T, A> a;
+        private final @NotNull Entry<T, B> b;
+        private final @NotNull Entry<T, C> c;
+        private final @NotNull Entry<T, D> d;
+        private final @NotNull Entry<T, E> e;
+        private final @NotNull Entry<T, F> f;
+        private final @NotNull Entry<T, G> g;
+        private final @NotNull Entry<T, H> h;
+        private final @NotNull Entry<T, I> i;
+        private final @NotNull Entry<T, J> j;
 
-        private Step10(@NotNull Builder<T> builder) {
+        private Step10(
+                @NotNull Builder<T> builder,
+                @NotNull Entry<T, A> a,
+                @NotNull Entry<T, B> b,
+                @NotNull Entry<T, C> c,
+                @NotNull Entry<T, D> d,
+                @NotNull Entry<T, E> e,
+                @NotNull Entry<T, F> f,
+                @NotNull Entry<T, G> g,
+                @NotNull Entry<T, H> h,
+                @NotNull Entry<T, I> i,
+                @NotNull Entry<T, J> j
+        ) {
             this.builder = builder;
+            this.a = a;
+            this.b = b;
+            this.c = c;
+            this.d = d;
+            this.e = e;
+            this.f = f;
+            this.g = g;
+            this.h = h;
+            this.i = i;
+            this.j = j;
         }
 
         public <K> @NotNull Step11<T, A, B, C, D, E, F, G, H, I, J, K> field(
@@ -716,8 +939,20 @@ public class SimpleData<T> extends DataBase<T> {
                 @NotNull DataBase<K> data,
                 @NotNull Function<@NotNull T, @NotNull K> getter
         ) {
-            this.builder.add(name, data, getter, false);
-            return new Step11<>(this.builder);
+            return new Step11<>(
+                    this.builder,
+                    this.a,
+                    this.b,
+                    this.c,
+                    this.d,
+                    this.e,
+                    this.f,
+                    this.g,
+                    this.h,
+                    this.i,
+                    this.j,
+                    this.builder.add(name, data, getter, false)
+            );
         }
 
         public <K> @NotNull Step11<T, A, B, C, D, E, F, G, H, I, J, @Nullable K> nullableField(
@@ -725,12 +960,49 @@ public class SimpleData<T> extends DataBase<T> {
                 @NotNull DataBase<K> data,
                 @NotNull Function<@NotNull T, @Nullable K> getter
         ) {
-            this.builder.add(name, data, getter, true);
-            return new Step11<>(this.builder);
+            return new Step11<>(
+                    this.builder,
+                    this.a,
+                    this.b,
+                    this.c,
+                    this.d,
+                    this.e,
+                    this.f,
+                    this.g,
+                    this.h,
+                    this.i,
+                    this.j,
+                    this.builder.add(name, data, getter, true)
+            );
         }
 
         public @NotNull Builder<T> apply(@NotNull Factory10<A, B, C, D, E, F, G, H, I, J, T> factory) {
-            return this.builder.withFactory(v -> factory.apply(unchecked(v[0]), unchecked(v[1]), unchecked(v[2]), unchecked(v[3]), unchecked(v[4]), unchecked(v[5]), unchecked(v[6]), unchecked(v[7]), unchecked(v[8]), unchecked(v[9])));
+            return this.builder.withCodecs(
+                    buf -> factory.apply(
+                            this.a.read(buf),
+                            this.b.read(buf),
+                            this.c.read(buf),
+                            this.d.read(buf),
+                            this.e.read(buf),
+                            this.f.read(buf),
+                            this.g.read(buf),
+                            this.h.read(buf),
+                            this.i.read(buf),
+                            this.j.read(buf)
+                    ),
+                    obj -> factory.apply(
+                            this.a.deserialize(obj),
+                            this.b.deserialize(obj),
+                            this.c.deserialize(obj),
+                            this.d.deserialize(obj),
+                            this.e.deserialize(obj),
+                            this.f.deserialize(obj),
+                            this.g.deserialize(obj),
+                            this.h.deserialize(obj),
+                            this.i.deserialize(obj),
+                            this.j.deserialize(obj)
+                    )
+            );
         }
 
     }
@@ -738,9 +1010,44 @@ public class SimpleData<T> extends DataBase<T> {
     public static final class Step11<T, A, B, C, D, E, F, G, H, I, J, K> {
 
         private final @NotNull Builder<T> builder;
+        private final @NotNull Entry<T, A> a;
+        private final @NotNull Entry<T, B> b;
+        private final @NotNull Entry<T, C> c;
+        private final @NotNull Entry<T, D> d;
+        private final @NotNull Entry<T, E> e;
+        private final @NotNull Entry<T, F> f;
+        private final @NotNull Entry<T, G> g;
+        private final @NotNull Entry<T, H> h;
+        private final @NotNull Entry<T, I> i;
+        private final @NotNull Entry<T, J> j;
+        private final @NotNull Entry<T, K> k;
 
-        private Step11(@NotNull Builder<T> builder) {
+        private Step11(
+                @NotNull Builder<T> builder,
+                @NotNull Entry<T, A> a,
+                @NotNull Entry<T, B> b,
+                @NotNull Entry<T, C> c,
+                @NotNull Entry<T, D> d,
+                @NotNull Entry<T, E> e,
+                @NotNull Entry<T, F> f,
+                @NotNull Entry<T, G> g,
+                @NotNull Entry<T, H> h,
+                @NotNull Entry<T, I> i,
+                @NotNull Entry<T, J> j,
+                @NotNull Entry<T, K> k
+        ) {
             this.builder = builder;
+            this.a = a;
+            this.b = b;
+            this.c = c;
+            this.d = d;
+            this.e = e;
+            this.f = f;
+            this.g = g;
+            this.h = h;
+            this.i = i;
+            this.j = j;
+            this.k = k;
         }
 
         public <L> @NotNull Step12<T, A, B, C, D, E, F, G, H, I, J, K, L> field(
@@ -748,8 +1055,21 @@ public class SimpleData<T> extends DataBase<T> {
                 @NotNull DataBase<L> data,
                 @NotNull Function<@NotNull T, @NotNull L> getter
         ) {
-            this.builder.add(name, data, getter, false);
-            return new Step12<>(this.builder);
+            return new Step12<>(
+                    this.builder,
+                    this.a,
+                    this.b,
+                    this.c,
+                    this.d,
+                    this.e,
+                    this.f,
+                    this.g,
+                    this.h,
+                    this.i,
+                    this.j,
+                    this.k,
+                    this.builder.add(name, data, getter, false)
+            );
         }
 
         public <L> @NotNull Step12<T, A, B, C, D, E, F, G, H, I, J, K, @Nullable L> nullableField(
@@ -757,12 +1077,52 @@ public class SimpleData<T> extends DataBase<T> {
                 @NotNull DataBase<L> data,
                 @NotNull Function<@NotNull T, @Nullable L> getter
         ) {
-            this.builder.add(name, data, getter, true);
-            return new Step12<>(this.builder);
+            return new Step12<>(
+                    this.builder,
+                    this.a,
+                    this.b,
+                    this.c,
+                    this.d,
+                    this.e,
+                    this.f,
+                    this.g,
+                    this.h,
+                    this.i,
+                    this.j,
+                    this.k,
+                    this.builder.add(name, data, getter, true)
+            );
         }
 
         public @NotNull Builder<T> apply(@NotNull Factory11<A, B, C, D, E, F, G, H, I, J, K, T> factory) {
-            return this.builder.withFactory(v -> factory.apply(unchecked(v[0]), unchecked(v[1]), unchecked(v[2]), unchecked(v[3]), unchecked(v[4]), unchecked(v[5]), unchecked(v[6]), unchecked(v[7]), unchecked(v[8]), unchecked(v[9]), unchecked(v[10])));
+            return this.builder.withCodecs(
+                    buf -> factory.apply(
+                            this.a.read(buf),
+                            this.b.read(buf),
+                            this.c.read(buf),
+                            this.d.read(buf),
+                            this.e.read(buf),
+                            this.f.read(buf),
+                            this.g.read(buf),
+                            this.h.read(buf),
+                            this.i.read(buf),
+                            this.j.read(buf),
+                            this.k.read(buf)
+                    ),
+                    obj -> factory.apply(
+                            this.a.deserialize(obj),
+                            this.b.deserialize(obj),
+                            this.c.deserialize(obj),
+                            this.d.deserialize(obj),
+                            this.e.deserialize(obj),
+                            this.f.deserialize(obj),
+                            this.g.deserialize(obj),
+                            this.h.deserialize(obj),
+                            this.i.deserialize(obj),
+                            this.j.deserialize(obj),
+                            this.k.deserialize(obj)
+                    )
+            );
         }
 
     }
@@ -770,18 +1130,85 @@ public class SimpleData<T> extends DataBase<T> {
     public static final class Step12<T, A, B, C, D, E, F, G, H, I, J, K, L> {
 
         private final @NotNull Builder<T> builder;
+        private final @NotNull Entry<T, A> a;
+        private final @NotNull Entry<T, B> b;
+        private final @NotNull Entry<T, C> c;
+        private final @NotNull Entry<T, D> d;
+        private final @NotNull Entry<T, E> e;
+        private final @NotNull Entry<T, F> f;
+        private final @NotNull Entry<T, G> g;
+        private final @NotNull Entry<T, H> h;
+        private final @NotNull Entry<T, I> i;
+        private final @NotNull Entry<T, J> j;
+        private final @NotNull Entry<T, K> k;
+        private final @NotNull Entry<T, L> l;
 
-        private Step12(@NotNull Builder<T> builder) {
+        private Step12(
+                @NotNull Builder<T> builder,
+                @NotNull Entry<T, A> a,
+                @NotNull Entry<T, B> b,
+                @NotNull Entry<T, C> c,
+                @NotNull Entry<T, D> d,
+                @NotNull Entry<T, E> e,
+                @NotNull Entry<T, F> f,
+                @NotNull Entry<T, G> g,
+                @NotNull Entry<T, H> h,
+                @NotNull Entry<T, I> i,
+                @NotNull Entry<T, J> j,
+                @NotNull Entry<T, K> k,
+                @NotNull Entry<T, L> l
+        ) {
             this.builder = builder;
+            this.a = a;
+            this.b = b;
+            this.c = c;
+            this.d = d;
+            this.e = e;
+            this.f = f;
+            this.g = g;
+            this.h = h;
+            this.i = i;
+            this.j = j;
+            this.k = k;
+            this.l = l;
         }
 
         public @NotNull Builder<T> apply(@NotNull Factory12<A, B, C, D, E, F, G, H, I, J, K, L, T> factory) {
-            return this.builder.withFactory(v -> factory.apply(unchecked(v[0]), unchecked(v[1]), unchecked(v[2]), unchecked(v[3]), unchecked(v[4]), unchecked(v[5]), unchecked(v[6]), unchecked(v[7]), unchecked(v[8]), unchecked(v[9]), unchecked(v[10]), unchecked(v[11])));
+            return this.builder.withCodecs(
+                    buf -> factory.apply(
+                            this.a.read(buf),
+                            this.b.read(buf),
+                            this.c.read(buf),
+                            this.d.read(buf),
+                            this.e.read(buf),
+                            this.f.read(buf),
+                            this.g.read(buf),
+                            this.h.read(buf),
+                            this.i.read(buf),
+                            this.j.read(buf),
+                            this.k.read(buf),
+                            this.l.read(buf)
+                    ),
+                    obj -> factory.apply(
+                            this.a.deserialize(obj),
+                            this.b.deserialize(obj),
+                            this.c.deserialize(obj),
+                            this.d.deserialize(obj),
+                            this.e.deserialize(obj),
+                            this.f.deserialize(obj),
+                            this.g.deserialize(obj),
+                            this.h.deserialize(obj),
+                            this.i.deserialize(obj),
+                            this.j.deserialize(obj),
+                            this.k.deserialize(obj),
+                            this.l.deserialize(obj)
+                    )
+            );
         }
 
     }
 
-    private record Entry<T, F>(@NotNull String name, @NotNull DataBase<F> data, @NotNull Function<@NotNull T, @Nullable F> getter, boolean nullable) {
+    protected record Entry<T, F>(@NotNull String name, @NotNull DataBase<F> data, @NotNull Function<@NotNull T, @Nullable F> getter, boolean nullable) {
 
         private @NotNull ByteBuffer write(@NotNull T value) {
             F fieldValue = this.getter.apply(value);
@@ -802,7 +1229,7 @@ public class SimpleData<T> extends DataBase<T> {
             return buffer;
         }
 
-        private @Nullable Object read(@NotNull ByteBuffer buffer) {
+        private @Nullable F read(@NotNull ByteBuffer buffer) {
             if (this.nullable && buffer.get() == 0) {
                 return null;
             }
@@ -820,7 +1247,8 @@ public class SimpleData<T> extends DataBase<T> {
             return this.data.serialize(fieldValue);
         }
 
-        private @Nullable Object deserialize(@Nullable JsonElement element) {
+        private @Nullable F deserialize(@NotNull JsonObject obj) {
+            JsonElement element = obj.get(this.name);
             if (element == null || element.isJsonNull()) {
                 if (!this.nullable) {
                     throw new IllegalArgumentException("Data field '" + this.name + "' cannot be null");

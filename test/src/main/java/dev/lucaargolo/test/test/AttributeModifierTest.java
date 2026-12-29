@@ -35,10 +35,8 @@ public final class AttributeModifierTest {
 
         nexo.registerFeature(SimpleTest.multiplayer(1)
                 .onServer(unit -> {
-                    WorldUnit world = unit.world();
-                    EntityUnit player = unit.player();
-                    TestAssertions.assertTrue(world != null, "AttributeModifierTest requires an active world");
-                    TestAssertions.assertTrue(player != null, "AttributeModifierTest requires an active player");
+                    WorldUnit world = TestAssertions.assertNotNull(unit.world(), "AttributeModifierTest requires an active world");
+                    EntityUnit player = TestAssertions.assertNotNull(unit.player(), "AttributeModifierTest requires an active player");
 
                     // 0. Internal modifier storage must never be registered as a public DataBase feature
                     TestAssertions.assertTrue(
@@ -51,16 +49,21 @@ public final class AttributeModifierTest {
                     );
 
                     // 1. Vanilla attributes via MinecraftPlatform.data()
-                    DataBase<Double> maxHealth = nexo.minecraft().attributes().maxHealth();
-                    DataBase<Double> movementSpeed = nexo.minecraft().attributes().movementSpeed();
-                    DataBase<Double> interactionRange = nexo.minecraft().attributes().blockInteractionRange();
-                    TestAssertions.assertTrue(maxHealth != null, "minecraft:generic/max_health must be indexed");
-                    TestAssertions.assertTrue(movementSpeed != null, "minecraft:generic/movement_speed must be indexed");
-                    TestAssertions.assertTrue(interactionRange != null, "minecraft:player/block_interaction_range must be indexed");
+                    DataBase<Double> maxHealth = TestAssertions.assertNotNull(
+                            nexo.minecraft().attributes().maxHealth(),
+                            "minecraft:generic/max_health must be indexed"
+                    );
+                    DataBase<Double> movementSpeed = TestAssertions.assertNotNull(
+                            nexo.minecraft().attributes().movementSpeed(),
+                            "minecraft:generic/movement_speed must be indexed"
+                    );
+                    DataBase<Double> interactionRange = TestAssertions.assertNotNull(
+                            nexo.minecraft().attributes().blockInteractionRange(),
+                            "minecraft:player/block_interaction_range must be indexed"
+                    );
 
                     // 2. EntityBase.initialData() and EntityUnit.data() expose living entity attributes
-                    EntityBase playerType = nexo.minecraft().entities().player();
-                    TestAssertions.assertTrue(playerType != null, "minecraft:player entity must be indexed");
+                    EntityBase playerType = TestAssertions.assertNotNull(nexo.minecraft().entities().player(), "minecraft:player entity must be indexed");
                     TestAssertions.assertTrue(playerType.initialData().contains(maxHealth), "Player initialData() must include max_health");
                     TestAssertions.assertTrue(player.data().contains(maxHealth), "Player unit data() must include max_health");
 
@@ -169,15 +172,15 @@ public final class AttributeModifierTest {
                         player.addModifier(labelData, DataModifier.replace(tempLabelId, "temp", false));
 
                         TestAssertions.assertEquals(36.0, player.getData(maxHealth), "Pre-respawn max_health must be 20 + 6 + 10 = 36");
-                        TestAssertions.assertEquals(0.30, Math.round(player.getData(movementSpeed) * 100.0) / 100.0, "Pre-respawn speed must be 0.25 + 0.05 = 0.30");
+                        double preRespawnSpeed = TestAssertions.assertNotNull(player.getData(movementSpeed), "Pre-respawn speed must not be null");
+                        TestAssertions.assertEquals(0.30, Math.round(preRespawnSpeed * 100.0) / 100.0, "Pre-respawn speed must be 0.25 + 0.05 = 0.30");
                         TestAssertions.assertEquals(77, player.getData(powerData), "Pre-respawn powerData must be 77");
                         TestAssertions.assertEquals("temp", player.getData(labelData), "Pre-respawn labelData must be 'temp'");
 
                         unit.runCommand("kill @p");
                         unit.waitTicks(10);
 
-                        EntityUnit respawned = unit.player();
-                        TestAssertions.assertTrue(respawned != null, "Player must be present after immediate respawn");
+                        EntityUnit respawned = TestAssertions.assertNotNull(unit.player(), "Player must be present after immediate respawn");
                         TestAssertions.assertEquals(26.0, respawned.getData(maxHealth), "Post-respawn max_health must keep persistent +6 and drop transient +10");
                         TestAssertions.assertTrue(respawned.hasModifier(maxHealth, permHealthId), "Persistent numeric modifier must survive respawn");
                         TestAssertions.assertTrue(!respawned.hasModifier(maxHealth, tempHealthId), "Transient numeric modifier must not survive respawn");
@@ -210,8 +213,7 @@ public final class AttributeModifierTest {
                     }
 
                     // 7. Generic modifiers on ItemUnit + WorldUnit + Universe
-                    ItemBase diamond = nexo.minecraft().items().diamond();
-                    TestAssertions.assertTrue(diamond != null, "minecraft:diamond must be indexed");
+                    ItemBase diamond = TestAssertions.assertNotNull(nexo.minecraft().items().diamond(), "minecraft:diamond must be indexed");
                     ItemUnit stack = nexo.unit(diamond);
                     stack.setData(powerData, 10);
                     stack.addModifier(powerData, DataModifier.add(NexoTestMod.id("item_add"), 5.0, true));
@@ -257,28 +259,28 @@ public final class AttributeModifierTest {
                     universe.setData(powerData, null);
                 })
                 .onClient(unit -> {
-                    DataBase<Double> maxHealth = nexo.minecraft().attributes().maxHealth();
-                    DataBase<Double> movementSpeed = nexo.minecraft().attributes().movementSpeed();
-                    TestAssertions.assertTrue(maxHealth != null && movementSpeed != null, "Client must have attributes indexed");
+                    DataBase<Double> maxHealth = TestAssertions.assertNotNull(nexo.minecraft().attributes().maxHealth(), "Client must have max_health indexed");
+                    DataBase<Double> movementSpeed = TestAssertions.assertNotNull(
+                            nexo.minecraft().attributes().movementSpeed(),
+                            "Client must have movement_speed indexed"
+                    );
 
                     unit.await("check_client_replace");
-                    EntityUnit clientPlayer = unit.player();
-                    TestAssertions.assertTrue(clientPlayer != null, "Client player must exist");
+                    EntityUnit clientPlayer = TestAssertions.assertNotNull(unit.player(), "Client player must exist");
                     TestAssertions.assertEquals(44.0, clientPlayer.getData(maxHealth), "Client must see synced persistent Replace on max_health");
                     unit.signal("client_replace_ok");
 
                     unit.await("check_client_respawn");
-                    EntityUnit respawnedClient = unit.player();
-                    TestAssertions.assertTrue(respawnedClient != null, "Client player must exist after respawn");
+                    EntityUnit respawnedClient = TestAssertions.assertNotNull(unit.player(), "Client player must exist after respawn");
                     TestAssertions.assertEquals(26.0, respawnedClient.getData(maxHealth), "Client must see post-respawn persistent max_health");
                     TestAssertions.assertEquals(0.25, respawnedClient.getData(movementSpeed), "Client must see post-respawn persistent Replace on movement_speed");
                     TestAssertions.assertEquals(77, respawnedClient.getData(powerData), "Client must see post-respawn persistent Replace on powerData");
                     unit.signal("client_respawn_ok");
 
                     unit.await("check_client_universe");
-                    EntityUnit finalClient = unit.player();
-                    TestAssertions.assertTrue(finalClient != null, "Client player must exist for universe check");
-                    TestAssertions.assertEquals(125, finalClient.universe().getData(powerData), "Client universe must see synced persistent modifier");
+                    EntityUnit finalClient = TestAssertions.assertNotNull(unit.player(), "Client player must exist for universe check");
+                    Universe clientUniverse = TestAssertions.assertNotNull(finalClient.universe(), "Client universe must exist");
+                    TestAssertions.assertEquals(125, clientUniverse.getData(powerData), "Client universe must see synced persistent modifier");
                     unit.signal("client_universe_ok");
                 })
                 .build(), NexoTestMod.id("attribute_modifiers"));

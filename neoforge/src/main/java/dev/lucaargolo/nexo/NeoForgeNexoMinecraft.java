@@ -160,13 +160,8 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
                 LOGGER.error("Cannot send packet {} to client world {}", payload.packet().location(), world.feature().location());
             }
         } else if (receiver instanceof MinecraftUniverse universe) {
-            MinecraftServer server = universe.server();
-            if (server != null) {
-                for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-                    PacketDistributor.sendToPlayer(player, payload);
-                }
-            } else {
-                LOGGER.error("Cannot send packet {} to client universe", payload.packet().location());
+            for (ServerPlayer player : universe.server().getPlayerList().getPlayers()) {
+                PacketDistributor.sendToPlayer(player, payload);
             }
         } else {
             LOGGER.error("Cannot send packet {} to unsupported receiver {}", payload.packet().location(), receiver);
@@ -181,15 +176,15 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
                 event.renderTypes(MinecraftFont.linearFilteringRenderTypes(event.renderTypes()));
             }
         });
-        if (this.getAudioHandler() instanceof ClientMinecraftAudioHandler audioHandler) {
-            NeoForge.EVENT_BUS.addListener(SoundEngineEvent.CompleteBuffer.class, event -> event.resolved(audioHandler.resolveCompleteBuffer(event.soundId())));
-            NeoForge.EVENT_BUS.addListener(SoundEngineEvent.Stream.class, event -> event.resolved(audioHandler.resolveAudioStream(event.location(), event.loop())));
-            NeoForge.EVENT_BUS.addListener(SoundEngineEvent.Inject.class, event -> audioHandler.injectSounds(event.registry(), event.soundEngine()));
+        if (this.getAudioHandler() instanceof ClientMinecraftAudioHandler clientAudioHandler) {
+            NeoForge.EVENT_BUS.addListener(SoundEngineEvent.CompleteBuffer.class, event -> event.resolved(clientAudioHandler.resolveCompleteBuffer(event.soundId())));
+            NeoForge.EVENT_BUS.addListener(SoundEngineEvent.Stream.class, event -> event.resolved(clientAudioHandler.resolveAudioStream(event.location(), event.loop())));
+            NeoForge.EVENT_BUS.addListener(SoundEngineEvent.Inject.class, event -> clientAudioHandler.injectSounds(event.registry(), event.soundEngine()));
         }
-        if (this.getParticleHandler() instanceof ClientMinecraftParticleHandler particleHandler) {
-            NeoForge.EVENT_BUS.addListener(ParticleEngineEvent.Create.class, event -> particleHandler.spawnFromMinecraft(event.particle(), event.x(), event.y(), event.z(), event.xSpeed(), event.ySpeed(), event.zSpeed()));
-            NeoForge.EVENT_BUS.addListener(ParticleEngineEvent.Tick.class, event -> particleHandler.tick());
-            NeoForge.EVENT_BUS.addListener(ParticleEngineEvent.Clear.class, event -> particleHandler.clear());
+        if (this.getParticleHandler() instanceof ClientMinecraftParticleHandler clientParticleHandler) {
+            NeoForge.EVENT_BUS.addListener(ParticleEngineEvent.Create.class, event -> clientParticleHandler.spawnFromMinecraft(event.particle(), event.x(), event.y(), event.z(), event.xSpeed(), event.ySpeed(), event.zSpeed()));
+            NeoForge.EVENT_BUS.addListener(ParticleEngineEvent.Tick.class, event -> clientParticleHandler.tick());
+            NeoForge.EVENT_BUS.addListener(ParticleEngineEvent.Clear.class, event -> clientParticleHandler.clear());
         }
         NeoForge.EVENT_BUS.addListener(RegisterClientCommandsEvent.class, event -> this.getCommandHandler().registerClient(event.getDispatcher()));
         NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingIn.class, event -> this.onClientJoin(event.getPlayer().connection));

@@ -8,7 +8,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 public final class MinecraftLootsImpl implements MinecraftLoots {
 
@@ -19,5896 +18,5896 @@ public final class MinecraftLootsImpl implements MinecraftLoots {
     }
 
     @Override
-    public @Nullable LootBase archaeologyDesertPyramid() {
+    public @NotNull LootBase archaeologyDesertPyramid() {
         return get("archaeology/desert_pyramid");
     }
 
     @Override
-    public @Nullable LootBase archaeologyDesertWell() {
+    public @NotNull LootBase archaeologyDesertWell() {
         return get("archaeology/desert_well");
     }
 
     @Override
-    public @Nullable LootBase archaeologyOceanRuinCold() {
+    public @NotNull LootBase archaeologyOceanRuinCold() {
         return get("archaeology/ocean_ruin_cold");
     }
 
     @Override
-    public @Nullable LootBase archaeologyOceanRuinWarm() {
+    public @NotNull LootBase archaeologyOceanRuinWarm() {
         return get("archaeology/ocean_ruin_warm");
     }
 
     @Override
-    public @Nullable LootBase archaeologyTrailRuinsCommon() {
+    public @NotNull LootBase archaeologyTrailRuinsCommon() {
         return get("archaeology/trail_ruins_common");
     }
 
     @Override
-    public @Nullable LootBase archaeologyTrailRuinsRare() {
+    public @NotNull LootBase archaeologyTrailRuinsRare() {
         return get("archaeology/trail_ruins_rare");
     }
 
     @Override
-    public @Nullable LootBase blocksAcaciaButton() {
+    public @NotNull LootBase blocksAcaciaButton() {
         return get("blocks/acacia_button");
     }
 
     @Override
-    public @Nullable LootBase blocksAcaciaDoor() {
+    public @NotNull LootBase blocksAcaciaDoor() {
         return get("blocks/acacia_door");
     }
 
     @Override
-    public @Nullable LootBase blocksAcaciaFence() {
+    public @NotNull LootBase blocksAcaciaFence() {
         return get("blocks/acacia_fence");
     }
 
     @Override
-    public @Nullable LootBase blocksAcaciaFenceGate() {
+    public @NotNull LootBase blocksAcaciaFenceGate() {
         return get("blocks/acacia_fence_gate");
     }
 
     @Override
-    public @Nullable LootBase blocksAcaciaHangingSign() {
+    public @NotNull LootBase blocksAcaciaHangingSign() {
         return get("blocks/acacia_hanging_sign");
     }
 
     @Override
-    public @Nullable LootBase blocksAcaciaLeaves() {
+    public @NotNull LootBase blocksAcaciaLeaves() {
         return get("blocks/acacia_leaves");
     }
 
     @Override
-    public @Nullable LootBase blocksAcaciaLog() {
+    public @NotNull LootBase blocksAcaciaLog() {
         return get("blocks/acacia_log");
     }
 
     @Override
-    public @Nullable LootBase blocksAcaciaPlanks() {
+    public @NotNull LootBase blocksAcaciaPlanks() {
         return get("blocks/acacia_planks");
     }
 
     @Override
-    public @Nullable LootBase blocksAcaciaPressurePlate() {
+    public @NotNull LootBase blocksAcaciaPressurePlate() {
         return get("blocks/acacia_pressure_plate");
     }
 
     @Override
-    public @Nullable LootBase blocksAcaciaSapling() {
+    public @NotNull LootBase blocksAcaciaSapling() {
         return get("blocks/acacia_sapling");
     }
 
     @Override
-    public @Nullable LootBase blocksAcaciaSign() {
+    public @NotNull LootBase blocksAcaciaSign() {
         return get("blocks/acacia_sign");
     }
 
     @Override
-    public @Nullable LootBase blocksAcaciaSlab() {
+    public @NotNull LootBase blocksAcaciaSlab() {
         return get("blocks/acacia_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksAcaciaStairs() {
+    public @NotNull LootBase blocksAcaciaStairs() {
         return get("blocks/acacia_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksAcaciaTrapdoor() {
+    public @NotNull LootBase blocksAcaciaTrapdoor() {
         return get("blocks/acacia_trapdoor");
     }
 
     @Override
-    public @Nullable LootBase blocksAcaciaWood() {
+    public @NotNull LootBase blocksAcaciaWood() {
         return get("blocks/acacia_wood");
     }
 
     @Override
-    public @Nullable LootBase blocksActivatorRail() {
+    public @NotNull LootBase blocksActivatorRail() {
         return get("blocks/activator_rail");
     }
 
     @Override
-    public @Nullable LootBase blocksAllium() {
+    public @NotNull LootBase blocksAllium() {
         return get("blocks/allium");
     }
 
     @Override
-    public @Nullable LootBase blocksAmethystBlock() {
+    public @NotNull LootBase blocksAmethystBlock() {
         return get("blocks/amethyst_block");
     }
 
     @Override
-    public @Nullable LootBase blocksAmethystCluster() {
+    public @NotNull LootBase blocksAmethystCluster() {
         return get("blocks/amethyst_cluster");
     }
 
     @Override
-    public @Nullable LootBase blocksAncientDebris() {
+    public @NotNull LootBase blocksAncientDebris() {
         return get("blocks/ancient_debris");
     }
 
     @Override
-    public @Nullable LootBase blocksAndesite() {
+    public @NotNull LootBase blocksAndesite() {
         return get("blocks/andesite");
     }
 
     @Override
-    public @Nullable LootBase blocksAndesiteSlab() {
+    public @NotNull LootBase blocksAndesiteSlab() {
         return get("blocks/andesite_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksAndesiteStairs() {
+    public @NotNull LootBase blocksAndesiteStairs() {
         return get("blocks/andesite_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksAndesiteWall() {
+    public @NotNull LootBase blocksAndesiteWall() {
         return get("blocks/andesite_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksAnvil() {
+    public @NotNull LootBase blocksAnvil() {
         return get("blocks/anvil");
     }
 
     @Override
-    public @Nullable LootBase blocksAttachedMelonStem() {
+    public @NotNull LootBase blocksAttachedMelonStem() {
         return get("blocks/attached_melon_stem");
     }
 
     @Override
-    public @Nullable LootBase blocksAttachedPumpkinStem() {
+    public @NotNull LootBase blocksAttachedPumpkinStem() {
         return get("blocks/attached_pumpkin_stem");
     }
 
     @Override
-    public @Nullable LootBase blocksAzalea() {
+    public @NotNull LootBase blocksAzalea() {
         return get("blocks/azalea");
     }
 
     @Override
-    public @Nullable LootBase blocksAzaleaLeaves() {
+    public @NotNull LootBase blocksAzaleaLeaves() {
         return get("blocks/azalea_leaves");
     }
 
     @Override
-    public @Nullable LootBase blocksAzureBluet() {
+    public @NotNull LootBase blocksAzureBluet() {
         return get("blocks/azure_bluet");
     }
 
     @Override
-    public @Nullable LootBase blocksBamboo() {
+    public @NotNull LootBase blocksBamboo() {
         return get("blocks/bamboo");
     }
 
     @Override
-    public @Nullable LootBase blocksBambooBlock() {
+    public @NotNull LootBase blocksBambooBlock() {
         return get("blocks/bamboo_block");
     }
 
     @Override
-    public @Nullable LootBase blocksBambooButton() {
+    public @NotNull LootBase blocksBambooButton() {
         return get("blocks/bamboo_button");
     }
 
     @Override
-    public @Nullable LootBase blocksBambooDoor() {
+    public @NotNull LootBase blocksBambooDoor() {
         return get("blocks/bamboo_door");
     }
 
     @Override
-    public @Nullable LootBase blocksBambooFence() {
+    public @NotNull LootBase blocksBambooFence() {
         return get("blocks/bamboo_fence");
     }
 
     @Override
-    public @Nullable LootBase blocksBambooFenceGate() {
+    public @NotNull LootBase blocksBambooFenceGate() {
         return get("blocks/bamboo_fence_gate");
     }
 
     @Override
-    public @Nullable LootBase blocksBambooHangingSign() {
+    public @NotNull LootBase blocksBambooHangingSign() {
         return get("blocks/bamboo_hanging_sign");
     }
 
     @Override
-    public @Nullable LootBase blocksBambooMosaic() {
+    public @NotNull LootBase blocksBambooMosaic() {
         return get("blocks/bamboo_mosaic");
     }
 
     @Override
-    public @Nullable LootBase blocksBambooMosaicSlab() {
+    public @NotNull LootBase blocksBambooMosaicSlab() {
         return get("blocks/bamboo_mosaic_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksBambooMosaicStairs() {
+    public @NotNull LootBase blocksBambooMosaicStairs() {
         return get("blocks/bamboo_mosaic_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksBambooPlanks() {
+    public @NotNull LootBase blocksBambooPlanks() {
         return get("blocks/bamboo_planks");
     }
 
     @Override
-    public @Nullable LootBase blocksBambooPressurePlate() {
+    public @NotNull LootBase blocksBambooPressurePlate() {
         return get("blocks/bamboo_pressure_plate");
     }
 
     @Override
-    public @Nullable LootBase blocksBambooSapling() {
+    public @NotNull LootBase blocksBambooSapling() {
         return get("blocks/bamboo_sapling");
     }
 
     @Override
-    public @Nullable LootBase blocksBambooSign() {
+    public @NotNull LootBase blocksBambooSign() {
         return get("blocks/bamboo_sign");
     }
 
     @Override
-    public @Nullable LootBase blocksBambooSlab() {
+    public @NotNull LootBase blocksBambooSlab() {
         return get("blocks/bamboo_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksBambooStairs() {
+    public @NotNull LootBase blocksBambooStairs() {
         return get("blocks/bamboo_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksBambooTrapdoor() {
+    public @NotNull LootBase blocksBambooTrapdoor() {
         return get("blocks/bamboo_trapdoor");
     }
 
     @Override
-    public @Nullable LootBase blocksBarrel() {
+    public @NotNull LootBase blocksBarrel() {
         return get("blocks/barrel");
     }
 
     @Override
-    public @Nullable LootBase blocksBasalt() {
+    public @NotNull LootBase blocksBasalt() {
         return get("blocks/basalt");
     }
 
     @Override
-    public @Nullable LootBase blocksBeacon() {
+    public @NotNull LootBase blocksBeacon() {
         return get("blocks/beacon");
     }
 
     @Override
-    public @Nullable LootBase blocksBeeNest() {
+    public @NotNull LootBase blocksBeeNest() {
         return get("blocks/bee_nest");
     }
 
     @Override
-    public @Nullable LootBase blocksBeehive() {
+    public @NotNull LootBase blocksBeehive() {
         return get("blocks/beehive");
     }
 
     @Override
-    public @Nullable LootBase blocksBeetroots() {
+    public @NotNull LootBase blocksBeetroots() {
         return get("blocks/beetroots");
     }
 
     @Override
-    public @Nullable LootBase blocksBell() {
+    public @NotNull LootBase blocksBell() {
         return get("blocks/bell");
     }
 
     @Override
-    public @Nullable LootBase blocksBigDripleaf() {
+    public @NotNull LootBase blocksBigDripleaf() {
         return get("blocks/big_dripleaf");
     }
 
     @Override
-    public @Nullable LootBase blocksBigDripleafStem() {
+    public @NotNull LootBase blocksBigDripleafStem() {
         return get("blocks/big_dripleaf_stem");
     }
 
     @Override
-    public @Nullable LootBase blocksBirchButton() {
+    public @NotNull LootBase blocksBirchButton() {
         return get("blocks/birch_button");
     }
 
     @Override
-    public @Nullable LootBase blocksBirchDoor() {
+    public @NotNull LootBase blocksBirchDoor() {
         return get("blocks/birch_door");
     }
 
     @Override
-    public @Nullable LootBase blocksBirchFence() {
+    public @NotNull LootBase blocksBirchFence() {
         return get("blocks/birch_fence");
     }
 
     @Override
-    public @Nullable LootBase blocksBirchFenceGate() {
+    public @NotNull LootBase blocksBirchFenceGate() {
         return get("blocks/birch_fence_gate");
     }
 
     @Override
-    public @Nullable LootBase blocksBirchHangingSign() {
+    public @NotNull LootBase blocksBirchHangingSign() {
         return get("blocks/birch_hanging_sign");
     }
 
     @Override
-    public @Nullable LootBase blocksBirchLeaves() {
+    public @NotNull LootBase blocksBirchLeaves() {
         return get("blocks/birch_leaves");
     }
 
     @Override
-    public @Nullable LootBase blocksBirchLog() {
+    public @NotNull LootBase blocksBirchLog() {
         return get("blocks/birch_log");
     }
 
     @Override
-    public @Nullable LootBase blocksBirchPlanks() {
+    public @NotNull LootBase blocksBirchPlanks() {
         return get("blocks/birch_planks");
     }
 
     @Override
-    public @Nullable LootBase blocksBirchPressurePlate() {
+    public @NotNull LootBase blocksBirchPressurePlate() {
         return get("blocks/birch_pressure_plate");
     }
 
     @Override
-    public @Nullable LootBase blocksBirchSapling() {
+    public @NotNull LootBase blocksBirchSapling() {
         return get("blocks/birch_sapling");
     }
 
     @Override
-    public @Nullable LootBase blocksBirchSign() {
+    public @NotNull LootBase blocksBirchSign() {
         return get("blocks/birch_sign");
     }
 
     @Override
-    public @Nullable LootBase blocksBirchSlab() {
+    public @NotNull LootBase blocksBirchSlab() {
         return get("blocks/birch_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksBirchStairs() {
+    public @NotNull LootBase blocksBirchStairs() {
         return get("blocks/birch_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksBirchTrapdoor() {
+    public @NotNull LootBase blocksBirchTrapdoor() {
         return get("blocks/birch_trapdoor");
     }
 
     @Override
-    public @Nullable LootBase blocksBirchWood() {
+    public @NotNull LootBase blocksBirchWood() {
         return get("blocks/birch_wood");
     }
 
     @Override
-    public @Nullable LootBase blocksBlackBanner() {
+    public @NotNull LootBase blocksBlackBanner() {
         return get("blocks/black_banner");
     }
 
     @Override
-    public @Nullable LootBase blocksBlackBed() {
+    public @NotNull LootBase blocksBlackBed() {
         return get("blocks/black_bed");
     }
 
     @Override
-    public @Nullable LootBase blocksBlackCandle() {
+    public @NotNull LootBase blocksBlackCandle() {
         return get("blocks/black_candle");
     }
 
     @Override
-    public @Nullable LootBase blocksBlackCandleCake() {
+    public @NotNull LootBase blocksBlackCandleCake() {
         return get("blocks/black_candle_cake");
     }
 
     @Override
-    public @Nullable LootBase blocksBlackCarpet() {
+    public @NotNull LootBase blocksBlackCarpet() {
         return get("blocks/black_carpet");
     }
 
     @Override
-    public @Nullable LootBase blocksBlackConcrete() {
+    public @NotNull LootBase blocksBlackConcrete() {
         return get("blocks/black_concrete");
     }
 
     @Override
-    public @Nullable LootBase blocksBlackConcretePowder() {
+    public @NotNull LootBase blocksBlackConcretePowder() {
         return get("blocks/black_concrete_powder");
     }
 
     @Override
-    public @Nullable LootBase blocksBlackGlazedTerracotta() {
+    public @NotNull LootBase blocksBlackGlazedTerracotta() {
         return get("blocks/black_glazed_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksBlackShulkerBox() {
+    public @NotNull LootBase blocksBlackShulkerBox() {
         return get("blocks/black_shulker_box");
     }
 
     @Override
-    public @Nullable LootBase blocksBlackStainedGlass() {
+    public @NotNull LootBase blocksBlackStainedGlass() {
         return get("blocks/black_stained_glass");
     }
 
     @Override
-    public @Nullable LootBase blocksBlackStainedGlassPane() {
+    public @NotNull LootBase blocksBlackStainedGlassPane() {
         return get("blocks/black_stained_glass_pane");
     }
 
     @Override
-    public @Nullable LootBase blocksBlackTerracotta() {
+    public @NotNull LootBase blocksBlackTerracotta() {
         return get("blocks/black_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksBlackWool() {
+    public @NotNull LootBase blocksBlackWool() {
         return get("blocks/black_wool");
     }
 
     @Override
-    public @Nullable LootBase blocksBlackstone() {
+    public @NotNull LootBase blocksBlackstone() {
         return get("blocks/blackstone");
     }
 
     @Override
-    public @Nullable LootBase blocksBlackstoneSlab() {
+    public @NotNull LootBase blocksBlackstoneSlab() {
         return get("blocks/blackstone_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksBlackstoneStairs() {
+    public @NotNull LootBase blocksBlackstoneStairs() {
         return get("blocks/blackstone_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksBlackstoneWall() {
+    public @NotNull LootBase blocksBlackstoneWall() {
         return get("blocks/blackstone_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksBlastFurnace() {
+    public @NotNull LootBase blocksBlastFurnace() {
         return get("blocks/blast_furnace");
     }
 
     @Override
-    public @Nullable LootBase blocksBlueBanner() {
+    public @NotNull LootBase blocksBlueBanner() {
         return get("blocks/blue_banner");
     }
 
     @Override
-    public @Nullable LootBase blocksBlueBed() {
+    public @NotNull LootBase blocksBlueBed() {
         return get("blocks/blue_bed");
     }
 
     @Override
-    public @Nullable LootBase blocksBlueCandle() {
+    public @NotNull LootBase blocksBlueCandle() {
         return get("blocks/blue_candle");
     }
 
     @Override
-    public @Nullable LootBase blocksBlueCandleCake() {
+    public @NotNull LootBase blocksBlueCandleCake() {
         return get("blocks/blue_candle_cake");
     }
 
     @Override
-    public @Nullable LootBase blocksBlueCarpet() {
+    public @NotNull LootBase blocksBlueCarpet() {
         return get("blocks/blue_carpet");
     }
 
     @Override
-    public @Nullable LootBase blocksBlueConcrete() {
+    public @NotNull LootBase blocksBlueConcrete() {
         return get("blocks/blue_concrete");
     }
 
     @Override
-    public @Nullable LootBase blocksBlueConcretePowder() {
+    public @NotNull LootBase blocksBlueConcretePowder() {
         return get("blocks/blue_concrete_powder");
     }
 
     @Override
-    public @Nullable LootBase blocksBlueGlazedTerracotta() {
+    public @NotNull LootBase blocksBlueGlazedTerracotta() {
         return get("blocks/blue_glazed_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksBlueIce() {
+    public @NotNull LootBase blocksBlueIce() {
         return get("blocks/blue_ice");
     }
 
     @Override
-    public @Nullable LootBase blocksBlueOrchid() {
+    public @NotNull LootBase blocksBlueOrchid() {
         return get("blocks/blue_orchid");
     }
 
     @Override
-    public @Nullable LootBase blocksBlueShulkerBox() {
+    public @NotNull LootBase blocksBlueShulkerBox() {
         return get("blocks/blue_shulker_box");
     }
 
     @Override
-    public @Nullable LootBase blocksBlueStainedGlass() {
+    public @NotNull LootBase blocksBlueStainedGlass() {
         return get("blocks/blue_stained_glass");
     }
 
     @Override
-    public @Nullable LootBase blocksBlueStainedGlassPane() {
+    public @NotNull LootBase blocksBlueStainedGlassPane() {
         return get("blocks/blue_stained_glass_pane");
     }
 
     @Override
-    public @Nullable LootBase blocksBlueTerracotta() {
+    public @NotNull LootBase blocksBlueTerracotta() {
         return get("blocks/blue_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksBlueWool() {
+    public @NotNull LootBase blocksBlueWool() {
         return get("blocks/blue_wool");
     }
 
     @Override
-    public @Nullable LootBase blocksBoneBlock() {
+    public @NotNull LootBase blocksBoneBlock() {
         return get("blocks/bone_block");
     }
 
     @Override
-    public @Nullable LootBase blocksBookshelf() {
+    public @NotNull LootBase blocksBookshelf() {
         return get("blocks/bookshelf");
     }
 
     @Override
-    public @Nullable LootBase blocksBrainCoral() {
+    public @NotNull LootBase blocksBrainCoral() {
         return get("blocks/brain_coral");
     }
 
     @Override
-    public @Nullable LootBase blocksBrainCoralBlock() {
+    public @NotNull LootBase blocksBrainCoralBlock() {
         return get("blocks/brain_coral_block");
     }
 
     @Override
-    public @Nullable LootBase blocksBrainCoralFan() {
+    public @NotNull LootBase blocksBrainCoralFan() {
         return get("blocks/brain_coral_fan");
     }
 
     @Override
-    public @Nullable LootBase blocksBrewingStand() {
+    public @NotNull LootBase blocksBrewingStand() {
         return get("blocks/brewing_stand");
     }
 
     @Override
-    public @Nullable LootBase blocksBrickSlab() {
+    public @NotNull LootBase blocksBrickSlab() {
         return get("blocks/brick_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksBrickStairs() {
+    public @NotNull LootBase blocksBrickStairs() {
         return get("blocks/brick_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksBrickWall() {
+    public @NotNull LootBase blocksBrickWall() {
         return get("blocks/brick_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksBricks() {
+    public @NotNull LootBase blocksBricks() {
         return get("blocks/bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksBrownBanner() {
+    public @NotNull LootBase blocksBrownBanner() {
         return get("blocks/brown_banner");
     }
 
     @Override
-    public @Nullable LootBase blocksBrownBed() {
+    public @NotNull LootBase blocksBrownBed() {
         return get("blocks/brown_bed");
     }
 
     @Override
-    public @Nullable LootBase blocksBrownCandle() {
+    public @NotNull LootBase blocksBrownCandle() {
         return get("blocks/brown_candle");
     }
 
     @Override
-    public @Nullable LootBase blocksBrownCandleCake() {
+    public @NotNull LootBase blocksBrownCandleCake() {
         return get("blocks/brown_candle_cake");
     }
 
     @Override
-    public @Nullable LootBase blocksBrownCarpet() {
+    public @NotNull LootBase blocksBrownCarpet() {
         return get("blocks/brown_carpet");
     }
 
     @Override
-    public @Nullable LootBase blocksBrownConcrete() {
+    public @NotNull LootBase blocksBrownConcrete() {
         return get("blocks/brown_concrete");
     }
 
     @Override
-    public @Nullable LootBase blocksBrownConcretePowder() {
+    public @NotNull LootBase blocksBrownConcretePowder() {
         return get("blocks/brown_concrete_powder");
     }
 
     @Override
-    public @Nullable LootBase blocksBrownGlazedTerracotta() {
+    public @NotNull LootBase blocksBrownGlazedTerracotta() {
         return get("blocks/brown_glazed_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksBrownMushroom() {
+    public @NotNull LootBase blocksBrownMushroom() {
         return get("blocks/brown_mushroom");
     }
 
     @Override
-    public @Nullable LootBase blocksBrownMushroomBlock() {
+    public @NotNull LootBase blocksBrownMushroomBlock() {
         return get("blocks/brown_mushroom_block");
     }
 
     @Override
-    public @Nullable LootBase blocksBrownShulkerBox() {
+    public @NotNull LootBase blocksBrownShulkerBox() {
         return get("blocks/brown_shulker_box");
     }
 
     @Override
-    public @Nullable LootBase blocksBrownStainedGlass() {
+    public @NotNull LootBase blocksBrownStainedGlass() {
         return get("blocks/brown_stained_glass");
     }
 
     @Override
-    public @Nullable LootBase blocksBrownStainedGlassPane() {
+    public @NotNull LootBase blocksBrownStainedGlassPane() {
         return get("blocks/brown_stained_glass_pane");
     }
 
     @Override
-    public @Nullable LootBase blocksBrownTerracotta() {
+    public @NotNull LootBase blocksBrownTerracotta() {
         return get("blocks/brown_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksBrownWool() {
+    public @NotNull LootBase blocksBrownWool() {
         return get("blocks/brown_wool");
     }
 
     @Override
-    public @Nullable LootBase blocksBubbleCoral() {
+    public @NotNull LootBase blocksBubbleCoral() {
         return get("blocks/bubble_coral");
     }
 
     @Override
-    public @Nullable LootBase blocksBubbleCoralBlock() {
+    public @NotNull LootBase blocksBubbleCoralBlock() {
         return get("blocks/bubble_coral_block");
     }
 
     @Override
-    public @Nullable LootBase blocksBubbleCoralFan() {
+    public @NotNull LootBase blocksBubbleCoralFan() {
         return get("blocks/bubble_coral_fan");
     }
 
     @Override
-    public @Nullable LootBase blocksBuddingAmethyst() {
+    public @NotNull LootBase blocksBuddingAmethyst() {
         return get("blocks/budding_amethyst");
     }
 
     @Override
-    public @Nullable LootBase blocksCactus() {
+    public @NotNull LootBase blocksCactus() {
         return get("blocks/cactus");
     }
 
     @Override
-    public @Nullable LootBase blocksCake() {
+    public @NotNull LootBase blocksCake() {
         return get("blocks/cake");
     }
 
     @Override
-    public @Nullable LootBase blocksCalcite() {
+    public @NotNull LootBase blocksCalcite() {
         return get("blocks/calcite");
     }
 
     @Override
-    public @Nullable LootBase blocksCalibratedSculkSensor() {
+    public @NotNull LootBase blocksCalibratedSculkSensor() {
         return get("blocks/calibrated_sculk_sensor");
     }
 
     @Override
-    public @Nullable LootBase blocksCampfire() {
+    public @NotNull LootBase blocksCampfire() {
         return get("blocks/campfire");
     }
 
     @Override
-    public @Nullable LootBase blocksCandle() {
+    public @NotNull LootBase blocksCandle() {
         return get("blocks/candle");
     }
 
     @Override
-    public @Nullable LootBase blocksCandleCake() {
+    public @NotNull LootBase blocksCandleCake() {
         return get("blocks/candle_cake");
     }
 
     @Override
-    public @Nullable LootBase blocksCarrots() {
+    public @NotNull LootBase blocksCarrots() {
         return get("blocks/carrots");
     }
 
     @Override
-    public @Nullable LootBase blocksCartographyTable() {
+    public @NotNull LootBase blocksCartographyTable() {
         return get("blocks/cartography_table");
     }
 
     @Override
-    public @Nullable LootBase blocksCarvedPumpkin() {
+    public @NotNull LootBase blocksCarvedPumpkin() {
         return get("blocks/carved_pumpkin");
     }
 
     @Override
-    public @Nullable LootBase blocksCauldron() {
+    public @NotNull LootBase blocksCauldron() {
         return get("blocks/cauldron");
     }
 
     @Override
-    public @Nullable LootBase blocksCaveVines() {
+    public @NotNull LootBase blocksCaveVines() {
         return get("blocks/cave_vines");
     }
 
     @Override
-    public @Nullable LootBase blocksCaveVinesPlant() {
+    public @NotNull LootBase blocksCaveVinesPlant() {
         return get("blocks/cave_vines_plant");
     }
 
     @Override
-    public @Nullable LootBase blocksChain() {
+    public @NotNull LootBase blocksChain() {
         return get("blocks/chain");
     }
 
     @Override
-    public @Nullable LootBase blocksCherryButton() {
+    public @NotNull LootBase blocksCherryButton() {
         return get("blocks/cherry_button");
     }
 
     @Override
-    public @Nullable LootBase blocksCherryDoor() {
+    public @NotNull LootBase blocksCherryDoor() {
         return get("blocks/cherry_door");
     }
 
     @Override
-    public @Nullable LootBase blocksCherryFence() {
+    public @NotNull LootBase blocksCherryFence() {
         return get("blocks/cherry_fence");
     }
 
     @Override
-    public @Nullable LootBase blocksCherryFenceGate() {
+    public @NotNull LootBase blocksCherryFenceGate() {
         return get("blocks/cherry_fence_gate");
     }
 
     @Override
-    public @Nullable LootBase blocksCherryHangingSign() {
+    public @NotNull LootBase blocksCherryHangingSign() {
         return get("blocks/cherry_hanging_sign");
     }
 
     @Override
-    public @Nullable LootBase blocksCherryLeaves() {
+    public @NotNull LootBase blocksCherryLeaves() {
         return get("blocks/cherry_leaves");
     }
 
     @Override
-    public @Nullable LootBase blocksCherryLog() {
+    public @NotNull LootBase blocksCherryLog() {
         return get("blocks/cherry_log");
     }
 
     @Override
-    public @Nullable LootBase blocksCherryPlanks() {
+    public @NotNull LootBase blocksCherryPlanks() {
         return get("blocks/cherry_planks");
     }
 
     @Override
-    public @Nullable LootBase blocksCherryPressurePlate() {
+    public @NotNull LootBase blocksCherryPressurePlate() {
         return get("blocks/cherry_pressure_plate");
     }
 
     @Override
-    public @Nullable LootBase blocksCherrySapling() {
+    public @NotNull LootBase blocksCherrySapling() {
         return get("blocks/cherry_sapling");
     }
 
     @Override
-    public @Nullable LootBase blocksCherrySign() {
+    public @NotNull LootBase blocksCherrySign() {
         return get("blocks/cherry_sign");
     }
 
     @Override
-    public @Nullable LootBase blocksCherrySlab() {
+    public @NotNull LootBase blocksCherrySlab() {
         return get("blocks/cherry_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksCherryStairs() {
+    public @NotNull LootBase blocksCherryStairs() {
         return get("blocks/cherry_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksCherryTrapdoor() {
+    public @NotNull LootBase blocksCherryTrapdoor() {
         return get("blocks/cherry_trapdoor");
     }
 
     @Override
-    public @Nullable LootBase blocksCherryWood() {
+    public @NotNull LootBase blocksCherryWood() {
         return get("blocks/cherry_wood");
     }
 
     @Override
-    public @Nullable LootBase blocksChest() {
+    public @NotNull LootBase blocksChest() {
         return get("blocks/chest");
     }
 
     @Override
-    public @Nullable LootBase blocksChippedAnvil() {
+    public @NotNull LootBase blocksChippedAnvil() {
         return get("blocks/chipped_anvil");
     }
 
     @Override
-    public @Nullable LootBase blocksChiseledBookshelf() {
+    public @NotNull LootBase blocksChiseledBookshelf() {
         return get("blocks/chiseled_bookshelf");
     }
 
     @Override
-    public @Nullable LootBase blocksChiseledCopper() {
+    public @NotNull LootBase blocksChiseledCopper() {
         return get("blocks/chiseled_copper");
     }
 
     @Override
-    public @Nullable LootBase blocksChiseledDeepslate() {
+    public @NotNull LootBase blocksChiseledDeepslate() {
         return get("blocks/chiseled_deepslate");
     }
 
     @Override
-    public @Nullable LootBase blocksChiseledNetherBricks() {
+    public @NotNull LootBase blocksChiseledNetherBricks() {
         return get("blocks/chiseled_nether_bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksChiseledPolishedBlackstone() {
+    public @NotNull LootBase blocksChiseledPolishedBlackstone() {
         return get("blocks/chiseled_polished_blackstone");
     }
 
     @Override
-    public @Nullable LootBase blocksChiseledQuartzBlock() {
+    public @NotNull LootBase blocksChiseledQuartzBlock() {
         return get("blocks/chiseled_quartz_block");
     }
 
     @Override
-    public @Nullable LootBase blocksChiseledRedSandstone() {
+    public @NotNull LootBase blocksChiseledRedSandstone() {
         return get("blocks/chiseled_red_sandstone");
     }
 
     @Override
-    public @Nullable LootBase blocksChiseledSandstone() {
+    public @NotNull LootBase blocksChiseledSandstone() {
         return get("blocks/chiseled_sandstone");
     }
 
     @Override
-    public @Nullable LootBase blocksChiseledStoneBricks() {
+    public @NotNull LootBase blocksChiseledStoneBricks() {
         return get("blocks/chiseled_stone_bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksChiseledTuff() {
+    public @NotNull LootBase blocksChiseledTuff() {
         return get("blocks/chiseled_tuff");
     }
 
     @Override
-    public @Nullable LootBase blocksChiseledTuffBricks() {
+    public @NotNull LootBase blocksChiseledTuffBricks() {
         return get("blocks/chiseled_tuff_bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksChorusFlower() {
+    public @NotNull LootBase blocksChorusFlower() {
         return get("blocks/chorus_flower");
     }
 
     @Override
-    public @Nullable LootBase blocksChorusPlant() {
+    public @NotNull LootBase blocksChorusPlant() {
         return get("blocks/chorus_plant");
     }
 
     @Override
-    public @Nullable LootBase blocksClay() {
+    public @NotNull LootBase blocksClay() {
         return get("blocks/clay");
     }
 
     @Override
-    public @Nullable LootBase blocksCoalBlock() {
+    public @NotNull LootBase blocksCoalBlock() {
         return get("blocks/coal_block");
     }
 
     @Override
-    public @Nullable LootBase blocksCoalOre() {
+    public @NotNull LootBase blocksCoalOre() {
         return get("blocks/coal_ore");
     }
 
     @Override
-    public @Nullable LootBase blocksCoarseDirt() {
+    public @NotNull LootBase blocksCoarseDirt() {
         return get("blocks/coarse_dirt");
     }
 
     @Override
-    public @Nullable LootBase blocksCobbledDeepslate() {
+    public @NotNull LootBase blocksCobbledDeepslate() {
         return get("blocks/cobbled_deepslate");
     }
 
     @Override
-    public @Nullable LootBase blocksCobbledDeepslateSlab() {
+    public @NotNull LootBase blocksCobbledDeepslateSlab() {
         return get("blocks/cobbled_deepslate_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksCobbledDeepslateStairs() {
+    public @NotNull LootBase blocksCobbledDeepslateStairs() {
         return get("blocks/cobbled_deepslate_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksCobbledDeepslateWall() {
+    public @NotNull LootBase blocksCobbledDeepslateWall() {
         return get("blocks/cobbled_deepslate_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksCobblestone() {
+    public @NotNull LootBase blocksCobblestone() {
         return get("blocks/cobblestone");
     }
 
     @Override
-    public @Nullable LootBase blocksCobblestoneSlab() {
+    public @NotNull LootBase blocksCobblestoneSlab() {
         return get("blocks/cobblestone_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksCobblestoneStairs() {
+    public @NotNull LootBase blocksCobblestoneStairs() {
         return get("blocks/cobblestone_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksCobblestoneWall() {
+    public @NotNull LootBase blocksCobblestoneWall() {
         return get("blocks/cobblestone_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksCobweb() {
+    public @NotNull LootBase blocksCobweb() {
         return get("blocks/cobweb");
     }
 
     @Override
-    public @Nullable LootBase blocksCocoa() {
+    public @NotNull LootBase blocksCocoa() {
         return get("blocks/cocoa");
     }
 
     @Override
-    public @Nullable LootBase blocksComparator() {
+    public @NotNull LootBase blocksComparator() {
         return get("blocks/comparator");
     }
 
     @Override
-    public @Nullable LootBase blocksComposter() {
+    public @NotNull LootBase blocksComposter() {
         return get("blocks/composter");
     }
 
     @Override
-    public @Nullable LootBase blocksConduit() {
+    public @NotNull LootBase blocksConduit() {
         return get("blocks/conduit");
     }
 
     @Override
-    public @Nullable LootBase blocksCopperBlock() {
+    public @NotNull LootBase blocksCopperBlock() {
         return get("blocks/copper_block");
     }
 
     @Override
-    public @Nullable LootBase blocksCopperBulb() {
+    public @NotNull LootBase blocksCopperBulb() {
         return get("blocks/copper_bulb");
     }
 
     @Override
-    public @Nullable LootBase blocksCopperDoor() {
+    public @NotNull LootBase blocksCopperDoor() {
         return get("blocks/copper_door");
     }
 
     @Override
-    public @Nullable LootBase blocksCopperGrate() {
+    public @NotNull LootBase blocksCopperGrate() {
         return get("blocks/copper_grate");
     }
 
     @Override
-    public @Nullable LootBase blocksCopperOre() {
+    public @NotNull LootBase blocksCopperOre() {
         return get("blocks/copper_ore");
     }
 
     @Override
-    public @Nullable LootBase blocksCopperTrapdoor() {
+    public @NotNull LootBase blocksCopperTrapdoor() {
         return get("blocks/copper_trapdoor");
     }
 
     @Override
-    public @Nullable LootBase blocksCornflower() {
+    public @NotNull LootBase blocksCornflower() {
         return get("blocks/cornflower");
     }
 
     @Override
-    public @Nullable LootBase blocksCrackedDeepslateBricks() {
+    public @NotNull LootBase blocksCrackedDeepslateBricks() {
         return get("blocks/cracked_deepslate_bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksCrackedDeepslateTiles() {
+    public @NotNull LootBase blocksCrackedDeepslateTiles() {
         return get("blocks/cracked_deepslate_tiles");
     }
 
     @Override
-    public @Nullable LootBase blocksCrackedNetherBricks() {
+    public @NotNull LootBase blocksCrackedNetherBricks() {
         return get("blocks/cracked_nether_bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksCrackedPolishedBlackstoneBricks() {
+    public @NotNull LootBase blocksCrackedPolishedBlackstoneBricks() {
         return get("blocks/cracked_polished_blackstone_bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksCrackedStoneBricks() {
+    public @NotNull LootBase blocksCrackedStoneBricks() {
         return get("blocks/cracked_stone_bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksCrafter() {
+    public @NotNull LootBase blocksCrafter() {
         return get("blocks/crafter");
     }
 
     @Override
-    public @Nullable LootBase blocksCraftingTable() {
+    public @NotNull LootBase blocksCraftingTable() {
         return get("blocks/crafting_table");
     }
 
     @Override
-    public @Nullable LootBase blocksCreeperHead() {
+    public @NotNull LootBase blocksCreeperHead() {
         return get("blocks/creeper_head");
     }
 
     @Override
-    public @Nullable LootBase blocksCrimsonButton() {
+    public @NotNull LootBase blocksCrimsonButton() {
         return get("blocks/crimson_button");
     }
 
     @Override
-    public @Nullable LootBase blocksCrimsonDoor() {
+    public @NotNull LootBase blocksCrimsonDoor() {
         return get("blocks/crimson_door");
     }
 
     @Override
-    public @Nullable LootBase blocksCrimsonFence() {
+    public @NotNull LootBase blocksCrimsonFence() {
         return get("blocks/crimson_fence");
     }
 
     @Override
-    public @Nullable LootBase blocksCrimsonFenceGate() {
+    public @NotNull LootBase blocksCrimsonFenceGate() {
         return get("blocks/crimson_fence_gate");
     }
 
     @Override
-    public @Nullable LootBase blocksCrimsonFungus() {
+    public @NotNull LootBase blocksCrimsonFungus() {
         return get("blocks/crimson_fungus");
     }
 
     @Override
-    public @Nullable LootBase blocksCrimsonHangingSign() {
+    public @NotNull LootBase blocksCrimsonHangingSign() {
         return get("blocks/crimson_hanging_sign");
     }
 
     @Override
-    public @Nullable LootBase blocksCrimsonHyphae() {
+    public @NotNull LootBase blocksCrimsonHyphae() {
         return get("blocks/crimson_hyphae");
     }
 
     @Override
-    public @Nullable LootBase blocksCrimsonNylium() {
+    public @NotNull LootBase blocksCrimsonNylium() {
         return get("blocks/crimson_nylium");
     }
 
     @Override
-    public @Nullable LootBase blocksCrimsonPlanks() {
+    public @NotNull LootBase blocksCrimsonPlanks() {
         return get("blocks/crimson_planks");
     }
 
     @Override
-    public @Nullable LootBase blocksCrimsonPressurePlate() {
+    public @NotNull LootBase blocksCrimsonPressurePlate() {
         return get("blocks/crimson_pressure_plate");
     }
 
     @Override
-    public @Nullable LootBase blocksCrimsonRoots() {
+    public @NotNull LootBase blocksCrimsonRoots() {
         return get("blocks/crimson_roots");
     }
 
     @Override
-    public @Nullable LootBase blocksCrimsonSign() {
+    public @NotNull LootBase blocksCrimsonSign() {
         return get("blocks/crimson_sign");
     }
 
     @Override
-    public @Nullable LootBase blocksCrimsonSlab() {
+    public @NotNull LootBase blocksCrimsonSlab() {
         return get("blocks/crimson_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksCrimsonStairs() {
+    public @NotNull LootBase blocksCrimsonStairs() {
         return get("blocks/crimson_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksCrimsonStem() {
+    public @NotNull LootBase blocksCrimsonStem() {
         return get("blocks/crimson_stem");
     }
 
     @Override
-    public @Nullable LootBase blocksCrimsonTrapdoor() {
+    public @NotNull LootBase blocksCrimsonTrapdoor() {
         return get("blocks/crimson_trapdoor");
     }
 
     @Override
-    public @Nullable LootBase blocksCryingObsidian() {
+    public @NotNull LootBase blocksCryingObsidian() {
         return get("blocks/crying_obsidian");
     }
 
     @Override
-    public @Nullable LootBase blocksCutCopper() {
+    public @NotNull LootBase blocksCutCopper() {
         return get("blocks/cut_copper");
     }
 
     @Override
-    public @Nullable LootBase blocksCutCopperSlab() {
+    public @NotNull LootBase blocksCutCopperSlab() {
         return get("blocks/cut_copper_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksCutCopperStairs() {
+    public @NotNull LootBase blocksCutCopperStairs() {
         return get("blocks/cut_copper_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksCutRedSandstone() {
+    public @NotNull LootBase blocksCutRedSandstone() {
         return get("blocks/cut_red_sandstone");
     }
 
     @Override
-    public @Nullable LootBase blocksCutRedSandstoneSlab() {
+    public @NotNull LootBase blocksCutRedSandstoneSlab() {
         return get("blocks/cut_red_sandstone_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksCutSandstone() {
+    public @NotNull LootBase blocksCutSandstone() {
         return get("blocks/cut_sandstone");
     }
 
     @Override
-    public @Nullable LootBase blocksCutSandstoneSlab() {
+    public @NotNull LootBase blocksCutSandstoneSlab() {
         return get("blocks/cut_sandstone_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksCyanBanner() {
+    public @NotNull LootBase blocksCyanBanner() {
         return get("blocks/cyan_banner");
     }
 
     @Override
-    public @Nullable LootBase blocksCyanBed() {
+    public @NotNull LootBase blocksCyanBed() {
         return get("blocks/cyan_bed");
     }
 
     @Override
-    public @Nullable LootBase blocksCyanCandle() {
+    public @NotNull LootBase blocksCyanCandle() {
         return get("blocks/cyan_candle");
     }
 
     @Override
-    public @Nullable LootBase blocksCyanCandleCake() {
+    public @NotNull LootBase blocksCyanCandleCake() {
         return get("blocks/cyan_candle_cake");
     }
 
     @Override
-    public @Nullable LootBase blocksCyanCarpet() {
+    public @NotNull LootBase blocksCyanCarpet() {
         return get("blocks/cyan_carpet");
     }
 
     @Override
-    public @Nullable LootBase blocksCyanConcrete() {
+    public @NotNull LootBase blocksCyanConcrete() {
         return get("blocks/cyan_concrete");
     }
 
     @Override
-    public @Nullable LootBase blocksCyanConcretePowder() {
+    public @NotNull LootBase blocksCyanConcretePowder() {
         return get("blocks/cyan_concrete_powder");
     }
 
     @Override
-    public @Nullable LootBase blocksCyanGlazedTerracotta() {
+    public @NotNull LootBase blocksCyanGlazedTerracotta() {
         return get("blocks/cyan_glazed_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksCyanShulkerBox() {
+    public @NotNull LootBase blocksCyanShulkerBox() {
         return get("blocks/cyan_shulker_box");
     }
 
     @Override
-    public @Nullable LootBase blocksCyanStainedGlass() {
+    public @NotNull LootBase blocksCyanStainedGlass() {
         return get("blocks/cyan_stained_glass");
     }
 
     @Override
-    public @Nullable LootBase blocksCyanStainedGlassPane() {
+    public @NotNull LootBase blocksCyanStainedGlassPane() {
         return get("blocks/cyan_stained_glass_pane");
     }
 
     @Override
-    public @Nullable LootBase blocksCyanTerracotta() {
+    public @NotNull LootBase blocksCyanTerracotta() {
         return get("blocks/cyan_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksCyanWool() {
+    public @NotNull LootBase blocksCyanWool() {
         return get("blocks/cyan_wool");
     }
 
     @Override
-    public @Nullable LootBase blocksDamagedAnvil() {
+    public @NotNull LootBase blocksDamagedAnvil() {
         return get("blocks/damaged_anvil");
     }
 
     @Override
-    public @Nullable LootBase blocksDandelion() {
+    public @NotNull LootBase blocksDandelion() {
         return get("blocks/dandelion");
     }
 
     @Override
-    public @Nullable LootBase blocksDarkOakButton() {
+    public @NotNull LootBase blocksDarkOakButton() {
         return get("blocks/dark_oak_button");
     }
 
     @Override
-    public @Nullable LootBase blocksDarkOakDoor() {
+    public @NotNull LootBase blocksDarkOakDoor() {
         return get("blocks/dark_oak_door");
     }
 
     @Override
-    public @Nullable LootBase blocksDarkOakFence() {
+    public @NotNull LootBase blocksDarkOakFence() {
         return get("blocks/dark_oak_fence");
     }
 
     @Override
-    public @Nullable LootBase blocksDarkOakFenceGate() {
+    public @NotNull LootBase blocksDarkOakFenceGate() {
         return get("blocks/dark_oak_fence_gate");
     }
 
     @Override
-    public @Nullable LootBase blocksDarkOakHangingSign() {
+    public @NotNull LootBase blocksDarkOakHangingSign() {
         return get("blocks/dark_oak_hanging_sign");
     }
 
     @Override
-    public @Nullable LootBase blocksDarkOakLeaves() {
+    public @NotNull LootBase blocksDarkOakLeaves() {
         return get("blocks/dark_oak_leaves");
     }
 
     @Override
-    public @Nullable LootBase blocksDarkOakLog() {
+    public @NotNull LootBase blocksDarkOakLog() {
         return get("blocks/dark_oak_log");
     }
 
     @Override
-    public @Nullable LootBase blocksDarkOakPlanks() {
+    public @NotNull LootBase blocksDarkOakPlanks() {
         return get("blocks/dark_oak_planks");
     }
 
     @Override
-    public @Nullable LootBase blocksDarkOakPressurePlate() {
+    public @NotNull LootBase blocksDarkOakPressurePlate() {
         return get("blocks/dark_oak_pressure_plate");
     }
 
     @Override
-    public @Nullable LootBase blocksDarkOakSapling() {
+    public @NotNull LootBase blocksDarkOakSapling() {
         return get("blocks/dark_oak_sapling");
     }
 
     @Override
-    public @Nullable LootBase blocksDarkOakSign() {
+    public @NotNull LootBase blocksDarkOakSign() {
         return get("blocks/dark_oak_sign");
     }
 
     @Override
-    public @Nullable LootBase blocksDarkOakSlab() {
+    public @NotNull LootBase blocksDarkOakSlab() {
         return get("blocks/dark_oak_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksDarkOakStairs() {
+    public @NotNull LootBase blocksDarkOakStairs() {
         return get("blocks/dark_oak_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksDarkOakTrapdoor() {
+    public @NotNull LootBase blocksDarkOakTrapdoor() {
         return get("blocks/dark_oak_trapdoor");
     }
 
     @Override
-    public @Nullable LootBase blocksDarkOakWood() {
+    public @NotNull LootBase blocksDarkOakWood() {
         return get("blocks/dark_oak_wood");
     }
 
     @Override
-    public @Nullable LootBase blocksDarkPrismarine() {
+    public @NotNull LootBase blocksDarkPrismarine() {
         return get("blocks/dark_prismarine");
     }
 
     @Override
-    public @Nullable LootBase blocksDarkPrismarineSlab() {
+    public @NotNull LootBase blocksDarkPrismarineSlab() {
         return get("blocks/dark_prismarine_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksDarkPrismarineStairs() {
+    public @NotNull LootBase blocksDarkPrismarineStairs() {
         return get("blocks/dark_prismarine_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksDaylightDetector() {
+    public @NotNull LootBase blocksDaylightDetector() {
         return get("blocks/daylight_detector");
     }
 
     @Override
-    public @Nullable LootBase blocksDeadBrainCoral() {
+    public @NotNull LootBase blocksDeadBrainCoral() {
         return get("blocks/dead_brain_coral");
     }
 
     @Override
-    public @Nullable LootBase blocksDeadBrainCoralBlock() {
+    public @NotNull LootBase blocksDeadBrainCoralBlock() {
         return get("blocks/dead_brain_coral_block");
     }
 
     @Override
-    public @Nullable LootBase blocksDeadBrainCoralFan() {
+    public @NotNull LootBase blocksDeadBrainCoralFan() {
         return get("blocks/dead_brain_coral_fan");
     }
 
     @Override
-    public @Nullable LootBase blocksDeadBubbleCoral() {
+    public @NotNull LootBase blocksDeadBubbleCoral() {
         return get("blocks/dead_bubble_coral");
     }
 
     @Override
-    public @Nullable LootBase blocksDeadBubbleCoralBlock() {
+    public @NotNull LootBase blocksDeadBubbleCoralBlock() {
         return get("blocks/dead_bubble_coral_block");
     }
 
     @Override
-    public @Nullable LootBase blocksDeadBubbleCoralFan() {
+    public @NotNull LootBase blocksDeadBubbleCoralFan() {
         return get("blocks/dead_bubble_coral_fan");
     }
 
     @Override
-    public @Nullable LootBase blocksDeadBush() {
+    public @NotNull LootBase blocksDeadBush() {
         return get("blocks/dead_bush");
     }
 
     @Override
-    public @Nullable LootBase blocksDeadFireCoral() {
+    public @NotNull LootBase blocksDeadFireCoral() {
         return get("blocks/dead_fire_coral");
     }
 
     @Override
-    public @Nullable LootBase blocksDeadFireCoralBlock() {
+    public @NotNull LootBase blocksDeadFireCoralBlock() {
         return get("blocks/dead_fire_coral_block");
     }
 
     @Override
-    public @Nullable LootBase blocksDeadFireCoralFan() {
+    public @NotNull LootBase blocksDeadFireCoralFan() {
         return get("blocks/dead_fire_coral_fan");
     }
 
     @Override
-    public @Nullable LootBase blocksDeadHornCoral() {
+    public @NotNull LootBase blocksDeadHornCoral() {
         return get("blocks/dead_horn_coral");
     }
 
     @Override
-    public @Nullable LootBase blocksDeadHornCoralBlock() {
+    public @NotNull LootBase blocksDeadHornCoralBlock() {
         return get("blocks/dead_horn_coral_block");
     }
 
     @Override
-    public @Nullable LootBase blocksDeadHornCoralFan() {
+    public @NotNull LootBase blocksDeadHornCoralFan() {
         return get("blocks/dead_horn_coral_fan");
     }
 
     @Override
-    public @Nullable LootBase blocksDeadTubeCoral() {
+    public @NotNull LootBase blocksDeadTubeCoral() {
         return get("blocks/dead_tube_coral");
     }
 
     @Override
-    public @Nullable LootBase blocksDeadTubeCoralBlock() {
+    public @NotNull LootBase blocksDeadTubeCoralBlock() {
         return get("blocks/dead_tube_coral_block");
     }
 
     @Override
-    public @Nullable LootBase blocksDeadTubeCoralFan() {
+    public @NotNull LootBase blocksDeadTubeCoralFan() {
         return get("blocks/dead_tube_coral_fan");
     }
 
     @Override
-    public @Nullable LootBase blocksDecoratedPot() {
+    public @NotNull LootBase blocksDecoratedPot() {
         return get("blocks/decorated_pot");
     }
 
     @Override
-    public @Nullable LootBase blocksDeepslate() {
+    public @NotNull LootBase blocksDeepslate() {
         return get("blocks/deepslate");
     }
 
     @Override
-    public @Nullable LootBase blocksDeepslateBrickSlab() {
+    public @NotNull LootBase blocksDeepslateBrickSlab() {
         return get("blocks/deepslate_brick_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksDeepslateBrickStairs() {
+    public @NotNull LootBase blocksDeepslateBrickStairs() {
         return get("blocks/deepslate_brick_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksDeepslateBrickWall() {
+    public @NotNull LootBase blocksDeepslateBrickWall() {
         return get("blocks/deepslate_brick_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksDeepslateBricks() {
+    public @NotNull LootBase blocksDeepslateBricks() {
         return get("blocks/deepslate_bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksDeepslateCoalOre() {
+    public @NotNull LootBase blocksDeepslateCoalOre() {
         return get("blocks/deepslate_coal_ore");
     }
 
     @Override
-    public @Nullable LootBase blocksDeepslateCopperOre() {
+    public @NotNull LootBase blocksDeepslateCopperOre() {
         return get("blocks/deepslate_copper_ore");
     }
 
     @Override
-    public @Nullable LootBase blocksDeepslateDiamondOre() {
+    public @NotNull LootBase blocksDeepslateDiamondOre() {
         return get("blocks/deepslate_diamond_ore");
     }
 
     @Override
-    public @Nullable LootBase blocksDeepslateEmeraldOre() {
+    public @NotNull LootBase blocksDeepslateEmeraldOre() {
         return get("blocks/deepslate_emerald_ore");
     }
 
     @Override
-    public @Nullable LootBase blocksDeepslateGoldOre() {
+    public @NotNull LootBase blocksDeepslateGoldOre() {
         return get("blocks/deepslate_gold_ore");
     }
 
     @Override
-    public @Nullable LootBase blocksDeepslateIronOre() {
+    public @NotNull LootBase blocksDeepslateIronOre() {
         return get("blocks/deepslate_iron_ore");
     }
 
     @Override
-    public @Nullable LootBase blocksDeepslateLapisOre() {
+    public @NotNull LootBase blocksDeepslateLapisOre() {
         return get("blocks/deepslate_lapis_ore");
     }
 
     @Override
-    public @Nullable LootBase blocksDeepslateRedstoneOre() {
+    public @NotNull LootBase blocksDeepslateRedstoneOre() {
         return get("blocks/deepslate_redstone_ore");
     }
 
     @Override
-    public @Nullable LootBase blocksDeepslateTileSlab() {
+    public @NotNull LootBase blocksDeepslateTileSlab() {
         return get("blocks/deepslate_tile_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksDeepslateTileStairs() {
+    public @NotNull LootBase blocksDeepslateTileStairs() {
         return get("blocks/deepslate_tile_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksDeepslateTileWall() {
+    public @NotNull LootBase blocksDeepslateTileWall() {
         return get("blocks/deepslate_tile_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksDeepslateTiles() {
+    public @NotNull LootBase blocksDeepslateTiles() {
         return get("blocks/deepslate_tiles");
     }
 
     @Override
-    public @Nullable LootBase blocksDetectorRail() {
+    public @NotNull LootBase blocksDetectorRail() {
         return get("blocks/detector_rail");
     }
 
     @Override
-    public @Nullable LootBase blocksDiamondBlock() {
+    public @NotNull LootBase blocksDiamondBlock() {
         return get("blocks/diamond_block");
     }
 
     @Override
-    public @Nullable LootBase blocksDiamondOre() {
+    public @NotNull LootBase blocksDiamondOre() {
         return get("blocks/diamond_ore");
     }
 
     @Override
-    public @Nullable LootBase blocksDiorite() {
+    public @NotNull LootBase blocksDiorite() {
         return get("blocks/diorite");
     }
 
     @Override
-    public @Nullable LootBase blocksDioriteSlab() {
+    public @NotNull LootBase blocksDioriteSlab() {
         return get("blocks/diorite_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksDioriteStairs() {
+    public @NotNull LootBase blocksDioriteStairs() {
         return get("blocks/diorite_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksDioriteWall() {
+    public @NotNull LootBase blocksDioriteWall() {
         return get("blocks/diorite_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksDirt() {
+    public @NotNull LootBase blocksDirt() {
         return get("blocks/dirt");
     }
 
     @Override
-    public @Nullable LootBase blocksDirtPath() {
+    public @NotNull LootBase blocksDirtPath() {
         return get("blocks/dirt_path");
     }
 
     @Override
-    public @Nullable LootBase blocksDispenser() {
+    public @NotNull LootBase blocksDispenser() {
         return get("blocks/dispenser");
     }
 
     @Override
-    public @Nullable LootBase blocksDragonEgg() {
+    public @NotNull LootBase blocksDragonEgg() {
         return get("blocks/dragon_egg");
     }
 
     @Override
-    public @Nullable LootBase blocksDragonHead() {
+    public @NotNull LootBase blocksDragonHead() {
         return get("blocks/dragon_head");
     }
 
     @Override
-    public @Nullable LootBase blocksDriedKelpBlock() {
+    public @NotNull LootBase blocksDriedKelpBlock() {
         return get("blocks/dried_kelp_block");
     }
 
     @Override
-    public @Nullable LootBase blocksDripstoneBlock() {
+    public @NotNull LootBase blocksDripstoneBlock() {
         return get("blocks/dripstone_block");
     }
 
     @Override
-    public @Nullable LootBase blocksDropper() {
+    public @NotNull LootBase blocksDropper() {
         return get("blocks/dropper");
     }
 
     @Override
-    public @Nullable LootBase blocksEmeraldBlock() {
+    public @NotNull LootBase blocksEmeraldBlock() {
         return get("blocks/emerald_block");
     }
 
     @Override
-    public @Nullable LootBase blocksEmeraldOre() {
+    public @NotNull LootBase blocksEmeraldOre() {
         return get("blocks/emerald_ore");
     }
 
     @Override
-    public @Nullable LootBase blocksEnchantingTable() {
+    public @NotNull LootBase blocksEnchantingTable() {
         return get("blocks/enchanting_table");
     }
 
     @Override
-    public @Nullable LootBase blocksEndRod() {
+    public @NotNull LootBase blocksEndRod() {
         return get("blocks/end_rod");
     }
 
     @Override
-    public @Nullable LootBase blocksEndStone() {
+    public @NotNull LootBase blocksEndStone() {
         return get("blocks/end_stone");
     }
 
     @Override
-    public @Nullable LootBase blocksEndStoneBrickSlab() {
+    public @NotNull LootBase blocksEndStoneBrickSlab() {
         return get("blocks/end_stone_brick_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksEndStoneBrickStairs() {
+    public @NotNull LootBase blocksEndStoneBrickStairs() {
         return get("blocks/end_stone_brick_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksEndStoneBrickWall() {
+    public @NotNull LootBase blocksEndStoneBrickWall() {
         return get("blocks/end_stone_brick_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksEndStoneBricks() {
+    public @NotNull LootBase blocksEndStoneBricks() {
         return get("blocks/end_stone_bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksEnderChest() {
+    public @NotNull LootBase blocksEnderChest() {
         return get("blocks/ender_chest");
     }
 
     @Override
-    public @Nullable LootBase blocksExposedChiseledCopper() {
+    public @NotNull LootBase blocksExposedChiseledCopper() {
         return get("blocks/exposed_chiseled_copper");
     }
 
     @Override
-    public @Nullable LootBase blocksExposedCopper() {
+    public @NotNull LootBase blocksExposedCopper() {
         return get("blocks/exposed_copper");
     }
 
     @Override
-    public @Nullable LootBase blocksExposedCopperBulb() {
+    public @NotNull LootBase blocksExposedCopperBulb() {
         return get("blocks/exposed_copper_bulb");
     }
 
     @Override
-    public @Nullable LootBase blocksExposedCopperDoor() {
+    public @NotNull LootBase blocksExposedCopperDoor() {
         return get("blocks/exposed_copper_door");
     }
 
     @Override
-    public @Nullable LootBase blocksExposedCopperGrate() {
+    public @NotNull LootBase blocksExposedCopperGrate() {
         return get("blocks/exposed_copper_grate");
     }
 
     @Override
-    public @Nullable LootBase blocksExposedCopperTrapdoor() {
+    public @NotNull LootBase blocksExposedCopperTrapdoor() {
         return get("blocks/exposed_copper_trapdoor");
     }
 
     @Override
-    public @Nullable LootBase blocksExposedCutCopper() {
+    public @NotNull LootBase blocksExposedCutCopper() {
         return get("blocks/exposed_cut_copper");
     }
 
     @Override
-    public @Nullable LootBase blocksExposedCutCopperSlab() {
+    public @NotNull LootBase blocksExposedCutCopperSlab() {
         return get("blocks/exposed_cut_copper_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksExposedCutCopperStairs() {
+    public @NotNull LootBase blocksExposedCutCopperStairs() {
         return get("blocks/exposed_cut_copper_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksFarmland() {
+    public @NotNull LootBase blocksFarmland() {
         return get("blocks/farmland");
     }
 
     @Override
-    public @Nullable LootBase blocksFern() {
+    public @NotNull LootBase blocksFern() {
         return get("blocks/fern");
     }
 
     @Override
-    public @Nullable LootBase blocksFire() {
+    public @NotNull LootBase blocksFire() {
         return get("blocks/fire");
     }
 
     @Override
-    public @Nullable LootBase blocksFireCoral() {
+    public @NotNull LootBase blocksFireCoral() {
         return get("blocks/fire_coral");
     }
 
     @Override
-    public @Nullable LootBase blocksFireCoralBlock() {
+    public @NotNull LootBase blocksFireCoralBlock() {
         return get("blocks/fire_coral_block");
     }
 
     @Override
-    public @Nullable LootBase blocksFireCoralFan() {
+    public @NotNull LootBase blocksFireCoralFan() {
         return get("blocks/fire_coral_fan");
     }
 
     @Override
-    public @Nullable LootBase blocksFletchingTable() {
+    public @NotNull LootBase blocksFletchingTable() {
         return get("blocks/fletching_table");
     }
 
     @Override
-    public @Nullable LootBase blocksFlowerPot() {
+    public @NotNull LootBase blocksFlowerPot() {
         return get("blocks/flower_pot");
     }
 
     @Override
-    public @Nullable LootBase blocksFloweringAzalea() {
+    public @NotNull LootBase blocksFloweringAzalea() {
         return get("blocks/flowering_azalea");
     }
 
     @Override
-    public @Nullable LootBase blocksFloweringAzaleaLeaves() {
+    public @NotNull LootBase blocksFloweringAzaleaLeaves() {
         return get("blocks/flowering_azalea_leaves");
     }
 
     @Override
-    public @Nullable LootBase blocksFrogspawn() {
+    public @NotNull LootBase blocksFrogspawn() {
         return get("blocks/frogspawn");
     }
 
     @Override
-    public @Nullable LootBase blocksFrostedIce() {
+    public @NotNull LootBase blocksFrostedIce() {
         return get("blocks/frosted_ice");
     }
 
     @Override
-    public @Nullable LootBase blocksFurnace() {
+    public @NotNull LootBase blocksFurnace() {
         return get("blocks/furnace");
     }
 
     @Override
-    public @Nullable LootBase blocksGildedBlackstone() {
+    public @NotNull LootBase blocksGildedBlackstone() {
         return get("blocks/gilded_blackstone");
     }
 
     @Override
-    public @Nullable LootBase blocksGlass() {
+    public @NotNull LootBase blocksGlass() {
         return get("blocks/glass");
     }
 
     @Override
-    public @Nullable LootBase blocksGlassPane() {
+    public @NotNull LootBase blocksGlassPane() {
         return get("blocks/glass_pane");
     }
 
     @Override
-    public @Nullable LootBase blocksGlowLichen() {
+    public @NotNull LootBase blocksGlowLichen() {
         return get("blocks/glow_lichen");
     }
 
     @Override
-    public @Nullable LootBase blocksGlowstone() {
+    public @NotNull LootBase blocksGlowstone() {
         return get("blocks/glowstone");
     }
 
     @Override
-    public @Nullable LootBase blocksGoldBlock() {
+    public @NotNull LootBase blocksGoldBlock() {
         return get("blocks/gold_block");
     }
 
     @Override
-    public @Nullable LootBase blocksGoldOre() {
+    public @NotNull LootBase blocksGoldOre() {
         return get("blocks/gold_ore");
     }
 
     @Override
-    public @Nullable LootBase blocksGranite() {
+    public @NotNull LootBase blocksGranite() {
         return get("blocks/granite");
     }
 
     @Override
-    public @Nullable LootBase blocksGraniteSlab() {
+    public @NotNull LootBase blocksGraniteSlab() {
         return get("blocks/granite_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksGraniteStairs() {
+    public @NotNull LootBase blocksGraniteStairs() {
         return get("blocks/granite_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksGraniteWall() {
+    public @NotNull LootBase blocksGraniteWall() {
         return get("blocks/granite_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksGrassBlock() {
+    public @NotNull LootBase blocksGrassBlock() {
         return get("blocks/grass_block");
     }
 
     @Override
-    public @Nullable LootBase blocksGravel() {
+    public @NotNull LootBase blocksGravel() {
         return get("blocks/gravel");
     }
 
     @Override
-    public @Nullable LootBase blocksGrayBanner() {
+    public @NotNull LootBase blocksGrayBanner() {
         return get("blocks/gray_banner");
     }
 
     @Override
-    public @Nullable LootBase blocksGrayBed() {
+    public @NotNull LootBase blocksGrayBed() {
         return get("blocks/gray_bed");
     }
 
     @Override
-    public @Nullable LootBase blocksGrayCandle() {
+    public @NotNull LootBase blocksGrayCandle() {
         return get("blocks/gray_candle");
     }
 
     @Override
-    public @Nullable LootBase blocksGrayCandleCake() {
+    public @NotNull LootBase blocksGrayCandleCake() {
         return get("blocks/gray_candle_cake");
     }
 
     @Override
-    public @Nullable LootBase blocksGrayCarpet() {
+    public @NotNull LootBase blocksGrayCarpet() {
         return get("blocks/gray_carpet");
     }
 
     @Override
-    public @Nullable LootBase blocksGrayConcrete() {
+    public @NotNull LootBase blocksGrayConcrete() {
         return get("blocks/gray_concrete");
     }
 
     @Override
-    public @Nullable LootBase blocksGrayConcretePowder() {
+    public @NotNull LootBase blocksGrayConcretePowder() {
         return get("blocks/gray_concrete_powder");
     }
 
     @Override
-    public @Nullable LootBase blocksGrayGlazedTerracotta() {
+    public @NotNull LootBase blocksGrayGlazedTerracotta() {
         return get("blocks/gray_glazed_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksGrayShulkerBox() {
+    public @NotNull LootBase blocksGrayShulkerBox() {
         return get("blocks/gray_shulker_box");
     }
 
     @Override
-    public @Nullable LootBase blocksGrayStainedGlass() {
+    public @NotNull LootBase blocksGrayStainedGlass() {
         return get("blocks/gray_stained_glass");
     }
 
     @Override
-    public @Nullable LootBase blocksGrayStainedGlassPane() {
+    public @NotNull LootBase blocksGrayStainedGlassPane() {
         return get("blocks/gray_stained_glass_pane");
     }
 
     @Override
-    public @Nullable LootBase blocksGrayTerracotta() {
+    public @NotNull LootBase blocksGrayTerracotta() {
         return get("blocks/gray_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksGrayWool() {
+    public @NotNull LootBase blocksGrayWool() {
         return get("blocks/gray_wool");
     }
 
     @Override
-    public @Nullable LootBase blocksGreenBanner() {
+    public @NotNull LootBase blocksGreenBanner() {
         return get("blocks/green_banner");
     }
 
     @Override
-    public @Nullable LootBase blocksGreenBed() {
+    public @NotNull LootBase blocksGreenBed() {
         return get("blocks/green_bed");
     }
 
     @Override
-    public @Nullable LootBase blocksGreenCandle() {
+    public @NotNull LootBase blocksGreenCandle() {
         return get("blocks/green_candle");
     }
 
     @Override
-    public @Nullable LootBase blocksGreenCandleCake() {
+    public @NotNull LootBase blocksGreenCandleCake() {
         return get("blocks/green_candle_cake");
     }
 
     @Override
-    public @Nullable LootBase blocksGreenCarpet() {
+    public @NotNull LootBase blocksGreenCarpet() {
         return get("blocks/green_carpet");
     }
 
     @Override
-    public @Nullable LootBase blocksGreenConcrete() {
+    public @NotNull LootBase blocksGreenConcrete() {
         return get("blocks/green_concrete");
     }
 
     @Override
-    public @Nullable LootBase blocksGreenConcretePowder() {
+    public @NotNull LootBase blocksGreenConcretePowder() {
         return get("blocks/green_concrete_powder");
     }
 
     @Override
-    public @Nullable LootBase blocksGreenGlazedTerracotta() {
+    public @NotNull LootBase blocksGreenGlazedTerracotta() {
         return get("blocks/green_glazed_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksGreenShulkerBox() {
+    public @NotNull LootBase blocksGreenShulkerBox() {
         return get("blocks/green_shulker_box");
     }
 
     @Override
-    public @Nullable LootBase blocksGreenStainedGlass() {
+    public @NotNull LootBase blocksGreenStainedGlass() {
         return get("blocks/green_stained_glass");
     }
 
     @Override
-    public @Nullable LootBase blocksGreenStainedGlassPane() {
+    public @NotNull LootBase blocksGreenStainedGlassPane() {
         return get("blocks/green_stained_glass_pane");
     }
 
     @Override
-    public @Nullable LootBase blocksGreenTerracotta() {
+    public @NotNull LootBase blocksGreenTerracotta() {
         return get("blocks/green_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksGreenWool() {
+    public @NotNull LootBase blocksGreenWool() {
         return get("blocks/green_wool");
     }
 
     @Override
-    public @Nullable LootBase blocksGrindstone() {
+    public @NotNull LootBase blocksGrindstone() {
         return get("blocks/grindstone");
     }
 
     @Override
-    public @Nullable LootBase blocksHangingRoots() {
+    public @NotNull LootBase blocksHangingRoots() {
         return get("blocks/hanging_roots");
     }
 
     @Override
-    public @Nullable LootBase blocksHayBlock() {
+    public @NotNull LootBase blocksHayBlock() {
         return get("blocks/hay_block");
     }
 
     @Override
-    public @Nullable LootBase blocksHeavyCore() {
+    public @NotNull LootBase blocksHeavyCore() {
         return get("blocks/heavy_core");
     }
 
     @Override
-    public @Nullable LootBase blocksHeavyWeightedPressurePlate() {
+    public @NotNull LootBase blocksHeavyWeightedPressurePlate() {
         return get("blocks/heavy_weighted_pressure_plate");
     }
 
     @Override
-    public @Nullable LootBase blocksHoneyBlock() {
+    public @NotNull LootBase blocksHoneyBlock() {
         return get("blocks/honey_block");
     }
 
     @Override
-    public @Nullable LootBase blocksHoneycombBlock() {
+    public @NotNull LootBase blocksHoneycombBlock() {
         return get("blocks/honeycomb_block");
     }
 
     @Override
-    public @Nullable LootBase blocksHopper() {
+    public @NotNull LootBase blocksHopper() {
         return get("blocks/hopper");
     }
 
     @Override
-    public @Nullable LootBase blocksHornCoral() {
+    public @NotNull LootBase blocksHornCoral() {
         return get("blocks/horn_coral");
     }
 
     @Override
-    public @Nullable LootBase blocksHornCoralBlock() {
+    public @NotNull LootBase blocksHornCoralBlock() {
         return get("blocks/horn_coral_block");
     }
 
     @Override
-    public @Nullable LootBase blocksHornCoralFan() {
+    public @NotNull LootBase blocksHornCoralFan() {
         return get("blocks/horn_coral_fan");
     }
 
     @Override
-    public @Nullable LootBase blocksIce() {
+    public @NotNull LootBase blocksIce() {
         return get("blocks/ice");
     }
 
     @Override
-    public @Nullable LootBase blocksInfestedChiseledStoneBricks() {
+    public @NotNull LootBase blocksInfestedChiseledStoneBricks() {
         return get("blocks/infested_chiseled_stone_bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksInfestedCobblestone() {
+    public @NotNull LootBase blocksInfestedCobblestone() {
         return get("blocks/infested_cobblestone");
     }
 
     @Override
-    public @Nullable LootBase blocksInfestedCrackedStoneBricks() {
+    public @NotNull LootBase blocksInfestedCrackedStoneBricks() {
         return get("blocks/infested_cracked_stone_bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksInfestedDeepslate() {
+    public @NotNull LootBase blocksInfestedDeepslate() {
         return get("blocks/infested_deepslate");
     }
 
     @Override
-    public @Nullable LootBase blocksInfestedMossyStoneBricks() {
+    public @NotNull LootBase blocksInfestedMossyStoneBricks() {
         return get("blocks/infested_mossy_stone_bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksInfestedStone() {
+    public @NotNull LootBase blocksInfestedStone() {
         return get("blocks/infested_stone");
     }
 
     @Override
-    public @Nullable LootBase blocksInfestedStoneBricks() {
+    public @NotNull LootBase blocksInfestedStoneBricks() {
         return get("blocks/infested_stone_bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksIronBars() {
+    public @NotNull LootBase blocksIronBars() {
         return get("blocks/iron_bars");
     }
 
     @Override
-    public @Nullable LootBase blocksIronBlock() {
+    public @NotNull LootBase blocksIronBlock() {
         return get("blocks/iron_block");
     }
 
     @Override
-    public @Nullable LootBase blocksIronDoor() {
+    public @NotNull LootBase blocksIronDoor() {
         return get("blocks/iron_door");
     }
 
     @Override
-    public @Nullable LootBase blocksIronOre() {
+    public @NotNull LootBase blocksIronOre() {
         return get("blocks/iron_ore");
     }
 
     @Override
-    public @Nullable LootBase blocksIronTrapdoor() {
+    public @NotNull LootBase blocksIronTrapdoor() {
         return get("blocks/iron_trapdoor");
     }
 
     @Override
-    public @Nullable LootBase blocksJackOLantern() {
+    public @NotNull LootBase blocksJackOLantern() {
         return get("blocks/jack_o_lantern");
     }
 
     @Override
-    public @Nullable LootBase blocksJukebox() {
+    public @NotNull LootBase blocksJukebox() {
         return get("blocks/jukebox");
     }
 
     @Override
-    public @Nullable LootBase blocksJungleButton() {
+    public @NotNull LootBase blocksJungleButton() {
         return get("blocks/jungle_button");
     }
 
     @Override
-    public @Nullable LootBase blocksJungleDoor() {
+    public @NotNull LootBase blocksJungleDoor() {
         return get("blocks/jungle_door");
     }
 
     @Override
-    public @Nullable LootBase blocksJungleFence() {
+    public @NotNull LootBase blocksJungleFence() {
         return get("blocks/jungle_fence");
     }
 
     @Override
-    public @Nullable LootBase blocksJungleFenceGate() {
+    public @NotNull LootBase blocksJungleFenceGate() {
         return get("blocks/jungle_fence_gate");
     }
 
     @Override
-    public @Nullable LootBase blocksJungleHangingSign() {
+    public @NotNull LootBase blocksJungleHangingSign() {
         return get("blocks/jungle_hanging_sign");
     }
 
     @Override
-    public @Nullable LootBase blocksJungleLeaves() {
+    public @NotNull LootBase blocksJungleLeaves() {
         return get("blocks/jungle_leaves");
     }
 
     @Override
-    public @Nullable LootBase blocksJungleLog() {
+    public @NotNull LootBase blocksJungleLog() {
         return get("blocks/jungle_log");
     }
 
     @Override
-    public @Nullable LootBase blocksJunglePlanks() {
+    public @NotNull LootBase blocksJunglePlanks() {
         return get("blocks/jungle_planks");
     }
 
     @Override
-    public @Nullable LootBase blocksJunglePressurePlate() {
+    public @NotNull LootBase blocksJunglePressurePlate() {
         return get("blocks/jungle_pressure_plate");
     }
 
     @Override
-    public @Nullable LootBase blocksJungleSapling() {
+    public @NotNull LootBase blocksJungleSapling() {
         return get("blocks/jungle_sapling");
     }
 
     @Override
-    public @Nullable LootBase blocksJungleSign() {
+    public @NotNull LootBase blocksJungleSign() {
         return get("blocks/jungle_sign");
     }
 
     @Override
-    public @Nullable LootBase blocksJungleSlab() {
+    public @NotNull LootBase blocksJungleSlab() {
         return get("blocks/jungle_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksJungleStairs() {
+    public @NotNull LootBase blocksJungleStairs() {
         return get("blocks/jungle_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksJungleTrapdoor() {
+    public @NotNull LootBase blocksJungleTrapdoor() {
         return get("blocks/jungle_trapdoor");
     }
 
     @Override
-    public @Nullable LootBase blocksJungleWood() {
+    public @NotNull LootBase blocksJungleWood() {
         return get("blocks/jungle_wood");
     }
 
     @Override
-    public @Nullable LootBase blocksKelp() {
+    public @NotNull LootBase blocksKelp() {
         return get("blocks/kelp");
     }
 
     @Override
-    public @Nullable LootBase blocksKelpPlant() {
+    public @NotNull LootBase blocksKelpPlant() {
         return get("blocks/kelp_plant");
     }
 
     @Override
-    public @Nullable LootBase blocksLadder() {
+    public @NotNull LootBase blocksLadder() {
         return get("blocks/ladder");
     }
 
     @Override
-    public @Nullable LootBase blocksLantern() {
+    public @NotNull LootBase blocksLantern() {
         return get("blocks/lantern");
     }
 
     @Override
-    public @Nullable LootBase blocksLapisBlock() {
+    public @NotNull LootBase blocksLapisBlock() {
         return get("blocks/lapis_block");
     }
 
     @Override
-    public @Nullable LootBase blocksLapisOre() {
+    public @NotNull LootBase blocksLapisOre() {
         return get("blocks/lapis_ore");
     }
 
     @Override
-    public @Nullable LootBase blocksLargeAmethystBud() {
+    public @NotNull LootBase blocksLargeAmethystBud() {
         return get("blocks/large_amethyst_bud");
     }
 
     @Override
-    public @Nullable LootBase blocksLargeFern() {
+    public @NotNull LootBase blocksLargeFern() {
         return get("blocks/large_fern");
     }
 
     @Override
-    public @Nullable LootBase blocksLavaCauldron() {
+    public @NotNull LootBase blocksLavaCauldron() {
         return get("blocks/lava_cauldron");
     }
 
     @Override
-    public @Nullable LootBase blocksLectern() {
+    public @NotNull LootBase blocksLectern() {
         return get("blocks/lectern");
     }
 
     @Override
-    public @Nullable LootBase blocksLever() {
+    public @NotNull LootBase blocksLever() {
         return get("blocks/lever");
     }
 
     @Override
-    public @Nullable LootBase blocksLightBlueBanner() {
+    public @NotNull LootBase blocksLightBlueBanner() {
         return get("blocks/light_blue_banner");
     }
 
     @Override
-    public @Nullable LootBase blocksLightBlueBed() {
+    public @NotNull LootBase blocksLightBlueBed() {
         return get("blocks/light_blue_bed");
     }
 
     @Override
-    public @Nullable LootBase blocksLightBlueCandle() {
+    public @NotNull LootBase blocksLightBlueCandle() {
         return get("blocks/light_blue_candle");
     }
 
     @Override
-    public @Nullable LootBase blocksLightBlueCandleCake() {
+    public @NotNull LootBase blocksLightBlueCandleCake() {
         return get("blocks/light_blue_candle_cake");
     }
 
     @Override
-    public @Nullable LootBase blocksLightBlueCarpet() {
+    public @NotNull LootBase blocksLightBlueCarpet() {
         return get("blocks/light_blue_carpet");
     }
 
     @Override
-    public @Nullable LootBase blocksLightBlueConcrete() {
+    public @NotNull LootBase blocksLightBlueConcrete() {
         return get("blocks/light_blue_concrete");
     }
 
     @Override
-    public @Nullable LootBase blocksLightBlueConcretePowder() {
+    public @NotNull LootBase blocksLightBlueConcretePowder() {
         return get("blocks/light_blue_concrete_powder");
     }
 
     @Override
-    public @Nullable LootBase blocksLightBlueGlazedTerracotta() {
+    public @NotNull LootBase blocksLightBlueGlazedTerracotta() {
         return get("blocks/light_blue_glazed_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksLightBlueShulkerBox() {
+    public @NotNull LootBase blocksLightBlueShulkerBox() {
         return get("blocks/light_blue_shulker_box");
     }
 
     @Override
-    public @Nullable LootBase blocksLightBlueStainedGlass() {
+    public @NotNull LootBase blocksLightBlueStainedGlass() {
         return get("blocks/light_blue_stained_glass");
     }
 
     @Override
-    public @Nullable LootBase blocksLightBlueStainedGlassPane() {
+    public @NotNull LootBase blocksLightBlueStainedGlassPane() {
         return get("blocks/light_blue_stained_glass_pane");
     }
 
     @Override
-    public @Nullable LootBase blocksLightBlueTerracotta() {
+    public @NotNull LootBase blocksLightBlueTerracotta() {
         return get("blocks/light_blue_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksLightBlueWool() {
+    public @NotNull LootBase blocksLightBlueWool() {
         return get("blocks/light_blue_wool");
     }
 
     @Override
-    public @Nullable LootBase blocksLightGrayBanner() {
+    public @NotNull LootBase blocksLightGrayBanner() {
         return get("blocks/light_gray_banner");
     }
 
     @Override
-    public @Nullable LootBase blocksLightGrayBed() {
+    public @NotNull LootBase blocksLightGrayBed() {
         return get("blocks/light_gray_bed");
     }
 
     @Override
-    public @Nullable LootBase blocksLightGrayCandle() {
+    public @NotNull LootBase blocksLightGrayCandle() {
         return get("blocks/light_gray_candle");
     }
 
     @Override
-    public @Nullable LootBase blocksLightGrayCandleCake() {
+    public @NotNull LootBase blocksLightGrayCandleCake() {
         return get("blocks/light_gray_candle_cake");
     }
 
     @Override
-    public @Nullable LootBase blocksLightGrayCarpet() {
+    public @NotNull LootBase blocksLightGrayCarpet() {
         return get("blocks/light_gray_carpet");
     }
 
     @Override
-    public @Nullable LootBase blocksLightGrayConcrete() {
+    public @NotNull LootBase blocksLightGrayConcrete() {
         return get("blocks/light_gray_concrete");
     }
 
     @Override
-    public @Nullable LootBase blocksLightGrayConcretePowder() {
+    public @NotNull LootBase blocksLightGrayConcretePowder() {
         return get("blocks/light_gray_concrete_powder");
     }
 
     @Override
-    public @Nullable LootBase blocksLightGrayGlazedTerracotta() {
+    public @NotNull LootBase blocksLightGrayGlazedTerracotta() {
         return get("blocks/light_gray_glazed_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksLightGrayShulkerBox() {
+    public @NotNull LootBase blocksLightGrayShulkerBox() {
         return get("blocks/light_gray_shulker_box");
     }
 
     @Override
-    public @Nullable LootBase blocksLightGrayStainedGlass() {
+    public @NotNull LootBase blocksLightGrayStainedGlass() {
         return get("blocks/light_gray_stained_glass");
     }
 
     @Override
-    public @Nullable LootBase blocksLightGrayStainedGlassPane() {
+    public @NotNull LootBase blocksLightGrayStainedGlassPane() {
         return get("blocks/light_gray_stained_glass_pane");
     }
 
     @Override
-    public @Nullable LootBase blocksLightGrayTerracotta() {
+    public @NotNull LootBase blocksLightGrayTerracotta() {
         return get("blocks/light_gray_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksLightGrayWool() {
+    public @NotNull LootBase blocksLightGrayWool() {
         return get("blocks/light_gray_wool");
     }
 
     @Override
-    public @Nullable LootBase blocksLightWeightedPressurePlate() {
+    public @NotNull LootBase blocksLightWeightedPressurePlate() {
         return get("blocks/light_weighted_pressure_plate");
     }
 
     @Override
-    public @Nullable LootBase blocksLightningRod() {
+    public @NotNull LootBase blocksLightningRod() {
         return get("blocks/lightning_rod");
     }
 
     @Override
-    public @Nullable LootBase blocksLilac() {
+    public @NotNull LootBase blocksLilac() {
         return get("blocks/lilac");
     }
 
     @Override
-    public @Nullable LootBase blocksLilyOfTheValley() {
+    public @NotNull LootBase blocksLilyOfTheValley() {
         return get("blocks/lily_of_the_valley");
     }
 
     @Override
-    public @Nullable LootBase blocksLilyPad() {
+    public @NotNull LootBase blocksLilyPad() {
         return get("blocks/lily_pad");
     }
 
     @Override
-    public @Nullable LootBase blocksLimeBanner() {
+    public @NotNull LootBase blocksLimeBanner() {
         return get("blocks/lime_banner");
     }
 
     @Override
-    public @Nullable LootBase blocksLimeBed() {
+    public @NotNull LootBase blocksLimeBed() {
         return get("blocks/lime_bed");
     }
 
     @Override
-    public @Nullable LootBase blocksLimeCandle() {
+    public @NotNull LootBase blocksLimeCandle() {
         return get("blocks/lime_candle");
     }
 
     @Override
-    public @Nullable LootBase blocksLimeCandleCake() {
+    public @NotNull LootBase blocksLimeCandleCake() {
         return get("blocks/lime_candle_cake");
     }
 
     @Override
-    public @Nullable LootBase blocksLimeCarpet() {
+    public @NotNull LootBase blocksLimeCarpet() {
         return get("blocks/lime_carpet");
     }
 
     @Override
-    public @Nullable LootBase blocksLimeConcrete() {
+    public @NotNull LootBase blocksLimeConcrete() {
         return get("blocks/lime_concrete");
     }
 
     @Override
-    public @Nullable LootBase blocksLimeConcretePowder() {
+    public @NotNull LootBase blocksLimeConcretePowder() {
         return get("blocks/lime_concrete_powder");
     }
 
     @Override
-    public @Nullable LootBase blocksLimeGlazedTerracotta() {
+    public @NotNull LootBase blocksLimeGlazedTerracotta() {
         return get("blocks/lime_glazed_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksLimeShulkerBox() {
+    public @NotNull LootBase blocksLimeShulkerBox() {
         return get("blocks/lime_shulker_box");
     }
 
     @Override
-    public @Nullable LootBase blocksLimeStainedGlass() {
+    public @NotNull LootBase blocksLimeStainedGlass() {
         return get("blocks/lime_stained_glass");
     }
 
     @Override
-    public @Nullable LootBase blocksLimeStainedGlassPane() {
+    public @NotNull LootBase blocksLimeStainedGlassPane() {
         return get("blocks/lime_stained_glass_pane");
     }
 
     @Override
-    public @Nullable LootBase blocksLimeTerracotta() {
+    public @NotNull LootBase blocksLimeTerracotta() {
         return get("blocks/lime_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksLimeWool() {
+    public @NotNull LootBase blocksLimeWool() {
         return get("blocks/lime_wool");
     }
 
     @Override
-    public @Nullable LootBase blocksLodestone() {
+    public @NotNull LootBase blocksLodestone() {
         return get("blocks/lodestone");
     }
 
     @Override
-    public @Nullable LootBase blocksLoom() {
+    public @NotNull LootBase blocksLoom() {
         return get("blocks/loom");
     }
 
     @Override
-    public @Nullable LootBase blocksMagentaBanner() {
+    public @NotNull LootBase blocksMagentaBanner() {
         return get("blocks/magenta_banner");
     }
 
     @Override
-    public @Nullable LootBase blocksMagentaBed() {
+    public @NotNull LootBase blocksMagentaBed() {
         return get("blocks/magenta_bed");
     }
 
     @Override
-    public @Nullable LootBase blocksMagentaCandle() {
+    public @NotNull LootBase blocksMagentaCandle() {
         return get("blocks/magenta_candle");
     }
 
     @Override
-    public @Nullable LootBase blocksMagentaCandleCake() {
+    public @NotNull LootBase blocksMagentaCandleCake() {
         return get("blocks/magenta_candle_cake");
     }
 
     @Override
-    public @Nullable LootBase blocksMagentaCarpet() {
+    public @NotNull LootBase blocksMagentaCarpet() {
         return get("blocks/magenta_carpet");
     }
 
     @Override
-    public @Nullable LootBase blocksMagentaConcrete() {
+    public @NotNull LootBase blocksMagentaConcrete() {
         return get("blocks/magenta_concrete");
     }
 
     @Override
-    public @Nullable LootBase blocksMagentaConcretePowder() {
+    public @NotNull LootBase blocksMagentaConcretePowder() {
         return get("blocks/magenta_concrete_powder");
     }
 
     @Override
-    public @Nullable LootBase blocksMagentaGlazedTerracotta() {
+    public @NotNull LootBase blocksMagentaGlazedTerracotta() {
         return get("blocks/magenta_glazed_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksMagentaShulkerBox() {
+    public @NotNull LootBase blocksMagentaShulkerBox() {
         return get("blocks/magenta_shulker_box");
     }
 
     @Override
-    public @Nullable LootBase blocksMagentaStainedGlass() {
+    public @NotNull LootBase blocksMagentaStainedGlass() {
         return get("blocks/magenta_stained_glass");
     }
 
     @Override
-    public @Nullable LootBase blocksMagentaStainedGlassPane() {
+    public @NotNull LootBase blocksMagentaStainedGlassPane() {
         return get("blocks/magenta_stained_glass_pane");
     }
 
     @Override
-    public @Nullable LootBase blocksMagentaTerracotta() {
+    public @NotNull LootBase blocksMagentaTerracotta() {
         return get("blocks/magenta_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksMagentaWool() {
+    public @NotNull LootBase blocksMagentaWool() {
         return get("blocks/magenta_wool");
     }
 
     @Override
-    public @Nullable LootBase blocksMagmaBlock() {
+    public @NotNull LootBase blocksMagmaBlock() {
         return get("blocks/magma_block");
     }
 
     @Override
-    public @Nullable LootBase blocksMangroveButton() {
+    public @NotNull LootBase blocksMangroveButton() {
         return get("blocks/mangrove_button");
     }
 
     @Override
-    public @Nullable LootBase blocksMangroveDoor() {
+    public @NotNull LootBase blocksMangroveDoor() {
         return get("blocks/mangrove_door");
     }
 
     @Override
-    public @Nullable LootBase blocksMangroveFence() {
+    public @NotNull LootBase blocksMangroveFence() {
         return get("blocks/mangrove_fence");
     }
 
     @Override
-    public @Nullable LootBase blocksMangroveFenceGate() {
+    public @NotNull LootBase blocksMangroveFenceGate() {
         return get("blocks/mangrove_fence_gate");
     }
 
     @Override
-    public @Nullable LootBase blocksMangroveHangingSign() {
+    public @NotNull LootBase blocksMangroveHangingSign() {
         return get("blocks/mangrove_hanging_sign");
     }
 
     @Override
-    public @Nullable LootBase blocksMangroveLeaves() {
+    public @NotNull LootBase blocksMangroveLeaves() {
         return get("blocks/mangrove_leaves");
     }
 
     @Override
-    public @Nullable LootBase blocksMangroveLog() {
+    public @NotNull LootBase blocksMangroveLog() {
         return get("blocks/mangrove_log");
     }
 
     @Override
-    public @Nullable LootBase blocksMangrovePlanks() {
+    public @NotNull LootBase blocksMangrovePlanks() {
         return get("blocks/mangrove_planks");
     }
 
     @Override
-    public @Nullable LootBase blocksMangrovePressurePlate() {
+    public @NotNull LootBase blocksMangrovePressurePlate() {
         return get("blocks/mangrove_pressure_plate");
     }
 
     @Override
-    public @Nullable LootBase blocksMangrovePropagule() {
+    public @NotNull LootBase blocksMangrovePropagule() {
         return get("blocks/mangrove_propagule");
     }
 
     @Override
-    public @Nullable LootBase blocksMangroveRoots() {
+    public @NotNull LootBase blocksMangroveRoots() {
         return get("blocks/mangrove_roots");
     }
 
     @Override
-    public @Nullable LootBase blocksMangroveSign() {
+    public @NotNull LootBase blocksMangroveSign() {
         return get("blocks/mangrove_sign");
     }
 
     @Override
-    public @Nullable LootBase blocksMangroveSlab() {
+    public @NotNull LootBase blocksMangroveSlab() {
         return get("blocks/mangrove_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksMangroveStairs() {
+    public @NotNull LootBase blocksMangroveStairs() {
         return get("blocks/mangrove_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksMangroveTrapdoor() {
+    public @NotNull LootBase blocksMangroveTrapdoor() {
         return get("blocks/mangrove_trapdoor");
     }
 
     @Override
-    public @Nullable LootBase blocksMangroveWood() {
+    public @NotNull LootBase blocksMangroveWood() {
         return get("blocks/mangrove_wood");
     }
 
     @Override
-    public @Nullable LootBase blocksMediumAmethystBud() {
+    public @NotNull LootBase blocksMediumAmethystBud() {
         return get("blocks/medium_amethyst_bud");
     }
 
     @Override
-    public @Nullable LootBase blocksMelon() {
+    public @NotNull LootBase blocksMelon() {
         return get("blocks/melon");
     }
 
     @Override
-    public @Nullable LootBase blocksMelonStem() {
+    public @NotNull LootBase blocksMelonStem() {
         return get("blocks/melon_stem");
     }
 
     @Override
-    public @Nullable LootBase blocksMossBlock() {
+    public @NotNull LootBase blocksMossBlock() {
         return get("blocks/moss_block");
     }
 
     @Override
-    public @Nullable LootBase blocksMossCarpet() {
+    public @NotNull LootBase blocksMossCarpet() {
         return get("blocks/moss_carpet");
     }
 
     @Override
-    public @Nullable LootBase blocksMossyCobblestone() {
+    public @NotNull LootBase blocksMossyCobblestone() {
         return get("blocks/mossy_cobblestone");
     }
 
     @Override
-    public @Nullable LootBase blocksMossyCobblestoneSlab() {
+    public @NotNull LootBase blocksMossyCobblestoneSlab() {
         return get("blocks/mossy_cobblestone_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksMossyCobblestoneStairs() {
+    public @NotNull LootBase blocksMossyCobblestoneStairs() {
         return get("blocks/mossy_cobblestone_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksMossyCobblestoneWall() {
+    public @NotNull LootBase blocksMossyCobblestoneWall() {
         return get("blocks/mossy_cobblestone_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksMossyStoneBrickSlab() {
+    public @NotNull LootBase blocksMossyStoneBrickSlab() {
         return get("blocks/mossy_stone_brick_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksMossyStoneBrickStairs() {
+    public @NotNull LootBase blocksMossyStoneBrickStairs() {
         return get("blocks/mossy_stone_brick_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksMossyStoneBrickWall() {
+    public @NotNull LootBase blocksMossyStoneBrickWall() {
         return get("blocks/mossy_stone_brick_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksMossyStoneBricks() {
+    public @NotNull LootBase blocksMossyStoneBricks() {
         return get("blocks/mossy_stone_bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksMud() {
+    public @NotNull LootBase blocksMud() {
         return get("blocks/mud");
     }
 
     @Override
-    public @Nullable LootBase blocksMudBrickSlab() {
+    public @NotNull LootBase blocksMudBrickSlab() {
         return get("blocks/mud_brick_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksMudBrickStairs() {
+    public @NotNull LootBase blocksMudBrickStairs() {
         return get("blocks/mud_brick_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksMudBrickWall() {
+    public @NotNull LootBase blocksMudBrickWall() {
         return get("blocks/mud_brick_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksMudBricks() {
+    public @NotNull LootBase blocksMudBricks() {
         return get("blocks/mud_bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksMuddyMangroveRoots() {
+    public @NotNull LootBase blocksMuddyMangroveRoots() {
         return get("blocks/muddy_mangrove_roots");
     }
 
     @Override
-    public @Nullable LootBase blocksMushroomStem() {
+    public @NotNull LootBase blocksMushroomStem() {
         return get("blocks/mushroom_stem");
     }
 
     @Override
-    public @Nullable LootBase blocksMycelium() {
+    public @NotNull LootBase blocksMycelium() {
         return get("blocks/mycelium");
     }
 
     @Override
-    public @Nullable LootBase blocksNetherBrickFence() {
+    public @NotNull LootBase blocksNetherBrickFence() {
         return get("blocks/nether_brick_fence");
     }
 
     @Override
-    public @Nullable LootBase blocksNetherBrickSlab() {
+    public @NotNull LootBase blocksNetherBrickSlab() {
         return get("blocks/nether_brick_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksNetherBrickStairs() {
+    public @NotNull LootBase blocksNetherBrickStairs() {
         return get("blocks/nether_brick_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksNetherBrickWall() {
+    public @NotNull LootBase blocksNetherBrickWall() {
         return get("blocks/nether_brick_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksNetherBricks() {
+    public @NotNull LootBase blocksNetherBricks() {
         return get("blocks/nether_bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksNetherGoldOre() {
+    public @NotNull LootBase blocksNetherGoldOre() {
         return get("blocks/nether_gold_ore");
     }
 
     @Override
-    public @Nullable LootBase blocksNetherPortal() {
+    public @NotNull LootBase blocksNetherPortal() {
         return get("blocks/nether_portal");
     }
 
     @Override
-    public @Nullable LootBase blocksNetherQuartzOre() {
+    public @NotNull LootBase blocksNetherQuartzOre() {
         return get("blocks/nether_quartz_ore");
     }
 
     @Override
-    public @Nullable LootBase blocksNetherSprouts() {
+    public @NotNull LootBase blocksNetherSprouts() {
         return get("blocks/nether_sprouts");
     }
 
     @Override
-    public @Nullable LootBase blocksNetherWart() {
+    public @NotNull LootBase blocksNetherWart() {
         return get("blocks/nether_wart");
     }
 
     @Override
-    public @Nullable LootBase blocksNetherWartBlock() {
+    public @NotNull LootBase blocksNetherWartBlock() {
         return get("blocks/nether_wart_block");
     }
 
     @Override
-    public @Nullable LootBase blocksNetheriteBlock() {
+    public @NotNull LootBase blocksNetheriteBlock() {
         return get("blocks/netherite_block");
     }
 
     @Override
-    public @Nullable LootBase blocksNetherrack() {
+    public @NotNull LootBase blocksNetherrack() {
         return get("blocks/netherrack");
     }
 
     @Override
-    public @Nullable LootBase blocksNoteBlock() {
+    public @NotNull LootBase blocksNoteBlock() {
         return get("blocks/note_block");
     }
 
     @Override
-    public @Nullable LootBase blocksOakButton() {
+    public @NotNull LootBase blocksOakButton() {
         return get("blocks/oak_button");
     }
 
     @Override
-    public @Nullable LootBase blocksOakDoor() {
+    public @NotNull LootBase blocksOakDoor() {
         return get("blocks/oak_door");
     }
 
     @Override
-    public @Nullable LootBase blocksOakFence() {
+    public @NotNull LootBase blocksOakFence() {
         return get("blocks/oak_fence");
     }
 
     @Override
-    public @Nullable LootBase blocksOakFenceGate() {
+    public @NotNull LootBase blocksOakFenceGate() {
         return get("blocks/oak_fence_gate");
     }
 
     @Override
-    public @Nullable LootBase blocksOakHangingSign() {
+    public @NotNull LootBase blocksOakHangingSign() {
         return get("blocks/oak_hanging_sign");
     }
 
     @Override
-    public @Nullable LootBase blocksOakLeaves() {
+    public @NotNull LootBase blocksOakLeaves() {
         return get("blocks/oak_leaves");
     }
 
     @Override
-    public @Nullable LootBase blocksOakLog() {
+    public @NotNull LootBase blocksOakLog() {
         return get("blocks/oak_log");
     }
 
     @Override
-    public @Nullable LootBase blocksOakPlanks() {
+    public @NotNull LootBase blocksOakPlanks() {
         return get("blocks/oak_planks");
     }
 
     @Override
-    public @Nullable LootBase blocksOakPressurePlate() {
+    public @NotNull LootBase blocksOakPressurePlate() {
         return get("blocks/oak_pressure_plate");
     }
 
     @Override
-    public @Nullable LootBase blocksOakSapling() {
+    public @NotNull LootBase blocksOakSapling() {
         return get("blocks/oak_sapling");
     }
 
     @Override
-    public @Nullable LootBase blocksOakSign() {
+    public @NotNull LootBase blocksOakSign() {
         return get("blocks/oak_sign");
     }
 
     @Override
-    public @Nullable LootBase blocksOakSlab() {
+    public @NotNull LootBase blocksOakSlab() {
         return get("blocks/oak_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksOakStairs() {
+    public @NotNull LootBase blocksOakStairs() {
         return get("blocks/oak_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksOakTrapdoor() {
+    public @NotNull LootBase blocksOakTrapdoor() {
         return get("blocks/oak_trapdoor");
     }
 
     @Override
-    public @Nullable LootBase blocksOakWood() {
+    public @NotNull LootBase blocksOakWood() {
         return get("blocks/oak_wood");
     }
 
     @Override
-    public @Nullable LootBase blocksObserver() {
+    public @NotNull LootBase blocksObserver() {
         return get("blocks/observer");
     }
 
     @Override
-    public @Nullable LootBase blocksObsidian() {
+    public @NotNull LootBase blocksObsidian() {
         return get("blocks/obsidian");
     }
 
     @Override
-    public @Nullable LootBase blocksOchreFroglight() {
+    public @NotNull LootBase blocksOchreFroglight() {
         return get("blocks/ochre_froglight");
     }
 
     @Override
-    public @Nullable LootBase blocksOrangeBanner() {
+    public @NotNull LootBase blocksOrangeBanner() {
         return get("blocks/orange_banner");
     }
 
     @Override
-    public @Nullable LootBase blocksOrangeBed() {
+    public @NotNull LootBase blocksOrangeBed() {
         return get("blocks/orange_bed");
     }
 
     @Override
-    public @Nullable LootBase blocksOrangeCandle() {
+    public @NotNull LootBase blocksOrangeCandle() {
         return get("blocks/orange_candle");
     }
 
     @Override
-    public @Nullable LootBase blocksOrangeCandleCake() {
+    public @NotNull LootBase blocksOrangeCandleCake() {
         return get("blocks/orange_candle_cake");
     }
 
     @Override
-    public @Nullable LootBase blocksOrangeCarpet() {
+    public @NotNull LootBase blocksOrangeCarpet() {
         return get("blocks/orange_carpet");
     }
 
     @Override
-    public @Nullable LootBase blocksOrangeConcrete() {
+    public @NotNull LootBase blocksOrangeConcrete() {
         return get("blocks/orange_concrete");
     }
 
     @Override
-    public @Nullable LootBase blocksOrangeConcretePowder() {
+    public @NotNull LootBase blocksOrangeConcretePowder() {
         return get("blocks/orange_concrete_powder");
     }
 
     @Override
-    public @Nullable LootBase blocksOrangeGlazedTerracotta() {
+    public @NotNull LootBase blocksOrangeGlazedTerracotta() {
         return get("blocks/orange_glazed_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksOrangeShulkerBox() {
+    public @NotNull LootBase blocksOrangeShulkerBox() {
         return get("blocks/orange_shulker_box");
     }
 
     @Override
-    public @Nullable LootBase blocksOrangeStainedGlass() {
+    public @NotNull LootBase blocksOrangeStainedGlass() {
         return get("blocks/orange_stained_glass");
     }
 
     @Override
-    public @Nullable LootBase blocksOrangeStainedGlassPane() {
+    public @NotNull LootBase blocksOrangeStainedGlassPane() {
         return get("blocks/orange_stained_glass_pane");
     }
 
     @Override
-    public @Nullable LootBase blocksOrangeTerracotta() {
+    public @NotNull LootBase blocksOrangeTerracotta() {
         return get("blocks/orange_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksOrangeTulip() {
+    public @NotNull LootBase blocksOrangeTulip() {
         return get("blocks/orange_tulip");
     }
 
     @Override
-    public @Nullable LootBase blocksOrangeWool() {
+    public @NotNull LootBase blocksOrangeWool() {
         return get("blocks/orange_wool");
     }
 
     @Override
-    public @Nullable LootBase blocksOxeyeDaisy() {
+    public @NotNull LootBase blocksOxeyeDaisy() {
         return get("blocks/oxeye_daisy");
     }
 
     @Override
-    public @Nullable LootBase blocksOxidizedChiseledCopper() {
+    public @NotNull LootBase blocksOxidizedChiseledCopper() {
         return get("blocks/oxidized_chiseled_copper");
     }
 
     @Override
-    public @Nullable LootBase blocksOxidizedCopper() {
+    public @NotNull LootBase blocksOxidizedCopper() {
         return get("blocks/oxidized_copper");
     }
 
     @Override
-    public @Nullable LootBase blocksOxidizedCopperBulb() {
+    public @NotNull LootBase blocksOxidizedCopperBulb() {
         return get("blocks/oxidized_copper_bulb");
     }
 
     @Override
-    public @Nullable LootBase blocksOxidizedCopperDoor() {
+    public @NotNull LootBase blocksOxidizedCopperDoor() {
         return get("blocks/oxidized_copper_door");
     }
 
     @Override
-    public @Nullable LootBase blocksOxidizedCopperGrate() {
+    public @NotNull LootBase blocksOxidizedCopperGrate() {
         return get("blocks/oxidized_copper_grate");
     }
 
     @Override
-    public @Nullable LootBase blocksOxidizedCopperTrapdoor() {
+    public @NotNull LootBase blocksOxidizedCopperTrapdoor() {
         return get("blocks/oxidized_copper_trapdoor");
     }
 
     @Override
-    public @Nullable LootBase blocksOxidizedCutCopper() {
+    public @NotNull LootBase blocksOxidizedCutCopper() {
         return get("blocks/oxidized_cut_copper");
     }
 
     @Override
-    public @Nullable LootBase blocksOxidizedCutCopperSlab() {
+    public @NotNull LootBase blocksOxidizedCutCopperSlab() {
         return get("blocks/oxidized_cut_copper_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksOxidizedCutCopperStairs() {
+    public @NotNull LootBase blocksOxidizedCutCopperStairs() {
         return get("blocks/oxidized_cut_copper_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksPackedIce() {
+    public @NotNull LootBase blocksPackedIce() {
         return get("blocks/packed_ice");
     }
 
     @Override
-    public @Nullable LootBase blocksPackedMud() {
+    public @NotNull LootBase blocksPackedMud() {
         return get("blocks/packed_mud");
     }
 
     @Override
-    public @Nullable LootBase blocksPearlescentFroglight() {
+    public @NotNull LootBase blocksPearlescentFroglight() {
         return get("blocks/pearlescent_froglight");
     }
 
     @Override
-    public @Nullable LootBase blocksPeony() {
+    public @NotNull LootBase blocksPeony() {
         return get("blocks/peony");
     }
 
     @Override
-    public @Nullable LootBase blocksPetrifiedOakSlab() {
+    public @NotNull LootBase blocksPetrifiedOakSlab() {
         return get("blocks/petrified_oak_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksPiglinHead() {
+    public @NotNull LootBase blocksPiglinHead() {
         return get("blocks/piglin_head");
     }
 
     @Override
-    public @Nullable LootBase blocksPinkBanner() {
+    public @NotNull LootBase blocksPinkBanner() {
         return get("blocks/pink_banner");
     }
 
     @Override
-    public @Nullable LootBase blocksPinkBed() {
+    public @NotNull LootBase blocksPinkBed() {
         return get("blocks/pink_bed");
     }
 
     @Override
-    public @Nullable LootBase blocksPinkCandle() {
+    public @NotNull LootBase blocksPinkCandle() {
         return get("blocks/pink_candle");
     }
 
     @Override
-    public @Nullable LootBase blocksPinkCandleCake() {
+    public @NotNull LootBase blocksPinkCandleCake() {
         return get("blocks/pink_candle_cake");
     }
 
     @Override
-    public @Nullable LootBase blocksPinkCarpet() {
+    public @NotNull LootBase blocksPinkCarpet() {
         return get("blocks/pink_carpet");
     }
 
     @Override
-    public @Nullable LootBase blocksPinkConcrete() {
+    public @NotNull LootBase blocksPinkConcrete() {
         return get("blocks/pink_concrete");
     }
 
     @Override
-    public @Nullable LootBase blocksPinkConcretePowder() {
+    public @NotNull LootBase blocksPinkConcretePowder() {
         return get("blocks/pink_concrete_powder");
     }
 
     @Override
-    public @Nullable LootBase blocksPinkGlazedTerracotta() {
+    public @NotNull LootBase blocksPinkGlazedTerracotta() {
         return get("blocks/pink_glazed_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksPinkPetals() {
+    public @NotNull LootBase blocksPinkPetals() {
         return get("blocks/pink_petals");
     }
 
     @Override
-    public @Nullable LootBase blocksPinkShulkerBox() {
+    public @NotNull LootBase blocksPinkShulkerBox() {
         return get("blocks/pink_shulker_box");
     }
 
     @Override
-    public @Nullable LootBase blocksPinkStainedGlass() {
+    public @NotNull LootBase blocksPinkStainedGlass() {
         return get("blocks/pink_stained_glass");
     }
 
     @Override
-    public @Nullable LootBase blocksPinkStainedGlassPane() {
+    public @NotNull LootBase blocksPinkStainedGlassPane() {
         return get("blocks/pink_stained_glass_pane");
     }
 
     @Override
-    public @Nullable LootBase blocksPinkTerracotta() {
+    public @NotNull LootBase blocksPinkTerracotta() {
         return get("blocks/pink_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksPinkTulip() {
+    public @NotNull LootBase blocksPinkTulip() {
         return get("blocks/pink_tulip");
     }
 
     @Override
-    public @Nullable LootBase blocksPinkWool() {
+    public @NotNull LootBase blocksPinkWool() {
         return get("blocks/pink_wool");
     }
 
     @Override
-    public @Nullable LootBase blocksPiston() {
+    public @NotNull LootBase blocksPiston() {
         return get("blocks/piston");
     }
 
     @Override
-    public @Nullable LootBase blocksPitcherCrop() {
+    public @NotNull LootBase blocksPitcherCrop() {
         return get("blocks/pitcher_crop");
     }
 
     @Override
-    public @Nullable LootBase blocksPitcherPlant() {
+    public @NotNull LootBase blocksPitcherPlant() {
         return get("blocks/pitcher_plant");
     }
 
     @Override
-    public @Nullable LootBase blocksPlayerHead() {
+    public @NotNull LootBase blocksPlayerHead() {
         return get("blocks/player_head");
     }
 
     @Override
-    public @Nullable LootBase blocksPodzol() {
+    public @NotNull LootBase blocksPodzol() {
         return get("blocks/podzol");
     }
 
     @Override
-    public @Nullable LootBase blocksPointedDripstone() {
+    public @NotNull LootBase blocksPointedDripstone() {
         return get("blocks/pointed_dripstone");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedAndesite() {
+    public @NotNull LootBase blocksPolishedAndesite() {
         return get("blocks/polished_andesite");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedAndesiteSlab() {
+    public @NotNull LootBase blocksPolishedAndesiteSlab() {
         return get("blocks/polished_andesite_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedAndesiteStairs() {
+    public @NotNull LootBase blocksPolishedAndesiteStairs() {
         return get("blocks/polished_andesite_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedBasalt() {
+    public @NotNull LootBase blocksPolishedBasalt() {
         return get("blocks/polished_basalt");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedBlackstone() {
+    public @NotNull LootBase blocksPolishedBlackstone() {
         return get("blocks/polished_blackstone");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedBlackstoneBrickSlab() {
+    public @NotNull LootBase blocksPolishedBlackstoneBrickSlab() {
         return get("blocks/polished_blackstone_brick_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedBlackstoneBrickStairs() {
+    public @NotNull LootBase blocksPolishedBlackstoneBrickStairs() {
         return get("blocks/polished_blackstone_brick_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedBlackstoneBrickWall() {
+    public @NotNull LootBase blocksPolishedBlackstoneBrickWall() {
         return get("blocks/polished_blackstone_brick_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedBlackstoneBricks() {
+    public @NotNull LootBase blocksPolishedBlackstoneBricks() {
         return get("blocks/polished_blackstone_bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedBlackstoneButton() {
+    public @NotNull LootBase blocksPolishedBlackstoneButton() {
         return get("blocks/polished_blackstone_button");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedBlackstonePressurePlate() {
+    public @NotNull LootBase blocksPolishedBlackstonePressurePlate() {
         return get("blocks/polished_blackstone_pressure_plate");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedBlackstoneSlab() {
+    public @NotNull LootBase blocksPolishedBlackstoneSlab() {
         return get("blocks/polished_blackstone_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedBlackstoneStairs() {
+    public @NotNull LootBase blocksPolishedBlackstoneStairs() {
         return get("blocks/polished_blackstone_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedBlackstoneWall() {
+    public @NotNull LootBase blocksPolishedBlackstoneWall() {
         return get("blocks/polished_blackstone_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedDeepslate() {
+    public @NotNull LootBase blocksPolishedDeepslate() {
         return get("blocks/polished_deepslate");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedDeepslateSlab() {
+    public @NotNull LootBase blocksPolishedDeepslateSlab() {
         return get("blocks/polished_deepslate_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedDeepslateStairs() {
+    public @NotNull LootBase blocksPolishedDeepslateStairs() {
         return get("blocks/polished_deepslate_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedDeepslateWall() {
+    public @NotNull LootBase blocksPolishedDeepslateWall() {
         return get("blocks/polished_deepslate_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedDiorite() {
+    public @NotNull LootBase blocksPolishedDiorite() {
         return get("blocks/polished_diorite");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedDioriteSlab() {
+    public @NotNull LootBase blocksPolishedDioriteSlab() {
         return get("blocks/polished_diorite_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedDioriteStairs() {
+    public @NotNull LootBase blocksPolishedDioriteStairs() {
         return get("blocks/polished_diorite_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedGranite() {
+    public @NotNull LootBase blocksPolishedGranite() {
         return get("blocks/polished_granite");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedGraniteSlab() {
+    public @NotNull LootBase blocksPolishedGraniteSlab() {
         return get("blocks/polished_granite_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedGraniteStairs() {
+    public @NotNull LootBase blocksPolishedGraniteStairs() {
         return get("blocks/polished_granite_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedTuff() {
+    public @NotNull LootBase blocksPolishedTuff() {
         return get("blocks/polished_tuff");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedTuffSlab() {
+    public @NotNull LootBase blocksPolishedTuffSlab() {
         return get("blocks/polished_tuff_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedTuffStairs() {
+    public @NotNull LootBase blocksPolishedTuffStairs() {
         return get("blocks/polished_tuff_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksPolishedTuffWall() {
+    public @NotNull LootBase blocksPolishedTuffWall() {
         return get("blocks/polished_tuff_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksPoppy() {
+    public @NotNull LootBase blocksPoppy() {
         return get("blocks/poppy");
     }
 
     @Override
-    public @Nullable LootBase blocksPotatoes() {
+    public @NotNull LootBase blocksPotatoes() {
         return get("blocks/potatoes");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedAcaciaSapling() {
+    public @NotNull LootBase blocksPottedAcaciaSapling() {
         return get("blocks/potted_acacia_sapling");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedAllium() {
+    public @NotNull LootBase blocksPottedAllium() {
         return get("blocks/potted_allium");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedAzaleaBush() {
+    public @NotNull LootBase blocksPottedAzaleaBush() {
         return get("blocks/potted_azalea_bush");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedAzureBluet() {
+    public @NotNull LootBase blocksPottedAzureBluet() {
         return get("blocks/potted_azure_bluet");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedBamboo() {
+    public @NotNull LootBase blocksPottedBamboo() {
         return get("blocks/potted_bamboo");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedBirchSapling() {
+    public @NotNull LootBase blocksPottedBirchSapling() {
         return get("blocks/potted_birch_sapling");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedBlueOrchid() {
+    public @NotNull LootBase blocksPottedBlueOrchid() {
         return get("blocks/potted_blue_orchid");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedBrownMushroom() {
+    public @NotNull LootBase blocksPottedBrownMushroom() {
         return get("blocks/potted_brown_mushroom");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedCactus() {
+    public @NotNull LootBase blocksPottedCactus() {
         return get("blocks/potted_cactus");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedCherrySapling() {
+    public @NotNull LootBase blocksPottedCherrySapling() {
         return get("blocks/potted_cherry_sapling");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedCornflower() {
+    public @NotNull LootBase blocksPottedCornflower() {
         return get("blocks/potted_cornflower");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedCrimsonFungus() {
+    public @NotNull LootBase blocksPottedCrimsonFungus() {
         return get("blocks/potted_crimson_fungus");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedCrimsonRoots() {
+    public @NotNull LootBase blocksPottedCrimsonRoots() {
         return get("blocks/potted_crimson_roots");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedDandelion() {
+    public @NotNull LootBase blocksPottedDandelion() {
         return get("blocks/potted_dandelion");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedDarkOakSapling() {
+    public @NotNull LootBase blocksPottedDarkOakSapling() {
         return get("blocks/potted_dark_oak_sapling");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedDeadBush() {
+    public @NotNull LootBase blocksPottedDeadBush() {
         return get("blocks/potted_dead_bush");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedFern() {
+    public @NotNull LootBase blocksPottedFern() {
         return get("blocks/potted_fern");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedFloweringAzaleaBush() {
+    public @NotNull LootBase blocksPottedFloweringAzaleaBush() {
         return get("blocks/potted_flowering_azalea_bush");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedJungleSapling() {
+    public @NotNull LootBase blocksPottedJungleSapling() {
         return get("blocks/potted_jungle_sapling");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedLilyOfTheValley() {
+    public @NotNull LootBase blocksPottedLilyOfTheValley() {
         return get("blocks/potted_lily_of_the_valley");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedMangrovePropagule() {
+    public @NotNull LootBase blocksPottedMangrovePropagule() {
         return get("blocks/potted_mangrove_propagule");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedOakSapling() {
+    public @NotNull LootBase blocksPottedOakSapling() {
         return get("blocks/potted_oak_sapling");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedOrangeTulip() {
+    public @NotNull LootBase blocksPottedOrangeTulip() {
         return get("blocks/potted_orange_tulip");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedOxeyeDaisy() {
+    public @NotNull LootBase blocksPottedOxeyeDaisy() {
         return get("blocks/potted_oxeye_daisy");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedPinkTulip() {
+    public @NotNull LootBase blocksPottedPinkTulip() {
         return get("blocks/potted_pink_tulip");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedPoppy() {
+    public @NotNull LootBase blocksPottedPoppy() {
         return get("blocks/potted_poppy");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedRedMushroom() {
+    public @NotNull LootBase blocksPottedRedMushroom() {
         return get("blocks/potted_red_mushroom");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedRedTulip() {
+    public @NotNull LootBase blocksPottedRedTulip() {
         return get("blocks/potted_red_tulip");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedSpruceSapling() {
+    public @NotNull LootBase blocksPottedSpruceSapling() {
         return get("blocks/potted_spruce_sapling");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedTorchflower() {
+    public @NotNull LootBase blocksPottedTorchflower() {
         return get("blocks/potted_torchflower");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedWarpedFungus() {
+    public @NotNull LootBase blocksPottedWarpedFungus() {
         return get("blocks/potted_warped_fungus");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedWarpedRoots() {
+    public @NotNull LootBase blocksPottedWarpedRoots() {
         return get("blocks/potted_warped_roots");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedWhiteTulip() {
+    public @NotNull LootBase blocksPottedWhiteTulip() {
         return get("blocks/potted_white_tulip");
     }
 
     @Override
-    public @Nullable LootBase blocksPottedWitherRose() {
+    public @NotNull LootBase blocksPottedWitherRose() {
         return get("blocks/potted_wither_rose");
     }
 
     @Override
-    public @Nullable LootBase blocksPowderSnow() {
+    public @NotNull LootBase blocksPowderSnow() {
         return get("blocks/powder_snow");
     }
 
     @Override
-    public @Nullable LootBase blocksPowderSnowCauldron() {
+    public @NotNull LootBase blocksPowderSnowCauldron() {
         return get("blocks/powder_snow_cauldron");
     }
 
     @Override
-    public @Nullable LootBase blocksPoweredRail() {
+    public @NotNull LootBase blocksPoweredRail() {
         return get("blocks/powered_rail");
     }
 
     @Override
-    public @Nullable LootBase blocksPrismarine() {
+    public @NotNull LootBase blocksPrismarine() {
         return get("blocks/prismarine");
     }
 
     @Override
-    public @Nullable LootBase blocksPrismarineBrickSlab() {
+    public @NotNull LootBase blocksPrismarineBrickSlab() {
         return get("blocks/prismarine_brick_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksPrismarineBrickStairs() {
+    public @NotNull LootBase blocksPrismarineBrickStairs() {
         return get("blocks/prismarine_brick_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksPrismarineBricks() {
+    public @NotNull LootBase blocksPrismarineBricks() {
         return get("blocks/prismarine_bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksPrismarineSlab() {
+    public @NotNull LootBase blocksPrismarineSlab() {
         return get("blocks/prismarine_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksPrismarineStairs() {
+    public @NotNull LootBase blocksPrismarineStairs() {
         return get("blocks/prismarine_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksPrismarineWall() {
+    public @NotNull LootBase blocksPrismarineWall() {
         return get("blocks/prismarine_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksPumpkin() {
+    public @NotNull LootBase blocksPumpkin() {
         return get("blocks/pumpkin");
     }
 
     @Override
-    public @Nullable LootBase blocksPumpkinStem() {
+    public @NotNull LootBase blocksPumpkinStem() {
         return get("blocks/pumpkin_stem");
     }
 
     @Override
-    public @Nullable LootBase blocksPurpleBanner() {
+    public @NotNull LootBase blocksPurpleBanner() {
         return get("blocks/purple_banner");
     }
 
     @Override
-    public @Nullable LootBase blocksPurpleBed() {
+    public @NotNull LootBase blocksPurpleBed() {
         return get("blocks/purple_bed");
     }
 
     @Override
-    public @Nullable LootBase blocksPurpleCandle() {
+    public @NotNull LootBase blocksPurpleCandle() {
         return get("blocks/purple_candle");
     }
 
     @Override
-    public @Nullable LootBase blocksPurpleCandleCake() {
+    public @NotNull LootBase blocksPurpleCandleCake() {
         return get("blocks/purple_candle_cake");
     }
 
     @Override
-    public @Nullable LootBase blocksPurpleCarpet() {
+    public @NotNull LootBase blocksPurpleCarpet() {
         return get("blocks/purple_carpet");
     }
 
     @Override
-    public @Nullable LootBase blocksPurpleConcrete() {
+    public @NotNull LootBase blocksPurpleConcrete() {
         return get("blocks/purple_concrete");
     }
 
     @Override
-    public @Nullable LootBase blocksPurpleConcretePowder() {
+    public @NotNull LootBase blocksPurpleConcretePowder() {
         return get("blocks/purple_concrete_powder");
     }
 
     @Override
-    public @Nullable LootBase blocksPurpleGlazedTerracotta() {
+    public @NotNull LootBase blocksPurpleGlazedTerracotta() {
         return get("blocks/purple_glazed_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksPurpleShulkerBox() {
+    public @NotNull LootBase blocksPurpleShulkerBox() {
         return get("blocks/purple_shulker_box");
     }
 
     @Override
-    public @Nullable LootBase blocksPurpleStainedGlass() {
+    public @NotNull LootBase blocksPurpleStainedGlass() {
         return get("blocks/purple_stained_glass");
     }
 
     @Override
-    public @Nullable LootBase blocksPurpleStainedGlassPane() {
+    public @NotNull LootBase blocksPurpleStainedGlassPane() {
         return get("blocks/purple_stained_glass_pane");
     }
 
     @Override
-    public @Nullable LootBase blocksPurpleTerracotta() {
+    public @NotNull LootBase blocksPurpleTerracotta() {
         return get("blocks/purple_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksPurpleWool() {
+    public @NotNull LootBase blocksPurpleWool() {
         return get("blocks/purple_wool");
     }
 
     @Override
-    public @Nullable LootBase blocksPurpurBlock() {
+    public @NotNull LootBase blocksPurpurBlock() {
         return get("blocks/purpur_block");
     }
 
     @Override
-    public @Nullable LootBase blocksPurpurPillar() {
+    public @NotNull LootBase blocksPurpurPillar() {
         return get("blocks/purpur_pillar");
     }
 
     @Override
-    public @Nullable LootBase blocksPurpurSlab() {
+    public @NotNull LootBase blocksPurpurSlab() {
         return get("blocks/purpur_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksPurpurStairs() {
+    public @NotNull LootBase blocksPurpurStairs() {
         return get("blocks/purpur_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksQuartzBlock() {
+    public @NotNull LootBase blocksQuartzBlock() {
         return get("blocks/quartz_block");
     }
 
     @Override
-    public @Nullable LootBase blocksQuartzBricks() {
+    public @NotNull LootBase blocksQuartzBricks() {
         return get("blocks/quartz_bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksQuartzPillar() {
+    public @NotNull LootBase blocksQuartzPillar() {
         return get("blocks/quartz_pillar");
     }
 
     @Override
-    public @Nullable LootBase blocksQuartzSlab() {
+    public @NotNull LootBase blocksQuartzSlab() {
         return get("blocks/quartz_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksQuartzStairs() {
+    public @NotNull LootBase blocksQuartzStairs() {
         return get("blocks/quartz_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksRail() {
+    public @NotNull LootBase blocksRail() {
         return get("blocks/rail");
     }
 
     @Override
-    public @Nullable LootBase blocksRawCopperBlock() {
+    public @NotNull LootBase blocksRawCopperBlock() {
         return get("blocks/raw_copper_block");
     }
 
     @Override
-    public @Nullable LootBase blocksRawGoldBlock() {
+    public @NotNull LootBase blocksRawGoldBlock() {
         return get("blocks/raw_gold_block");
     }
 
     @Override
-    public @Nullable LootBase blocksRawIronBlock() {
+    public @NotNull LootBase blocksRawIronBlock() {
         return get("blocks/raw_iron_block");
     }
 
     @Override
-    public @Nullable LootBase blocksRedBanner() {
+    public @NotNull LootBase blocksRedBanner() {
         return get("blocks/red_banner");
     }
 
     @Override
-    public @Nullable LootBase blocksRedBed() {
+    public @NotNull LootBase blocksRedBed() {
         return get("blocks/red_bed");
     }
 
     @Override
-    public @Nullable LootBase blocksRedCandle() {
+    public @NotNull LootBase blocksRedCandle() {
         return get("blocks/red_candle");
     }
 
     @Override
-    public @Nullable LootBase blocksRedCandleCake() {
+    public @NotNull LootBase blocksRedCandleCake() {
         return get("blocks/red_candle_cake");
     }
 
     @Override
-    public @Nullable LootBase blocksRedCarpet() {
+    public @NotNull LootBase blocksRedCarpet() {
         return get("blocks/red_carpet");
     }
 
     @Override
-    public @Nullable LootBase blocksRedConcrete() {
+    public @NotNull LootBase blocksRedConcrete() {
         return get("blocks/red_concrete");
     }
 
     @Override
-    public @Nullable LootBase blocksRedConcretePowder() {
+    public @NotNull LootBase blocksRedConcretePowder() {
         return get("blocks/red_concrete_powder");
     }
 
     @Override
-    public @Nullable LootBase blocksRedGlazedTerracotta() {
+    public @NotNull LootBase blocksRedGlazedTerracotta() {
         return get("blocks/red_glazed_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksRedMushroom() {
+    public @NotNull LootBase blocksRedMushroom() {
         return get("blocks/red_mushroom");
     }
 
     @Override
-    public @Nullable LootBase blocksRedMushroomBlock() {
+    public @NotNull LootBase blocksRedMushroomBlock() {
         return get("blocks/red_mushroom_block");
     }
 
     @Override
-    public @Nullable LootBase blocksRedNetherBrickSlab() {
+    public @NotNull LootBase blocksRedNetherBrickSlab() {
         return get("blocks/red_nether_brick_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksRedNetherBrickStairs() {
+    public @NotNull LootBase blocksRedNetherBrickStairs() {
         return get("blocks/red_nether_brick_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksRedNetherBrickWall() {
+    public @NotNull LootBase blocksRedNetherBrickWall() {
         return get("blocks/red_nether_brick_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksRedNetherBricks() {
+    public @NotNull LootBase blocksRedNetherBricks() {
         return get("blocks/red_nether_bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksRedSand() {
+    public @NotNull LootBase blocksRedSand() {
         return get("blocks/red_sand");
     }
 
     @Override
-    public @Nullable LootBase blocksRedSandstone() {
+    public @NotNull LootBase blocksRedSandstone() {
         return get("blocks/red_sandstone");
     }
 
     @Override
-    public @Nullable LootBase blocksRedSandstoneSlab() {
+    public @NotNull LootBase blocksRedSandstoneSlab() {
         return get("blocks/red_sandstone_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksRedSandstoneStairs() {
+    public @NotNull LootBase blocksRedSandstoneStairs() {
         return get("blocks/red_sandstone_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksRedSandstoneWall() {
+    public @NotNull LootBase blocksRedSandstoneWall() {
         return get("blocks/red_sandstone_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksRedShulkerBox() {
+    public @NotNull LootBase blocksRedShulkerBox() {
         return get("blocks/red_shulker_box");
     }
 
     @Override
-    public @Nullable LootBase blocksRedStainedGlass() {
+    public @NotNull LootBase blocksRedStainedGlass() {
         return get("blocks/red_stained_glass");
     }
 
     @Override
-    public @Nullable LootBase blocksRedStainedGlassPane() {
+    public @NotNull LootBase blocksRedStainedGlassPane() {
         return get("blocks/red_stained_glass_pane");
     }
 
     @Override
-    public @Nullable LootBase blocksRedTerracotta() {
+    public @NotNull LootBase blocksRedTerracotta() {
         return get("blocks/red_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksRedTulip() {
+    public @NotNull LootBase blocksRedTulip() {
         return get("blocks/red_tulip");
     }
 
     @Override
-    public @Nullable LootBase blocksRedWool() {
+    public @NotNull LootBase blocksRedWool() {
         return get("blocks/red_wool");
     }
 
     @Override
-    public @Nullable LootBase blocksRedstoneBlock() {
+    public @NotNull LootBase blocksRedstoneBlock() {
         return get("blocks/redstone_block");
     }
 
     @Override
-    public @Nullable LootBase blocksRedstoneLamp() {
+    public @NotNull LootBase blocksRedstoneLamp() {
         return get("blocks/redstone_lamp");
     }
 
     @Override
-    public @Nullable LootBase blocksRedstoneOre() {
+    public @NotNull LootBase blocksRedstoneOre() {
         return get("blocks/redstone_ore");
     }
 
     @Override
-    public @Nullable LootBase blocksRedstoneTorch() {
+    public @NotNull LootBase blocksRedstoneTorch() {
         return get("blocks/redstone_torch");
     }
 
     @Override
-    public @Nullable LootBase blocksRedstoneWire() {
+    public @NotNull LootBase blocksRedstoneWire() {
         return get("blocks/redstone_wire");
     }
 
     @Override
-    public @Nullable LootBase blocksReinforcedDeepslate() {
+    public @NotNull LootBase blocksReinforcedDeepslate() {
         return get("blocks/reinforced_deepslate");
     }
 
     @Override
-    public @Nullable LootBase blocksRepeater() {
+    public @NotNull LootBase blocksRepeater() {
         return get("blocks/repeater");
     }
 
     @Override
-    public @Nullable LootBase blocksRespawnAnchor() {
+    public @NotNull LootBase blocksRespawnAnchor() {
         return get("blocks/respawn_anchor");
     }
 
     @Override
-    public @Nullable LootBase blocksRootedDirt() {
+    public @NotNull LootBase blocksRootedDirt() {
         return get("blocks/rooted_dirt");
     }
 
     @Override
-    public @Nullable LootBase blocksRoseBush() {
+    public @NotNull LootBase blocksRoseBush() {
         return get("blocks/rose_bush");
     }
 
     @Override
-    public @Nullable LootBase blocksSand() {
+    public @NotNull LootBase blocksSand() {
         return get("blocks/sand");
     }
 
     @Override
-    public @Nullable LootBase blocksSandstone() {
+    public @NotNull LootBase blocksSandstone() {
         return get("blocks/sandstone");
     }
 
     @Override
-    public @Nullable LootBase blocksSandstoneSlab() {
+    public @NotNull LootBase blocksSandstoneSlab() {
         return get("blocks/sandstone_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksSandstoneStairs() {
+    public @NotNull LootBase blocksSandstoneStairs() {
         return get("blocks/sandstone_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksSandstoneWall() {
+    public @NotNull LootBase blocksSandstoneWall() {
         return get("blocks/sandstone_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksScaffolding() {
+    public @NotNull LootBase blocksScaffolding() {
         return get("blocks/scaffolding");
     }
 
     @Override
-    public @Nullable LootBase blocksSculk() {
+    public @NotNull LootBase blocksSculk() {
         return get("blocks/sculk");
     }
 
     @Override
-    public @Nullable LootBase blocksSculkCatalyst() {
+    public @NotNull LootBase blocksSculkCatalyst() {
         return get("blocks/sculk_catalyst");
     }
 
     @Override
-    public @Nullable LootBase blocksSculkSensor() {
+    public @NotNull LootBase blocksSculkSensor() {
         return get("blocks/sculk_sensor");
     }
 
     @Override
-    public @Nullable LootBase blocksSculkShrieker() {
+    public @NotNull LootBase blocksSculkShrieker() {
         return get("blocks/sculk_shrieker");
     }
 
     @Override
-    public @Nullable LootBase blocksSculkVein() {
+    public @NotNull LootBase blocksSculkVein() {
         return get("blocks/sculk_vein");
     }
 
     @Override
-    public @Nullable LootBase blocksSeaLantern() {
+    public @NotNull LootBase blocksSeaLantern() {
         return get("blocks/sea_lantern");
     }
 
     @Override
-    public @Nullable LootBase blocksSeaPickle() {
+    public @NotNull LootBase blocksSeaPickle() {
         return get("blocks/sea_pickle");
     }
 
     @Override
-    public @Nullable LootBase blocksSeagrass() {
+    public @NotNull LootBase blocksSeagrass() {
         return get("blocks/seagrass");
     }
 
     @Override
-    public @Nullable LootBase blocksShortGrass() {
+    public @NotNull LootBase blocksShortGrass() {
         return get("blocks/short_grass");
     }
 
     @Override
-    public @Nullable LootBase blocksShroomlight() {
+    public @NotNull LootBase blocksShroomlight() {
         return get("blocks/shroomlight");
     }
 
     @Override
-    public @Nullable LootBase blocksShulkerBox() {
+    public @NotNull LootBase blocksShulkerBox() {
         return get("blocks/shulker_box");
     }
 
     @Override
-    public @Nullable LootBase blocksSkeletonSkull() {
+    public @NotNull LootBase blocksSkeletonSkull() {
         return get("blocks/skeleton_skull");
     }
 
     @Override
-    public @Nullable LootBase blocksSlimeBlock() {
+    public @NotNull LootBase blocksSlimeBlock() {
         return get("blocks/slime_block");
     }
 
     @Override
-    public @Nullable LootBase blocksSmallAmethystBud() {
+    public @NotNull LootBase blocksSmallAmethystBud() {
         return get("blocks/small_amethyst_bud");
     }
 
     @Override
-    public @Nullable LootBase blocksSmallDripleaf() {
+    public @NotNull LootBase blocksSmallDripleaf() {
         return get("blocks/small_dripleaf");
     }
 
     @Override
-    public @Nullable LootBase blocksSmithingTable() {
+    public @NotNull LootBase blocksSmithingTable() {
         return get("blocks/smithing_table");
     }
 
     @Override
-    public @Nullable LootBase blocksSmoker() {
+    public @NotNull LootBase blocksSmoker() {
         return get("blocks/smoker");
     }
 
     @Override
-    public @Nullable LootBase blocksSmoothBasalt() {
+    public @NotNull LootBase blocksSmoothBasalt() {
         return get("blocks/smooth_basalt");
     }
 
     @Override
-    public @Nullable LootBase blocksSmoothQuartz() {
+    public @NotNull LootBase blocksSmoothQuartz() {
         return get("blocks/smooth_quartz");
     }
 
     @Override
-    public @Nullable LootBase blocksSmoothQuartzSlab() {
+    public @NotNull LootBase blocksSmoothQuartzSlab() {
         return get("blocks/smooth_quartz_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksSmoothQuartzStairs() {
+    public @NotNull LootBase blocksSmoothQuartzStairs() {
         return get("blocks/smooth_quartz_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksSmoothRedSandstone() {
+    public @NotNull LootBase blocksSmoothRedSandstone() {
         return get("blocks/smooth_red_sandstone");
     }
 
     @Override
-    public @Nullable LootBase blocksSmoothRedSandstoneSlab() {
+    public @NotNull LootBase blocksSmoothRedSandstoneSlab() {
         return get("blocks/smooth_red_sandstone_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksSmoothRedSandstoneStairs() {
+    public @NotNull LootBase blocksSmoothRedSandstoneStairs() {
         return get("blocks/smooth_red_sandstone_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksSmoothSandstone() {
+    public @NotNull LootBase blocksSmoothSandstone() {
         return get("blocks/smooth_sandstone");
     }
 
     @Override
-    public @Nullable LootBase blocksSmoothSandstoneSlab() {
+    public @NotNull LootBase blocksSmoothSandstoneSlab() {
         return get("blocks/smooth_sandstone_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksSmoothSandstoneStairs() {
+    public @NotNull LootBase blocksSmoothSandstoneStairs() {
         return get("blocks/smooth_sandstone_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksSmoothStone() {
+    public @NotNull LootBase blocksSmoothStone() {
         return get("blocks/smooth_stone");
     }
 
     @Override
-    public @Nullable LootBase blocksSmoothStoneSlab() {
+    public @NotNull LootBase blocksSmoothStoneSlab() {
         return get("blocks/smooth_stone_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksSnifferEgg() {
+    public @NotNull LootBase blocksSnifferEgg() {
         return get("blocks/sniffer_egg");
     }
 
     @Override
-    public @Nullable LootBase blocksSnow() {
+    public @NotNull LootBase blocksSnow() {
         return get("blocks/snow");
     }
 
     @Override
-    public @Nullable LootBase blocksSnowBlock() {
+    public @NotNull LootBase blocksSnowBlock() {
         return get("blocks/snow_block");
     }
 
     @Override
-    public @Nullable LootBase blocksSoulCampfire() {
+    public @NotNull LootBase blocksSoulCampfire() {
         return get("blocks/soul_campfire");
     }
 
     @Override
-    public @Nullable LootBase blocksSoulFire() {
+    public @NotNull LootBase blocksSoulFire() {
         return get("blocks/soul_fire");
     }
 
     @Override
-    public @Nullable LootBase blocksSoulLantern() {
+    public @NotNull LootBase blocksSoulLantern() {
         return get("blocks/soul_lantern");
     }
 
     @Override
-    public @Nullable LootBase blocksSoulSand() {
+    public @NotNull LootBase blocksSoulSand() {
         return get("blocks/soul_sand");
     }
 
     @Override
-    public @Nullable LootBase blocksSoulSoil() {
+    public @NotNull LootBase blocksSoulSoil() {
         return get("blocks/soul_soil");
     }
 
     @Override
-    public @Nullable LootBase blocksSoulTorch() {
+    public @NotNull LootBase blocksSoulTorch() {
         return get("blocks/soul_torch");
     }
 
     @Override
-    public @Nullable LootBase blocksSpawner() {
+    public @NotNull LootBase blocksSpawner() {
         return get("blocks/spawner");
     }
 
     @Override
-    public @Nullable LootBase blocksSponge() {
+    public @NotNull LootBase blocksSponge() {
         return get("blocks/sponge");
     }
 
     @Override
-    public @Nullable LootBase blocksSporeBlossom() {
+    public @NotNull LootBase blocksSporeBlossom() {
         return get("blocks/spore_blossom");
     }
 
     @Override
-    public @Nullable LootBase blocksSpruceButton() {
+    public @NotNull LootBase blocksSpruceButton() {
         return get("blocks/spruce_button");
     }
 
     @Override
-    public @Nullable LootBase blocksSpruceDoor() {
+    public @NotNull LootBase blocksSpruceDoor() {
         return get("blocks/spruce_door");
     }
 
     @Override
-    public @Nullable LootBase blocksSpruceFence() {
+    public @NotNull LootBase blocksSpruceFence() {
         return get("blocks/spruce_fence");
     }
 
     @Override
-    public @Nullable LootBase blocksSpruceFenceGate() {
+    public @NotNull LootBase blocksSpruceFenceGate() {
         return get("blocks/spruce_fence_gate");
     }
 
     @Override
-    public @Nullable LootBase blocksSpruceHangingSign() {
+    public @NotNull LootBase blocksSpruceHangingSign() {
         return get("blocks/spruce_hanging_sign");
     }
 
     @Override
-    public @Nullable LootBase blocksSpruceLeaves() {
+    public @NotNull LootBase blocksSpruceLeaves() {
         return get("blocks/spruce_leaves");
     }
 
     @Override
-    public @Nullable LootBase blocksSpruceLog() {
+    public @NotNull LootBase blocksSpruceLog() {
         return get("blocks/spruce_log");
     }
 
     @Override
-    public @Nullable LootBase blocksSprucePlanks() {
+    public @NotNull LootBase blocksSprucePlanks() {
         return get("blocks/spruce_planks");
     }
 
     @Override
-    public @Nullable LootBase blocksSprucePressurePlate() {
+    public @NotNull LootBase blocksSprucePressurePlate() {
         return get("blocks/spruce_pressure_plate");
     }
 
     @Override
-    public @Nullable LootBase blocksSpruceSapling() {
+    public @NotNull LootBase blocksSpruceSapling() {
         return get("blocks/spruce_sapling");
     }
 
     @Override
-    public @Nullable LootBase blocksSpruceSign() {
+    public @NotNull LootBase blocksSpruceSign() {
         return get("blocks/spruce_sign");
     }
 
     @Override
-    public @Nullable LootBase blocksSpruceSlab() {
+    public @NotNull LootBase blocksSpruceSlab() {
         return get("blocks/spruce_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksSpruceStairs() {
+    public @NotNull LootBase blocksSpruceStairs() {
         return get("blocks/spruce_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksSpruceTrapdoor() {
+    public @NotNull LootBase blocksSpruceTrapdoor() {
         return get("blocks/spruce_trapdoor");
     }
 
     @Override
-    public @Nullable LootBase blocksSpruceWood() {
+    public @NotNull LootBase blocksSpruceWood() {
         return get("blocks/spruce_wood");
     }
 
     @Override
-    public @Nullable LootBase blocksStickyPiston() {
+    public @NotNull LootBase blocksStickyPiston() {
         return get("blocks/sticky_piston");
     }
 
     @Override
-    public @Nullable LootBase blocksStone() {
+    public @NotNull LootBase blocksStone() {
         return get("blocks/stone");
     }
 
     @Override
-    public @Nullable LootBase blocksStoneBrickSlab() {
+    public @NotNull LootBase blocksStoneBrickSlab() {
         return get("blocks/stone_brick_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksStoneBrickStairs() {
+    public @NotNull LootBase blocksStoneBrickStairs() {
         return get("blocks/stone_brick_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksStoneBrickWall() {
+    public @NotNull LootBase blocksStoneBrickWall() {
         return get("blocks/stone_brick_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksStoneBricks() {
+    public @NotNull LootBase blocksStoneBricks() {
         return get("blocks/stone_bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksStoneButton() {
+    public @NotNull LootBase blocksStoneButton() {
         return get("blocks/stone_button");
     }
 
     @Override
-    public @Nullable LootBase blocksStonePressurePlate() {
+    public @NotNull LootBase blocksStonePressurePlate() {
         return get("blocks/stone_pressure_plate");
     }
 
     @Override
-    public @Nullable LootBase blocksStoneSlab() {
+    public @NotNull LootBase blocksStoneSlab() {
         return get("blocks/stone_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksStoneStairs() {
+    public @NotNull LootBase blocksStoneStairs() {
         return get("blocks/stone_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksStonecutter() {
+    public @NotNull LootBase blocksStonecutter() {
         return get("blocks/stonecutter");
     }
 
     @Override
-    public @Nullable LootBase blocksStrippedAcaciaLog() {
+    public @NotNull LootBase blocksStrippedAcaciaLog() {
         return get("blocks/stripped_acacia_log");
     }
 
     @Override
-    public @Nullable LootBase blocksStrippedAcaciaWood() {
+    public @NotNull LootBase blocksStrippedAcaciaWood() {
         return get("blocks/stripped_acacia_wood");
     }
 
     @Override
-    public @Nullable LootBase blocksStrippedBambooBlock() {
+    public @NotNull LootBase blocksStrippedBambooBlock() {
         return get("blocks/stripped_bamboo_block");
     }
 
     @Override
-    public @Nullable LootBase blocksStrippedBirchLog() {
+    public @NotNull LootBase blocksStrippedBirchLog() {
         return get("blocks/stripped_birch_log");
     }
 
     @Override
-    public @Nullable LootBase blocksStrippedBirchWood() {
+    public @NotNull LootBase blocksStrippedBirchWood() {
         return get("blocks/stripped_birch_wood");
     }
 
     @Override
-    public @Nullable LootBase blocksStrippedCherryLog() {
+    public @NotNull LootBase blocksStrippedCherryLog() {
         return get("blocks/stripped_cherry_log");
     }
 
     @Override
-    public @Nullable LootBase blocksStrippedCherryWood() {
+    public @NotNull LootBase blocksStrippedCherryWood() {
         return get("blocks/stripped_cherry_wood");
     }
 
     @Override
-    public @Nullable LootBase blocksStrippedCrimsonHyphae() {
+    public @NotNull LootBase blocksStrippedCrimsonHyphae() {
         return get("blocks/stripped_crimson_hyphae");
     }
 
     @Override
-    public @Nullable LootBase blocksStrippedCrimsonStem() {
+    public @NotNull LootBase blocksStrippedCrimsonStem() {
         return get("blocks/stripped_crimson_stem");
     }
 
     @Override
-    public @Nullable LootBase blocksStrippedDarkOakLog() {
+    public @NotNull LootBase blocksStrippedDarkOakLog() {
         return get("blocks/stripped_dark_oak_log");
     }
 
     @Override
-    public @Nullable LootBase blocksStrippedDarkOakWood() {
+    public @NotNull LootBase blocksStrippedDarkOakWood() {
         return get("blocks/stripped_dark_oak_wood");
     }
 
     @Override
-    public @Nullable LootBase blocksStrippedJungleLog() {
+    public @NotNull LootBase blocksStrippedJungleLog() {
         return get("blocks/stripped_jungle_log");
     }
 
     @Override
-    public @Nullable LootBase blocksStrippedJungleWood() {
+    public @NotNull LootBase blocksStrippedJungleWood() {
         return get("blocks/stripped_jungle_wood");
     }
 
     @Override
-    public @Nullable LootBase blocksStrippedMangroveLog() {
+    public @NotNull LootBase blocksStrippedMangroveLog() {
         return get("blocks/stripped_mangrove_log");
     }
 
     @Override
-    public @Nullable LootBase blocksStrippedMangroveWood() {
+    public @NotNull LootBase blocksStrippedMangroveWood() {
         return get("blocks/stripped_mangrove_wood");
     }
 
     @Override
-    public @Nullable LootBase blocksStrippedOakLog() {
+    public @NotNull LootBase blocksStrippedOakLog() {
         return get("blocks/stripped_oak_log");
     }
 
     @Override
-    public @Nullable LootBase blocksStrippedOakWood() {
+    public @NotNull LootBase blocksStrippedOakWood() {
         return get("blocks/stripped_oak_wood");
     }
 
     @Override
-    public @Nullable LootBase blocksStrippedSpruceLog() {
+    public @NotNull LootBase blocksStrippedSpruceLog() {
         return get("blocks/stripped_spruce_log");
     }
 
     @Override
-    public @Nullable LootBase blocksStrippedSpruceWood() {
+    public @NotNull LootBase blocksStrippedSpruceWood() {
         return get("blocks/stripped_spruce_wood");
     }
 
     @Override
-    public @Nullable LootBase blocksStrippedWarpedHyphae() {
+    public @NotNull LootBase blocksStrippedWarpedHyphae() {
         return get("blocks/stripped_warped_hyphae");
     }
 
     @Override
-    public @Nullable LootBase blocksStrippedWarpedStem() {
+    public @NotNull LootBase blocksStrippedWarpedStem() {
         return get("blocks/stripped_warped_stem");
     }
 
     @Override
-    public @Nullable LootBase blocksSugarCane() {
+    public @NotNull LootBase blocksSugarCane() {
         return get("blocks/sugar_cane");
     }
 
     @Override
-    public @Nullable LootBase blocksSunflower() {
+    public @NotNull LootBase blocksSunflower() {
         return get("blocks/sunflower");
     }
 
     @Override
-    public @Nullable LootBase blocksSuspiciousGravel() {
+    public @NotNull LootBase blocksSuspiciousGravel() {
         return get("blocks/suspicious_gravel");
     }
 
     @Override
-    public @Nullable LootBase blocksSuspiciousSand() {
+    public @NotNull LootBase blocksSuspiciousSand() {
         return get("blocks/suspicious_sand");
     }
 
     @Override
-    public @Nullable LootBase blocksSweetBerryBush() {
+    public @NotNull LootBase blocksSweetBerryBush() {
         return get("blocks/sweet_berry_bush");
     }
 
     @Override
-    public @Nullable LootBase blocksTallGrass() {
+    public @NotNull LootBase blocksTallGrass() {
         return get("blocks/tall_grass");
     }
 
     @Override
-    public @Nullable LootBase blocksTallSeagrass() {
+    public @NotNull LootBase blocksTallSeagrass() {
         return get("blocks/tall_seagrass");
     }
 
     @Override
-    public @Nullable LootBase blocksTarget() {
+    public @NotNull LootBase blocksTarget() {
         return get("blocks/target");
     }
 
     @Override
-    public @Nullable LootBase blocksTerracotta() {
+    public @NotNull LootBase blocksTerracotta() {
         return get("blocks/terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksTintedGlass() {
+    public @NotNull LootBase blocksTintedGlass() {
         return get("blocks/tinted_glass");
     }
 
     @Override
-    public @Nullable LootBase blocksTnt() {
+    public @NotNull LootBase blocksTnt() {
         return get("blocks/tnt");
     }
 
     @Override
-    public @Nullable LootBase blocksTorch() {
+    public @NotNull LootBase blocksTorch() {
         return get("blocks/torch");
     }
 
     @Override
-    public @Nullable LootBase blocksTorchflower() {
+    public @NotNull LootBase blocksTorchflower() {
         return get("blocks/torchflower");
     }
 
     @Override
-    public @Nullable LootBase blocksTorchflowerCrop() {
+    public @NotNull LootBase blocksTorchflowerCrop() {
         return get("blocks/torchflower_crop");
     }
 
     @Override
-    public @Nullable LootBase blocksTrappedChest() {
+    public @NotNull LootBase blocksTrappedChest() {
         return get("blocks/trapped_chest");
     }
 
     @Override
-    public @Nullable LootBase blocksTrialSpawner() {
+    public @NotNull LootBase blocksTrialSpawner() {
         return get("blocks/trial_spawner");
     }
 
     @Override
-    public @Nullable LootBase blocksTripwire() {
+    public @NotNull LootBase blocksTripwire() {
         return get("blocks/tripwire");
     }
 
     @Override
-    public @Nullable LootBase blocksTripwireHook() {
+    public @NotNull LootBase blocksTripwireHook() {
         return get("blocks/tripwire_hook");
     }
 
     @Override
-    public @Nullable LootBase blocksTubeCoral() {
+    public @NotNull LootBase blocksTubeCoral() {
         return get("blocks/tube_coral");
     }
 
     @Override
-    public @Nullable LootBase blocksTubeCoralBlock() {
+    public @NotNull LootBase blocksTubeCoralBlock() {
         return get("blocks/tube_coral_block");
     }
 
     @Override
-    public @Nullable LootBase blocksTubeCoralFan() {
+    public @NotNull LootBase blocksTubeCoralFan() {
         return get("blocks/tube_coral_fan");
     }
 
     @Override
-    public @Nullable LootBase blocksTuff() {
+    public @NotNull LootBase blocksTuff() {
         return get("blocks/tuff");
     }
 
     @Override
-    public @Nullable LootBase blocksTuffBrickSlab() {
+    public @NotNull LootBase blocksTuffBrickSlab() {
         return get("blocks/tuff_brick_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksTuffBrickStairs() {
+    public @NotNull LootBase blocksTuffBrickStairs() {
         return get("blocks/tuff_brick_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksTuffBrickWall() {
+    public @NotNull LootBase blocksTuffBrickWall() {
         return get("blocks/tuff_brick_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksTuffBricks() {
+    public @NotNull LootBase blocksTuffBricks() {
         return get("blocks/tuff_bricks");
     }
 
     @Override
-    public @Nullable LootBase blocksTuffSlab() {
+    public @NotNull LootBase blocksTuffSlab() {
         return get("blocks/tuff_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksTuffStairs() {
+    public @NotNull LootBase blocksTuffStairs() {
         return get("blocks/tuff_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksTuffWall() {
+    public @NotNull LootBase blocksTuffWall() {
         return get("blocks/tuff_wall");
     }
 
     @Override
-    public @Nullable LootBase blocksTurtleEgg() {
+    public @NotNull LootBase blocksTurtleEgg() {
         return get("blocks/turtle_egg");
     }
 
     @Override
-    public @Nullable LootBase blocksTwistingVines() {
+    public @NotNull LootBase blocksTwistingVines() {
         return get("blocks/twisting_vines");
     }
 
     @Override
-    public @Nullable LootBase blocksTwistingVinesPlant() {
+    public @NotNull LootBase blocksTwistingVinesPlant() {
         return get("blocks/twisting_vines_plant");
     }
 
     @Override
-    public @Nullable LootBase blocksVault() {
+    public @NotNull LootBase blocksVault() {
         return get("blocks/vault");
     }
 
     @Override
-    public @Nullable LootBase blocksVerdantFroglight() {
+    public @NotNull LootBase blocksVerdantFroglight() {
         return get("blocks/verdant_froglight");
     }
 
     @Override
-    public @Nullable LootBase blocksVine() {
+    public @NotNull LootBase blocksVine() {
         return get("blocks/vine");
     }
 
     @Override
-    public @Nullable LootBase blocksWarpedButton() {
+    public @NotNull LootBase blocksWarpedButton() {
         return get("blocks/warped_button");
     }
 
     @Override
-    public @Nullable LootBase blocksWarpedDoor() {
+    public @NotNull LootBase blocksWarpedDoor() {
         return get("blocks/warped_door");
     }
 
     @Override
-    public @Nullable LootBase blocksWarpedFence() {
+    public @NotNull LootBase blocksWarpedFence() {
         return get("blocks/warped_fence");
     }
 
     @Override
-    public @Nullable LootBase blocksWarpedFenceGate() {
+    public @NotNull LootBase blocksWarpedFenceGate() {
         return get("blocks/warped_fence_gate");
     }
 
     @Override
-    public @Nullable LootBase blocksWarpedFungus() {
+    public @NotNull LootBase blocksWarpedFungus() {
         return get("blocks/warped_fungus");
     }
 
     @Override
-    public @Nullable LootBase blocksWarpedHangingSign() {
+    public @NotNull LootBase blocksWarpedHangingSign() {
         return get("blocks/warped_hanging_sign");
     }
 
     @Override
-    public @Nullable LootBase blocksWarpedHyphae() {
+    public @NotNull LootBase blocksWarpedHyphae() {
         return get("blocks/warped_hyphae");
     }
 
     @Override
-    public @Nullable LootBase blocksWarpedNylium() {
+    public @NotNull LootBase blocksWarpedNylium() {
         return get("blocks/warped_nylium");
     }
 
     @Override
-    public @Nullable LootBase blocksWarpedPlanks() {
+    public @NotNull LootBase blocksWarpedPlanks() {
         return get("blocks/warped_planks");
     }
 
     @Override
-    public @Nullable LootBase blocksWarpedPressurePlate() {
+    public @NotNull LootBase blocksWarpedPressurePlate() {
         return get("blocks/warped_pressure_plate");
     }
 
     @Override
-    public @Nullable LootBase blocksWarpedRoots() {
+    public @NotNull LootBase blocksWarpedRoots() {
         return get("blocks/warped_roots");
     }
 
     @Override
-    public @Nullable LootBase blocksWarpedSign() {
+    public @NotNull LootBase blocksWarpedSign() {
         return get("blocks/warped_sign");
     }
 
     @Override
-    public @Nullable LootBase blocksWarpedSlab() {
+    public @NotNull LootBase blocksWarpedSlab() {
         return get("blocks/warped_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksWarpedStairs() {
+    public @NotNull LootBase blocksWarpedStairs() {
         return get("blocks/warped_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksWarpedStem() {
+    public @NotNull LootBase blocksWarpedStem() {
         return get("blocks/warped_stem");
     }
 
     @Override
-    public @Nullable LootBase blocksWarpedTrapdoor() {
+    public @NotNull LootBase blocksWarpedTrapdoor() {
         return get("blocks/warped_trapdoor");
     }
 
     @Override
-    public @Nullable LootBase blocksWarpedWartBlock() {
+    public @NotNull LootBase blocksWarpedWartBlock() {
         return get("blocks/warped_wart_block");
     }
 
     @Override
-    public @Nullable LootBase blocksWaterCauldron() {
+    public @NotNull LootBase blocksWaterCauldron() {
         return get("blocks/water_cauldron");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedChiseledCopper() {
+    public @NotNull LootBase blocksWaxedChiseledCopper() {
         return get("blocks/waxed_chiseled_copper");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedCopperBlock() {
+    public @NotNull LootBase blocksWaxedCopperBlock() {
         return get("blocks/waxed_copper_block");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedCopperBulb() {
+    public @NotNull LootBase blocksWaxedCopperBulb() {
         return get("blocks/waxed_copper_bulb");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedCopperDoor() {
+    public @NotNull LootBase blocksWaxedCopperDoor() {
         return get("blocks/waxed_copper_door");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedCopperGrate() {
+    public @NotNull LootBase blocksWaxedCopperGrate() {
         return get("blocks/waxed_copper_grate");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedCopperTrapdoor() {
+    public @NotNull LootBase blocksWaxedCopperTrapdoor() {
         return get("blocks/waxed_copper_trapdoor");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedCutCopper() {
+    public @NotNull LootBase blocksWaxedCutCopper() {
         return get("blocks/waxed_cut_copper");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedCutCopperSlab() {
+    public @NotNull LootBase blocksWaxedCutCopperSlab() {
         return get("blocks/waxed_cut_copper_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedCutCopperStairs() {
+    public @NotNull LootBase blocksWaxedCutCopperStairs() {
         return get("blocks/waxed_cut_copper_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedExposedChiseledCopper() {
+    public @NotNull LootBase blocksWaxedExposedChiseledCopper() {
         return get("blocks/waxed_exposed_chiseled_copper");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedExposedCopper() {
+    public @NotNull LootBase blocksWaxedExposedCopper() {
         return get("blocks/waxed_exposed_copper");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedExposedCopperBulb() {
+    public @NotNull LootBase blocksWaxedExposedCopperBulb() {
         return get("blocks/waxed_exposed_copper_bulb");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedExposedCopperDoor() {
+    public @NotNull LootBase blocksWaxedExposedCopperDoor() {
         return get("blocks/waxed_exposed_copper_door");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedExposedCopperGrate() {
+    public @NotNull LootBase blocksWaxedExposedCopperGrate() {
         return get("blocks/waxed_exposed_copper_grate");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedExposedCopperTrapdoor() {
+    public @NotNull LootBase blocksWaxedExposedCopperTrapdoor() {
         return get("blocks/waxed_exposed_copper_trapdoor");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedExposedCutCopper() {
+    public @NotNull LootBase blocksWaxedExposedCutCopper() {
         return get("blocks/waxed_exposed_cut_copper");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedExposedCutCopperSlab() {
+    public @NotNull LootBase blocksWaxedExposedCutCopperSlab() {
         return get("blocks/waxed_exposed_cut_copper_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedExposedCutCopperStairs() {
+    public @NotNull LootBase blocksWaxedExposedCutCopperStairs() {
         return get("blocks/waxed_exposed_cut_copper_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedOxidizedChiseledCopper() {
+    public @NotNull LootBase blocksWaxedOxidizedChiseledCopper() {
         return get("blocks/waxed_oxidized_chiseled_copper");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedOxidizedCopper() {
+    public @NotNull LootBase blocksWaxedOxidizedCopper() {
         return get("blocks/waxed_oxidized_copper");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedOxidizedCopperBulb() {
+    public @NotNull LootBase blocksWaxedOxidizedCopperBulb() {
         return get("blocks/waxed_oxidized_copper_bulb");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedOxidizedCopperDoor() {
+    public @NotNull LootBase blocksWaxedOxidizedCopperDoor() {
         return get("blocks/waxed_oxidized_copper_door");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedOxidizedCopperGrate() {
+    public @NotNull LootBase blocksWaxedOxidizedCopperGrate() {
         return get("blocks/waxed_oxidized_copper_grate");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedOxidizedCopperTrapdoor() {
+    public @NotNull LootBase blocksWaxedOxidizedCopperTrapdoor() {
         return get("blocks/waxed_oxidized_copper_trapdoor");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedOxidizedCutCopper() {
+    public @NotNull LootBase blocksWaxedOxidizedCutCopper() {
         return get("blocks/waxed_oxidized_cut_copper");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedOxidizedCutCopperSlab() {
+    public @NotNull LootBase blocksWaxedOxidizedCutCopperSlab() {
         return get("blocks/waxed_oxidized_cut_copper_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedOxidizedCutCopperStairs() {
+    public @NotNull LootBase blocksWaxedOxidizedCutCopperStairs() {
         return get("blocks/waxed_oxidized_cut_copper_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedWeatheredChiseledCopper() {
+    public @NotNull LootBase blocksWaxedWeatheredChiseledCopper() {
         return get("blocks/waxed_weathered_chiseled_copper");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedWeatheredCopper() {
+    public @NotNull LootBase blocksWaxedWeatheredCopper() {
         return get("blocks/waxed_weathered_copper");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedWeatheredCopperBulb() {
+    public @NotNull LootBase blocksWaxedWeatheredCopperBulb() {
         return get("blocks/waxed_weathered_copper_bulb");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedWeatheredCopperDoor() {
+    public @NotNull LootBase blocksWaxedWeatheredCopperDoor() {
         return get("blocks/waxed_weathered_copper_door");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedWeatheredCopperGrate() {
+    public @NotNull LootBase blocksWaxedWeatheredCopperGrate() {
         return get("blocks/waxed_weathered_copper_grate");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedWeatheredCopperTrapdoor() {
+    public @NotNull LootBase blocksWaxedWeatheredCopperTrapdoor() {
         return get("blocks/waxed_weathered_copper_trapdoor");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedWeatheredCutCopper() {
+    public @NotNull LootBase blocksWaxedWeatheredCutCopper() {
         return get("blocks/waxed_weathered_cut_copper");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedWeatheredCutCopperSlab() {
+    public @NotNull LootBase blocksWaxedWeatheredCutCopperSlab() {
         return get("blocks/waxed_weathered_cut_copper_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksWaxedWeatheredCutCopperStairs() {
+    public @NotNull LootBase blocksWaxedWeatheredCutCopperStairs() {
         return get("blocks/waxed_weathered_cut_copper_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksWeatheredChiseledCopper() {
+    public @NotNull LootBase blocksWeatheredChiseledCopper() {
         return get("blocks/weathered_chiseled_copper");
     }
 
     @Override
-    public @Nullable LootBase blocksWeatheredCopper() {
+    public @NotNull LootBase blocksWeatheredCopper() {
         return get("blocks/weathered_copper");
     }
 
     @Override
-    public @Nullable LootBase blocksWeatheredCopperBulb() {
+    public @NotNull LootBase blocksWeatheredCopperBulb() {
         return get("blocks/weathered_copper_bulb");
     }
 
     @Override
-    public @Nullable LootBase blocksWeatheredCopperDoor() {
+    public @NotNull LootBase blocksWeatheredCopperDoor() {
         return get("blocks/weathered_copper_door");
     }
 
     @Override
-    public @Nullable LootBase blocksWeatheredCopperGrate() {
+    public @NotNull LootBase blocksWeatheredCopperGrate() {
         return get("blocks/weathered_copper_grate");
     }
 
     @Override
-    public @Nullable LootBase blocksWeatheredCopperTrapdoor() {
+    public @NotNull LootBase blocksWeatheredCopperTrapdoor() {
         return get("blocks/weathered_copper_trapdoor");
     }
 
     @Override
-    public @Nullable LootBase blocksWeatheredCutCopper() {
+    public @NotNull LootBase blocksWeatheredCutCopper() {
         return get("blocks/weathered_cut_copper");
     }
 
     @Override
-    public @Nullable LootBase blocksWeatheredCutCopperSlab() {
+    public @NotNull LootBase blocksWeatheredCutCopperSlab() {
         return get("blocks/weathered_cut_copper_slab");
     }
 
     @Override
-    public @Nullable LootBase blocksWeatheredCutCopperStairs() {
+    public @NotNull LootBase blocksWeatheredCutCopperStairs() {
         return get("blocks/weathered_cut_copper_stairs");
     }
 
     @Override
-    public @Nullable LootBase blocksWeepingVines() {
+    public @NotNull LootBase blocksWeepingVines() {
         return get("blocks/weeping_vines");
     }
 
     @Override
-    public @Nullable LootBase blocksWeepingVinesPlant() {
+    public @NotNull LootBase blocksWeepingVinesPlant() {
         return get("blocks/weeping_vines_plant");
     }
 
     @Override
-    public @Nullable LootBase blocksWetSponge() {
+    public @NotNull LootBase blocksWetSponge() {
         return get("blocks/wet_sponge");
     }
 
     @Override
-    public @Nullable LootBase blocksWheat() {
+    public @NotNull LootBase blocksWheat() {
         return get("blocks/wheat");
     }
 
     @Override
-    public @Nullable LootBase blocksWhiteBanner() {
+    public @NotNull LootBase blocksWhiteBanner() {
         return get("blocks/white_banner");
     }
 
     @Override
-    public @Nullable LootBase blocksWhiteBed() {
+    public @NotNull LootBase blocksWhiteBed() {
         return get("blocks/white_bed");
     }
 
     @Override
-    public @Nullable LootBase blocksWhiteCandle() {
+    public @NotNull LootBase blocksWhiteCandle() {
         return get("blocks/white_candle");
     }
 
     @Override
-    public @Nullable LootBase blocksWhiteCandleCake() {
+    public @NotNull LootBase blocksWhiteCandleCake() {
         return get("blocks/white_candle_cake");
     }
 
     @Override
-    public @Nullable LootBase blocksWhiteCarpet() {
+    public @NotNull LootBase blocksWhiteCarpet() {
         return get("blocks/white_carpet");
     }
 
     @Override
-    public @Nullable LootBase blocksWhiteConcrete() {
+    public @NotNull LootBase blocksWhiteConcrete() {
         return get("blocks/white_concrete");
     }
 
     @Override
-    public @Nullable LootBase blocksWhiteConcretePowder() {
+    public @NotNull LootBase blocksWhiteConcretePowder() {
         return get("blocks/white_concrete_powder");
     }
 
     @Override
-    public @Nullable LootBase blocksWhiteGlazedTerracotta() {
+    public @NotNull LootBase blocksWhiteGlazedTerracotta() {
         return get("blocks/white_glazed_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksWhiteShulkerBox() {
+    public @NotNull LootBase blocksWhiteShulkerBox() {
         return get("blocks/white_shulker_box");
     }
 
     @Override
-    public @Nullable LootBase blocksWhiteStainedGlass() {
+    public @NotNull LootBase blocksWhiteStainedGlass() {
         return get("blocks/white_stained_glass");
     }
 
     @Override
-    public @Nullable LootBase blocksWhiteStainedGlassPane() {
+    public @NotNull LootBase blocksWhiteStainedGlassPane() {
         return get("blocks/white_stained_glass_pane");
     }
 
     @Override
-    public @Nullable LootBase blocksWhiteTerracotta() {
+    public @NotNull LootBase blocksWhiteTerracotta() {
         return get("blocks/white_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksWhiteTulip() {
+    public @NotNull LootBase blocksWhiteTulip() {
         return get("blocks/white_tulip");
     }
 
     @Override
-    public @Nullable LootBase blocksWhiteWool() {
+    public @NotNull LootBase blocksWhiteWool() {
         return get("blocks/white_wool");
     }
 
     @Override
-    public @Nullable LootBase blocksWitherRose() {
+    public @NotNull LootBase blocksWitherRose() {
         return get("blocks/wither_rose");
     }
 
     @Override
-    public @Nullable LootBase blocksWitherSkeletonSkull() {
+    public @NotNull LootBase blocksWitherSkeletonSkull() {
         return get("blocks/wither_skeleton_skull");
     }
 
     @Override
-    public @Nullable LootBase blocksYellowBanner() {
+    public @NotNull LootBase blocksYellowBanner() {
         return get("blocks/yellow_banner");
     }
 
     @Override
-    public @Nullable LootBase blocksYellowBed() {
+    public @NotNull LootBase blocksYellowBed() {
         return get("blocks/yellow_bed");
     }
 
     @Override
-    public @Nullable LootBase blocksYellowCandle() {
+    public @NotNull LootBase blocksYellowCandle() {
         return get("blocks/yellow_candle");
     }
 
     @Override
-    public @Nullable LootBase blocksYellowCandleCake() {
+    public @NotNull LootBase blocksYellowCandleCake() {
         return get("blocks/yellow_candle_cake");
     }
 
     @Override
-    public @Nullable LootBase blocksYellowCarpet() {
+    public @NotNull LootBase blocksYellowCarpet() {
         return get("blocks/yellow_carpet");
     }
 
     @Override
-    public @Nullable LootBase blocksYellowConcrete() {
+    public @NotNull LootBase blocksYellowConcrete() {
         return get("blocks/yellow_concrete");
     }
 
     @Override
-    public @Nullable LootBase blocksYellowConcretePowder() {
+    public @NotNull LootBase blocksYellowConcretePowder() {
         return get("blocks/yellow_concrete_powder");
     }
 
     @Override
-    public @Nullable LootBase blocksYellowGlazedTerracotta() {
+    public @NotNull LootBase blocksYellowGlazedTerracotta() {
         return get("blocks/yellow_glazed_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksYellowShulkerBox() {
+    public @NotNull LootBase blocksYellowShulkerBox() {
         return get("blocks/yellow_shulker_box");
     }
 
     @Override
-    public @Nullable LootBase blocksYellowStainedGlass() {
+    public @NotNull LootBase blocksYellowStainedGlass() {
         return get("blocks/yellow_stained_glass");
     }
 
     @Override
-    public @Nullable LootBase blocksYellowStainedGlassPane() {
+    public @NotNull LootBase blocksYellowStainedGlassPane() {
         return get("blocks/yellow_stained_glass_pane");
     }
 
     @Override
-    public @Nullable LootBase blocksYellowTerracotta() {
+    public @NotNull LootBase blocksYellowTerracotta() {
         return get("blocks/yellow_terracotta");
     }
 
     @Override
-    public @Nullable LootBase blocksYellowWool() {
+    public @NotNull LootBase blocksYellowWool() {
         return get("blocks/yellow_wool");
     }
 
     @Override
-    public @Nullable LootBase blocksZombieHead() {
+    public @NotNull LootBase blocksZombieHead() {
         return get("blocks/zombie_head");
     }
 
     @Override
-    public @Nullable LootBase chestsAbandonedMineshaft() {
+    public @NotNull LootBase chestsAbandonedMineshaft() {
         return get("chests/abandoned_mineshaft");
     }
 
     @Override
-    public @Nullable LootBase chestsAncientCity() {
+    public @NotNull LootBase chestsAncientCity() {
         return get("chests/ancient_city");
     }
 
     @Override
-    public @Nullable LootBase chestsAncientCityIceBox() {
+    public @NotNull LootBase chestsAncientCityIceBox() {
         return get("chests/ancient_city_ice_box");
     }
 
     @Override
-    public @Nullable LootBase chestsBastionBridge() {
+    public @NotNull LootBase chestsBastionBridge() {
         return get("chests/bastion_bridge");
     }
 
     @Override
-    public @Nullable LootBase chestsBastionHoglinStable() {
+    public @NotNull LootBase chestsBastionHoglinStable() {
         return get("chests/bastion_hoglin_stable");
     }
 
     @Override
-    public @Nullable LootBase chestsBastionOther() {
+    public @NotNull LootBase chestsBastionOther() {
         return get("chests/bastion_other");
     }
 
     @Override
-    public @Nullable LootBase chestsBastionTreasure() {
+    public @NotNull LootBase chestsBastionTreasure() {
         return get("chests/bastion_treasure");
     }
 
     @Override
-    public @Nullable LootBase chestsBuriedTreasure() {
+    public @NotNull LootBase chestsBuriedTreasure() {
         return get("chests/buried_treasure");
     }
 
     @Override
-    public @Nullable LootBase chestsDesertPyramid() {
+    public @NotNull LootBase chestsDesertPyramid() {
         return get("chests/desert_pyramid");
     }
 
     @Override
-    public @Nullable LootBase chestsEndCityTreasure() {
+    public @NotNull LootBase chestsEndCityTreasure() {
         return get("chests/end_city_treasure");
     }
 
     @Override
-    public @Nullable LootBase chestsIglooChest() {
+    public @NotNull LootBase chestsIglooChest() {
         return get("chests/igloo_chest");
     }
 
     @Override
-    public @Nullable LootBase chestsJungleTemple() {
+    public @NotNull LootBase chestsJungleTemple() {
         return get("chests/jungle_temple");
     }
 
     @Override
-    public @Nullable LootBase chestsJungleTempleDispenser() {
+    public @NotNull LootBase chestsJungleTempleDispenser() {
         return get("chests/jungle_temple_dispenser");
     }
 
     @Override
-    public @Nullable LootBase chestsNetherBridge() {
+    public @NotNull LootBase chestsNetherBridge() {
         return get("chests/nether_bridge");
     }
 
     @Override
-    public @Nullable LootBase chestsPillagerOutpost() {
+    public @NotNull LootBase chestsPillagerOutpost() {
         return get("chests/pillager_outpost");
     }
 
     @Override
-    public @Nullable LootBase chestsRuinedPortal() {
+    public @NotNull LootBase chestsRuinedPortal() {
         return get("chests/ruined_portal");
     }
 
     @Override
-    public @Nullable LootBase chestsShipwreckMap() {
+    public @NotNull LootBase chestsShipwreckMap() {
         return get("chests/shipwreck_map");
     }
 
     @Override
-    public @Nullable LootBase chestsShipwreckSupply() {
+    public @NotNull LootBase chestsShipwreckSupply() {
         return get("chests/shipwreck_supply");
     }
 
     @Override
-    public @Nullable LootBase chestsShipwreckTreasure() {
+    public @NotNull LootBase chestsShipwreckTreasure() {
         return get("chests/shipwreck_treasure");
     }
 
     @Override
-    public @Nullable LootBase chestsSimpleDungeon() {
+    public @NotNull LootBase chestsSimpleDungeon() {
         return get("chests/simple_dungeon");
     }
 
     @Override
-    public @Nullable LootBase chestsSpawnBonusChest() {
+    public @NotNull LootBase chestsSpawnBonusChest() {
         return get("chests/spawn_bonus_chest");
     }
 
     @Override
-    public @Nullable LootBase chestsStrongholdCorridor() {
+    public @NotNull LootBase chestsStrongholdCorridor() {
         return get("chests/stronghold_corridor");
     }
 
     @Override
-    public @Nullable LootBase chestsStrongholdCrossing() {
+    public @NotNull LootBase chestsStrongholdCrossing() {
         return get("chests/stronghold_crossing");
     }
 
     @Override
-    public @Nullable LootBase chestsStrongholdLibrary() {
+    public @NotNull LootBase chestsStrongholdLibrary() {
         return get("chests/stronghold_library");
     }
 
     @Override
-    public @Nullable LootBase chestsTrialChambersCorridor() {
+    public @NotNull LootBase chestsTrialChambersCorridor() {
         return get("chests/trial_chambers/corridor");
     }
 
     @Override
-    public @Nullable LootBase chestsTrialChambersEntrance() {
+    public @NotNull LootBase chestsTrialChambersEntrance() {
         return get("chests/trial_chambers/entrance");
     }
 
     @Override
-    public @Nullable LootBase chestsTrialChambersIntersection() {
+    public @NotNull LootBase chestsTrialChambersIntersection() {
         return get("chests/trial_chambers/intersection");
     }
 
     @Override
-    public @Nullable LootBase chestsTrialChambersIntersectionBarrel() {
+    public @NotNull LootBase chestsTrialChambersIntersectionBarrel() {
         return get("chests/trial_chambers/intersection_barrel");
     }
 
     @Override
-    public @Nullable LootBase chestsTrialChambersReward() {
+    public @NotNull LootBase chestsTrialChambersReward() {
         return get("chests/trial_chambers/reward");
     }
 
     @Override
-    public @Nullable LootBase chestsTrialChambersRewardCommon() {
+    public @NotNull LootBase chestsTrialChambersRewardCommon() {
         return get("chests/trial_chambers/reward_common");
     }
 
     @Override
-    public @Nullable LootBase chestsTrialChambersRewardOminous() {
+    public @NotNull LootBase chestsTrialChambersRewardOminous() {
         return get("chests/trial_chambers/reward_ominous");
     }
 
     @Override
-    public @Nullable LootBase chestsTrialChambersRewardOminousCommon() {
+    public @NotNull LootBase chestsTrialChambersRewardOminousCommon() {
         return get("chests/trial_chambers/reward_ominous_common");
     }
 
     @Override
-    public @Nullable LootBase chestsTrialChambersRewardOminousRare() {
+    public @NotNull LootBase chestsTrialChambersRewardOminousRare() {
         return get("chests/trial_chambers/reward_ominous_rare");
     }
 
     @Override
-    public @Nullable LootBase chestsTrialChambersRewardOminousUnique() {
+    public @NotNull LootBase chestsTrialChambersRewardOminousUnique() {
         return get("chests/trial_chambers/reward_ominous_unique");
     }
 
     @Override
-    public @Nullable LootBase chestsTrialChambersRewardRare() {
+    public @NotNull LootBase chestsTrialChambersRewardRare() {
         return get("chests/trial_chambers/reward_rare");
     }
 
     @Override
-    public @Nullable LootBase chestsTrialChambersRewardUnique() {
+    public @NotNull LootBase chestsTrialChambersRewardUnique() {
         return get("chests/trial_chambers/reward_unique");
     }
 
     @Override
-    public @Nullable LootBase chestsTrialChambersSupply() {
+    public @NotNull LootBase chestsTrialChambersSupply() {
         return get("chests/trial_chambers/supply");
     }
 
     @Override
-    public @Nullable LootBase chestsUnderwaterRuinBig() {
+    public @NotNull LootBase chestsUnderwaterRuinBig() {
         return get("chests/underwater_ruin_big");
     }
 
     @Override
-    public @Nullable LootBase chestsUnderwaterRuinSmall() {
+    public @NotNull LootBase chestsUnderwaterRuinSmall() {
         return get("chests/underwater_ruin_small");
     }
 
     @Override
-    public @Nullable LootBase chestsVillageVillageArmorer() {
+    public @NotNull LootBase chestsVillageVillageArmorer() {
         return get("chests/village/village_armorer");
     }
 
     @Override
-    public @Nullable LootBase chestsVillageVillageButcher() {
+    public @NotNull LootBase chestsVillageVillageButcher() {
         return get("chests/village/village_butcher");
     }
 
     @Override
-    public @Nullable LootBase chestsVillageVillageCartographer() {
+    public @NotNull LootBase chestsVillageVillageCartographer() {
         return get("chests/village/village_cartographer");
     }
 
     @Override
-    public @Nullable LootBase chestsVillageVillageDesertHouse() {
+    public @NotNull LootBase chestsVillageVillageDesertHouse() {
         return get("chests/village/village_desert_house");
     }
 
     @Override
-    public @Nullable LootBase chestsVillageVillageFisher() {
+    public @NotNull LootBase chestsVillageVillageFisher() {
         return get("chests/village/village_fisher");
     }
 
     @Override
-    public @Nullable LootBase chestsVillageVillageFletcher() {
+    public @NotNull LootBase chestsVillageVillageFletcher() {
         return get("chests/village/village_fletcher");
     }
 
     @Override
-    public @Nullable LootBase chestsVillageVillageMason() {
+    public @NotNull LootBase chestsVillageVillageMason() {
         return get("chests/village/village_mason");
     }
 
     @Override
-    public @Nullable LootBase chestsVillageVillagePlainsHouse() {
+    public @NotNull LootBase chestsVillageVillagePlainsHouse() {
         return get("chests/village/village_plains_house");
     }
 
     @Override
-    public @Nullable LootBase chestsVillageVillageSavannaHouse() {
+    public @NotNull LootBase chestsVillageVillageSavannaHouse() {
         return get("chests/village/village_savanna_house");
     }
 
     @Override
-    public @Nullable LootBase chestsVillageVillageShepherd() {
+    public @NotNull LootBase chestsVillageVillageShepherd() {
         return get("chests/village/village_shepherd");
     }
 
     @Override
-    public @Nullable LootBase chestsVillageVillageSnowyHouse() {
+    public @NotNull LootBase chestsVillageVillageSnowyHouse() {
         return get("chests/village/village_snowy_house");
     }
 
     @Override
-    public @Nullable LootBase chestsVillageVillageTaigaHouse() {
+    public @NotNull LootBase chestsVillageVillageTaigaHouse() {
         return get("chests/village/village_taiga_house");
     }
 
     @Override
-    public @Nullable LootBase chestsVillageVillageTannery() {
+    public @NotNull LootBase chestsVillageVillageTannery() {
         return get("chests/village/village_tannery");
     }
 
     @Override
-    public @Nullable LootBase chestsVillageVillageTemple() {
+    public @NotNull LootBase chestsVillageVillageTemple() {
         return get("chests/village/village_temple");
     }
 
     @Override
-    public @Nullable LootBase chestsVillageVillageToolsmith() {
+    public @NotNull LootBase chestsVillageVillageToolsmith() {
         return get("chests/village/village_toolsmith");
     }
 
     @Override
-    public @Nullable LootBase chestsVillageVillageWeaponsmith() {
+    public @NotNull LootBase chestsVillageVillageWeaponsmith() {
         return get("chests/village/village_weaponsmith");
     }
 
     @Override
-    public @Nullable LootBase chestsWoodlandMansion() {
+    public @NotNull LootBase chestsWoodlandMansion() {
         return get("chests/woodland_mansion");
     }
 
     @Override
-    public @Nullable LootBase dispensersTrialChambersChamber() {
+    public @NotNull LootBase dispensersTrialChambersChamber() {
         return get("dispensers/trial_chambers/chamber");
     }
 
     @Override
-    public @Nullable LootBase dispensersTrialChambersCorridor() {
+    public @NotNull LootBase dispensersTrialChambersCorridor() {
         return get("dispensers/trial_chambers/corridor");
     }
 
     @Override
-    public @Nullable LootBase dispensersTrialChambersWater() {
+    public @NotNull LootBase dispensersTrialChambersWater() {
         return get("dispensers/trial_chambers/water");
     }
 
     @Override
-    public @Nullable LootBase entitiesAllay() {
+    public @NotNull LootBase entitiesAllay() {
         return get("entities/allay");
     }
 
     @Override
-    public @Nullable LootBase entitiesArmadillo() {
+    public @NotNull LootBase entitiesArmadillo() {
         return get("entities/armadillo");
     }
 
     @Override
-    public @Nullable LootBase entitiesArmorStand() {
+    public @NotNull LootBase entitiesArmorStand() {
         return get("entities/armor_stand");
     }
 
     @Override
-    public @Nullable LootBase entitiesAxolotl() {
+    public @NotNull LootBase entitiesAxolotl() {
         return get("entities/axolotl");
     }
 
     @Override
-    public @Nullable LootBase entitiesBat() {
+    public @NotNull LootBase entitiesBat() {
         return get("entities/bat");
     }
 
     @Override
-    public @Nullable LootBase entitiesBee() {
+    public @NotNull LootBase entitiesBee() {
         return get("entities/bee");
     }
 
     @Override
-    public @Nullable LootBase entitiesBlaze() {
+    public @NotNull LootBase entitiesBlaze() {
         return get("entities/blaze");
     }
 
     @Override
-    public @Nullable LootBase entitiesBogged() {
+    public @NotNull LootBase entitiesBogged() {
         return get("entities/bogged");
     }
 
     @Override
-    public @Nullable LootBase entitiesBreeze() {
+    public @NotNull LootBase entitiesBreeze() {
         return get("entities/breeze");
     }
 
     @Override
-    public @Nullable LootBase entitiesCamel() {
+    public @NotNull LootBase entitiesCamel() {
         return get("entities/camel");
     }
 
     @Override
-    public @Nullable LootBase entitiesCat() {
+    public @NotNull LootBase entitiesCat() {
         return get("entities/cat");
     }
 
     @Override
-    public @Nullable LootBase entitiesCaveSpider() {
+    public @NotNull LootBase entitiesCaveSpider() {
         return get("entities/cave_spider");
     }
 
     @Override
-    public @Nullable LootBase entitiesChicken() {
+    public @NotNull LootBase entitiesChicken() {
         return get("entities/chicken");
     }
 
     @Override
-    public @Nullable LootBase entitiesCod() {
+    public @NotNull LootBase entitiesCod() {
         return get("entities/cod");
     }
 
     @Override
-    public @Nullable LootBase entitiesCow() {
+    public @NotNull LootBase entitiesCow() {
         return get("entities/cow");
     }
 
     @Override
-    public @Nullable LootBase entitiesCreeper() {
+    public @NotNull LootBase entitiesCreeper() {
         return get("entities/creeper");
     }
 
     @Override
-    public @Nullable LootBase entitiesDolphin() {
+    public @NotNull LootBase entitiesDolphin() {
         return get("entities/dolphin");
     }
 
     @Override
-    public @Nullable LootBase entitiesDonkey() {
+    public @NotNull LootBase entitiesDonkey() {
         return get("entities/donkey");
     }
 
     @Override
-    public @Nullable LootBase entitiesDrowned() {
+    public @NotNull LootBase entitiesDrowned() {
         return get("entities/drowned");
     }
 
     @Override
-    public @Nullable LootBase entitiesElderGuardian() {
+    public @NotNull LootBase entitiesElderGuardian() {
         return get("entities/elder_guardian");
     }
 
     @Override
-    public @Nullable LootBase entitiesEnderDragon() {
+    public @NotNull LootBase entitiesEnderDragon() {
         return get("entities/ender_dragon");
     }
 
     @Override
-    public @Nullable LootBase entitiesEnderman() {
+    public @NotNull LootBase entitiesEnderman() {
         return get("entities/enderman");
     }
 
     @Override
-    public @Nullable LootBase entitiesEndermite() {
+    public @NotNull LootBase entitiesEndermite() {
         return get("entities/endermite");
     }
 
     @Override
-    public @Nullable LootBase entitiesEvoker() {
+    public @NotNull LootBase entitiesEvoker() {
         return get("entities/evoker");
     }
 
     @Override
-    public @Nullable LootBase entitiesFox() {
+    public @NotNull LootBase entitiesFox() {
         return get("entities/fox");
     }
 
     @Override
-    public @Nullable LootBase entitiesFrog() {
+    public @NotNull LootBase entitiesFrog() {
         return get("entities/frog");
     }
 
     @Override
-    public @Nullable LootBase entitiesGhast() {
+    public @NotNull LootBase entitiesGhast() {
         return get("entities/ghast");
     }
 
     @Override
-    public @Nullable LootBase entitiesGiant() {
+    public @NotNull LootBase entitiesGiant() {
         return get("entities/giant");
     }
 
     @Override
-    public @Nullable LootBase entitiesGlowSquid() {
+    public @NotNull LootBase entitiesGlowSquid() {
         return get("entities/glow_squid");
     }
 
     @Override
-    public @Nullable LootBase entitiesGoat() {
+    public @NotNull LootBase entitiesGoat() {
         return get("entities/goat");
     }
 
     @Override
-    public @Nullable LootBase entitiesGuardian() {
+    public @NotNull LootBase entitiesGuardian() {
         return get("entities/guardian");
     }
 
     @Override
-    public @Nullable LootBase entitiesHoglin() {
+    public @NotNull LootBase entitiesHoglin() {
         return get("entities/hoglin");
     }
 
     @Override
-    public @Nullable LootBase entitiesHorse() {
+    public @NotNull LootBase entitiesHorse() {
         return get("entities/horse");
     }
 
     @Override
-    public @Nullable LootBase entitiesHusk() {
+    public @NotNull LootBase entitiesHusk() {
         return get("entities/husk");
     }
 
     @Override
-    public @Nullable LootBase entitiesIllusioner() {
+    public @NotNull LootBase entitiesIllusioner() {
         return get("entities/illusioner");
     }
 
     @Override
-    public @Nullable LootBase entitiesIronGolem() {
+    public @NotNull LootBase entitiesIronGolem() {
         return get("entities/iron_golem");
     }
 
     @Override
-    public @Nullable LootBase entitiesLlama() {
+    public @NotNull LootBase entitiesLlama() {
         return get("entities/llama");
     }
 
     @Override
-    public @Nullable LootBase entitiesMagmaCube() {
+    public @NotNull LootBase entitiesMagmaCube() {
         return get("entities/magma_cube");
     }
 
     @Override
-    public @Nullable LootBase entitiesMooshroom() {
+    public @NotNull LootBase entitiesMooshroom() {
         return get("entities/mooshroom");
     }
 
     @Override
-    public @Nullable LootBase entitiesMule() {
+    public @NotNull LootBase entitiesMule() {
         return get("entities/mule");
     }
 
     @Override
-    public @Nullable LootBase entitiesOcelot() {
+    public @NotNull LootBase entitiesOcelot() {
         return get("entities/ocelot");
     }
 
     @Override
-    public @Nullable LootBase entitiesPanda() {
+    public @NotNull LootBase entitiesPanda() {
         return get("entities/panda");
     }
 
     @Override
-    public @Nullable LootBase entitiesParrot() {
+    public @NotNull LootBase entitiesParrot() {
         return get("entities/parrot");
     }
 
     @Override
-    public @Nullable LootBase entitiesPhantom() {
+    public @NotNull LootBase entitiesPhantom() {
         return get("entities/phantom");
     }
 
     @Override
-    public @Nullable LootBase entitiesPig() {
+    public @NotNull LootBase entitiesPig() {
         return get("entities/pig");
     }
 
     @Override
-    public @Nullable LootBase entitiesPiglin() {
+    public @NotNull LootBase entitiesPiglin() {
         return get("entities/piglin");
     }
 
     @Override
-    public @Nullable LootBase entitiesPiglinBrute() {
+    public @NotNull LootBase entitiesPiglinBrute() {
         return get("entities/piglin_brute");
     }
 
     @Override
-    public @Nullable LootBase entitiesPillager() {
+    public @NotNull LootBase entitiesPillager() {
         return get("entities/pillager");
     }
 
     @Override
-    public @Nullable LootBase entitiesPlayer() {
+    public @NotNull LootBase entitiesPlayer() {
         return get("entities/player");
     }
 
     @Override
-    public @Nullable LootBase entitiesPolarBear() {
+    public @NotNull LootBase entitiesPolarBear() {
         return get("entities/polar_bear");
     }
 
     @Override
-    public @Nullable LootBase entitiesPufferfish() {
+    public @NotNull LootBase entitiesPufferfish() {
         return get("entities/pufferfish");
     }
 
     @Override
-    public @Nullable LootBase entitiesRabbit() {
+    public @NotNull LootBase entitiesRabbit() {
         return get("entities/rabbit");
     }
 
     @Override
-    public @Nullable LootBase entitiesRavager() {
+    public @NotNull LootBase entitiesRavager() {
         return get("entities/ravager");
     }
 
     @Override
-    public @Nullable LootBase entitiesSalmon() {
+    public @NotNull LootBase entitiesSalmon() {
         return get("entities/salmon");
     }
 
     @Override
-    public @Nullable LootBase entitiesSheep() {
+    public @NotNull LootBase entitiesSheep() {
         return get("entities/sheep");
     }
 
     @Override
-    public @Nullable LootBase entitiesSheepBlack() {
+    public @NotNull LootBase entitiesSheepBlack() {
         return get("entities/sheep/black");
     }
 
     @Override
-    public @Nullable LootBase entitiesSheepBlue() {
+    public @NotNull LootBase entitiesSheepBlue() {
         return get("entities/sheep/blue");
     }
 
     @Override
-    public @Nullable LootBase entitiesSheepBrown() {
+    public @NotNull LootBase entitiesSheepBrown() {
         return get("entities/sheep/brown");
     }
 
     @Override
-    public @Nullable LootBase entitiesSheepCyan() {
+    public @NotNull LootBase entitiesSheepCyan() {
         return get("entities/sheep/cyan");
     }
 
     @Override
-    public @Nullable LootBase entitiesSheepGray() {
+    public @NotNull LootBase entitiesSheepGray() {
         return get("entities/sheep/gray");
     }
 
     @Override
-    public @Nullable LootBase entitiesSheepGreen() {
+    public @NotNull LootBase entitiesSheepGreen() {
         return get("entities/sheep/green");
     }
 
     @Override
-    public @Nullable LootBase entitiesSheepLightBlue() {
+    public @NotNull LootBase entitiesSheepLightBlue() {
         return get("entities/sheep/light_blue");
     }
 
     @Override
-    public @Nullable LootBase entitiesSheepLightGray() {
+    public @NotNull LootBase entitiesSheepLightGray() {
         return get("entities/sheep/light_gray");
     }
 
     @Override
-    public @Nullable LootBase entitiesSheepLime() {
+    public @NotNull LootBase entitiesSheepLime() {
         return get("entities/sheep/lime");
     }
 
     @Override
-    public @Nullable LootBase entitiesSheepMagenta() {
+    public @NotNull LootBase entitiesSheepMagenta() {
         return get("entities/sheep/magenta");
     }
 
     @Override
-    public @Nullable LootBase entitiesSheepOrange() {
+    public @NotNull LootBase entitiesSheepOrange() {
         return get("entities/sheep/orange");
     }
 
     @Override
-    public @Nullable LootBase entitiesSheepPink() {
+    public @NotNull LootBase entitiesSheepPink() {
         return get("entities/sheep/pink");
     }
 
     @Override
-    public @Nullable LootBase entitiesSheepPurple() {
+    public @NotNull LootBase entitiesSheepPurple() {
         return get("entities/sheep/purple");
     }
 
     @Override
-    public @Nullable LootBase entitiesSheepRed() {
+    public @NotNull LootBase entitiesSheepRed() {
         return get("entities/sheep/red");
     }
 
     @Override
-    public @Nullable LootBase entitiesSheepWhite() {
+    public @NotNull LootBase entitiesSheepWhite() {
         return get("entities/sheep/white");
     }
 
     @Override
-    public @Nullable LootBase entitiesSheepYellow() {
+    public @NotNull LootBase entitiesSheepYellow() {
         return get("entities/sheep/yellow");
     }
 
     @Override
-    public @Nullable LootBase entitiesShulker() {
+    public @NotNull LootBase entitiesShulker() {
         return get("entities/shulker");
     }
 
     @Override
-    public @Nullable LootBase entitiesSilverfish() {
+    public @NotNull LootBase entitiesSilverfish() {
         return get("entities/silverfish");
     }
 
     @Override
-    public @Nullable LootBase entitiesSkeleton() {
+    public @NotNull LootBase entitiesSkeleton() {
         return get("entities/skeleton");
     }
 
     @Override
-    public @Nullable LootBase entitiesSkeletonHorse() {
+    public @NotNull LootBase entitiesSkeletonHorse() {
         return get("entities/skeleton_horse");
     }
 
     @Override
-    public @Nullable LootBase entitiesSlime() {
+    public @NotNull LootBase entitiesSlime() {
         return get("entities/slime");
     }
 
     @Override
-    public @Nullable LootBase entitiesSniffer() {
+    public @NotNull LootBase entitiesSniffer() {
         return get("entities/sniffer");
     }
 
     @Override
-    public @Nullable LootBase entitiesSnowGolem() {
+    public @NotNull LootBase entitiesSnowGolem() {
         return get("entities/snow_golem");
     }
 
     @Override
-    public @Nullable LootBase entitiesSpider() {
+    public @NotNull LootBase entitiesSpider() {
         return get("entities/spider");
     }
 
     @Override
-    public @Nullable LootBase entitiesSquid() {
+    public @NotNull LootBase entitiesSquid() {
         return get("entities/squid");
     }
 
     @Override
-    public @Nullable LootBase entitiesStray() {
+    public @NotNull LootBase entitiesStray() {
         return get("entities/stray");
     }
 
     @Override
-    public @Nullable LootBase entitiesStrider() {
+    public @NotNull LootBase entitiesStrider() {
         return get("entities/strider");
     }
 
     @Override
-    public @Nullable LootBase entitiesTadpole() {
+    public @NotNull LootBase entitiesTadpole() {
         return get("entities/tadpole");
     }
 
     @Override
-    public @Nullable LootBase entitiesTraderLlama() {
+    public @NotNull LootBase entitiesTraderLlama() {
         return get("entities/trader_llama");
     }
 
     @Override
-    public @Nullable LootBase entitiesTropicalFish() {
+    public @NotNull LootBase entitiesTropicalFish() {
         return get("entities/tropical_fish");
     }
 
     @Override
-    public @Nullable LootBase entitiesTurtle() {
+    public @NotNull LootBase entitiesTurtle() {
         return get("entities/turtle");
     }
 
     @Override
-    public @Nullable LootBase entitiesVex() {
+    public @NotNull LootBase entitiesVex() {
         return get("entities/vex");
     }
 
     @Override
-    public @Nullable LootBase entitiesVillager() {
+    public @NotNull LootBase entitiesVillager() {
         return get("entities/villager");
     }
 
     @Override
-    public @Nullable LootBase entitiesVindicator() {
+    public @NotNull LootBase entitiesVindicator() {
         return get("entities/vindicator");
     }
 
     @Override
-    public @Nullable LootBase entitiesWanderingTrader() {
+    public @NotNull LootBase entitiesWanderingTrader() {
         return get("entities/wandering_trader");
     }
 
     @Override
-    public @Nullable LootBase entitiesWarden() {
+    public @NotNull LootBase entitiesWarden() {
         return get("entities/warden");
     }
 
     @Override
-    public @Nullable LootBase entitiesWitch() {
+    public @NotNull LootBase entitiesWitch() {
         return get("entities/witch");
     }
 
     @Override
-    public @Nullable LootBase entitiesWither() {
+    public @NotNull LootBase entitiesWither() {
         return get("entities/wither");
     }
 
     @Override
-    public @Nullable LootBase entitiesWitherSkeleton() {
+    public @NotNull LootBase entitiesWitherSkeleton() {
         return get("entities/wither_skeleton");
     }
 
     @Override
-    public @Nullable LootBase entitiesWolf() {
+    public @NotNull LootBase entitiesWolf() {
         return get("entities/wolf");
     }
 
     @Override
-    public @Nullable LootBase entitiesZoglin() {
+    public @NotNull LootBase entitiesZoglin() {
         return get("entities/zoglin");
     }
 
     @Override
-    public @Nullable LootBase entitiesZombie() {
+    public @NotNull LootBase entitiesZombie() {
         return get("entities/zombie");
     }
 
     @Override
-    public @Nullable LootBase entitiesZombieHorse() {
+    public @NotNull LootBase entitiesZombieHorse() {
         return get("entities/zombie_horse");
     }
 
     @Override
-    public @Nullable LootBase entitiesZombieVillager() {
+    public @NotNull LootBase entitiesZombieVillager() {
         return get("entities/zombie_villager");
     }
 
     @Override
-    public @Nullable LootBase entitiesZombifiedPiglin() {
+    public @NotNull LootBase entitiesZombifiedPiglin() {
         return get("entities/zombified_piglin");
     }
 
     @Override
-    public @Nullable LootBase equipmentTrialChamber() {
+    public @NotNull LootBase equipmentTrialChamber() {
         return get("equipment/trial_chamber");
     }
 
     @Override
-    public @Nullable LootBase equipmentTrialChamberMelee() {
+    public @NotNull LootBase equipmentTrialChamberMelee() {
         return get("equipment/trial_chamber_melee");
     }
 
     @Override
-    public @Nullable LootBase equipmentTrialChamberRanged() {
+    public @NotNull LootBase equipmentTrialChamberRanged() {
         return get("equipment/trial_chamber_ranged");
     }
 
     @Override
-    public @Nullable LootBase gameplayCatMorningGift() {
+    public @NotNull LootBase gameplayCatMorningGift() {
         return get("gameplay/cat_morning_gift");
     }
 
     @Override
-    public @Nullable LootBase gameplayFishing() {
+    public @NotNull LootBase gameplayFishing() {
         return get("gameplay/fishing");
     }
 
     @Override
-    public @Nullable LootBase gameplayFishingFish() {
+    public @NotNull LootBase gameplayFishingFish() {
         return get("gameplay/fishing/fish");
     }
 
     @Override
-    public @Nullable LootBase gameplayFishingJunk() {
+    public @NotNull LootBase gameplayFishingJunk() {
         return get("gameplay/fishing/junk");
     }
 
     @Override
-    public @Nullable LootBase gameplayFishingTreasure() {
+    public @NotNull LootBase gameplayFishingTreasure() {
         return get("gameplay/fishing/treasure");
     }
 
     @Override
-    public @Nullable LootBase gameplayHeroOfTheVillageArmorerGift() {
+    public @NotNull LootBase gameplayHeroOfTheVillageArmorerGift() {
         return get("gameplay/hero_of_the_village/armorer_gift");
     }
 
     @Override
-    public @Nullable LootBase gameplayHeroOfTheVillageButcherGift() {
+    public @NotNull LootBase gameplayHeroOfTheVillageButcherGift() {
         return get("gameplay/hero_of_the_village/butcher_gift");
     }
 
     @Override
-    public @Nullable LootBase gameplayHeroOfTheVillageCartographerGift() {
+    public @NotNull LootBase gameplayHeroOfTheVillageCartographerGift() {
         return get("gameplay/hero_of_the_village/cartographer_gift");
     }
 
     @Override
-    public @Nullable LootBase gameplayHeroOfTheVillageClericGift() {
+    public @NotNull LootBase gameplayHeroOfTheVillageClericGift() {
         return get("gameplay/hero_of_the_village/cleric_gift");
     }
 
     @Override
-    public @Nullable LootBase gameplayHeroOfTheVillageFarmerGift() {
+    public @NotNull LootBase gameplayHeroOfTheVillageFarmerGift() {
         return get("gameplay/hero_of_the_village/farmer_gift");
     }
 
     @Override
-    public @Nullable LootBase gameplayHeroOfTheVillageFishermanGift() {
+    public @NotNull LootBase gameplayHeroOfTheVillageFishermanGift() {
         return get("gameplay/hero_of_the_village/fisherman_gift");
     }
 
     @Override
-    public @Nullable LootBase gameplayHeroOfTheVillageFletcherGift() {
+    public @NotNull LootBase gameplayHeroOfTheVillageFletcherGift() {
         return get("gameplay/hero_of_the_village/fletcher_gift");
     }
 
     @Override
-    public @Nullable LootBase gameplayHeroOfTheVillageLeatherworkerGift() {
+    public @NotNull LootBase gameplayHeroOfTheVillageLeatherworkerGift() {
         return get("gameplay/hero_of_the_village/leatherworker_gift");
     }
 
     @Override
-    public @Nullable LootBase gameplayHeroOfTheVillageLibrarianGift() {
+    public @NotNull LootBase gameplayHeroOfTheVillageLibrarianGift() {
         return get("gameplay/hero_of_the_village/librarian_gift");
     }
 
     @Override
-    public @Nullable LootBase gameplayHeroOfTheVillageMasonGift() {
+    public @NotNull LootBase gameplayHeroOfTheVillageMasonGift() {
         return get("gameplay/hero_of_the_village/mason_gift");
     }
 
     @Override
-    public @Nullable LootBase gameplayHeroOfTheVillageShepherdGift() {
+    public @NotNull LootBase gameplayHeroOfTheVillageShepherdGift() {
         return get("gameplay/hero_of_the_village/shepherd_gift");
     }
 
     @Override
-    public @Nullable LootBase gameplayHeroOfTheVillageToolsmithGift() {
+    public @NotNull LootBase gameplayHeroOfTheVillageToolsmithGift() {
         return get("gameplay/hero_of_the_village/toolsmith_gift");
     }
 
     @Override
-    public @Nullable LootBase gameplayHeroOfTheVillageWeaponsmithGift() {
+    public @NotNull LootBase gameplayHeroOfTheVillageWeaponsmithGift() {
         return get("gameplay/hero_of_the_village/weaponsmith_gift");
     }
 
     @Override
-    public @Nullable LootBase gameplayPandaSneeze() {
+    public @NotNull LootBase gameplayPandaSneeze() {
         return get("gameplay/panda_sneeze");
     }
 
     @Override
-    public @Nullable LootBase gameplayPiglinBartering() {
+    public @NotNull LootBase gameplayPiglinBartering() {
         return get("gameplay/piglin_bartering");
     }
 
     @Override
-    public @Nullable LootBase gameplaySnifferDigging() {
+    public @NotNull LootBase gameplaySnifferDigging() {
         return get("gameplay/sniffer_digging");
     }
 
     @Override
-    public @Nullable LootBase potsTrialChambersCorridor() {
+    public @NotNull LootBase potsTrialChambersCorridor() {
         return get("pots/trial_chambers/corridor");
     }
 
     @Override
-    public @Nullable LootBase shearingBogged() {
+    public @NotNull LootBase shearingBogged() {
         return get("shearing/bogged");
     }
 
     @Override
-    public @Nullable LootBase spawnersOminousTrialChamberConsumables() {
+    public @NotNull LootBase spawnersOminousTrialChamberConsumables() {
         return get("spawners/ominous/trial_chamber/consumables");
     }
 
     @Override
-    public @Nullable LootBase spawnersOminousTrialChamberKey() {
+    public @NotNull LootBase spawnersOminousTrialChamberKey() {
         return get("spawners/ominous/trial_chamber/key");
     }
 
     @Override
-    public @Nullable LootBase spawnersTrialChamberConsumables() {
+    public @NotNull LootBase spawnersTrialChamberConsumables() {
         return get("spawners/trial_chamber/consumables");
     }
 
     @Override
-    public @Nullable LootBase spawnersTrialChamberItemsToDropWhenOminous() {
+    public @NotNull LootBase spawnersTrialChamberItemsToDropWhenOminous() {
         return get("spawners/trial_chamber/items_to_drop_when_ominous");
     }
 
     @Override
-    public @Nullable LootBase spawnersTrialChamberKey() {
+    public @NotNull LootBase spawnersTrialChamberKey() {
         return get("spawners/trial_chamber/key");
     }
 
-    private @Nullable LootBase get(@NotNull String id) {
+    private @NotNull LootBase get(@NotNull String id) {
         return MinecraftLoot.wrap(this.nexo, ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace(id)), null);
     }
 

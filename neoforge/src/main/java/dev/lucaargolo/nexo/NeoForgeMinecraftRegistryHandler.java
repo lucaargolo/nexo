@@ -112,9 +112,7 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
                 .copyOnDeath()
                 .sync(MinecraftDataModifiers.STREAM_CODEC);
         this.modifierAttachment = this.registerDeferred(NeoForgeRegistries.ATTACHMENT_TYPES, modifierId, modifierBuilder::build);
-        nexo.modBus().addListener(RegisterCapabilitiesEvent.class, event -> {
-            this.inventoryRegistrars.forEach(registrar -> registrar.accept(event));
-        });
+        nexo.modBus().addListener(RegisterCapabilitiesEvent.class, event -> this.inventoryRegistrars.forEach(registrar -> registrar.accept(event)));
         NeoForge.EVENT_BUS.addListener(DynamicRegistrySetupEvent.class, event -> {
             for (Feature.Type<?, ?> featureType : Feature.Type.values()) {
                 MinecraftFeature.Type<?, ?> type = MinecraftFeature.of(featureType);
@@ -124,12 +122,10 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
             }
             registerLayer(event.view().asDynamicRegistryManager(), event.parent());
         });
-        NeoForge.EVENT_BUS.addListener(WorldDimensionsBakeEvent.class, event -> {
-            event.dimensions().forEach((key, stem) -> {
-                Holder<LevelStem> holder = event.registry().getHolderOrThrow(key);
-                MinecraftFeature.WORLD.index(this.nexo(), holder);
-            });
-        });
+        NeoForge.EVENT_BUS.addListener(WorldDimensionsBakeEvent.class, event -> event.dimensions().forEach((key, stem) -> {
+            Holder<LevelStem> holder = event.registry().getHolderOrThrow(key);
+            MinecraftFeature.WORLD.index(this.nexo(), holder);
+        }));
     }
 
     @Override
@@ -166,12 +162,12 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     @Override
-    public <T> Holder<T> registerBuiltinFeature(Registry<T> registry, ResourceLocation id, Supplier<T> feature) {
+    public <T> @NotNull Holder<T> registerBuiltinFeature(@NotNull Registry<T> registry, @NotNull ResourceLocation id, @NotNull Supplier<T> feature) {
         return this.registerDeferred(registry, id, feature);
     }
 
     @Override
-    public <D> void registerDataAttachment(DataBase<D> data) {
+    public <D> void registerDataAttachment(@NotNull DataBase<D> data) {
         ResourceLocation id = NexoMinecraft.rl(data.location());
         AttachmentType.Builder<D> builder = AttachmentType.builder(data::initial);
         if (data.persistent()) {
@@ -209,13 +205,11 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     @Override
-    public CreativeModeTab craftCreativeTab(ItemCategoryBase category) {
+    public @NotNull CreativeModeTab craftCreativeTab(@NotNull ItemCategoryBase category) {
         Component title = Component.translatable(category.languageKey());
-        return CreativeModeTab.builder().title(title).displayItems((parameters, output) -> {
-            MinecraftItemCategory.items(category).forEach(item -> {
-                output.accept(MinecraftFeature.ITEM.convert(item));
-            });
-        }).build();
+        return CreativeModeTab.builder().title(title).displayItems((parameters, output) ->
+                MinecraftItemCategory.items(category).forEach(item -> output.accept(MinecraftFeature.ITEM.convert(item)))
+        ).build();
     }
 
     @Override
@@ -278,7 +272,7 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     @Override
-    protected <T> Registry<T> createRegistry(ResourceKey<Registry<T>> registryKey) {
+    protected <T> @NotNull Registry<T> createRegistry(@NotNull ResourceKey<Registry<T>> registryKey) {
         DeferredRegister<T> deferredRegistry = DeferredRegister.create(registryKey, Nexo.MOD_ID);
         Registry<T> registry = deferredRegistry.makeRegistry(builder -> {});
         NeoForgeNexoMinecraft nexo = (NeoForgeNexoMinecraft) this.nexo();
@@ -288,11 +282,9 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     @Override
-    protected <M> void addBuiltinRegistryListener(MinecraftFeature.Type<?, M> type) {
+    protected <M> void addBuiltinRegistryListener(@NotNull MinecraftFeature.Type<?, M> type) {
         Consumer<Registry<M>> listener = registry -> {
-            Consumer<Holder<M>> consumer = (holder) -> {
-                emitFeatureRegistered(type.index(this.nexo(), holder));
-            };
+            Consumer<Holder<M>> consumer = holder -> emitFeatureRegistered(type.index(this.nexo(), holder));
             registry.addCallback((AddCallback<M>) (r, raw, id, value) -> {
                 // Look the holder up by key: the raw id only matches the appended byId index during
                 // mod-order dispatch, not while NeoForge replays a snapshot (revertToVanilla).
@@ -300,19 +292,18 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
             });
             registry.holders().toList().forEach(consumer);
         };
+        ResourceKey<Registry<M>> registryKey = Objects.requireNonNull(type.registry(), "Registered feature type has no registry");
         if (type.registryType() == MinecraftFeature.RegistryType.CUSTOM) {
-            listener.accept(this.getOrCreateRegistry(Objects.requireNonNull(type.registry(), "Custom feature type has no registry")));
+            listener.accept(this.getOrCreateRegistry(registryKey));
         } else {
-            RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY).registry(type.registry()).ifPresent(listener);
+            RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY).registry(registryKey).ifPresent(listener);
         }
     }
 
     @Override
     protected void addAttributeRegistryListener() {
         Consumer<Holder<Attribute>> consumer = holder -> emitFeatureRegistered(MinecraftAttributeData.index(this.nexo(), holder));
-        BuiltInRegistries.ATTRIBUTE.addCallback((AddCallback<Attribute>) (r, raw, id, value) -> {
-            consumer.accept(r.getHolder(id).orElseThrow());
-        });
+        BuiltInRegistries.ATTRIBUTE.addCallback((AddCallback<Attribute>) (r, raw, id, value) -> consumer.accept(r.getHolder(id).orElseThrow()));
         BuiltInRegistries.ATTRIBUTE.holders().toList().forEach(consumer);
     }
 
@@ -346,8 +337,9 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     private <M> void addDynamicRegistryListener(DynamicRegistryView view, MinecraftFeature.Type<?, M> type) {
-        view.registerEntryAdded(type.registry(), (r, raw, id, value) -> {
-            Holder.Reference<M> holder = view.getOptional(type.registry()).flatMap(registry -> registry.getHolder(raw)).orElseThrow();
+        ResourceKey<Registry<M>> registryKey = Objects.requireNonNull(type.registry(), "Registered feature type has no registry");
+        view.registerEntryAdded(registryKey, (r, raw, id, value) -> {
+            Holder.Reference<M> holder = view.getOptional(registryKey).flatMap(registry -> registry.getHolder(raw)).orElseThrow();
             emitFeatureRegistered(type.index(this.nexo(), holder));
         });
     }

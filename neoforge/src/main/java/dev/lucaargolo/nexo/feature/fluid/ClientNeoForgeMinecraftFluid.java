@@ -28,7 +28,7 @@ public final class ClientNeoForgeMinecraftFluid extends NeoForgeMinecraftFluid {
         Fluid fluid = this.fluid();
         IClientFluidTypeExtensions extensions = extensions(fluid);
         if (extensions != IClientFluidTypeExtensions.DEFAULT) {
-            ResourceLocation still = extensions.getStillTexture();
+            @Nullable ResourceLocation still = extensions.getStillTexture();
             if (still != null) {
                 return NexoMinecraft.id(still);
             }
@@ -37,7 +37,7 @@ public final class ClientNeoForgeMinecraftFluid extends NeoForgeMinecraftFluid {
     }
 
     @Override
-    public @NotNull Color color(@Nullable FluidUnit unit) {
+    public @NotNull Color color(@NotNull FluidUnit unit) {
         Fluid fluid = this.fluid();
         IClientFluidTypeExtensions extensions = extensions(fluid);
         if (extensions != IClientFluidTypeExtensions.DEFAULT) {

@@ -61,7 +61,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.dimension.LevelStem;
@@ -92,27 +91,23 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
     public void init() {
         super.init();
         Objects.requireNonNull(FabricAttachmentData.MODIFIER_ATTACHMENT);
-        DynamicRegistrySetupCallback.EVENT.register(view -> {
-            Feature.Type.values().forEach(featureType -> {
-                MinecraftFeature.Type<?, ?> type = MinecraftFeature.of(featureType);
-                if (type.registryType() == MinecraftFeature.RegistryType.DIRECT) {
-                    return;
-                }
-                Class<MinecraftFeature.Type<?, Object>> featureTypeClass = Nexo.type(MinecraftFeature.Type.class);
-                MinecraftFeature.Type<?, Object> typedType = featureTypeClass.cast(type);
-                view.registerEntryAdded(typedType.registry(), (raw, id, value) -> {
-                    Holder.Reference<Object> holder = view.getOptional(typedType.registry()).flatMap(registry -> registry.getHolder(raw)).orElseThrow();
-                    emitFeatureRegistered(typedType.index(this.nexo(), holder));
-                });
+        DynamicRegistrySetupCallback.EVENT.register(view -> Feature.Type.values().forEach(featureType -> {
+            MinecraftFeature.Type<?, ?> type = MinecraftFeature.of(featureType);
+            if (type.registryType() == MinecraftFeature.RegistryType.DIRECT) {
+                return;
+            }
+            Class<MinecraftFeature.Type<?, Object>> featureTypeClass = Nexo.type(MinecraftFeature.Type.class);
+            MinecraftFeature.Type<?, Object> typedType = featureTypeClass.cast(type);
+            view.registerEntryAdded(typedType.registry(), (raw, id, value) -> {
+                Holder.Reference<Object> holder = view.getOptional(typedType.registry()).flatMap(registry -> registry.getHolder(raw)).orElseThrow();
+                emitFeatureRegistered(typedType.index(this.nexo(), holder));
             });
-        });
+        }));
         DynamicRegistryLayerCallback.EVENT.register(this::registerLayer);
-        WorldDimensionsBakeCallback.EVENT.register((registry, dimensions) -> {
-            dimensions.forEach((key, stem) -> {
-                Holder<LevelStem> holder = registry.getHolderOrThrow(key);
-                MinecraftFeature.WORLD.index(this.nexo(), holder);
-            });
-        });
+        WorldDimensionsBakeCallback.EVENT.register((registry, dimensions) -> dimensions.forEach((key, stem) -> {
+            Holder<LevelStem> holder = registry.getHolderOrThrow(key);
+            MinecraftFeature.WORLD.index(this.nexo(), holder);
+        }));
     }
 
     @Override
@@ -158,11 +153,9 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
     @Override
     public @NotNull CreativeModeTab craftCreativeTab(@NotNull ItemCategoryBase category) {
         Component title = Component.translatable(category.languageKey());
-        return FabricItemGroup.builder().title(title).displayItems((parameters, output) -> {
-            MinecraftItemCategory.items(category).forEach(item -> {
-                output.accept(MinecraftFeature.ITEM.convert(item));
-            });
-        }).build();
+        return FabricItemGroup.builder().title(title).displayItems((parameters, output) ->
+                MinecraftItemCategory.items(category).forEach(item -> output.accept(MinecraftFeature.ITEM.convert(item)))
+        ).build();
     }
 
     @Override
@@ -232,18 +225,14 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
 
     @Override
     protected <M> void addBuiltinRegistryListener(@NotNull MinecraftFeature.Type<?, M> type) {
-        RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY).registry(type.registry()).ifPresent(registry -> {
-            RegistryEntryAddedCallback.allEntries(registry, holder -> {
-                emitFeatureRegistered(type.index(this.nexo(), holder));
-            });
-        });
+        RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY).registry(type.registry()).ifPresent(registry ->
+                RegistryEntryAddedCallback.allEntries(registry, holder -> emitFeatureRegistered(type.index(this.nexo(), holder)))
+        );
     }
 
     @Override
     protected void addAttributeRegistryListener() {
-        RegistryEntryAddedCallback.allEntries(BuiltInRegistries.ATTRIBUTE, holder -> {
-            emitFeatureRegistered(MinecraftAttributeData.index(this.nexo(), holder));
-        });
+        RegistryEntryAddedCallback.allEntries(BuiltInRegistries.ATTRIBUTE, holder -> emitFeatureRegistered(MinecraftAttributeData.index(this.nexo(), holder)));
     }
 
     @Override
@@ -306,8 +295,7 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
 
         private ExtendedMenuTypeImpl(@NotNull ScreenBase<D> screen, MinecraftScreen.MenuCrafter<D> menuCrafter) {
             super((id, inventory, pair) -> {
-                Level level = inventory.player.level();
-                RegistryFriendlyByteBuf ownerBuffer = new RegistryFriendlyByteBuf(Unpooled.wrappedBuffer(pair.getSecond()), level.registryAccess());
+                RegistryFriendlyByteBuf ownerBuffer = new RegistryFriendlyByteBuf(Unpooled.wrappedBuffer(pair.getSecond()), inventory.player.registryAccess());
                 Unit<?> owner;
                 try {
                     owner = MinecraftScreenUnit.decodeOwner(nexo(), ownerBuffer, inventory.player);

@@ -52,7 +52,7 @@ public final class NexoChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    public ChunkGeneratorStructureState createState(HolderLookup<StructureSet> structures, RandomState random, long seed) {
+    public @NotNull ChunkGeneratorStructureState createState(@NotNull HolderLookup<StructureSet> structures, @NotNull RandomState random, long seed) {
         this.seed = seed;
         this.source.bindSeed(seed);
         return super.createState(structures, random, seed);
@@ -75,28 +75,33 @@ public final class NexoChunkGenerator extends ChunkGenerator {
 
     @Override
     public void applyCarvers(
-            WorldGenRegion level,
+            @NotNull WorldGenRegion level,
             long seed,
-            RandomState random,
-            BiomeManager manager,
-            StructureManager structures,
-            ChunkAccess chunk,
-            GenerationStep.Carving step
+            @NotNull RandomState random,
+            @NotNull BiomeManager manager,
+            @NotNull StructureManager structures,
+            @NotNull ChunkAccess chunk,
+            @NotNull GenerationStep.Carving step
     ) {}
 
     @Override
-    public void buildSurface(WorldGenRegion level, StructureManager structures, RandomState random, ChunkAccess chunk) {}
+    public void buildSurface(@NotNull WorldGenRegion level, @NotNull StructureManager structures, @NotNull RandomState random, @NotNull ChunkAccess chunk) {}
 
     @Override
-    public void spawnOriginalMobs(WorldGenRegion level) {}
+    public void spawnOriginalMobs(@NotNull WorldGenRegion level) {}
 
     @Override
-    public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState random, StructureManager structures, ChunkAccess chunk) {
+    public @NotNull CompletableFuture<ChunkAccess> fillFromNoise(
+            @NotNull Blender blender,
+            @NotNull RandomState random,
+            @NotNull StructureManager structures,
+            @NotNull ChunkAccess chunk
+    ) {
         return CompletableFuture.supplyAsync(() -> fillChunk(chunk), Util.backgroundExecutor());
     }
 
     @Override
-    public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor level, RandomState random) {
+    public int getBaseHeight(int x, int z, @NotNull Heightmap.Types type, @NotNull LevelHeightAccessor level, @NotNull RandomState random) {
         Column column = columnCache.get();
         column.generate(x, z);
         for (int i = column.maxWritten; i >= column.minWritten; i--) {
@@ -108,19 +113,19 @@ public final class NexoChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor level, RandomState random) {
+    public @NotNull NoiseColumn getBaseColumn(int x, int z, @NotNull LevelHeightAccessor level, @NotNull RandomState random) {
         Column column = columnCache.get();
         column.generate(x, z);
         return new NoiseColumn(getMinY(), Arrays.copyOf(column.states, column.states.length));
     }
 
     @Override
-    public void addDebugScreenInfo(List<String> info, RandomState random, BlockPos pos) {
+    public void addDebugScreenInfo(List<String> info, @NotNull RandomState random, @NotNull BlockPos pos) {
         info.add("Nexo: " + world.location());
     }
 
     @Override
-    protected MapCodec<NexoChunkGenerator> codec() {
+    protected @NotNull MapCodec<NexoChunkGenerator> codec() {
         return this.source.nexo().getBuiltinHandler().chunkGeneratorCodec();
     }
 

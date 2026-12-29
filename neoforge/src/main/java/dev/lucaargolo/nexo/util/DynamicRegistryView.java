@@ -28,7 +28,7 @@ import java.util.stream.Stream;
 
 /**
  * A view providing access to the registries that are currently being loaded.
- *
+ * <p>
  * This view might not contain all registries, as the event is invoked for each layer of the
  * combined registry manager, and each layer holds different registries. For example, the biome
  * registry is not loaded in the {@link net.minecraft.server.RegistryLayer#DIMENSIONS}

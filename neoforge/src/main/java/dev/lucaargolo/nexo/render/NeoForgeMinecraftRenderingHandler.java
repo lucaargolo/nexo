@@ -14,7 +14,6 @@ import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.util.Color;
-import dev.lucaargolo.nexo.api.util.Pair;
 import dev.lucaargolo.nexo.event.AtlasStitchedEvent;
 import dev.lucaargolo.nexo.event.InjectOnAtlasStitchEvent;
 import dev.lucaargolo.nexo.event.ModelLoadingQueryEvent;
@@ -48,7 +47,6 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.GameShuttingDownEvent;
-import net.neoforged.neoforge.fluids.FluidType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -71,7 +69,7 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
     private final List<BlockBase> blocksToRegister = new ArrayList<>();
     private final List<EntityBase> entitiesToRegister = new ArrayList<>();
     private final List<Consumer<RegisterMenuScreensEvent>> menuScreensToRegister = new ArrayList<>();
-    private final List<Pair<@Nullable FluidBase, @NotNull Supplier<FluidType>>> fluidTypesToRegister = new ArrayList<>();
+    private final List<Consumer<RegisterClientExtensionsEvent>> fluidTypesToRegister = new ArrayList<>();
 
     public NeoForgeMinecraftRenderingHandler(NeoForgeNexoMinecraft nexo) {
         super(nexo);
@@ -109,8 +107,8 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
                 IClientItemExtensions extensions = createItemExtensions(this.nexo, base);
                 event.registerItem(extensions, item);
             }
-            for (Pair<@Nullable FluidBase, @NotNull Supplier<FluidType>> entry : fluidTypesToRegister) {
-                event.registerFluidType(createFluidExtensions(entry.left()), entry.right().get());
+            for (Consumer<RegisterClientExtensionsEvent> registration : fluidTypesToRegister) {
+                registration.accept(event);
             }
         });
         nexo.modBus().addListener(EntityRenderersEvent.RegisterRenderers.class, event -> {
@@ -143,16 +141,11 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
                 model = supplier.get();
                 if (model != null) {
                     event.setResult(model);
-                    return;
                 }
             }
         });
-        nexo.modBus().addListener(InjectOnAtlasStitchEvent.class, event -> {
-            event.injected().addAll(this.atlasHandler.getSpriteContents(event.atlas()));
-        });
-        nexo.modBus().addListener(AtlasStitchedEvent.class, event -> {
-            this.atlasHandler.onAtlasStitched(event.atlas(), event.preparations());
-        });
+        nexo.modBus().addListener(InjectOnAtlasStitchEvent.class, event -> event.injected().addAll(this.atlasHandler.getSpriteContents(event.atlas())));
+        nexo.modBus().addListener(AtlasStitchedEvent.class, event -> this.atlasHandler.onAtlasStitched(event.atlas(), event.preparations()));
         nexo.modBus().addListener(RegisterClientReloadListenersEvent.class, event -> event.registerReloadListener(atlasHandler));
     }
 
@@ -188,7 +181,7 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
         }
         FluidBase fluid = this.nexo.getFeature(Feature.Type.FLUID, block.location());
         NeoForgeMinecraftRegistryHandler registryHandler = (NeoForgeMinecraftRegistryHandler) this.nexo.getRegistryHandler();
-        this.fluidTypesToRegister.add(new Pair<>(fluid, () -> registryHandler.getFluidType(entry)));
+        this.fluidTypesToRegister.add(event -> event.registerFluidType(createFluidExtensions(fluid), registryHandler.getFluidType(entry)));
         this.blockModels.put(NexoMinecraft.rl(block.location()), () -> BlockModel.fromString("{\"textures\":{\"particle\":\"minecraft:block/water_still\"}}"));
         ItemBlockRenderTypes.setRenderLayer(entry.source(), RenderType.translucent());
         ItemBlockRenderTypes.setRenderLayer(entry.flowing(), RenderType.translucent());
@@ -206,8 +199,8 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
 
     @Override
     protected <D, T extends MenuType<MinecraftScreen.ExtendedMenu<D>> & MinecraftScreen.ExtendedMenuType<D>> void registerMenuScreen(
-            ScreenBase<D> screen,
-            Supplier<T> supplier
+            @NotNull ScreenBase<D> screen,
+            @NotNull Supplier<T> supplier
     ) {
         menuScreensToRegister.add(event -> {
             T menuType = supplier.get();

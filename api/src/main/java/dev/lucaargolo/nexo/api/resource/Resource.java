@@ -55,7 +55,7 @@ public abstract class Resource<T extends Resource<T>> {
             if (this == o) {
                 return true;
             }
-            if (o == null || !(o instanceof Type<?> that)) {
+            if (!(o instanceof Type<?> that)) {
                 return false;
             }
             return type.equals(that.type);

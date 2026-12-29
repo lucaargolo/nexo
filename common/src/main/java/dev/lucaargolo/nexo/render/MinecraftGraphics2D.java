@@ -114,19 +114,23 @@ public interface MinecraftGraphics2D extends Graphics2D {
     void end();
 
     default @Nullable Location texture() {
-        return state().material != null ? state().material.location() : null;
+        Material<?> material = state().material;
+        return material != null ? material.location() : null;
     }
 
     default @Nullable Shader shader() {
-        return state().material != null ? state().material.shader() : null;
+        Material<?> material = state().material;
+        return material != null ? material.shader() : null;
     }
 
     default @NotNull BlendMode blendMode() {
-        return state().material != null ? state().material.blendMode() : BlendMode.DISABLED;
+        Material<?> material = state().material;
+        return material != null ? material.blendMode() : BlendMode.DISABLED;
     }
 
     default @NotNull CullMode cullMode() {
-        return state().material != null ? state().material.cullMode() : defaultCullMode();
+        Material<?> material = state().material;
+        return material != null ? material.cullMode() : defaultCullMode();
     }
 
     default @NotNull CullMode defaultCullMode() {

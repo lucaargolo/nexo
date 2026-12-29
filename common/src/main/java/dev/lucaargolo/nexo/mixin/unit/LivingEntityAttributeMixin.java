@@ -19,7 +19,7 @@ public abstract class LivingEntityAttributeMixin {
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void nexo$bindAttributeOwner(CallbackInfo ci) {
-        ((AttributeOwnerMixed) this.attributes).nexo$setOwner((LivingEntity) (Object) this);
+        ((AttributeOwnerMixed) this.attributes).nexo$setOwner(LivingEntity.class.cast(this));
     }
 
 }

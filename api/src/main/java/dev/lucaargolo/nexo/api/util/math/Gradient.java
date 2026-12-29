@@ -45,10 +45,10 @@ public final class Gradient {
     public @NotNull Color sample(float t) {
         float clamped = Math.clamp(t, 0.0F, 1.0F);
         int size = stops.size();
-        if (size == 1 || clamped <= stops.get(0).time()) {
-            return stops.get(0).color();
+        if (size == 1 || clamped <= stops.getFirst().time()) {
+            return stops.getFirst().color();
         }
-        Stop last = stops.get(size - 1);
+        Stop last = stops.getLast();
         if (clamped >= last.time()) {
             return last.color();
         }
@@ -70,10 +70,10 @@ public final class Gradient {
     public @NotNull Color sampleOklab(float t) {
         float clamped = Math.clamp(t, 0.0F, 1.0F);
         int size = stops.size();
-        if (size == 1 || clamped <= stops.get(0).time()) {
-            return stops.get(0).color();
+        if (size == 1 || clamped <= stops.getFirst().time()) {
+            return stops.getFirst().color();
         }
-        Stop last = stops.get(size - 1);
+        Stop last = stops.getLast();
         if (clamped >= last.time()) {
             return last.color();
         }

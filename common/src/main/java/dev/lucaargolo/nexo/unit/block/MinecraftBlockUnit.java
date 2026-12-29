@@ -152,7 +152,8 @@ public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftU
         if (world != null && position != null) {
             world.setBlock(position, updated);
             if (level == null) {
-                return Objects.requireNonNull(world.getBlock(position()));
+                Vector3i blockPos = new Vector3i(this.position.getX(), this.position.getY(), this.position.getZ());
+                return Objects.requireNonNull(world.getBlock(blockPos));
             }
         }
         return nexo.stateToUnit(updated);

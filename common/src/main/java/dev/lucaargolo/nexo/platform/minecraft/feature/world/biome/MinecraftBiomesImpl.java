@@ -6,7 +6,6 @@ import dev.lucaargolo.nexo.api.platform.minecraft.feature.world.biome.MinecraftB
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.world.biome.MinecraftBiome;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 public final class MinecraftBiomesImpl implements MinecraftBiomes {
 
@@ -17,326 +16,326 @@ public final class MinecraftBiomesImpl implements MinecraftBiomes {
     }
 
     @Override
-    public @Nullable BiomeBase badlands() {
+    public @NotNull BiomeBase badlands() {
         return get("badlands");
     }
 
     @Override
-    public @Nullable BiomeBase bambooJungle() {
+    public @NotNull BiomeBase bambooJungle() {
         return get("bamboo_jungle");
     }
 
     @Override
-    public @Nullable BiomeBase basaltDeltas() {
+    public @NotNull BiomeBase basaltDeltas() {
         return get("basalt_deltas");
     }
 
     @Override
-    public @Nullable BiomeBase beach() {
+    public @NotNull BiomeBase beach() {
         return get("beach");
     }
 
     @Override
-    public @Nullable BiomeBase birchForest() {
+    public @NotNull BiomeBase birchForest() {
         return get("birch_forest");
     }
 
     @Override
-    public @Nullable BiomeBase cherryGrove() {
+    public @NotNull BiomeBase cherryGrove() {
         return get("cherry_grove");
     }
 
     @Override
-    public @Nullable BiomeBase coldOcean() {
+    public @NotNull BiomeBase coldOcean() {
         return get("cold_ocean");
     }
 
     @Override
-    public @Nullable BiomeBase crimsonForest() {
+    public @NotNull BiomeBase crimsonForest() {
         return get("crimson_forest");
     }
 
     @Override
-    public @Nullable BiomeBase darkForest() {
+    public @NotNull BiomeBase darkForest() {
         return get("dark_forest");
     }
 
     @Override
-    public @Nullable BiomeBase deepColdOcean() {
+    public @NotNull BiomeBase deepColdOcean() {
         return get("deep_cold_ocean");
     }
 
     @Override
-    public @Nullable BiomeBase deepDark() {
+    public @NotNull BiomeBase deepDark() {
         return get("deep_dark");
     }
 
     @Override
-    public @Nullable BiomeBase deepFrozenOcean() {
+    public @NotNull BiomeBase deepFrozenOcean() {
         return get("deep_frozen_ocean");
     }
 
     @Override
-    public @Nullable BiomeBase deepLukewarmOcean() {
+    public @NotNull BiomeBase deepLukewarmOcean() {
         return get("deep_lukewarm_ocean");
     }
 
     @Override
-    public @Nullable BiomeBase deepOcean() {
+    public @NotNull BiomeBase deepOcean() {
         return get("deep_ocean");
     }
 
     @Override
-    public @Nullable BiomeBase desert() {
+    public @NotNull BiomeBase desert() {
         return get("desert");
     }
 
     @Override
-    public @Nullable BiomeBase dripstoneCaves() {
+    public @NotNull BiomeBase dripstoneCaves() {
         return get("dripstone_caves");
     }
 
     @Override
-    public @Nullable BiomeBase endBarrens() {
+    public @NotNull BiomeBase endBarrens() {
         return get("end_barrens");
     }
 
     @Override
-    public @Nullable BiomeBase endHighlands() {
+    public @NotNull BiomeBase endHighlands() {
         return get("end_highlands");
     }
 
     @Override
-    public @Nullable BiomeBase endMidlands() {
+    public @NotNull BiomeBase endMidlands() {
         return get("end_midlands");
     }
 
     @Override
-    public @Nullable BiomeBase erodedBadlands() {
+    public @NotNull BiomeBase erodedBadlands() {
         return get("eroded_badlands");
     }
 
     @Override
-    public @Nullable BiomeBase flowerForest() {
+    public @NotNull BiomeBase flowerForest() {
         return get("flower_forest");
     }
 
     @Override
-    public @Nullable BiomeBase forest() {
+    public @NotNull BiomeBase forest() {
         return get("forest");
     }
 
     @Override
-    public @Nullable BiomeBase frozenOcean() {
+    public @NotNull BiomeBase frozenOcean() {
         return get("frozen_ocean");
     }
 
     @Override
-    public @Nullable BiomeBase frozenPeaks() {
+    public @NotNull BiomeBase frozenPeaks() {
         return get("frozen_peaks");
     }
 
     @Override
-    public @Nullable BiomeBase frozenRiver() {
+    public @NotNull BiomeBase frozenRiver() {
         return get("frozen_river");
     }
 
     @Override
-    public @Nullable BiomeBase grove() {
+    public @NotNull BiomeBase grove() {
         return get("grove");
     }
 
     @Override
-    public @Nullable BiomeBase iceSpikes() {
+    public @NotNull BiomeBase iceSpikes() {
         return get("ice_spikes");
     }
 
     @Override
-    public @Nullable BiomeBase jaggedPeaks() {
+    public @NotNull BiomeBase jaggedPeaks() {
         return get("jagged_peaks");
     }
 
     @Override
-    public @Nullable BiomeBase jungle() {
+    public @NotNull BiomeBase jungle() {
         return get("jungle");
     }
 
     @Override
-    public @Nullable BiomeBase lukewarmOcean() {
+    public @NotNull BiomeBase lukewarmOcean() {
         return get("lukewarm_ocean");
     }
 
     @Override
-    public @Nullable BiomeBase lushCaves() {
+    public @NotNull BiomeBase lushCaves() {
         return get("lush_caves");
     }
 
     @Override
-    public @Nullable BiomeBase mangroveSwamp() {
+    public @NotNull BiomeBase mangroveSwamp() {
         return get("mangrove_swamp");
     }
 
     @Override
-    public @Nullable BiomeBase meadow() {
+    public @NotNull BiomeBase meadow() {
         return get("meadow");
     }
 
     @Override
-    public @Nullable BiomeBase mushroomFields() {
+    public @NotNull BiomeBase mushroomFields() {
         return get("mushroom_fields");
     }
 
     @Override
-    public @Nullable BiomeBase netherWastes() {
+    public @NotNull BiomeBase netherWastes() {
         return get("nether_wastes");
     }
 
     @Override
-    public @Nullable BiomeBase ocean() {
+    public @NotNull BiomeBase ocean() {
         return get("ocean");
     }
 
     @Override
-    public @Nullable BiomeBase oldGrowthBirchForest() {
+    public @NotNull BiomeBase oldGrowthBirchForest() {
         return get("old_growth_birch_forest");
     }
 
     @Override
-    public @Nullable BiomeBase oldGrowthPineTaiga() {
+    public @NotNull BiomeBase oldGrowthPineTaiga() {
         return get("old_growth_pine_taiga");
     }
 
     @Override
-    public @Nullable BiomeBase oldGrowthSpruceTaiga() {
+    public @NotNull BiomeBase oldGrowthSpruceTaiga() {
         return get("old_growth_spruce_taiga");
     }
 
     @Override
-    public @Nullable BiomeBase plains() {
+    public @NotNull BiomeBase plains() {
         return get("plains");
     }
 
     @Override
-    public @Nullable BiomeBase river() {
+    public @NotNull BiomeBase river() {
         return get("river");
     }
 
     @Override
-    public @Nullable BiomeBase savanna() {
+    public @NotNull BiomeBase savanna() {
         return get("savanna");
     }
 
     @Override
-    public @Nullable BiomeBase savannaPlateau() {
+    public @NotNull BiomeBase savannaPlateau() {
         return get("savanna_plateau");
     }
 
     @Override
-    public @Nullable BiomeBase smallEndIslands() {
+    public @NotNull BiomeBase smallEndIslands() {
         return get("small_end_islands");
     }
 
     @Override
-    public @Nullable BiomeBase snowyBeach() {
+    public @NotNull BiomeBase snowyBeach() {
         return get("snowy_beach");
     }
 
     @Override
-    public @Nullable BiomeBase snowyPlains() {
+    public @NotNull BiomeBase snowyPlains() {
         return get("snowy_plains");
     }
 
     @Override
-    public @Nullable BiomeBase snowySlopes() {
+    public @NotNull BiomeBase snowySlopes() {
         return get("snowy_slopes");
     }
 
     @Override
-    public @Nullable BiomeBase snowyTaiga() {
+    public @NotNull BiomeBase snowyTaiga() {
         return get("snowy_taiga");
     }
 
     @Override
-    public @Nullable BiomeBase soulSandValley() {
+    public @NotNull BiomeBase soulSandValley() {
         return get("soul_sand_valley");
     }
 
     @Override
-    public @Nullable BiomeBase sparseJungle() {
+    public @NotNull BiomeBase sparseJungle() {
         return get("sparse_jungle");
     }
 
     @Override
-    public @Nullable BiomeBase stonyPeaks() {
+    public @NotNull BiomeBase stonyPeaks() {
         return get("stony_peaks");
     }
 
     @Override
-    public @Nullable BiomeBase stonyShore() {
+    public @NotNull BiomeBase stonyShore() {
         return get("stony_shore");
     }
 
     @Override
-    public @Nullable BiomeBase sunflowerPlains() {
+    public @NotNull BiomeBase sunflowerPlains() {
         return get("sunflower_plains");
     }
 
     @Override
-    public @Nullable BiomeBase swamp() {
+    public @NotNull BiomeBase swamp() {
         return get("swamp");
     }
 
     @Override
-    public @Nullable BiomeBase taiga() {
+    public @NotNull BiomeBase taiga() {
         return get("taiga");
     }
 
     @Override
-    public @Nullable BiomeBase theEnd() {
+    public @NotNull BiomeBase theEnd() {
         return get("the_end");
     }
 
     @Override
-    public @Nullable BiomeBase theVoid() {
+    public @NotNull BiomeBase theVoid() {
         return get("the_void");
     }
 
     @Override
-    public @Nullable BiomeBase warmOcean() {
+    public @NotNull BiomeBase warmOcean() {
         return get("warm_ocean");
     }
 
     @Override
-    public @Nullable BiomeBase warpedForest() {
+    public @NotNull BiomeBase warpedForest() {
         return get("warped_forest");
     }
 
     @Override
-    public @Nullable BiomeBase windsweptForest() {
+    public @NotNull BiomeBase windsweptForest() {
         return get("windswept_forest");
     }
 
     @Override
-    public @Nullable BiomeBase windsweptGravellyHills() {
+    public @NotNull BiomeBase windsweptGravellyHills() {
         return get("windswept_gravelly_hills");
     }
 
     @Override
-    public @Nullable BiomeBase windsweptHills() {
+    public @NotNull BiomeBase windsweptHills() {
         return get("windswept_hills");
     }
 
     @Override
-    public @Nullable BiomeBase windsweptSavanna() {
+    public @NotNull BiomeBase windsweptSavanna() {
         return get("windswept_savanna");
     }
 
     @Override
-    public @Nullable BiomeBase woodedBadlands() {
+    public @NotNull BiomeBase woodedBadlands() {
         return get("wooded_badlands");
     }
 
-    private @Nullable BiomeBase get(@NotNull String id) {
+    private @NotNull BiomeBase get(@NotNull String id) {
         return MinecraftBiome.reference(this.nexo, Location.of("minecraft", id));
     }
 

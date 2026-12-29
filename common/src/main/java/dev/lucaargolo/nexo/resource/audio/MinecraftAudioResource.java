@@ -15,7 +15,7 @@ public final class MinecraftAudioResource extends AudioResource {
 
     private final boolean resolved;
 
-    private MinecraftAudioResource(@NotNull Location location, boolean resolved, @NotNull Supplier<@NotNull Audio> supplier) {
+    private MinecraftAudioResource(@NotNull Location location, boolean resolved, @NotNull Supplier<@Nullable Audio> supplier) {
         super(location, supplier);
         this.resolved = resolved;
     }

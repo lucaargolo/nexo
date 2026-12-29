@@ -103,25 +103,15 @@ public sealed interface DataModifier<D> permits DataModifier.Numeric, DataModifi
     }
 
     private static @NotNull Number convertNumber(@NotNull Number template, double value) {
-        if (template instanceof Double) {
-            return value;
-        }
-        if (template instanceof Float) {
-            return (float) value;
-        }
-        if (template instanceof Integer) {
-            return (int) Math.round(value);
-        }
-        if (template instanceof Long) {
-            return Math.round(value);
-        }
-        if (template instanceof Short) {
-            return (short) Math.round(value);
-        }
-        if (template instanceof Byte) {
-            return (byte) Math.round(value);
-        }
-        throw new UnsupportedOperationException("Unsupported numeric data type: " + template.getClass().getName());
+        return switch (template) {
+            case Double ignored -> value;
+            case Float ignored -> (float) value;
+            case Integer ignored -> (int) Math.round(value);
+            case Long ignored -> Math.round(value);
+            case Short ignored -> (short) Math.round(value);
+            case Byte ignored -> (byte) Math.round(value);
+            default -> throw new UnsupportedOperationException("Unsupported numeric data type: " + template.getClass().getName());
+        };
     }
 
     enum Operation {

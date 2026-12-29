@@ -216,18 +216,21 @@ public final class MinecraftRaycast {
     ) {
         Vec3 from = new Vec3(start.x, start.y, start.z);
         Vec3 to = new Vec3(end.x, end.y, end.z);
-        return BlockGetter.traverseBlocks(from, to, null, (ctx, pos) -> {
-            BlockState blockState = level.getBlockState(pos);
-            FluidState fluidState = level.getFluidState(pos);
+        if (from.equals(to)) {
+            return null;
+        }
+        return BlockGetter.traverseBlocks(from, to, level, (ctx, pos) -> {
+            BlockState blockState = ctx.getBlockState(pos);
+            FluidState fluidState = ctx.getFluidState(pos);
 
             BlockHitResult blockClip = null;
             BlockUnit blockUnit = null;
             if (wantBlock) {
-                VoxelShape shape = blockState.getShape(level, pos);
+                VoxelShape shape = blockState.getShape(ctx, pos);
                 if (!shape.isEmpty()) {
                     BlockHitResult clip = shape.clip(from, to, pos);
                     if (clip != null) {
-                        BlockUnit candidate = nexo.blockToUnit(level, pos);
+                        BlockUnit candidate = nexo.blockToUnit(ctx, pos);
                         if (filter.test(candidate)) {
                             blockClip = clip;
                             blockUnit = candidate;
@@ -239,7 +242,7 @@ public final class MinecraftRaycast {
             BlockHitResult fluidClip = null;
             FluidUnit fluidUnit = null;
             if (wantFluid && !fluidState.isEmpty()) {
-                VoxelShape fluidShape = fluidState.getShape(level, pos);
+                VoxelShape fluidShape = fluidState.getShape(ctx, pos);
                 if (!fluidShape.isEmpty()) {
                     BlockHitResult clip = fluidShape.clip(from, to, pos);
                     if (clip != null) {
@@ -256,7 +259,7 @@ public final class MinecraftRaycast {
                 return null;
             }
             if (fluidClip != null && (blockClip == null || from.distanceToSqr(fluidClip.getLocation()) <= from.distanceToSqr(blockClip.getLocation()))) {
-                BlockUnit ownerBlock = blockUnit != null ? blockUnit : nexo.blockToUnit(level, pos);
+                BlockUnit ownerBlock = blockUnit != null ? blockUnit : nexo.blockToUnit(ctx, pos);
                 Vec3 loc = fluidClip.getLocation();
                 return new Raycast.FluidHit(world, ownerBlock, fluidUnit, new Vector3d(loc.x, loc.y, loc.z), toOrientation(fluidClip.getDirection()), fluidClip.isInside());
             }
@@ -275,11 +278,14 @@ public final class MinecraftRaycast {
     ) {
         Vec3 from = new Vec3(start.x, start.y, start.z);
         Vec3 to = new Vec3(end.x, end.y, end.z);
+        if (from.equals(to)) {
+            return null;
+        }
         BlockPos startPos = BlockPos.containing(from);
         Holder<Biome> startBiome = level.getBiome(startPos);
 
-        return BlockGetter.traverseBlocks(from, to, null, (ctx, pos) -> {
-            Holder<Biome> current = level.getBiome(pos);
+        return BlockGetter.traverseBlocks(from, to, level, (ctx, pos) -> {
+            Holder<Biome> current = ctx.getBiome(pos);
             if (current.equals(startBiome)) {
                 return null;
             }
@@ -469,14 +475,17 @@ public final class MinecraftRaycast {
         Vec3 from = new Vec3(start.x, start.y, start.z);
         Vec3 to = new Vec3(end.x, end.y, end.z);
         DecorationChunkCache cache = new DecorationChunkCache();
-        return BlockGetter.traverseBlocks(from, to, null, (ctx, pos) -> {
+        if (from.equals(to)) {
+            return null;
+        }
+        return BlockGetter.traverseBlocks(from, to, level, (ctx, pos) -> {
             int cx = SectionPos.blockToSectionCoord(pos.getX());
             int cz = SectionPos.blockToSectionCoord(pos.getZ());
             if (cx != cache.cx || cz != cache.cz) {
                 cache.cx = cx;
                 cache.cz = cz;
-                if (level.hasChunk(cx, cz)) {
-                    cache.chunk = level.getChunk(cx, cz);
+                if (ctx.hasChunk(cx, cz)) {
+                    cache.chunk = ctx.getChunk(cx, cz);
                     cache.store = ((ChunkWorldGenMixed) cache.chunk).nexo$getWorldGen();
                 } else {
                     cache.chunk = null;
@@ -491,9 +500,9 @@ public final class MinecraftRaycast {
                 return null;
             }
             BlockState state = cache.chunk.getBlockState(pos);
-            VoxelShape shape = state.getShape(level, pos);
+            VoxelShape shape = state.getShape(ctx, pos);
             if (shape.isEmpty() && !state.getFluidState().isEmpty()) {
-                shape = state.getFluidState().getShape(level, pos);
+                shape = state.getFluidState().getShape(ctx, pos);
             }
             BlockHitResult clip = shape.isEmpty() ? null : shape.clip(from, to, pos);
             if (clip == null) {
@@ -516,12 +525,12 @@ public final class MinecraftRaycast {
     private static @NotNull Set<ChunkPos> collectRayChunks(@NotNull Vec3 from, @NotNull Vec3 to) {
         Set<ChunkPos> chunks = new LinkedHashSet<>();
         int[] last = {Integer.MIN_VALUE, Integer.MIN_VALUE};
-        BlockGetter.traverseBlocks(from, to, null, (ctx, pos) -> {
+        BlockGetter.traverseBlocks(from, to, last, (ctx, pos) -> {
             int cx = SectionPos.blockToSectionCoord(pos.getX());
             int cz = SectionPos.blockToSectionCoord(pos.getZ());
-            if (cx != last[0] || cz != last[1]) {
-                last[0] = cx;
-                last[1] = cz;
+            if (cx != ctx[0] || cz != ctx[1]) {
+                ctx[0] = cx;
+                ctx[1] = cz;
                 chunks.add(new ChunkPos(cx, cz));
             }
             return null;

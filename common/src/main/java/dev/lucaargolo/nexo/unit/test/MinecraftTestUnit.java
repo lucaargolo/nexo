@@ -153,7 +153,7 @@ public class MinecraftTestUnit extends TestUnit {
             return clientPlayer();
         }
         List<EntityUnit> list = players();
-        return list.isEmpty() ? null : list.get(0);
+        return list.isEmpty() ? null : list.getFirst();
     }
 
     @Override
@@ -359,9 +359,13 @@ public class MinecraftTestUnit extends TestUnit {
             EntityUnit player = mc.player != null ? minecraftNexo.entityToUnit(mc.player) : null;
             if (player != null) {
                 openScreenFor(screen, player, owner, data);
-            } else if (screen instanceof MinecraftScreenUnit<D> minecraftScreenUnit && minecraftScreenUnit.get() != null) {
+            } else if (screen instanceof MinecraftScreenUnit<D> minecraftScreenUnit) {
+                MinecraftScreen.ScreenCrafter<D> crafter = minecraftScreenUnit.get();
+                if (crafter == null) {
+                    throw new IllegalStateException("Cannot open screen " + screen.feature().location() + " without a loaded player or client screen crafter");
+                }
                 D resolvedData = data != null ? data : screen.feature().data().initial();
-                mc.setScreen(minecraftScreenUnit.get().craft(new MinecraftScreen.ScreenParameters<>(null, null, Component.translatable(screen.feature().languageKey()), resolvedData, owner)));
+                mc.setScreen(crafter.craft(new MinecraftScreen.ScreenParameters<>(null, null, Component.translatable(screen.feature().languageKey()), resolvedData, owner)));
             } else {
                 throw new IllegalStateException("Cannot open screen " + screen.feature().location() + " without a loaded player or client screen crafter");
             }
@@ -512,7 +516,7 @@ public class MinecraftTestUnit extends TestUnit {
     private void clientRunCommand(@NotNull String normalized) {
         onClientThread(() -> {
             Minecraft mc = Minecraft.getInstance();
-            if (mc.player == null || mc.player.connection == null) {
+            if (mc.player == null) {
                 throw new IllegalStateException("Cannot run command without a connected client player");
             }
             mc.player.connection.sendCommand(normalized);

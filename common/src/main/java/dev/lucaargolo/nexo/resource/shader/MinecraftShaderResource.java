@@ -27,7 +27,7 @@ public final class MinecraftShaderResource extends ShaderResource {
             @NotNull Location location,
             boolean resolved,
             boolean registered,
-            @NotNull Supplier<@NotNull ShaderSource> supplier
+            @NotNull Supplier<@Nullable ShaderSource> supplier
     ) {
         super(location, supplier);
         this.nexo = nexo;
@@ -45,9 +45,6 @@ public final class MinecraftShaderResource extends ShaderResource {
             return false;
         }
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft == null || minecraft.getResourceManager() == null) {
-            return false;
-        }
         ResourceManager manager = minecraft.getResourceManager();
         String path = location().path();
         if (!path.startsWith("shaders/")) {

@@ -9,6 +9,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
@@ -16,15 +18,15 @@ import org.spongepowered.asm.mixin.Unique;
 public abstract class UnitCacheMixin implements UnitCacheMixed {
 
     @Unique
-    private MinecraftUnit<?> nexo$unit;
+    private @Nullable MinecraftUnit<?> nexo$unit;
 
     @Override
-    public MinecraftUnit<?> nexo$getUnit() {
+    public @Nullable MinecraftUnit<?> nexo$getUnit() {
         return this.nexo$unit;
     }
 
     @Override
-    public void nexo$setUnit(MinecraftUnit<?> unit) {
+    public void nexo$setUnit(@NotNull MinecraftUnit<?> unit) {
         this.nexo$unit = unit;
     }
 }

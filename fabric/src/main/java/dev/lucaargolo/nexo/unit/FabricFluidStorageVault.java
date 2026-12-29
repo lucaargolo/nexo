@@ -269,7 +269,7 @@ public class FabricFluidStorageVault implements Vault<FluidUnit> {
         if (amount < 0 || divisor <= 0) {
             throw new IllegalArgumentException("Fluid amount must be non-negative and divisor must be positive");
         }
-        long numerator = Math.multiplyExact((long) amount, FluidConstants.BUCKET);
+        long numerator = Math.multiplyExact(amount, FluidConstants.BUCKET);
         if (numerator % divisor != 0) {
             throw new IllegalArgumentException("Fluid amount cannot be represented by Fabric droplets");
         }

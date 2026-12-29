@@ -63,25 +63,17 @@ public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
             return false;
         }
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft == null || minecraft.getSoundManager() == null) {
-            return false;
-        }
         return minecraft.getSoundManager().isActive(soundInstance);
     }
 
     @Override
     protected void playClient(@NotNull MinecraftSoundUnit unit) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft == null) {
-            return;
-        }
         NexoSoundInstance soundInstance = new NexoSoundInstance(unit);
         activeSounds.put(unit.playbackId(), soundInstance);
         minecraft.execute(() -> {
             SoundManager manager = minecraft.getSoundManager();
-            if (manager != null) {
-                manager.play(soundInstance);
-            }
+            manager.play(soundInstance);
         });
     }
 
@@ -93,22 +85,15 @@ public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
         }
         soundInstance.stopNow();
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft != null) {
-            minecraft.execute(() -> {
-                SoundManager manager = minecraft.getSoundManager();
-                if (manager != null) {
-                    manager.stop(soundInstance);
-                }
-            });
-        }
+        minecraft.execute(() -> {
+            SoundManager manager = minecraft.getSoundManager();
+            manager.stop(soundInstance);
+        });
     }
 
     @Override
     protected void stopClient(@Nullable Location soundLocation, @Nullable Key<Key.SoundChannel> channel) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft == null) {
-            return;
-        }
         ResourceLocation mcSound = soundLocation != null ? NexoMinecraft.rl(soundLocation) : null;
         SoundSource mcSource = channel != null ? MinecraftSound.toMinecraftSource(channel) : null;
 
@@ -125,16 +110,14 @@ public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
 
         minecraft.execute(() -> {
             SoundManager manager = minecraft.getSoundManager();
-            if (manager != null) {
-                manager.stop(mcSound, mcSource);
-            }
+            manager.stop(mcSound, mcSource);
         });
     }
 
     @Override
     protected @Nullable EntityUnit resolveClientEntity(int entityId) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft == null || minecraft.level == null) {
+        if (minecraft.level == null) {
             return null;
         }
         Entity entity = minecraft.level.getEntity(entityId);

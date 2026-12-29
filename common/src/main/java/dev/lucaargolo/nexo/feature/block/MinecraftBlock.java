@@ -237,8 +237,8 @@ public class MinecraftBlock extends BlockBase {
         BlockPos blockPos = pos != null ? new BlockPos(pos.x(), pos.y(), pos.z()) : BlockPos.ZERO;
         var signals = this.nexo.minecraft().signals();
         if (type.equals(signals.analog())) {
-            if (world != null && world.liveLevel() != null && pos != null) {
-                return MinecraftSignal.fromRedstone(state.getAnalogOutputSignal(world.liveLevel(), blockPos));
+            if (world != null && pos != null) {
+                return MinecraftSignal.fromRedstone(analogOutput(state, world.liveLevel(), blockPos));
             }
             return 0.0F;
         }
@@ -329,7 +329,7 @@ public class MinecraftBlock extends BlockBase {
             feature.registerDefaultState(state);
             return null;
         });
-        extender.override("createBlockStateDefinition", void.class, Nexo.<StateDefinition.Builder<Block, BlockState>>type(StateDefinition.Builder.class), (feature, superCall, builder) -> {
+        extender.override("createBlockStateDefinition", void.class, Nexo.<StateDefinition.Builder<Block, BlockState>>type(StateDefinition.Builder.class), (@NotNull var feature, @NotNull var superCall, @NotNull var builder) -> {
             superCall.apply(feature, builder);
             for (MinecraftDataProperty<?> property : dataProperties) {
                 builder.add(property);
@@ -339,7 +339,7 @@ public class MinecraftBlock extends BlockBase {
             }
             return null;
         });
-        extender.override("useItemOn", ItemInteractionResult.class, ItemStack.class, BlockState.class, Level.class, BlockPos.class, Player.class, InteractionHand.class, BlockHitResult.class, (feature, superCall, stack, state, level, pos, player, hand, hitResult) -> {
+        extender.override("useItemOn", ItemInteractionResult.class, ItemStack.class, BlockState.class, Level.class, BlockPos.class, Player.class, InteractionHand.class, BlockHitResult.class, (@NotNull var feature, @NotNull var superCall, @NotNull var stack, @NotNull var state, @NotNull var level, @NotNull var pos, @NotNull var player, @NotNull var hand, @NotNull var hitResult) -> {
             BlockUnit unit = nexo.blockToUnit(level, pos, state);
             Vec3 hit = hitResult.getLocation();
             Interaction interaction = block.onInteract(unit, nexo.entityToUnit(player), new Vector3d(hit.x, hit.y, hit.z), nexo.stackToUnit(stack));
@@ -349,7 +349,7 @@ public class MinecraftBlock extends BlockBase {
                 case SUCCESS -> ItemInteractionResult.sidedSuccess(level.isClientSide);
             };
         });
-        extender.override("setPlacedBy", void.class, Level.class, BlockPos.class, BlockState.class, LivingEntity.class, ItemStack.class, (feature, superCall, level, pos, state, placer, stack) -> {
+        extender.override("setPlacedBy", void.class, Level.class, BlockPos.class, BlockState.class, LivingEntity.class, ItemStack.class, (@NotNull var feature, @NotNull var superCall, @NotNull var level, @NotNull var pos, @NotNull var state, @Nullable var placer, @NotNull var stack) -> {
             superCall.apply(feature, level, pos, state, placer, stack);
             BlockUnit unit = nexo.blockToUnit(level, pos, state);
             EntityUnit entity = placer != null ? nexo.entityToUnit(placer) : null;
@@ -358,7 +358,7 @@ public class MinecraftBlock extends BlockBase {
             block.onPlace(unit, entity, item);
             return null;
         });
-        extender.override("onRemove", void.class, BlockState.class, Level.class, BlockPos.class, BlockState.class, boolean.class, (feature, superCall, state, level, pos, newState, isMoving) -> {
+        extender.override("onRemove", void.class, BlockState.class, Level.class, BlockPos.class, BlockState.class, boolean.class, (@NotNull var feature, @NotNull var superCall, @NotNull var state, @NotNull var level, @NotNull var pos, @NotNull var newState, @NotNull var isMoving) -> {
             if (state.getBlock() != newState.getBlock() && !level.isClientSide) {
                 if (overridesLight && level instanceof ServerLevel serverLevel) {
                     ((ExtendedLightMixed) serverLevel).nexo$lightTracker().removeSource(serverLevel, pos);
@@ -376,7 +376,7 @@ public class MinecraftBlock extends BlockBase {
             return null;
         });
         if (overridesLight && !dynamicBlock) {
-            extender.override("onPlace", void.class, BlockState.class, Level.class, BlockPos.class, BlockState.class, boolean.class, (feature, superCall, state, level, pos, oldState, movedByPiston) -> {
+            extender.override("onPlace", void.class, BlockState.class, Level.class, BlockPos.class, BlockState.class, boolean.class, (@NotNull var feature, @NotNull var superCall, @NotNull var state, @NotNull var level, @NotNull var pos, @NotNull var oldState, @NotNull var movedByPiston) -> {
                 superCall.apply(feature, state, level, pos, oldState, movedByPiston);
                 if (level instanceof ServerLevel serverLevel) {
                     Light current = block.light(nexo.blockToUnit(serverLevel, pos, state));
@@ -385,7 +385,7 @@ public class MinecraftBlock extends BlockBase {
                 return null;
             });
         }
-        extender.override("getDrops", Nexo.<List<ItemStack>>type(List.class), BlockState.class, LootParams.Builder.class, (feature, superCall, state, builder) -> {
+        extender.override("getDrops", Nexo.<List<ItemStack>>type(List.class), BlockState.class, LootParams.Builder.class, (@NotNull var feature, @NotNull var superCall, @NotNull var state, @NotNull var builder) -> {
             LootBase loot = block.loot();
             if (loot == null) {
                 return superCall.apply(feature, state, builder);
@@ -399,8 +399,8 @@ public class MinecraftBlock extends BlockBase {
             overridesSound = false;
         }
         if (overridesSound) {
-            extender.override("getSoundType", SoundType.class, BlockState.class, (feature, superCall, state) -> {
-                SoundType base = superCall.apply(feature, state);
+            extender.override("getSoundType", SoundType.class, BlockState.class, (@NotNull var feature, @NotNull var superCall, @NotNull var state) -> {
+                SoundType base = Objects.requireNonNull(superCall.apply(feature, state));
                 BlockUnit unit = nexo.stateToUnit(state);
                 var blockSounds = nexo.minecraft().blockSounds();
                 SoundUnit breakSound = block.sound(Objects.requireNonNull(blockSounds.breakSound()), unit);
@@ -441,30 +441,30 @@ public class MinecraftBlock extends BlockBase {
             Key<Key.BlockShape> support = Objects.requireNonNull(blockShapes.support());
             Key<Key.BlockShape> visual = Objects.requireNonNull(blockShapes.visual());
             Key<Key.BlockShape> interaction = Objects.requireNonNull(blockShapes.interaction());
-            extender.override("getShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, CollisionContext.class, (feature, superCall, state, level, pos, context) -> {
+            extender.override("getShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, CollisionContext.class, (@NotNull var feature, @NotNull var superCall, @NotNull var state, @NotNull var level, @NotNull var pos, @NotNull var context) -> {
                 BlockUnit unit = blockUnitForShape(nexo, level, pos, state);
                 EntityUnit entity = extractEntity(nexo, context);
                 return MinecraftShape.toVoxelShape(block.shape(outline, unit, entity));
             });
-            extender.override("getCollisionShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, CollisionContext.class, (feature, superCall, state, level, pos, context) -> {
+            extender.override("getCollisionShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, CollisionContext.class, (@NotNull var feature, @NotNull var superCall, @NotNull var state, @NotNull var level, @NotNull var pos, @NotNull var context) -> {
                 BlockUnit unit = blockUnitForShape(nexo, level, pos, state);
                 EntityUnit entity = extractEntity(nexo, context);
                 return MinecraftShape.toVoxelShape(block.shape(collision, unit, entity));
             });
-            extender.override("getOcclusionShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, (feature, superCall, state, level, pos) -> {
+            extender.override("getOcclusionShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, (@NotNull var feature, @NotNull var superCall, @NotNull var state, @NotNull var level, @NotNull var pos) -> {
                 BlockUnit unit = blockUnitForShape(nexo, level, pos, state);
                 return MinecraftShape.toVoxelShape(block.shape(occlusion, unit, null));
             });
-            extender.override("getBlockSupportShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, (feature, superCall, state, level, pos) -> {
+            extender.override("getBlockSupportShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, (@NotNull var feature, @NotNull var superCall, @NotNull var state, @NotNull var level, @NotNull var pos) -> {
                 BlockUnit unit = blockUnitForShape(nexo, level, pos, state);
                 return MinecraftShape.toVoxelShape(block.shape(support, unit, null));
             });
-            extender.override("getVisualShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, CollisionContext.class, (feature, superCall, state, level, pos, context) -> {
+            extender.override("getVisualShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, CollisionContext.class, (@NotNull var feature, @NotNull var superCall, @NotNull var state, @NotNull var level, @NotNull var pos, @NotNull var context) -> {
                 BlockUnit unit = blockUnitForShape(nexo, level, pos, state);
                 EntityUnit entity = extractEntity(nexo, context);
                 return MinecraftShape.toVoxelShape(block.shape(visual, unit, entity));
             });
-            extender.override("getInteractionShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, (feature, superCall, state, level, pos) -> {
+            extender.override("getInteractionShape", VoxelShape.class, BlockState.class, BlockGetter.class, BlockPos.class, (@NotNull var feature, @NotNull var superCall, @NotNull var state, @NotNull var level, @NotNull var pos) -> {
                 BlockUnit unit = blockUnitForShape(nexo, level, pos, state);
                 return MinecraftShape.toVoxelShape(block.shape(interaction, unit, null));
             });
@@ -477,14 +477,14 @@ public class MinecraftBlock extends BlockBase {
             Key<Key.Signal> redstoneStrong = Objects.requireNonNull(signals.redstoneStrong());
             Key<Key.Signal> analog = Objects.requireNonNull(signals.analog());
             extender.override("isSignalSource", boolean.class, BlockState.class, (feature, superCall, state) -> true);
-            extender.override("getSignal", int.class, BlockState.class, BlockGetter.class, BlockPos.class, Direction.class, (feature, superCall, state, level, pos, dir) -> {
+            extender.override("getSignal", int.class, BlockState.class, BlockGetter.class, BlockPos.class, Direction.class, (@NotNull var feature, @NotNull var superCall, @NotNull var state, @NotNull var level, @NotNull var pos, @NotNull var dir) -> {
                 BlockUnit unit = blockUnitForSignal(nexo, level, pos, state, dynamicBlock);
                 if (unit == null) {
                     return 0;
                 }
                 return MinecraftSignal.toRedstone(block.signal(redstoneWeak, unit, MinecraftSignal.fromDirection(dir.getOpposite())));
             });
-            extender.override("getDirectSignal", int.class, BlockState.class, BlockGetter.class, BlockPos.class, Direction.class, (feature, superCall, state, level, pos, dir) -> {
+            extender.override("getDirectSignal", int.class, BlockState.class, BlockGetter.class, BlockPos.class, Direction.class, (@NotNull var feature, @NotNull var superCall, @NotNull var state, @NotNull var level, @NotNull var pos, @NotNull var dir) -> {
                 BlockUnit unit = blockUnitForSignal(nexo, level, pos, state, dynamicBlock);
                 if (unit == null) {
                     return 0;
@@ -492,7 +492,7 @@ public class MinecraftBlock extends BlockBase {
                 return MinecraftSignal.toRedstone(block.signal(redstoneStrong, unit, MinecraftSignal.fromDirection(dir.getOpposite())));
             });
             extender.override("hasAnalogOutputSignal", boolean.class, BlockState.class, (feature, superCall, state) -> true);
-            extender.override("getAnalogOutputSignal", int.class, BlockState.class, Level.class, BlockPos.class, (feature, superCall, state, level, pos) -> {
+            extender.override("getAnalogOutputSignal", int.class, BlockState.class, Level.class, BlockPos.class, (@NotNull var feature, @NotNull var superCall, @NotNull var state, @NotNull var level, @NotNull var pos) -> {
                 BlockUnit unit = blockUnitForSignal(nexo, level, pos, state, dynamicBlock);
                 if (unit == null) {
                     return 0;
@@ -501,7 +501,7 @@ public class MinecraftBlock extends BlockBase {
             });
         }
         if (overridesNeighbor) {
-            extender.override("neighborChanged", void.class, BlockState.class, Level.class, BlockPos.class, Block.class, BlockPos.class, boolean.class, (feature, superCall, state, level, pos, neighborBlock, neighborPos, movedByPiston) -> {
+            extender.override("neighborChanged", void.class, BlockState.class, Level.class, BlockPos.class, Block.class, BlockPos.class, boolean.class, (@NotNull var feature, @NotNull var superCall, @NotNull var state, @NotNull var level, @NotNull var pos, @NotNull var neighborBlock, @NotNull var neighborPos, @NotNull var movedByPiston) -> {
                 superCall.apply(feature, state, level, pos, neighborBlock, neighborPos, movedByPiston);
                 BlockUnit unit = nexo.blockToUnit(level, pos, state);
                 block.onNeighborChange(unit, new Vector3i(neighborPos.getX(), neighborPos.getY(), neighborPos.getZ()));
@@ -645,6 +645,13 @@ public class MinecraftBlock extends BlockBase {
             case EAST -> Direction.EAST;
             case WEST -> Direction.WEST;
         };
+    }
+
+    private static int analogOutput(@NotNull BlockState state, @Nullable Level level, @NotNull BlockPos pos) {
+        if (level == null) {
+            return 0;
+        }
+        return state.getAnalogOutputSignal(level, pos);
     }
 
     private static @NotNull BlockUnit copySharedData(@NotNull ItemUnit item, @NotNull BlockUnit block) {

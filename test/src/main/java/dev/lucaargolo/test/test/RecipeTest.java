@@ -395,11 +395,6 @@ public final class RecipeTest {
                 new InventoryRole.ItemInventory(InventoryRole.Target.ENTITY, "inventory", playerInventoryDistribution, 18, 18, noSlotRenderer)
         ), TextData.TEXT) {
             @Override
-            public @NotNull Map<String, Material<?>> materials() {
-                return Map.of();
-            }
-
-            @Override
             public void render(@NotNull ScreenUnit<Text> unit, @NotNull Graphics2D graphics) {
                 int left = (unit.width() - 176) / 2;
                 int top = (unit.height() - 166) / 2;
@@ -448,11 +443,6 @@ public final class RecipeTest {
                 new InventoryRole.ItemInventory(InventoryRole.Target.OWNER, "output", InventoryRole.SlotDistribution.row().margin(121, 75), 18, 18, customSlotRenderer),
                 new InventoryRole.ItemInventory(InventoryRole.Target.ENTITY, "inventory", playerInventoryDistribution, 18, 18, noSlotRenderer)
         ), TextData.TEXT) {
-            @Override
-            public @NotNull Map<String, Material<?>> materials() {
-                return Map.of();
-            }
-
             @Override
             public void render(@NotNull ScreenUnit<Text> unit, @NotNull Graphics2D graphics) {
                 int left = (unit.width() - 176) / 2;
@@ -963,7 +953,11 @@ public final class RecipeTest {
                     Vault.Slotted<ItemUnit> output = (Vault.Slotted<ItemUnit>) TestAssertions.assertNotNull(furnace.vault(ItemUnit.class, "output"), "Fast furnace must have output vault");
 
                     // Open the inventory-backed screen from the server so slots sync natively
-                    TestAssertions.assertEquals(Boolean.FALSE, world.getBlock(pos).getData(furnaceLitData), "Fast furnace must start unlit");
+                    TestAssertions.assertEquals(
+                            Boolean.FALSE,
+                            TestAssertions.assertNotNull(world.getBlock(pos), "Fast furnace block must exist").getData(furnaceLitData),
+                            "Fast furnace must start unlit"
+                    );
                     ctx.waitUntil(() -> !ctx.players().isEmpty());
                     ctx.waitTicks(5);
                     EntityUnit serverPlayer = ctx.player(0);
@@ -985,7 +979,11 @@ public final class RecipeTest {
                         }
                         return false;
                     });
-                    TestAssertions.assertEquals(Boolean.TRUE, world.getBlock(pos).getData(furnaceLitData), "Fast furnace must be lit while smelting");
+                    TestAssertions.assertEquals(
+                            Boolean.TRUE,
+                            TestAssertions.assertNotNull(world.getBlock(pos), "Fast furnace block must exist").getData(furnaceLitData),
+                            "Fast furnace must be lit while smelting"
+                    );
                     ctx.signal("furnace_mid");
                     ctx.await("mid_captured");
                     pauseFurnaceTick.set(false);
@@ -994,7 +992,11 @@ public final class RecipeTest {
                     ctx.waitUntil(() -> !output.isEmpty(0));
                     TestAssertions.assertTrue(input.isEmpty(0), "Fast furnace input must be empty after smelting");
                     TestAssertions.assertEquals(testIngot, output.get(0).feature(), "Fast furnace output must be testIngot");
-                    TestAssertions.assertEquals(Boolean.FALSE, world.getBlock(pos).getData(furnaceLitData), "Fast furnace must return to unlit after smelting");
+                    TestAssertions.assertEquals(
+                            Boolean.FALSE,
+                            TestAssertions.assertNotNull(world.getBlock(pos), "Fast furnace block must exist").getData(furnaceLitData),
+                            "Fast furnace must return to unlit after smelting"
+                    );
                     ctx.signal("furnace_done");
                     ctx.await("done_captured");
                 })

@@ -326,39 +326,41 @@ public final class MinecraftLoot extends LootBase {
         Entity attackingEntity = null;
         ItemStack tool = null;
 
-        if (role instanceof BlockLootRole blockRole) {
-            if (blockRole.position() != null) {
-                origin = new Vec3(blockRole.position().x + 0.5, blockRole.position().y + 0.5, blockRole.position().z + 0.5);
-            } else if (blockRole.block() != null && blockRole.block().position() != null) {
-                Vector3i p = blockRole.block().position();
-                origin = new Vec3(p.x + 0.5, p.y + 0.5, p.z + 0.5);
+        if (role instanceof BlockLootRole(var block, var position, var entity, var blockTool)) {
+            if (position != null) {
+                origin = new Vec3(position.x + 0.5, position.y + 0.5, position.z + 0.5);
+            } else if (block != null) {
+                Vector3i blockPosition = block.position();
+                if (blockPosition != null) {
+                    origin = new Vec3(blockPosition.x + 0.5, blockPosition.y + 0.5, blockPosition.z + 0.5);
+                }
             }
-            if (blockRole.block() instanceof MinecraftBlockUnit mcBlock) {
+            if (block instanceof MinecraftBlockUnit mcBlock) {
                 blockState = mcBlock.get();
                 blockEntity = mcBlock.blockEntity();
             }
-            if (blockRole.entity() instanceof MinecraftEntityUnit<?> mcEntity) {
+            if (entity instanceof MinecraftEntityUnit<?> mcEntity) {
                 thisEntity = mcEntity.get();
             }
-            if (blockRole.tool() instanceof MinecraftItemUnit mcItem) {
+            if (blockTool instanceof MinecraftItemUnit mcItem) {
                 tool = mcItem.get().copy();
             }
-        } else if (role instanceof EntityLootRole entityRole) {
-            if (entityRole.target() instanceof MinecraftEntityUnit<?> mcTarget) {
+        } else if (role instanceof EntityLootRole(var target, var attacker, var weapon)) {
+            if (target instanceof MinecraftEntityUnit<?> mcTarget) {
                 thisEntity = mcTarget.get();
                 origin = thisEntity.position();
             }
-            if (entityRole.attacker() instanceof MinecraftEntityUnit<?> mcAttacker) {
+            if (attacker instanceof MinecraftEntityUnit<?> mcAttacker) {
                 attackingEntity = mcAttacker.get();
             }
-            if (entityRole.weapon() instanceof MinecraftItemUnit mcWeapon) {
+            if (weapon instanceof MinecraftItemUnit mcWeapon) {
                 tool = mcWeapon.get().copy();
             }
-        } else if (role instanceof ContainerLootRole containerRole) {
-            if (containerRole.position() != null) {
-                origin = new Vec3(containerRole.position().x + 0.5, containerRole.position().y + 0.5, containerRole.position().z + 0.5);
+        } else if (role instanceof ContainerLootRole(var position, var opener)) {
+            if (position != null) {
+                origin = new Vec3(position.x + 0.5, position.y + 0.5, position.z + 0.5);
             }
-            if (containerRole.opener() instanceof MinecraftEntityUnit<?> mcOpener) {
+            if (opener instanceof MinecraftEntityUnit<?> mcOpener) {
                 thisEntity = mcOpener.get();
             }
         }

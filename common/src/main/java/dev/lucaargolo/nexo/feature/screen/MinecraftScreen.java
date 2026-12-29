@@ -92,7 +92,7 @@ public final class MinecraftScreen extends ScreenBase<Text> {
         }
         Class<ScreenBase<Object>> screenType = Nexo.type(ScreenBase.class);
         ScreenBase<Object> typedFeature = screenType.cast(feature);
-        extender.override("removed", void.class, Player.class, (menu, superCall, player) -> {
+        extender.override("removed", void.class, Player.class, (@NotNull var menu, @NotNull var superCall, @NotNull var player) -> {
             superCall.apply(menu, player);
             typedFeature.onClose(nexo.entityToUnit(player), menu.data(), menu.owner());
             return null;
@@ -118,7 +118,7 @@ public final class MinecraftScreen extends ScreenBase<Text> {
             nexo.screenToUnit(screen, feature).build();
             return null;
         });
-        extender.override("render", void.class, GuiGraphics.class, int.class, int.class, float.class, (screen, superCall, graphics, mouseX, mouseY, partialTick) -> {
+        extender.override("render", void.class, GuiGraphics.class, int.class, int.class, float.class, (@NotNull var screen, @NotNull var superCall, @NotNull var graphics, @NotNull var mouseX, @NotNull var mouseY, @NotNull var partialTick) -> {
             superCall.apply(screen, graphics, mouseX, mouseY, partialTick);
             if (screen instanceof AbstractContainerScreen<?> containerScreen) {
                 ((AbstractContainerScreenAccessor) containerScreen).nexo$renderTooltip(graphics, mouseX, mouseY);
@@ -127,31 +127,31 @@ public final class MinecraftScreen extends ScreenBase<Text> {
             }
             return null;
         });
-        extender.override("keyPressed", boolean.class, int.class, int.class, int.class, (screen, superCall, keyCode, scanCode, modifiers) -> {
+        extender.override("keyPressed", boolean.class, int.class, int.class, int.class, (@NotNull var screen, @NotNull var superCall, @NotNull var keyCode, @NotNull var scanCode, @NotNull var modifiers) -> {
             boolean handled = superCall.apply(screen, keyCode, scanCode, modifiers);
             return nexo.screenToUnit(screen, feature).inputPressed(Input.keyboard(GlfwKeyConversions.key(keyCode))) || handled;
         });
-        extender.override("keyReleased", boolean.class, int.class, int.class, int.class, (screen, superCall, keyCode, scanCode, modifiers) -> {
+        extender.override("keyReleased", boolean.class, int.class, int.class, int.class, (@NotNull var screen, @NotNull var superCall, @NotNull var keyCode, @NotNull var scanCode, @NotNull var modifiers) -> {
             boolean handled = superCall.apply(screen, keyCode, scanCode, modifiers);
             return nexo.screenToUnit(screen, feature).inputReleased(Input.keyboard(GlfwKeyConversions.key(keyCode))) || handled;
         });
-        extender.override("mouseClicked", boolean.class, double.class, double.class, int.class, (screen, superCall, mouseX, mouseY, button) -> {
+        extender.override("mouseClicked", boolean.class, double.class, double.class, int.class, (@NotNull var screen, @NotNull var superCall, @NotNull var mouseX, @NotNull var mouseY, @NotNull var button) -> {
             boolean handled = superCall.apply(screen, mouseX, mouseY, button);
             return nexo.screenToUnit(screen, feature).inputPressed(Input.mouse(GlfwKeyConversions.mouse(button))) || handled;
         });
-        extender.override("mouseReleased", boolean.class, double.class, double.class, int.class, (screen, superCall, mouseX, mouseY, button) -> {
+        extender.override("mouseReleased", boolean.class, double.class, double.class, int.class, (@NotNull var screen, @NotNull var superCall, @NotNull var mouseX, @NotNull var mouseY, @NotNull var button) -> {
             boolean handled = superCall.apply(screen, mouseX, mouseY, button);
             return nexo.screenToUnit(screen, feature).inputReleased(Input.mouse(GlfwKeyConversions.mouse(button))) || handled;
         });
-        extender.override("mouseDragged", boolean.class, double.class, double.class, int.class, double.class, double.class, (screen, superCall, mouseX, mouseY, button, dragX, dragY) -> {
+        extender.override("mouseDragged", boolean.class, double.class, double.class, int.class, double.class, double.class, (@NotNull var screen, @NotNull var superCall, @NotNull var mouseX, @NotNull var mouseY, @NotNull var button, @NotNull var dragX, @NotNull var dragY) -> {
             boolean handled = superCall.apply(screen, mouseX, mouseY, button, dragX, dragY);
             return nexo.screenToUnit(screen, feature).handleMouseDragged(mouseX, mouseY, dragX, dragY) || handled;
         });
-        extender.override("mouseScrolled", boolean.class, double.class, double.class, double.class, double.class, (screen, superCall, mouseX, mouseY, horizontalAmount, verticalAmount) -> {
+        extender.override("mouseScrolled", boolean.class, double.class, double.class, double.class, double.class, (@NotNull var screen, @NotNull var superCall, @NotNull var mouseX, @NotNull var mouseY, @NotNull var horizontalAmount, @NotNull var verticalAmount) -> {
             boolean handled = superCall.apply(screen, mouseX, mouseY, horizontalAmount, verticalAmount);
             return nexo.screenToUnit(screen, feature).inputMove(Input.Axis.SCROLL, verticalAmount.floatValue()) || handled;
         });
-        extender.override("mouseMoved", void.class, double.class, double.class, (screen, superCall, mouseX, mouseY) -> {
+        extender.override("mouseMoved", void.class, double.class, double.class, (@NotNull var screen, @NotNull var superCall, @NotNull var mouseX, @NotNull var mouseY) -> {
             superCall.apply(screen, mouseX, mouseY);
             nexo.screenToUnit(screen, feature).handleMouseMoved(mouseX, mouseY);
             return null;

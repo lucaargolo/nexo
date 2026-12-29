@@ -69,7 +69,7 @@ public class FabricMinecraftScreenUnit<D> extends MinecraftScreenUnit<D> {
 
             @Override
             public @NotNull Pair<@NotNull D, byte @NotNull []> getScreenOpeningData(@NotNull ServerPlayer player) {
-                RegistryFriendlyByteBuf ownerBuffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), player.level().registryAccess());
+                RegistryFriendlyByteBuf ownerBuffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), player.registryAccess());
                 try {
                     MinecraftScreenUnit.encodeOwner(ownerBuffer, player, owner);
                     byte[] ownerData = new byte[ownerBuffer.readableBytes()];

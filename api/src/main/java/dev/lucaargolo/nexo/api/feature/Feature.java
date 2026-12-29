@@ -80,14 +80,6 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
         return identity;
     }
 
-    @Override
-    @SuppressWarnings("checkstyle:EqualsHashCode")
-    public final int hashCode() {
-        int result = type().hashCode();
-        result = 31 * result + identity().hashCode();
-        return result;
-    }
-
     public void identify(@NotNull Nexo nexo, @NotNull Nexo.Identity identity) {
         if (this.identity == null) {
             if (nexo.validate(identity)) {

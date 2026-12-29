@@ -199,7 +199,7 @@ public abstract class MinecraftRenderingHandler {
             return;
         }
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft == null || minecraft.level == null) {
+        if (minecraft.level == null) {
             return;
         }
         WorldUnit world = this.nexo.levelToUnit(minecraft.level);
@@ -311,7 +311,7 @@ public abstract class MinecraftRenderingHandler {
         if (!(menuType instanceof MinecraftScreen.ExtendedMenuType<?>)) {
             throw new IllegalStateException("Menu holder for dynamic screen " + screen.location() + " contains " + menuType.getClass().getName() + " without the ExtendedMenuType contract");
         }
-        Class<T> type = Nexo.<T>type(MenuType.class);
+        Class<T> type = Nexo.type(MenuType.class);
         return type.cast(menuType);
     }
 

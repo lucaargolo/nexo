@@ -9,7 +9,6 @@ import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.item.SimpleItem;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
-import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.model.ModelResource;
@@ -17,8 +16,6 @@ import dev.lucaargolo.nexo.api.role.screen.InventoryRole;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector2i;
-
-import java.util.Map;
 
 import static java.util.Objects.requireNonNull;
 
@@ -53,12 +50,7 @@ public final class ModelTestHelper {
                         18,
                         (slot, graphics) -> {}
                 )
-        ), TextData.TEXT) {
-            @Override
-            public @NotNull Map<String, Material<?>> materials() {
-                return Map.of();
-            }
-        }, location);
+        ), TextData.TEXT) {}, location);
     }
 
 }

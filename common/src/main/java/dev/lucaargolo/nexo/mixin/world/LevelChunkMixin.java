@@ -29,7 +29,7 @@ public abstract class LevelChunkMixin {
         }
         ChunkWorldGenStore store = mixed.nexo$getWorldGen();
         if (store != null && store.contains(pos)) {
-            BlockState previous = ((LevelChunk) (Object) this).getBlockState(pos);
+            BlockState previous = LevelChunk.class.cast(this).getBlockState(pos);
             if (!previous.is(state.getBlock())) {
                 store.remove(pos);
             }

@@ -36,12 +36,14 @@ import dev.lucaargolo.nexo.api.util.Raycast;
 import dev.lucaargolo.test.NexoTestMod;
 import dev.lucaargolo.test.util.TestAssertions;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 import org.joml.Vector3i;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.Set;
 
 public final class RaycastTest {
@@ -81,37 +83,33 @@ public final class RaycastTest {
         nexo.registerFeature(SimpleTest.multiplayer(1)
                 .onClient(test -> {
                     test.await("server_ready");
-                    WorldUnit clientWorld = test.world();
-                    EntityUnit clientPlayer = test.player();
-                    TestAssertions.assertNotNull(clientWorld, "Expected client world");
-                    TestAssertions.assertNotNull(clientPlayer, "Expected client player");
+                    WorldUnit clientWorld = TestAssertions.assertNotNull(test.world(), "Expected client world");
+                    EntityUnit clientPlayer = TestAssertions.assertNotNull(test.player(), "Expected client player");
 
                     // 1. Nexo custom ParticleHit on client
                     Vector3d nexoPartPos = new Vector3d(10.5, -60.5, 10.5);
                     clientWorld.spawnParticle(nexoParticle, nexoPartPos, new Vector3d(), 1, new Vector3d(), true);
                     Raycast.Hit nexoPartHit = clientWorld.raycast(new Vector3d(10.5, -60.5, 7.5), new Vector3d(10.5, -60.5, 13.5), Feature.Type.PARTICLE);
-                    TestAssertions.assertTrue(nexoPartHit instanceof Raycast.ParticleHit, "Expected ParticleHit for Nexo particle");
-                    Raycast.ParticleHit pHit = (Raycast.ParticleHit) nexoPartHit;
+                    Raycast.ParticleHit pHit = assertInstanceOf(nexoPartHit, Raycast.ParticleHit.class, "Expected ParticleHit for Nexo particle");
                     TestAssertions.assertEquals(nexoParticle, pHit.particle().feature(), "ParticleHit should wrap the Nexo particle feature");
 
                     // 2. Vanilla ParticleHit on client (via ParticleMixin + ParticleEngineTypeMixin)
-                    ParticleBase flame = nexo.minecraft().particles().flame();
-                    TestAssertions.assertNotNull(flame, "Expected vanilla flame particle");
+                    ParticleBase flame = TestAssertions.assertNotNull(nexo.minecraft().particles().flame(), "Expected vanilla flame particle");
                     Vector3d vanillaPartPos = new Vector3d(14.5, -60.5, 10.5);
                     clientWorld.spawnParticle(flame, vanillaPartPos, new Vector3d(), 1, new Vector3d(), true);
                     test.waitTicks(1);
                     Raycast.Hit vanillaPartHit = clientWorld.raycast(new Vector3d(14.5, -60.5, 7.5), new Vector3d(14.5, -60.5, 13.5), Feature.Type.PARTICLE);
-                    TestAssertions.assertTrue(vanillaPartHit instanceof Raycast.ParticleHit, "Expected ParticleHit for vanilla flame particle");
-                    Raycast.ParticleHit vpHit = (Raycast.ParticleHit) vanillaPartHit;
+                    Raycast.ParticleHit vpHit = assertInstanceOf(vanillaPartHit, Raycast.ParticleHit.class, "Expected ParticleHit for vanilla flame particle");
                     TestAssertions.assertEquals(flame, vpHit.particle().feature(), "Vanilla ParticleHit should resolve minecraft:flame ParticleBase");
 
                     // 3. EmitterHit on client (using EmitterBase.Shape.Sphere)
                     Vector3d emitterPos = new Vector3d(18.5, -60.5, 10.5);
-                    EmitterUnit spawnedEmitter = clientWorld.spawnEmitter(sphereEmitter, emitterPos);
-                    TestAssertions.assertNotNull(spawnedEmitter, "Expected emitter to spawn on client");
+                    EmitterUnit spawnedEmitter = TestAssertions.assertNotNull(
+                            clientWorld.spawnEmitter(sphereEmitter, emitterPos),
+                            "Expected emitter to spawn on client"
+                    );
                     Raycast.Hit emitterHit = clientWorld.raycast(new Vector3d(18.5, -60.5, 6.5), new Vector3d(18.5, -60.5, 14.5), Feature.Type.EMITTER);
-                    TestAssertions.assertTrue(emitterHit instanceof Raycast.EmitterHit, "Expected EmitterHit for sphere emitter");
-                    Raycast.EmitterHit eHit = (Raycast.EmitterHit) emitterHit;
+                    Raycast.EmitterHit eHit = assertInstanceOf(emitterHit, Raycast.EmitterHit.class, "Expected EmitterHit for sphere emitter");
                     TestAssertions.assertEquals(sphereEmitter, eHit.emitter().feature(), "EmitterHit should wrap the sphere emitter feature");
                     spawnedEmitter.stop();
 
@@ -124,20 +122,14 @@ public final class RaycastTest {
                     test.signal("client_done");
                 })
                 .onServer(test -> {
-                    WorldUnit world = test.world();
+                    WorldUnit world = TestAssertions.assertNotNull(test.world(), "Expected server world");
                     EntityUnit player = test.player(0);
-                    TestAssertions.assertNotNull(world, "Expected server world");
 
-                    BlockBase stone = nexo.minecraft().blocks().stone();
-                    BlockBase glass = nexo.minecraft().blocks().glass();
-                    BlockBase air = nexo.minecraft().blocks().air();
-                    BlockBase stoneBricks = nexo.minecraft().blocks().stoneBricks();
-                    FluidBase water = nexo.minecraft().fluids().water();
-                    TestAssertions.assertNotNull(stone, "Expected stone block");
-                    TestAssertions.assertNotNull(glass, "Expected glass block");
-                    TestAssertions.assertNotNull(air, "Expected air block");
-                    TestAssertions.assertNotNull(stoneBricks, "Expected stone_bricks block");
-                    TestAssertions.assertNotNull(water, "Expected water fluid");
+                    BlockBase stone = TestAssertions.assertNotNull(nexo.minecraft().blocks().stone(), "Expected stone block");
+                    BlockBase glass = TestAssertions.assertNotNull(nexo.minecraft().blocks().glass(), "Expected glass block");
+                    BlockBase air = TestAssertions.assertNotNull(nexo.minecraft().blocks().air(), "Expected air block");
+                    BlockBase stoneBricks = TestAssertions.assertNotNull(nexo.minecraft().blocks().stoneBricks(), "Expected stone_bricks block");
+                    FluidBase water = TestAssertions.assertNotNull(nexo.minecraft().fluids().water(), "Expected water fluid");
 
                     Vector3i stonePos = new Vector3i(4, -60, 4);
                     Vector3i glassPos = new Vector3i(4, -60, 6);
@@ -148,8 +140,7 @@ public final class RaycastTest {
 
                     // 1. Default raycast (BLOCK) hits stone on NORTH face
                     Raycast.Hit blockHit = world.raycast(new Vector3d(4.5, -59.5, 1.5), new Vector3d(4.5, -59.5, 8.5));
-                    TestAssertions.assertTrue(blockHit instanceof Raycast.BlockHit, "Default raycast should return BlockHit");
-                    Raycast.BlockHit bHit = (Raycast.BlockHit) blockHit;
+                    Raycast.BlockHit bHit = assertInstanceOf(blockHit, Raycast.BlockHit.class, "Default raycast should return BlockHit");
                     TestAssertions.assertEquals(stone, bHit.block().feature(), "BlockHit should hit stone");
                     TestAssertions.assertEquals(Orientation.NORTH, bHit.face(), "BlockHit face should be NORTH");
                     TestAssertions.assertEquals(new Vector3i(4, -60, 3), bHit.adjacentPosition(), "Adjacent position should offset by NORTH");
@@ -161,22 +152,22 @@ public final class RaycastTest {
                             unit -> unit.feature() != stone,
                             Feature.Type.BLOCK
                     );
-                    TestAssertions.assertTrue(filteredHit instanceof Raycast.BlockHit, "Filtered raycast should hit glass behind stone");
-                    TestAssertions.assertEquals(glass, ((Raycast.BlockHit) filteredHit).block().feature(), "Filtered BlockHit should be glass");
+                    Raycast.BlockHit filteredBlockHit = assertInstanceOf(filteredHit, Raycast.BlockHit.class, "Filtered raycast should hit glass behind stone");
+                    TestAssertions.assertEquals(glass, filteredBlockHit.block().feature(), "Filtered BlockHit should be glass");
 
                     // 3. FluidHit: default BLOCK ignores water, FLUID hits water and extends BlockHit
                     Raycast.Hit ignoreWater = world.raycast(new Vector3d(6.5, -59.5, 1.5), new Vector3d(6.5, -59.5, 6.5));
                     TestAssertions.assertTrue(ignoreWater == null, "Default BLOCK raycast should ignore water");
 
                     Raycast.Hit fluidHit = world.raycast(new Vector3d(6.5, -59.5, 1.5), new Vector3d(6.5, -59.5, 6.5), Feature.Type.FLUID);
-                    TestAssertions.assertTrue(fluidHit instanceof Raycast.FluidHit, "FLUID raycast should return FluidHit");
+                    Raycast.FluidHit fluidResult = assertInstanceOf(fluidHit, Raycast.FluidHit.class, "FLUID raycast should return FluidHit");
                     TestAssertions.assertTrue(fluidHit instanceof Raycast.BlockHit, "FluidHit should extend BlockHit");
-                    TestAssertions.assertEquals(water, ((Raycast.FluidHit) fluidHit).fluid().feature(), "FluidHit should wrap water fluid");
+                    TestAssertions.assertEquals(water, fluidResult.fluid().feature(), "FluidHit should wrap water fluid");
 
                     // 4. WorldHit
                     Raycast.Hit worldHit = world.raycast(new Vector3d(4.5, -59.5, 1.5), new Vector3d(4.5, -59.5, 8.5), Feature.Type.WORLD);
-                    TestAssertions.assertTrue(worldHit instanceof Raycast.WorldHit, "WORLD raycast should return WorldHit");
-                    TestAssertions.assertEquals(world, worldHit.world(), "WorldHit should reference the cast world");
+                    Raycast.WorldHit wHit = assertInstanceOf(worldHit, Raycast.WorldHit.class, "WORLD raycast should return WorldHit");
+                    TestAssertions.assertEquals(world, wHit.world(), "WorldHit should reference the cast world");
 
                     // 5. Invalid Feature.Type is ignored
                     Raycast.Hit invalidHit = world.raycast(new Vector3d(4.5, -59.5, 1.5), new Vector3d(4.5, -59.5, 8.5), Feature.Type.SOUND);
@@ -189,8 +180,8 @@ public final class RaycastTest {
                             new Vector3d(playerPos.x, playerPos.y + 1.0, playerPos.z + 3.0),
                             Feature.Type.ENTITY
                     );
-                    TestAssertions.assertTrue(entityHit instanceof Raycast.EntityHit, "ENTITY raycast should hit player");
-                    TestAssertions.assertEquals(player, ((Raycast.EntityHit) entityHit).entity(), "EntityHit should wrap the player");
+                    Raycast.EntityHit eHit = assertInstanceOf(entityHit, Raycast.EntityHit.class, "ENTITY raycast should hit player");
+                    TestAssertions.assertEquals(player, eHit.entity(), "EntityHit should wrap the player");
 
                     Raycast.Hit selfHit = player.raycast(5.0, Feature.Type.ENTITY);
                     TestAssertions.assertTrue(selfHit == null || !player.equals(selfHit.target()), "EntityUnit.raycast must exclude self");
@@ -198,32 +189,35 @@ public final class RaycastTest {
                     TestAssertions.assertTrue(player.range(Feature.Type.BLOCK) >= player.range(Feature.Type.ENTITY), "Player block range should be >= entity range");
 
                     // 7. BiomeHit: ray crossing the x = 0 biome boundary (biomeA -> biomeB) in nexo_test:raycast_biome_world
-                    WorldUnit biomeWorld = test.world(biomeWorldId);
-                    TestAssertions.assertNotNull(biomeWorld, "Expected raycast_biome_world for BiomeHit test");
+                    WorldUnit biomeWorld = TestAssertions.assertNotNull(test.world(biomeWorldId), "Expected raycast_biome_world for BiomeHit test");
                     Raycast.Hit biomeHit = biomeWorld.raycast(new Vector3d(-8.5, 10.5, 0.5), new Vector3d(8.5, 10.5, 0.5), Feature.Type.BIOME);
-                    TestAssertions.assertTrue(biomeHit instanceof Raycast.BiomeHit, "BIOME raycast across biome boundary should return BiomeHit");
-                    Raycast.BiomeHit bmHit = (Raycast.BiomeHit) biomeHit;
+                    Raycast.BiomeHit bmHit = assertInstanceOf(biomeHit, Raycast.BiomeHit.class, "BIOME raycast across biome boundary should return BiomeHit");
                     TestAssertions.assertEquals(biomeB, bmHit.biome().feature(), "BiomeHit should cross from biomeA into biomeB");
                     TestAssertions.assertEquals(Orientation.WEST, bmHit.face(), "BiomeHit face crossing +X should be WEST");
 
                     // 8. StructureHit: ray hitting nexo_test:test_cross_chunk in nexo_test:flat_generation_world
-                    WorldUnit flatWorld = test.world(NexoTestMod.id("flat_generation_world"));
-                    TestAssertions.assertNotNull(flatWorld, "Expected flat_generation_world for StructureHit/DecorationHit test");
-                    StructureBase crossChunk = nexo.getFeature(Feature.Type.STRUCTURE, NexoTestMod.id("test_cross_chunk"));
-                    TestAssertions.assertNotNull(crossChunk, "Expected test_cross_chunk structure");
+                    WorldUnit flatWorld = TestAssertions.assertNotNull(
+                            test.world(NexoTestMod.id("flat_generation_world")),
+                            "Expected flat_generation_world for StructureHit/DecorationHit test"
+                    );
+                    StructureBase crossChunk = TestAssertions.assertNotNull(
+                            nexo.getFeature(Feature.Type.STRUCTURE, NexoTestMod.id("test_cross_chunk")),
+                            "Expected test_cross_chunk structure"
+                    );
                     // Ensure chunk (0, 0) is loaded and generated
                     flatWorld.getBlock(new Vector3i(8, 0, 8));
                     Raycast.Hit structHit = flatWorld.raycast(new Vector3d(8.5, 5.0, 8.5), new Vector3d(8.5, -2.0, 8.5), Feature.Type.STRUCTURE);
-                    TestAssertions.assertTrue(structHit instanceof Raycast.StructureHit, "STRUCTURE raycast should hit test_cross_chunk");
-                    Raycast.StructureHit sHit = (Raycast.StructureHit) structHit;
+                    Raycast.StructureHit sHit = assertInstanceOf(structHit, Raycast.StructureHit.class, "STRUCTURE raycast should hit test_cross_chunk");
                     TestAssertions.assertEquals(crossChunk, sHit.structure().feature(), "StructureHit should wrap test_cross_chunk");
                     TestAssertions.assertTrue(!sHit.structure().pieces().isEmpty(), "StructureUnit should expose generated pieces");
                     Collection<StructureUnit> foundStructures = flatWorld.structures(new Vector3i(0, -4, 0), new Vector3i(16, 8, 16));
                     TestAssertions.assertTrue(foundStructures.stream().anyMatch(s -> s.feature() == crossChunk), "WorldUnit.structures(min, max) should find test_cross_chunk");
 
                     // 9. DecorationHit: ray hitting nexo_test:test_deep_marker at y = -32 in chunk (0, 0)
-                    DecorationBase deepMarker = nexo.getFeature(Feature.Type.DECORATION, NexoTestMod.id("test_deep_marker"));
-                    TestAssertions.assertNotNull(deepMarker, "Expected test_deep_marker decoration");
+                    DecorationBase deepMarker = TestAssertions.assertNotNull(
+                            nexo.getFeature(Feature.Type.DECORATION, NexoTestMod.id("test_deep_marker")),
+                            "Expected test_deep_marker decoration"
+                    );
                     Vector3i markerPos = null;
                     for (int x = 0; x < 16 && markerPos == null; x++) {
                         for (int z = 0; z < 16 && markerPos == null; z++) {
@@ -233,28 +227,33 @@ public final class RaycastTest {
                             }
                         }
                     }
-                    TestAssertions.assertNotNull(markerPos, "Expected test_deep_marker bricks block at y = -32 in chunk (0, 0)");
-                    DecorationUnit markerDec = flatWorld.getDecoration(markerPos);
-                    TestAssertions.assertNotNull(markerDec, "WorldUnit.getDecoration(pos) should find test_deep_marker");
+                    markerPos = TestAssertions.assertNotNull(markerPos, "Expected test_deep_marker bricks block at y = -32 in chunk (0, 0)");
+                    DecorationUnit markerDec = TestAssertions.assertNotNull(
+                            flatWorld.getDecoration(markerPos),
+                            "WorldUnit.getDecoration(pos) should find test_deep_marker"
+                    );
                     TestAssertions.assertEquals(deepMarker, markerDec.feature(), "WorldUnit.getDecoration(pos) should wrap test_deep_marker");
                     Vector3i finalMarkerPos = markerPos;
                     Collection<DecorationUnit> foundDecorations = flatWorld.decorations(new Vector3i(0, -32, 0), new Vector3i(15, -31, 15));
-                    TestAssertions.assertTrue(foundDecorations.stream().anyMatch(d -> d.feature() == deepMarker && d.position().equals(finalMarkerPos)), "WorldUnit.decorations(min, max) should contain test_deep_marker");
+                    TestAssertions.assertTrue(
+                            foundDecorations.stream().anyMatch(d -> d.feature() == deepMarker && Objects.equals(d.position(), finalMarkerPos)),
+                            "WorldUnit.decorations(min, max) should contain test_deep_marker"
+                    );
                     Raycast.Hit decHit = flatWorld.raycast(
                             new Vector3d(markerPos.x + 0.5, -30.5, markerPos.z + 0.5),
                             new Vector3d(markerPos.x + 0.5, -32.5, markerPos.z + 0.5),
                             Feature.Type.DECORATION
                     );
-                    TestAssertions.assertTrue(decHit instanceof Raycast.DecorationHit, "DECORATION raycast should hit test_deep_marker");
-                    Raycast.DecorationHit dHit = (Raycast.DecorationHit) decHit;
+                    Raycast.DecorationHit dHit = assertInstanceOf(decHit, Raycast.DecorationHit.class, "DECORATION raycast should hit test_deep_marker");
                     TestAssertions.assertEquals(deepMarker, dHit.decoration().feature(), "DecorationHit should wrap test_deep_marker");
                     TestAssertions.assertEquals(markerPos, dHit.position(), "DecorationHit position should match marker block");
 
                     // 9b. Heightmap-based DecorationHit: ray hitting a generated ruby_tree in nexo_test:flat_generation_world
-                    BlockBase rubyLog = nexo.getFeature(Feature.Type.BLOCK, NexoTestMod.id("ruby_log"));
-                    DecorationBase rubyTree = nexo.getFeature(Feature.Type.DECORATION, NexoTestMod.id("ruby_tree"));
-                    TestAssertions.assertNotNull(rubyLog, "Expected ruby_log block");
-                    TestAssertions.assertNotNull(rubyTree, "Expected ruby_tree decoration");
+                    BlockBase rubyLog = TestAssertions.assertNotNull(nexo.getFeature(Feature.Type.BLOCK, NexoTestMod.id("ruby_log")), "Expected ruby_log block");
+                    DecorationBase rubyTree = TestAssertions.assertNotNull(
+                            nexo.getFeature(Feature.Type.DECORATION, NexoTestMod.id("ruby_tree")),
+                            "Expected ruby_tree decoration"
+                    );
                     Vector3i treePos = null;
                     for (int x = 0; x < 16 && treePos == null; x++) {
                         for (int z = 0; z < 16 && treePos == null; z++) {
@@ -264,20 +263,25 @@ public final class RaycastTest {
                             }
                         }
                     }
-                    TestAssertions.assertNotNull(treePos, "Expected ruby_tree trunk at y = 0 in chunk (0, 0)");
+                    treePos = TestAssertions.assertNotNull(treePos, "Expected ruby_tree trunk at y = 0 in chunk (0, 0)");
                     Raycast.Hit treeDecHit = flatWorld.raycast(
                             new Vector3d(treePos.x - 1.5, treePos.y + 0.5, treePos.z + 0.5),
                             new Vector3d(treePos.x + 1.5, treePos.y + 0.5, treePos.z + 0.5),
                             Feature.Type.DECORATION
                     );
-                    TestAssertions.assertTrue(treeDecHit instanceof Raycast.DecorationHit, "DECORATION raycast should hit heightmap-placed ruby_tree");
-                    TestAssertions.assertEquals(rubyTree, ((Raycast.DecorationHit) treeDecHit).decoration().feature(), "DecorationHit should wrap ruby_tree");
+                    Raycast.DecorationHit treeHit = assertInstanceOf(
+                            treeDecHit,
+                            Raycast.DecorationHit.class,
+                            "DECORATION raycast should hit heightmap-placed ruby_tree"
+                    );
+                    TestAssertions.assertEquals(rubyTree, treeHit.decoration().feature(), "DecorationHit should wrap ruby_tree");
 
                     // 10. Vanilla NoiseBasedChunkGenerator DecorationHit (minecraft:the_nether)
-                    WorldUnit nether = test.world(TestAssertions.assertNotNull(nexo.minecraft().worlds().theNether(), "Missing the_nether world feature").location());
-                    TestAssertions.assertNotNull(nether, "Expected vanilla the_nether world");
-                    BlockBase quartzOre = nexo.minecraft().blocks().netherQuartzOre();
-                    TestAssertions.assertNotNull(quartzOre, "Expected nether_quartz_ore block");
+                    WorldUnit nether = TestAssertions.assertNotNull(
+                            test.world(TestAssertions.assertNotNull(nexo.minecraft().worlds().theNether(), "Missing the_nether world feature").location()),
+                            "Expected vanilla the_nether world"
+                    );
+                    BlockBase quartzOre = TestAssertions.assertNotNull(nexo.minecraft().blocks().netherQuartzOre(), "Expected nether_quartz_ore block");
                     Vector3i quartzPos = null;
                     for (int x = 0; x < 16 && quartzPos == null; x++) {
                         for (int z = 0; z < 16 && quartzPos == null; z++) {
@@ -289,14 +293,17 @@ public final class RaycastTest {
                             }
                         }
                     }
-                    TestAssertions.assertNotNull(quartzPos, "Expected nether_quartz_ore decoration in chunk (0, 0) of the_nether");
+                    quartzPos = TestAssertions.assertNotNull(quartzPos, "Expected nether_quartz_ore decoration in chunk (0, 0) of the_nether");
                     Raycast.Hit vanillaDecHit = nether.raycast(
                             new Vector3d(quartzPos.x + 0.5, quartzPos.y + 1.5, quartzPos.z + 0.5),
                             new Vector3d(quartzPos.x + 0.5, quartzPos.y - 0.5, quartzPos.z + 0.5),
                             Feature.Type.DECORATION
                     );
-                    TestAssertions.assertTrue(vanillaDecHit instanceof Raycast.DecorationHit, "DECORATION raycast in vanilla the_nether should return DecorationHit");
-                    Raycast.DecorationHit vdHit = (Raycast.DecorationHit) vanillaDecHit;
+                    Raycast.DecorationHit vdHit = assertInstanceOf(
+                            vanillaDecHit,
+                            Raycast.DecorationHit.class,
+                            "DECORATION raycast in vanilla the_nether should return DecorationHit"
+                    );
                     TestAssertions.assertTrue(vdHit.decoration().feature().location().namespace().equals("minecraft"), "Vanilla DecorationHit should resolve a minecraft PlacedFeature");
 
                     // Clean up placed blocks
@@ -446,6 +453,9 @@ public final class RaycastTest {
                 Vector3i max = new Vector3i(camX + 24, camY + 24, camZ + 24);
                 for (DecorationUnit decoration : world.decorations(min, max)) {
                     Vector3i pos = decoration.position();
+                    if (pos == null) {
+                        continue;
+                    }
                     double dx = (pos.x + 0.5) - cam.x;
                     double dy = (pos.y + 0.5) - cam.y;
                     double dz = (pos.z + 0.5) - cam.z;
@@ -467,6 +477,13 @@ public final class RaycastTest {
             g.popState();
             return true;
         });
+    }
+
+    private static <T> @NotNull T assertInstanceOf(@Nullable Object value, @NotNull Class<T> type, @NotNull String message) {
+        if (value == null || !type.isInstance(value)) {
+            throw new AssertionError(message);
+        }
+        return Objects.requireNonNull(type.cast(value), "value");
     }
 
     private static float @NotNull [] colorFor(@NotNull DecorationBase.Stage stage) {

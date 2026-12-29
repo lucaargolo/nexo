@@ -115,7 +115,7 @@ public abstract class MinecraftCommandHandler {
                 continue;
             }
             String root = Objects.requireNonNull(command.root().literal(), "Command root is not a literal");
-            LiteralArgumentBuilder<S> builder = (LiteralArgumentBuilder<S>) compile(command, command.root());
+            LiteralArgumentBuilder<S> builder = compileRoot(command, command.root());
             CommandNode<S> existing = dispatcher.getRoot().getChild(root);
             if (existing == null) {
                 dispatcher.register(builder);
@@ -144,6 +144,12 @@ public abstract class MinecraftCommandHandler {
         }
     }
 
+    private <S> @NotNull LiteralArgumentBuilder<S> compileRoot(@NotNull CommandBase command, @NotNull CommandBase.Node node) {
+        LiteralArgumentBuilder<S> builder = LiteralArgumentBuilder.literal(Objects.requireNonNull(node.literal(), "Command root is not a literal"));
+        compileNode(command, node, builder);
+        return builder;
+    }
+
     private <S> @NotNull ArgumentBuilder<S, ?> compile(@NotNull CommandBase command, @NotNull CommandBase.Node node) {
         ArgumentBuilder<S, ?> builder;
         if (node.isLiteral()) {
@@ -160,7 +166,11 @@ public abstract class MinecraftCommandHandler {
             }
             builder = required;
         }
+        compileNode(command, node, builder);
+        return builder;
+    }
 
+    private <S> void compileNode(@NotNull CommandBase command, @NotNull CommandBase.Node node, @NotNull ArgumentBuilder<S, ?> builder) {
         if (node.requirement() != null) {
             builder.requires(source -> Objects.requireNonNull(node.requirement()).test(this.nexo.commandToUnit(command, node, source, "").entity()));
         }
@@ -179,14 +189,14 @@ public abstract class MinecraftCommandHandler {
                     }
                     current = current.getChild();
                 }
-                CommandUnit unit = this.nexo.commandToUnit(command, node, context.getSource(), context.getInput(), arguments);
+                S source = Objects.requireNonNull(context.getSource(), "Command source");
+                CommandUnit unit = this.nexo.commandToUnit(command, node, source, context.getInput(), arguments);
                 return command.execute(unit);
             });
         }
         for (CommandBase.Node child : node.children()) {
             builder.then(compile(command, child));
         }
-        return builder;
     }
 
 }

@@ -15,7 +15,7 @@ public abstract class LevelChunkMixin {
 
     @Inject(method = "setBlockState", at = @At("RETURN"))
     private void nexo$notifyExtendedLightChange(BlockPos pos, BlockState state, boolean isMoving, CallbackInfoReturnable<BlockState> cir) {
-        if (cir.getReturnValue() != null && ((LevelChunk) (Object) this).getLevel() instanceof ServerLevel serverLevel) {
+        if (cir.getReturnValue() != null && LevelChunk.class.cast(this).getLevel() instanceof ServerLevel serverLevel) {
             ((ExtendedLightMixed) serverLevel).nexo$lightTracker().onBlockChanged(pos);
         }
     }

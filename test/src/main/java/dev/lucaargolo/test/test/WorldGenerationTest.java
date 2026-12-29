@@ -309,7 +309,7 @@ public final class WorldGenerationTest {
                     .filter(s -> s.feature() == crossChunk)
                     .findFirst()
                     .orElse(null);
-            assertNotNull(nexoStruct, "Expected test_cross_chunk StructureUnit at (24, 0, 8)");
+            nexoStruct = assertNotNull(nexoStruct, "Expected test_cross_chunk StructureUnit at (24, 0, 8)");
             Map<Vector3i, BlockUnit> nexoStructPrev = nexoStruct.previous();
             assertTrue(!nexoStructPrev.isEmpty(), "Nexo StructureUnit.previous() should record modified blocks");
             assertTrue(nexoStructPrev.containsKey(restoreChestPos), "Nexo StructureUnit.previous() should include chest origin");
@@ -349,7 +349,7 @@ public final class WorldGenerationTest {
                     }
                 }
             }
-            assertNotNull(quartzPos, "Expected vanilla nether_quartz_ore in chunk (1, 1) of the_nether");
+            quartzPos = assertNotNull(quartzPos, "Expected vanilla nether_quartz_ore in chunk (1, 1) of the_nether");
             DecorationUnit vanillaDec = assertNotNull(nether.getDecoration(quartzPos), "Expected DecorationUnit for vanilla nether_quartz_ore");
             assertTrue(vanillaDec.feature().location().namespace().equals("minecraft"), "Expected minecraft decoration namespace");
             assertEquals(netherrack, assertNotNull(vanillaDec.previous(), "Vanilla quartz ore should record previous block").feature(), "Vanilla quartz ore previous() should be netherrack");
@@ -370,7 +370,7 @@ public final class WorldGenerationTest {
                     }
                 }
             }
-            assertNotNull(vanillaStruct, "Expected a vanilla structure with recorded previous blocks in the_nether");
+            vanillaStruct = assertNotNull(vanillaStruct, "Expected a vanilla structure with recorded previous blocks in the_nether");
             Map<Vector3i, BlockUnit> vanillaStructPrev = vanillaStruct.previous();
             Map.Entry<Vector3i, BlockUnit> sample = vanillaStructPrev.entrySet().iterator().next();
             assertTrue(vanillaStruct.restore(), "Vanilla StructureUnit.restore() should succeed");

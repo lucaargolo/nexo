@@ -19,9 +19,6 @@ public interface MinecraftUnit<T> extends Supplier<T> {
     }
 
     static <S extends StateHolder<?, S>, T extends Comparable<T>> S setStateData(@NotNull S state, @NotNull DataBase.Constrained<T> data, @NotNull Object value) {
-        if (value == null) {
-            throw new IllegalArgumentException("Constrained state data cannot be null: " + data);
-        }
         Property<T> property = find(state, data);
         return state.setValue(property, data.valueClass().cast(value));
     }

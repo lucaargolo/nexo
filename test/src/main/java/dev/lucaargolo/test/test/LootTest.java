@@ -34,7 +34,6 @@ import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3i;
 
 import java.util.Collection;
-import java.util.Optional;
 import java.util.Random;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Predicate;
@@ -106,7 +105,7 @@ public final class LootTest {
         // 1. Custom loot pools, nested loot, data conditions, simulation, fluid vaults, and LootGenerateEvent
         nexo.registerFeature(SimpleTest.server()
                 .onServer(ctx -> {
-                    WorldUnit world = ctx.world();
+                    WorldUnit world = TestAssertions.assertNotNull(ctx.world(), "LootTest server test requires an active world");
 
                     // SimpleBlock.loot() automatically resolves the LootBase at the block's location
                     TestAssertions.assertEquals(blockLoot, lootBlock.loot(), "SimpleBlock.loot() must resolve registered LootBase");
@@ -114,9 +113,8 @@ public final class LootTest {
                     TestAssertions.assertTrue(blockLoot.has(BlockLootRole.class), "Block loot must report BlockLootRole");
 
                     // Querying via WorldUnit
-                    Optional<LootBase> lookedUp = world.loot(LOOT_BLOCK);
-                    TestAssertions.assertTrue(lookedUp.isPresent(), "WorldUnit.loot(location) must find registered Nexo loot");
-                    TestAssertions.assertEquals(blockLoot, lookedUp.get(), "WorldUnit.loot(location) must return exact registered loot");
+                    LootBase lookedUp = TestAssertions.assertNotNull(world.loot(LOOT_BLOCK).orElse(null), "WorldUnit.loot(location) must find registered Nexo loot");
+                    TestAssertions.assertEquals(blockLoot, lookedUp, "WorldUnit.loot(location) must return exact registered loot");
                     TestAssertions.assertTrue(world.loots(CUSTOM_LOOT_TAG).contains(blockLoot), "WorldUnit.loots(tag) must include tagged custom loot");
 
                     // Standalone owned vault + simulation
@@ -194,7 +192,7 @@ public final class LootTest {
         if (nexo.getPlatform().is("minecraft")) {
             nexo.registerFeature(SimpleTest.server()
                     .onServer(ctx -> {
-                        WorldUnit world = ctx.world();
+                        WorldUnit world = TestAssertions.assertNotNull(ctx.world(), "LootTest vanilla server test requires an active world");
 
                         // Vanilla block loot via BlockBase.loot()
                         BlockBase dirtBlock = TestAssertions.assertNotNull(nexo.minecraft().blocks().dirt(), "Missing minecraft:dirt block");

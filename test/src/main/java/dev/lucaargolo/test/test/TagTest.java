@@ -98,8 +98,7 @@ public final class TagTest {
 
         nexo.registerFeature(SimpleTest.server()
                 .onServer(unit -> {
-                    WorldUnit world = unit.world();
-                    TestAssertions.assertTrue(world != null, "TagTest requires an active world");
+                    WorldUnit world = TestAssertions.assertNotNull(unit.world(), "TagTest requires an active world");
 
                     // 1. Custom block initialTags bridged into Minecraft registry tags
                     TestAssertions.assertTrue(taggedBlock.is(mineablePickaxe), "Custom block must be in minecraft:mineable/pickaxe");
@@ -108,11 +107,13 @@ public final class TagTest {
                     TestAssertions.assertTrue(nexo.getFeatures(Feature.Type.BLOCK, CUSTOM_BLOCKS).contains(taggedBlock), "getFeatures(BLOCK, CUSTOM_BLOCKS) must contain taggedBlock");
 
                     // 2. Vanilla + custom items in child tag
-                    ItemBase diamond = nexo.minecraft().items().diamond();
-                    ItemBase oakPlanks = nexo.minecraft().items().oakPlanks();
-                    ItemBase sprucePlanks = nexo.minecraft().items().sprucePlanks();
-                    ItemBase emerald = nexo.minecraft().items().emerald();
-                    TestAssertions.assertTrue(diamond != null && oakPlanks != null && sprucePlanks != null && emerald != null, "Vanilla items must be indexed");
+                    ItemBase diamond = TestAssertions.assertNotNull(nexo.minecraft().items().diamond(), "Vanilla items must be indexed: minecraft:diamond");
+                    ItemBase oakPlanks = TestAssertions.assertNotNull(nexo.minecraft().items().oakPlanks(), "Vanilla items must be indexed: minecraft:oak_planks");
+                    ItemBase sprucePlanks = TestAssertions.assertNotNull(
+                            nexo.minecraft().items().sprucePlanks(),
+                            "Vanilla items must be indexed: minecraft:spruce_planks"
+                    );
+                    ItemBase emerald = TestAssertions.assertNotNull(nexo.minecraft().items().emerald(), "Vanilla items must be indexed: minecraft:emerald");
 
                     TestAssertions.assertTrue(itemA.is(CHILD_ITEMS), "itemA must be in CHILD_ITEMS via initialTags()");
                     TestAssertions.assertTrue(itemB.is(CHILD_ITEMS), "itemB must be in CHILD_ITEMS via nexo.tag()");

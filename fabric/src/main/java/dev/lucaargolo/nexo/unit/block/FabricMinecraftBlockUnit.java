@@ -90,6 +90,9 @@ public class FabricMinecraftBlockUnit extends MinecraftBlockUnit {
     @Override
     public <D> @NotNull BlockUnit setData(@NotNull DataBase<D> data, @Nullable D d) {
         if (data instanceof DataBase.Constrained<?> constrained && this.feature.initialData().contains(constrained)) {
+            if (d == null) {
+                throw new IllegalArgumentException("Constrained state data cannot be null: " + constrained);
+            }
             BlockState state = MinecraftUnit.setStateData(this.state, constrained, d);
             return this.applyState(state);
         } else if (this.entity != null) {

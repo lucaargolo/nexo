@@ -363,7 +363,7 @@ public final class ExtendedLightTracker {
         int hx = Math.min(MAX_RADIUS, (int) Math.floor(area.width() * 0.5));
         int hy = Math.min(MAX_RADIUS, (int) Math.floor(area.height() * 0.5));
         int hz = Math.min(MAX_RADIUS, (int) Math.floor(area.depth() * 0.5));
-        int areaStep = Math.max(1, Math.min(3, maxEmission / 4));
+        int areaStep = Math.clamp(maxEmission / 4, 1, 3);
 
         for (int dx = -hx; dx <= hx; dx += areaStep) {
             for (int dy = -hy; dy <= hy; dy += areaStep) {
@@ -397,8 +397,8 @@ public final class ExtendedLightTracker {
     ) {
         int r = (int) Math.ceil(effectiveRadius);
         int step = light.falloff().keys().size() == 1
-                ? Math.max(3, Math.min(6, maxEmission / 2))
-                : Math.max(3, Math.min(8, (int) Math.ceil(effectiveRadius / 4.0)));
+                ? Math.clamp(maxEmission / 2, 3, 6)
+                : Math.clamp((int) Math.ceil(effectiveRadius / 4.0), 3, 8);
 
         for (int dx = -r; dx <= r; dx += step) {
             for (int dy = -r; dy <= r; dy += step) {

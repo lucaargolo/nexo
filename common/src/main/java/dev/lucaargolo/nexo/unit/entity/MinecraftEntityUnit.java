@@ -88,7 +88,7 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
 
     @Override
     public @NotNull Side side() {
-        return entity.level().isClientSide() ? Side.CLIENT : Side.SERVER;
+        return this.entity.level().isClientSide() ? Side.CLIENT : Side.SERVER;
     }
 
     @Override

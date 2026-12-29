@@ -56,17 +56,17 @@ public final class NexoBiomeSource extends BiomeSource {
     }
 
     @Override
-    public Holder<Biome> getNoiseBiome(int x, int y, int z, Climate.Sampler sampler) {
+    public @NotNull Holder<Biome> getNoiseBiome(int x, int y, int z, @NotNull Climate.Sampler sampler) {
         return holders.get(biomeAt(x << 2, y << 2, z << 2));
     }
 
     @Override
-    protected MapCodec<NexoBiomeSource> codec() {
+    protected @NotNull MapCodec<NexoBiomeSource> codec() {
         return this.nexo.getBuiltinHandler().biomeSourceCodec();
     }
 
     @Override
-    protected Stream<Holder<Biome>> collectPossibleBiomes() {
+    protected @NotNull Stream<Holder<Biome>> collectPossibleBiomes() {
         return holders.values().stream();
     }
 

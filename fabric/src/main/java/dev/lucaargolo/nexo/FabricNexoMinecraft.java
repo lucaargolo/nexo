@@ -158,13 +158,8 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
                 LOGGER.error("Cannot send packet {} to client world {}", payload.packet().location(), world.feature().location());
             }
         } else if (receiver instanceof MinecraftUniverse universe) {
-            MinecraftServer server = universe.server();
-            if (server != null) {
-                for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-                    ServerPlayNetworking.send(player, payload);
-                }
-            } else {
-                LOGGER.error("Cannot send packet {} to client universe", payload.packet().location());
+            for (ServerPlayer player : universe.server().getPlayerList().getPlayers()) {
+                ServerPlayNetworking.send(player, payload);
             }
         } else {
             LOGGER.error("Cannot send packet {} to unsupported receiver {}", payload.packet().location(), receiver);
@@ -175,17 +170,17 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
     private void initClient() {
         FontCallback.RELOAD.register(fontManager -> this.getRenderingHandler().fontHandler().reloadRegisteredFonts(fontManager));
         FontCallback.GLYPH_TYPES.register((fontId, renderTypes) -> this.getRenderingHandler().fontHandler().useLinearFiltering(fontId) ? MinecraftFont.linearFilteringRenderTypes(renderTypes) : renderTypes);
-        if (this.getAudioHandler() instanceof ClientMinecraftAudioHandler audioHandler) {
-            SoundEngineCallback.COMPLETE_BUFFER.register(audioHandler::resolveCompleteBuffer);
-            SoundEngineCallback.STREAM.register(audioHandler::resolveAudioStream);
-            SoundEngineCallback.INJECT.register(audioHandler::injectSounds);
+        if (this.getAudioHandler() instanceof ClientMinecraftAudioHandler clientAudioHandler) {
+            SoundEngineCallback.COMPLETE_BUFFER.register(clientAudioHandler::resolveCompleteBuffer);
+            SoundEngineCallback.STREAM.register(clientAudioHandler::resolveAudioStream);
+            SoundEngineCallback.INJECT.register(clientAudioHandler::injectSounds);
         }
-        if (this.getParticleHandler() instanceof ClientMinecraftParticleHandler particleHandler) {
-            ParticleEngineCallback.CREATE.register(particleHandler::spawnFromMinecraft);
-            ParticleEngineCallback.TICK.register(particleHandler::tick);
-            ParticleEngineCallback.CLEAR.register(particleHandler::clear);
+        if (this.getParticleHandler() instanceof ClientMinecraftParticleHandler clientParticleHandler) {
+            ParticleEngineCallback.CREATE.register(clientParticleHandler::spawnFromMinecraft);
+            ParticleEngineCallback.TICK.register(clientParticleHandler::tick);
+            ParticleEngineCallback.CLEAR.register(clientParticleHandler::clear);
             ParticleEngineCallback.RENDER.register((camera, partialTick) -> {
-                particleHandler.render(camera, partialTick);
+                clientParticleHandler.render(camera, partialTick);
                 this.getRenderingHandler().renderWorld(camera, partialTick);
             });
         }

@@ -30,6 +30,7 @@ import org.lwjgl.stb.STBTruetype;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.system.MemoryUtil;
 import org.lwjgl.util.freetype.FT_Face;
+import org.lwjgl.util.freetype.FT_GlyphSlot;
 import org.lwjgl.util.freetype.FreeType;
 
 import java.nio.ByteBuffer;
@@ -265,7 +266,8 @@ public final class MinecraftFont {
 
         try {
             FreeTypeUtil.assertError(FreeType.FT_Load_Glyph(face, (int) glyphIndex, FreeType.FT_LOAD_NO_SCALE), "Reading unscaled glyph metrics");
-            return face.glyph().metrics().horiBearingY();
+            FT_GlyphSlot glyph = face.glyph();
+            return glyph != null ? glyph.metrics().horiBearingY() : 0.0F;
         } catch (RuntimeException e) {
             return 0.0F;
         }
@@ -287,7 +289,7 @@ public final class MinecraftFont {
         }
 
         @Override
-        public BakedGlyph bake(Function<SheetGlyphInfo, BakedGlyph> stitcher) {
+        public @NotNull BakedGlyph bake(@NotNull Function<SheetGlyphInfo, BakedGlyph> stitcher) {
             return stitcher.apply(new StbSheetGlyphInfo(provider, codePoint, width, height, bearingLeft, bearingTop));
         }
 
@@ -442,13 +444,16 @@ public final class MinecraftFont {
                     if (bitmapWidth.get(0) != width || bitmapHeight.get(0) != height) {
                         throw new IllegalStateException("STB glyph bounds changed while baking");
                     }
+                    // Ownership transfers to NativeImage.upload(..., autoClose = true) on the render thread;
+                    // try-with-resources would risk freeing the native buffer before a deferred upload runs.
+                    @SuppressWarnings("resource")
                     NativeImage image = new NativeImage(NativeImage.Format.LUMINANCE, width, height, false);
                     for (int y = 0; y < height; y++) {
                         for (int x = 0; x < width; x++) {
                             image.setPixelLuminance(x, y, bitmap.get(x + y * width));
                         }
                     }
-                    // Keep atlas sampling bilinear without mipmaps; upload owns deferred image cleanup.
+                    // Keep atlas sampling bilinear without mipmaps.
                     image.upload(0, xOffset, yOffset, 0, 0, width, height, true, false, false, true);
                 } finally {
                     STBTruetype.stbtt_FreeBitmap(bitmap);

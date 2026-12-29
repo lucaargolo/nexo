@@ -18,6 +18,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.Music;
 import net.minecraft.sounds.Musics;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.MobCategory;
@@ -64,7 +65,7 @@ public class MinecraftBiome extends BiomeBase {
 
     @Override
     public float humidity() {
-        return ((BiomeAccessor) (Object) MinecraftFeature.BIOME.convert(this)).nexo$getClimateSettings().downfall();
+        return BiomeAccessor.class.cast(MinecraftFeature.BIOME.convert(this)).nexo$getClimateSettings().downfall();
     }
 
     @Override
@@ -110,11 +111,11 @@ public class MinecraftBiome extends BiomeBase {
         if (type.equals(sounds.ambient())) {
             holder = biome.getAmbientLoop().orElse(null);
         } else if (type.equals(sounds.mood())) {
-            holder = biome.getAmbientMood().map(mood -> mood.getSoundEvent()).orElse(null);
+            holder = biome.getAmbientMood().map(AmbientMoodSettings::getSoundEvent).orElse(null);
         } else if (type.equals(sounds.additions())) {
-            holder = biome.getAmbientAdditions().map(additions -> additions.getSoundEvent()).orElse(null);
+            holder = biome.getAmbientAdditions().map(AmbientAdditionsSettings::getSoundEvent).orElse(null);
         } else if (type.equals(sounds.music())) {
-            holder = biome.getBackgroundMusic().map(music -> music.getEvent()).orElse(null);
+            holder = biome.getBackgroundMusic().map(Music::getEvent).orElse(null);
         }
         if (holder == null) {
             return null;
@@ -183,6 +184,11 @@ public class MinecraftBiome extends BiomeBase {
         return new MinecraftBiome(nexo, holder);
     }
 
+    /**
+     * Returns an existing biome or creates and indexes a lazy reference for dynamic-registry lookup.
+     * Does not validate against the biome registry (which is only loaded per-world), so callers must
+     * only pass locations known to exist on the running Minecraft version.
+     */
     public static @NotNull BiomeBase reference(@NotNull NexoMinecraft nexo, @NotNull Location location) {
         BiomeBase existing = MinecraftFeature.BIOME.lookup(location);
         if (existing != null) {
@@ -230,9 +236,9 @@ public class MinecraftBiome extends BiomeBase {
         }
         MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
         for (Spawn spawn : biome.spawns()) {
-            BuiltInRegistries.ENTITY_TYPE.getOptional(NexoMinecraft.rl(spawn.entity())).ifPresent(entityType -> {
-                spawns.addSpawn(toMobCategory(spawn.category()), new MobSpawnSettings.SpawnerData(entityType, spawn.weight(), spawn.minCount(), spawn.maxCount()));
-            });
+            BuiltInRegistries.ENTITY_TYPE.getOptional(NexoMinecraft.rl(spawn.entity())).ifPresent(entityType ->
+                    spawns.addSpawn(toMobCategory(spawn.category()), new MobSpawnSettings.SpawnerData(entityType, spawn.weight(), spawn.minCount(), spawn.maxCount()))
+            );
         }
         Key<Key.BiomePrecipitation> precipitation = biome.precipitation();
         if (precipitation == null) {

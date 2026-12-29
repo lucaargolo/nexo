@@ -59,8 +59,8 @@ public final class DfuRenameProbe {
             for (String oldId : entry.getValue()) {
                 try {
                     Object primitive = jsonPrimitiveCtor.newInstance("minecraft:" + oldId);
-                    Object dyn = dynamicCtor.newInstance(jsonOps, primitive);
-                    Object updated = updateMethod.invoke(fixer, ref, dyn, fromVersion, toVersion);
+                    Object dyn = newInst(dynamicCtor, jsonOps, primitive);
+                    Object updated = invoke(updateMethod, fixer, ref, dyn, fromVersion, toVersion);
                     Optional<?> opt = (Optional<?>) resultMethod.invoke(asStringMethod.invoke(updated));
                     String result = opt.map(Object::toString).orElse("minecraft:" + oldId);
                     if (result.startsWith("minecraft:")) {
@@ -79,6 +79,14 @@ public final class DfuRenameProbe {
         }
 
         Files.write(outputFile, outputLines);
+    }
+
+    private static Object newInst(Constructor<?> constructor, Object... args) throws ReflectiveOperationException {
+        return constructor.newInstance(args);
+    }
+
+    private static Object invoke(Method method, Object target, Object... args) throws ReflectiveOperationException {
+        return method.invoke(target, args);
     }
 
 }

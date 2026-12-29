@@ -3,177 +3,176 @@ package dev.lucaargolo.nexo.platform.minecraft.tag.entity;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.platform.minecraft.tag.entity.MinecraftEntityTags;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 public final class MinecraftEntityTagsImpl implements MinecraftEntityTags {
 
     @Override
-    public @Nullable Feature.Tag aquatic() {
+    public @NotNull Feature.Tag aquatic() {
         return get("aquatic");
     }
 
     @Override
-    public @Nullable Feature.Tag arrows() {
+    public @NotNull Feature.Tag arrows() {
         return get("arrows");
     }
 
     @Override
-    public @Nullable Feature.Tag arthropod() {
+    public @NotNull Feature.Tag arthropod() {
         return get("arthropod");
     }
 
     @Override
-    public @Nullable Feature.Tag axolotlAlwaysHostiles() {
+    public @NotNull Feature.Tag axolotlAlwaysHostiles() {
         return get("axolotl_always_hostiles");
     }
 
     @Override
-    public @Nullable Feature.Tag axolotlHuntTargets() {
+    public @NotNull Feature.Tag axolotlHuntTargets() {
         return get("axolotl_hunt_targets");
     }
 
     @Override
-    public @Nullable Feature.Tag beehiveInhabitors() {
+    public @NotNull Feature.Tag beehiveInhabitors() {
         return get("beehive_inhabitors");
     }
 
     @Override
-    public @Nullable Feature.Tag canBreatheUnderWater() {
+    public @NotNull Feature.Tag canBreatheUnderWater() {
         return get("can_breathe_under_water");
     }
 
     @Override
-    public @Nullable Feature.Tag canTurnInBoats() {
+    public @NotNull Feature.Tag canTurnInBoats() {
         return get("can_turn_in_boats");
     }
 
     @Override
-    public @Nullable Feature.Tag deflectsProjectiles() {
+    public @NotNull Feature.Tag deflectsProjectiles() {
         return get("deflects_projectiles");
     }
 
     @Override
-    public @Nullable Feature.Tag dismountsUnderwater() {
+    public @NotNull Feature.Tag dismountsUnderwater() {
         return get("dismounts_underwater");
     }
 
     @Override
-    public @Nullable Feature.Tag fallDamageImmune() {
+    public @NotNull Feature.Tag fallDamageImmune() {
         return get("fall_damage_immune");
     }
 
     @Override
-    public @Nullable Feature.Tag freezeHurtsExtraTypes() {
+    public @NotNull Feature.Tag freezeHurtsExtraTypes() {
         return get("freeze_hurts_extra_types");
     }
 
     @Override
-    public @Nullable Feature.Tag freezeImmuneEntityTypes() {
+    public @NotNull Feature.Tag freezeImmuneEntityTypes() {
         return get("freeze_immune_entity_types");
     }
 
     @Override
-    public @Nullable Feature.Tag frogFood() {
+    public @NotNull Feature.Tag frogFood() {
         return get("frog_food");
     }
 
     @Override
-    public @Nullable Feature.Tag ignoresPoisonAndRegen() {
+    public @NotNull Feature.Tag ignoresPoisonAndRegen() {
         return get("ignores_poison_and_regen");
     }
 
     @Override
-    public @Nullable Feature.Tag illager() {
+    public @NotNull Feature.Tag illager() {
         return get("illager");
     }
 
     @Override
-    public @Nullable Feature.Tag illagerFriends() {
+    public @NotNull Feature.Tag illagerFriends() {
         return get("illager_friends");
     }
 
     @Override
-    public @Nullable Feature.Tag immuneToInfested() {
+    public @NotNull Feature.Tag immuneToInfested() {
         return get("immune_to_infested");
     }
 
     @Override
-    public @Nullable Feature.Tag immuneToOozing() {
+    public @NotNull Feature.Tag immuneToOozing() {
         return get("immune_to_oozing");
     }
 
     @Override
-    public @Nullable Feature.Tag impactProjectiles() {
+    public @NotNull Feature.Tag impactProjectiles() {
         return get("impact_projectiles");
     }
 
     @Override
-    public @Nullable Feature.Tag invertedHealingAndHarm() {
+    public @NotNull Feature.Tag invertedHealingAndHarm() {
         return get("inverted_healing_and_harm");
     }
 
     @Override
-    public @Nullable Feature.Tag noAngerFromWindCharge() {
+    public @NotNull Feature.Tag noAngerFromWindCharge() {
         return get("no_anger_from_wind_charge");
     }
 
     @Override
-    public @Nullable Feature.Tag nonControllingRider() {
+    public @NotNull Feature.Tag nonControllingRider() {
         return get("non_controlling_rider");
     }
 
     @Override
-    public @Nullable Feature.Tag notScaryForPufferfish() {
+    public @NotNull Feature.Tag notScaryForPufferfish() {
         return get("not_scary_for_pufferfish");
     }
 
     @Override
-    public @Nullable Feature.Tag powderSnowWalkableMobs() {
+    public @NotNull Feature.Tag powderSnowWalkableMobs() {
         return get("powder_snow_walkable_mobs");
     }
 
     @Override
-    public @Nullable Feature.Tag raiders() {
+    public @NotNull Feature.Tag raiders() {
         return get("raiders");
     }
 
     @Override
-    public @Nullable Feature.Tag redirectableProjectile() {
+    public @NotNull Feature.Tag redirectableProjectile() {
         return get("redirectable_projectile");
     }
 
     @Override
-    public @Nullable Feature.Tag sensitiveToBaneOfArthropods() {
+    public @NotNull Feature.Tag sensitiveToBaneOfArthropods() {
         return get("sensitive_to_bane_of_arthropods");
     }
 
     @Override
-    public @Nullable Feature.Tag sensitiveToImpaling() {
+    public @NotNull Feature.Tag sensitiveToImpaling() {
         return get("sensitive_to_impaling");
     }
 
     @Override
-    public @Nullable Feature.Tag sensitiveToSmite() {
+    public @NotNull Feature.Tag sensitiveToSmite() {
         return get("sensitive_to_smite");
     }
 
     @Override
-    public @Nullable Feature.Tag skeletons() {
+    public @NotNull Feature.Tag skeletons() {
         return get("skeletons");
     }
 
     @Override
-    public @Nullable Feature.Tag undead() {
+    public @NotNull Feature.Tag undead() {
         return get("undead");
     }
 
     @Override
-    public @Nullable Feature.Tag witherFriends() {
+    public @NotNull Feature.Tag witherFriends() {
         return get("wither_friends");
     }
 
     @Override
-    public @Nullable Feature.Tag zombies() {
+    public @NotNull Feature.Tag zombies() {
         return get("zombies");
     }
 

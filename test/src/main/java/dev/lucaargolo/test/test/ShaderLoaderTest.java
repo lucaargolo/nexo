@@ -19,7 +19,6 @@ import dev.lucaargolo.test.NexoTestMod;
 import dev.lucaargolo.test.util.TestAssertions;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -33,31 +32,44 @@ public final class ShaderLoaderTest {
 
         ScreenBase<String> shaderScreen = nexo.registerFeature(new ScreenBase<>(StringData.STRING) {
             @Override
-            public @NotNull Map<@NotNull String, @NotNull Material<?>> materials() {
-                return Map.of();
-            }
-
-            @Override
             public void render(@NotNull ScreenUnit<String> unit, @NotNull Graphics2D graphics) {
                 if (rendered.get() || renderError.get() != null) {
                     return;
                 }
                 try {
-                    ShaderResource nexoResource = nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/nexo_tint"));
-                    ShaderResource mcFormat1 = nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format1"));
-                    ShaderResource mcFormat2 = nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format2"));
-                    ShaderResource mcFormat4 = nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format4"));
-                    ShaderResource mcFormat5 = nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format5"));
-                    ShaderResource vanillaPortal = nexo.minecraft().shaders().rendertypeEndPortal();
+                    ShaderResource nexoResource = TestAssertions.assertNotNull(
+                            nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/nexo_tint")),
+                            "Expected nexo_tint shader resource"
+                    );
+                    ShaderResource mcFormat1 = TestAssertions.assertNotNull(
+                            nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format1")),
+                            "Expected mc_format1 shader resource"
+                    );
+                    ShaderResource mcFormat2 = TestAssertions.assertNotNull(
+                            nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format2")),
+                            "Expected mc_format2 shader resource"
+                    );
+                    ShaderResource mcFormat4 = TestAssertions.assertNotNull(
+                            nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format4")),
+                            "Expected mc_format4 shader resource"
+                    );
+                    ShaderResource mcFormat5 = TestAssertions.assertNotNull(
+                            nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format5")),
+                            "Expected mc_format5 shader resource"
+                    );
+                    ShaderResource vanillaPortal = TestAssertions.assertNotNull(
+                            nexo.minecraft().shaders().rendertypeEndPortal(),
+                            "Expected vanilla end portal shader resource"
+                    );
                     ImageResource endSky = TestAssertions.assertNotNull(nexo.minecraft().images().environmentEndSky(), "Expected end_sky image resource");
                     ImageResource endPortal = TestAssertions.assertNotNull(nexo.minecraft().images().entityEndPortal(), "Expected end_portal image resource");
 
-                    TestAssertions.assertTrue(nexoResource != null && nexoResource.resolved(), "Expected nexo_tint shader to resolve");
-                    TestAssertions.assertTrue(mcFormat1 != null && mcFormat1.resolved(), "Expected mc_format1 shader to resolve");
-                    TestAssertions.assertTrue(mcFormat2 != null && mcFormat2.resolved(), "Expected mc_format2 shader to resolve");
-                    TestAssertions.assertTrue(mcFormat4 != null && mcFormat4.resolved(), "Expected mc_format4 shader to resolve");
-                    TestAssertions.assertTrue(mcFormat5 != null && mcFormat5.resolved(), "Expected mc_format5 shader to resolve");
-                    TestAssertions.assertTrue(vanillaPortal != null && vanillaPortal.resolved(), "Expected vanilla end portal shader to resolve");
+                    TestAssertions.assertTrue(nexoResource.resolved(), "Expected nexo_tint shader to resolve");
+                    TestAssertions.assertTrue(mcFormat1.resolved(), "Expected mc_format1 shader to resolve");
+                    TestAssertions.assertTrue(mcFormat2.resolved(), "Expected mc_format2 shader to resolve");
+                    TestAssertions.assertTrue(mcFormat4.resolved(), "Expected mc_format4 shader to resolve");
+                    TestAssertions.assertTrue(mcFormat5.resolved(), "Expected mc_format5 shader to resolve");
+                    TestAssertions.assertTrue(vanillaPortal.resolved(), "Expected vanilla end portal shader to resolve");
 
                     try (Shader nexoShader = graphics.createShader(nexoResource);
                          Shader format1Shader = graphics.createShader(mcFormat1);
@@ -114,15 +126,16 @@ public final class ShaderLoaderTest {
                     TestAssertions.assertTrue(rendered.get(), "Expected shader screen to render all shaders");
                     test.signal("shaders_verified");
                 })
-                .onServer(test -> {
-                    test.await("shaders_verified");
-                })
+                .onServer(test -> test.await("shaders_verified"))
                 .build(), NexoTestMod.id("shader_loader"));
     }
 
     private static void verifyNexoShader(@NotNull Nexo nexo) {
-        ShaderResource resource = nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/nexo_tint"));
-        TestAssertions.assertTrue(resource != null && resource.resolved(), "NexoShaderLoader should resolve .vsh/.fsh pair");
+        ShaderResource resource = TestAssertions.assertNotNull(
+                nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/nexo_tint")),
+                "Expected nexo_tint shader resource"
+        );
+        TestAssertions.assertTrue(resource.resolved(), "NexoShaderLoader should resolve .vsh/.fsh pair");
         ShaderSource source = resource.source();
         TestAssertions.assertTrue(source.vertexSource().contains(ShaderBuiltins.POSITION), "Nexo vertex shader should preserve aPosition");
         TestAssertions.assertTrue(source.fragmentSource().contains("uniform vec4 uTint;"), "Nexo fragment shader should preserve custom uniforms");
@@ -130,8 +143,11 @@ public final class ShaderLoaderTest {
     }
 
     private static void verifyFormat1(@NotNull Nexo nexo) {
-        ShaderResource resource = nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format1"));
-        TestAssertions.assertTrue(resource != null && resource.resolved(), "MinecraftShaderLoader should resolve Format 1 .json shader");
+        ShaderResource resource = TestAssertions.assertNotNull(
+                nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format1")),
+                "Expected mc_format1 shader resource"
+        );
+        TestAssertions.assertTrue(resource.resolved(), "MinecraftShaderLoader should resolve Format 1 .json shader");
         ShaderSource source = resource.source();
         TestAssertions.assertTrue(source.vertexSource().contains("projection_from_position"), "Format 1 should inline #moj_import <projection.glsl>");
         TestAssertions.assertTrue(source.vertexSource().contains(ShaderBuiltins.POSITION), "Format 1 should rewrite Position -> aPosition");
@@ -146,8 +162,11 @@ public final class ShaderLoaderTest {
     }
 
     private static void verifyFormat2(@NotNull Nexo nexo) {
-        ShaderResource resource = nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format2"));
-        TestAssertions.assertTrue(resource != null && resource.resolved(), "MinecraftShaderLoader should resolve Format 2 .json shader");
+        ShaderResource resource = TestAssertions.assertNotNull(
+                nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format2")),
+                "Expected mc_format2 shader resource"
+        );
+        TestAssertions.assertTrue(resource.resolved(), "MinecraftShaderLoader should resolve Format 2 .json shader");
         ShaderSource source = resource.source();
         TestAssertions.assertTrue(source.fragmentSource().contains("#define USE_TINT"), "Format 2 should inject flag defines");
         TestAssertions.assertTrue(source.fragmentSource().contains("#define TINT_SCALE 0.5"), "Format 2 should inject value defines");
@@ -156,16 +175,22 @@ public final class ShaderLoaderTest {
     }
 
     private static void verifyFormat3(@NotNull Nexo nexo) {
-        ShaderResource resource = nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format3"));
-        TestAssertions.assertTrue(resource != null && resource.resolved(), "MinecraftShaderLoader should resolve Format 3 .vsh/.fsh pair");
+        ShaderResource resource = TestAssertions.assertNotNull(
+                nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format3")),
+                "Expected mc_format3 shader resource"
+        );
+        TestAssertions.assertTrue(resource.resolved(), "MinecraftShaderLoader should resolve Format 3 .vsh/.fsh pair");
         ShaderSource source = resource.source();
         TestAssertions.assertTrue(source.vertexSource().contains("projection_from_position"), "Format 3 should inline #moj_import");
         TestAssertions.assertTrue(source.vertexSource().contains(ShaderBuiltins.MODEL_OFFSET), "Format 3 should rewrite ModelOffset -> iModelOffset");
     }
 
     private static void verifyFormat4(@NotNull Nexo nexo) {
-        ShaderResource resource = nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format4"));
-        TestAssertions.assertTrue(resource != null && resource.resolved(), "MinecraftShaderLoader should resolve Format 4 UBO shader");
+        ShaderResource resource = TestAssertions.assertNotNull(
+                nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format4")),
+                "Expected mc_format4 shader resource"
+        );
+        TestAssertions.assertTrue(resource.resolved(), "MinecraftShaderLoader should resolve Format 4 UBO shader");
         ShaderSource source = resource.source();
         TestAssertions.assertTrue(!source.vertexSource().contains("std140"), "Format 4 should flatten std140 UBOs in vertex shader");
         TestAssertions.assertTrue(!source.fragmentSource().contains("std140"), "Format 4 should flatten std140 UBOs in fragment shader");
@@ -179,8 +204,11 @@ public final class ShaderLoaderTest {
     }
 
     private static void verifyFormat5(@NotNull Nexo nexo) {
-        ShaderResource resource = nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format5"));
-        TestAssertions.assertTrue(resource != null && resource.resolved(), "MinecraftShaderLoader should resolve Format 5 #include + layout shader");
+        ShaderResource resource = TestAssertions.assertNotNull(
+                nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format5")),
+                "Expected mc_format5 shader resource"
+        );
+        TestAssertions.assertTrue(resource.resolved(), "MinecraftShaderLoader should resolve Format 5 #include + layout shader");
         ShaderSource source = resource.source();
         TestAssertions.assertTrue(!source.vertexSource().contains("GL_ARB_separate_shader_objects"), "Format 5 should strip separate_shader_objects extension");
         TestAssertions.assertTrue(!source.vertexSource().contains("layout(location"), "Format 5 should strip layout(location) from vertex shader");
@@ -190,8 +218,11 @@ public final class ShaderLoaderTest {
     }
 
     private static void verifyVanillaEndPortal(@NotNull Nexo nexo) {
-        ShaderResource resource = nexo.minecraft().shaders().rendertypeEndPortal();
-        TestAssertions.assertTrue(resource != null && resource.resolved(), "Expected vanilla rendertype_end_portal shader to resolve");
+        ShaderResource resource = TestAssertions.assertNotNull(
+                nexo.minecraft().shaders().rendertypeEndPortal(),
+                "Expected vanilla rendertype_end_portal shader resource"
+        );
+        TestAssertions.assertTrue(resource.resolved(), "Expected vanilla rendertype_end_portal shader to resolve");
         ShaderSource source = resource.source();
         TestAssertions.assertTrue(source.vertexSource().contains(ShaderBuiltins.MODEL_VIEW), "Vanilla end portal should normalize ModelViewMat");
         TestAssertions.assertTrue(source.fragmentSource().contains(ShaderBuiltins.CHANNEL_0), "Vanilla end portal should normalize Sampler0");

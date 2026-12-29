@@ -25,7 +25,7 @@ public abstract class ServerLevelMixin implements ExtendedLightMixed {
 
     @Inject(method = "tick", at = @At("TAIL"))
     private void nexo$tickExtendedLights(BooleanSupplier hasTimeLeft, CallbackInfo ci) {
-        this.nexo$lightTracker.tickDirty((ServerLevel) (Object) this);
+        this.nexo$lightTracker.tickDirty(ServerLevel.class.cast(this));
     }
 
 }

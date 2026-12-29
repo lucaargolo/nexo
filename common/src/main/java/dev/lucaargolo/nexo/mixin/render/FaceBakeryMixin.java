@@ -26,7 +26,7 @@ public class FaceBakeryMixin {
         if (rotation == null) {
             return;
         }
-        Vector3f euler = ((BlockElementRotationMixed) (Object) rotation).nexo$getEulerRotation();
+        Vector3f euler = BlockElementRotationMixed.class.cast(rotation).nexo$getEulerRotation();
         if (euler == null) {
             return;
         }

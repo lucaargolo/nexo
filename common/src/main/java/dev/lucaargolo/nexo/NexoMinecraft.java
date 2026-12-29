@@ -285,21 +285,17 @@ public abstract class NexoMinecraft implements Nexo {
             ResourceLocation rl = NexoMinecraft.rl(location);
             try {
                 Minecraft minecraft = Minecraft.getInstance();
-                if (minecraft != null) {
-                    var optResource = minecraft.getResourceManager().getResource(rl);
-                    if (optResource.isPresent()) {
-                        try (InputStream is = optResource.get().open()) {
-                            return is.readAllBytes();
-                        }
+                var optResource = minecraft.getResourceManager().getResource(rl);
+                if (optResource.isPresent()) {
+                    try (InputStream is = optResource.get().open()) {
+                        return is.readAllBytes();
                     }
-                    var vanillaPack = minecraft.getVanillaPackResources();
-                    if (vanillaPack != null) {
-                        var supplier = vanillaPack.getResource(PackType.CLIENT_RESOURCES, rl);
-                        if (supplier != null) {
-                            try (InputStream is = supplier.get()) {
-                                return is.readAllBytes();
-                            }
-                        }
+                }
+                var vanillaPack = minecraft.getVanillaPackResources();
+                var supplier = vanillaPack.getResource(PackType.CLIENT_RESOURCES, rl);
+                if (supplier != null) {
+                    try (InputStream is = supplier.get()) {
+                        return is.readAllBytes();
                     }
                 }
             } catch (Exception e) {
@@ -751,7 +747,7 @@ public abstract class NexoMinecraft implements Nexo {
         Fluid mcFluid = state.getType() instanceof FlowingFluid flowing ? flowing.getSource() : state.getType();
         FluidBase fluid = MinecraftFeature.FLUID.convert(this, mcFluid);
         if (world == null && pos == null) {
-            UnitCacheMixed cache = (UnitCacheMixed) (Object) state;
+            UnitCacheMixed cache = UnitCacheMixed.class.cast(state);
             MinecraftFluidUnit cached = (MinecraftFluidUnit) cache.nexo$getUnit();
             if (cached != null) {
                 return cached;
@@ -764,7 +760,7 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     public @NotNull ItemUnit stackToUnit(@NotNull ItemStack stack) {
-        UnitCacheMixed cache = (UnitCacheMixed) (Object) stack;
+        UnitCacheMixed cache = UnitCacheMixed.class.cast(stack);
         MinecraftItemUnit cached = (MinecraftItemUnit) cache.nexo$getUnit();
         if (cached != null) {
             return cached;
