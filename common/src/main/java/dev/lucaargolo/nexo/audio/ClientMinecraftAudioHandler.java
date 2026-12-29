@@ -2,8 +2,8 @@ package dev.lucaargolo.nexo.audio;
 
 import com.mojang.blaze3d.audio.SoundBuffer;
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.audio.Audio;
-import dev.lucaargolo.nexo.api.audio.AudioStream;
+import dev.lucaargolo.nexo.api.resource.audio.Audio;
+import dev.lucaargolo.nexo.api.resource.audio.AudioStream;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.resource.Resource;

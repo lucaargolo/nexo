@@ -1,7 +1,7 @@
 package dev.lucaargolo.nexo.resource.font;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.render.font.Font;
+import dev.lucaargolo.nexo.api.resource.font.Font;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.font.FontResource;
 import dev.lucaargolo.nexo.api.util.Location;

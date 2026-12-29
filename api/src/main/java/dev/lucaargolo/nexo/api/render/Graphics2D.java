@@ -1,6 +1,6 @@
 package dev.lucaargolo.nexo.api.render;
 
-import dev.lucaargolo.nexo.api.render.shader.Shader;
+import dev.lucaargolo.nexo.api.resource.shader.Shader;
 import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
 import dev.lucaargolo.nexo.api.render.util.VertexLayout;
 import dev.lucaargolo.nexo.api.resource.shader.ShaderResource;

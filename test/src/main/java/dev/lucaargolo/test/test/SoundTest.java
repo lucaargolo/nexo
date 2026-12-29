@@ -1,8 +1,8 @@
 package dev.lucaargolo.test.test;
 
 import dev.lucaargolo.nexo.api.Nexo;
-import dev.lucaargolo.nexo.api.audio.Audio;
-import dev.lucaargolo.nexo.api.audio.AudioStream;
+import dev.lucaargolo.nexo.api.resource.audio.Audio;
+import dev.lucaargolo.nexo.api.resource.audio.AudioStream;
 import dev.lucaargolo.nexo.api.event.SoundPlayEvent;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;

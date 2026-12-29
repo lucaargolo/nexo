@@ -1,6 +1,6 @@
 package dev.lucaargolo.nexo.api.render.util;
 
-import dev.lucaargolo.nexo.api.render.model.Mesh;
+import dev.lucaargolo.nexo.api.render.Mesh;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Arrays;

@@ -1,6 +1,5 @@
 package dev.lucaargolo.nexo.api.resource.language;
 
-import dev.lucaargolo.nexo.api.language.Language;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.ApiStatus;

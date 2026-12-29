@@ -1,7 +1,7 @@
 package dev.lucaargolo.nexo.resource.shader;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.render.shader.ShaderSource;
+import dev.lucaargolo.nexo.api.resource.shader.ShaderSource;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.shader.ShaderResource;
 import dev.lucaargolo.nexo.api.util.Location;

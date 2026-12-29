@@ -1,6 +1,5 @@
 package dev.lucaargolo.nexo.api.resource.font;
 
-import dev.lucaargolo.nexo.api.render.font.Font;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.ApiStatus;

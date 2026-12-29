@@ -8,7 +8,7 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.platform.Window;
 import dev.lucaargolo.nexo.api.NexoException;
 import dev.lucaargolo.nexo.api.feature.test.TestBase;
-import dev.lucaargolo.nexo.api.render.image.Image;
+import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.unit.test.TestUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;

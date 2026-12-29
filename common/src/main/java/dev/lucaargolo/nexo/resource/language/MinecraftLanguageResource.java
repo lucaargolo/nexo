@@ -1,7 +1,7 @@
 package dev.lucaargolo.nexo.resource.language;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.language.Language;
+import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.language.LanguageResource;
 import dev.lucaargolo.nexo.api.util.Location;

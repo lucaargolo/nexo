@@ -2,7 +2,7 @@ package dev.lucaargolo.test.util;
 
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.NexoException;
-import dev.lucaargolo.nexo.api.render.image.Image;
+import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.test.NexoTestMod;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;

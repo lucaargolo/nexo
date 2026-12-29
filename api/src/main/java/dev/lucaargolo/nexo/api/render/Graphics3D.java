@@ -1,7 +1,6 @@
 package dev.lucaargolo.nexo.api.render;
 
-import dev.lucaargolo.nexo.api.render.model.Mesh;
-import dev.lucaargolo.nexo.api.render.model.Model;
+import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.render.util.DepthMode;
 import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
 import dev.lucaargolo.nexo.api.render.util.VertexLayout;

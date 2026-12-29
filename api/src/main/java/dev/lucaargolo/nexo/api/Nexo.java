@@ -14,7 +14,7 @@ import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
-import dev.lucaargolo.nexo.api.language.Language;
+import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.role.Role;

@@ -4,7 +4,7 @@ import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.SideProvider;
 import dev.lucaargolo.nexo.api.feature.test.TestBase;
 import dev.lucaargolo.nexo.api.input.Input;
-import dev.lucaargolo.nexo.api.render.image.Image;
+import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;

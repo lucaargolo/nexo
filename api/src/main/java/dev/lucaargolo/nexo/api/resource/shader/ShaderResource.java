@@ -1,6 +1,5 @@
 package dev.lucaargolo.nexo.api.resource.shader;
 
-import dev.lucaargolo.nexo.api.render.shader.ShaderSource;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.ApiStatus;

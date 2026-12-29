@@ -11,7 +11,7 @@ import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
 import dev.lucaargolo.nexo.api.feature.particle.SimpleEmitter;
 import dev.lucaargolo.nexo.api.feature.particle.SimpleParticle;
 import dev.lucaargolo.nexo.api.feature.test.SimpleTest;
-import dev.lucaargolo.nexo.api.render.image.Image;
+import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.render.util.BlendMode;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
