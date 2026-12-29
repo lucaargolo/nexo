@@ -16,7 +16,6 @@ import dev.lucaargolo.nexo.api.render.util.DepthMode;
 import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
 import dev.lucaargolo.nexo.api.render.util.VertexLayout;
 import dev.lucaargolo.nexo.api.resource.Resource;
-import dev.lucaargolo.nexo.api.resource.model.ModelResource;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
@@ -390,9 +389,9 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
 
     private void sampleShape(@NotNull EmitterBase.Shape shape, @NotNull SplittableRandom random, @NotNull Vector3d outOffset, @NotNull Vector3d outDir) {
         if (shape instanceof EmitterBase.Shape.MeshSurface(var modelLocation)) {
-            ModelResource resource = nexo.getResource(Resource.Type.MODEL, modelLocation);
+            Resource<Model> resource = nexo.getResource(Resource.Type.MODEL, modelLocation);
             if (resource != null) {
-                Model model = resource.model();
+                Model model = resource.value();
                 List<Mesh> meshes = model.meshes();
                 if (!meshes.isEmpty()) {
                     Mesh mesh = meshes.get(random.nextInt(meshes.size()));

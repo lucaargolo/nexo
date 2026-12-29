@@ -9,7 +9,6 @@ import dev.lucaargolo.nexo.api.render.Transform;
 import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.resource.Resource;
-import dev.lucaargolo.nexo.api.resource.model.ModelResource;
 import dev.lucaargolo.nexo.api.unit.test.TestUnit;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -286,8 +285,8 @@ public final class MinecraftModelTest {
     }
 
     private static @NotNull Model loadModel(@NotNull Nexo nexo, @NotNull Location location) {
-        ModelResource resource = TestAssertions.assertNotNull(nexo.getResource(Resource.Type.MODEL, location), "Missing model resource " + location);
-        return TestAssertions.assertNotNull(resource.model(), "Model failed to load: " + location);
+        Resource<Model> resource = TestAssertions.assertNotNull(nexo.getResource(Resource.Type.MODEL, location), "Missing model resource " + location);
+        return TestAssertions.assertNotNull(resource.value(), "Model failed to load: " + location);
     }
 
     private static void assertTransform(

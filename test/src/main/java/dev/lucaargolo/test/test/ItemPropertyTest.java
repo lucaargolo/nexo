@@ -5,7 +5,8 @@ import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.item.SimpleItem;
 import dev.lucaargolo.nexo.api.feature.test.SimpleTest;
-import dev.lucaargolo.nexo.api.resource.model.ModelResource;
+import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.test.NexoTestMod;
@@ -23,8 +24,8 @@ public final class ItemPropertyTest {
         ItemBase bucket = Objects.requireNonNull(nexo.minecraft().items().bucket());
         Key<Key.ItemRarity> rare = Objects.requireNonNull(nexo.minecraft().itemRarities().rare());
 
-        ItemBase copiedItem = nexo.registerFeature(new SimpleItem((ModelResource) null, category, netheriteIngot), NexoTestMod.id("copied_netherite_item"));
-        ItemBase customItem = nexo.registerFeature(new SimpleItem((ModelResource) null, category, netheriteIngot) {
+        ItemBase copiedItem = nexo.registerFeature(new SimpleItem((Resource<Model>) null, category, netheriteIngot), NexoTestMod.id("copied_netherite_item"));
+        ItemBase customItem = nexo.registerFeature(new SimpleItem((Resource<Model>) null, category, netheriteIngot) {
             @Override
             public int maxAmount() {
                 return 1;
@@ -40,7 +41,7 @@ public final class ItemPropertyTest {
                 return bucket;
             }
         }, NexoTestMod.id("custom_property_item"));
-        ItemBase durableItem = nexo.registerFeature(new SimpleItem((ModelResource) null, category) {
+        ItemBase durableItem = nexo.registerFeature(new SimpleItem((Resource<Model>) null, category) {
             @Override
             public int durability() {
                 return 250;

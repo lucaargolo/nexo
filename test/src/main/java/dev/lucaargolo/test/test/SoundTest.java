@@ -14,8 +14,7 @@ import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.feature.test.SimpleTest;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.resource.Resource;
-import dev.lucaargolo.nexo.api.resource.audio.AudioResource;
-import dev.lucaargolo.nexo.api.resource.model.ModelResource;
+import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
@@ -60,9 +59,9 @@ public final class SoundTest {
         Key<Key.BlockSound> HIT_SOUND = TestAssertions.assertNotNull(nexo.minecraft().blockSounds().hit(), "Missing hit sound key");
         Key<Key.BlockSound> STEP_SOUND = TestAssertions.assertNotNull(nexo.minecraft().blockSounds().step(), "Missing step sound key");
         Key<Key.BlockSound> FALL_SOUND = TestAssertions.assertNotNull(nexo.minecraft().blockSounds().fall(), "Missing fall sound key");
-        AudioResource wavResource = nexo.registerResource(Resource.Type.AUDIO, WAV_AUDIO);
-        AudioResource oggResource = nexo.registerResource(Resource.Type.AUDIO, OGG_AUDIO);
-        AudioResource mp3Resource = nexo.registerResource(Resource.Type.AUDIO, MP3_AUDIO);
+        Resource<Audio> wavResource = nexo.registerResource(Resource.Type.AUDIO, WAV_AUDIO);
+        Resource<Audio> oggResource = nexo.registerResource(Resource.Type.AUDIO, OGG_AUDIO);
+        Resource<Audio> mp3Resource = nexo.registerResource(Resource.Type.AUDIO, MP3_AUDIO);
 
         SoundBase wavSound = nexo.registerFeature(SimpleSound.of(WAV_AUDIO, BLOCKS_CHANNEL), WAV_SOUND);
         SoundBase oggSound = nexo.registerFeature(SimpleSound.of(OGG_AUDIO, NEUTRAL_CHANNEL), OGG_SOUND);
@@ -75,7 +74,7 @@ public final class SoundTest {
                 .tag(CUSTOM_SOUND_TAG)
                 .build(), MP3_SOUND);
 
-        ModelResource blockModel = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom.json"));
+        Resource<Model> blockModel = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom.json"));
         BlockBase soundBlock = nexo.registerFeature(new SimpleBlock(blockModel) {
             @Override
             public @Nullable SoundUnit sound(@NotNull Key<Key.BlockSound> type, @NotNull BlockUnit block) {
@@ -211,9 +210,9 @@ public final class SoundTest {
                 .build(), NexoTestMod.id("sound_playback"));
     }
 
-    private static void assertValidAudio(@NotNull String label, @NotNull AudioResource resource) {
+    private static void assertValidAudio(@NotNull String label, @NotNull Resource<Audio> resource) {
         TestAssertions.assertTrue(resource.resolved(), label + " resource must be resolved");
-        Audio audio = resource.audio();
+        Audio audio = resource.value();
         TestAssertions.assertEquals(44100, audio.format().sampleRate(), label + " sampleRate must be 44100");
         TestAssertions.assertEquals(1, audio.format().channels(), label + " channels must be 1");
         TestAssertions.assertEquals(16, audio.format().bitsPerSample(), label + " bitsPerSample must be 16");

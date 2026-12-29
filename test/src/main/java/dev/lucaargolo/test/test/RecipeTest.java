@@ -37,7 +37,7 @@ import dev.lucaargolo.nexo.api.render.util.CullMode;
 import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
 import dev.lucaargolo.nexo.api.render.util.VertexLayout;
 import dev.lucaargolo.nexo.api.resource.Resource;
-import dev.lucaargolo.nexo.api.resource.model.ModelResource;
+import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.role.recipe.CuttingRole;
 import dev.lucaargolo.nexo.api.role.recipe.ShapedCraftingRole;
 import dev.lucaargolo.nexo.api.role.recipe.ShapelessCraftingRole;
@@ -130,17 +130,17 @@ public final class RecipeTest {
         IntegerData recipeCounterData = nexo.registerFeature(new IntegerData(42), NexoTestMod.id("recipe_counter"));
 
         // Portable test items reusing existing test models
-        ModelResource itemModelA = ModelTestHelper.model(nexo, NexoTestMod.id("models/item_custom.json"));
-        ModelResource itemModelB = ModelTestHelper.model(nexo, NexoTestMod.id("models/item_custom_rotated.json"));
-        ModelResource blockModelA = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom.json"));
-        ModelResource blockModelB = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom_rotated.json"));
-        ModelResource craftingStationModel = nexo.getPlatform().is("minecraft")
+        Resource<Model> itemModelA = ModelTestHelper.model(nexo, NexoTestMod.id("models/item_custom.json"));
+        Resource<Model> itemModelB = ModelTestHelper.model(nexo, NexoTestMod.id("models/item_custom_rotated.json"));
+        Resource<Model> blockModelA = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom.json"));
+        Resource<Model> blockModelB = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom_rotated.json"));
+        Resource<Model> craftingStationModel = nexo.getPlatform().is("minecraft")
                 ? TestAssertions.assertNotNull(nexo.minecraft().models().blockCraftingTable(), "Missing block/crafting_table model")
                 : blockModelA;
-        ModelResource furnaceOffModel = nexo.getPlatform().is("minecraft")
+        Resource<Model> furnaceOffModel = nexo.getPlatform().is("minecraft")
                 ? TestAssertions.assertNotNull(nexo.minecraft().models().blockFurnace(), "Missing block/furnace model")
                 : blockModelB;
-        ModelResource furnaceOnModel = nexo.getPlatform().is("minecraft")
+        Resource<Model> furnaceOnModel = nexo.getPlatform().is("minecraft")
                 ? TestAssertions.assertNotNull(nexo.minecraft().models().blockFurnaceOn(), "Missing block/furnace_on model")
                 : blockModelA;
 

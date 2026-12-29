@@ -1,7 +1,7 @@
 package dev.lucaargolo.nexo.api.render;
 
+import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.model.Model;
-import dev.lucaargolo.nexo.api.resource.model.ModelResource;
 import dev.lucaargolo.nexo.api.util.Key;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -13,16 +13,16 @@ import java.util.Map;
 
 public final class ModelRenderer<U> implements StaticRenderer<Graphics3D, U> {
 
-    private final @NotNull ModelResource resource;
+    private final @NotNull Resource<Model> resource;
     private @Nullable CompiledModel compiled;
 
-    public ModelRenderer(@NotNull ModelResource resource) {
+    public ModelRenderer(@NotNull Resource<Model> resource) {
         this.resource = resource;
     }
 
     private @NotNull CompiledModel compiled() {
         if (compiled == null) {
-            Model model = this.resource.model();
+            Model model = this.resource.value();
             List<DrawCall<Graphics3D>> calls = new ArrayList<>(model.meshes().size());
             for (Mesh mesh : model.meshes()) {
                 Material<?> material = model.materials().get(mesh.material());

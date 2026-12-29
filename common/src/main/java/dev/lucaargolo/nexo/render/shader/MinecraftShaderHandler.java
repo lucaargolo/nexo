@@ -9,27 +9,32 @@ import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.blaze3d.vertex.VertexSorting;
+import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.render.Program;
-import dev.lucaargolo.nexo.api.resource.shader.ShaderResource;
+import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.shader.Shader;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
-import dev.lucaargolo.nexo.resource.shader.MinecraftShaderResource;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.ShaderInstance;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.List;
 import java.util.Objects;
 import java.util.function.Supplier;
 
 @SideExclusive(Side.CLIENT)
 public final class MinecraftShaderHandler {
 
+    private final @NotNull NexoMinecraft nexo;
     private final @NotNull Deque<Draw> draws = new ArrayDeque<>();
     private final long startNanos = System.nanoTime();
     private @Nullable TextureTarget sceneTexture;
@@ -38,6 +43,10 @@ public final class MinecraftShaderHandler {
     private float timeDelta;
     private int frame = -1;
     private boolean worldRendering;
+
+    public MinecraftShaderHandler(@NotNull NexoMinecraft nexo) {
+        this.nexo = nexo;
+    }
 
     public @NotNull RenderTarget sceneTexture() {
         TextureTarget texture = sceneTexture;
@@ -134,15 +143,39 @@ public final class MinecraftShaderHandler {
         }
     }
 
-    public @NotNull Program createProgram(@NotNull ShaderResource resource) {
+    public @NotNull Program createProgram(@NotNull Resource<Shader> resource) {
         Objects.requireNonNull(resource, "resource");
-        if (resource instanceof MinecraftShaderResource mcResource && mcResource.builtinVanilla()) {
+        if (builtinVanilla(resource)) {
             Supplier<@Nullable ShaderInstance> builtin = builtinSupplier(coreShaderName(resource.location().path()));
             if (builtin != null) {
                 return new MinecraftBuiltinProgram(builtin, this);
             }
         }
-        return new MinecraftProgram(resource.shader(), this);
+        return new MinecraftProgram(resource.value(), this);
+    }
+
+    private boolean builtinVanilla(@NotNull Resource<Shader> resource) {
+        if (this.nexo.getResources(Resource.Type.SHADER).containsKey(resource.location())
+                || !"minecraft".equals(resource.location().namespace())
+                || this.nexo.getSide() != Side.CLIENT) {
+            return false;
+        }
+        ResourceManager manager = Minecraft.getInstance().getResourceManager();
+        String path = resource.location().path();
+        if (!path.startsWith("shaders/")) {
+            path = "shaders/" + path;
+        }
+        boolean foundAny = false;
+        for (String candidate : candidatePaths(path)) {
+            var mcResource = manager.getResource(ResourceLocation.fromNamespaceAndPath("minecraft", candidate));
+            if (mcResource.isPresent()) {
+                foundAny = true;
+                if (!"vanilla".equals(mcResource.get().sourcePackId())) {
+                    return false;
+                }
+            }
+        }
+        return foundAny;
     }
 
     private @NotNull TextureTarget prepareSceneTexture(@NotNull RenderTarget main) {
@@ -156,6 +189,14 @@ public final class MinecraftShaderHandler {
             texture.setFilterMode(GlConst.GL_LINEAR);
         }
         return texture;
+    }
+
+    private static @NotNull List<@NotNull String> candidatePaths(@NotNull String path) {
+        if (path.endsWith(".json") || path.endsWith(".vsh") || path.endsWith(".fsh")) {
+            String base = path.substring(0, path.lastIndexOf('.'));
+            return List.of(base + ".json", base + ".vsh", base + ".fsh");
+        }
+        return List.of(path + ".json", path + ".vsh", path + ".fsh");
     }
 
     private static @NotNull String coreShaderName(@NotNull String path) {

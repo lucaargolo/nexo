@@ -15,7 +15,8 @@ import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.item.SimpleItem;
 import dev.lucaargolo.nexo.api.feature.test.SimpleTest;
-import dev.lucaargolo.nexo.api.resource.model.ModelResource;
+import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
@@ -46,7 +47,7 @@ public final class VaultTest {
         DataBase<String> storedItemId = nexo.registerFeature(new StringData(""), NexoTestMod.id("vault_test_item_id"));
         DataBase<Integer> storedItemCount = nexo.registerFeature(new IntegerData(0), NexoTestMod.id("vault_test_item_count"));
 
-        ItemBase portableTank = nexo.registerFeature(new SimpleItem((ModelResource) null, category) {
+        ItemBase portableTank = nexo.registerFeature(new SimpleItem((Resource<Model>) null, category) {
             @Override
             public <U extends Unit<?>> @NotNull Map<String, Function<ItemUnit, Vault.Slotted<U>>> vaults(@NotNull Class<U> type) {
                 return VaultFactory.of(type, FluidUnit.class, "tank", unit -> {
@@ -57,7 +58,7 @@ public final class VaultTest {
             }
         }, NexoTestMod.id("portable_tank"));
 
-        ItemBase itemPouch = nexo.registerFeature(new SimpleItem((ModelResource) null, category) {
+        ItemBase itemPouch = nexo.registerFeature(new SimpleItem((Resource<Model>) null, category) {
             @Override
             public <U extends Unit<?>> @NotNull Map<String, Function<ItemUnit, Vault.Slotted<U>>> vaults(@NotNull Class<U> type) {
                 return VaultFactory.of(type, ItemUnit.class, "pouch", unit -> new DataItemVault(nexo, unit, storedItemId, storedItemCount));

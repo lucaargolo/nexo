@@ -20,7 +20,8 @@ import dev.lucaargolo.nexo.api.render.Renderer;
 import dev.lucaargolo.nexo.api.render.StaticRenderer;
 import dev.lucaargolo.nexo.api.render.ModelRenderer;
 import dev.lucaargolo.nexo.api.render.util.DepthMode;
-import dev.lucaargolo.nexo.api.resource.model.ModelResource;
+import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
@@ -75,7 +76,7 @@ public abstract class MinecraftRenderingHandler {
     public MinecraftRenderingHandler(NexoMinecraft nexo) {
         this.nexo = nexo;
         this.atlasHandler = new MinecraftAtlasHandler(nexo);
-        this.shaderHandler = new MinecraftShaderHandler();
+        this.shaderHandler = new MinecraftShaderHandler(nexo);
         this.fontHandler = new MinecraftFont();
     }
 
@@ -170,12 +171,12 @@ public abstract class MinecraftRenderingHandler {
         });
     }
 
-    public void registerModel(@NotNull ModelResource resource) {
-        ModelRenderer<ModelResource> renderer = new ModelRenderer<>(resource);
+    public void registerModel(@NotNull Resource<Model> resource) {
+        ModelRenderer<Resource<Model>> renderer = new ModelRenderer<>(resource);
         registerMaterials(nexo, MinecraftAtlasHandler.BLOCK_ATLAS, renderer.materials().values());
         registerModel(
                 NexoMinecraft.rl(resource.location().withoutExtension()),
-                () -> new NexoUnbakedModel<>(nexo, ModelResource.class, resource, Function.identity(), renderer)
+                () -> new NexoUnbakedModel<>(nexo, Nexo.type(Resource.class), resource, Function.identity(), renderer)
         );
     }
 

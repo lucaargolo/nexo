@@ -29,11 +29,11 @@ public interface ResourceLoader<T> {
 
     @Nullable T load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) throws Exception;
 
-    static <T extends Resource<V>, V> @Nullable V load(@NotNull Nexo nexo, @NotNull Resource.Type<T, V> type, @NotNull Location path) {
+    static <V> @Nullable V load(@NotNull Nexo nexo, @NotNull Resource.Type<V> type, @NotNull Location path) {
         return load(nexo, path, type.prefixes(), type.name(), nexo.getLoaders(type));
     }
 
-    static <T extends Resource<V>, V> @Nullable V load(@NotNull Nexo nexo, @NotNull Resource.Type<T, V> type, @NotNull Location path, byte @NotNull [] data) {
+    static <V> @Nullable V load(@NotNull Nexo nexo, @NotNull Resource.Type<V> type, @NotNull Location path, byte @NotNull [] data) {
         return load(nexo, path, data, type.name(), nexo.getLoaders(type), type.fallbackAll());
     }
 

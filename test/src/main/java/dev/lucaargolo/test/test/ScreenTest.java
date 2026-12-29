@@ -10,7 +10,8 @@ import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.item.SimpleItem;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.feature.test.SimpleTest;
-import dev.lucaargolo.nexo.api.resource.model.ModelResource;
+import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.role.screen.InventoryRole;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
@@ -34,7 +35,7 @@ public final class ScreenTest {
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
         DataBase<String> tagData = nexo.registerFeature(new StringData(""), NexoTestMod.id("screen_item_tag"));
-        ItemBase bagItem = nexo.registerFeature(new SimpleItem((ModelResource) null, category), NexoTestMod.id("screen_test_bag"));
+        ItemBase bagItem = nexo.registerFeature(new SimpleItem((Resource<Model>) null, category), NexoTestMod.id("screen_test_bag"));
 
         AtomicInteger dynamicServerOpens = new AtomicInteger();
         AtomicInteger dynamicServerCloses = new AtomicInteger();

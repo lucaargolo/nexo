@@ -1,17045 +1,17046 @@
 package dev.lucaargolo.nexo.api.platform.minecraft.resource.image;
 
-import dev.lucaargolo.nexo.api.resource.image.ImageResource;
+import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.image.Image;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
 @ApiStatus.NonExtendable
 public interface MinecraftImages {
 
-    default @Nullable ImageResource blockAcaciaDoorBottom() {
+    default @Nullable Resource<Image> blockAcaciaDoorBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockAcaciaDoorTop() {
+    default @Nullable Resource<Image> blockAcaciaDoorTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockAcaciaHangingSign() {
+    default @Nullable Resource<Image> blockAcaciaHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockAcaciaLeaves() {
+    default @Nullable Resource<Image> blockAcaciaLeaves() {
         return null;
     }
 
-    default @Nullable ImageResource blockAcaciaLog() {
+    default @Nullable Resource<Image> blockAcaciaLog() {
         return null;
     }
 
-    default @Nullable ImageResource blockAcaciaLogTop() {
+    default @Nullable Resource<Image> blockAcaciaLogTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockAcaciaPlanks() {
+    default @Nullable Resource<Image> blockAcaciaPlanks() {
         return null;
     }
 
-    default @Nullable ImageResource blockAcaciaSapling() {
+    default @Nullable Resource<Image> blockAcaciaSapling() {
         return null;
     }
 
-    default @Nullable ImageResource blockAcaciaShelf() {
+    default @Nullable Resource<Image> blockAcaciaShelf() {
         return null;
     }
 
-    default @Nullable ImageResource blockAcaciaSign() {
+    default @Nullable Resource<Image> blockAcaciaSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockAcaciaTrapdoor() {
+    default @Nullable Resource<Image> blockAcaciaTrapdoor() {
         return null;
     }
 
-    default @Nullable ImageResource blockActivatorRail() {
+    default @Nullable Resource<Image> blockActivatorRail() {
         return null;
     }
 
-    default @Nullable ImageResource blockActivatorRailOn() {
+    default @Nullable Resource<Image> blockActivatorRailOn() {
         return null;
     }
 
-    default @Nullable ImageResource blockAllium() {
+    default @Nullable Resource<Image> blockAllium() {
         return null;
     }
 
-    default @Nullable ImageResource blockAmethystBlock() {
+    default @Nullable Resource<Image> blockAmethystBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockAmethystCluster() {
+    default @Nullable Resource<Image> blockAmethystCluster() {
         return null;
     }
 
-    default @Nullable ImageResource blockAncientDebrisSide() {
+    default @Nullable Resource<Image> blockAncientDebrisSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockAncientDebrisTop() {
+    default @Nullable Resource<Image> blockAncientDebrisTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockAndesite() {
+    default @Nullable Resource<Image> blockAndesite() {
         return null;
     }
 
-    default @Nullable ImageResource blockAnvil() {
+    default @Nullable Resource<Image> blockAnvil() {
         return null;
     }
 
-    default @Nullable ImageResource blockAnvilTop() {
+    default @Nullable Resource<Image> blockAnvilTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockAttachedMelonStem() {
+    default @Nullable Resource<Image> blockAttachedMelonStem() {
         return null;
     }
 
-    default @Nullable ImageResource blockAttachedPumpkinStem() {
+    default @Nullable Resource<Image> blockAttachedPumpkinStem() {
         return null;
     }
 
-    default @Nullable ImageResource blockAzaleaLeaves() {
+    default @Nullable Resource<Image> blockAzaleaLeaves() {
         return null;
     }
 
-    default @Nullable ImageResource blockAzaleaPlant() {
+    default @Nullable Resource<Image> blockAzaleaPlant() {
         return null;
     }
 
-    default @Nullable ImageResource blockAzaleaSide() {
+    default @Nullable Resource<Image> blockAzaleaSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockAzaleaTop() {
+    default @Nullable Resource<Image> blockAzaleaTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockAzureBluet() {
+    default @Nullable Resource<Image> blockAzureBluet() {
         return null;
     }
 
-    default @Nullable ImageResource blockBambooBlock() {
+    default @Nullable Resource<Image> blockBambooBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockBambooBlockTop() {
+    default @Nullable Resource<Image> blockBambooBlockTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockBambooDoorBottom() {
+    default @Nullable Resource<Image> blockBambooDoorBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockBambooDoorTop() {
+    default @Nullable Resource<Image> blockBambooDoorTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockBambooFence() {
+    default @Nullable Resource<Image> blockBambooFence() {
         return null;
     }
 
-    default @Nullable ImageResource blockBambooFenceGate() {
+    default @Nullable Resource<Image> blockBambooFenceGate() {
         return null;
     }
 
-    default @Nullable ImageResource blockBambooFenceGateParticle() {
+    default @Nullable Resource<Image> blockBambooFenceGateParticle() {
         return null;
     }
 
-    default @Nullable ImageResource blockBambooFenceParticle() {
+    default @Nullable Resource<Image> blockBambooFenceParticle() {
         return null;
     }
 
-    default @Nullable ImageResource blockBambooHangingSign() {
+    default @Nullable Resource<Image> blockBambooHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockBambooLargeLeaves() {
+    default @Nullable Resource<Image> blockBambooLargeLeaves() {
         return null;
     }
 
-    default @Nullable ImageResource blockBambooMosaic() {
+    default @Nullable Resource<Image> blockBambooMosaic() {
         return null;
     }
 
-    default @Nullable ImageResource blockBambooPlanks() {
+    default @Nullable Resource<Image> blockBambooPlanks() {
         return null;
     }
 
-    default @Nullable ImageResource blockBambooShelf() {
+    default @Nullable Resource<Image> blockBambooShelf() {
         return null;
     }
 
-    default @Nullable ImageResource blockBambooSign() {
+    default @Nullable Resource<Image> blockBambooSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockBambooSingleleaf() {
+    default @Nullable Resource<Image> blockBambooSingleleaf() {
         return null;
     }
 
-    default @Nullable ImageResource blockBambooSmallLeaves() {
+    default @Nullable Resource<Image> blockBambooSmallLeaves() {
         return null;
     }
 
-    default @Nullable ImageResource blockBambooStage0() {
+    default @Nullable Resource<Image> blockBambooStage0() {
         return null;
     }
 
-    default @Nullable ImageResource blockBambooStalk() {
+    default @Nullable Resource<Image> blockBambooStalk() {
         return null;
     }
 
-    default @Nullable ImageResource blockBambooTrapdoor() {
+    default @Nullable Resource<Image> blockBambooTrapdoor() {
         return null;
     }
 
-    default @Nullable ImageResource blockBarrelBottom() {
+    default @Nullable Resource<Image> blockBarrelBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockBarrelSide() {
+    default @Nullable Resource<Image> blockBarrelSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockBarrelTop() {
+    default @Nullable Resource<Image> blockBarrelTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockBarrelTopOpen() {
+    default @Nullable Resource<Image> blockBarrelTopOpen() {
         return null;
     }
 
-    default @Nullable ImageResource blockBasaltSide() {
+    default @Nullable Resource<Image> blockBasaltSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockBasaltTop() {
+    default @Nullable Resource<Image> blockBasaltTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockBeacon() {
+    default @Nullable Resource<Image> blockBeacon() {
         return null;
     }
 
-    default @Nullable ImageResource blockBedDown() {
+    default @Nullable Resource<Image> blockBedDown() {
         return null;
     }
 
-    default @Nullable ImageResource blockBedHeadNorth() {
+    default @Nullable Resource<Image> blockBedHeadNorth() {
         return null;
     }
 
-    default @Nullable ImageResource blockBedrock() {
+    default @Nullable Resource<Image> blockBedrock() {
         return null;
     }
 
-    default @Nullable ImageResource blockBeeNestBottom() {
+    default @Nullable Resource<Image> blockBeeNestBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockBeeNestFront() {
+    default @Nullable Resource<Image> blockBeeNestFront() {
         return null;
     }
 
-    default @Nullable ImageResource blockBeeNestFrontHoney() {
+    default @Nullable Resource<Image> blockBeeNestFrontHoney() {
         return null;
     }
 
-    default @Nullable ImageResource blockBeeNestSide() {
+    default @Nullable Resource<Image> blockBeeNestSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockBeeNestTop() {
+    default @Nullable Resource<Image> blockBeeNestTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockBeehiveEnd() {
+    default @Nullable Resource<Image> blockBeehiveEnd() {
         return null;
     }
 
-    default @Nullable ImageResource blockBeehiveFront() {
+    default @Nullable Resource<Image> blockBeehiveFront() {
         return null;
     }
 
-    default @Nullable ImageResource blockBeehiveFrontHoney() {
+    default @Nullable Resource<Image> blockBeehiveFrontHoney() {
         return null;
     }
 
-    default @Nullable ImageResource blockBeehiveSide() {
+    default @Nullable Resource<Image> blockBeehiveSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockBeetrootsStage0() {
+    default @Nullable Resource<Image> blockBeetrootsStage0() {
         return null;
     }
 
-    default @Nullable ImageResource blockBeetrootsStage1() {
+    default @Nullable Resource<Image> blockBeetrootsStage1() {
         return null;
     }
 
-    default @Nullable ImageResource blockBeetrootsStage2() {
+    default @Nullable Resource<Image> blockBeetrootsStage2() {
         return null;
     }
 
-    default @Nullable ImageResource blockBeetrootsStage3() {
+    default @Nullable Resource<Image> blockBeetrootsStage3() {
         return null;
     }
 
-    default @Nullable ImageResource blockBellBottom() {
+    default @Nullable Resource<Image> blockBellBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockBellSide() {
+    default @Nullable Resource<Image> blockBellSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockBellTop() {
+    default @Nullable Resource<Image> blockBellTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockBigDripleafSide() {
+    default @Nullable Resource<Image> blockBigDripleafSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockBigDripleafStem() {
+    default @Nullable Resource<Image> blockBigDripleafStem() {
         return null;
     }
 
-    default @Nullable ImageResource blockBigDripleafTip() {
+    default @Nullable Resource<Image> blockBigDripleafTip() {
         return null;
     }
 
-    default @Nullable ImageResource blockBigDripleafTop() {
+    default @Nullable Resource<Image> blockBigDripleafTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockBirchDoorBottom() {
+    default @Nullable Resource<Image> blockBirchDoorBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockBirchDoorTop() {
+    default @Nullable Resource<Image> blockBirchDoorTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockBirchHangingSign() {
+    default @Nullable Resource<Image> blockBirchHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockBirchLeaves() {
+    default @Nullable Resource<Image> blockBirchLeaves() {
         return null;
     }
 
-    default @Nullable ImageResource blockBirchLog() {
+    default @Nullable Resource<Image> blockBirchLog() {
         return null;
     }
 
-    default @Nullable ImageResource blockBirchLogTop() {
+    default @Nullable Resource<Image> blockBirchLogTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockBirchPlanks() {
+    default @Nullable Resource<Image> blockBirchPlanks() {
         return null;
     }
 
-    default @Nullable ImageResource blockBirchSapling() {
+    default @Nullable Resource<Image> blockBirchSapling() {
         return null;
     }
 
-    default @Nullable ImageResource blockBirchShelf() {
+    default @Nullable Resource<Image> blockBirchShelf() {
         return null;
     }
 
-    default @Nullable ImageResource blockBirchSign() {
+    default @Nullable Resource<Image> blockBirchSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockBirchTrapdoor() {
+    default @Nullable Resource<Image> blockBirchTrapdoor() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlackBedFootEast() {
+    default @Nullable Resource<Image> blockBlackBedFootEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlackBedFootSouth() {
+    default @Nullable Resource<Image> blockBlackBedFootSouth() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlackBedFootUp() {
+    default @Nullable Resource<Image> blockBlackBedFootUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlackBedFootWest() {
+    default @Nullable Resource<Image> blockBlackBedFootWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlackBedHeadEast() {
+    default @Nullable Resource<Image> blockBlackBedHeadEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlackBedHeadUp() {
+    default @Nullable Resource<Image> blockBlackBedHeadUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlackBedHeadWest() {
+    default @Nullable Resource<Image> blockBlackBedHeadWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlackCandle() {
+    default @Nullable Resource<Image> blockBlackCandle() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlackCandleLit() {
+    default @Nullable Resource<Image> blockBlackCandleLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlackConcrete() {
+    default @Nullable Resource<Image> blockBlackConcrete() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlackConcretePowder() {
+    default @Nullable Resource<Image> blockBlackConcretePowder() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlackGlazedTerracotta() {
+    default @Nullable Resource<Image> blockBlackGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlackShulkerBox() {
+    default @Nullable Resource<Image> blockBlackShulkerBox() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlackStainedGlass() {
+    default @Nullable Resource<Image> blockBlackStainedGlass() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlackStainedGlassPaneTop() {
+    default @Nullable Resource<Image> blockBlackStainedGlassPaneTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlackTerracotta() {
+    default @Nullable Resource<Image> blockBlackTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlackWool() {
+    default @Nullable Resource<Image> blockBlackWool() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlackstone() {
+    default @Nullable Resource<Image> blockBlackstone() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlackstoneTop() {
+    default @Nullable Resource<Image> blockBlackstoneTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlastFurnaceFront() {
+    default @Nullable Resource<Image> blockBlastFurnaceFront() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlastFurnaceFrontOn() {
+    default @Nullable Resource<Image> blockBlastFurnaceFrontOn() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlastFurnaceSide() {
+    default @Nullable Resource<Image> blockBlastFurnaceSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlastFurnaceTop() {
+    default @Nullable Resource<Image> blockBlastFurnaceTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlueBedFootEast() {
+    default @Nullable Resource<Image> blockBlueBedFootEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlueBedFootSouth() {
+    default @Nullable Resource<Image> blockBlueBedFootSouth() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlueBedFootUp() {
+    default @Nullable Resource<Image> blockBlueBedFootUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlueBedFootWest() {
+    default @Nullable Resource<Image> blockBlueBedFootWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlueBedHeadEast() {
+    default @Nullable Resource<Image> blockBlueBedHeadEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlueBedHeadUp() {
+    default @Nullable Resource<Image> blockBlueBedHeadUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlueBedHeadWest() {
+    default @Nullable Resource<Image> blockBlueBedHeadWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlueCandle() {
+    default @Nullable Resource<Image> blockBlueCandle() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlueCandleLit() {
+    default @Nullable Resource<Image> blockBlueCandleLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlueConcrete() {
+    default @Nullable Resource<Image> blockBlueConcrete() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlueConcretePowder() {
+    default @Nullable Resource<Image> blockBlueConcretePowder() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlueGlazedTerracotta() {
+    default @Nullable Resource<Image> blockBlueGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlueIce() {
+    default @Nullable Resource<Image> blockBlueIce() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlueOrchid() {
+    default @Nullable Resource<Image> blockBlueOrchid() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlueShulkerBox() {
+    default @Nullable Resource<Image> blockBlueShulkerBox() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlueStainedGlass() {
+    default @Nullable Resource<Image> blockBlueStainedGlass() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlueStainedGlassPaneTop() {
+    default @Nullable Resource<Image> blockBlueStainedGlassPaneTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlueTerracotta() {
+    default @Nullable Resource<Image> blockBlueTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockBlueWool() {
+    default @Nullable Resource<Image> blockBlueWool() {
         return null;
     }
 
-    default @Nullable ImageResource blockBoneBlockSide() {
+    default @Nullable Resource<Image> blockBoneBlockSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockBoneBlockTop() {
+    default @Nullable Resource<Image> blockBoneBlockTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockBookshelf() {
+    default @Nullable Resource<Image> blockBookshelf() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrainCoral() {
+    default @Nullable Resource<Image> blockBrainCoral() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrainCoralBlock() {
+    default @Nullable Resource<Image> blockBrainCoralBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrainCoralFan() {
+    default @Nullable Resource<Image> blockBrainCoralFan() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrewingStand() {
+    default @Nullable Resource<Image> blockBrewingStand() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrewingStandBase() {
+    default @Nullable Resource<Image> blockBrewingStandBase() {
         return null;
     }
 
-    default @Nullable ImageResource blockBricks() {
+    default @Nullable Resource<Image> blockBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrittleIce0() {
+    default @Nullable Resource<Image> blockBrittleIce0() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrittleIce1() {
+    default @Nullable Resource<Image> blockBrittleIce1() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrittleIce2() {
+    default @Nullable Resource<Image> blockBrittleIce2() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrittleIce3() {
+    default @Nullable Resource<Image> blockBrittleIce3() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrownBedFootEast() {
+    default @Nullable Resource<Image> blockBrownBedFootEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrownBedFootSouth() {
+    default @Nullable Resource<Image> blockBrownBedFootSouth() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrownBedFootUp() {
+    default @Nullable Resource<Image> blockBrownBedFootUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrownBedFootWest() {
+    default @Nullable Resource<Image> blockBrownBedFootWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrownBedHeadEast() {
+    default @Nullable Resource<Image> blockBrownBedHeadEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrownBedHeadUp() {
+    default @Nullable Resource<Image> blockBrownBedHeadUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrownBedHeadWest() {
+    default @Nullable Resource<Image> blockBrownBedHeadWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrownCandle() {
+    default @Nullable Resource<Image> blockBrownCandle() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrownCandleLit() {
+    default @Nullable Resource<Image> blockBrownCandleLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrownConcrete() {
+    default @Nullable Resource<Image> blockBrownConcrete() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrownConcretePowder() {
+    default @Nullable Resource<Image> blockBrownConcretePowder() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrownGlazedTerracotta() {
+    default @Nullable Resource<Image> blockBrownGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrownMushroom() {
+    default @Nullable Resource<Image> blockBrownMushroom() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrownMushroomBlock() {
+    default @Nullable Resource<Image> blockBrownMushroomBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrownShulkerBox() {
+    default @Nullable Resource<Image> blockBrownShulkerBox() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrownStainedGlass() {
+    default @Nullable Resource<Image> blockBrownStainedGlass() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrownStainedGlassPaneTop() {
+    default @Nullable Resource<Image> blockBrownStainedGlassPaneTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrownTerracotta() {
+    default @Nullable Resource<Image> blockBrownTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockBrownWool() {
+    default @Nullable Resource<Image> blockBrownWool() {
         return null;
     }
 
-    default @Nullable ImageResource blockBubbleCoral() {
+    default @Nullable Resource<Image> blockBubbleCoral() {
         return null;
     }
 
-    default @Nullable ImageResource blockBubbleCoralBlock() {
+    default @Nullable Resource<Image> blockBubbleCoralBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockBubbleCoralFan() {
+    default @Nullable Resource<Image> blockBubbleCoralFan() {
         return null;
     }
 
-    default @Nullable ImageResource blockBuddingAmethyst() {
+    default @Nullable Resource<Image> blockBuddingAmethyst() {
         return null;
     }
 
-    default @Nullable ImageResource blockBush() {
+    default @Nullable Resource<Image> blockBush() {
         return null;
     }
 
-    default @Nullable ImageResource blockCactusBottom() {
+    default @Nullable Resource<Image> blockCactusBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockCactusFlower() {
+    default @Nullable Resource<Image> blockCactusFlower() {
         return null;
     }
 
-    default @Nullable ImageResource blockCactusSide() {
+    default @Nullable Resource<Image> blockCactusSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockCactusTop() {
+    default @Nullable Resource<Image> blockCactusTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockCakeBottom() {
+    default @Nullable Resource<Image> blockCakeBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockCakeInner() {
+    default @Nullable Resource<Image> blockCakeInner() {
         return null;
     }
 
-    default @Nullable ImageResource blockCakeSide() {
+    default @Nullable Resource<Image> blockCakeSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockCakeTop() {
+    default @Nullable Resource<Image> blockCakeTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockCalcite() {
+    default @Nullable Resource<Image> blockCalcite() {
         return null;
     }
 
-    default @Nullable ImageResource blockCalcitePillarSide() {
+    default @Nullable Resource<Image> blockCalcitePillarSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockCalcitePillarTop() {
+    default @Nullable Resource<Image> blockCalcitePillarTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockCalibratedSculkSensorAmethyst() {
+    default @Nullable Resource<Image> blockCalibratedSculkSensorAmethyst() {
         return null;
     }
 
-    default @Nullable ImageResource blockCalibratedSculkSensorInputSide() {
+    default @Nullable Resource<Image> blockCalibratedSculkSensorInputSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockCalibratedSculkSensorTop() {
+    default @Nullable Resource<Image> blockCalibratedSculkSensorTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockCampfireFire() {
+    default @Nullable Resource<Image> blockCampfireFire() {
         return null;
     }
 
-    default @Nullable ImageResource blockCampfireLog() {
+    default @Nullable Resource<Image> blockCampfireLog() {
         return null;
     }
 
-    default @Nullable ImageResource blockCampfireLogLit() {
+    default @Nullable Resource<Image> blockCampfireLogLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockCandle() {
+    default @Nullable Resource<Image> blockCandle() {
         return null;
     }
 
-    default @Nullable ImageResource blockCandleLit() {
+    default @Nullable Resource<Image> blockCandleLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockCarrotsStage0() {
+    default @Nullable Resource<Image> blockCarrotsStage0() {
         return null;
     }
 
-    default @Nullable ImageResource blockCarrotsStage1() {
+    default @Nullable Resource<Image> blockCarrotsStage1() {
         return null;
     }
 
-    default @Nullable ImageResource blockCarrotsStage2() {
+    default @Nullable Resource<Image> blockCarrotsStage2() {
         return null;
     }
 
-    default @Nullable ImageResource blockCarrotsStage3() {
+    default @Nullable Resource<Image> blockCarrotsStage3() {
         return null;
     }
 
-    default @Nullable ImageResource blockCartographyTableSide1() {
+    default @Nullable Resource<Image> blockCartographyTableSide1() {
         return null;
     }
 
-    default @Nullable ImageResource blockCartographyTableSide2() {
+    default @Nullable Resource<Image> blockCartographyTableSide2() {
         return null;
     }
 
-    default @Nullable ImageResource blockCartographyTableSide3() {
+    default @Nullable Resource<Image> blockCartographyTableSide3() {
         return null;
     }
 
-    default @Nullable ImageResource blockCartographyTableTop() {
+    default @Nullable Resource<Image> blockCartographyTableTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockCarvedPumpkin() {
+    default @Nullable Resource<Image> blockCarvedPumpkin() {
         return null;
     }
 
-    default @Nullable ImageResource blockCauldronBottom() {
+    default @Nullable Resource<Image> blockCauldronBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockCauldronInner() {
+    default @Nullable Resource<Image> blockCauldronInner() {
         return null;
     }
 
-    default @Nullable ImageResource blockCauldronSide() {
+    default @Nullable Resource<Image> blockCauldronSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockCauldronTop() {
+    default @Nullable Resource<Image> blockCauldronTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockCaveVines() {
+    default @Nullable Resource<Image> blockCaveVines() {
         return null;
     }
 
-    default @Nullable ImageResource blockCaveVinesLit() {
+    default @Nullable Resource<Image> blockCaveVinesLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockCaveVinesPlant() {
+    default @Nullable Resource<Image> blockCaveVinesPlant() {
         return null;
     }
 
-    default @Nullable ImageResource blockCaveVinesPlantLit() {
+    default @Nullable Resource<Image> blockCaveVinesPlantLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockChain() {
+    default @Nullable Resource<Image> blockChain() {
         return null;
     }
 
-    default @Nullable ImageResource blockChainCommandBlockBack() {
+    default @Nullable Resource<Image> blockChainCommandBlockBack() {
         return null;
     }
 
-    default @Nullable ImageResource blockChainCommandBlockConditional() {
+    default @Nullable Resource<Image> blockChainCommandBlockConditional() {
         return null;
     }
 
-    default @Nullable ImageResource blockChainCommandBlockFront() {
+    default @Nullable Resource<Image> blockChainCommandBlockFront() {
         return null;
     }
 
-    default @Nullable ImageResource blockChainCommandBlockSide() {
+    default @Nullable Resource<Image> blockChainCommandBlockSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockCherryDoorBottom() {
+    default @Nullable Resource<Image> blockCherryDoorBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockCherryDoorTop() {
+    default @Nullable Resource<Image> blockCherryDoorTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockCherryHangingSign() {
+    default @Nullable Resource<Image> blockCherryHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockCherryLeaves() {
+    default @Nullable Resource<Image> blockCherryLeaves() {
         return null;
     }
 
-    default @Nullable ImageResource blockCherryLog() {
+    default @Nullable Resource<Image> blockCherryLog() {
         return null;
     }
 
-    default @Nullable ImageResource blockCherryLogTop() {
+    default @Nullable Resource<Image> blockCherryLogTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockCherryPlanks() {
+    default @Nullable Resource<Image> blockCherryPlanks() {
         return null;
     }
 
-    default @Nullable ImageResource blockCherrySapling() {
+    default @Nullable Resource<Image> blockCherrySapling() {
         return null;
     }
 
-    default @Nullable ImageResource blockCherryShelf() {
+    default @Nullable Resource<Image> blockCherryShelf() {
         return null;
     }
 
-    default @Nullable ImageResource blockCherrySign() {
+    default @Nullable Resource<Image> blockCherrySign() {
         return null;
     }
 
-    default @Nullable ImageResource blockCherryTrapdoor() {
+    default @Nullable Resource<Image> blockCherryTrapdoor() {
         return null;
     }
 
-    default @Nullable ImageResource blockChippedAnvilTop() {
+    default @Nullable Resource<Image> blockChippedAnvilTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockChiseledBookshelfEmpty() {
+    default @Nullable Resource<Image> blockChiseledBookshelfEmpty() {
         return null;
     }
 
-    default @Nullable ImageResource blockChiseledBookshelfOccupied() {
+    default @Nullable Resource<Image> blockChiseledBookshelfOccupied() {
         return null;
     }
 
-    default @Nullable ImageResource blockChiseledBookshelfSide() {
+    default @Nullable Resource<Image> blockChiseledBookshelfSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockChiseledBookshelfTop() {
+    default @Nullable Resource<Image> blockChiseledBookshelfTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockChiseledCinnabar() {
+    default @Nullable Resource<Image> blockChiseledCinnabar() {
         return null;
     }
 
-    default @Nullable ImageResource blockChiseledCopper() {
+    default @Nullable Resource<Image> blockChiseledCopper() {
         return null;
     }
 
-    default @Nullable ImageResource blockChiseledDeepslate() {
+    default @Nullable Resource<Image> blockChiseledDeepslate() {
         return null;
     }
 
-    default @Nullable ImageResource blockChiseledNetherBricks() {
+    default @Nullable Resource<Image> blockChiseledNetherBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockChiseledPackedIce() {
+    default @Nullable Resource<Image> blockChiseledPackedIce() {
         return null;
     }
 
-    default @Nullable ImageResource blockChiseledPolishedBlackstone() {
+    default @Nullable Resource<Image> blockChiseledPolishedBlackstone() {
         return null;
     }
 
-    default @Nullable ImageResource blockChiseledQuartzBlock() {
+    default @Nullable Resource<Image> blockChiseledQuartzBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockChiseledQuartzBlockTop() {
+    default @Nullable Resource<Image> blockChiseledQuartzBlockTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockChiseledRedSandstone() {
+    default @Nullable Resource<Image> blockChiseledRedSandstone() {
         return null;
     }
 
-    default @Nullable ImageResource blockChiseledResinBricks() {
+    default @Nullable Resource<Image> blockChiseledResinBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockChiseledSandstone() {
+    default @Nullable Resource<Image> blockChiseledSandstone() {
         return null;
     }
 
-    default @Nullable ImageResource blockChiseledSoulshale() {
+    default @Nullable Resource<Image> blockChiseledSoulshale() {
         return null;
     }
 
-    default @Nullable ImageResource blockChiseledStoneBricks() {
+    default @Nullable Resource<Image> blockChiseledStoneBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockChiseledSulfur() {
+    default @Nullable Resource<Image> blockChiseledSulfur() {
         return null;
     }
 
-    default @Nullable ImageResource blockChiseledTuff() {
+    default @Nullable Resource<Image> blockChiseledTuff() {
         return null;
     }
 
-    default @Nullable ImageResource blockChiseledTuffBricks() {
+    default @Nullable Resource<Image> blockChiseledTuffBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockChiseledTuffBricksTop() {
+    default @Nullable Resource<Image> blockChiseledTuffBricksTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockChiseledTuffTop() {
+    default @Nullable Resource<Image> blockChiseledTuffTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockChorusFlower() {
+    default @Nullable Resource<Image> blockChorusFlower() {
         return null;
     }
 
-    default @Nullable ImageResource blockChorusFlowerDead() {
+    default @Nullable Resource<Image> blockChorusFlowerDead() {
         return null;
     }
 
-    default @Nullable ImageResource blockChorusPlant() {
+    default @Nullable Resource<Image> blockChorusPlant() {
         return null;
     }
 
-    default @Nullable ImageResource blockCinnabar() {
+    default @Nullable Resource<Image> blockCinnabar() {
         return null;
     }
 
-    default @Nullable ImageResource blockCinnabarBricks() {
+    default @Nullable Resource<Image> blockCinnabarBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockClay() {
+    default @Nullable Resource<Image> blockClay() {
         return null;
     }
 
-    default @Nullable ImageResource blockClosedEyeblossom() {
+    default @Nullable Resource<Image> blockClosedEyeblossom() {
         return null;
     }
 
-    default @Nullable ImageResource blockCoalBlock() {
+    default @Nullable Resource<Image> blockCoalBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockCoalOre() {
+    default @Nullable Resource<Image> blockCoalOre() {
         return null;
     }
 
-    default @Nullable ImageResource blockCoarseDirt() {
+    default @Nullable Resource<Image> blockCoarseDirt() {
         return null;
     }
 
-    default @Nullable ImageResource blockCobbledDeepslate() {
+    default @Nullable Resource<Image> blockCobbledDeepslate() {
         return null;
     }
 
-    default @Nullable ImageResource blockCobblestone() {
+    default @Nullable Resource<Image> blockCobblestone() {
         return null;
     }
 
-    default @Nullable ImageResource blockCobweb() {
+    default @Nullable Resource<Image> blockCobweb() {
         return null;
     }
 
-    default @Nullable ImageResource blockCocoaStage0() {
+    default @Nullable Resource<Image> blockCocoaStage0() {
         return null;
     }
 
-    default @Nullable ImageResource blockCocoaStage1() {
+    default @Nullable Resource<Image> blockCocoaStage1() {
         return null;
     }
 
-    default @Nullable ImageResource blockCocoaStage2() {
+    default @Nullable Resource<Image> blockCocoaStage2() {
         return null;
     }
 
-    default @Nullable ImageResource blockCommandBlockBack() {
+    default @Nullable Resource<Image> blockCommandBlockBack() {
         return null;
     }
 
-    default @Nullable ImageResource blockCommandBlockConditional() {
+    default @Nullable Resource<Image> blockCommandBlockConditional() {
         return null;
     }
 
-    default @Nullable ImageResource blockCommandBlockFront() {
+    default @Nullable Resource<Image> blockCommandBlockFront() {
         return null;
     }
 
-    default @Nullable ImageResource blockCommandBlockSide() {
+    default @Nullable Resource<Image> blockCommandBlockSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockComparator() {
+    default @Nullable Resource<Image> blockComparator() {
         return null;
     }
 
-    default @Nullable ImageResource blockComparatorOn() {
+    default @Nullable Resource<Image> blockComparatorOn() {
         return null;
     }
 
-    default @Nullable ImageResource blockComposterBottom() {
+    default @Nullable Resource<Image> blockComposterBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockComposterCompost() {
+    default @Nullable Resource<Image> blockComposterCompost() {
         return null;
     }
 
-    default @Nullable ImageResource blockComposterReady() {
+    default @Nullable Resource<Image> blockComposterReady() {
         return null;
     }
 
-    default @Nullable ImageResource blockComposterSide() {
+    default @Nullable Resource<Image> blockComposterSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockComposterTop() {
+    default @Nullable Resource<Image> blockComposterTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockConduit() {
+    default @Nullable Resource<Image> blockConduit() {
         return null;
     }
 
-    default @Nullable ImageResource blockCopperBars() {
+    default @Nullable Resource<Image> blockCopperBars() {
         return null;
     }
 
-    default @Nullable ImageResource blockCopperBlock() {
+    default @Nullable Resource<Image> blockCopperBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockCopperBulb() {
+    default @Nullable Resource<Image> blockCopperBulb() {
         return null;
     }
 
-    default @Nullable ImageResource blockCopperBulbLit() {
+    default @Nullable Resource<Image> blockCopperBulbLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockCopperBulbLitPowered() {
+    default @Nullable Resource<Image> blockCopperBulbLitPowered() {
         return null;
     }
 
-    default @Nullable ImageResource blockCopperBulbPowered() {
+    default @Nullable Resource<Image> blockCopperBulbPowered() {
         return null;
     }
 
-    default @Nullable ImageResource blockCopperChain() {
+    default @Nullable Resource<Image> blockCopperChain() {
         return null;
     }
 
-    default @Nullable ImageResource blockCopperDoorBottom() {
+    default @Nullable Resource<Image> blockCopperDoorBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockCopperDoorTop() {
+    default @Nullable Resource<Image> blockCopperDoorTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockCopperGrate() {
+    default @Nullable Resource<Image> blockCopperGrate() {
         return null;
     }
 
-    default @Nullable ImageResource blockCopperLantern() {
+    default @Nullable Resource<Image> blockCopperLantern() {
         return null;
     }
 
-    default @Nullable ImageResource blockCopperOre() {
+    default @Nullable Resource<Image> blockCopperOre() {
         return null;
     }
 
-    default @Nullable ImageResource blockCopperTorch() {
+    default @Nullable Resource<Image> blockCopperTorch() {
         return null;
     }
 
-    default @Nullable ImageResource blockCopperTrapdoor() {
+    default @Nullable Resource<Image> blockCopperTrapdoor() {
         return null;
     }
 
-    default @Nullable ImageResource blockCornflower() {
+    default @Nullable Resource<Image> blockCornflower() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrackedDeepslateBricks() {
+    default @Nullable Resource<Image> blockCrackedDeepslateBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrackedDeepslateTiles() {
+    default @Nullable Resource<Image> blockCrackedDeepslateTiles() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrackedNetherBricks() {
+    default @Nullable Resource<Image> blockCrackedNetherBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrackedPolishedBlackstoneBricks() {
+    default @Nullable Resource<Image> blockCrackedPolishedBlackstoneBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrackedStoneBricks() {
+    default @Nullable Resource<Image> blockCrackedStoneBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrafterBottom() {
+    default @Nullable Resource<Image> blockCrafterBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrafterEast() {
+    default @Nullable Resource<Image> blockCrafterEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrafterEastCrafting() {
+    default @Nullable Resource<Image> blockCrafterEastCrafting() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrafterEastTriggered() {
+    default @Nullable Resource<Image> blockCrafterEastTriggered() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrafterNorth() {
+    default @Nullable Resource<Image> blockCrafterNorth() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrafterNorthCrafting() {
+    default @Nullable Resource<Image> blockCrafterNorthCrafting() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrafterSouth() {
+    default @Nullable Resource<Image> blockCrafterSouth() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrafterSouthTriggered() {
+    default @Nullable Resource<Image> blockCrafterSouthTriggered() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrafterTop() {
+    default @Nullable Resource<Image> blockCrafterTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrafterTopCrafting() {
+    default @Nullable Resource<Image> blockCrafterTopCrafting() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrafterTopTriggered() {
+    default @Nullable Resource<Image> blockCrafterTopTriggered() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrafterWest() {
+    default @Nullable Resource<Image> blockCrafterWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrafterWestCrafting() {
+    default @Nullable Resource<Image> blockCrafterWestCrafting() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrafterWestTriggered() {
+    default @Nullable Resource<Image> blockCrafterWestTriggered() {
         return null;
     }
 
-    default @Nullable ImageResource blockCraftingTableFront() {
+    default @Nullable Resource<Image> blockCraftingTableFront() {
         return null;
     }
 
-    default @Nullable ImageResource blockCraftingTableSide() {
+    default @Nullable Resource<Image> blockCraftingTableSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockCraftingTableTop() {
+    default @Nullable Resource<Image> blockCraftingTableTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockCreakingHeart() {
+    default @Nullable Resource<Image> blockCreakingHeart() {
         return null;
     }
 
-    default @Nullable ImageResource blockCreakingHeartAwake() {
+    default @Nullable Resource<Image> blockCreakingHeartAwake() {
         return null;
     }
 
-    default @Nullable ImageResource blockCreakingHeartDormant() {
+    default @Nullable Resource<Image> blockCreakingHeartDormant() {
         return null;
     }
 
-    default @Nullable ImageResource blockCreakingHeartTop() {
+    default @Nullable Resource<Image> blockCreakingHeartTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockCreakingHeartTopAwake() {
+    default @Nullable Resource<Image> blockCreakingHeartTopAwake() {
         return null;
     }
 
-    default @Nullable ImageResource blockCreakingHeartTopDormant() {
+    default @Nullable Resource<Image> blockCreakingHeartTopDormant() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrimsonDoorBottom() {
+    default @Nullable Resource<Image> blockCrimsonDoorBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrimsonDoorTop() {
+    default @Nullable Resource<Image> blockCrimsonDoorTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrimsonFungus() {
+    default @Nullable Resource<Image> blockCrimsonFungus() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrimsonHangingSign() {
+    default @Nullable Resource<Image> blockCrimsonHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrimsonNylium() {
+    default @Nullable Resource<Image> blockCrimsonNylium() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrimsonNyliumSide() {
+    default @Nullable Resource<Image> blockCrimsonNyliumSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrimsonPlanks() {
+    default @Nullable Resource<Image> blockCrimsonPlanks() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrimsonRoots() {
+    default @Nullable Resource<Image> blockCrimsonRoots() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrimsonRootsPot() {
+    default @Nullable Resource<Image> blockCrimsonRootsPot() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrimsonShelf() {
+    default @Nullable Resource<Image> blockCrimsonShelf() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrimsonSign() {
+    default @Nullable Resource<Image> blockCrimsonSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrimsonStem() {
+    default @Nullable Resource<Image> blockCrimsonStem() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrimsonStemTop() {
+    default @Nullable Resource<Image> blockCrimsonStemTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockCrimsonTrapdoor() {
+    default @Nullable Resource<Image> blockCrimsonTrapdoor() {
         return null;
     }
 
-    default @Nullable ImageResource blockCryingObsidian() {
+    default @Nullable Resource<Image> blockCryingObsidian() {
         return null;
     }
 
-    default @Nullable ImageResource blockCutCopper() {
+    default @Nullable Resource<Image> blockCutCopper() {
         return null;
     }
 
-    default @Nullable ImageResource blockCutRedSandstone() {
+    default @Nullable Resource<Image> blockCutRedSandstone() {
         return null;
     }
 
-    default @Nullable ImageResource blockCutSandstone() {
+    default @Nullable Resource<Image> blockCutSandstone() {
         return null;
     }
 
-    default @Nullable ImageResource blockCyanBedFootEast() {
+    default @Nullable Resource<Image> blockCyanBedFootEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockCyanBedFootSouth() {
+    default @Nullable Resource<Image> blockCyanBedFootSouth() {
         return null;
     }
 
-    default @Nullable ImageResource blockCyanBedFootUp() {
+    default @Nullable Resource<Image> blockCyanBedFootUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockCyanBedFootWest() {
+    default @Nullable Resource<Image> blockCyanBedFootWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockCyanBedHeadEast() {
+    default @Nullable Resource<Image> blockCyanBedHeadEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockCyanBedHeadUp() {
+    default @Nullable Resource<Image> blockCyanBedHeadUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockCyanBedHeadWest() {
+    default @Nullable Resource<Image> blockCyanBedHeadWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockCyanCandle() {
+    default @Nullable Resource<Image> blockCyanCandle() {
         return null;
     }
 
-    default @Nullable ImageResource blockCyanCandleLit() {
+    default @Nullable Resource<Image> blockCyanCandleLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockCyanConcrete() {
+    default @Nullable Resource<Image> blockCyanConcrete() {
         return null;
     }
 
-    default @Nullable ImageResource blockCyanConcretePowder() {
+    default @Nullable Resource<Image> blockCyanConcretePowder() {
         return null;
     }
 
-    default @Nullable ImageResource blockCyanGlazedTerracotta() {
+    default @Nullable Resource<Image> blockCyanGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockCyanShulkerBox() {
+    default @Nullable Resource<Image> blockCyanShulkerBox() {
         return null;
     }
 
-    default @Nullable ImageResource blockCyanStainedGlass() {
+    default @Nullable Resource<Image> blockCyanStainedGlass() {
         return null;
     }
 
-    default @Nullable ImageResource blockCyanStainedGlassPaneTop() {
+    default @Nullable Resource<Image> blockCyanStainedGlassPaneTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockCyanTerracotta() {
+    default @Nullable Resource<Image> blockCyanTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockCyanWool() {
+    default @Nullable Resource<Image> blockCyanWool() {
         return null;
     }
 
-    default @Nullable ImageResource blockDamagedAnvilTop() {
+    default @Nullable Resource<Image> blockDamagedAnvilTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockDandelion() {
+    default @Nullable Resource<Image> blockDandelion() {
         return null;
     }
 
-    default @Nullable ImageResource blockDarkOakDoorBottom() {
+    default @Nullable Resource<Image> blockDarkOakDoorBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockDarkOakDoorTop() {
+    default @Nullable Resource<Image> blockDarkOakDoorTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockDarkOakHangingSign() {
+    default @Nullable Resource<Image> blockDarkOakHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockDarkOakLeaves() {
+    default @Nullable Resource<Image> blockDarkOakLeaves() {
         return null;
     }
 
-    default @Nullable ImageResource blockDarkOakLog() {
+    default @Nullable Resource<Image> blockDarkOakLog() {
         return null;
     }
 
-    default @Nullable ImageResource blockDarkOakLogTop() {
+    default @Nullable Resource<Image> blockDarkOakLogTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockDarkOakPlanks() {
+    default @Nullable Resource<Image> blockDarkOakPlanks() {
         return null;
     }
 
-    default @Nullable ImageResource blockDarkOakSapling() {
+    default @Nullable Resource<Image> blockDarkOakSapling() {
         return null;
     }
 
-    default @Nullable ImageResource blockDarkOakShelf() {
+    default @Nullable Resource<Image> blockDarkOakShelf() {
         return null;
     }
 
-    default @Nullable ImageResource blockDarkOakSign() {
+    default @Nullable Resource<Image> blockDarkOakSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockDarkOakTrapdoor() {
+    default @Nullable Resource<Image> blockDarkOakTrapdoor() {
         return null;
     }
 
-    default @Nullable ImageResource blockDarkPrismarine() {
+    default @Nullable Resource<Image> blockDarkPrismarine() {
         return null;
     }
 
-    default @Nullable ImageResource blockDaylightDetectorInvertedTop() {
+    default @Nullable Resource<Image> blockDaylightDetectorInvertedTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockDaylightDetectorSide() {
+    default @Nullable Resource<Image> blockDaylightDetectorSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockDaylightDetectorTop() {
+    default @Nullable Resource<Image> blockDaylightDetectorTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeadBrainCoral() {
+    default @Nullable Resource<Image> blockDeadBrainCoral() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeadBrainCoralBlock() {
+    default @Nullable Resource<Image> blockDeadBrainCoralBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeadBrainCoralFan() {
+    default @Nullable Resource<Image> blockDeadBrainCoralFan() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeadBubbleCoral() {
+    default @Nullable Resource<Image> blockDeadBubbleCoral() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeadBubbleCoralBlock() {
+    default @Nullable Resource<Image> blockDeadBubbleCoralBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeadBubbleCoralFan() {
+    default @Nullable Resource<Image> blockDeadBubbleCoralFan() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeadBush() {
+    default @Nullable Resource<Image> blockDeadBush() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeadFireCoral() {
+    default @Nullable Resource<Image> blockDeadFireCoral() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeadFireCoralBlock() {
+    default @Nullable Resource<Image> blockDeadFireCoralBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeadFireCoralFan() {
+    default @Nullable Resource<Image> blockDeadFireCoralFan() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeadHornCoral() {
+    default @Nullable Resource<Image> blockDeadHornCoral() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeadHornCoralBlock() {
+    default @Nullable Resource<Image> blockDeadHornCoralBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeadHornCoralFan() {
+    default @Nullable Resource<Image> blockDeadHornCoralFan() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeadTubeCoral() {
+    default @Nullable Resource<Image> blockDeadTubeCoral() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeadTubeCoralBlock() {
+    default @Nullable Resource<Image> blockDeadTubeCoralBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeadTubeCoralFan() {
+    default @Nullable Resource<Image> blockDeadTubeCoralFan() {
         return null;
     }
 
-    default @Nullable ImageResource blockDebug() {
+    default @Nullable Resource<Image> blockDebug() {
         return null;
     }
 
-    default @Nullable ImageResource blockDebug2() {
+    default @Nullable Resource<Image> blockDebug2() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeepslate() {
+    default @Nullable Resource<Image> blockDeepslate() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeepslateBricks() {
+    default @Nullable Resource<Image> blockDeepslateBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeepslateCoalOre() {
+    default @Nullable Resource<Image> blockDeepslateCoalOre() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeepslateCopperOre() {
+    default @Nullable Resource<Image> blockDeepslateCopperOre() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeepslateDiamondOre() {
+    default @Nullable Resource<Image> blockDeepslateDiamondOre() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeepslateEmeraldOre() {
+    default @Nullable Resource<Image> blockDeepslateEmeraldOre() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeepslateGoldOre() {
+    default @Nullable Resource<Image> blockDeepslateGoldOre() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeepslateIronOre() {
+    default @Nullable Resource<Image> blockDeepslateIronOre() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeepslateLapisOre() {
+    default @Nullable Resource<Image> blockDeepslateLapisOre() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeepslateRedstoneOre() {
+    default @Nullable Resource<Image> blockDeepslateRedstoneOre() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeepslateTiles() {
+    default @Nullable Resource<Image> blockDeepslateTiles() {
         return null;
     }
 
-    default @Nullable ImageResource blockDeepslateTop() {
+    default @Nullable Resource<Image> blockDeepslateTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockDestroyOitStage0() {
+    default @Nullable Resource<Image> blockDestroyOitStage0() {
         return null;
     }
 
-    default @Nullable ImageResource blockDestroyOitStage1() {
+    default @Nullable Resource<Image> blockDestroyOitStage1() {
         return null;
     }
 
-    default @Nullable ImageResource blockDestroyOitStage2() {
+    default @Nullable Resource<Image> blockDestroyOitStage2() {
         return null;
     }
 
-    default @Nullable ImageResource blockDestroyOitStage3() {
+    default @Nullable Resource<Image> blockDestroyOitStage3() {
         return null;
     }
 
-    default @Nullable ImageResource blockDestroyOitStage4() {
+    default @Nullable Resource<Image> blockDestroyOitStage4() {
         return null;
     }
 
-    default @Nullable ImageResource blockDestroyOitStage5() {
+    default @Nullable Resource<Image> blockDestroyOitStage5() {
         return null;
     }
 
-    default @Nullable ImageResource blockDestroyOitStage6() {
+    default @Nullable Resource<Image> blockDestroyOitStage6() {
         return null;
     }
 
-    default @Nullable ImageResource blockDestroyOitStage7() {
+    default @Nullable Resource<Image> blockDestroyOitStage7() {
         return null;
     }
 
-    default @Nullable ImageResource blockDestroyOitStage8() {
+    default @Nullable Resource<Image> blockDestroyOitStage8() {
         return null;
     }
 
-    default @Nullable ImageResource blockDestroyOitStage9() {
+    default @Nullable Resource<Image> blockDestroyOitStage9() {
         return null;
     }
 
-    default @Nullable ImageResource blockDestroyStage0() {
+    default @Nullable Resource<Image> blockDestroyStage0() {
         return null;
     }
 
-    default @Nullable ImageResource blockDestroyStage1() {
+    default @Nullable Resource<Image> blockDestroyStage1() {
         return null;
     }
 
-    default @Nullable ImageResource blockDestroyStage2() {
+    default @Nullable Resource<Image> blockDestroyStage2() {
         return null;
     }
 
-    default @Nullable ImageResource blockDestroyStage3() {
+    default @Nullable Resource<Image> blockDestroyStage3() {
         return null;
     }
 
-    default @Nullable ImageResource blockDestroyStage4() {
+    default @Nullable Resource<Image> blockDestroyStage4() {
         return null;
     }
 
-    default @Nullable ImageResource blockDestroyStage5() {
+    default @Nullable Resource<Image> blockDestroyStage5() {
         return null;
     }
 
-    default @Nullable ImageResource blockDestroyStage6() {
+    default @Nullable Resource<Image> blockDestroyStage6() {
         return null;
     }
 
-    default @Nullable ImageResource blockDestroyStage7() {
+    default @Nullable Resource<Image> blockDestroyStage7() {
         return null;
     }
 
-    default @Nullable ImageResource blockDestroyStage8() {
+    default @Nullable Resource<Image> blockDestroyStage8() {
         return null;
     }
 
-    default @Nullable ImageResource blockDestroyStage9() {
+    default @Nullable Resource<Image> blockDestroyStage9() {
         return null;
     }
 
-    default @Nullable ImageResource blockDetectorRail() {
+    default @Nullable Resource<Image> blockDetectorRail() {
         return null;
     }
 
-    default @Nullable ImageResource blockDetectorRailOn() {
+    default @Nullable Resource<Image> blockDetectorRailOn() {
         return null;
     }
 
-    default @Nullable ImageResource blockDiamondBlock() {
+    default @Nullable Resource<Image> blockDiamondBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockDiamondOre() {
+    default @Nullable Resource<Image> blockDiamondOre() {
         return null;
     }
 
-    default @Nullable ImageResource blockDiorite() {
+    default @Nullable Resource<Image> blockDiorite() {
         return null;
     }
 
-    default @Nullable ImageResource blockDirt() {
+    default @Nullable Resource<Image> blockDirt() {
         return null;
     }
 
-    default @Nullable ImageResource blockDirtPathSide() {
+    default @Nullable Resource<Image> blockDirtPathSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockDirtPathTop() {
+    default @Nullable Resource<Image> blockDirtPathTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockDispenserFront() {
+    default @Nullable Resource<Image> blockDispenserFront() {
         return null;
     }
 
-    default @Nullable ImageResource blockDispenserFrontVertical() {
+    default @Nullable Resource<Image> blockDispenserFrontVertical() {
         return null;
     }
 
-    default @Nullable ImageResource blockDragonEgg() {
+    default @Nullable Resource<Image> blockDragonEgg() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration0Bottom() {
+    default @Nullable Resource<Image> blockDriedGhastHydration0Bottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration0East() {
+    default @Nullable Resource<Image> blockDriedGhastHydration0East() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration0North() {
+    default @Nullable Resource<Image> blockDriedGhastHydration0North() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration0South() {
+    default @Nullable Resource<Image> blockDriedGhastHydration0South() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration0Tentacles() {
+    default @Nullable Resource<Image> blockDriedGhastHydration0Tentacles() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration0Top() {
+    default @Nullable Resource<Image> blockDriedGhastHydration0Top() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration0West() {
+    default @Nullable Resource<Image> blockDriedGhastHydration0West() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration1Bottom() {
+    default @Nullable Resource<Image> blockDriedGhastHydration1Bottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration1East() {
+    default @Nullable Resource<Image> blockDriedGhastHydration1East() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration1North() {
+    default @Nullable Resource<Image> blockDriedGhastHydration1North() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration1South() {
+    default @Nullable Resource<Image> blockDriedGhastHydration1South() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration1Tentacles() {
+    default @Nullable Resource<Image> blockDriedGhastHydration1Tentacles() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration1Top() {
+    default @Nullable Resource<Image> blockDriedGhastHydration1Top() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration1West() {
+    default @Nullable Resource<Image> blockDriedGhastHydration1West() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration2Bottom() {
+    default @Nullable Resource<Image> blockDriedGhastHydration2Bottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration2East() {
+    default @Nullable Resource<Image> blockDriedGhastHydration2East() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration2North() {
+    default @Nullable Resource<Image> blockDriedGhastHydration2North() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration2South() {
+    default @Nullable Resource<Image> blockDriedGhastHydration2South() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration2Tentacles() {
+    default @Nullable Resource<Image> blockDriedGhastHydration2Tentacles() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration2Top() {
+    default @Nullable Resource<Image> blockDriedGhastHydration2Top() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration2West() {
+    default @Nullable Resource<Image> blockDriedGhastHydration2West() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration3Bottom() {
+    default @Nullable Resource<Image> blockDriedGhastHydration3Bottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration3East() {
+    default @Nullable Resource<Image> blockDriedGhastHydration3East() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration3North() {
+    default @Nullable Resource<Image> blockDriedGhastHydration3North() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration3South() {
+    default @Nullable Resource<Image> blockDriedGhastHydration3South() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration3Tentacles() {
+    default @Nullable Resource<Image> blockDriedGhastHydration3Tentacles() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration3Top() {
+    default @Nullable Resource<Image> blockDriedGhastHydration3Top() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedGhastHydration3West() {
+    default @Nullable Resource<Image> blockDriedGhastHydration3West() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedKelpBottom() {
+    default @Nullable Resource<Image> blockDriedKelpBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedKelpSide() {
+    default @Nullable Resource<Image> blockDriedKelpSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockDriedKelpTop() {
+    default @Nullable Resource<Image> blockDriedKelpTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockDripstoneBlock() {
+    default @Nullable Resource<Image> blockDripstoneBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockDropperFront() {
+    default @Nullable Resource<Image> blockDropperFront() {
         return null;
     }
 
-    default @Nullable ImageResource blockDropperFrontVertical() {
+    default @Nullable Resource<Image> blockDropperFrontVertical() {
         return null;
     }
 
-    default @Nullable ImageResource blockEmeraldBlock() {
+    default @Nullable Resource<Image> blockEmeraldBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockEmeraldOre() {
+    default @Nullable Resource<Image> blockEmeraldOre() {
         return null;
     }
 
-    default @Nullable ImageResource blockEnchantingTableBottom() {
+    default @Nullable Resource<Image> blockEnchantingTableBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockEnchantingTableSide() {
+    default @Nullable Resource<Image> blockEnchantingTableSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockEnchantingTableTop() {
+    default @Nullable Resource<Image> blockEnchantingTableTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockEndPortalFrameEye() {
+    default @Nullable Resource<Image> blockEndPortalFrameEye() {
         return null;
     }
 
-    default @Nullable ImageResource blockEndPortalFrameSide() {
+    default @Nullable Resource<Image> blockEndPortalFrameSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockEndPortalFrameTop() {
+    default @Nullable Resource<Image> blockEndPortalFrameTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockEndRod() {
+    default @Nullable Resource<Image> blockEndRod() {
         return null;
     }
 
-    default @Nullable ImageResource blockEndStone() {
+    default @Nullable Resource<Image> blockEndStone() {
         return null;
     }
 
-    default @Nullable ImageResource blockEndStoneBricks() {
+    default @Nullable Resource<Image> blockEndStoneBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockExposedChiseledCopper() {
+    default @Nullable Resource<Image> blockExposedChiseledCopper() {
         return null;
     }
 
-    default @Nullable ImageResource blockExposedCopper() {
+    default @Nullable Resource<Image> blockExposedCopper() {
         return null;
     }
 
-    default @Nullable ImageResource blockExposedCopperBars() {
+    default @Nullable Resource<Image> blockExposedCopperBars() {
         return null;
     }
 
-    default @Nullable ImageResource blockExposedCopperBulb() {
+    default @Nullable Resource<Image> blockExposedCopperBulb() {
         return null;
     }
 
-    default @Nullable ImageResource blockExposedCopperBulbLit() {
+    default @Nullable Resource<Image> blockExposedCopperBulbLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockExposedCopperBulbLitPowered() {
+    default @Nullable Resource<Image> blockExposedCopperBulbLitPowered() {
         return null;
     }
 
-    default @Nullable ImageResource blockExposedCopperBulbPowered() {
+    default @Nullable Resource<Image> blockExposedCopperBulbPowered() {
         return null;
     }
 
-    default @Nullable ImageResource blockExposedCopperChain() {
+    default @Nullable Resource<Image> blockExposedCopperChain() {
         return null;
     }
 
-    default @Nullable ImageResource blockExposedCopperDoorBottom() {
+    default @Nullable Resource<Image> blockExposedCopperDoorBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockExposedCopperDoorTop() {
+    default @Nullable Resource<Image> blockExposedCopperDoorTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockExposedCopperGrate() {
+    default @Nullable Resource<Image> blockExposedCopperGrate() {
         return null;
     }
 
-    default @Nullable ImageResource blockExposedCopperLantern() {
+    default @Nullable Resource<Image> blockExposedCopperLantern() {
         return null;
     }
 
-    default @Nullable ImageResource blockExposedCopperTrapdoor() {
+    default @Nullable Resource<Image> blockExposedCopperTrapdoor() {
         return null;
     }
 
-    default @Nullable ImageResource blockExposedCutCopper() {
+    default @Nullable Resource<Image> blockExposedCutCopper() {
         return null;
     }
 
-    default @Nullable ImageResource blockExposedLightningRod() {
+    default @Nullable Resource<Image> blockExposedLightningRod() {
         return null;
     }
 
-    default @Nullable ImageResource blockFarmland() {
+    default @Nullable Resource<Image> blockFarmland() {
         return null;
     }
 
-    default @Nullable ImageResource blockFarmlandMoist() {
+    default @Nullable Resource<Image> blockFarmlandMoist() {
         return null;
     }
 
-    default @Nullable ImageResource blockFern() {
+    default @Nullable Resource<Image> blockFern() {
         return null;
     }
 
-    default @Nullable ImageResource blockFire0() {
+    default @Nullable Resource<Image> blockFire0() {
         return null;
     }
 
-    default @Nullable ImageResource blockFire1() {
+    default @Nullable Resource<Image> blockFire1() {
         return null;
     }
 
-    default @Nullable ImageResource blockFireCoral() {
+    default @Nullable Resource<Image> blockFireCoral() {
         return null;
     }
 
-    default @Nullable ImageResource blockFireCoralBlock() {
+    default @Nullable Resource<Image> blockFireCoralBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockFireCoralFan() {
+    default @Nullable Resource<Image> blockFireCoralFan() {
         return null;
     }
 
-    default @Nullable ImageResource blockFireflyBush() {
+    default @Nullable Resource<Image> blockFireflyBush() {
         return null;
     }
 
-    default @Nullable ImageResource blockFireflyBushEmissive() {
+    default @Nullable Resource<Image> blockFireflyBushEmissive() {
         return null;
     }
 
-    default @Nullable ImageResource blockFletchingTableFront() {
+    default @Nullable Resource<Image> blockFletchingTableFront() {
         return null;
     }
 
-    default @Nullable ImageResource blockFletchingTableSide() {
+    default @Nullable Resource<Image> blockFletchingTableSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockFletchingTableTop() {
+    default @Nullable Resource<Image> blockFletchingTableTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockFlowerPot() {
+    default @Nullable Resource<Image> blockFlowerPot() {
         return null;
     }
 
-    default @Nullable ImageResource blockFloweringAzaleaLeaves() {
+    default @Nullable Resource<Image> blockFloweringAzaleaLeaves() {
         return null;
     }
 
-    default @Nullable ImageResource blockFloweringAzaleaSide() {
+    default @Nullable Resource<Image> blockFloweringAzaleaSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockFloweringAzaleaTop() {
+    default @Nullable Resource<Image> blockFloweringAzaleaTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockFrogspawn() {
+    default @Nullable Resource<Image> blockFrogspawn() {
         return null;
     }
 
-    default @Nullable ImageResource blockFrostedIce0() {
+    default @Nullable Resource<Image> blockFrostedIce0() {
         return null;
     }
 
-    default @Nullable ImageResource blockFrostedIce1() {
+    default @Nullable Resource<Image> blockFrostedIce1() {
         return null;
     }
 
-    default @Nullable ImageResource blockFrostedIce2() {
+    default @Nullable Resource<Image> blockFrostedIce2() {
         return null;
     }
 
-    default @Nullable ImageResource blockFrostedIce3() {
+    default @Nullable Resource<Image> blockFrostedIce3() {
         return null;
     }
 
-    default @Nullable ImageResource blockFurnaceFront() {
+    default @Nullable Resource<Image> blockFurnaceFront() {
         return null;
     }
 
-    default @Nullable ImageResource blockFurnaceFrontOn() {
+    default @Nullable Resource<Image> blockFurnaceFrontOn() {
         return null;
     }
 
-    default @Nullable ImageResource blockFurnaceSide() {
+    default @Nullable Resource<Image> blockFurnaceSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockFurnaceTop() {
+    default @Nullable Resource<Image> blockFurnaceTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockGildedBlackstone() {
+    default @Nullable Resource<Image> blockGildedBlackstone() {
         return null;
     }
 
-    default @Nullable ImageResource blockGlass() {
+    default @Nullable Resource<Image> blockGlass() {
         return null;
     }
 
-    default @Nullable ImageResource blockGlassPaneTop() {
+    default @Nullable Resource<Image> blockGlassPaneTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockGlowItemFrame() {
+    default @Nullable Resource<Image> blockGlowItemFrame() {
         return null;
     }
 
-    default @Nullable ImageResource blockGlowLichen() {
+    default @Nullable Resource<Image> blockGlowLichen() {
         return null;
     }
 
-    default @Nullable ImageResource blockGlowstone() {
+    default @Nullable Resource<Image> blockGlowstone() {
         return null;
     }
 
-    default @Nullable ImageResource blockGoldBlock() {
+    default @Nullable Resource<Image> blockGoldBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockGoldOre() {
+    default @Nullable Resource<Image> blockGoldOre() {
         return null;
     }
 
-    default @Nullable ImageResource blockGoldenDandelion() {
+    default @Nullable Resource<Image> blockGoldenDandelion() {
         return null;
     }
 
-    default @Nullable ImageResource blockGranite() {
+    default @Nullable Resource<Image> blockGranite() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrassBlockSide() {
+    default @Nullable Resource<Image> blockGrassBlockSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrassBlockSideOverlay() {
+    default @Nullable Resource<Image> blockGrassBlockSideOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrassBlockSnow() {
+    default @Nullable Resource<Image> blockGrassBlockSnow() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrassBlockTop() {
+    default @Nullable Resource<Image> blockGrassBlockTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockGravel() {
+    default @Nullable Resource<Image> blockGravel() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrayBedFootEast() {
+    default @Nullable Resource<Image> blockGrayBedFootEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrayBedFootSouth() {
+    default @Nullable Resource<Image> blockGrayBedFootSouth() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrayBedFootUp() {
+    default @Nullable Resource<Image> blockGrayBedFootUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrayBedFootWest() {
+    default @Nullable Resource<Image> blockGrayBedFootWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrayBedHeadEast() {
+    default @Nullable Resource<Image> blockGrayBedHeadEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrayBedHeadUp() {
+    default @Nullable Resource<Image> blockGrayBedHeadUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrayBedHeadWest() {
+    default @Nullable Resource<Image> blockGrayBedHeadWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrayCandle() {
+    default @Nullable Resource<Image> blockGrayCandle() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrayCandleLit() {
+    default @Nullable Resource<Image> blockGrayCandleLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrayConcrete() {
+    default @Nullable Resource<Image> blockGrayConcrete() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrayConcretePowder() {
+    default @Nullable Resource<Image> blockGrayConcretePowder() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrayGlazedTerracotta() {
+    default @Nullable Resource<Image> blockGrayGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrayShulkerBox() {
+    default @Nullable Resource<Image> blockGrayShulkerBox() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrayStainedGlass() {
+    default @Nullable Resource<Image> blockGrayStainedGlass() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrayStainedGlassPaneTop() {
+    default @Nullable Resource<Image> blockGrayStainedGlassPaneTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrayTerracotta() {
+    default @Nullable Resource<Image> blockGrayTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrayWool() {
+    default @Nullable Resource<Image> blockGrayWool() {
         return null;
     }
 
-    default @Nullable ImageResource blockGreenBedFootEast() {
+    default @Nullable Resource<Image> blockGreenBedFootEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockGreenBedFootSouth() {
+    default @Nullable Resource<Image> blockGreenBedFootSouth() {
         return null;
     }
 
-    default @Nullable ImageResource blockGreenBedFootUp() {
+    default @Nullable Resource<Image> blockGreenBedFootUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockGreenBedFootWest() {
+    default @Nullable Resource<Image> blockGreenBedFootWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockGreenBedHeadEast() {
+    default @Nullable Resource<Image> blockGreenBedHeadEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockGreenBedHeadUp() {
+    default @Nullable Resource<Image> blockGreenBedHeadUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockGreenBedHeadWest() {
+    default @Nullable Resource<Image> blockGreenBedHeadWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockGreenCandle() {
+    default @Nullable Resource<Image> blockGreenCandle() {
         return null;
     }
 
-    default @Nullable ImageResource blockGreenCandleLit() {
+    default @Nullable Resource<Image> blockGreenCandleLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockGreenConcrete() {
+    default @Nullable Resource<Image> blockGreenConcrete() {
         return null;
     }
 
-    default @Nullable ImageResource blockGreenConcretePowder() {
+    default @Nullable Resource<Image> blockGreenConcretePowder() {
         return null;
     }
 
-    default @Nullable ImageResource blockGreenGlazedTerracotta() {
+    default @Nullable Resource<Image> blockGreenGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockGreenShulkerBox() {
+    default @Nullable Resource<Image> blockGreenShulkerBox() {
         return null;
     }
 
-    default @Nullable ImageResource blockGreenStainedGlass() {
+    default @Nullable Resource<Image> blockGreenStainedGlass() {
         return null;
     }
 
-    default @Nullable ImageResource blockGreenStainedGlassPaneTop() {
+    default @Nullable Resource<Image> blockGreenStainedGlassPaneTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockGreenTerracotta() {
+    default @Nullable Resource<Image> blockGreenTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockGreenWool() {
+    default @Nullable Resource<Image> blockGreenWool() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrindstonePivot() {
+    default @Nullable Resource<Image> blockGrindstonePivot() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrindstoneRound() {
+    default @Nullable Resource<Image> blockGrindstoneRound() {
         return null;
     }
 
-    default @Nullable ImageResource blockGrindstoneSide() {
+    default @Nullable Resource<Image> blockGrindstoneSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockHangingRoots() {
+    default @Nullable Resource<Image> blockHangingRoots() {
         return null;
     }
 
-    default @Nullable ImageResource blockHayBlockSide() {
+    default @Nullable Resource<Image> blockHayBlockSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockHayBlockTop() {
+    default @Nullable Resource<Image> blockHayBlockTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockHeavyCore() {
+    default @Nullable Resource<Image> blockHeavyCore() {
         return null;
     }
 
-    default @Nullable ImageResource blockHoneyBlockBottom() {
+    default @Nullable Resource<Image> blockHoneyBlockBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockHoneyBlockSide() {
+    default @Nullable Resource<Image> blockHoneyBlockSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockHoneyBlockTop() {
+    default @Nullable Resource<Image> blockHoneyBlockTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockHoneycombBlock() {
+    default @Nullable Resource<Image> blockHoneycombBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockHopperInside() {
+    default @Nullable Resource<Image> blockHopperInside() {
         return null;
     }
 
-    default @Nullable ImageResource blockHopperOutside() {
+    default @Nullable Resource<Image> blockHopperOutside() {
         return null;
     }
 
-    default @Nullable ImageResource blockHopperTop() {
+    default @Nullable Resource<Image> blockHopperTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockHornCoral() {
+    default @Nullable Resource<Image> blockHornCoral() {
         return null;
     }
 
-    default @Nullable ImageResource blockHornCoralBlock() {
+    default @Nullable Resource<Image> blockHornCoralBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockHornCoralFan() {
+    default @Nullable Resource<Image> blockHornCoralFan() {
         return null;
     }
 
-    default @Nullable ImageResource blockIce() {
+    default @Nullable Resource<Image> blockIce() {
         return null;
     }
 
-    default @Nullable ImageResource blockIceCrystal() {
+    default @Nullable Resource<Image> blockIceCrystal() {
         return null;
     }
 
-    default @Nullable ImageResource blockIcicleBase() {
+    default @Nullable Resource<Image> blockIcicleBase() {
         return null;
     }
 
-    default @Nullable ImageResource blockIcicleFrustum() {
+    default @Nullable Resource<Image> blockIcicleFrustum() {
         return null;
     }
 
-    default @Nullable ImageResource blockIcicleMiddle() {
+    default @Nullable Resource<Image> blockIcicleMiddle() {
         return null;
     }
 
-    default @Nullable ImageResource blockIcicleSide() {
+    default @Nullable Resource<Image> blockIcicleSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockIcicleTip() {
+    default @Nullable Resource<Image> blockIcicleTip() {
         return null;
     }
 
-    default @Nullable ImageResource blockIcicleTipMerge() {
+    default @Nullable Resource<Image> blockIcicleTipMerge() {
         return null;
     }
 
-    default @Nullable ImageResource blockIcicleTop() {
+    default @Nullable Resource<Image> blockIcicleTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockIronBars() {
+    default @Nullable Resource<Image> blockIronBars() {
         return null;
     }
 
-    default @Nullable ImageResource blockIronBlock() {
+    default @Nullable Resource<Image> blockIronBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockIronChain() {
+    default @Nullable Resource<Image> blockIronChain() {
         return null;
     }
 
-    default @Nullable ImageResource blockIronDoorBottom() {
+    default @Nullable Resource<Image> blockIronDoorBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockIronDoorTop() {
+    default @Nullable Resource<Image> blockIronDoorTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockIronOre() {
+    default @Nullable Resource<Image> blockIronOre() {
         return null;
     }
 
-    default @Nullable ImageResource blockIronTrapdoor() {
+    default @Nullable Resource<Image> blockIronTrapdoor() {
         return null;
     }
 
-    default @Nullable ImageResource blockItemFrame() {
+    default @Nullable Resource<Image> blockItemFrame() {
         return null;
     }
 
-    default @Nullable ImageResource blockJackOLantern() {
+    default @Nullable Resource<Image> blockJackOLantern() {
         return null;
     }
 
-    default @Nullable ImageResource blockJigsawBottom() {
+    default @Nullable Resource<Image> blockJigsawBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockJigsawLock() {
+    default @Nullable Resource<Image> blockJigsawLock() {
         return null;
     }
 
-    default @Nullable ImageResource blockJigsawSide() {
+    default @Nullable Resource<Image> blockJigsawSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockJigsawTop() {
+    default @Nullable Resource<Image> blockJigsawTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockJukeboxBottom() {
+    default @Nullable Resource<Image> blockJukeboxBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockJukeboxSide() {
+    default @Nullable Resource<Image> blockJukeboxSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockJukeboxTop() {
+    default @Nullable Resource<Image> blockJukeboxTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockJungleDoorBottom() {
+    default @Nullable Resource<Image> blockJungleDoorBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockJungleDoorTop() {
+    default @Nullable Resource<Image> blockJungleDoorTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockJungleHangingSign() {
+    default @Nullable Resource<Image> blockJungleHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockJungleLeaves() {
+    default @Nullable Resource<Image> blockJungleLeaves() {
         return null;
     }
 
-    default @Nullable ImageResource blockJungleLog() {
+    default @Nullable Resource<Image> blockJungleLog() {
         return null;
     }
 
-    default @Nullable ImageResource blockJungleLogTop() {
+    default @Nullable Resource<Image> blockJungleLogTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockJunglePlanks() {
+    default @Nullable Resource<Image> blockJunglePlanks() {
         return null;
     }
 
-    default @Nullable ImageResource blockJungleSapling() {
+    default @Nullable Resource<Image> blockJungleSapling() {
         return null;
     }
 
-    default @Nullable ImageResource blockJungleShelf() {
+    default @Nullable Resource<Image> blockJungleShelf() {
         return null;
     }
 
-    default @Nullable ImageResource blockJungleSign() {
+    default @Nullable Resource<Image> blockJungleSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockJungleTrapdoor() {
+    default @Nullable Resource<Image> blockJungleTrapdoor() {
         return null;
     }
 
-    default @Nullable ImageResource blockKelp() {
+    default @Nullable Resource<Image> blockKelp() {
         return null;
     }
 
-    default @Nullable ImageResource blockKelpPlant() {
+    default @Nullable Resource<Image> blockKelpPlant() {
         return null;
     }
 
-    default @Nullable ImageResource blockLadder() {
+    default @Nullable Resource<Image> blockLadder() {
         return null;
     }
 
-    default @Nullable ImageResource blockLantern() {
+    default @Nullable Resource<Image> blockLantern() {
         return null;
     }
 
-    default @Nullable ImageResource blockLapisBlock() {
+    default @Nullable Resource<Image> blockLapisBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockLapisOre() {
+    default @Nullable Resource<Image> blockLapisOre() {
         return null;
     }
 
-    default @Nullable ImageResource blockLargeAmethystBud() {
+    default @Nullable Resource<Image> blockLargeAmethystBud() {
         return null;
     }
 
-    default @Nullable ImageResource blockLargeFernBottom() {
+    default @Nullable Resource<Image> blockLargeFernBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockLargeFernTop() {
+    default @Nullable Resource<Image> blockLargeFernTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockLavaFlow() {
+    default @Nullable Resource<Image> blockLavaFlow() {
         return null;
     }
 
-    default @Nullable ImageResource blockLavaStill() {
+    default @Nullable Resource<Image> blockLavaStill() {
         return null;
     }
 
-    default @Nullable ImageResource blockLeafLitter() {
+    default @Nullable Resource<Image> blockLeafLitter() {
         return null;
     }
 
-    default @Nullable ImageResource blockLecternBase() {
+    default @Nullable Resource<Image> blockLecternBase() {
         return null;
     }
 
-    default @Nullable ImageResource blockLecternFront() {
+    default @Nullable Resource<Image> blockLecternFront() {
         return null;
     }
 
-    default @Nullable ImageResource blockLecternSides() {
+    default @Nullable Resource<Image> blockLecternSides() {
         return null;
     }
 
-    default @Nullable ImageResource blockLecternTop() {
+    default @Nullable Resource<Image> blockLecternTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockLever() {
+    default @Nullable Resource<Image> blockLever() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightBlueBedFootEast() {
+    default @Nullable Resource<Image> blockLightBlueBedFootEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightBlueBedFootSouth() {
+    default @Nullable Resource<Image> blockLightBlueBedFootSouth() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightBlueBedFootUp() {
+    default @Nullable Resource<Image> blockLightBlueBedFootUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightBlueBedFootWest() {
+    default @Nullable Resource<Image> blockLightBlueBedFootWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightBlueBedHeadEast() {
+    default @Nullable Resource<Image> blockLightBlueBedHeadEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightBlueBedHeadUp() {
+    default @Nullable Resource<Image> blockLightBlueBedHeadUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightBlueBedHeadWest() {
+    default @Nullable Resource<Image> blockLightBlueBedHeadWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightBlueCandle() {
+    default @Nullable Resource<Image> blockLightBlueCandle() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightBlueCandleLit() {
+    default @Nullable Resource<Image> blockLightBlueCandleLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightBlueConcrete() {
+    default @Nullable Resource<Image> blockLightBlueConcrete() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightBlueConcretePowder() {
+    default @Nullable Resource<Image> blockLightBlueConcretePowder() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightBlueGlazedTerracotta() {
+    default @Nullable Resource<Image> blockLightBlueGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightBlueShulkerBox() {
+    default @Nullable Resource<Image> blockLightBlueShulkerBox() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightBlueStainedGlass() {
+    default @Nullable Resource<Image> blockLightBlueStainedGlass() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightBlueStainedGlassPaneTop() {
+    default @Nullable Resource<Image> blockLightBlueStainedGlassPaneTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightBlueTerracotta() {
+    default @Nullable Resource<Image> blockLightBlueTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightBlueWool() {
+    default @Nullable Resource<Image> blockLightBlueWool() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightGrayBedFootEast() {
+    default @Nullable Resource<Image> blockLightGrayBedFootEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightGrayBedFootSouth() {
+    default @Nullable Resource<Image> blockLightGrayBedFootSouth() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightGrayBedFootUp() {
+    default @Nullable Resource<Image> blockLightGrayBedFootUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightGrayBedFootWest() {
+    default @Nullable Resource<Image> blockLightGrayBedFootWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightGrayBedHeadEast() {
+    default @Nullable Resource<Image> blockLightGrayBedHeadEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightGrayBedHeadUp() {
+    default @Nullable Resource<Image> blockLightGrayBedHeadUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightGrayBedHeadWest() {
+    default @Nullable Resource<Image> blockLightGrayBedHeadWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightGrayCandle() {
+    default @Nullable Resource<Image> blockLightGrayCandle() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightGrayCandleLit() {
+    default @Nullable Resource<Image> blockLightGrayCandleLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightGrayConcrete() {
+    default @Nullable Resource<Image> blockLightGrayConcrete() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightGrayConcretePowder() {
+    default @Nullable Resource<Image> blockLightGrayConcretePowder() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightGrayGlazedTerracotta() {
+    default @Nullable Resource<Image> blockLightGrayGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightGrayShulkerBox() {
+    default @Nullable Resource<Image> blockLightGrayShulkerBox() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightGrayStainedGlass() {
+    default @Nullable Resource<Image> blockLightGrayStainedGlass() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightGrayStainedGlassPaneTop() {
+    default @Nullable Resource<Image> blockLightGrayStainedGlassPaneTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightGrayTerracotta() {
+    default @Nullable Resource<Image> blockLightGrayTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightGrayWool() {
+    default @Nullable Resource<Image> blockLightGrayWool() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightningRod() {
+    default @Nullable Resource<Image> blockLightningRod() {
         return null;
     }
 
-    default @Nullable ImageResource blockLightningRodOn() {
+    default @Nullable Resource<Image> blockLightningRodOn() {
         return null;
     }
 
-    default @Nullable ImageResource blockLilacBottom() {
+    default @Nullable Resource<Image> blockLilacBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockLilacTop() {
+    default @Nullable Resource<Image> blockLilacTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockLilyOfTheValley() {
+    default @Nullable Resource<Image> blockLilyOfTheValley() {
         return null;
     }
 
-    default @Nullable ImageResource blockLilyPad() {
+    default @Nullable Resource<Image> blockLilyPad() {
         return null;
     }
 
-    default @Nullable ImageResource blockLimeBedFootEast() {
+    default @Nullable Resource<Image> blockLimeBedFootEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockLimeBedFootSouth() {
+    default @Nullable Resource<Image> blockLimeBedFootSouth() {
         return null;
     }
 
-    default @Nullable ImageResource blockLimeBedFootUp() {
+    default @Nullable Resource<Image> blockLimeBedFootUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockLimeBedFootWest() {
+    default @Nullable Resource<Image> blockLimeBedFootWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockLimeBedHeadEast() {
+    default @Nullable Resource<Image> blockLimeBedHeadEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockLimeBedHeadUp() {
+    default @Nullable Resource<Image> blockLimeBedHeadUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockLimeBedHeadWest() {
+    default @Nullable Resource<Image> blockLimeBedHeadWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockLimeCandle() {
+    default @Nullable Resource<Image> blockLimeCandle() {
         return null;
     }
 
-    default @Nullable ImageResource blockLimeCandleLit() {
+    default @Nullable Resource<Image> blockLimeCandleLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockLimeConcrete() {
+    default @Nullable Resource<Image> blockLimeConcrete() {
         return null;
     }
 
-    default @Nullable ImageResource blockLimeConcretePowder() {
+    default @Nullable Resource<Image> blockLimeConcretePowder() {
         return null;
     }
 
-    default @Nullable ImageResource blockLimeGlazedTerracotta() {
+    default @Nullable Resource<Image> blockLimeGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockLimeShulkerBox() {
+    default @Nullable Resource<Image> blockLimeShulkerBox() {
         return null;
     }
 
-    default @Nullable ImageResource blockLimeStainedGlass() {
+    default @Nullable Resource<Image> blockLimeStainedGlass() {
         return null;
     }
 
-    default @Nullable ImageResource blockLimeStainedGlassPaneTop() {
+    default @Nullable Resource<Image> blockLimeStainedGlassPaneTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockLimeTerracotta() {
+    default @Nullable Resource<Image> blockLimeTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockLimeWool() {
+    default @Nullable Resource<Image> blockLimeWool() {
         return null;
     }
 
-    default @Nullable ImageResource blockLodestoneSide() {
+    default @Nullable Resource<Image> blockLodestoneSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockLodestoneTop() {
+    default @Nullable Resource<Image> blockLodestoneTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockLoomBottom() {
+    default @Nullable Resource<Image> blockLoomBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockLoomFront() {
+    default @Nullable Resource<Image> blockLoomFront() {
         return null;
     }
 
-    default @Nullable ImageResource blockLoomSide() {
+    default @Nullable Resource<Image> blockLoomSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockLoomTop() {
+    default @Nullable Resource<Image> blockLoomTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockMagentaBedFootEast() {
+    default @Nullable Resource<Image> blockMagentaBedFootEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockMagentaBedFootSouth() {
+    default @Nullable Resource<Image> blockMagentaBedFootSouth() {
         return null;
     }
 
-    default @Nullable ImageResource blockMagentaBedFootUp() {
+    default @Nullable Resource<Image> blockMagentaBedFootUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockMagentaBedFootWest() {
+    default @Nullable Resource<Image> blockMagentaBedFootWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockMagentaBedHeadEast() {
+    default @Nullable Resource<Image> blockMagentaBedHeadEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockMagentaBedHeadUp() {
+    default @Nullable Resource<Image> blockMagentaBedHeadUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockMagentaBedHeadWest() {
+    default @Nullable Resource<Image> blockMagentaBedHeadWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockMagentaCandle() {
+    default @Nullable Resource<Image> blockMagentaCandle() {
         return null;
     }
 
-    default @Nullable ImageResource blockMagentaCandleLit() {
+    default @Nullable Resource<Image> blockMagentaCandleLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockMagentaConcrete() {
+    default @Nullable Resource<Image> blockMagentaConcrete() {
         return null;
     }
 
-    default @Nullable ImageResource blockMagentaConcretePowder() {
+    default @Nullable Resource<Image> blockMagentaConcretePowder() {
         return null;
     }
 
-    default @Nullable ImageResource blockMagentaGlazedTerracotta() {
+    default @Nullable Resource<Image> blockMagentaGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockMagentaShulkerBox() {
+    default @Nullable Resource<Image> blockMagentaShulkerBox() {
         return null;
     }
 
-    default @Nullable ImageResource blockMagentaStainedGlass() {
+    default @Nullable Resource<Image> blockMagentaStainedGlass() {
         return null;
     }
 
-    default @Nullable ImageResource blockMagentaStainedGlassPaneTop() {
+    default @Nullable Resource<Image> blockMagentaStainedGlassPaneTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockMagentaTerracotta() {
+    default @Nullable Resource<Image> blockMagentaTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockMagentaWool() {
+    default @Nullable Resource<Image> blockMagentaWool() {
         return null;
     }
 
-    default @Nullable ImageResource blockMagma() {
+    default @Nullable Resource<Image> blockMagma() {
         return null;
     }
 
-    default @Nullable ImageResource blockMangroveDoorBottom() {
+    default @Nullable Resource<Image> blockMangroveDoorBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockMangroveDoorTop() {
+    default @Nullable Resource<Image> blockMangroveDoorTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockMangroveHangingSign() {
+    default @Nullable Resource<Image> blockMangroveHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockMangroveLeaves() {
+    default @Nullable Resource<Image> blockMangroveLeaves() {
         return null;
     }
 
-    default @Nullable ImageResource blockMangroveLog() {
+    default @Nullable Resource<Image> blockMangroveLog() {
         return null;
     }
 
-    default @Nullable ImageResource blockMangroveLogTop() {
+    default @Nullable Resource<Image> blockMangroveLogTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockMangrovePlanks() {
+    default @Nullable Resource<Image> blockMangrovePlanks() {
         return null;
     }
 
-    default @Nullable ImageResource blockMangrovePropagule() {
+    default @Nullable Resource<Image> blockMangrovePropagule() {
         return null;
     }
 
-    default @Nullable ImageResource blockMangrovePropaguleHanging() {
+    default @Nullable Resource<Image> blockMangrovePropaguleHanging() {
         return null;
     }
 
-    default @Nullable ImageResource blockMangroveRootsSide() {
+    default @Nullable Resource<Image> blockMangroveRootsSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockMangroveRootsTop() {
+    default @Nullable Resource<Image> blockMangroveRootsTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockMangroveShelf() {
+    default @Nullable Resource<Image> blockMangroveShelf() {
         return null;
     }
 
-    default @Nullable ImageResource blockMangroveSign() {
+    default @Nullable Resource<Image> blockMangroveSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockMangroveTrapdoor() {
+    default @Nullable Resource<Image> blockMangroveTrapdoor() {
         return null;
     }
 
-    default @Nullable ImageResource blockMediumAmethystBud() {
+    default @Nullable Resource<Image> blockMediumAmethystBud() {
         return null;
     }
 
-    default @Nullable ImageResource blockMelonSide() {
+    default @Nullable Resource<Image> blockMelonSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockMelonStem() {
+    default @Nullable Resource<Image> blockMelonStem() {
         return null;
     }
 
-    default @Nullable ImageResource blockMelonTop() {
+    default @Nullable Resource<Image> blockMelonTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockMossBlock() {
+    default @Nullable Resource<Image> blockMossBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockMossyCobblestone() {
+    default @Nullable Resource<Image> blockMossyCobblestone() {
         return null;
     }
 
-    default @Nullable ImageResource blockMossyStoneBricks() {
+    default @Nullable Resource<Image> blockMossyStoneBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockMud() {
+    default @Nullable Resource<Image> blockMud() {
         return null;
     }
 
-    default @Nullable ImageResource blockMudBricks() {
+    default @Nullable Resource<Image> blockMudBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockMuddyMangroveRootsSide() {
+    default @Nullable Resource<Image> blockMuddyMangroveRootsSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockMuddyMangroveRootsTop() {
+    default @Nullable Resource<Image> blockMuddyMangroveRootsTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockMushroomBlockInside() {
+    default @Nullable Resource<Image> blockMushroomBlockInside() {
         return null;
     }
 
-    default @Nullable ImageResource blockMushroomStem() {
+    default @Nullable Resource<Image> blockMushroomStem() {
         return null;
     }
 
-    default @Nullable ImageResource blockMyceliumSide() {
+    default @Nullable Resource<Image> blockMyceliumSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockMyceliumTop() {
+    default @Nullable Resource<Image> blockMyceliumTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockNetherBricks() {
+    default @Nullable Resource<Image> blockNetherBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockNetherGoldOre() {
+    default @Nullable Resource<Image> blockNetherGoldOre() {
         return null;
     }
 
-    default @Nullable ImageResource blockNetherPortal() {
+    default @Nullable Resource<Image> blockNetherPortal() {
         return null;
     }
 
-    default @Nullable ImageResource blockNetherQuartzOre() {
+    default @Nullable Resource<Image> blockNetherQuartzOre() {
         return null;
     }
 
-    default @Nullable ImageResource blockNetherSprouts() {
+    default @Nullable Resource<Image> blockNetherSprouts() {
         return null;
     }
 
-    default @Nullable ImageResource blockNetherWartBlock() {
+    default @Nullable Resource<Image> blockNetherWartBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockNetherWartStage0() {
+    default @Nullable Resource<Image> blockNetherWartStage0() {
         return null;
     }
 
-    default @Nullable ImageResource blockNetherWartStage1() {
+    default @Nullable Resource<Image> blockNetherWartStage1() {
         return null;
     }
 
-    default @Nullable ImageResource blockNetherWartStage2() {
+    default @Nullable Resource<Image> blockNetherWartStage2() {
         return null;
     }
 
-    default @Nullable ImageResource blockNetheriteBlock() {
+    default @Nullable Resource<Image> blockNetheriteBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockNetherrack() {
+    default @Nullable Resource<Image> blockNetherrack() {
         return null;
     }
 
-    default @Nullable ImageResource blockNoteBlock() {
+    default @Nullable Resource<Image> blockNoteBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockOakDoorBottom() {
+    default @Nullable Resource<Image> blockOakDoorBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockOakDoorTop() {
+    default @Nullable Resource<Image> blockOakDoorTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockOakHangingSign() {
+    default @Nullable Resource<Image> blockOakHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockOakLeaves() {
+    default @Nullable Resource<Image> blockOakLeaves() {
         return null;
     }
 
-    default @Nullable ImageResource blockOakLog() {
+    default @Nullable Resource<Image> blockOakLog() {
         return null;
     }
 
-    default @Nullable ImageResource blockOakLogTop() {
+    default @Nullable Resource<Image> blockOakLogTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockOakPlanks() {
+    default @Nullable Resource<Image> blockOakPlanks() {
         return null;
     }
 
-    default @Nullable ImageResource blockOakSapling() {
+    default @Nullable Resource<Image> blockOakSapling() {
         return null;
     }
 
-    default @Nullable ImageResource blockOakShelf() {
+    default @Nullable Resource<Image> blockOakShelf() {
         return null;
     }
 
-    default @Nullable ImageResource blockOakSign() {
+    default @Nullable Resource<Image> blockOakSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockOakTrapdoor() {
+    default @Nullable Resource<Image> blockOakTrapdoor() {
         return null;
     }
 
-    default @Nullable ImageResource blockObserverBack() {
+    default @Nullable Resource<Image> blockObserverBack() {
         return null;
     }
 
-    default @Nullable ImageResource blockObserverBackOn() {
+    default @Nullable Resource<Image> blockObserverBackOn() {
         return null;
     }
 
-    default @Nullable ImageResource blockObserverFront() {
+    default @Nullable Resource<Image> blockObserverFront() {
         return null;
     }
 
-    default @Nullable ImageResource blockObserverSide() {
+    default @Nullable Resource<Image> blockObserverSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockObserverTop() {
+    default @Nullable Resource<Image> blockObserverTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockObsidian() {
+    default @Nullable Resource<Image> blockObsidian() {
         return null;
     }
 
-    default @Nullable ImageResource blockOchreFroglightSide() {
+    default @Nullable Resource<Image> blockOchreFroglightSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockOchreFroglightTop() {
+    default @Nullable Resource<Image> blockOchreFroglightTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockOpenEyeblossom() {
+    default @Nullable Resource<Image> blockOpenEyeblossom() {
         return null;
     }
 
-    default @Nullable ImageResource blockOpenEyeblossomEmissive() {
+    default @Nullable Resource<Image> blockOpenEyeblossomEmissive() {
         return null;
     }
 
-    default @Nullable ImageResource blockOrangeBedFootEast() {
+    default @Nullable Resource<Image> blockOrangeBedFootEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockOrangeBedFootSouth() {
+    default @Nullable Resource<Image> blockOrangeBedFootSouth() {
         return null;
     }
 
-    default @Nullable ImageResource blockOrangeBedFootUp() {
+    default @Nullable Resource<Image> blockOrangeBedFootUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockOrangeBedFootWest() {
+    default @Nullable Resource<Image> blockOrangeBedFootWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockOrangeBedHeadEast() {
+    default @Nullable Resource<Image> blockOrangeBedHeadEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockOrangeBedHeadUp() {
+    default @Nullable Resource<Image> blockOrangeBedHeadUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockOrangeBedHeadWest() {
+    default @Nullable Resource<Image> blockOrangeBedHeadWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockOrangeCandle() {
+    default @Nullable Resource<Image> blockOrangeCandle() {
         return null;
     }
 
-    default @Nullable ImageResource blockOrangeCandleLit() {
+    default @Nullable Resource<Image> blockOrangeCandleLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockOrangeConcrete() {
+    default @Nullable Resource<Image> blockOrangeConcrete() {
         return null;
     }
 
-    default @Nullable ImageResource blockOrangeConcretePowder() {
+    default @Nullable Resource<Image> blockOrangeConcretePowder() {
         return null;
     }
 
-    default @Nullable ImageResource blockOrangeGlazedTerracotta() {
+    default @Nullable Resource<Image> blockOrangeGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockOrangePoplarLeaves() {
+    default @Nullable Resource<Image> blockOrangePoplarLeaves() {
         return null;
     }
 
-    default @Nullable ImageResource blockOrangeShulkerBox() {
+    default @Nullable Resource<Image> blockOrangeShulkerBox() {
         return null;
     }
 
-    default @Nullable ImageResource blockOrangeStainedGlass() {
+    default @Nullable Resource<Image> blockOrangeStainedGlass() {
         return null;
     }
 
-    default @Nullable ImageResource blockOrangeStainedGlassPaneTop() {
+    default @Nullable Resource<Image> blockOrangeStainedGlassPaneTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockOrangeTerracotta() {
+    default @Nullable Resource<Image> blockOrangeTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockOrangeTulip() {
+    default @Nullable Resource<Image> blockOrangeTulip() {
         return null;
     }
 
-    default @Nullable ImageResource blockOrangeWool() {
+    default @Nullable Resource<Image> blockOrangeWool() {
         return null;
     }
 
-    default @Nullable ImageResource blockOxeyeDaisy() {
+    default @Nullable Resource<Image> blockOxeyeDaisy() {
         return null;
     }
 
-    default @Nullable ImageResource blockOxidizedChiseledCopper() {
+    default @Nullable Resource<Image> blockOxidizedChiseledCopper() {
         return null;
     }
 
-    default @Nullable ImageResource blockOxidizedCopper() {
+    default @Nullable Resource<Image> blockOxidizedCopper() {
         return null;
     }
 
-    default @Nullable ImageResource blockOxidizedCopperBars() {
+    default @Nullable Resource<Image> blockOxidizedCopperBars() {
         return null;
     }
 
-    default @Nullable ImageResource blockOxidizedCopperBulb() {
+    default @Nullable Resource<Image> blockOxidizedCopperBulb() {
         return null;
     }
 
-    default @Nullable ImageResource blockOxidizedCopperBulbLit() {
+    default @Nullable Resource<Image> blockOxidizedCopperBulbLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockOxidizedCopperBulbLitPowered() {
+    default @Nullable Resource<Image> blockOxidizedCopperBulbLitPowered() {
         return null;
     }
 
-    default @Nullable ImageResource blockOxidizedCopperBulbPowered() {
+    default @Nullable Resource<Image> blockOxidizedCopperBulbPowered() {
         return null;
     }
 
-    default @Nullable ImageResource blockOxidizedCopperChain() {
+    default @Nullable Resource<Image> blockOxidizedCopperChain() {
         return null;
     }
 
-    default @Nullable ImageResource blockOxidizedCopperDoorBottom() {
+    default @Nullable Resource<Image> blockOxidizedCopperDoorBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockOxidizedCopperDoorTop() {
+    default @Nullable Resource<Image> blockOxidizedCopperDoorTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockOxidizedCopperGrate() {
+    default @Nullable Resource<Image> blockOxidizedCopperGrate() {
         return null;
     }
 
-    default @Nullable ImageResource blockOxidizedCopperLantern() {
+    default @Nullable Resource<Image> blockOxidizedCopperLantern() {
         return null;
     }
 
-    default @Nullable ImageResource blockOxidizedCopperTrapdoor() {
+    default @Nullable Resource<Image> blockOxidizedCopperTrapdoor() {
         return null;
     }
 
-    default @Nullable ImageResource blockOxidizedCutCopper() {
+    default @Nullable Resource<Image> blockOxidizedCutCopper() {
         return null;
     }
 
-    default @Nullable ImageResource blockOxidizedLightningRod() {
+    default @Nullable Resource<Image> blockOxidizedLightningRod() {
         return null;
     }
 
-    default @Nullable ImageResource blockPackedIce() {
+    default @Nullable Resource<Image> blockPackedIce() {
         return null;
     }
 
-    default @Nullable ImageResource blockPackedIceBricks() {
+    default @Nullable Resource<Image> blockPackedIceBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockPackedMud() {
+    default @Nullable Resource<Image> blockPackedMud() {
         return null;
     }
 
-    default @Nullable ImageResource blockPaleHangingMoss() {
+    default @Nullable Resource<Image> blockPaleHangingMoss() {
         return null;
     }
 
-    default @Nullable ImageResource blockPaleHangingMossTip() {
+    default @Nullable Resource<Image> blockPaleHangingMossTip() {
         return null;
     }
 
-    default @Nullable ImageResource blockPaleMossBlock() {
+    default @Nullable Resource<Image> blockPaleMossBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockPaleMossCarpet() {
+    default @Nullable Resource<Image> blockPaleMossCarpet() {
         return null;
     }
 
-    default @Nullable ImageResource blockPaleMossCarpetSideSmall() {
+    default @Nullable Resource<Image> blockPaleMossCarpetSideSmall() {
         return null;
     }
 
-    default @Nullable ImageResource blockPaleMossCarpetSideTall() {
+    default @Nullable Resource<Image> blockPaleMossCarpetSideTall() {
         return null;
     }
 
-    default @Nullable ImageResource blockPaleOakDoorBottom() {
+    default @Nullable Resource<Image> blockPaleOakDoorBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockPaleOakDoorTop() {
+    default @Nullable Resource<Image> blockPaleOakDoorTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockPaleOakHangingSign() {
+    default @Nullable Resource<Image> blockPaleOakHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockPaleOakLeaves() {
+    default @Nullable Resource<Image> blockPaleOakLeaves() {
         return null;
     }
 
-    default @Nullable ImageResource blockPaleOakLog() {
+    default @Nullable Resource<Image> blockPaleOakLog() {
         return null;
     }
 
-    default @Nullable ImageResource blockPaleOakLogTop() {
+    default @Nullable Resource<Image> blockPaleOakLogTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockPaleOakPlanks() {
+    default @Nullable Resource<Image> blockPaleOakPlanks() {
         return null;
     }
 
-    default @Nullable ImageResource blockPaleOakSapling() {
+    default @Nullable Resource<Image> blockPaleOakSapling() {
         return null;
     }
 
-    default @Nullable ImageResource blockPaleOakShelf() {
+    default @Nullable Resource<Image> blockPaleOakShelf() {
         return null;
     }
 
-    default @Nullable ImageResource blockPaleOakSign() {
+    default @Nullable Resource<Image> blockPaleOakSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockPaleOakTrapdoor() {
+    default @Nullable Resource<Image> blockPaleOakTrapdoor() {
         return null;
     }
 
-    default @Nullable ImageResource blockPearlescentFroglightSide() {
+    default @Nullable Resource<Image> blockPearlescentFroglightSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockPearlescentFroglightTop() {
+    default @Nullable Resource<Image> blockPearlescentFroglightTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockPeonyBottom() {
+    default @Nullable Resource<Image> blockPeonyBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockPeonyTop() {
+    default @Nullable Resource<Image> blockPeonyTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockPinkBedFootEast() {
+    default @Nullable Resource<Image> blockPinkBedFootEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockPinkBedFootSouth() {
+    default @Nullable Resource<Image> blockPinkBedFootSouth() {
         return null;
     }
 
-    default @Nullable ImageResource blockPinkBedFootUp() {
+    default @Nullable Resource<Image> blockPinkBedFootUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockPinkBedFootWest() {
+    default @Nullable Resource<Image> blockPinkBedFootWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockPinkBedHeadEast() {
+    default @Nullable Resource<Image> blockPinkBedHeadEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockPinkBedHeadUp() {
+    default @Nullable Resource<Image> blockPinkBedHeadUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockPinkBedHeadWest() {
+    default @Nullable Resource<Image> blockPinkBedHeadWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockPinkCandle() {
+    default @Nullable Resource<Image> blockPinkCandle() {
         return null;
     }
 
-    default @Nullable ImageResource blockPinkCandleLit() {
+    default @Nullable Resource<Image> blockPinkCandleLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockPinkConcrete() {
+    default @Nullable Resource<Image> blockPinkConcrete() {
         return null;
     }
 
-    default @Nullable ImageResource blockPinkConcretePowder() {
+    default @Nullable Resource<Image> blockPinkConcretePowder() {
         return null;
     }
 
-    default @Nullable ImageResource blockPinkGlazedTerracotta() {
+    default @Nullable Resource<Image> blockPinkGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockPinkPetals() {
+    default @Nullable Resource<Image> blockPinkPetals() {
         return null;
     }
 
-    default @Nullable ImageResource blockPinkPetalsStem() {
+    default @Nullable Resource<Image> blockPinkPetalsStem() {
         return null;
     }
 
-    default @Nullable ImageResource blockPinkShulkerBox() {
+    default @Nullable Resource<Image> blockPinkShulkerBox() {
         return null;
     }
 
-    default @Nullable ImageResource blockPinkStainedGlass() {
+    default @Nullable Resource<Image> blockPinkStainedGlass() {
         return null;
     }
 
-    default @Nullable ImageResource blockPinkStainedGlassPaneTop() {
+    default @Nullable Resource<Image> blockPinkStainedGlassPaneTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockPinkTerracotta() {
+    default @Nullable Resource<Image> blockPinkTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockPinkTulip() {
+    default @Nullable Resource<Image> blockPinkTulip() {
         return null;
     }
 
-    default @Nullable ImageResource blockPinkWool() {
+    default @Nullable Resource<Image> blockPinkWool() {
         return null;
     }
 
-    default @Nullable ImageResource blockPistonBottom() {
+    default @Nullable Resource<Image> blockPistonBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockPistonInner() {
+    default @Nullable Resource<Image> blockPistonInner() {
         return null;
     }
 
-    default @Nullable ImageResource blockPistonSide() {
+    default @Nullable Resource<Image> blockPistonSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockPistonTop() {
+    default @Nullable Resource<Image> blockPistonTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockPistonTopSticky() {
+    default @Nullable Resource<Image> blockPistonTopSticky() {
         return null;
     }
 
-    default @Nullable ImageResource blockPitcherCropBottom() {
+    default @Nullable Resource<Image> blockPitcherCropBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockPitcherCropBottomStage1() {
+    default @Nullable Resource<Image> blockPitcherCropBottomStage1() {
         return null;
     }
 
-    default @Nullable ImageResource blockPitcherCropBottomStage2() {
+    default @Nullable Resource<Image> blockPitcherCropBottomStage2() {
         return null;
     }
 
-    default @Nullable ImageResource blockPitcherCropBottomStage3() {
+    default @Nullable Resource<Image> blockPitcherCropBottomStage3() {
         return null;
     }
 
-    default @Nullable ImageResource blockPitcherCropBottomStage4() {
+    default @Nullable Resource<Image> blockPitcherCropBottomStage4() {
         return null;
     }
 
-    default @Nullable ImageResource blockPitcherCropSide() {
+    default @Nullable Resource<Image> blockPitcherCropSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockPitcherCropTop() {
+    default @Nullable Resource<Image> blockPitcherCropTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockPitcherCropTopStage3() {
+    default @Nullable Resource<Image> blockPitcherCropTopStage3() {
         return null;
     }
 
-    default @Nullable ImageResource blockPitcherCropTopStage4() {
+    default @Nullable Resource<Image> blockPitcherCropTopStage4() {
         return null;
     }
 
-    default @Nullable ImageResource blockPodzolSide() {
+    default @Nullable Resource<Image> blockPodzolSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockPodzolTop() {
+    default @Nullable Resource<Image> blockPodzolTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockPointedDripstoneDownBase() {
+    default @Nullable Resource<Image> blockPointedDripstoneDownBase() {
         return null;
     }
 
-    default @Nullable ImageResource blockPointedDripstoneDownFrustum() {
+    default @Nullable Resource<Image> blockPointedDripstoneDownFrustum() {
         return null;
     }
 
-    default @Nullable ImageResource blockPointedDripstoneDownMiddle() {
+    default @Nullable Resource<Image> blockPointedDripstoneDownMiddle() {
         return null;
     }
 
-    default @Nullable ImageResource blockPointedDripstoneDownTip() {
+    default @Nullable Resource<Image> blockPointedDripstoneDownTip() {
         return null;
     }
 
-    default @Nullable ImageResource blockPointedDripstoneDownTipMerge() {
+    default @Nullable Resource<Image> blockPointedDripstoneDownTipMerge() {
         return null;
     }
 
-    default @Nullable ImageResource blockPointedDripstoneUpBase() {
+    default @Nullable Resource<Image> blockPointedDripstoneUpBase() {
         return null;
     }
 
-    default @Nullable ImageResource blockPointedDripstoneUpFrustum() {
+    default @Nullable Resource<Image> blockPointedDripstoneUpFrustum() {
         return null;
     }
 
-    default @Nullable ImageResource blockPointedDripstoneUpMiddle() {
+    default @Nullable Resource<Image> blockPointedDripstoneUpMiddle() {
         return null;
     }
 
-    default @Nullable ImageResource blockPointedDripstoneUpTip() {
+    default @Nullable Resource<Image> blockPointedDripstoneUpTip() {
         return null;
     }
 
-    default @Nullable ImageResource blockPointedDripstoneUpTipMerge() {
+    default @Nullable Resource<Image> blockPointedDripstoneUpTipMerge() {
         return null;
     }
 
-    default @Nullable ImageResource blockPolishedAndesite() {
+    default @Nullable Resource<Image> blockPolishedAndesite() {
         return null;
     }
 
-    default @Nullable ImageResource blockPolishedBasaltSide() {
+    default @Nullable Resource<Image> blockPolishedBasaltSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockPolishedBasaltTop() {
+    default @Nullable Resource<Image> blockPolishedBasaltTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockPolishedBlackstone() {
+    default @Nullable Resource<Image> blockPolishedBlackstone() {
         return null;
     }
 
-    default @Nullable ImageResource blockPolishedBlackstoneBricks() {
+    default @Nullable Resource<Image> blockPolishedBlackstoneBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockPolishedCalcite() {
+    default @Nullable Resource<Image> blockPolishedCalcite() {
         return null;
     }
 
-    default @Nullable ImageResource blockPolishedCalciteBricks() {
+    default @Nullable Resource<Image> blockPolishedCalciteBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockPolishedCalciteSlabSide() {
+    default @Nullable Resource<Image> blockPolishedCalciteSlabSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockPolishedCinnabar() {
+    default @Nullable Resource<Image> blockPolishedCinnabar() {
         return null;
     }
 
-    default @Nullable ImageResource blockPolishedDeepslate() {
+    default @Nullable Resource<Image> blockPolishedDeepslate() {
         return null;
     }
 
-    default @Nullable ImageResource blockPolishedDiorite() {
+    default @Nullable Resource<Image> blockPolishedDiorite() {
         return null;
     }
 
-    default @Nullable ImageResource blockPolishedGranite() {
+    default @Nullable Resource<Image> blockPolishedGranite() {
         return null;
     }
 
-    default @Nullable ImageResource blockPolishedSulfur() {
+    default @Nullable Resource<Image> blockPolishedSulfur() {
         return null;
     }
 
-    default @Nullable ImageResource blockPolishedTuff() {
+    default @Nullable Resource<Image> blockPolishedTuff() {
         return null;
     }
 
-    default @Nullable ImageResource blockPoplarDoorBottom() {
+    default @Nullable Resource<Image> blockPoplarDoorBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockPoplarDoorTop() {
+    default @Nullable Resource<Image> blockPoplarDoorTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockPoplarHangingSign() {
+    default @Nullable Resource<Image> blockPoplarHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockPoplarLog() {
+    default @Nullable Resource<Image> blockPoplarLog() {
         return null;
     }
 
-    default @Nullable ImageResource blockPoplarLogTop() {
+    default @Nullable Resource<Image> blockPoplarLogTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockPoplarPlanks() {
+    default @Nullable Resource<Image> blockPoplarPlanks() {
         return null;
     }
 
-    default @Nullable ImageResource blockPoplarSapling() {
+    default @Nullable Resource<Image> blockPoplarSapling() {
         return null;
     }
 
-    default @Nullable ImageResource blockPoplarShelf() {
+    default @Nullable Resource<Image> blockPoplarShelf() {
         return null;
     }
 
-    default @Nullable ImageResource blockPoplarSign() {
+    default @Nullable Resource<Image> blockPoplarSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockPoplarTrapdoor() {
+    default @Nullable Resource<Image> blockPoplarTrapdoor() {
         return null;
     }
 
-    default @Nullable ImageResource blockPoppy() {
+    default @Nullable Resource<Image> blockPoppy() {
         return null;
     }
 
-    default @Nullable ImageResource blockPotatoesStage0() {
+    default @Nullable Resource<Image> blockPotatoesStage0() {
         return null;
     }
 
-    default @Nullable ImageResource blockPotatoesStage1() {
+    default @Nullable Resource<Image> blockPotatoesStage1() {
         return null;
     }
 
-    default @Nullable ImageResource blockPotatoesStage2() {
+    default @Nullable Resource<Image> blockPotatoesStage2() {
         return null;
     }
 
-    default @Nullable ImageResource blockPotatoesStage3() {
+    default @Nullable Resource<Image> blockPotatoesStage3() {
         return null;
     }
 
-    default @Nullable ImageResource blockPotentSulfur() {
+    default @Nullable Resource<Image> blockPotentSulfur() {
         return null;
     }
 
-    default @Nullable ImageResource blockPottedAzaleaBushPlant() {
+    default @Nullable Resource<Image> blockPottedAzaleaBushPlant() {
         return null;
     }
 
-    default @Nullable ImageResource blockPottedAzaleaBushSide() {
+    default @Nullable Resource<Image> blockPottedAzaleaBushSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockPottedAzaleaBushTop() {
+    default @Nullable Resource<Image> blockPottedAzaleaBushTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockPottedFloweringAzaleaBushPlant() {
+    default @Nullable Resource<Image> blockPottedFloweringAzaleaBushPlant() {
         return null;
     }
 
-    default @Nullable ImageResource blockPottedFloweringAzaleaBushSide() {
+    default @Nullable Resource<Image> blockPottedFloweringAzaleaBushSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockPottedFloweringAzaleaBushTop() {
+    default @Nullable Resource<Image> blockPottedFloweringAzaleaBushTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockPowderSnow() {
+    default @Nullable Resource<Image> blockPowderSnow() {
         return null;
     }
 
-    default @Nullable ImageResource blockPoweredRail() {
+    default @Nullable Resource<Image> blockPoweredRail() {
         return null;
     }
 
-    default @Nullable ImageResource blockPoweredRailOn() {
+    default @Nullable Resource<Image> blockPoweredRailOn() {
         return null;
     }
 
-    default @Nullable ImageResource blockPrismarine() {
+    default @Nullable Resource<Image> blockPrismarine() {
         return null;
     }
 
-    default @Nullable ImageResource blockPrismarineBricks() {
+    default @Nullable Resource<Image> blockPrismarineBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockPumpkinSide() {
+    default @Nullable Resource<Image> blockPumpkinSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockPumpkinStem() {
+    default @Nullable Resource<Image> blockPumpkinStem() {
         return null;
     }
 
-    default @Nullable ImageResource blockPumpkinTop() {
+    default @Nullable Resource<Image> blockPumpkinTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockPurpleBedFootEast() {
+    default @Nullable Resource<Image> blockPurpleBedFootEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockPurpleBedFootSouth() {
+    default @Nullable Resource<Image> blockPurpleBedFootSouth() {
         return null;
     }
 
-    default @Nullable ImageResource blockPurpleBedFootUp() {
+    default @Nullable Resource<Image> blockPurpleBedFootUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockPurpleBedFootWest() {
+    default @Nullable Resource<Image> blockPurpleBedFootWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockPurpleBedHeadEast() {
+    default @Nullable Resource<Image> blockPurpleBedHeadEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockPurpleBedHeadUp() {
+    default @Nullable Resource<Image> blockPurpleBedHeadUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockPurpleBedHeadWest() {
+    default @Nullable Resource<Image> blockPurpleBedHeadWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockPurpleCandle() {
+    default @Nullable Resource<Image> blockPurpleCandle() {
         return null;
     }
 
-    default @Nullable ImageResource blockPurpleCandleLit() {
+    default @Nullable Resource<Image> blockPurpleCandleLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockPurpleConcrete() {
+    default @Nullable Resource<Image> blockPurpleConcrete() {
         return null;
     }
 
-    default @Nullable ImageResource blockPurpleConcretePowder() {
+    default @Nullable Resource<Image> blockPurpleConcretePowder() {
         return null;
     }
 
-    default @Nullable ImageResource blockPurpleGlazedTerracotta() {
+    default @Nullable Resource<Image> blockPurpleGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockPurpleShulkerBox() {
+    default @Nullable Resource<Image> blockPurpleShulkerBox() {
         return null;
     }
 
-    default @Nullable ImageResource blockPurpleStainedGlass() {
+    default @Nullable Resource<Image> blockPurpleStainedGlass() {
         return null;
     }
 
-    default @Nullable ImageResource blockPurpleStainedGlassPaneTop() {
+    default @Nullable Resource<Image> blockPurpleStainedGlassPaneTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockPurpleTerracotta() {
+    default @Nullable Resource<Image> blockPurpleTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockPurpleWool() {
+    default @Nullable Resource<Image> blockPurpleWool() {
         return null;
     }
 
-    default @Nullable ImageResource blockPurpurBlock() {
+    default @Nullable Resource<Image> blockPurpurBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockPurpurPillar() {
+    default @Nullable Resource<Image> blockPurpurPillar() {
         return null;
     }
 
-    default @Nullable ImageResource blockPurpurPillarSide() {
+    default @Nullable Resource<Image> blockPurpurPillarSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockPurpurPillarTop() {
+    default @Nullable Resource<Image> blockPurpurPillarTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockQuartzBlockBottom() {
+    default @Nullable Resource<Image> blockQuartzBlockBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockQuartzBlockSide() {
+    default @Nullable Resource<Image> blockQuartzBlockSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockQuartzBlockTop() {
+    default @Nullable Resource<Image> blockQuartzBlockTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockQuartzBricks() {
+    default @Nullable Resource<Image> blockQuartzBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockQuartzPillar() {
+    default @Nullable Resource<Image> blockQuartzPillar() {
         return null;
     }
 
-    default @Nullable ImageResource blockQuartzPillarSide() {
+    default @Nullable Resource<Image> blockQuartzPillarSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockQuartzPillarTop() {
+    default @Nullable Resource<Image> blockQuartzPillarTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockRail() {
+    default @Nullable Resource<Image> blockRail() {
         return null;
     }
 
-    default @Nullable ImageResource blockRailCorner() {
+    default @Nullable Resource<Image> blockRailCorner() {
         return null;
     }
 
-    default @Nullable ImageResource blockRawCopperBlock() {
+    default @Nullable Resource<Image> blockRawCopperBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockRawGoldBlock() {
+    default @Nullable Resource<Image> blockRawGoldBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockRawIronBlock() {
+    default @Nullable Resource<Image> blockRawIronBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedBedFootEast() {
+    default @Nullable Resource<Image> blockRedBedFootEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedBedFootSouth() {
+    default @Nullable Resource<Image> blockRedBedFootSouth() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedBedFootUp() {
+    default @Nullable Resource<Image> blockRedBedFootUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedBedFootWest() {
+    default @Nullable Resource<Image> blockRedBedFootWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedBedHeadEast() {
+    default @Nullable Resource<Image> blockRedBedHeadEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedBedHeadUp() {
+    default @Nullable Resource<Image> blockRedBedHeadUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedBedHeadWest() {
+    default @Nullable Resource<Image> blockRedBedHeadWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedCandle() {
+    default @Nullable Resource<Image> blockRedCandle() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedCandleLit() {
+    default @Nullable Resource<Image> blockRedCandleLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedConcrete() {
+    default @Nullable Resource<Image> blockRedConcrete() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedConcretePowder() {
+    default @Nullable Resource<Image> blockRedConcretePowder() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedGlazedTerracotta() {
+    default @Nullable Resource<Image> blockRedGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedMushroom() {
+    default @Nullable Resource<Image> blockRedMushroom() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedMushroomBlock() {
+    default @Nullable Resource<Image> blockRedMushroomBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedNetherBricks() {
+    default @Nullable Resource<Image> blockRedNetherBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedPoplarLeaves() {
+    default @Nullable Resource<Image> blockRedPoplarLeaves() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedSand() {
+    default @Nullable Resource<Image> blockRedSand() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedSandstone() {
+    default @Nullable Resource<Image> blockRedSandstone() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedSandstoneBottom() {
+    default @Nullable Resource<Image> blockRedSandstoneBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedSandstoneTop() {
+    default @Nullable Resource<Image> blockRedSandstoneTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedShrub() {
+    default @Nullable Resource<Image> blockRedShrub() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedShulkerBox() {
+    default @Nullable Resource<Image> blockRedShulkerBox() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedStainedGlass() {
+    default @Nullable Resource<Image> blockRedStainedGlass() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedStainedGlassPaneTop() {
+    default @Nullable Resource<Image> blockRedStainedGlassPaneTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedTerracotta() {
+    default @Nullable Resource<Image> blockRedTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedTulip() {
+    default @Nullable Resource<Image> blockRedTulip() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedWool() {
+    default @Nullable Resource<Image> blockRedWool() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedstoneBlock() {
+    default @Nullable Resource<Image> blockRedstoneBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedstoneDustDot() {
+    default @Nullable Resource<Image> blockRedstoneDustDot() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedstoneDustLine0() {
+    default @Nullable Resource<Image> blockRedstoneDustLine0() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedstoneDustLine1() {
+    default @Nullable Resource<Image> blockRedstoneDustLine1() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedstoneDustOverlay() {
+    default @Nullable Resource<Image> blockRedstoneDustOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedstoneLamp() {
+    default @Nullable Resource<Image> blockRedstoneLamp() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedstoneLampOn() {
+    default @Nullable Resource<Image> blockRedstoneLampOn() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedstoneOre() {
+    default @Nullable Resource<Image> blockRedstoneOre() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedstoneTorch() {
+    default @Nullable Resource<Image> blockRedstoneTorch() {
         return null;
     }
 
-    default @Nullable ImageResource blockRedstoneTorchOff() {
+    default @Nullable Resource<Image> blockRedstoneTorchOff() {
         return null;
     }
 
-    default @Nullable ImageResource blockReinforcedDeepslateBottom() {
+    default @Nullable Resource<Image> blockReinforcedDeepslateBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockReinforcedDeepslateSide() {
+    default @Nullable Resource<Image> blockReinforcedDeepslateSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockReinforcedDeepslateTop() {
+    default @Nullable Resource<Image> blockReinforcedDeepslateTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockRepeater() {
+    default @Nullable Resource<Image> blockRepeater() {
         return null;
     }
 
-    default @Nullable ImageResource blockRepeaterOn() {
+    default @Nullable Resource<Image> blockRepeaterOn() {
         return null;
     }
 
-    default @Nullable ImageResource blockRepeatingCommandBlockBack() {
+    default @Nullable Resource<Image> blockRepeatingCommandBlockBack() {
         return null;
     }
 
-    default @Nullable ImageResource blockRepeatingCommandBlockConditional() {
+    default @Nullable Resource<Image> blockRepeatingCommandBlockConditional() {
         return null;
     }
 
-    default @Nullable ImageResource blockRepeatingCommandBlockFront() {
+    default @Nullable Resource<Image> blockRepeatingCommandBlockFront() {
         return null;
     }
 
-    default @Nullable ImageResource blockRepeatingCommandBlockSide() {
+    default @Nullable Resource<Image> blockRepeatingCommandBlockSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockResinBlock() {
+    default @Nullable Resource<Image> blockResinBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockResinBricks() {
+    default @Nullable Resource<Image> blockResinBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockResinClump() {
+    default @Nullable Resource<Image> blockResinClump() {
         return null;
     }
 
-    default @Nullable ImageResource blockRespawnAnchorBottom() {
+    default @Nullable Resource<Image> blockRespawnAnchorBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockRespawnAnchorSide0() {
+    default @Nullable Resource<Image> blockRespawnAnchorSide0() {
         return null;
     }
 
-    default @Nullable ImageResource blockRespawnAnchorSide1() {
+    default @Nullable Resource<Image> blockRespawnAnchorSide1() {
         return null;
     }
 
-    default @Nullable ImageResource blockRespawnAnchorSide2() {
+    default @Nullable Resource<Image> blockRespawnAnchorSide2() {
         return null;
     }
 
-    default @Nullable ImageResource blockRespawnAnchorSide3() {
+    default @Nullable Resource<Image> blockRespawnAnchorSide3() {
         return null;
     }
 
-    default @Nullable ImageResource blockRespawnAnchorSide4() {
+    default @Nullable Resource<Image> blockRespawnAnchorSide4() {
         return null;
     }
 
-    default @Nullable ImageResource blockRespawnAnchorTop() {
+    default @Nullable Resource<Image> blockRespawnAnchorTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockRespawnAnchorTopOff() {
+    default @Nullable Resource<Image> blockRespawnAnchorTopOff() {
         return null;
     }
 
-    default @Nullable ImageResource blockRootedDirt() {
+    default @Nullable Resource<Image> blockRootedDirt() {
         return null;
     }
 
-    default @Nullable ImageResource blockRoseBushBottom() {
+    default @Nullable Resource<Image> blockRoseBushBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockRoseBushTop() {
+    default @Nullable Resource<Image> blockRoseBushTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockSand() {
+    default @Nullable Resource<Image> blockSand() {
         return null;
     }
 
-    default @Nullable ImageResource blockSandstone() {
+    default @Nullable Resource<Image> blockSandstone() {
         return null;
     }
 
-    default @Nullable ImageResource blockSandstoneBottom() {
+    default @Nullable Resource<Image> blockSandstoneBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockSandstoneTop() {
+    default @Nullable Resource<Image> blockSandstoneTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockScaffoldingBottom() {
+    default @Nullable Resource<Image> blockScaffoldingBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockScaffoldingSide() {
+    default @Nullable Resource<Image> blockScaffoldingSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockScaffoldingTop() {
+    default @Nullable Resource<Image> blockScaffoldingTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockSculk() {
+    default @Nullable Resource<Image> blockSculk() {
         return null;
     }
 
-    default @Nullable ImageResource blockSculkCatalystBottom() {
+    default @Nullable Resource<Image> blockSculkCatalystBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockSculkCatalystSide() {
+    default @Nullable Resource<Image> blockSculkCatalystSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockSculkCatalystSideBloom() {
+    default @Nullable Resource<Image> blockSculkCatalystSideBloom() {
         return null;
     }
 
-    default @Nullable ImageResource blockSculkCatalystTop() {
+    default @Nullable Resource<Image> blockSculkCatalystTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockSculkCatalystTopBloom() {
+    default @Nullable Resource<Image> blockSculkCatalystTopBloom() {
         return null;
     }
 
-    default @Nullable ImageResource blockSculkSensorBottom() {
+    default @Nullable Resource<Image> blockSculkSensorBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockSculkSensorSide() {
+    default @Nullable Resource<Image> blockSculkSensorSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockSculkSensorTendrilActive() {
+    default @Nullable Resource<Image> blockSculkSensorTendrilActive() {
         return null;
     }
 
-    default @Nullable ImageResource blockSculkSensorTendrilInactive() {
+    default @Nullable Resource<Image> blockSculkSensorTendrilInactive() {
         return null;
     }
 
-    default @Nullable ImageResource blockSculkSensorTop() {
+    default @Nullable Resource<Image> blockSculkSensorTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockSculkShriekerBottom() {
+    default @Nullable Resource<Image> blockSculkShriekerBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockSculkShriekerCanSummonInnerTop() {
+    default @Nullable Resource<Image> blockSculkShriekerCanSummonInnerTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockSculkShriekerInnerTop() {
+    default @Nullable Resource<Image> blockSculkShriekerInnerTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockSculkShriekerSide() {
+    default @Nullable Resource<Image> blockSculkShriekerSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockSculkShriekerTop() {
+    default @Nullable Resource<Image> blockSculkShriekerTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockSculkVein() {
+    default @Nullable Resource<Image> blockSculkVein() {
         return null;
     }
 
-    default @Nullable ImageResource blockSeaLantern() {
+    default @Nullable Resource<Image> blockSeaLantern() {
         return null;
     }
 
-    default @Nullable ImageResource blockSeaPickle() {
+    default @Nullable Resource<Image> blockSeaPickle() {
         return null;
     }
 
-    default @Nullable ImageResource blockSeagrass() {
+    default @Nullable Resource<Image> blockSeagrass() {
         return null;
     }
 
-    default @Nullable ImageResource blockShelfMushroomParticle() {
+    default @Nullable Resource<Image> blockShelfMushroomParticle() {
         return null;
     }
 
-    default @Nullable ImageResource blockShelfMushroomStage0() {
+    default @Nullable Resource<Image> blockShelfMushroomStage0() {
         return null;
     }
 
-    default @Nullable ImageResource blockShelfMushroomStage1() {
+    default @Nullable Resource<Image> blockShelfMushroomStage1() {
         return null;
     }
 
-    default @Nullable ImageResource blockShortDryGrass() {
+    default @Nullable Resource<Image> blockShortDryGrass() {
         return null;
     }
 
-    default @Nullable ImageResource blockShortGrass() {
+    default @Nullable Resource<Image> blockShortGrass() {
         return null;
     }
 
-    default @Nullable ImageResource blockShroomlight() {
+    default @Nullable Resource<Image> blockShroomlight() {
         return null;
     }
 
-    default @Nullable ImageResource blockShulkerBox() {
+    default @Nullable Resource<Image> blockShulkerBox() {
         return null;
     }
 
-    default @Nullable ImageResource blockSlimeBlock() {
+    default @Nullable Resource<Image> blockSlimeBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockSmallAmethystBud() {
+    default @Nullable Resource<Image> blockSmallAmethystBud() {
         return null;
     }
 
-    default @Nullable ImageResource blockSmallDripleafSide() {
+    default @Nullable Resource<Image> blockSmallDripleafSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockSmallDripleafStemBottom() {
+    default @Nullable Resource<Image> blockSmallDripleafStemBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockSmallDripleafStemTop() {
+    default @Nullable Resource<Image> blockSmallDripleafStemTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockSmallDripleafTop() {
+    default @Nullable Resource<Image> blockSmallDripleafTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockSmithingTableBottom() {
+    default @Nullable Resource<Image> blockSmithingTableBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockSmithingTableFront() {
+    default @Nullable Resource<Image> blockSmithingTableFront() {
         return null;
     }
 
-    default @Nullable ImageResource blockSmithingTableSide() {
+    default @Nullable Resource<Image> blockSmithingTableSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockSmithingTableTop() {
+    default @Nullable Resource<Image> blockSmithingTableTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockSmokerBottom() {
+    default @Nullable Resource<Image> blockSmokerBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockSmokerFront() {
+    default @Nullable Resource<Image> blockSmokerFront() {
         return null;
     }
 
-    default @Nullable ImageResource blockSmokerFrontOn() {
+    default @Nullable Resource<Image> blockSmokerFrontOn() {
         return null;
     }
 
-    default @Nullable ImageResource blockSmokerSide() {
+    default @Nullable Resource<Image> blockSmokerSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockSmokerTop() {
+    default @Nullable Resource<Image> blockSmokerTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockSmoothBasalt() {
+    default @Nullable Resource<Image> blockSmoothBasalt() {
         return null;
     }
 
-    default @Nullable ImageResource blockSmoothStone() {
+    default @Nullable Resource<Image> blockSmoothStone() {
         return null;
     }
 
-    default @Nullable ImageResource blockSmoothStoneSlabSide() {
+    default @Nullable Resource<Image> blockSmoothStoneSlabSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockSnifferEggNotCrackedBottom() {
+    default @Nullable Resource<Image> blockSnifferEggNotCrackedBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockSnifferEggNotCrackedEast() {
+    default @Nullable Resource<Image> blockSnifferEggNotCrackedEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockSnifferEggNotCrackedNorth() {
+    default @Nullable Resource<Image> blockSnifferEggNotCrackedNorth() {
         return null;
     }
 
-    default @Nullable ImageResource blockSnifferEggNotCrackedSouth() {
+    default @Nullable Resource<Image> blockSnifferEggNotCrackedSouth() {
         return null;
     }
 
-    default @Nullable ImageResource blockSnifferEggNotCrackedTop() {
+    default @Nullable Resource<Image> blockSnifferEggNotCrackedTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockSnifferEggNotCrackedWest() {
+    default @Nullable Resource<Image> blockSnifferEggNotCrackedWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockSnifferEggSlightlyCrackedBottom() {
+    default @Nullable Resource<Image> blockSnifferEggSlightlyCrackedBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockSnifferEggSlightlyCrackedEast() {
+    default @Nullable Resource<Image> blockSnifferEggSlightlyCrackedEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockSnifferEggSlightlyCrackedNorth() {
+    default @Nullable Resource<Image> blockSnifferEggSlightlyCrackedNorth() {
         return null;
     }
 
-    default @Nullable ImageResource blockSnifferEggSlightlyCrackedSouth() {
+    default @Nullable Resource<Image> blockSnifferEggSlightlyCrackedSouth() {
         return null;
     }
 
-    default @Nullable ImageResource blockSnifferEggSlightlyCrackedTop() {
+    default @Nullable Resource<Image> blockSnifferEggSlightlyCrackedTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockSnifferEggSlightlyCrackedWest() {
+    default @Nullable Resource<Image> blockSnifferEggSlightlyCrackedWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockSnifferEggVeryCrackedBottom() {
+    default @Nullable Resource<Image> blockSnifferEggVeryCrackedBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockSnifferEggVeryCrackedEast() {
+    default @Nullable Resource<Image> blockSnifferEggVeryCrackedEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockSnifferEggVeryCrackedNorth() {
+    default @Nullable Resource<Image> blockSnifferEggVeryCrackedNorth() {
         return null;
     }
 
-    default @Nullable ImageResource blockSnifferEggVeryCrackedSouth() {
+    default @Nullable Resource<Image> blockSnifferEggVeryCrackedSouth() {
         return null;
     }
 
-    default @Nullable ImageResource blockSnifferEggVeryCrackedTop() {
+    default @Nullable Resource<Image> blockSnifferEggVeryCrackedTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockSnifferEggVeryCrackedWest() {
+    default @Nullable Resource<Image> blockSnifferEggVeryCrackedWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockSnow() {
+    default @Nullable Resource<Image> blockSnow() {
         return null;
     }
 
-    default @Nullable ImageResource blockSnowBricks() {
+    default @Nullable Resource<Image> blockSnowBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockSoulCampfireFire() {
+    default @Nullable Resource<Image> blockSoulCampfireFire() {
         return null;
     }
 
-    default @Nullable ImageResource blockSoulCampfireLogLit() {
+    default @Nullable Resource<Image> blockSoulCampfireLogLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockSoulFire0() {
+    default @Nullable Resource<Image> blockSoulFire0() {
         return null;
     }
 
-    default @Nullable ImageResource blockSoulFire1() {
+    default @Nullable Resource<Image> blockSoulFire1() {
         return null;
     }
 
-    default @Nullable ImageResource blockSoulLantern() {
+    default @Nullable Resource<Image> blockSoulLantern() {
         return null;
     }
 
-    default @Nullable ImageResource blockSoulSand() {
+    default @Nullable Resource<Image> blockSoulSand() {
         return null;
     }
 
-    default @Nullable ImageResource blockSoulSoil() {
+    default @Nullable Resource<Image> blockSoulSoil() {
         return null;
     }
 
-    default @Nullable ImageResource blockSoulTorch() {
+    default @Nullable Resource<Image> blockSoulTorch() {
         return null;
     }
 
-    default @Nullable ImageResource blockSpawner() {
+    default @Nullable Resource<Image> blockSpawner() {
         return null;
     }
 
-    default @Nullable ImageResource blockSponge() {
+    default @Nullable Resource<Image> blockSponge() {
         return null;
     }
 
-    default @Nullable ImageResource blockSporeBlossom() {
+    default @Nullable Resource<Image> blockSporeBlossom() {
         return null;
     }
 
-    default @Nullable ImageResource blockSporeBlossomBase() {
+    default @Nullable Resource<Image> blockSporeBlossomBase() {
         return null;
     }
 
-    default @Nullable ImageResource blockSpruceDoorBottom() {
+    default @Nullable Resource<Image> blockSpruceDoorBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockSpruceDoorTop() {
+    default @Nullable Resource<Image> blockSpruceDoorTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockSpruceHangingSign() {
+    default @Nullable Resource<Image> blockSpruceHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockSpruceLeaves() {
+    default @Nullable Resource<Image> blockSpruceLeaves() {
         return null;
     }
 
-    default @Nullable ImageResource blockSpruceLog() {
+    default @Nullable Resource<Image> blockSpruceLog() {
         return null;
     }
 
-    default @Nullable ImageResource blockSpruceLogTop() {
+    default @Nullable Resource<Image> blockSpruceLogTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockSprucePlanks() {
+    default @Nullable Resource<Image> blockSprucePlanks() {
         return null;
     }
 
-    default @Nullable ImageResource blockSpruceSapling() {
+    default @Nullable Resource<Image> blockSpruceSapling() {
         return null;
     }
 
-    default @Nullable ImageResource blockSpruceShelf() {
+    default @Nullable Resource<Image> blockSpruceShelf() {
         return null;
     }
 
-    default @Nullable ImageResource blockSpruceSign() {
+    default @Nullable Resource<Image> blockSpruceSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockSpruceTrapdoor() {
+    default @Nullable Resource<Image> blockSpruceTrapdoor() {
         return null;
     }
 
-    default @Nullable ImageResource blockStone() {
+    default @Nullable Resource<Image> blockStone() {
         return null;
     }
 
-    default @Nullable ImageResource blockStoneBricks() {
+    default @Nullable Resource<Image> blockStoneBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockStonecutterBottom() {
+    default @Nullable Resource<Image> blockStonecutterBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockStonecutterSaw() {
+    default @Nullable Resource<Image> blockStonecutterSaw() {
         return null;
     }
 
-    default @Nullable ImageResource blockStonecutterSide() {
+    default @Nullable Resource<Image> blockStonecutterSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockStonecutterTop() {
+    default @Nullable Resource<Image> blockStonecutterTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrawBed() {
+    default @Nullable Resource<Image> blockStrawBed() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrawBedParticle() {
+    default @Nullable Resource<Image> blockStrawBedParticle() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedAcaciaLog() {
+    default @Nullable Resource<Image> blockStrippedAcaciaLog() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedAcaciaLogTop() {
+    default @Nullable Resource<Image> blockStrippedAcaciaLogTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedBambooBlock() {
+    default @Nullable Resource<Image> blockStrippedBambooBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedBambooBlockTop() {
+    default @Nullable Resource<Image> blockStrippedBambooBlockTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedBirchLog() {
+    default @Nullable Resource<Image> blockStrippedBirchLog() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedBirchLogTop() {
+    default @Nullable Resource<Image> blockStrippedBirchLogTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedCherryLog() {
+    default @Nullable Resource<Image> blockStrippedCherryLog() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedCherryLogTop() {
+    default @Nullable Resource<Image> blockStrippedCherryLogTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedCrimsonStem() {
+    default @Nullable Resource<Image> blockStrippedCrimsonStem() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedCrimsonStemTop() {
+    default @Nullable Resource<Image> blockStrippedCrimsonStemTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedDarkOakLog() {
+    default @Nullable Resource<Image> blockStrippedDarkOakLog() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedDarkOakLogTop() {
+    default @Nullable Resource<Image> blockStrippedDarkOakLogTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedJungleLog() {
+    default @Nullable Resource<Image> blockStrippedJungleLog() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedJungleLogTop() {
+    default @Nullable Resource<Image> blockStrippedJungleLogTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedMangroveLog() {
+    default @Nullable Resource<Image> blockStrippedMangroveLog() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedMangroveLogTop() {
+    default @Nullable Resource<Image> blockStrippedMangroveLogTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedOakLog() {
+    default @Nullable Resource<Image> blockStrippedOakLog() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedOakLogTop() {
+    default @Nullable Resource<Image> blockStrippedOakLogTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedPaleOakLog() {
+    default @Nullable Resource<Image> blockStrippedPaleOakLog() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedPaleOakLogTop() {
+    default @Nullable Resource<Image> blockStrippedPaleOakLogTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedPoplarLog() {
+    default @Nullable Resource<Image> blockStrippedPoplarLog() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedPoplarLogTop() {
+    default @Nullable Resource<Image> blockStrippedPoplarLogTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedSpruceLog() {
+    default @Nullable Resource<Image> blockStrippedSpruceLog() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedSpruceLogTop() {
+    default @Nullable Resource<Image> blockStrippedSpruceLogTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedWarpedStem() {
+    default @Nullable Resource<Image> blockStrippedWarpedStem() {
         return null;
     }
 
-    default @Nullable ImageResource blockStrippedWarpedStemTop() {
+    default @Nullable Resource<Image> blockStrippedWarpedStemTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockStructureBlock() {
+    default @Nullable Resource<Image> blockStructureBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockStructureBlockCorner() {
+    default @Nullable Resource<Image> blockStructureBlockCorner() {
         return null;
     }
 
-    default @Nullable ImageResource blockStructureBlockData() {
+    default @Nullable Resource<Image> blockStructureBlockData() {
         return null;
     }
 
-    default @Nullable ImageResource blockStructureBlockLoad() {
+    default @Nullable Resource<Image> blockStructureBlockLoad() {
         return null;
     }
 
-    default @Nullable ImageResource blockStructureBlockSave() {
+    default @Nullable Resource<Image> blockStructureBlockSave() {
         return null;
     }
 
-    default @Nullable ImageResource blockSugarCane() {
+    default @Nullable Resource<Image> blockSugarCane() {
         return null;
     }
 
-    default @Nullable ImageResource blockSulfur() {
+    default @Nullable Resource<Image> blockSulfur() {
         return null;
     }
 
-    default @Nullable ImageResource blockSulfurBricks() {
+    default @Nullable Resource<Image> blockSulfurBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockSulfurSpikeDownBase() {
+    default @Nullable Resource<Image> blockSulfurSpikeDownBase() {
         return null;
     }
 
-    default @Nullable ImageResource blockSulfurSpikeDownFrustum() {
+    default @Nullable Resource<Image> blockSulfurSpikeDownFrustum() {
         return null;
     }
 
-    default @Nullable ImageResource blockSulfurSpikeDownMiddle() {
+    default @Nullable Resource<Image> blockSulfurSpikeDownMiddle() {
         return null;
     }
 
-    default @Nullable ImageResource blockSulfurSpikeDownTip() {
+    default @Nullable Resource<Image> blockSulfurSpikeDownTip() {
         return null;
     }
 
-    default @Nullable ImageResource blockSulfurSpikeDownTipMerge() {
+    default @Nullable Resource<Image> blockSulfurSpikeDownTipMerge() {
         return null;
     }
 
-    default @Nullable ImageResource blockSulfurSpikeUpBase() {
+    default @Nullable Resource<Image> blockSulfurSpikeUpBase() {
         return null;
     }
 
-    default @Nullable ImageResource blockSulfurSpikeUpFrustum() {
+    default @Nullable Resource<Image> blockSulfurSpikeUpFrustum() {
         return null;
     }
 
-    default @Nullable ImageResource blockSulfurSpikeUpMiddle() {
+    default @Nullable Resource<Image> blockSulfurSpikeUpMiddle() {
         return null;
     }
 
-    default @Nullable ImageResource blockSulfurSpikeUpTip() {
+    default @Nullable Resource<Image> blockSulfurSpikeUpTip() {
         return null;
     }
 
-    default @Nullable ImageResource blockSulfurSpikeUpTipMerge() {
+    default @Nullable Resource<Image> blockSulfurSpikeUpTipMerge() {
         return null;
     }
 
-    default @Nullable ImageResource blockSunflowerBack() {
+    default @Nullable Resource<Image> blockSunflowerBack() {
         return null;
     }
 
-    default @Nullable ImageResource blockSunflowerBottom() {
+    default @Nullable Resource<Image> blockSunflowerBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockSunflowerFront() {
+    default @Nullable Resource<Image> blockSunflowerFront() {
         return null;
     }
 
-    default @Nullable ImageResource blockSunflowerTop() {
+    default @Nullable Resource<Image> blockSunflowerTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockSuspiciousGravel0() {
+    default @Nullable Resource<Image> blockSuspiciousGravel0() {
         return null;
     }
 
-    default @Nullable ImageResource blockSuspiciousGravel1() {
+    default @Nullable Resource<Image> blockSuspiciousGravel1() {
         return null;
     }
 
-    default @Nullable ImageResource blockSuspiciousGravel2() {
+    default @Nullable Resource<Image> blockSuspiciousGravel2() {
         return null;
     }
 
-    default @Nullable ImageResource blockSuspiciousGravel3() {
+    default @Nullable Resource<Image> blockSuspiciousGravel3() {
         return null;
     }
 
-    default @Nullable ImageResource blockSuspiciousSand0() {
+    default @Nullable Resource<Image> blockSuspiciousSand0() {
         return null;
     }
 
-    default @Nullable ImageResource blockSuspiciousSand1() {
+    default @Nullable Resource<Image> blockSuspiciousSand1() {
         return null;
     }
 
-    default @Nullable ImageResource blockSuspiciousSand2() {
+    default @Nullable Resource<Image> blockSuspiciousSand2() {
         return null;
     }
 
-    default @Nullable ImageResource blockSuspiciousSand3() {
+    default @Nullable Resource<Image> blockSuspiciousSand3() {
         return null;
     }
 
-    default @Nullable ImageResource blockSweetBerryBushStage0() {
+    default @Nullable Resource<Image> blockSweetBerryBushStage0() {
         return null;
     }
 
-    default @Nullable ImageResource blockSweetBerryBushStage1() {
+    default @Nullable Resource<Image> blockSweetBerryBushStage1() {
         return null;
     }
 
-    default @Nullable ImageResource blockSweetBerryBushStage2() {
+    default @Nullable Resource<Image> blockSweetBerryBushStage2() {
         return null;
     }
 
-    default @Nullable ImageResource blockSweetBerryBushStage3() {
+    default @Nullable Resource<Image> blockSweetBerryBushStage3() {
         return null;
     }
 
-    default @Nullable ImageResource blockTallDryGrass() {
+    default @Nullable Resource<Image> blockTallDryGrass() {
         return null;
     }
 
-    default @Nullable ImageResource blockTallGrassBottom() {
+    default @Nullable Resource<Image> blockTallGrassBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockTallGrassTop() {
+    default @Nullable Resource<Image> blockTallGrassTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockTallSeagrassBottom() {
+    default @Nullable Resource<Image> blockTallSeagrassBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockTallSeagrassTop() {
+    default @Nullable Resource<Image> blockTallSeagrassTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockTargetSide() {
+    default @Nullable Resource<Image> blockTargetSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockTargetTop() {
+    default @Nullable Resource<Image> blockTargetTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockTerracotta() {
+    default @Nullable Resource<Image> blockTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockTestBlockAccept() {
+    default @Nullable Resource<Image> blockTestBlockAccept() {
         return null;
     }
 
-    default @Nullable ImageResource blockTestBlockFail() {
+    default @Nullable Resource<Image> blockTestBlockFail() {
         return null;
     }
 
-    default @Nullable ImageResource blockTestBlockLog() {
+    default @Nullable Resource<Image> blockTestBlockLog() {
         return null;
     }
 
-    default @Nullable ImageResource blockTestBlockStart() {
+    default @Nullable Resource<Image> blockTestBlockStart() {
         return null;
     }
 
-    default @Nullable ImageResource blockTestInstanceBlock() {
+    default @Nullable Resource<Image> blockTestInstanceBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockTintedGlass() {
+    default @Nullable Resource<Image> blockTintedGlass() {
         return null;
     }
 
-    default @Nullable ImageResource blockTntBottom() {
+    default @Nullable Resource<Image> blockTntBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockTntSide() {
+    default @Nullable Resource<Image> blockTntSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockTntTop() {
+    default @Nullable Resource<Image> blockTntTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockTorch() {
+    default @Nullable Resource<Image> blockTorch() {
         return null;
     }
 
-    default @Nullable ImageResource blockTorchflower() {
+    default @Nullable Resource<Image> blockTorchflower() {
         return null;
     }
 
-    default @Nullable ImageResource blockTorchflowerCropStage0() {
+    default @Nullable Resource<Image> blockTorchflowerCropStage0() {
         return null;
     }
 
-    default @Nullable ImageResource blockTorchflowerCropStage1() {
+    default @Nullable Resource<Image> blockTorchflowerCropStage1() {
         return null;
     }
 
-    default @Nullable ImageResource blockTrialSpawnerBottom() {
+    default @Nullable Resource<Image> blockTrialSpawnerBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockTrialSpawnerSideActive() {
+    default @Nullable Resource<Image> blockTrialSpawnerSideActive() {
         return null;
     }
 
-    default @Nullable ImageResource blockTrialSpawnerSideActiveOminous() {
+    default @Nullable Resource<Image> blockTrialSpawnerSideActiveOminous() {
         return null;
     }
 
-    default @Nullable ImageResource blockTrialSpawnerSideInactive() {
+    default @Nullable Resource<Image> blockTrialSpawnerSideInactive() {
         return null;
     }
 
-    default @Nullable ImageResource blockTrialSpawnerSideInactiveOminous() {
+    default @Nullable Resource<Image> blockTrialSpawnerSideInactiveOminous() {
         return null;
     }
 
-    default @Nullable ImageResource blockTrialSpawnerTopActive() {
+    default @Nullable Resource<Image> blockTrialSpawnerTopActive() {
         return null;
     }
 
-    default @Nullable ImageResource blockTrialSpawnerTopActiveOminous() {
+    default @Nullable Resource<Image> blockTrialSpawnerTopActiveOminous() {
         return null;
     }
 
-    default @Nullable ImageResource blockTrialSpawnerTopEjectingReward() {
+    default @Nullable Resource<Image> blockTrialSpawnerTopEjectingReward() {
         return null;
     }
 
-    default @Nullable ImageResource blockTrialSpawnerTopEjectingRewardOminous() {
+    default @Nullable Resource<Image> blockTrialSpawnerTopEjectingRewardOminous() {
         return null;
     }
 
-    default @Nullable ImageResource blockTrialSpawnerTopInactive() {
+    default @Nullable Resource<Image> blockTrialSpawnerTopInactive() {
         return null;
     }
 
-    default @Nullable ImageResource blockTrialSpawnerTopInactiveOminous() {
+    default @Nullable Resource<Image> blockTrialSpawnerTopInactiveOminous() {
         return null;
     }
 
-    default @Nullable ImageResource blockTripwire() {
+    default @Nullable Resource<Image> blockTripwire() {
         return null;
     }
 
-    default @Nullable ImageResource blockTripwireHook() {
+    default @Nullable Resource<Image> blockTripwireHook() {
         return null;
     }
 
-    default @Nullable ImageResource blockTubeCoral() {
+    default @Nullable Resource<Image> blockTubeCoral() {
         return null;
     }
 
-    default @Nullable ImageResource blockTubeCoralBlock() {
+    default @Nullable Resource<Image> blockTubeCoralBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockTubeCoralFan() {
+    default @Nullable Resource<Image> blockTubeCoralFan() {
         return null;
     }
 
-    default @Nullable ImageResource blockTuff() {
+    default @Nullable Resource<Image> blockTuff() {
         return null;
     }
 
-    default @Nullable ImageResource blockTuffBricks() {
+    default @Nullable Resource<Image> blockTuffBricks() {
         return null;
     }
 
-    default @Nullable ImageResource blockTurtleEgg() {
+    default @Nullable Resource<Image> blockTurtleEgg() {
         return null;
     }
 
-    default @Nullable ImageResource blockTurtleEggSlightlyCracked() {
+    default @Nullable Resource<Image> blockTurtleEggSlightlyCracked() {
         return null;
     }
 
-    default @Nullable ImageResource blockTurtleEggVeryCracked() {
+    default @Nullable Resource<Image> blockTurtleEggVeryCracked() {
         return null;
     }
 
-    default @Nullable ImageResource blockTwistingVines() {
+    default @Nullable Resource<Image> blockTwistingVines() {
         return null;
     }
 
-    default @Nullable ImageResource blockTwistingVinesPlant() {
+    default @Nullable Resource<Image> blockTwistingVinesPlant() {
         return null;
     }
 
-    default @Nullable ImageResource blockVaultBottom() {
+    default @Nullable Resource<Image> blockVaultBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockVaultBottomOminous() {
+    default @Nullable Resource<Image> blockVaultBottomOminous() {
         return null;
     }
 
-    default @Nullable ImageResource blockVaultFrontEjecting() {
+    default @Nullable Resource<Image> blockVaultFrontEjecting() {
         return null;
     }
 
-    default @Nullable ImageResource blockVaultFrontEjectingOminous() {
+    default @Nullable Resource<Image> blockVaultFrontEjectingOminous() {
         return null;
     }
 
-    default @Nullable ImageResource blockVaultFrontOff() {
+    default @Nullable Resource<Image> blockVaultFrontOff() {
         return null;
     }
 
-    default @Nullable ImageResource blockVaultFrontOffOminous() {
+    default @Nullable Resource<Image> blockVaultFrontOffOminous() {
         return null;
     }
 
-    default @Nullable ImageResource blockVaultFrontOn() {
+    default @Nullable Resource<Image> blockVaultFrontOn() {
         return null;
     }
 
-    default @Nullable ImageResource blockVaultFrontOnOminous() {
+    default @Nullable Resource<Image> blockVaultFrontOnOminous() {
         return null;
     }
 
-    default @Nullable ImageResource blockVaultSideOff() {
+    default @Nullable Resource<Image> blockVaultSideOff() {
         return null;
     }
 
-    default @Nullable ImageResource blockVaultSideOffOminous() {
+    default @Nullable Resource<Image> blockVaultSideOffOminous() {
         return null;
     }
 
-    default @Nullable ImageResource blockVaultSideOn() {
+    default @Nullable Resource<Image> blockVaultSideOn() {
         return null;
     }
 
-    default @Nullable ImageResource blockVaultSideOnOminous() {
+    default @Nullable Resource<Image> blockVaultSideOnOminous() {
         return null;
     }
 
-    default @Nullable ImageResource blockVaultTop() {
+    default @Nullable Resource<Image> blockVaultTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockVaultTopEjecting() {
+    default @Nullable Resource<Image> blockVaultTopEjecting() {
         return null;
     }
 
-    default @Nullable ImageResource blockVaultTopEjectingOminous() {
+    default @Nullable Resource<Image> blockVaultTopEjectingOminous() {
         return null;
     }
 
-    default @Nullable ImageResource blockVaultTopOminous() {
+    default @Nullable Resource<Image> blockVaultTopOminous() {
         return null;
     }
 
-    default @Nullable ImageResource blockVerdantFroglightSide() {
+    default @Nullable Resource<Image> blockVerdantFroglightSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockVerdantFroglightTop() {
+    default @Nullable Resource<Image> blockVerdantFroglightTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockVine() {
+    default @Nullable Resource<Image> blockVine() {
         return null;
     }
 
-    default @Nullable ImageResource blockWarpedDoorBottom() {
+    default @Nullable Resource<Image> blockWarpedDoorBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockWarpedDoorTop() {
+    default @Nullable Resource<Image> blockWarpedDoorTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockWarpedFungus() {
+    default @Nullable Resource<Image> blockWarpedFungus() {
         return null;
     }
 
-    default @Nullable ImageResource blockWarpedHangingSign() {
+    default @Nullable Resource<Image> blockWarpedHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockWarpedNylium() {
+    default @Nullable Resource<Image> blockWarpedNylium() {
         return null;
     }
 
-    default @Nullable ImageResource blockWarpedNyliumSide() {
+    default @Nullable Resource<Image> blockWarpedNyliumSide() {
         return null;
     }
 
-    default @Nullable ImageResource blockWarpedPlanks() {
+    default @Nullable Resource<Image> blockWarpedPlanks() {
         return null;
     }
 
-    default @Nullable ImageResource blockWarpedRoots() {
+    default @Nullable Resource<Image> blockWarpedRoots() {
         return null;
     }
 
-    default @Nullable ImageResource blockWarpedRootsPot() {
+    default @Nullable Resource<Image> blockWarpedRootsPot() {
         return null;
     }
 
-    default @Nullable ImageResource blockWarpedShelf() {
+    default @Nullable Resource<Image> blockWarpedShelf() {
         return null;
     }
 
-    default @Nullable ImageResource blockWarpedSign() {
+    default @Nullable Resource<Image> blockWarpedSign() {
         return null;
     }
 
-    default @Nullable ImageResource blockWarpedStem() {
+    default @Nullable Resource<Image> blockWarpedStem() {
         return null;
     }
 
-    default @Nullable ImageResource blockWarpedStemTop() {
+    default @Nullable Resource<Image> blockWarpedStemTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockWarpedTrapdoor() {
+    default @Nullable Resource<Image> blockWarpedTrapdoor() {
         return null;
     }
 
-    default @Nullable ImageResource blockWarpedWartBlock() {
+    default @Nullable Resource<Image> blockWarpedWartBlock() {
         return null;
     }
 
-    default @Nullable ImageResource blockWaterFlow() {
+    default @Nullable Resource<Image> blockWaterFlow() {
         return null;
     }
 
-    default @Nullable ImageResource blockWaterOverlay() {
+    default @Nullable Resource<Image> blockWaterOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource blockWaterStill() {
+    default @Nullable Resource<Image> blockWaterStill() {
         return null;
     }
 
-    default @Nullable ImageResource blockWeatheredChiseledCopper() {
+    default @Nullable Resource<Image> blockWeatheredChiseledCopper() {
         return null;
     }
 
-    default @Nullable ImageResource blockWeatheredCopper() {
+    default @Nullable Resource<Image> blockWeatheredCopper() {
         return null;
     }
 
-    default @Nullable ImageResource blockWeatheredCopperBars() {
+    default @Nullable Resource<Image> blockWeatheredCopperBars() {
         return null;
     }
 
-    default @Nullable ImageResource blockWeatheredCopperBulb() {
+    default @Nullable Resource<Image> blockWeatheredCopperBulb() {
         return null;
     }
 
-    default @Nullable ImageResource blockWeatheredCopperBulbLit() {
+    default @Nullable Resource<Image> blockWeatheredCopperBulbLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockWeatheredCopperBulbLitPowered() {
+    default @Nullable Resource<Image> blockWeatheredCopperBulbLitPowered() {
         return null;
     }
 
-    default @Nullable ImageResource blockWeatheredCopperBulbPowered() {
+    default @Nullable Resource<Image> blockWeatheredCopperBulbPowered() {
         return null;
     }
 
-    default @Nullable ImageResource blockWeatheredCopperChain() {
+    default @Nullable Resource<Image> blockWeatheredCopperChain() {
         return null;
     }
 
-    default @Nullable ImageResource blockWeatheredCopperDoorBottom() {
+    default @Nullable Resource<Image> blockWeatheredCopperDoorBottom() {
         return null;
     }
 
-    default @Nullable ImageResource blockWeatheredCopperDoorTop() {
+    default @Nullable Resource<Image> blockWeatheredCopperDoorTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockWeatheredCopperGrate() {
+    default @Nullable Resource<Image> blockWeatheredCopperGrate() {
         return null;
     }
 
-    default @Nullable ImageResource blockWeatheredCopperLantern() {
+    default @Nullable Resource<Image> blockWeatheredCopperLantern() {
         return null;
     }
 
-    default @Nullable ImageResource blockWeatheredCopperTrapdoor() {
+    default @Nullable Resource<Image> blockWeatheredCopperTrapdoor() {
         return null;
     }
 
-    default @Nullable ImageResource blockWeatheredCutCopper() {
+    default @Nullable Resource<Image> blockWeatheredCutCopper() {
         return null;
     }
 
-    default @Nullable ImageResource blockWeatheredLightningRod() {
+    default @Nullable Resource<Image> blockWeatheredLightningRod() {
         return null;
     }
 
-    default @Nullable ImageResource blockWeepingVines() {
+    default @Nullable Resource<Image> blockWeepingVines() {
         return null;
     }
 
-    default @Nullable ImageResource blockWeepingVinesPlant() {
+    default @Nullable Resource<Image> blockWeepingVinesPlant() {
         return null;
     }
 
-    default @Nullable ImageResource blockWetSponge() {
+    default @Nullable Resource<Image> blockWetSponge() {
         return null;
     }
 
-    default @Nullable ImageResource blockWheatStage0() {
+    default @Nullable Resource<Image> blockWheatStage0() {
         return null;
     }
 
-    default @Nullable ImageResource blockWheatStage1() {
+    default @Nullable Resource<Image> blockWheatStage1() {
         return null;
     }
 
-    default @Nullable ImageResource blockWheatStage2() {
+    default @Nullable Resource<Image> blockWheatStage2() {
         return null;
     }
 
-    default @Nullable ImageResource blockWheatStage3() {
+    default @Nullable Resource<Image> blockWheatStage3() {
         return null;
     }
 
-    default @Nullable ImageResource blockWheatStage4() {
+    default @Nullable Resource<Image> blockWheatStage4() {
         return null;
     }
 
-    default @Nullable ImageResource blockWheatStage5() {
+    default @Nullable Resource<Image> blockWheatStage5() {
         return null;
     }
 
-    default @Nullable ImageResource blockWheatStage6() {
+    default @Nullable Resource<Image> blockWheatStage6() {
         return null;
     }
 
-    default @Nullable ImageResource blockWheatStage7() {
+    default @Nullable Resource<Image> blockWheatStage7() {
         return null;
     }
 
-    default @Nullable ImageResource blockWhiteBedFootEast() {
+    default @Nullable Resource<Image> blockWhiteBedFootEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockWhiteBedFootSouth() {
+    default @Nullable Resource<Image> blockWhiteBedFootSouth() {
         return null;
     }
 
-    default @Nullable ImageResource blockWhiteBedFootUp() {
+    default @Nullable Resource<Image> blockWhiteBedFootUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockWhiteBedFootWest() {
+    default @Nullable Resource<Image> blockWhiteBedFootWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockWhiteBedHeadEast() {
+    default @Nullable Resource<Image> blockWhiteBedHeadEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockWhiteBedHeadUp() {
+    default @Nullable Resource<Image> blockWhiteBedHeadUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockWhiteBedHeadWest() {
+    default @Nullable Resource<Image> blockWhiteBedHeadWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockWhiteCandle() {
+    default @Nullable Resource<Image> blockWhiteCandle() {
         return null;
     }
 
-    default @Nullable ImageResource blockWhiteCandleLit() {
+    default @Nullable Resource<Image> blockWhiteCandleLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockWhiteConcrete() {
+    default @Nullable Resource<Image> blockWhiteConcrete() {
         return null;
     }
 
-    default @Nullable ImageResource blockWhiteConcretePowder() {
+    default @Nullable Resource<Image> blockWhiteConcretePowder() {
         return null;
     }
 
-    default @Nullable ImageResource blockWhiteGlazedTerracotta() {
+    default @Nullable Resource<Image> blockWhiteGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockWhiteShulkerBox() {
+    default @Nullable Resource<Image> blockWhiteShulkerBox() {
         return null;
     }
 
-    default @Nullable ImageResource blockWhiteStainedGlass() {
+    default @Nullable Resource<Image> blockWhiteStainedGlass() {
         return null;
     }
 
-    default @Nullable ImageResource blockWhiteStainedGlassPaneTop() {
+    default @Nullable Resource<Image> blockWhiteStainedGlassPaneTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockWhiteTerracotta() {
+    default @Nullable Resource<Image> blockWhiteTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockWhiteTulip() {
+    default @Nullable Resource<Image> blockWhiteTulip() {
         return null;
     }
 
-    default @Nullable ImageResource blockWhiteWool() {
+    default @Nullable Resource<Image> blockWhiteWool() {
         return null;
     }
 
-    default @Nullable ImageResource blockWildflowers() {
+    default @Nullable Resource<Image> blockWildflowers() {
         return null;
     }
 
-    default @Nullable ImageResource blockWildflowersStem() {
+    default @Nullable Resource<Image> blockWildflowersStem() {
         return null;
     }
 
-    default @Nullable ImageResource blockWitherRose() {
+    default @Nullable Resource<Image> blockWitherRose() {
         return null;
     }
 
-    default @Nullable ImageResource blockYellowBedFootEast() {
+    default @Nullable Resource<Image> blockYellowBedFootEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockYellowBedFootSouth() {
+    default @Nullable Resource<Image> blockYellowBedFootSouth() {
         return null;
     }
 
-    default @Nullable ImageResource blockYellowBedFootUp() {
+    default @Nullable Resource<Image> blockYellowBedFootUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockYellowBedFootWest() {
+    default @Nullable Resource<Image> blockYellowBedFootWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockYellowBedHeadEast() {
+    default @Nullable Resource<Image> blockYellowBedHeadEast() {
         return null;
     }
 
-    default @Nullable ImageResource blockYellowBedHeadUp() {
+    default @Nullable Resource<Image> blockYellowBedHeadUp() {
         return null;
     }
 
-    default @Nullable ImageResource blockYellowBedHeadWest() {
+    default @Nullable Resource<Image> blockYellowBedHeadWest() {
         return null;
     }
 
-    default @Nullable ImageResource blockYellowCandle() {
+    default @Nullable Resource<Image> blockYellowCandle() {
         return null;
     }
 
-    default @Nullable ImageResource blockYellowCandleLit() {
+    default @Nullable Resource<Image> blockYellowCandleLit() {
         return null;
     }
 
-    default @Nullable ImageResource blockYellowConcrete() {
+    default @Nullable Resource<Image> blockYellowConcrete() {
         return null;
     }
 
-    default @Nullable ImageResource blockYellowConcretePowder() {
+    default @Nullable Resource<Image> blockYellowConcretePowder() {
         return null;
     }
 
-    default @Nullable ImageResource blockYellowGlazedTerracotta() {
+    default @Nullable Resource<Image> blockYellowGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockYellowPoplarLeaves() {
+    default @Nullable Resource<Image> blockYellowPoplarLeaves() {
         return null;
     }
 
-    default @Nullable ImageResource blockYellowShulkerBox() {
+    default @Nullable Resource<Image> blockYellowShulkerBox() {
         return null;
     }
 
-    default @Nullable ImageResource blockYellowStainedGlass() {
+    default @Nullable Resource<Image> blockYellowStainedGlass() {
         return null;
     }
 
-    default @Nullable ImageResource blockYellowStainedGlassPaneTop() {
+    default @Nullable Resource<Image> blockYellowStainedGlassPaneTop() {
         return null;
     }
 
-    default @Nullable ImageResource blockYellowTerracotta() {
+    default @Nullable Resource<Image> blockYellowTerracotta() {
         return null;
     }
 
-    default @Nullable ImageResource blockYellowWool() {
+    default @Nullable Resource<Image> blockYellowWool() {
         return null;
     }
 
-    default @Nullable ImageResource colormapDryFoliage() {
+    default @Nullable Resource<Image> colormapDryFoliage() {
         return null;
     }
 
-    default @Nullable ImageResource colormapFoliage() {
+    default @Nullable Resource<Image> colormapFoliage() {
         return null;
     }
 
-    default @Nullable ImageResource colormapGrass() {
+    default @Nullable Resource<Image> colormapGrass() {
         return null;
     }
 
-    default @Nullable ImageResource effectDither() {
+    default @Nullable Resource<Image> effectDither() {
         return null;
     }
 
-    default @Nullable ImageResource entityAllayAllay() {
+    default @Nullable Resource<Image> entityAllayAllay() {
         return null;
     }
 
-    default @Nullable ImageResource entityArmadillo() {
+    default @Nullable Resource<Image> entityArmadillo() {
         return null;
     }
 
-    default @Nullable ImageResource entityArmadilloArmadillo() {
+    default @Nullable Resource<Image> entityArmadilloArmadillo() {
         return null;
     }
 
-    default @Nullable ImageResource entityArmadilloArmadilloBaby() {
+    default @Nullable Resource<Image> entityArmadilloArmadilloBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityArmorstandArmorstand() {
+    default @Nullable Resource<Image> entityArmorstandArmorstand() {
         return null;
     }
 
-    default @Nullable ImageResource entityArmorstandWood() {
+    default @Nullable Resource<Image> entityArmorstandWood() {
         return null;
     }
 
-    default @Nullable ImageResource entityAxolotlAxolotlBlue() {
+    default @Nullable Resource<Image> entityAxolotlAxolotlBlue() {
         return null;
     }
 
-    default @Nullable ImageResource entityAxolotlAxolotlBlueBaby() {
+    default @Nullable Resource<Image> entityAxolotlAxolotlBlueBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityAxolotlAxolotlCyan() {
+    default @Nullable Resource<Image> entityAxolotlAxolotlCyan() {
         return null;
     }
 
-    default @Nullable ImageResource entityAxolotlAxolotlCyanBaby() {
+    default @Nullable Resource<Image> entityAxolotlAxolotlCyanBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityAxolotlAxolotlGold() {
+    default @Nullable Resource<Image> entityAxolotlAxolotlGold() {
         return null;
     }
 
-    default @Nullable ImageResource entityAxolotlAxolotlGoldBaby() {
+    default @Nullable Resource<Image> entityAxolotlAxolotlGoldBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityAxolotlAxolotlLucy() {
+    default @Nullable Resource<Image> entityAxolotlAxolotlLucy() {
         return null;
     }
 
-    default @Nullable ImageResource entityAxolotlAxolotlLucyBaby() {
+    default @Nullable Resource<Image> entityAxolotlAxolotlLucyBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityAxolotlAxolotlWild() {
+    default @Nullable Resource<Image> entityAxolotlAxolotlWild() {
         return null;
     }
 
-    default @Nullable ImageResource entityAxolotlAxolotlWildBaby() {
+    default @Nullable Resource<Image> entityAxolotlAxolotlWildBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerBannerBase() {
+    default @Nullable Resource<Image> entityBannerBannerBase() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerBase() {
+    default @Nullable Resource<Image> entityBannerBase() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerBorder() {
+    default @Nullable Resource<Image> entityBannerBorder() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerBricks() {
+    default @Nullable Resource<Image> entityBannerBricks() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerCircle() {
+    default @Nullable Resource<Image> entityBannerCircle() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerCreeper() {
+    default @Nullable Resource<Image> entityBannerCreeper() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerCross() {
+    default @Nullable Resource<Image> entityBannerCross() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerCurlyBorder() {
+    default @Nullable Resource<Image> entityBannerCurlyBorder() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerDiagonalLeft() {
+    default @Nullable Resource<Image> entityBannerDiagonalLeft() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerDiagonalRight() {
+    default @Nullable Resource<Image> entityBannerDiagonalRight() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerDiagonalUpLeft() {
+    default @Nullable Resource<Image> entityBannerDiagonalUpLeft() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerDiagonalUpRight() {
+    default @Nullable Resource<Image> entityBannerDiagonalUpRight() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerFlow() {
+    default @Nullable Resource<Image> entityBannerFlow() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerFlower() {
+    default @Nullable Resource<Image> entityBannerFlower() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerGlobe() {
+    default @Nullable Resource<Image> entityBannerGlobe() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerGradient() {
+    default @Nullable Resource<Image> entityBannerGradient() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerGradientUp() {
+    default @Nullable Resource<Image> entityBannerGradientUp() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerGuster() {
+    default @Nullable Resource<Image> entityBannerGuster() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerHalfHorizontal() {
+    default @Nullable Resource<Image> entityBannerHalfHorizontal() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerHalfHorizontalBottom() {
+    default @Nullable Resource<Image> entityBannerHalfHorizontalBottom() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerHalfVertical() {
+    default @Nullable Resource<Image> entityBannerHalfVertical() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerHalfVerticalRight() {
+    default @Nullable Resource<Image> entityBannerHalfVerticalRight() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerMojang() {
+    default @Nullable Resource<Image> entityBannerMojang() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerPiglin() {
+    default @Nullable Resource<Image> entityBannerPiglin() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerRhombus() {
+    default @Nullable Resource<Image> entityBannerRhombus() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerSkull() {
+    default @Nullable Resource<Image> entityBannerSkull() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerSmallStripes() {
+    default @Nullable Resource<Image> entityBannerSmallStripes() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerSquareBottomLeft() {
+    default @Nullable Resource<Image> entityBannerSquareBottomLeft() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerSquareBottomRight() {
+    default @Nullable Resource<Image> entityBannerSquareBottomRight() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerSquareTopLeft() {
+    default @Nullable Resource<Image> entityBannerSquareTopLeft() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerSquareTopRight() {
+    default @Nullable Resource<Image> entityBannerSquareTopRight() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerStraightCross() {
+    default @Nullable Resource<Image> entityBannerStraightCross() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerStripeBottom() {
+    default @Nullable Resource<Image> entityBannerStripeBottom() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerStripeCenter() {
+    default @Nullable Resource<Image> entityBannerStripeCenter() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerStripeDownleft() {
+    default @Nullable Resource<Image> entityBannerStripeDownleft() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerStripeDownright() {
+    default @Nullable Resource<Image> entityBannerStripeDownright() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerStripeLeft() {
+    default @Nullable Resource<Image> entityBannerStripeLeft() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerStripeMiddle() {
+    default @Nullable Resource<Image> entityBannerStripeMiddle() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerStripeRight() {
+    default @Nullable Resource<Image> entityBannerStripeRight() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerStripeTop() {
+    default @Nullable Resource<Image> entityBannerStripeTop() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerTriangleBottom() {
+    default @Nullable Resource<Image> entityBannerTriangleBottom() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerTriangleTop() {
+    default @Nullable Resource<Image> entityBannerTriangleTop() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerTrianglesBottom() {
+    default @Nullable Resource<Image> entityBannerTrianglesBottom() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerTrianglesTop() {
+    default @Nullable Resource<Image> entityBannerTrianglesTop() {
         return null;
     }
 
-    default @Nullable ImageResource entityBannerBase_2() {
+    default @Nullable Resource<Image> entityBannerBase_2() {
         return null;
     }
 
-    default @Nullable ImageResource entityBat() {
+    default @Nullable Resource<Image> entityBat() {
         return null;
     }
 
-    default @Nullable ImageResource entityBatBat() {
+    default @Nullable Resource<Image> entityBatBat() {
         return null;
     }
 
-    default @Nullable ImageResource entityBeaconBeaconBeam() {
+    default @Nullable Resource<Image> entityBeaconBeaconBeam() {
         return null;
     }
 
-    default @Nullable ImageResource entityBeaconBeam() {
+    default @Nullable Resource<Image> entityBeaconBeam() {
         return null;
     }
 
-    default @Nullable ImageResource entityBearPolarbear() {
+    default @Nullable Resource<Image> entityBearPolarbear() {
         return null;
     }
 
-    default @Nullable ImageResource entityBearPolarbearBaby() {
+    default @Nullable Resource<Image> entityBearPolarbearBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityBedBlack() {
+    default @Nullable Resource<Image> entityBedBlack() {
         return null;
     }
 
-    default @Nullable ImageResource entityBedBlue() {
+    default @Nullable Resource<Image> entityBedBlue() {
         return null;
     }
 
-    default @Nullable ImageResource entityBedBrown() {
+    default @Nullable Resource<Image> entityBedBrown() {
         return null;
     }
 
-    default @Nullable ImageResource entityBedCyan() {
+    default @Nullable Resource<Image> entityBedCyan() {
         return null;
     }
 
-    default @Nullable ImageResource entityBedGray() {
+    default @Nullable Resource<Image> entityBedGray() {
         return null;
     }
 
-    default @Nullable ImageResource entityBedGreen() {
+    default @Nullable Resource<Image> entityBedGreen() {
         return null;
     }
 
-    default @Nullable ImageResource entityBedLightBlue() {
+    default @Nullable Resource<Image> entityBedLightBlue() {
         return null;
     }
 
-    default @Nullable ImageResource entityBedLightGray() {
+    default @Nullable Resource<Image> entityBedLightGray() {
         return null;
     }
 
-    default @Nullable ImageResource entityBedLime() {
+    default @Nullable Resource<Image> entityBedLime() {
         return null;
     }
 
-    default @Nullable ImageResource entityBedMagenta() {
+    default @Nullable Resource<Image> entityBedMagenta() {
         return null;
     }
 
-    default @Nullable ImageResource entityBedOrange() {
+    default @Nullable Resource<Image> entityBedOrange() {
         return null;
     }
 
-    default @Nullable ImageResource entityBedPink() {
+    default @Nullable Resource<Image> entityBedPink() {
         return null;
     }
 
-    default @Nullable ImageResource entityBedPurple() {
+    default @Nullable Resource<Image> entityBedPurple() {
         return null;
     }
 
-    default @Nullable ImageResource entityBedRed() {
+    default @Nullable Resource<Image> entityBedRed() {
         return null;
     }
 
-    default @Nullable ImageResource entityBedWhite() {
+    default @Nullable Resource<Image> entityBedWhite() {
         return null;
     }
 
-    default @Nullable ImageResource entityBedYellow() {
+    default @Nullable Resource<Image> entityBedYellow() {
         return null;
     }
 
-    default @Nullable ImageResource entityBeeBee() {
+    default @Nullable Resource<Image> entityBeeBee() {
         return null;
     }
 
-    default @Nullable ImageResource entityBeeBeeAngry() {
+    default @Nullable Resource<Image> entityBeeBeeAngry() {
         return null;
     }
 
-    default @Nullable ImageResource entityBeeBeeAngryBaby() {
+    default @Nullable Resource<Image> entityBeeBeeAngryBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityBeeBeeAngryNectar() {
+    default @Nullable Resource<Image> entityBeeBeeAngryNectar() {
         return null;
     }
 
-    default @Nullable ImageResource entityBeeBeeAngryNectarBaby() {
+    default @Nullable Resource<Image> entityBeeBeeAngryNectarBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityBeeBeeBaby() {
+    default @Nullable Resource<Image> entityBeeBeeBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityBeeBeeNectar() {
+    default @Nullable Resource<Image> entityBeeBeeNectar() {
         return null;
     }
 
-    default @Nullable ImageResource entityBeeBeeNectarBaby() {
+    default @Nullable Resource<Image> entityBeeBeeNectarBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityBeeBeeStinger() {
+    default @Nullable Resource<Image> entityBeeBeeStinger() {
         return null;
     }
 
-    default @Nullable ImageResource entityBellBellBody() {
+    default @Nullable Resource<Image> entityBellBellBody() {
         return null;
     }
 
-    default @Nullable ImageResource entityBlaze() {
+    default @Nullable Resource<Image> entityBlaze() {
         return null;
     }
 
-    default @Nullable ImageResource entityBlazeBlaze() {
+    default @Nullable Resource<Image> entityBlazeBlaze() {
         return null;
     }
 
-    default @Nullable ImageResource entityBoatAcacia() {
+    default @Nullable Resource<Image> entityBoatAcacia() {
         return null;
     }
 
-    default @Nullable ImageResource entityBoatBamboo() {
+    default @Nullable Resource<Image> entityBoatBamboo() {
         return null;
     }
 
-    default @Nullable ImageResource entityBoatBirch() {
+    default @Nullable Resource<Image> entityBoatBirch() {
         return null;
     }
 
-    default @Nullable ImageResource entityBoatCherry() {
+    default @Nullable Resource<Image> entityBoatCherry() {
         return null;
     }
 
-    default @Nullable ImageResource entityBoatDarkOak() {
+    default @Nullable Resource<Image> entityBoatDarkOak() {
         return null;
     }
 
-    default @Nullable ImageResource entityBoatJungle() {
+    default @Nullable Resource<Image> entityBoatJungle() {
         return null;
     }
 
-    default @Nullable ImageResource entityBoatMangrove() {
+    default @Nullable Resource<Image> entityBoatMangrove() {
         return null;
     }
 
-    default @Nullable ImageResource entityBoatOak() {
+    default @Nullable Resource<Image> entityBoatOak() {
         return null;
     }
 
-    default @Nullable ImageResource entityBoatPaleOak() {
+    default @Nullable Resource<Image> entityBoatPaleOak() {
         return null;
     }
 
-    default @Nullable ImageResource entityBoatPoplar() {
+    default @Nullable Resource<Image> entityBoatPoplar() {
         return null;
     }
 
-    default @Nullable ImageResource entityBoatSpruce() {
+    default @Nullable Resource<Image> entityBoatSpruce() {
         return null;
     }
 
-    default @Nullable ImageResource entityBreezeBreeze() {
+    default @Nullable Resource<Image> entityBreezeBreeze() {
         return null;
     }
 
-    default @Nullable ImageResource entityBreezeBreezeEyes() {
+    default @Nullable Resource<Image> entityBreezeBreezeEyes() {
         return null;
     }
 
-    default @Nullable ImageResource entityBreezeBreezeWind() {
+    default @Nullable Resource<Image> entityBreezeBreezeWind() {
         return null;
     }
 
-    default @Nullable ImageResource entityCamelCamel() {
+    default @Nullable Resource<Image> entityCamelCamel() {
         return null;
     }
 
-    default @Nullable ImageResource entityCamelCamelBaby() {
+    default @Nullable Resource<Image> entityCamelCamelBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityCamelCamelHusk() {
+    default @Nullable Resource<Image> entityCamelCamelHusk() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatAllBlack() {
+    default @Nullable Resource<Image> entityCatAllBlack() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatBlack() {
+    default @Nullable Resource<Image> entityCatBlack() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatBritishShorthair() {
+    default @Nullable Resource<Image> entityCatBritishShorthair() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCalico() {
+    default @Nullable Resource<Image> entityCatCalico() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatAllBlack() {
+    default @Nullable Resource<Image> entityCatCatAllBlack() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatAllBlackBaby() {
+    default @Nullable Resource<Image> entityCatCatAllBlackBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatBlack() {
+    default @Nullable Resource<Image> entityCatCatBlack() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatBlackBaby() {
+    default @Nullable Resource<Image> entityCatCatBlackBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatBritishShorthair() {
+    default @Nullable Resource<Image> entityCatCatBritishShorthair() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatBritishShorthairBaby() {
+    default @Nullable Resource<Image> entityCatCatBritishShorthairBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatCalico() {
+    default @Nullable Resource<Image> entityCatCatCalico() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatCalicoBaby() {
+    default @Nullable Resource<Image> entityCatCatCalicoBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatCollar() {
+    default @Nullable Resource<Image> entityCatCatCollar() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatCollarBaby() {
+    default @Nullable Resource<Image> entityCatCatCollarBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatJellie() {
+    default @Nullable Resource<Image> entityCatCatJellie() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatJellieBaby() {
+    default @Nullable Resource<Image> entityCatCatJellieBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatPersian() {
+    default @Nullable Resource<Image> entityCatCatPersian() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatPersianBaby() {
+    default @Nullable Resource<Image> entityCatCatPersianBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatRagdoll() {
+    default @Nullable Resource<Image> entityCatCatRagdoll() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatRagdollBaby() {
+    default @Nullable Resource<Image> entityCatCatRagdollBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatRed() {
+    default @Nullable Resource<Image> entityCatCatRed() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatRedBaby() {
+    default @Nullable Resource<Image> entityCatCatRedBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatSiamese() {
+    default @Nullable Resource<Image> entityCatCatSiamese() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatSiameseBaby() {
+    default @Nullable Resource<Image> entityCatCatSiameseBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatTabby() {
+    default @Nullable Resource<Image> entityCatCatTabby() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatTabbyBaby() {
+    default @Nullable Resource<Image> entityCatCatTabbyBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatWhite() {
+    default @Nullable Resource<Image> entityCatCatWhite() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatCatWhiteBaby() {
+    default @Nullable Resource<Image> entityCatCatWhiteBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatJellie() {
+    default @Nullable Resource<Image> entityCatJellie() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatOcelot() {
+    default @Nullable Resource<Image> entityCatOcelot() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatOcelotBaby() {
+    default @Nullable Resource<Image> entityCatOcelotBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatPersian() {
+    default @Nullable Resource<Image> entityCatPersian() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatRagdoll() {
+    default @Nullable Resource<Image> entityCatRagdoll() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatRed() {
+    default @Nullable Resource<Image> entityCatRed() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatSiamese() {
+    default @Nullable Resource<Image> entityCatSiamese() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatTabby() {
+    default @Nullable Resource<Image> entityCatTabby() {
         return null;
     }
 
-    default @Nullable ImageResource entityCatWhite() {
+    default @Nullable Resource<Image> entityCatWhite() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestChristmas() {
+    default @Nullable Resource<Image> entityChestChristmas() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestChristmasLeft() {
+    default @Nullable Resource<Image> entityChestChristmasLeft() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestChristmasRight() {
+    default @Nullable Resource<Image> entityChestChristmasRight() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestCopper() {
+    default @Nullable Resource<Image> entityChestCopper() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestCopperExposed() {
+    default @Nullable Resource<Image> entityChestCopperExposed() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestCopperExposedLeft() {
+    default @Nullable Resource<Image> entityChestCopperExposedLeft() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestCopperExposedRight() {
+    default @Nullable Resource<Image> entityChestCopperExposedRight() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestCopperLeft() {
+    default @Nullable Resource<Image> entityChestCopperLeft() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestCopperOxidized() {
+    default @Nullable Resource<Image> entityChestCopperOxidized() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestCopperOxidizedLeft() {
+    default @Nullable Resource<Image> entityChestCopperOxidizedLeft() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestCopperOxidizedRight() {
+    default @Nullable Resource<Image> entityChestCopperOxidizedRight() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestCopperRight() {
+    default @Nullable Resource<Image> entityChestCopperRight() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestCopperWeathered() {
+    default @Nullable Resource<Image> entityChestCopperWeathered() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestCopperWeatheredLeft() {
+    default @Nullable Resource<Image> entityChestCopperWeatheredLeft() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestCopperWeatheredRight() {
+    default @Nullable Resource<Image> entityChestCopperWeatheredRight() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestEnder() {
+    default @Nullable Resource<Image> entityChestEnder() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestNormal() {
+    default @Nullable Resource<Image> entityChestNormal() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestNormalLeft() {
+    default @Nullable Resource<Image> entityChestNormalLeft() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestNormalRight() {
+    default @Nullable Resource<Image> entityChestNormalRight() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestTrapped() {
+    default @Nullable Resource<Image> entityChestTrapped() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestTrappedLeft() {
+    default @Nullable Resource<Image> entityChestTrappedLeft() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestTrappedRight() {
+    default @Nullable Resource<Image> entityChestTrappedRight() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestBoatAcacia() {
+    default @Nullable Resource<Image> entityChestBoatAcacia() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestBoatBamboo() {
+    default @Nullable Resource<Image> entityChestBoatBamboo() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestBoatBirch() {
+    default @Nullable Resource<Image> entityChestBoatBirch() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestBoatCherry() {
+    default @Nullable Resource<Image> entityChestBoatCherry() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestBoatDarkOak() {
+    default @Nullable Resource<Image> entityChestBoatDarkOak() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestBoatJungle() {
+    default @Nullable Resource<Image> entityChestBoatJungle() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestBoatMangrove() {
+    default @Nullable Resource<Image> entityChestBoatMangrove() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestBoatOak() {
+    default @Nullable Resource<Image> entityChestBoatOak() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestBoatPaleOak() {
+    default @Nullable Resource<Image> entityChestBoatPaleOak() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestBoatPoplar() {
+    default @Nullable Resource<Image> entityChestBoatPoplar() {
         return null;
     }
 
-    default @Nullable ImageResource entityChestBoatSpruce() {
+    default @Nullable Resource<Image> entityChestBoatSpruce() {
         return null;
     }
 
-    default @Nullable ImageResource entityChicken() {
+    default @Nullable Resource<Image> entityChicken() {
         return null;
     }
 
-    default @Nullable ImageResource entityChickenChickenCold() {
+    default @Nullable Resource<Image> entityChickenChickenCold() {
         return null;
     }
 
-    default @Nullable ImageResource entityChickenChickenColdBaby() {
+    default @Nullable Resource<Image> entityChickenChickenColdBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityChickenChickenTemperate() {
+    default @Nullable Resource<Image> entityChickenChickenTemperate() {
         return null;
     }
 
-    default @Nullable ImageResource entityChickenChickenTemperateBaby() {
+    default @Nullable Resource<Image> entityChickenChickenTemperateBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityChickenChickenWarm() {
+    default @Nullable Resource<Image> entityChickenChickenWarm() {
         return null;
     }
 
-    default @Nullable ImageResource entityChickenChickenWarmBaby() {
+    default @Nullable Resource<Image> entityChickenChickenWarmBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityConduitBase() {
+    default @Nullable Resource<Image> entityConduitBase() {
         return null;
     }
 
-    default @Nullable ImageResource entityConduitBreakParticle() {
+    default @Nullable Resource<Image> entityConduitBreakParticle() {
         return null;
     }
 
-    default @Nullable ImageResource entityConduitCage() {
+    default @Nullable Resource<Image> entityConduitCage() {
         return null;
     }
 
-    default @Nullable ImageResource entityConduitClosedEye() {
+    default @Nullable Resource<Image> entityConduitClosedEye() {
         return null;
     }
 
-    default @Nullable ImageResource entityConduitOpenEye() {
+    default @Nullable Resource<Image> entityConduitOpenEye() {
         return null;
     }
 
-    default @Nullable ImageResource entityConduitWind() {
+    default @Nullable Resource<Image> entityConduitWind() {
         return null;
     }
 
-    default @Nullable ImageResource entityConduitWindVertical() {
+    default @Nullable Resource<Image> entityConduitWindVertical() {
         return null;
     }
 
-    default @Nullable ImageResource entityCopperGolemCopperGolem() {
+    default @Nullable Resource<Image> entityCopperGolemCopperGolem() {
         return null;
     }
 
-    default @Nullable ImageResource entityCopperGolemCopperGolemExposed() {
+    default @Nullable Resource<Image> entityCopperGolemCopperGolemExposed() {
         return null;
     }
 
-    default @Nullable ImageResource entityCopperGolemCopperGolemEyes() {
+    default @Nullable Resource<Image> entityCopperGolemCopperGolemEyes() {
         return null;
     }
 
-    default @Nullable ImageResource entityCopperGolemCopperGolemEyesExposed() {
+    default @Nullable Resource<Image> entityCopperGolemCopperGolemEyesExposed() {
         return null;
     }
 
-    default @Nullable ImageResource entityCopperGolemCopperGolemEyesOxidized() {
+    default @Nullable Resource<Image> entityCopperGolemCopperGolemEyesOxidized() {
         return null;
     }
 
-    default @Nullable ImageResource entityCopperGolemCopperGolemEyesWeathered() {
+    default @Nullable Resource<Image> entityCopperGolemCopperGolemEyesWeathered() {
         return null;
     }
 
-    default @Nullable ImageResource entityCopperGolemCopperGolemOxidized() {
+    default @Nullable Resource<Image> entityCopperGolemCopperGolemOxidized() {
         return null;
     }
 
-    default @Nullable ImageResource entityCopperGolemCopperGolemWeathered() {
+    default @Nullable Resource<Image> entityCopperGolemCopperGolemWeathered() {
         return null;
     }
 
-    default @Nullable ImageResource entityCowBrownMooshroom() {
+    default @Nullable Resource<Image> entityCowBrownMooshroom() {
         return null;
     }
 
-    default @Nullable ImageResource entityCowCow() {
+    default @Nullable Resource<Image> entityCowCow() {
         return null;
     }
 
-    default @Nullable ImageResource entityCowCowCold() {
+    default @Nullable Resource<Image> entityCowCowCold() {
         return null;
     }
 
-    default @Nullable ImageResource entityCowCowColdBaby() {
+    default @Nullable Resource<Image> entityCowCowColdBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityCowCowTemperate() {
+    default @Nullable Resource<Image> entityCowCowTemperate() {
         return null;
     }
 
-    default @Nullable ImageResource entityCowCowTemperateBaby() {
+    default @Nullable Resource<Image> entityCowCowTemperateBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityCowCowWarm() {
+    default @Nullable Resource<Image> entityCowCowWarm() {
         return null;
     }
 
-    default @Nullable ImageResource entityCowCowWarmBaby() {
+    default @Nullable Resource<Image> entityCowCowWarmBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityCowMooshroomBrown() {
+    default @Nullable Resource<Image> entityCowMooshroomBrown() {
         return null;
     }
 
-    default @Nullable ImageResource entityCowMooshroomBrownBaby() {
+    default @Nullable Resource<Image> entityCowMooshroomBrownBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityCowMooshroomRed() {
+    default @Nullable Resource<Image> entityCowMooshroomRed() {
         return null;
     }
 
-    default @Nullable ImageResource entityCowMooshroomRedBaby() {
+    default @Nullable Resource<Image> entityCowMooshroomRedBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityCowRedMooshroom() {
+    default @Nullable Resource<Image> entityCowRedMooshroom() {
         return null;
     }
 
-    default @Nullable ImageResource entityCreakingCreaking() {
+    default @Nullable Resource<Image> entityCreakingCreaking() {
         return null;
     }
 
-    default @Nullable ImageResource entityCreakingCreakingEyes() {
+    default @Nullable Resource<Image> entityCreakingCreakingEyes() {
         return null;
     }
 
-    default @Nullable ImageResource entityCreeperCreeper() {
+    default @Nullable Resource<Image> entityCreeperCreeper() {
         return null;
     }
 
-    default @Nullable ImageResource entityCreeperCreeperArmor() {
+    default @Nullable Resource<Image> entityCreeperCreeperArmor() {
         return null;
     }
 
-    default @Nullable ImageResource entityCushionBlackCushion() {
+    default @Nullable Resource<Image> entityCushionBlackCushion() {
         return null;
     }
 
-    default @Nullable ImageResource entityCushionBlueCushion() {
+    default @Nullable Resource<Image> entityCushionBlueCushion() {
         return null;
     }
 
-    default @Nullable ImageResource entityCushionBrownCushion() {
+    default @Nullable Resource<Image> entityCushionBrownCushion() {
         return null;
     }
 
-    default @Nullable ImageResource entityCushionCyanCushion() {
+    default @Nullable Resource<Image> entityCushionCyanCushion() {
         return null;
     }
 
-    default @Nullable ImageResource entityCushionGrayCushion() {
+    default @Nullable Resource<Image> entityCushionGrayCushion() {
         return null;
     }
 
-    default @Nullable ImageResource entityCushionGreenCushion() {
+    default @Nullable Resource<Image> entityCushionGreenCushion() {
         return null;
     }
 
-    default @Nullable ImageResource entityCushionLightBlueCushion() {
+    default @Nullable Resource<Image> entityCushionLightBlueCushion() {
         return null;
     }
 
-    default @Nullable ImageResource entityCushionLightGrayCushion() {
+    default @Nullable Resource<Image> entityCushionLightGrayCushion() {
         return null;
     }
 
-    default @Nullable ImageResource entityCushionLimeCushion() {
+    default @Nullable Resource<Image> entityCushionLimeCushion() {
         return null;
     }
 
-    default @Nullable ImageResource entityCushionMagentaCushion() {
+    default @Nullable Resource<Image> entityCushionMagentaCushion() {
         return null;
     }
 
-    default @Nullable ImageResource entityCushionOrangeCushion() {
+    default @Nullable Resource<Image> entityCushionOrangeCushion() {
         return null;
     }
 
-    default @Nullable ImageResource entityCushionPinkCushion() {
+    default @Nullable Resource<Image> entityCushionPinkCushion() {
         return null;
     }
 
-    default @Nullable ImageResource entityCushionPurpleCushion() {
+    default @Nullable Resource<Image> entityCushionPurpleCushion() {
         return null;
     }
 
-    default @Nullable ImageResource entityCushionRedCushion() {
+    default @Nullable Resource<Image> entityCushionRedCushion() {
         return null;
     }
 
-    default @Nullable ImageResource entityCushionWhiteCushion() {
+    default @Nullable Resource<Image> entityCushionWhiteCushion() {
         return null;
     }
 
-    default @Nullable ImageResource entityCushionYellowCushion() {
+    default @Nullable Resource<Image> entityCushionYellowCushion() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotAnglerPotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotAnglerPotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotArcherPotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotArcherPotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotArmsUpPotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotArmsUpPotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotBladePotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotBladePotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotBrewerPotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotBrewerPotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotBurnPotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotBurnPotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotDangerPotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotDangerPotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotDecoratedPotBase() {
+    default @Nullable Resource<Image> entityDecoratedPotDecoratedPotBase() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotDecoratedPotSide() {
+    default @Nullable Resource<Image> entityDecoratedPotDecoratedPotSide() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotExplorerPotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotExplorerPotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotFlowPotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotFlowPotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotFriendPotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotFriendPotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotGusterPotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotGusterPotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotHeartPotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotHeartPotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotHeartbreakPotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotHeartbreakPotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotHowlPotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotHowlPotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotMinerPotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotMinerPotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotMournerPotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotMournerPotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotPlentyPotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotPlentyPotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotPrizePotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotPrizePotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotScrapePotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotScrapePotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotSheafPotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotSheafPotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotShelterPotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotShelterPotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotSkullPotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotSkullPotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDecoratedPotSnortPotteryPattern() {
+    default @Nullable Resource<Image> entityDecoratedPotSnortPotteryPattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityDolphin() {
+    default @Nullable Resource<Image> entityDolphin() {
         return null;
     }
 
-    default @Nullable ImageResource entityDolphinDolphin() {
+    default @Nullable Resource<Image> entityDolphinDolphin() {
         return null;
     }
 
-    default @Nullable ImageResource entityDolphinDolphinBaby() {
+    default @Nullable Resource<Image> entityDolphinDolphinBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityElytra() {
+    default @Nullable Resource<Image> entityElytra() {
         return null;
     }
 
-    default @Nullable ImageResource entityEnchantingTableBook() {
+    default @Nullable Resource<Image> entityEnchantingTableBook() {
         return null;
     }
 
-    default @Nullable ImageResource entityEnchantmentEnchantingTableBook() {
+    default @Nullable Resource<Image> entityEnchantmentEnchantingTableBook() {
         return null;
     }
 
-    default @Nullable ImageResource entityEndCrystalEndCrystal() {
+    default @Nullable Resource<Image> entityEndCrystalEndCrystal() {
         return null;
     }
 
-    default @Nullable ImageResource entityEndCrystalEndCrystalBeam() {
+    default @Nullable Resource<Image> entityEndCrystalEndCrystalBeam() {
         return null;
     }
 
-    default @Nullable ImageResource entityEndGatewayBeam() {
+    default @Nullable Resource<Image> entityEndGatewayBeam() {
         return null;
     }
 
-    default @Nullable ImageResource entityEndPortal() {
+    default @Nullable Resource<Image> entityEndPortal() {
         return null;
     }
 
-    default @Nullable ImageResource entityEndPortalEndGatewayBeam() {
+    default @Nullable Resource<Image> entityEndPortalEndGatewayBeam() {
         return null;
     }
 
-    default @Nullable ImageResource entityEndPortalEndPortal() {
+    default @Nullable Resource<Image> entityEndPortalEndPortal() {
         return null;
     }
 
-    default @Nullable ImageResource entityEnderdragonDragon() {
+    default @Nullable Resource<Image> entityEnderdragonDragon() {
         return null;
     }
 
-    default @Nullable ImageResource entityEnderdragonDragonExploding() {
+    default @Nullable Resource<Image> entityEnderdragonDragonExploding() {
         return null;
     }
 
-    default @Nullable ImageResource entityEnderdragonDragonEyes() {
+    default @Nullable Resource<Image> entityEnderdragonDragonEyes() {
         return null;
     }
 
-    default @Nullable ImageResource entityEnderdragonDragonFireball() {
+    default @Nullable Resource<Image> entityEnderdragonDragonFireball() {
         return null;
     }
 
-    default @Nullable ImageResource entityEndermanEnderman() {
+    default @Nullable Resource<Image> entityEndermanEnderman() {
         return null;
     }
 
-    default @Nullable ImageResource entityEndermanEndermanEyes() {
+    default @Nullable Resource<Image> entityEndermanEndermanEyes() {
         return null;
     }
 
-    default @Nullable ImageResource entityEndermite() {
+    default @Nullable Resource<Image> entityEndermite() {
         return null;
     }
 
-    default @Nullable ImageResource entityEndermiteEndermite() {
+    default @Nullable Resource<Image> entityEndermiteEndermite() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentCamelHuskSaddleSaddle() {
+    default @Nullable Resource<Image> entityEquipmentCamelHuskSaddleSaddle() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentCamelSaddleSaddle() {
+    default @Nullable Resource<Image> entityEquipmentCamelSaddleSaddle() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentDonkeySaddleSaddle() {
+    default @Nullable Resource<Image> entityEquipmentDonkeySaddleSaddle() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHappyGhastBodyBlackHarness() {
+    default @Nullable Resource<Image> entityEquipmentHappyGhastBodyBlackHarness() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHappyGhastBodyBlueHarness() {
+    default @Nullable Resource<Image> entityEquipmentHappyGhastBodyBlueHarness() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHappyGhastBodyBrownHarness() {
+    default @Nullable Resource<Image> entityEquipmentHappyGhastBodyBrownHarness() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHappyGhastBodyCyanHarness() {
+    default @Nullable Resource<Image> entityEquipmentHappyGhastBodyCyanHarness() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHappyGhastBodyGrayHarness() {
+    default @Nullable Resource<Image> entityEquipmentHappyGhastBodyGrayHarness() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHappyGhastBodyGreenHarness() {
+    default @Nullable Resource<Image> entityEquipmentHappyGhastBodyGreenHarness() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHappyGhastBodyLightBlueHarness() {
+    default @Nullable Resource<Image> entityEquipmentHappyGhastBodyLightBlueHarness() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHappyGhastBodyLightGrayHarness() {
+    default @Nullable Resource<Image> entityEquipmentHappyGhastBodyLightGrayHarness() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHappyGhastBodyLimeHarness() {
+    default @Nullable Resource<Image> entityEquipmentHappyGhastBodyLimeHarness() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHappyGhastBodyMagentaHarness() {
+    default @Nullable Resource<Image> entityEquipmentHappyGhastBodyMagentaHarness() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHappyGhastBodyOrangeHarness() {
+    default @Nullable Resource<Image> entityEquipmentHappyGhastBodyOrangeHarness() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHappyGhastBodyPinkHarness() {
+    default @Nullable Resource<Image> entityEquipmentHappyGhastBodyPinkHarness() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHappyGhastBodyPurpleHarness() {
+    default @Nullable Resource<Image> entityEquipmentHappyGhastBodyPurpleHarness() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHappyGhastBodyRedHarness() {
+    default @Nullable Resource<Image> entityEquipmentHappyGhastBodyRedHarness() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHappyGhastBodyWhiteHarness() {
+    default @Nullable Resource<Image> entityEquipmentHappyGhastBodyWhiteHarness() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHappyGhastBodyYellowHarness() {
+    default @Nullable Resource<Image> entityEquipmentHappyGhastBodyYellowHarness() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHorseBodyCopper() {
+    default @Nullable Resource<Image> entityEquipmentHorseBodyCopper() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHorseBodyDiamond() {
+    default @Nullable Resource<Image> entityEquipmentHorseBodyDiamond() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHorseBodyGold() {
+    default @Nullable Resource<Image> entityEquipmentHorseBodyGold() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHorseBodyIron() {
+    default @Nullable Resource<Image> entityEquipmentHorseBodyIron() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHorseBodyLeather() {
+    default @Nullable Resource<Image> entityEquipmentHorseBodyLeather() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHorseBodyLeatherOverlay() {
+    default @Nullable Resource<Image> entityEquipmentHorseBodyLeatherOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHorseBodyNetherite() {
+    default @Nullable Resource<Image> entityEquipmentHorseBodyNetherite() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHorseSaddleSaddle() {
+    default @Nullable Resource<Image> entityEquipmentHorseSaddleSaddle() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidChainmail() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidChainmail() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidCopper() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidCopper() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidDiamond() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidDiamond() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidGold() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidGold() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidIron() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidIron() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidLeather() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidLeather() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidLeatherOverlay() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidLeatherOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidNetherite() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidNetherite() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidTurtleScute() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidTurtleScute() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidBabyChainmail() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidBabyChainmail() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidBabyCopper() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidBabyCopper() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidBabyDiamond() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidBabyDiamond() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidBabyGold() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidBabyGold() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidBabyIron() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidBabyIron() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidBabyLeather() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidBabyLeather() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidBabyLeatherOverlay() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidBabyLeatherOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidBabyNetherite() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidBabyNetherite() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidBabyTurtleScute() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidBabyTurtleScute() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidLeggingsChainmail() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidLeggingsChainmail() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidLeggingsCopper() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidLeggingsCopper() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidLeggingsDiamond() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidLeggingsDiamond() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidLeggingsGold() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidLeggingsGold() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidLeggingsIron() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidLeggingsIron() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidLeggingsLeather() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidLeggingsLeather() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidLeggingsLeatherOverlay() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidLeggingsLeatherOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentHumanoidLeggingsNetherite() {
+    default @Nullable Resource<Image> entityEquipmentHumanoidLeggingsNetherite() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentLlamaBodyBlack() {
+    default @Nullable Resource<Image> entityEquipmentLlamaBodyBlack() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentLlamaBodyBlue() {
+    default @Nullable Resource<Image> entityEquipmentLlamaBodyBlue() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentLlamaBodyBrown() {
+    default @Nullable Resource<Image> entityEquipmentLlamaBodyBrown() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentLlamaBodyCyan() {
+    default @Nullable Resource<Image> entityEquipmentLlamaBodyCyan() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentLlamaBodyGray() {
+    default @Nullable Resource<Image> entityEquipmentLlamaBodyGray() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentLlamaBodyGreen() {
+    default @Nullable Resource<Image> entityEquipmentLlamaBodyGreen() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentLlamaBodyLightBlue() {
+    default @Nullable Resource<Image> entityEquipmentLlamaBodyLightBlue() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentLlamaBodyLightGray() {
+    default @Nullable Resource<Image> entityEquipmentLlamaBodyLightGray() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentLlamaBodyLime() {
+    default @Nullable Resource<Image> entityEquipmentLlamaBodyLime() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentLlamaBodyMagenta() {
+    default @Nullable Resource<Image> entityEquipmentLlamaBodyMagenta() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentLlamaBodyOrange() {
+    default @Nullable Resource<Image> entityEquipmentLlamaBodyOrange() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentLlamaBodyPink() {
+    default @Nullable Resource<Image> entityEquipmentLlamaBodyPink() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentLlamaBodyPurple() {
+    default @Nullable Resource<Image> entityEquipmentLlamaBodyPurple() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentLlamaBodyRed() {
+    default @Nullable Resource<Image> entityEquipmentLlamaBodyRed() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentLlamaBodyTraderLlama() {
+    default @Nullable Resource<Image> entityEquipmentLlamaBodyTraderLlama() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentLlamaBodyTraderLlamaBaby() {
+    default @Nullable Resource<Image> entityEquipmentLlamaBodyTraderLlamaBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentLlamaBodyWhite() {
+    default @Nullable Resource<Image> entityEquipmentLlamaBodyWhite() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentLlamaBodyYellow() {
+    default @Nullable Resource<Image> entityEquipmentLlamaBodyYellow() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentMuleSaddleSaddle() {
+    default @Nullable Resource<Image> entityEquipmentMuleSaddleSaddle() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentNautilusBodyCopper() {
+    default @Nullable Resource<Image> entityEquipmentNautilusBodyCopper() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentNautilusBodyDiamond() {
+    default @Nullable Resource<Image> entityEquipmentNautilusBodyDiamond() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentNautilusBodyGold() {
+    default @Nullable Resource<Image> entityEquipmentNautilusBodyGold() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentNautilusBodyIron() {
+    default @Nullable Resource<Image> entityEquipmentNautilusBodyIron() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentNautilusBodyNetherite() {
+    default @Nullable Resource<Image> entityEquipmentNautilusBodyNetherite() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentNautilusSaddleSaddle() {
+    default @Nullable Resource<Image> entityEquipmentNautilusSaddleSaddle() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentPigSaddleSaddle() {
+    default @Nullable Resource<Image> entityEquipmentPigSaddleSaddle() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentSkeletonHorseSaddleSaddle() {
+    default @Nullable Resource<Image> entityEquipmentSkeletonHorseSaddleSaddle() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentStriderSaddleSaddle() {
+    default @Nullable Resource<Image> entityEquipmentStriderSaddleSaddle() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentWingsElytra() {
+    default @Nullable Resource<Image> entityEquipmentWingsElytra() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentWolfBodyArmadilloScute() {
+    default @Nullable Resource<Image> entityEquipmentWolfBodyArmadilloScute() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentWolfBodyArmadilloScuteOverlay() {
+    default @Nullable Resource<Image> entityEquipmentWolfBodyArmadilloScuteOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource entityEquipmentZombieHorseSaddleSaddle() {
+    default @Nullable Resource<Image> entityEquipmentZombieHorseSaddleSaddle() {
         return null;
     }
 
-    default @Nullable ImageResource entityExperienceExperienceOrb() {
+    default @Nullable Resource<Image> entityExperienceExperienceOrb() {
         return null;
     }
 
-    default @Nullable ImageResource entityExperienceOrb() {
+    default @Nullable Resource<Image> entityExperienceOrb() {
         return null;
     }
 
-    default @Nullable ImageResource entityFishCod() {
+    default @Nullable Resource<Image> entityFishCod() {
         return null;
     }
 
-    default @Nullable ImageResource entityFishPufferfish() {
+    default @Nullable Resource<Image> entityFishPufferfish() {
         return null;
     }
 
-    default @Nullable ImageResource entityFishSalmon() {
+    default @Nullable Resource<Image> entityFishSalmon() {
         return null;
     }
 
-    default @Nullable ImageResource entityFishTropicalA() {
+    default @Nullable Resource<Image> entityFishTropicalA() {
         return null;
     }
 
-    default @Nullable ImageResource entityFishTropicalAPattern1() {
+    default @Nullable Resource<Image> entityFishTropicalAPattern1() {
         return null;
     }
 
-    default @Nullable ImageResource entityFishTropicalAPattern2() {
+    default @Nullable Resource<Image> entityFishTropicalAPattern2() {
         return null;
     }
 
-    default @Nullable ImageResource entityFishTropicalAPattern3() {
+    default @Nullable Resource<Image> entityFishTropicalAPattern3() {
         return null;
     }
 
-    default @Nullable ImageResource entityFishTropicalAPattern4() {
+    default @Nullable Resource<Image> entityFishTropicalAPattern4() {
         return null;
     }
 
-    default @Nullable ImageResource entityFishTropicalAPattern5() {
+    default @Nullable Resource<Image> entityFishTropicalAPattern5() {
         return null;
     }
 
-    default @Nullable ImageResource entityFishTropicalAPattern6() {
+    default @Nullable Resource<Image> entityFishTropicalAPattern6() {
         return null;
     }
 
-    default @Nullable ImageResource entityFishTropicalB() {
+    default @Nullable Resource<Image> entityFishTropicalB() {
         return null;
     }
 
-    default @Nullable ImageResource entityFishTropicalBPattern1() {
+    default @Nullable Resource<Image> entityFishTropicalBPattern1() {
         return null;
     }
 
-    default @Nullable ImageResource entityFishTropicalBPattern2() {
+    default @Nullable Resource<Image> entityFishTropicalBPattern2() {
         return null;
     }
 
-    default @Nullable ImageResource entityFishTropicalBPattern3() {
+    default @Nullable Resource<Image> entityFishTropicalBPattern3() {
         return null;
     }
 
-    default @Nullable ImageResource entityFishTropicalBPattern4() {
+    default @Nullable Resource<Image> entityFishTropicalBPattern4() {
         return null;
     }
 
-    default @Nullable ImageResource entityFishTropicalBPattern5() {
+    default @Nullable Resource<Image> entityFishTropicalBPattern5() {
         return null;
     }
 
-    default @Nullable ImageResource entityFishTropicalBPattern6() {
+    default @Nullable Resource<Image> entityFishTropicalBPattern6() {
         return null;
     }
 
-    default @Nullable ImageResource entityFishingFishingHook() {
+    default @Nullable Resource<Image> entityFishingFishingHook() {
         return null;
     }
 
-    default @Nullable ImageResource entityFishingHook() {
+    default @Nullable Resource<Image> entityFishingHook() {
         return null;
     }
 
-    default @Nullable ImageResource entityFoxFox() {
+    default @Nullable Resource<Image> entityFoxFox() {
         return null;
     }
 
-    default @Nullable ImageResource entityFoxFoxBaby() {
+    default @Nullable Resource<Image> entityFoxFoxBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityFoxFoxSleep() {
+    default @Nullable Resource<Image> entityFoxFoxSleep() {
         return null;
     }
 
-    default @Nullable ImageResource entityFoxFoxSleepBaby() {
+    default @Nullable Resource<Image> entityFoxFoxSleepBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityFoxFoxSnow() {
+    default @Nullable Resource<Image> entityFoxFoxSnow() {
         return null;
     }
 
-    default @Nullable ImageResource entityFoxFoxSnowBaby() {
+    default @Nullable Resource<Image> entityFoxFoxSnowBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityFoxFoxSnowSleep() {
+    default @Nullable Resource<Image> entityFoxFoxSnowSleep() {
         return null;
     }
 
-    default @Nullable ImageResource entityFoxFoxSnowSleepBaby() {
+    default @Nullable Resource<Image> entityFoxFoxSnowSleepBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityFoxSnowFox() {
+    default @Nullable Resource<Image> entityFoxSnowFox() {
         return null;
     }
 
-    default @Nullable ImageResource entityFoxSnowFoxSleep() {
+    default @Nullable Resource<Image> entityFoxSnowFoxSleep() {
         return null;
     }
 
-    default @Nullable ImageResource entityFrogColdFrog() {
+    default @Nullable Resource<Image> entityFrogColdFrog() {
         return null;
     }
 
-    default @Nullable ImageResource entityFrogFrogCold() {
+    default @Nullable Resource<Image> entityFrogFrogCold() {
         return null;
     }
 
-    default @Nullable ImageResource entityFrogFrogTemperate() {
+    default @Nullable Resource<Image> entityFrogFrogTemperate() {
         return null;
     }
 
-    default @Nullable ImageResource entityFrogFrogWarm() {
+    default @Nullable Resource<Image> entityFrogFrogWarm() {
         return null;
     }
 
-    default @Nullable ImageResource entityFrogTemperateFrog() {
+    default @Nullable Resource<Image> entityFrogTemperateFrog() {
         return null;
     }
 
-    default @Nullable ImageResource entityFrogWarmFrog() {
+    default @Nullable Resource<Image> entityFrogWarmFrog() {
         return null;
     }
 
-    default @Nullable ImageResource entityGhastGhast() {
+    default @Nullable Resource<Image> entityGhastGhast() {
         return null;
     }
 
-    default @Nullable ImageResource entityGhastGhastShooting() {
+    default @Nullable Resource<Image> entityGhastGhastShooting() {
         return null;
     }
 
-    default @Nullable ImageResource entityGhastHappyGhast() {
+    default @Nullable Resource<Image> entityGhastHappyGhast() {
         return null;
     }
 
-    default @Nullable ImageResource entityGhastHappyGhastBaby() {
+    default @Nullable Resource<Image> entityGhastHappyGhastBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityGhastHappyGhastRopes() {
+    default @Nullable Resource<Image> entityGhastHappyGhastRopes() {
         return null;
     }
 
-    default @Nullable ImageResource entityGoatGoat() {
+    default @Nullable Resource<Image> entityGoatGoat() {
         return null;
     }
 
-    default @Nullable ImageResource entityGoatGoatBaby() {
+    default @Nullable Resource<Image> entityGoatGoatBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityGuardian() {
+    default @Nullable Resource<Image> entityGuardian() {
         return null;
     }
 
-    default @Nullable ImageResource entityGuardianGuardian() {
+    default @Nullable Resource<Image> entityGuardianGuardian() {
         return null;
     }
 
-    default @Nullable ImageResource entityGuardianGuardianBeam() {
+    default @Nullable Resource<Image> entityGuardianGuardianBeam() {
         return null;
     }
 
-    default @Nullable ImageResource entityGuardianGuardianElder() {
+    default @Nullable Resource<Image> entityGuardianGuardianElder() {
         return null;
     }
 
-    default @Nullable ImageResource entityGuardianBeam() {
+    default @Nullable Resource<Image> entityGuardianBeam() {
         return null;
     }
 
-    default @Nullable ImageResource entityGuardianElder() {
+    default @Nullable Resource<Image> entityGuardianElder() {
         return null;
     }
 
-    default @Nullable ImageResource entityHoglinHoglin() {
+    default @Nullable Resource<Image> entityHoglinHoglin() {
         return null;
     }
 
-    default @Nullable ImageResource entityHoglinHoglinBaby() {
+    default @Nullable Resource<Image> entityHoglinHoglinBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityHoglinZoglin() {
+    default @Nullable Resource<Image> entityHoglinZoglin() {
         return null;
     }
 
-    default @Nullable ImageResource entityHoglinZoglinBaby() {
+    default @Nullable Resource<Image> entityHoglinZoglinBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseArmorHorseArmorDiamond() {
+    default @Nullable Resource<Image> entityHorseArmorHorseArmorDiamond() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseArmorHorseArmorGold() {
+    default @Nullable Resource<Image> entityHorseArmorHorseArmorGold() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseArmorHorseArmorIron() {
+    default @Nullable Resource<Image> entityHorseArmorHorseArmorIron() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseArmorHorseArmorLeather() {
+    default @Nullable Resource<Image> entityHorseArmorHorseArmorLeather() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseDonkey() {
+    default @Nullable Resource<Image> entityHorseDonkey() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseDonkeyBaby() {
+    default @Nullable Resource<Image> entityHorseDonkeyBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseBlack() {
+    default @Nullable Resource<Image> entityHorseHorseBlack() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseBlackBaby() {
+    default @Nullable Resource<Image> entityHorseHorseBlackBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseBrown() {
+    default @Nullable Resource<Image> entityHorseHorseBrown() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseBrownBaby() {
+    default @Nullable Resource<Image> entityHorseHorseBrownBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseChestnut() {
+    default @Nullable Resource<Image> entityHorseHorseChestnut() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseChestnutBaby() {
+    default @Nullable Resource<Image> entityHorseHorseChestnutBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseCreamy() {
+    default @Nullable Resource<Image> entityHorseHorseCreamy() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseCreamyBaby() {
+    default @Nullable Resource<Image> entityHorseHorseCreamyBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseDarkbrown() {
+    default @Nullable Resource<Image> entityHorseHorseDarkbrown() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseDarkbrownBaby() {
+    default @Nullable Resource<Image> entityHorseHorseDarkbrownBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseGray() {
+    default @Nullable Resource<Image> entityHorseHorseGray() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseGrayBaby() {
+    default @Nullable Resource<Image> entityHorseHorseGrayBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseMarkingsBlackdots() {
+    default @Nullable Resource<Image> entityHorseHorseMarkingsBlackdots() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseMarkingsBlackdotsBaby() {
+    default @Nullable Resource<Image> entityHorseHorseMarkingsBlackdotsBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseMarkingsWhite() {
+    default @Nullable Resource<Image> entityHorseHorseMarkingsWhite() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseMarkingsWhiteBaby() {
+    default @Nullable Resource<Image> entityHorseHorseMarkingsWhiteBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseMarkingsWhitedots() {
+    default @Nullable Resource<Image> entityHorseHorseMarkingsWhitedots() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseMarkingsWhitedotsBaby() {
+    default @Nullable Resource<Image> entityHorseHorseMarkingsWhitedotsBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseMarkingsWhitefield() {
+    default @Nullable Resource<Image> entityHorseHorseMarkingsWhitefield() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseMarkingsWhitefieldBaby() {
+    default @Nullable Resource<Image> entityHorseHorseMarkingsWhitefieldBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseSkeleton() {
+    default @Nullable Resource<Image> entityHorseHorseSkeleton() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseSkeletonBaby() {
+    default @Nullable Resource<Image> entityHorseHorseSkeletonBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseWhite() {
+    default @Nullable Resource<Image> entityHorseHorseWhite() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseWhiteBaby() {
+    default @Nullable Resource<Image> entityHorseHorseWhiteBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseZombie() {
+    default @Nullable Resource<Image> entityHorseHorseZombie() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseHorseZombieBaby() {
+    default @Nullable Resource<Image> entityHorseHorseZombieBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseMule() {
+    default @Nullable Resource<Image> entityHorseMule() {
         return null;
     }
 
-    default @Nullable ImageResource entityHorseMuleBaby() {
+    default @Nullable Resource<Image> entityHorseMuleBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityIllagerEvoker() {
+    default @Nullable Resource<Image> entityIllagerEvoker() {
         return null;
     }
 
-    default @Nullable ImageResource entityIllagerEvokerFangs() {
+    default @Nullable Resource<Image> entityIllagerEvokerFangs() {
         return null;
     }
 
-    default @Nullable ImageResource entityIllagerIllusioner() {
+    default @Nullable Resource<Image> entityIllagerIllusioner() {
         return null;
     }
 
-    default @Nullable ImageResource entityIllagerPillager() {
+    default @Nullable Resource<Image> entityIllagerPillager() {
         return null;
     }
 
-    default @Nullable ImageResource entityIllagerRavager() {
+    default @Nullable Resource<Image> entityIllagerRavager() {
         return null;
     }
 
-    default @Nullable ImageResource entityIllagerVex() {
+    default @Nullable Resource<Image> entityIllagerVex() {
         return null;
     }
 
-    default @Nullable ImageResource entityIllagerVexCharging() {
+    default @Nullable Resource<Image> entityIllagerVexCharging() {
         return null;
     }
 
-    default @Nullable ImageResource entityIllagerVindicator() {
+    default @Nullable Resource<Image> entityIllagerVindicator() {
         return null;
     }
 
-    default @Nullable ImageResource entityIronGolemIronGolem() {
+    default @Nullable Resource<Image> entityIronGolemIronGolem() {
         return null;
     }
 
-    default @Nullable ImageResource entityIronGolemIronGolemCrackinessHigh() {
+    default @Nullable Resource<Image> entityIronGolemIronGolemCrackinessHigh() {
         return null;
     }
 
-    default @Nullable ImageResource entityIronGolemIronGolemCrackinessLow() {
+    default @Nullable Resource<Image> entityIronGolemIronGolemCrackinessLow() {
         return null;
     }
 
-    default @Nullable ImageResource entityIronGolemIronGolemCrackinessMedium() {
+    default @Nullable Resource<Image> entityIronGolemIronGolemCrackinessMedium() {
         return null;
     }
 
-    default @Nullable ImageResource entityLeadKnot() {
+    default @Nullable Resource<Image> entityLeadKnot() {
         return null;
     }
 
-    default @Nullable ImageResource entityLeadKnotLeadKnot() {
+    default @Nullable Resource<Image> entityLeadKnotLeadKnot() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaBrown() {
+    default @Nullable Resource<Image> entityLlamaBrown() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaCreamy() {
+    default @Nullable Resource<Image> entityLlamaCreamy() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaDecorBlack() {
+    default @Nullable Resource<Image> entityLlamaDecorBlack() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaDecorBlue() {
+    default @Nullable Resource<Image> entityLlamaDecorBlue() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaDecorBrown() {
+    default @Nullable Resource<Image> entityLlamaDecorBrown() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaDecorCyan() {
+    default @Nullable Resource<Image> entityLlamaDecorCyan() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaDecorGray() {
+    default @Nullable Resource<Image> entityLlamaDecorGray() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaDecorGreen() {
+    default @Nullable Resource<Image> entityLlamaDecorGreen() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaDecorLightBlue() {
+    default @Nullable Resource<Image> entityLlamaDecorLightBlue() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaDecorLightGray() {
+    default @Nullable Resource<Image> entityLlamaDecorLightGray() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaDecorLime() {
+    default @Nullable Resource<Image> entityLlamaDecorLime() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaDecorMagenta() {
+    default @Nullable Resource<Image> entityLlamaDecorMagenta() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaDecorOrange() {
+    default @Nullable Resource<Image> entityLlamaDecorOrange() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaDecorPink() {
+    default @Nullable Resource<Image> entityLlamaDecorPink() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaDecorPurple() {
+    default @Nullable Resource<Image> entityLlamaDecorPurple() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaDecorRed() {
+    default @Nullable Resource<Image> entityLlamaDecorRed() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaDecorTraderLlama() {
+    default @Nullable Resource<Image> entityLlamaDecorTraderLlama() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaDecorWhite() {
+    default @Nullable Resource<Image> entityLlamaDecorWhite() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaDecorYellow() {
+    default @Nullable Resource<Image> entityLlamaDecorYellow() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaGray() {
+    default @Nullable Resource<Image> entityLlamaGray() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaLlamaBrown() {
+    default @Nullable Resource<Image> entityLlamaLlamaBrown() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaLlamaBrownBaby() {
+    default @Nullable Resource<Image> entityLlamaLlamaBrownBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaLlamaCreamy() {
+    default @Nullable Resource<Image> entityLlamaLlamaCreamy() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaLlamaCreamyBaby() {
+    default @Nullable Resource<Image> entityLlamaLlamaCreamyBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaLlamaGray() {
+    default @Nullable Resource<Image> entityLlamaLlamaGray() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaLlamaGrayBaby() {
+    default @Nullable Resource<Image> entityLlamaLlamaGrayBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaLlamaSpit() {
+    default @Nullable Resource<Image> entityLlamaLlamaSpit() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaLlamaWhite() {
+    default @Nullable Resource<Image> entityLlamaLlamaWhite() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaLlamaWhiteBaby() {
+    default @Nullable Resource<Image> entityLlamaLlamaWhiteBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaSpit() {
+    default @Nullable Resource<Image> entityLlamaSpit() {
         return null;
     }
 
-    default @Nullable ImageResource entityLlamaWhite() {
+    default @Nullable Resource<Image> entityLlamaWhite() {
         return null;
     }
 
-    default @Nullable ImageResource entityMinecart() {
+    default @Nullable Resource<Image> entityMinecart() {
         return null;
     }
 
-    default @Nullable ImageResource entityMinecartMinecart() {
+    default @Nullable Resource<Image> entityMinecartMinecart() {
         return null;
     }
 
-    default @Nullable ImageResource entityNautilusNautilus() {
+    default @Nullable Resource<Image> entityNautilusNautilus() {
         return null;
     }
 
-    default @Nullable ImageResource entityNautilusNautilusBaby() {
+    default @Nullable Resource<Image> entityNautilusNautilusBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityNautilusZombieNautilus() {
+    default @Nullable Resource<Image> entityNautilusZombieNautilus() {
         return null;
     }
 
-    default @Nullable ImageResource entityNautilusZombieNautilusCoral() {
+    default @Nullable Resource<Image> entityNautilusZombieNautilusCoral() {
         return null;
     }
 
-    default @Nullable ImageResource entityPandaAggressivePanda() {
+    default @Nullable Resource<Image> entityPandaAggressivePanda() {
         return null;
     }
 
-    default @Nullable ImageResource entityPandaAggressivePandaBaby() {
+    default @Nullable Resource<Image> entityPandaAggressivePandaBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityPandaBrownPanda() {
+    default @Nullable Resource<Image> entityPandaBrownPanda() {
         return null;
     }
 
-    default @Nullable ImageResource entityPandaBrownPandaBaby() {
+    default @Nullable Resource<Image> entityPandaBrownPandaBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityPandaLazyPanda() {
+    default @Nullable Resource<Image> entityPandaLazyPanda() {
         return null;
     }
 
-    default @Nullable ImageResource entityPandaLazyPandaBaby() {
+    default @Nullable Resource<Image> entityPandaLazyPandaBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityPandaPanda() {
+    default @Nullable Resource<Image> entityPandaPanda() {
         return null;
     }
 
-    default @Nullable ImageResource entityPandaPandaAggressive() {
+    default @Nullable Resource<Image> entityPandaPandaAggressive() {
         return null;
     }
 
-    default @Nullable ImageResource entityPandaPandaBaby() {
+    default @Nullable Resource<Image> entityPandaPandaBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityPandaPandaBrown() {
+    default @Nullable Resource<Image> entityPandaPandaBrown() {
         return null;
     }
 
-    default @Nullable ImageResource entityPandaPandaLazy() {
+    default @Nullable Resource<Image> entityPandaPandaLazy() {
         return null;
     }
 
-    default @Nullable ImageResource entityPandaPandaPlayful() {
+    default @Nullable Resource<Image> entityPandaPandaPlayful() {
         return null;
     }
 
-    default @Nullable ImageResource entityPandaPandaWeak() {
+    default @Nullable Resource<Image> entityPandaPandaWeak() {
         return null;
     }
 
-    default @Nullable ImageResource entityPandaPandaWorried() {
+    default @Nullable Resource<Image> entityPandaPandaWorried() {
         return null;
     }
 
-    default @Nullable ImageResource entityPandaPlayfulPanda() {
+    default @Nullable Resource<Image> entityPandaPlayfulPanda() {
         return null;
     }
 
-    default @Nullable ImageResource entityPandaPlayfulPandaBaby() {
+    default @Nullable Resource<Image> entityPandaPlayfulPandaBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityPandaWeakPanda() {
+    default @Nullable Resource<Image> entityPandaWeakPanda() {
         return null;
     }
 
-    default @Nullable ImageResource entityPandaWeakPandaBaby() {
+    default @Nullable Resource<Image> entityPandaWeakPandaBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityPandaWorriedPanda() {
+    default @Nullable Resource<Image> entityPandaWorriedPanda() {
         return null;
     }
 
-    default @Nullable ImageResource entityPandaWorriedPandaBaby() {
+    default @Nullable Resource<Image> entityPandaWorriedPandaBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityParrotParrotBlue() {
+    default @Nullable Resource<Image> entityParrotParrotBlue() {
         return null;
     }
 
-    default @Nullable ImageResource entityParrotParrotGreen() {
+    default @Nullable Resource<Image> entityParrotParrotGreen() {
         return null;
     }
 
-    default @Nullable ImageResource entityParrotParrotGrey() {
+    default @Nullable Resource<Image> entityParrotParrotGrey() {
         return null;
     }
 
-    default @Nullable ImageResource entityParrotParrotRedBlue() {
+    default @Nullable Resource<Image> entityParrotParrotRedBlue() {
         return null;
     }
 
-    default @Nullable ImageResource entityParrotParrotYellowBlue() {
+    default @Nullable Resource<Image> entityParrotParrotYellowBlue() {
         return null;
     }
 
-    default @Nullable ImageResource entityPhantom() {
+    default @Nullable Resource<Image> entityPhantom() {
         return null;
     }
 
-    default @Nullable ImageResource entityPhantomPhantom() {
+    default @Nullable Resource<Image> entityPhantomPhantom() {
         return null;
     }
 
-    default @Nullable ImageResource entityPhantomPhantomEyes() {
+    default @Nullable Resource<Image> entityPhantomPhantomEyes() {
         return null;
     }
 
-    default @Nullable ImageResource entityPhantomEyes() {
+    default @Nullable Resource<Image> entityPhantomEyes() {
         return null;
     }
 
-    default @Nullable ImageResource entityPigPig() {
+    default @Nullable Resource<Image> entityPigPig() {
         return null;
     }
 
-    default @Nullable ImageResource entityPigPigCold() {
+    default @Nullable Resource<Image> entityPigPigCold() {
         return null;
     }
 
-    default @Nullable ImageResource entityPigPigColdBaby() {
+    default @Nullable Resource<Image> entityPigPigColdBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityPigPigSaddle() {
+    default @Nullable Resource<Image> entityPigPigSaddle() {
         return null;
     }
 
-    default @Nullable ImageResource entityPigPigTemperate() {
+    default @Nullable Resource<Image> entityPigPigTemperate() {
         return null;
     }
 
-    default @Nullable ImageResource entityPigPigTemperateBaby() {
+    default @Nullable Resource<Image> entityPigPigTemperateBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityPigPigWarm() {
+    default @Nullable Resource<Image> entityPigPigWarm() {
         return null;
     }
 
-    default @Nullable ImageResource entityPigPigWarmBaby() {
+    default @Nullable Resource<Image> entityPigPigWarmBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityPiglinPiglin() {
+    default @Nullable Resource<Image> entityPiglinPiglin() {
         return null;
     }
 
-    default @Nullable ImageResource entityPiglinPiglinBaby() {
+    default @Nullable Resource<Image> entityPiglinPiglinBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityPiglinPiglinBrute() {
+    default @Nullable Resource<Image> entityPiglinPiglinBrute() {
         return null;
     }
 
-    default @Nullable ImageResource entityPiglinZombifiedPiglin() {
+    default @Nullable Resource<Image> entityPiglinZombifiedPiglin() {
         return null;
     }
 
-    default @Nullable ImageResource entityPiglinZombifiedPiglinBaby() {
+    default @Nullable Resource<Image> entityPiglinZombifiedPiglinBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityPlayerSlimAlex() {
+    default @Nullable Resource<Image> entityPlayerSlimAlex() {
         return null;
     }
 
-    default @Nullable ImageResource entityPlayerSlimAri() {
+    default @Nullable Resource<Image> entityPlayerSlimAri() {
         return null;
     }
 
-    default @Nullable ImageResource entityPlayerSlimEfe() {
+    default @Nullable Resource<Image> entityPlayerSlimEfe() {
         return null;
     }
 
-    default @Nullable ImageResource entityPlayerSlimKai() {
+    default @Nullable Resource<Image> entityPlayerSlimKai() {
         return null;
     }
 
-    default @Nullable ImageResource entityPlayerSlimMakena() {
+    default @Nullable Resource<Image> entityPlayerSlimMakena() {
         return null;
     }
 
-    default @Nullable ImageResource entityPlayerSlimNoor() {
+    default @Nullable Resource<Image> entityPlayerSlimNoor() {
         return null;
     }
 
-    default @Nullable ImageResource entityPlayerSlimSteve() {
+    default @Nullable Resource<Image> entityPlayerSlimSteve() {
         return null;
     }
 
-    default @Nullable ImageResource entityPlayerSlimSunny() {
+    default @Nullable Resource<Image> entityPlayerSlimSunny() {
         return null;
     }
 
-    default @Nullable ImageResource entityPlayerSlimZuri() {
+    default @Nullable Resource<Image> entityPlayerSlimZuri() {
         return null;
     }
 
-    default @Nullable ImageResource entityPlayerWideAlex() {
+    default @Nullable Resource<Image> entityPlayerWideAlex() {
         return null;
     }
 
-    default @Nullable ImageResource entityPlayerWideAri() {
+    default @Nullable Resource<Image> entityPlayerWideAri() {
         return null;
     }
 
-    default @Nullable ImageResource entityPlayerWideEfe() {
+    default @Nullable Resource<Image> entityPlayerWideEfe() {
         return null;
     }
 
-    default @Nullable ImageResource entityPlayerWideKai() {
+    default @Nullable Resource<Image> entityPlayerWideKai() {
         return null;
     }
 
-    default @Nullable ImageResource entityPlayerWideMakena() {
+    default @Nullable Resource<Image> entityPlayerWideMakena() {
         return null;
     }
 
-    default @Nullable ImageResource entityPlayerWideNoor() {
+    default @Nullable Resource<Image> entityPlayerWideNoor() {
         return null;
     }
 
-    default @Nullable ImageResource entityPlayerWideSteve() {
+    default @Nullable Resource<Image> entityPlayerWideSteve() {
         return null;
     }
 
-    default @Nullable ImageResource entityPlayerWideSunny() {
+    default @Nullable Resource<Image> entityPlayerWideSunny() {
         return null;
     }
 
-    default @Nullable ImageResource entityPlayerWideZuri() {
+    default @Nullable Resource<Image> entityPlayerWideZuri() {
         return null;
     }
 
-    default @Nullable ImageResource entityProjectilesArrow() {
+    default @Nullable Resource<Image> entityProjectilesArrow() {
         return null;
     }
 
-    default @Nullable ImageResource entityProjectilesArrowSpectral() {
+    default @Nullable Resource<Image> entityProjectilesArrowSpectral() {
         return null;
     }
 
-    default @Nullable ImageResource entityProjectilesArrowTipped() {
+    default @Nullable Resource<Image> entityProjectilesArrowTipped() {
         return null;
     }
 
-    default @Nullable ImageResource entityProjectilesSpectralArrow() {
+    default @Nullable Resource<Image> entityProjectilesSpectralArrow() {
         return null;
     }
 
-    default @Nullable ImageResource entityProjectilesTippedArrow() {
+    default @Nullable Resource<Image> entityProjectilesTippedArrow() {
         return null;
     }
 
-    default @Nullable ImageResource entityProjectilesWindCharge() {
+    default @Nullable Resource<Image> entityProjectilesWindCharge() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitBlack() {
+    default @Nullable Resource<Image> entityRabbitBlack() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitBrown() {
+    default @Nullable Resource<Image> entityRabbitBrown() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitCaerbannog() {
+    default @Nullable Resource<Image> entityRabbitCaerbannog() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitGold() {
+    default @Nullable Resource<Image> entityRabbitGold() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitRabbitBlack() {
+    default @Nullable Resource<Image> entityRabbitRabbitBlack() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitRabbitBlackBaby() {
+    default @Nullable Resource<Image> entityRabbitRabbitBlackBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitRabbitBrown() {
+    default @Nullable Resource<Image> entityRabbitRabbitBrown() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitRabbitBrownBaby() {
+    default @Nullable Resource<Image> entityRabbitRabbitBrownBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitRabbitCaerbannog() {
+    default @Nullable Resource<Image> entityRabbitRabbitCaerbannog() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitRabbitCaerbannogBaby() {
+    default @Nullable Resource<Image> entityRabbitRabbitCaerbannogBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitRabbitGold() {
+    default @Nullable Resource<Image> entityRabbitRabbitGold() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitRabbitGoldBaby() {
+    default @Nullable Resource<Image> entityRabbitRabbitGoldBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitRabbitSalt() {
+    default @Nullable Resource<Image> entityRabbitRabbitSalt() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitRabbitSaltBaby() {
+    default @Nullable Resource<Image> entityRabbitRabbitSaltBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitRabbitToast() {
+    default @Nullable Resource<Image> entityRabbitRabbitToast() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitRabbitToastBaby() {
+    default @Nullable Resource<Image> entityRabbitRabbitToastBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitRabbitWhite() {
+    default @Nullable Resource<Image> entityRabbitRabbitWhite() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitRabbitWhiteBaby() {
+    default @Nullable Resource<Image> entityRabbitRabbitWhiteBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitRabbitWhiteSplotched() {
+    default @Nullable Resource<Image> entityRabbitRabbitWhiteSplotched() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitRabbitWhiteSplotchedBaby() {
+    default @Nullable Resource<Image> entityRabbitRabbitWhiteSplotchedBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitSalt() {
+    default @Nullable Resource<Image> entityRabbitSalt() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitToast() {
+    default @Nullable Resource<Image> entityRabbitToast() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitWhite() {
+    default @Nullable Resource<Image> entityRabbitWhite() {
         return null;
     }
 
-    default @Nullable ImageResource entityRabbitWhiteSplotched() {
+    default @Nullable Resource<Image> entityRabbitWhiteSplotched() {
         return null;
     }
 
-    default @Nullable ImageResource entitySheepSheep() {
+    default @Nullable Resource<Image> entitySheepSheep() {
         return null;
     }
 
-    default @Nullable ImageResource entitySheepSheepBaby() {
+    default @Nullable Resource<Image> entitySheepSheepBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entitySheepSheepFur() {
+    default @Nullable Resource<Image> entitySheepSheepFur() {
         return null;
     }
 
-    default @Nullable ImageResource entitySheepSheepWool() {
+    default @Nullable Resource<Image> entitySheepSheepWool() {
         return null;
     }
 
-    default @Nullable ImageResource entitySheepSheepWoolBaby() {
+    default @Nullable Resource<Image> entitySheepSheepWoolBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entitySheepSheepWoolUndercoat() {
+    default @Nullable Resource<Image> entitySheepSheepWoolUndercoat() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldBase() {
+    default @Nullable Resource<Image> entityShieldBase() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldBorder() {
+    default @Nullable Resource<Image> entityShieldBorder() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldBricks() {
+    default @Nullable Resource<Image> entityShieldBricks() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldCircle() {
+    default @Nullable Resource<Image> entityShieldCircle() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldCreeper() {
+    default @Nullable Resource<Image> entityShieldCreeper() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldCross() {
+    default @Nullable Resource<Image> entityShieldCross() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldCurlyBorder() {
+    default @Nullable Resource<Image> entityShieldCurlyBorder() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldDiagonalLeft() {
+    default @Nullable Resource<Image> entityShieldDiagonalLeft() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldDiagonalRight() {
+    default @Nullable Resource<Image> entityShieldDiagonalRight() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldDiagonalUpLeft() {
+    default @Nullable Resource<Image> entityShieldDiagonalUpLeft() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldDiagonalUpRight() {
+    default @Nullable Resource<Image> entityShieldDiagonalUpRight() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldFlow() {
+    default @Nullable Resource<Image> entityShieldFlow() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldFlower() {
+    default @Nullable Resource<Image> entityShieldFlower() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldGlobe() {
+    default @Nullable Resource<Image> entityShieldGlobe() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldGradient() {
+    default @Nullable Resource<Image> entityShieldGradient() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldGradientUp() {
+    default @Nullable Resource<Image> entityShieldGradientUp() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldGuster() {
+    default @Nullable Resource<Image> entityShieldGuster() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldHalfHorizontal() {
+    default @Nullable Resource<Image> entityShieldHalfHorizontal() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldHalfHorizontalBottom() {
+    default @Nullable Resource<Image> entityShieldHalfHorizontalBottom() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldHalfVertical() {
+    default @Nullable Resource<Image> entityShieldHalfVertical() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldHalfVerticalRight() {
+    default @Nullable Resource<Image> entityShieldHalfVerticalRight() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldMojang() {
+    default @Nullable Resource<Image> entityShieldMojang() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldPiglin() {
+    default @Nullable Resource<Image> entityShieldPiglin() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldRhombus() {
+    default @Nullable Resource<Image> entityShieldRhombus() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldShieldBase() {
+    default @Nullable Resource<Image> entityShieldShieldBase() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldShieldBaseNopattern() {
+    default @Nullable Resource<Image> entityShieldShieldBaseNopattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldSkull() {
+    default @Nullable Resource<Image> entityShieldSkull() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldSmallStripes() {
+    default @Nullable Resource<Image> entityShieldSmallStripes() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldSquareBottomLeft() {
+    default @Nullable Resource<Image> entityShieldSquareBottomLeft() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldSquareBottomRight() {
+    default @Nullable Resource<Image> entityShieldSquareBottomRight() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldSquareTopLeft() {
+    default @Nullable Resource<Image> entityShieldSquareTopLeft() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldSquareTopRight() {
+    default @Nullable Resource<Image> entityShieldSquareTopRight() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldStraightCross() {
+    default @Nullable Resource<Image> entityShieldStraightCross() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldStripeBottom() {
+    default @Nullable Resource<Image> entityShieldStripeBottom() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldStripeCenter() {
+    default @Nullable Resource<Image> entityShieldStripeCenter() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldStripeDownleft() {
+    default @Nullable Resource<Image> entityShieldStripeDownleft() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldStripeDownright() {
+    default @Nullable Resource<Image> entityShieldStripeDownright() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldStripeLeft() {
+    default @Nullable Resource<Image> entityShieldStripeLeft() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldStripeMiddle() {
+    default @Nullable Resource<Image> entityShieldStripeMiddle() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldStripeRight() {
+    default @Nullable Resource<Image> entityShieldStripeRight() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldStripeTop() {
+    default @Nullable Resource<Image> entityShieldStripeTop() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldTriangleBottom() {
+    default @Nullable Resource<Image> entityShieldTriangleBottom() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldTriangleTop() {
+    default @Nullable Resource<Image> entityShieldTriangleTop() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldTrianglesBottom() {
+    default @Nullable Resource<Image> entityShieldTrianglesBottom() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldTrianglesTop() {
+    default @Nullable Resource<Image> entityShieldTrianglesTop() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldBase_2() {
+    default @Nullable Resource<Image> entityShieldBase_2() {
         return null;
     }
 
-    default @Nullable ImageResource entityShieldBaseNopattern() {
+    default @Nullable Resource<Image> entityShieldBaseNopattern() {
         return null;
     }
 
-    default @Nullable ImageResource entityShulkerShulker() {
+    default @Nullable Resource<Image> entityShulkerShulker() {
         return null;
     }
 
-    default @Nullable ImageResource entityShulkerShulkerBlack() {
+    default @Nullable Resource<Image> entityShulkerShulkerBlack() {
         return null;
     }
 
-    default @Nullable ImageResource entityShulkerShulkerBlue() {
+    default @Nullable Resource<Image> entityShulkerShulkerBlue() {
         return null;
     }
 
-    default @Nullable ImageResource entityShulkerShulkerBrown() {
+    default @Nullable Resource<Image> entityShulkerShulkerBrown() {
         return null;
     }
 
-    default @Nullable ImageResource entityShulkerShulkerCyan() {
+    default @Nullable Resource<Image> entityShulkerShulkerCyan() {
         return null;
     }
 
-    default @Nullable ImageResource entityShulkerShulkerGray() {
+    default @Nullable Resource<Image> entityShulkerShulkerGray() {
         return null;
     }
 
-    default @Nullable ImageResource entityShulkerShulkerGreen() {
+    default @Nullable Resource<Image> entityShulkerShulkerGreen() {
         return null;
     }
 
-    default @Nullable ImageResource entityShulkerShulkerLightBlue() {
+    default @Nullable Resource<Image> entityShulkerShulkerLightBlue() {
         return null;
     }
 
-    default @Nullable ImageResource entityShulkerShulkerLightGray() {
+    default @Nullable Resource<Image> entityShulkerShulkerLightGray() {
         return null;
     }
 
-    default @Nullable ImageResource entityShulkerShulkerLime() {
+    default @Nullable Resource<Image> entityShulkerShulkerLime() {
         return null;
     }
 
-    default @Nullable ImageResource entityShulkerShulkerMagenta() {
+    default @Nullable Resource<Image> entityShulkerShulkerMagenta() {
         return null;
     }
 
-    default @Nullable ImageResource entityShulkerShulkerOrange() {
+    default @Nullable Resource<Image> entityShulkerShulkerOrange() {
         return null;
     }
 
-    default @Nullable ImageResource entityShulkerShulkerPink() {
+    default @Nullable Resource<Image> entityShulkerShulkerPink() {
         return null;
     }
 
-    default @Nullable ImageResource entityShulkerShulkerPurple() {
+    default @Nullable Resource<Image> entityShulkerShulkerPurple() {
         return null;
     }
 
-    default @Nullable ImageResource entityShulkerShulkerRed() {
+    default @Nullable Resource<Image> entityShulkerShulkerRed() {
         return null;
     }
 
-    default @Nullable ImageResource entityShulkerShulkerWhite() {
+    default @Nullable Resource<Image> entityShulkerShulkerWhite() {
         return null;
     }
 
-    default @Nullable ImageResource entityShulkerShulkerYellow() {
+    default @Nullable Resource<Image> entityShulkerShulkerYellow() {
         return null;
     }
 
-    default @Nullable ImageResource entityShulkerSpark() {
+    default @Nullable Resource<Image> entityShulkerSpark() {
         return null;
     }
 
-    default @Nullable ImageResource entitySignsAcacia() {
+    default @Nullable Resource<Image> entitySignsAcacia() {
         return null;
     }
 
-    default @Nullable ImageResource entitySignsBamboo() {
+    default @Nullable Resource<Image> entitySignsBamboo() {
         return null;
     }
 
-    default @Nullable ImageResource entitySignsBirch() {
+    default @Nullable Resource<Image> entitySignsBirch() {
         return null;
     }
 
-    default @Nullable ImageResource entitySignsCherry() {
+    default @Nullable Resource<Image> entitySignsCherry() {
         return null;
     }
 
-    default @Nullable ImageResource entitySignsCrimson() {
+    default @Nullable Resource<Image> entitySignsCrimson() {
         return null;
     }
 
-    default @Nullable ImageResource entitySignsDarkOak() {
+    default @Nullable Resource<Image> entitySignsDarkOak() {
         return null;
     }
 
-    default @Nullable ImageResource entitySignsHangingAcacia() {
+    default @Nullable Resource<Image> entitySignsHangingAcacia() {
         return null;
     }
 
-    default @Nullable ImageResource entitySignsHangingBamboo() {
+    default @Nullable Resource<Image> entitySignsHangingBamboo() {
         return null;
     }
 
-    default @Nullable ImageResource entitySignsHangingBirch() {
+    default @Nullable Resource<Image> entitySignsHangingBirch() {
         return null;
     }
 
-    default @Nullable ImageResource entitySignsHangingCherry() {
+    default @Nullable Resource<Image> entitySignsHangingCherry() {
         return null;
     }
 
-    default @Nullable ImageResource entitySignsHangingCrimson() {
+    default @Nullable Resource<Image> entitySignsHangingCrimson() {
         return null;
     }
 
-    default @Nullable ImageResource entitySignsHangingDarkOak() {
+    default @Nullable Resource<Image> entitySignsHangingDarkOak() {
         return null;
     }
 
-    default @Nullable ImageResource entitySignsHangingJungle() {
+    default @Nullable Resource<Image> entitySignsHangingJungle() {
         return null;
     }
 
-    default @Nullable ImageResource entitySignsHangingMangrove() {
+    default @Nullable Resource<Image> entitySignsHangingMangrove() {
         return null;
     }
 
-    default @Nullable ImageResource entitySignsHangingOak() {
+    default @Nullable Resource<Image> entitySignsHangingOak() {
         return null;
     }
 
-    default @Nullable ImageResource entitySignsHangingSpruce() {
+    default @Nullable Resource<Image> entitySignsHangingSpruce() {
         return null;
     }
 
-    default @Nullable ImageResource entitySignsHangingWarped() {
+    default @Nullable Resource<Image> entitySignsHangingWarped() {
         return null;
     }
 
-    default @Nullable ImageResource entitySignsJungle() {
+    default @Nullable Resource<Image> entitySignsJungle() {
         return null;
     }
 
-    default @Nullable ImageResource entitySignsMangrove() {
+    default @Nullable Resource<Image> entitySignsMangrove() {
         return null;
     }
 
-    default @Nullable ImageResource entitySignsOak() {
+    default @Nullable Resource<Image> entitySignsOak() {
         return null;
     }
 
-    default @Nullable ImageResource entitySignsSpruce() {
+    default @Nullable Resource<Image> entitySignsSpruce() {
         return null;
     }
 
-    default @Nullable ImageResource entitySignsWarped() {
+    default @Nullable Resource<Image> entitySignsWarped() {
         return null;
     }
 
-    default @Nullable ImageResource entitySilverfish() {
+    default @Nullable Resource<Image> entitySilverfish() {
         return null;
     }
 
-    default @Nullable ImageResource entitySilverfishSilverfish() {
+    default @Nullable Resource<Image> entitySilverfishSilverfish() {
         return null;
     }
 
-    default @Nullable ImageResource entitySkeletonBogged() {
+    default @Nullable Resource<Image> entitySkeletonBogged() {
         return null;
     }
 
-    default @Nullable ImageResource entitySkeletonBoggedOverlay() {
+    default @Nullable Resource<Image> entitySkeletonBoggedOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource entitySkeletonParched() {
+    default @Nullable Resource<Image> entitySkeletonParched() {
         return null;
     }
 
-    default @Nullable ImageResource entitySkeletonSkeleton() {
+    default @Nullable Resource<Image> entitySkeletonSkeleton() {
         return null;
     }
 
-    default @Nullable ImageResource entitySkeletonStray() {
+    default @Nullable Resource<Image> entitySkeletonStray() {
         return null;
     }
 
-    default @Nullable ImageResource entitySkeletonStrayOverlay() {
+    default @Nullable Resource<Image> entitySkeletonStrayOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource entitySkeletonWitherSkeleton() {
+    default @Nullable Resource<Image> entitySkeletonWitherSkeleton() {
         return null;
     }
 
-    default @Nullable ImageResource entitySlimeMagmacube() {
+    default @Nullable Resource<Image> entitySlimeMagmacube() {
         return null;
     }
 
-    default @Nullable ImageResource entitySlimeSlime() {
+    default @Nullable Resource<Image> entitySlimeSlime() {
         return null;
     }
 
-    default @Nullable ImageResource entitySnifferSniffer() {
+    default @Nullable Resource<Image> entitySnifferSniffer() {
         return null;
     }
 
-    default @Nullable ImageResource entitySnifferSnifflet() {
+    default @Nullable Resource<Image> entitySnifferSnifflet() {
         return null;
     }
 
-    default @Nullable ImageResource entitySnowGolem() {
+    default @Nullable Resource<Image> entitySnowGolem() {
         return null;
     }
 
-    default @Nullable ImageResource entitySnowGolemSnowGolem() {
+    default @Nullable Resource<Image> entitySnowGolemSnowGolem() {
         return null;
     }
 
-    default @Nullable ImageResource entitySpiderCaveSpider() {
+    default @Nullable Resource<Image> entitySpiderCaveSpider() {
         return null;
     }
 
-    default @Nullable ImageResource entitySpiderSpider() {
+    default @Nullable Resource<Image> entitySpiderSpider() {
         return null;
     }
 
-    default @Nullable ImageResource entitySpiderSpiderEyes() {
+    default @Nullable Resource<Image> entitySpiderSpiderEyes() {
         return null;
     }
 
-    default @Nullable ImageResource entitySpiderEyes() {
+    default @Nullable Resource<Image> entitySpiderEyes() {
         return null;
     }
 
-    default @Nullable ImageResource entitySquidGlowSquid() {
+    default @Nullable Resource<Image> entitySquidGlowSquid() {
         return null;
     }
 
-    default @Nullable ImageResource entitySquidGlowSquidBaby() {
+    default @Nullable Resource<Image> entitySquidGlowSquidBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entitySquidSquid() {
+    default @Nullable Resource<Image> entitySquidSquid() {
         return null;
     }
 
-    default @Nullable ImageResource entitySquidSquidBaby() {
+    default @Nullable Resource<Image> entitySquidSquidBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityStriderStrider() {
+    default @Nullable Resource<Image> entityStriderStrider() {
         return null;
     }
 
-    default @Nullable ImageResource entityStriderStriderBaby() {
+    default @Nullable Resource<Image> entityStriderStriderBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityStriderStriderCold() {
+    default @Nullable Resource<Image> entityStriderStriderCold() {
         return null;
     }
 
-    default @Nullable ImageResource entityStriderStriderColdBaby() {
+    default @Nullable Resource<Image> entityStriderStriderColdBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityStriderStriderSaddle() {
+    default @Nullable Resource<Image> entityStriderStriderSaddle() {
         return null;
     }
 
-    default @Nullable ImageResource entitySulfurCubeSulfurCubeInner() {
+    default @Nullable Resource<Image> entitySulfurCubeSulfurCubeInner() {
         return null;
     }
 
-    default @Nullable ImageResource entitySulfurCubeSulfurCubeInnerSmall() {
+    default @Nullable Resource<Image> entitySulfurCubeSulfurCubeInnerSmall() {
         return null;
     }
 
-    default @Nullable ImageResource entitySulfurCubeSulfurCubeOuter() {
+    default @Nullable Resource<Image> entitySulfurCubeSulfurCubeOuter() {
         return null;
     }
 
-    default @Nullable ImageResource entitySulfurCubeSulfurCubeOuterSmall() {
+    default @Nullable Resource<Image> entitySulfurCubeSulfurCubeOuterSmall() {
         return null;
     }
 
-    default @Nullable ImageResource entityTadpoleTadpole() {
+    default @Nullable Resource<Image> entityTadpoleTadpole() {
         return null;
     }
 
-    default @Nullable ImageResource entityTrident() {
+    default @Nullable Resource<Image> entityTrident() {
         return null;
     }
 
-    default @Nullable ImageResource entityTridentTrident() {
+    default @Nullable Resource<Image> entityTridentTrident() {
         return null;
     }
 
-    default @Nullable ImageResource entityTridentTridentRiptide() {
+    default @Nullable Resource<Image> entityTridentTridentRiptide() {
         return null;
     }
 
-    default @Nullable ImageResource entityTridentRiptide() {
+    default @Nullable Resource<Image> entityTridentRiptide() {
         return null;
     }
 
-    default @Nullable ImageResource entityTurtleBigSeaTurtle() {
+    default @Nullable Resource<Image> entityTurtleBigSeaTurtle() {
         return null;
     }
 
-    default @Nullable ImageResource entityTurtleTurtle() {
+    default @Nullable Resource<Image> entityTurtleTurtle() {
         return null;
     }
 
-    default @Nullable ImageResource entityTurtleTurtleBaby() {
+    default @Nullable Resource<Image> entityTurtleTurtleBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerBabyDesert() {
+    default @Nullable Resource<Image> entityVillagerBabyDesert() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerBabyJungle() {
+    default @Nullable Resource<Image> entityVillagerBabyJungle() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerBabyPlains() {
+    default @Nullable Resource<Image> entityVillagerBabyPlains() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerBabySavanna() {
+    default @Nullable Resource<Image> entityVillagerBabySavanna() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerBabySnow() {
+    default @Nullable Resource<Image> entityVillagerBabySnow() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerBabySwamp() {
+    default @Nullable Resource<Image> entityVillagerBabySwamp() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerBabyTaiga() {
+    default @Nullable Resource<Image> entityVillagerBabyTaiga() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerProfessionArmorer() {
+    default @Nullable Resource<Image> entityVillagerProfessionArmorer() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerProfessionButcher() {
+    default @Nullable Resource<Image> entityVillagerProfessionButcher() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerProfessionCartographer() {
+    default @Nullable Resource<Image> entityVillagerProfessionCartographer() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerProfessionCleric() {
+    default @Nullable Resource<Image> entityVillagerProfessionCleric() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerProfessionFarmer() {
+    default @Nullable Resource<Image> entityVillagerProfessionFarmer() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerProfessionFisherman() {
+    default @Nullable Resource<Image> entityVillagerProfessionFisherman() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerProfessionFletcher() {
+    default @Nullable Resource<Image> entityVillagerProfessionFletcher() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerProfessionLeatherworker() {
+    default @Nullable Resource<Image> entityVillagerProfessionLeatherworker() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerProfessionLibrarian() {
+    default @Nullable Resource<Image> entityVillagerProfessionLibrarian() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerProfessionMason() {
+    default @Nullable Resource<Image> entityVillagerProfessionMason() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerProfessionNitwit() {
+    default @Nullable Resource<Image> entityVillagerProfessionNitwit() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerProfessionShepherd() {
+    default @Nullable Resource<Image> entityVillagerProfessionShepherd() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerProfessionToolsmith() {
+    default @Nullable Resource<Image> entityVillagerProfessionToolsmith() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerProfessionWeaponsmith() {
+    default @Nullable Resource<Image> entityVillagerProfessionWeaponsmith() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerProfessionLevelDiamond() {
+    default @Nullable Resource<Image> entityVillagerProfessionLevelDiamond() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerProfessionLevelEmerald() {
+    default @Nullable Resource<Image> entityVillagerProfessionLevelEmerald() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerProfessionLevelGold() {
+    default @Nullable Resource<Image> entityVillagerProfessionLevelGold() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerProfessionLevelIron() {
+    default @Nullable Resource<Image> entityVillagerProfessionLevelIron() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerProfessionLevelStone() {
+    default @Nullable Resource<Image> entityVillagerProfessionLevelStone() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerTypeDesert() {
+    default @Nullable Resource<Image> entityVillagerTypeDesert() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerTypeJungle() {
+    default @Nullable Resource<Image> entityVillagerTypeJungle() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerTypePlains() {
+    default @Nullable Resource<Image> entityVillagerTypePlains() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerTypeSavanna() {
+    default @Nullable Resource<Image> entityVillagerTypeSavanna() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerTypeSnow() {
+    default @Nullable Resource<Image> entityVillagerTypeSnow() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerTypeSwamp() {
+    default @Nullable Resource<Image> entityVillagerTypeSwamp() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerTypeTaiga() {
+    default @Nullable Resource<Image> entityVillagerTypeTaiga() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerVillager() {
+    default @Nullable Resource<Image> entityVillagerVillager() {
         return null;
     }
 
-    default @Nullable ImageResource entityVillagerVillagerBaby() {
+    default @Nullable Resource<Image> entityVillagerVillagerBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWanderingTrader() {
+    default @Nullable Resource<Image> entityWanderingTrader() {
         return null;
     }
 
-    default @Nullable ImageResource entityWanderingTraderWanderingTrader() {
+    default @Nullable Resource<Image> entityWanderingTraderWanderingTrader() {
         return null;
     }
 
-    default @Nullable ImageResource entityWardenWarden() {
+    default @Nullable Resource<Image> entityWardenWarden() {
         return null;
     }
 
-    default @Nullable ImageResource entityWardenWardenBioluminescentLayer() {
+    default @Nullable Resource<Image> entityWardenWardenBioluminescentLayer() {
         return null;
     }
 
-    default @Nullable ImageResource entityWardenWardenHeart() {
+    default @Nullable Resource<Image> entityWardenWardenHeart() {
         return null;
     }
 
-    default @Nullable ImageResource entityWardenWardenPulsatingSpots1() {
+    default @Nullable Resource<Image> entityWardenWardenPulsatingSpots1() {
         return null;
     }
 
-    default @Nullable ImageResource entityWardenWardenPulsatingSpots2() {
+    default @Nullable Resource<Image> entityWardenWardenPulsatingSpots2() {
         return null;
     }
 
-    default @Nullable ImageResource entityWitch() {
+    default @Nullable Resource<Image> entityWitch() {
         return null;
     }
 
-    default @Nullable ImageResource entityWitchWitch() {
+    default @Nullable Resource<Image> entityWitchWitch() {
         return null;
     }
 
-    default @Nullable ImageResource entityWitherWither() {
+    default @Nullable Resource<Image> entityWitherWither() {
         return null;
     }
 
-    default @Nullable ImageResource entityWitherWitherArmor() {
+    default @Nullable Resource<Image> entityWitherWitherArmor() {
         return null;
     }
 
-    default @Nullable ImageResource entityWitherWitherInvulnerable() {
+    default @Nullable Resource<Image> entityWitherWitherInvulnerable() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolf() {
+    default @Nullable Resource<Image> entityWolfWolf() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfAngry() {
+    default @Nullable Resource<Image> entityWolfWolfAngry() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfAngryBaby() {
+    default @Nullable Resource<Image> entityWolfWolfAngryBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfArmor() {
+    default @Nullable Resource<Image> entityWolfWolfArmor() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfArmorCrackinessHigh() {
+    default @Nullable Resource<Image> entityWolfWolfArmorCrackinessHigh() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfArmorCrackinessLow() {
+    default @Nullable Resource<Image> entityWolfWolfArmorCrackinessLow() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfArmorCrackinessMedium() {
+    default @Nullable Resource<Image> entityWolfWolfArmorCrackinessMedium() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfArmorOverlay() {
+    default @Nullable Resource<Image> entityWolfWolfArmorOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfAshen() {
+    default @Nullable Resource<Image> entityWolfWolfAshen() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfAshenAngry() {
+    default @Nullable Resource<Image> entityWolfWolfAshenAngry() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfAshenAngryBaby() {
+    default @Nullable Resource<Image> entityWolfWolfAshenAngryBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfAshenBaby() {
+    default @Nullable Resource<Image> entityWolfWolfAshenBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfAshenTame() {
+    default @Nullable Resource<Image> entityWolfWolfAshenTame() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfAshenTameBaby() {
+    default @Nullable Resource<Image> entityWolfWolfAshenTameBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfBaby() {
+    default @Nullable Resource<Image> entityWolfWolfBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfBlack() {
+    default @Nullable Resource<Image> entityWolfWolfBlack() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfBlackAngry() {
+    default @Nullable Resource<Image> entityWolfWolfBlackAngry() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfBlackAngryBaby() {
+    default @Nullable Resource<Image> entityWolfWolfBlackAngryBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfBlackBaby() {
+    default @Nullable Resource<Image> entityWolfWolfBlackBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfBlackTame() {
+    default @Nullable Resource<Image> entityWolfWolfBlackTame() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfBlackTameBaby() {
+    default @Nullable Resource<Image> entityWolfWolfBlackTameBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfChestnut() {
+    default @Nullable Resource<Image> entityWolfWolfChestnut() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfChestnutAngry() {
+    default @Nullable Resource<Image> entityWolfWolfChestnutAngry() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfChestnutAngryBaby() {
+    default @Nullable Resource<Image> entityWolfWolfChestnutAngryBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfChestnutBaby() {
+    default @Nullable Resource<Image> entityWolfWolfChestnutBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfChestnutTame() {
+    default @Nullable Resource<Image> entityWolfWolfChestnutTame() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfChestnutTameBaby() {
+    default @Nullable Resource<Image> entityWolfWolfChestnutTameBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfCollar() {
+    default @Nullable Resource<Image> entityWolfWolfCollar() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfCollarBaby() {
+    default @Nullable Resource<Image> entityWolfWolfCollarBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfRusty() {
+    default @Nullable Resource<Image> entityWolfWolfRusty() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfRustyAngry() {
+    default @Nullable Resource<Image> entityWolfWolfRustyAngry() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfRustyAngryBaby() {
+    default @Nullable Resource<Image> entityWolfWolfRustyAngryBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfRustyBaby() {
+    default @Nullable Resource<Image> entityWolfWolfRustyBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfRustyTame() {
+    default @Nullable Resource<Image> entityWolfWolfRustyTame() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfRustyTameBaby() {
+    default @Nullable Resource<Image> entityWolfWolfRustyTameBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfSnowy() {
+    default @Nullable Resource<Image> entityWolfWolfSnowy() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfSnowyAngry() {
+    default @Nullable Resource<Image> entityWolfWolfSnowyAngry() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfSnowyAngryBaby() {
+    default @Nullable Resource<Image> entityWolfWolfSnowyAngryBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfSnowyBaby() {
+    default @Nullable Resource<Image> entityWolfWolfSnowyBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfSnowyTame() {
+    default @Nullable Resource<Image> entityWolfWolfSnowyTame() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfSnowyTameBaby() {
+    default @Nullable Resource<Image> entityWolfWolfSnowyTameBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfSpotted() {
+    default @Nullable Resource<Image> entityWolfWolfSpotted() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfSpottedAngry() {
+    default @Nullable Resource<Image> entityWolfWolfSpottedAngry() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfSpottedAngryBaby() {
+    default @Nullable Resource<Image> entityWolfWolfSpottedAngryBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfSpottedBaby() {
+    default @Nullable Resource<Image> entityWolfWolfSpottedBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfSpottedTame() {
+    default @Nullable Resource<Image> entityWolfWolfSpottedTame() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfSpottedTameBaby() {
+    default @Nullable Resource<Image> entityWolfWolfSpottedTameBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfStriped() {
+    default @Nullable Resource<Image> entityWolfWolfStriped() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfStripedAngry() {
+    default @Nullable Resource<Image> entityWolfWolfStripedAngry() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfStripedAngryBaby() {
+    default @Nullable Resource<Image> entityWolfWolfStripedAngryBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfStripedBaby() {
+    default @Nullable Resource<Image> entityWolfWolfStripedBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfStripedTame() {
+    default @Nullable Resource<Image> entityWolfWolfStripedTame() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfStripedTameBaby() {
+    default @Nullable Resource<Image> entityWolfWolfStripedTameBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfTame() {
+    default @Nullable Resource<Image> entityWolfWolfTame() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfTameBaby() {
+    default @Nullable Resource<Image> entityWolfWolfTameBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfWoods() {
+    default @Nullable Resource<Image> entityWolfWolfWoods() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfWoodsAngry() {
+    default @Nullable Resource<Image> entityWolfWolfWoodsAngry() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfWoodsAngryBaby() {
+    default @Nullable Resource<Image> entityWolfWolfWoodsAngryBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfWoodsBaby() {
+    default @Nullable Resource<Image> entityWolfWolfWoodsBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfWoodsTame() {
+    default @Nullable Resource<Image> entityWolfWolfWoodsTame() {
         return null;
     }
 
-    default @Nullable ImageResource entityWolfWolfWoodsTameBaby() {
+    default @Nullable Resource<Image> entityWolfWolfWoodsTameBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieDrowned() {
+    default @Nullable Resource<Image> entityZombieDrowned() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieDrownedBaby() {
+    default @Nullable Resource<Image> entityZombieDrownedBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieDrownedOuterLayer() {
+    default @Nullable Resource<Image> entityZombieDrownedOuterLayer() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieDrownedOuterLayerBaby() {
+    default @Nullable Resource<Image> entityZombieDrownedOuterLayerBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieFrostbite() {
+    default @Nullable Resource<Image> entityZombieFrostbite() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieFrostbiteBaby() {
+    default @Nullable Resource<Image> entityZombieFrostbiteBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieFrostbiteOuterLayer() {
+    default @Nullable Resource<Image> entityZombieFrostbiteOuterLayer() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieHusk() {
+    default @Nullable Resource<Image> entityZombieHusk() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieHuskBaby() {
+    default @Nullable Resource<Image> entityZombieHuskBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieZombie() {
+    default @Nullable Resource<Image> entityZombieZombie() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieZombieBaby() {
+    default @Nullable Resource<Image> entityZombieZombieBaby() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerBabyDesert() {
+    default @Nullable Resource<Image> entityZombieVillagerBabyDesert() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerBabyJungle() {
+    default @Nullable Resource<Image> entityZombieVillagerBabyJungle() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerBabyPlains() {
+    default @Nullable Resource<Image> entityZombieVillagerBabyPlains() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerBabySavanna() {
+    default @Nullable Resource<Image> entityZombieVillagerBabySavanna() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerBabySnow() {
+    default @Nullable Resource<Image> entityZombieVillagerBabySnow() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerBabySwamp() {
+    default @Nullable Resource<Image> entityZombieVillagerBabySwamp() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerBabyTaiga() {
+    default @Nullable Resource<Image> entityZombieVillagerBabyTaiga() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerProfessionArmorer() {
+    default @Nullable Resource<Image> entityZombieVillagerProfessionArmorer() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerProfessionButcher() {
+    default @Nullable Resource<Image> entityZombieVillagerProfessionButcher() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerProfessionCartographer() {
+    default @Nullable Resource<Image> entityZombieVillagerProfessionCartographer() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerProfessionCleric() {
+    default @Nullable Resource<Image> entityZombieVillagerProfessionCleric() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerProfessionFarmer() {
+    default @Nullable Resource<Image> entityZombieVillagerProfessionFarmer() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerProfessionFisherman() {
+    default @Nullable Resource<Image> entityZombieVillagerProfessionFisherman() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerProfessionFletcher() {
+    default @Nullable Resource<Image> entityZombieVillagerProfessionFletcher() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerProfessionLeatherworker() {
+    default @Nullable Resource<Image> entityZombieVillagerProfessionLeatherworker() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerProfessionLibrarian() {
+    default @Nullable Resource<Image> entityZombieVillagerProfessionLibrarian() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerProfessionMason() {
+    default @Nullable Resource<Image> entityZombieVillagerProfessionMason() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerProfessionNitwit() {
+    default @Nullable Resource<Image> entityZombieVillagerProfessionNitwit() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerProfessionShepherd() {
+    default @Nullable Resource<Image> entityZombieVillagerProfessionShepherd() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerProfessionToolsmith() {
+    default @Nullable Resource<Image> entityZombieVillagerProfessionToolsmith() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerProfessionWeaponsmith() {
+    default @Nullable Resource<Image> entityZombieVillagerProfessionWeaponsmith() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerProfessionLevelDiamond() {
+    default @Nullable Resource<Image> entityZombieVillagerProfessionLevelDiamond() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerProfessionLevelEmerald() {
+    default @Nullable Resource<Image> entityZombieVillagerProfessionLevelEmerald() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerProfessionLevelGold() {
+    default @Nullable Resource<Image> entityZombieVillagerProfessionLevelGold() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerProfessionLevelIron() {
+    default @Nullable Resource<Image> entityZombieVillagerProfessionLevelIron() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerProfessionLevelStone() {
+    default @Nullable Resource<Image> entityZombieVillagerProfessionLevelStone() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerTypeDesert() {
+    default @Nullable Resource<Image> entityZombieVillagerTypeDesert() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerTypeJungle() {
+    default @Nullable Resource<Image> entityZombieVillagerTypeJungle() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerTypePlains() {
+    default @Nullable Resource<Image> entityZombieVillagerTypePlains() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerTypeSavanna() {
+    default @Nullable Resource<Image> entityZombieVillagerTypeSavanna() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerTypeSnow() {
+    default @Nullable Resource<Image> entityZombieVillagerTypeSnow() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerTypeSwamp() {
+    default @Nullable Resource<Image> entityZombieVillagerTypeSwamp() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerTypeTaiga() {
+    default @Nullable Resource<Image> entityZombieVillagerTypeTaiga() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerZombieVillager() {
+    default @Nullable Resource<Image> entityZombieVillagerZombieVillager() {
         return null;
     }
 
-    default @Nullable ImageResource entityZombieVillagerZombieVillagerBaby() {
+    default @Nullable Resource<Image> entityZombieVillagerZombieVillagerBaby() {
         return null;
     }
 
-    default @Nullable ImageResource environmentCelestialEndFlash() {
+    default @Nullable Resource<Image> environmentCelestialEndFlash() {
         return null;
     }
 
-    default @Nullable ImageResource environmentCelestialMoonFirstQuarter() {
+    default @Nullable Resource<Image> environmentCelestialMoonFirstQuarter() {
         return null;
     }
 
-    default @Nullable ImageResource environmentCelestialMoonFullMoon() {
+    default @Nullable Resource<Image> environmentCelestialMoonFullMoon() {
         return null;
     }
 
-    default @Nullable ImageResource environmentCelestialMoonNewMoon() {
+    default @Nullable Resource<Image> environmentCelestialMoonNewMoon() {
         return null;
     }
 
-    default @Nullable ImageResource environmentCelestialMoonThirdQuarter() {
+    default @Nullable Resource<Image> environmentCelestialMoonThirdQuarter() {
         return null;
     }
 
-    default @Nullable ImageResource environmentCelestialMoonWaningCrescent() {
+    default @Nullable Resource<Image> environmentCelestialMoonWaningCrescent() {
         return null;
     }
 
-    default @Nullable ImageResource environmentCelestialMoonWaningGibbous() {
+    default @Nullable Resource<Image> environmentCelestialMoonWaningGibbous() {
         return null;
     }
 
-    default @Nullable ImageResource environmentCelestialMoonWaxingCrescent() {
+    default @Nullable Resource<Image> environmentCelestialMoonWaxingCrescent() {
         return null;
     }
 
-    default @Nullable ImageResource environmentCelestialMoonWaxingGibbous() {
+    default @Nullable Resource<Image> environmentCelestialMoonWaxingGibbous() {
         return null;
     }
 
-    default @Nullable ImageResource environmentCelestialSun() {
+    default @Nullable Resource<Image> environmentCelestialSun() {
         return null;
     }
 
-    default @Nullable ImageResource environmentClouds() {
+    default @Nullable Resource<Image> environmentClouds() {
         return null;
     }
 
-    default @Nullable ImageResource environmentEndSky() {
+    default @Nullable Resource<Image> environmentEndSky() {
         return null;
     }
 
-    default @Nullable ImageResource environmentMoonPhases() {
+    default @Nullable Resource<Image> environmentMoonPhases() {
         return null;
     }
 
-    default @Nullable ImageResource environmentRain() {
+    default @Nullable Resource<Image> environmentRain() {
         return null;
     }
 
-    default @Nullable ImageResource environmentSnow() {
+    default @Nullable Resource<Image> environmentSnow() {
         return null;
     }
 
-    default @Nullable ImageResource environmentSun() {
+    default @Nullable Resource<Image> environmentSun() {
         return null;
     }
 
-    default @Nullable ImageResource fontAccented() {
+    default @Nullable Resource<Image> fontAccented() {
         return null;
     }
 
-    default @Nullable ImageResource fontAscii() {
+    default @Nullable Resource<Image> fontAscii() {
         return null;
     }
 
-    default @Nullable ImageResource fontAsciiSga() {
+    default @Nullable Resource<Image> fontAsciiSga() {
         return null;
     }
 
-    default @Nullable ImageResource fontAsciillager() {
+    default @Nullable Resource<Image> fontAsciillager() {
         return null;
     }
 
-    default @Nullable ImageResource fontNonlatinEuropean() {
+    default @Nullable Resource<Image> fontNonlatinEuropean() {
         return null;
     }
 
-    default @Nullable ImageResource guiAdvancementsBackgroundsAdventure() {
+    default @Nullable Resource<Image> guiAdvancementsBackgroundsAdventure() {
         return null;
     }
 
-    default @Nullable ImageResource guiAdvancementsBackgroundsEnd() {
+    default @Nullable Resource<Image> guiAdvancementsBackgroundsEnd() {
         return null;
     }
 
-    default @Nullable ImageResource guiAdvancementsBackgroundsHusbandry() {
+    default @Nullable Resource<Image> guiAdvancementsBackgroundsHusbandry() {
         return null;
     }
 
-    default @Nullable ImageResource guiAdvancementsBackgroundsNether() {
+    default @Nullable Resource<Image> guiAdvancementsBackgroundsNether() {
         return null;
     }
 
-    default @Nullable ImageResource guiAdvancementsBackgroundsStone() {
+    default @Nullable Resource<Image> guiAdvancementsBackgroundsStone() {
         return null;
     }
 
-    default @Nullable ImageResource guiAdvancementsWindow() {
+    default @Nullable Resource<Image> guiAdvancementsWindow() {
         return null;
     }
 
-    default @Nullable ImageResource guiBook() {
+    default @Nullable Resource<Image> guiBook() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerAnvil() {
+    default @Nullable Resource<Image> guiContainerAnvil() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerBeacon() {
+    default @Nullable Resource<Image> guiContainerBeacon() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerBlastFurnace() {
+    default @Nullable Resource<Image> guiContainerBlastFurnace() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerBrewingStand() {
+    default @Nullable Resource<Image> guiContainerBrewingStand() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerCartographyTable() {
+    default @Nullable Resource<Image> guiContainerCartographyTable() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerCrafter() {
+    default @Nullable Resource<Image> guiContainerCrafter() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerCraftingTable() {
+    default @Nullable Resource<Image> guiContainerCraftingTable() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerCreativeInventoryTabInventory() {
+    default @Nullable Resource<Image> guiContainerCreativeInventoryTabInventory() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerCreativeInventoryTabItemSearch() {
+    default @Nullable Resource<Image> guiContainerCreativeInventoryTabItemSearch() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerCreativeInventoryTabItems() {
+    default @Nullable Resource<Image> guiContainerCreativeInventoryTabItems() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerDispenser() {
+    default @Nullable Resource<Image> guiContainerDispenser() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerEnchantingTable() {
+    default @Nullable Resource<Image> guiContainerEnchantingTable() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerFurnace() {
+    default @Nullable Resource<Image> guiContainerFurnace() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerGamemodeSwitcher() {
+    default @Nullable Resource<Image> guiContainerGamemodeSwitcher() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerGeneric54() {
+    default @Nullable Resource<Image> guiContainerGeneric54() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerGrindstone() {
+    default @Nullable Resource<Image> guiContainerGrindstone() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerHopper() {
+    default @Nullable Resource<Image> guiContainerHopper() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerHorse() {
+    default @Nullable Resource<Image> guiContainerHorse() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerInventory() {
+    default @Nullable Resource<Image> guiContainerInventory() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerLoom() {
+    default @Nullable Resource<Image> guiContainerLoom() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerNautilus() {
+    default @Nullable Resource<Image> guiContainerNautilus() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerShulkerBox() {
+    default @Nullable Resource<Image> guiContainerShulkerBox() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerSmithing() {
+    default @Nullable Resource<Image> guiContainerSmithing() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerSmoker() {
+    default @Nullable Resource<Image> guiContainerSmoker() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerStonecutter() {
+    default @Nullable Resource<Image> guiContainerStonecutter() {
         return null;
     }
 
-    default @Nullable ImageResource guiContainerVillager() {
+    default @Nullable Resource<Image> guiContainerVillager() {
         return null;
     }
 
-    default @Nullable ImageResource guiDemoBackground() {
+    default @Nullable Resource<Image> guiDemoBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiFooterSeparator() {
+    default @Nullable Resource<Image> guiFooterSeparator() {
         return null;
     }
 
-    default @Nullable ImageResource guiHangingSignsAcacia() {
+    default @Nullable Resource<Image> guiHangingSignsAcacia() {
         return null;
     }
 
-    default @Nullable ImageResource guiHangingSignsBamboo() {
+    default @Nullable Resource<Image> guiHangingSignsBamboo() {
         return null;
     }
 
-    default @Nullable ImageResource guiHangingSignsBirch() {
+    default @Nullable Resource<Image> guiHangingSignsBirch() {
         return null;
     }
 
-    default @Nullable ImageResource guiHangingSignsCherry() {
+    default @Nullable Resource<Image> guiHangingSignsCherry() {
         return null;
     }
 
-    default @Nullable ImageResource guiHangingSignsCrimson() {
+    default @Nullable Resource<Image> guiHangingSignsCrimson() {
         return null;
     }
 
-    default @Nullable ImageResource guiHangingSignsDarkOak() {
+    default @Nullable Resource<Image> guiHangingSignsDarkOak() {
         return null;
     }
 
-    default @Nullable ImageResource guiHangingSignsJungle() {
+    default @Nullable Resource<Image> guiHangingSignsJungle() {
         return null;
     }
 
-    default @Nullable ImageResource guiHangingSignsMangrove() {
+    default @Nullable Resource<Image> guiHangingSignsMangrove() {
         return null;
     }
 
-    default @Nullable ImageResource guiHangingSignsOak() {
+    default @Nullable Resource<Image> guiHangingSignsOak() {
         return null;
     }
 
-    default @Nullable ImageResource guiHangingSignsPaleOak() {
+    default @Nullable Resource<Image> guiHangingSignsPaleOak() {
         return null;
     }
 
-    default @Nullable ImageResource guiHangingSignsPoplar() {
+    default @Nullable Resource<Image> guiHangingSignsPoplar() {
         return null;
     }
 
-    default @Nullable ImageResource guiHangingSignsSpruce() {
+    default @Nullable Resource<Image> guiHangingSignsSpruce() {
         return null;
     }
 
-    default @Nullable ImageResource guiHangingSignsWarped() {
+    default @Nullable Resource<Image> guiHangingSignsWarped() {
         return null;
     }
 
-    default @Nullable ImageResource guiHeaderSeparator() {
+    default @Nullable Resource<Image> guiHeaderSeparator() {
         return null;
     }
 
-    default @Nullable ImageResource guiInworldFooterSeparator() {
+    default @Nullable Resource<Image> guiInworldFooterSeparator() {
         return null;
     }
 
-    default @Nullable ImageResource guiInworldHeaderSeparator() {
+    default @Nullable Resource<Image> guiInworldHeaderSeparator() {
         return null;
     }
 
-    default @Nullable ImageResource guiInworldMenuBackground() {
+    default @Nullable Resource<Image> guiInworldMenuBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiInworldMenuListBackground() {
+    default @Nullable Resource<Image> guiInworldMenuListBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiMenuBackground() {
+    default @Nullable Resource<Image> guiMenuBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiMenuListBackground() {
+    default @Nullable Resource<Image> guiMenuListBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiPresetsIsles() {
+    default @Nullable Resource<Image> guiPresetsIsles() {
         return null;
     }
 
-    default @Nullable ImageResource guiRealmsAdventure() {
+    default @Nullable Resource<Image> guiRealmsAdventure() {
         return null;
     }
 
-    default @Nullable ImageResource guiRealmsEmptyFrame() {
+    default @Nullable Resource<Image> guiRealmsEmptyFrame() {
         return null;
     }
 
-    default @Nullable ImageResource guiRealmsExperience() {
+    default @Nullable Resource<Image> guiRealmsExperience() {
         return null;
     }
 
-    default @Nullable ImageResource guiRealmsFriends() {
+    default @Nullable Resource<Image> guiRealmsFriends() {
         return null;
     }
 
-    default @Nullable ImageResource guiRealmsInspiration() {
+    default @Nullable Resource<Image> guiRealmsInspiration() {
         return null;
     }
 
-    default @Nullable ImageResource guiRealmsMinigames() {
+    default @Nullable Resource<Image> guiRealmsMinigames() {
         return null;
     }
 
-    default @Nullable ImageResource guiRealmsNewWorld() {
+    default @Nullable Resource<Image> guiRealmsNewWorld() {
         return null;
     }
 
-    default @Nullable ImageResource guiRealmsNoRealms() {
+    default @Nullable Resource<Image> guiRealmsNoRealms() {
         return null;
     }
 
-    default @Nullable ImageResource guiRealmsPrivateServer() {
+    default @Nullable Resource<Image> guiRealmsPrivateServer() {
         return null;
     }
 
-    default @Nullable ImageResource guiRealmsSnapshotRealms() {
+    default @Nullable Resource<Image> guiRealmsSnapshotRealms() {
         return null;
     }
 
-    default @Nullable ImageResource guiRealmsSurvivalSpawn() {
+    default @Nullable Resource<Image> guiRealmsSurvivalSpawn() {
         return null;
     }
 
-    default @Nullable ImageResource guiRealmsUpload() {
+    default @Nullable Resource<Image> guiRealmsUpload() {
         return null;
     }
 
-    default @Nullable ImageResource guiRecipeBook() {
+    default @Nullable Resource<Image> guiRecipeBook() {
         return null;
     }
 
-    default @Nullable ImageResource guiSignsAcacia() {
+    default @Nullable Resource<Image> guiSignsAcacia() {
         return null;
     }
 
-    default @Nullable ImageResource guiSignsBamboo() {
+    default @Nullable Resource<Image> guiSignsBamboo() {
         return null;
     }
 
-    default @Nullable ImageResource guiSignsBirch() {
+    default @Nullable Resource<Image> guiSignsBirch() {
         return null;
     }
 
-    default @Nullable ImageResource guiSignsCherry() {
+    default @Nullable Resource<Image> guiSignsCherry() {
         return null;
     }
 
-    default @Nullable ImageResource guiSignsCrimson() {
+    default @Nullable Resource<Image> guiSignsCrimson() {
         return null;
     }
 
-    default @Nullable ImageResource guiSignsDarkOak() {
+    default @Nullable Resource<Image> guiSignsDarkOak() {
         return null;
     }
 
-    default @Nullable ImageResource guiSignsJungle() {
+    default @Nullable Resource<Image> guiSignsJungle() {
         return null;
     }
 
-    default @Nullable ImageResource guiSignsMangrove() {
+    default @Nullable Resource<Image> guiSignsMangrove() {
         return null;
     }
 
-    default @Nullable ImageResource guiSignsOak() {
+    default @Nullable Resource<Image> guiSignsOak() {
         return null;
     }
 
-    default @Nullable ImageResource guiSignsPaleOak() {
+    default @Nullable Resource<Image> guiSignsPaleOak() {
         return null;
     }
 
-    default @Nullable ImageResource guiSignsPoplar() {
+    default @Nullable Resource<Image> guiSignsPoplar() {
         return null;
     }
 
-    default @Nullable ImageResource guiSignsSpruce() {
+    default @Nullable Resource<Image> guiSignsSpruce() {
         return null;
     }
 
-    default @Nullable ImageResource guiSignsWarped() {
+    default @Nullable Resource<Image> guiSignsWarped() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsBoxObtained() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsBoxObtained() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsBoxUnobtained() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsBoxUnobtained() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsChallengeFrameObtained() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsChallengeFrameObtained() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsChallengeFrameUnobtained() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsChallengeFrameUnobtained() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsGoalFrameObtained() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsGoalFrameObtained() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsGoalFrameUnobtained() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsGoalFrameUnobtained() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabAboveLeft() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabAboveLeft() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabAboveLeftSelected() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabAboveLeftSelected() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabAboveMiddle() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabAboveMiddle() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabAboveMiddleSelected() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabAboveMiddleSelected() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabAboveRight() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabAboveRight() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabAboveRightSelected() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabAboveRightSelected() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabBelowLeft() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabBelowLeft() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabBelowLeftSelected() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabBelowLeftSelected() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabBelowMiddle() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabBelowMiddle() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabBelowMiddleSelected() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabBelowMiddleSelected() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabBelowRight() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabBelowRight() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabBelowRightSelected() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabBelowRightSelected() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabLeftBottom() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabLeftBottom() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabLeftBottomSelected() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabLeftBottomSelected() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabLeftMiddle() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabLeftMiddle() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabLeftMiddleSelected() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabLeftMiddleSelected() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabLeftTop() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabLeftTop() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabLeftTopSelected() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabLeftTopSelected() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabRightBottom() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabRightBottom() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabRightBottomSelected() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabRightBottomSelected() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabRightMiddle() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabRightMiddle() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabRightMiddleSelected() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabRightMiddleSelected() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabRightTop() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabRightTop() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTabRightTopSelected() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTabRightTopSelected() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTaskFrameObtained() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTaskFrameObtained() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTaskFrameUnobtained() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTaskFrameUnobtained() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesAdvancementsTitleBox() {
+    default @Nullable Resource<Image> guiSpritesAdvancementsTitleBox() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesBossBarBlueBackground() {
+    default @Nullable Resource<Image> guiSpritesBossBarBlueBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesBossBarBlueProgress() {
+    default @Nullable Resource<Image> guiSpritesBossBarBlueProgress() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesBossBarGreenBackground() {
+    default @Nullable Resource<Image> guiSpritesBossBarGreenBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesBossBarGreenProgress() {
+    default @Nullable Resource<Image> guiSpritesBossBarGreenProgress() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesBossBarNotched10Background() {
+    default @Nullable Resource<Image> guiSpritesBossBarNotched10Background() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesBossBarNotched10Progress() {
+    default @Nullable Resource<Image> guiSpritesBossBarNotched10Progress() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesBossBarNotched12Background() {
+    default @Nullable Resource<Image> guiSpritesBossBarNotched12Background() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesBossBarNotched12Progress() {
+    default @Nullable Resource<Image> guiSpritesBossBarNotched12Progress() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesBossBarNotched20Background() {
+    default @Nullable Resource<Image> guiSpritesBossBarNotched20Background() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesBossBarNotched20Progress() {
+    default @Nullable Resource<Image> guiSpritesBossBarNotched20Progress() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesBossBarNotched6Background() {
+    default @Nullable Resource<Image> guiSpritesBossBarNotched6Background() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesBossBarNotched6Progress() {
+    default @Nullable Resource<Image> guiSpritesBossBarNotched6Progress() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesBossBarPinkBackground() {
+    default @Nullable Resource<Image> guiSpritesBossBarPinkBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesBossBarPinkProgress() {
+    default @Nullable Resource<Image> guiSpritesBossBarPinkProgress() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesBossBarPurpleBackground() {
+    default @Nullable Resource<Image> guiSpritesBossBarPurpleBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesBossBarPurpleProgress() {
+    default @Nullable Resource<Image> guiSpritesBossBarPurpleProgress() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesBossBarRedBackground() {
+    default @Nullable Resource<Image> guiSpritesBossBarRedBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesBossBarRedProgress() {
+    default @Nullable Resource<Image> guiSpritesBossBarRedProgress() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesBossBarWhiteBackground() {
+    default @Nullable Resource<Image> guiSpritesBossBarWhiteBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesBossBarWhiteProgress() {
+    default @Nullable Resource<Image> guiSpritesBossBarWhiteProgress() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesBossBarYellowBackground() {
+    default @Nullable Resource<Image> guiSpritesBossBarYellowBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesBossBarYellowProgress() {
+    default @Nullable Resource<Image> guiSpritesBossBarYellowProgress() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerAnvilError() {
+    default @Nullable Resource<Image> guiSpritesContainerAnvilError() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerAnvilTextField() {
+    default @Nullable Resource<Image> guiSpritesContainerAnvilTextField() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerAnvilTextFieldDisabled() {
+    default @Nullable Resource<Image> guiSpritesContainerAnvilTextFieldDisabled() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerBeaconButton() {
+    default @Nullable Resource<Image> guiSpritesContainerBeaconButton() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerBeaconButtonDisabled() {
+    default @Nullable Resource<Image> guiSpritesContainerBeaconButtonDisabled() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerBeaconButtonHighlighted() {
+    default @Nullable Resource<Image> guiSpritesContainerBeaconButtonHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerBeaconButtonSelected() {
+    default @Nullable Resource<Image> guiSpritesContainerBeaconButtonSelected() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerBeaconCancel() {
+    default @Nullable Resource<Image> guiSpritesContainerBeaconCancel() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerBeaconConfirm() {
+    default @Nullable Resource<Image> guiSpritesContainerBeaconConfirm() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerBlastFurnaceBurnProgress() {
+    default @Nullable Resource<Image> guiSpritesContainerBlastFurnaceBurnProgress() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerBlastFurnaceLitProgress() {
+    default @Nullable Resource<Image> guiSpritesContainerBlastFurnaceLitProgress() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerBrewingStandBrewProgress() {
+    default @Nullable Resource<Image> guiSpritesContainerBrewingStandBrewProgress() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerBrewingStandBubbles() {
+    default @Nullable Resource<Image> guiSpritesContainerBrewingStandBubbles() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerBrewingStandFuelLength() {
+    default @Nullable Resource<Image> guiSpritesContainerBrewingStandFuelLength() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerBundleBackground() {
+    default @Nullable Resource<Image> guiSpritesContainerBundleBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerBundleBlockedSlot() {
+    default @Nullable Resource<Image> guiSpritesContainerBundleBlockedSlot() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerBundleBundleProgressbarBorder() {
+    default @Nullable Resource<Image> guiSpritesContainerBundleBundleProgressbarBorder() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerBundleBundleProgressbarFill() {
+    default @Nullable Resource<Image> guiSpritesContainerBundleBundleProgressbarFill() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerBundleBundleProgressbarFull() {
+    default @Nullable Resource<Image> guiSpritesContainerBundleBundleProgressbarFull() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerBundleSlot() {
+    default @Nullable Resource<Image> guiSpritesContainerBundleSlot() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerBundleSlotBackground() {
+    default @Nullable Resource<Image> guiSpritesContainerBundleSlotBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerBundleSlotHighlightBack() {
+    default @Nullable Resource<Image> guiSpritesContainerBundleSlotHighlightBack() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerBundleSlotHighlightFront() {
+    default @Nullable Resource<Image> guiSpritesContainerBundleSlotHighlightFront() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCartographyTableDuplicatedMap() {
+    default @Nullable Resource<Image> guiSpritesContainerCartographyTableDuplicatedMap() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCartographyTableError() {
+    default @Nullable Resource<Image> guiSpritesContainerCartographyTableError() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCartographyTableLocked() {
+    default @Nullable Resource<Image> guiSpritesContainerCartographyTableLocked() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCartographyTableMap() {
+    default @Nullable Resource<Image> guiSpritesContainerCartographyTableMap() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCartographyTableScaledMap() {
+    default @Nullable Resource<Image> guiSpritesContainerCartographyTableScaledMap() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCrafterDisabledSlot() {
+    default @Nullable Resource<Image> guiSpritesContainerCrafterDisabledSlot() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCrafterPoweredRedstone() {
+    default @Nullable Resource<Image> guiSpritesContainerCrafterPoweredRedstone() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCrafterUnpoweredRedstone() {
+    default @Nullable Resource<Image> guiSpritesContainerCrafterUnpoweredRedstone() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryScroller() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryScroller() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryScrollerDisabled() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryScrollerDisabled() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabBottomSelected1() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomSelected1() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabBottomSelected2() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomSelected2() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabBottomSelected3() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomSelected3() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabBottomSelected4() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomSelected4() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabBottomSelected5() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomSelected5() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabBottomSelected6() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomSelected6() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabBottomSelected7() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomSelected7() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabBottomUnselected1() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomUnselected1() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabBottomUnselected2() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomUnselected2() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabBottomUnselected3() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomUnselected3() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabBottomUnselected4() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomUnselected4() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabBottomUnselected5() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomUnselected5() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabBottomUnselected6() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomUnselected6() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabBottomUnselected7() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabBottomUnselected7() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabTopSelected1() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopSelected1() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabTopSelected2() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopSelected2() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabTopSelected3() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopSelected3() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabTopSelected4() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopSelected4() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabTopSelected5() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopSelected5() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabTopSelected6() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopSelected6() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabTopSelected7() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopSelected7() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabTopUnselected1() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopUnselected1() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabTopUnselected2() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopUnselected2() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabTopUnselected3() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopUnselected3() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabTopUnselected4() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopUnselected4() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabTopUnselected5() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopUnselected5() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabTopUnselected6() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopUnselected6() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerCreativeInventoryTabTopUnselected7() {
+    default @Nullable Resource<Image> guiSpritesContainerCreativeInventoryTabTopUnselected7() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerEnchantingTableEnchantmentSlot() {
+    default @Nullable Resource<Image> guiSpritesContainerEnchantingTableEnchantmentSlot() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerEnchantingTableEnchantmentSlotDisabled() {
+    default @Nullable Resource<Image> guiSpritesContainerEnchantingTableEnchantmentSlotDisabled() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerEnchantingTableEnchantmentSlotHighlighted() {
+    default @Nullable Resource<Image> guiSpritesContainerEnchantingTableEnchantmentSlotHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerEnchantingTableLevel1() {
+    default @Nullable Resource<Image> guiSpritesContainerEnchantingTableLevel1() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerEnchantingTableLevel1Disabled() {
+    default @Nullable Resource<Image> guiSpritesContainerEnchantingTableLevel1Disabled() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerEnchantingTableLevel2() {
+    default @Nullable Resource<Image> guiSpritesContainerEnchantingTableLevel2() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerEnchantingTableLevel2Disabled() {
+    default @Nullable Resource<Image> guiSpritesContainerEnchantingTableLevel2Disabled() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerEnchantingTableLevel3() {
+    default @Nullable Resource<Image> guiSpritesContainerEnchantingTableLevel3() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerEnchantingTableLevel3Disabled() {
+    default @Nullable Resource<Image> guiSpritesContainerEnchantingTableLevel3Disabled() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerFurnaceBurnProgress() {
+    default @Nullable Resource<Image> guiSpritesContainerFurnaceBurnProgress() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerFurnaceLitProgress() {
+    default @Nullable Resource<Image> guiSpritesContainerFurnaceLitProgress() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerGrindstoneError() {
+    default @Nullable Resource<Image> guiSpritesContainerGrindstoneError() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerHorseArmorSlot() {
+    default @Nullable Resource<Image> guiSpritesContainerHorseArmorSlot() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerHorseChestSlots() {
+    default @Nullable Resource<Image> guiSpritesContainerHorseChestSlots() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerHorseLlamaArmorSlot() {
+    default @Nullable Resource<Image> guiSpritesContainerHorseLlamaArmorSlot() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerHorseSaddleSlot() {
+    default @Nullable Resource<Image> guiSpritesContainerHorseSaddleSlot() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerInventoryEffectBackground() {
+    default @Nullable Resource<Image> guiSpritesContainerInventoryEffectBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerInventoryEffectBackgroundAmbient() {
+    default @Nullable Resource<Image> guiSpritesContainerInventoryEffectBackgroundAmbient() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerInventoryEffectBackgroundLarge() {
+    default @Nullable Resource<Image> guiSpritesContainerInventoryEffectBackgroundLarge() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerInventoryEffectBackgroundSmall() {
+    default @Nullable Resource<Image> guiSpritesContainerInventoryEffectBackgroundSmall() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerLoomBannerSlot() {
+    default @Nullable Resource<Image> guiSpritesContainerLoomBannerSlot() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerLoomDyeSlot() {
+    default @Nullable Resource<Image> guiSpritesContainerLoomDyeSlot() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerLoomError() {
+    default @Nullable Resource<Image> guiSpritesContainerLoomError() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerLoomPattern() {
+    default @Nullable Resource<Image> guiSpritesContainerLoomPattern() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerLoomPatternHighlighted() {
+    default @Nullable Resource<Image> guiSpritesContainerLoomPatternHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerLoomPatternSelected() {
+    default @Nullable Resource<Image> guiSpritesContainerLoomPatternSelected() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerLoomPatternSlot() {
+    default @Nullable Resource<Image> guiSpritesContainerLoomPatternSlot() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerLoomScroller() {
+    default @Nullable Resource<Image> guiSpritesContainerLoomScroller() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerLoomScrollerDisabled() {
+    default @Nullable Resource<Image> guiSpritesContainerLoomScrollerDisabled() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlot() {
+    default @Nullable Resource<Image> guiSpritesContainerSlot() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotAmethystShard() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotAmethystShard() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotAxe() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotAxe() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotBanner() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotBanner() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotBannerPattern() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotBannerPattern() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotBoots() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotBoots() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotBrewingFuel() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotBrewingFuel() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotChestplate() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotChestplate() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotDiamond() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotDiamond() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotDye() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotDye() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotEmerald() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotEmerald() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotHelmet() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotHelmet() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotHoe() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotHoe() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotHorseArmor() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotHorseArmor() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotIngot() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotIngot() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotLapisLazuli() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotLapisLazuli() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotLeggings() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotLlamaArmor() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotLlamaArmor() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotNautilusArmor() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotNautilusArmor() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotNautilusArmorInventory() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotNautilusArmorInventory() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotPickaxe() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotPickaxe() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotPotion() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotPotion() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotQuartz() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotQuartz() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotRedstoneDust() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotRedstoneDust() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotSaddle() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotSaddle() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotShield() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotShield() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotShovel() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotShovel() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotSmithingTemplateArmorTrim() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotSmithingTemplateArmorTrim() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotSmithingTemplateNetheriteUpgrade() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotSmithingTemplateNetheriteUpgrade() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotSpear() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotSpear() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotSword() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotSword() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotHighlightBack() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotHighlightBack() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSlotHighlightFront() {
+    default @Nullable Resource<Image> guiSpritesContainerSlotHighlightFront() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSmithingError() {
+    default @Nullable Resource<Image> guiSpritesContainerSmithingError() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSmokerBurnProgress() {
+    default @Nullable Resource<Image> guiSpritesContainerSmokerBurnProgress() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerSmokerLitProgress() {
+    default @Nullable Resource<Image> guiSpritesContainerSmokerLitProgress() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerStonecutterRecipe() {
+    default @Nullable Resource<Image> guiSpritesContainerStonecutterRecipe() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerStonecutterRecipeHighlighted() {
+    default @Nullable Resource<Image> guiSpritesContainerStonecutterRecipeHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerStonecutterRecipeSelected() {
+    default @Nullable Resource<Image> guiSpritesContainerStonecutterRecipeSelected() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerStonecutterScroller() {
+    default @Nullable Resource<Image> guiSpritesContainerStonecutterScroller() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerStonecutterScrollerDisabled() {
+    default @Nullable Resource<Image> guiSpritesContainerStonecutterScrollerDisabled() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerVillagerDiscountStrikethrough() {
+    default @Nullable Resource<Image> guiSpritesContainerVillagerDiscountStrikethrough() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerVillagerExperienceBarBackground() {
+    default @Nullable Resource<Image> guiSpritesContainerVillagerExperienceBarBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerVillagerExperienceBarCurrent() {
+    default @Nullable Resource<Image> guiSpritesContainerVillagerExperienceBarCurrent() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerVillagerExperienceBarResult() {
+    default @Nullable Resource<Image> guiSpritesContainerVillagerExperienceBarResult() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerVillagerOutOfStock() {
+    default @Nullable Resource<Image> guiSpritesContainerVillagerOutOfStock() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerVillagerScroller() {
+    default @Nullable Resource<Image> guiSpritesContainerVillagerScroller() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerVillagerScrollerDisabled() {
+    default @Nullable Resource<Image> guiSpritesContainerVillagerScrollerDisabled() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerVillagerTradeArrow() {
+    default @Nullable Resource<Image> guiSpritesContainerVillagerTradeArrow() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesContainerVillagerTradeArrowOutOfStock() {
+    default @Nullable Resource<Image> guiSpritesContainerVillagerTradeArrowOutOfStock() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesDialogWarningButton() {
+    default @Nullable Resource<Image> guiSpritesDialogWarningButton() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesDialogWarningButtonDisabled() {
+    default @Nullable Resource<Image> guiSpritesDialogWarningButtonDisabled() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesDialogWarningButtonHighlighted() {
+    default @Nullable Resource<Image> guiSpritesDialogWarningButtonHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsAccept() {
+    default @Nullable Resource<Image> guiSpritesFriendsAccept() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsAcceptHighlighted() {
+    default @Nullable Resource<Image> guiSpritesFriendsAcceptHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsBackground() {
+    default @Nullable Resource<Image> guiSpritesFriendsBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsBackgroundDark() {
+    default @Nullable Resource<Image> guiSpritesFriendsBackgroundDark() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsBackgroundLight() {
+    default @Nullable Resource<Image> guiSpritesFriendsBackgroundLight() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsCancel() {
+    default @Nullable Resource<Image> guiSpritesFriendsCancel() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsFriends() {
+    default @Nullable Resource<Image> guiSpritesFriendsFriends() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsIllustrations00() {
+    default @Nullable Resource<Image> guiSpritesFriendsIllustrations00() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsListSeparatorTop() {
+    default @Nullable Resource<Image> guiSpritesFriendsListSeparatorTop() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsPresenceAll() {
+    default @Nullable Resource<Image> guiSpritesFriendsPresenceAll() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsPresenceLimited() {
+    default @Nullable Resource<Image> guiSpritesFriendsPresenceLimited() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsPresenceNone() {
+    default @Nullable Resource<Image> guiSpritesFriendsPresenceNone() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsProfile() {
+    default @Nullable Resource<Image> guiSpritesFriendsProfile() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsProfileHighlighted() {
+    default @Nullable Resource<Image> guiSpritesFriendsProfileHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsReject() {
+    default @Nullable Resource<Image> guiSpritesFriendsReject() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsRejectHighlighted() {
+    default @Nullable Resource<Image> guiSpritesFriendsRejectHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsSendRequest() {
+    default @Nullable Resource<Image> guiSpritesFriendsSendRequest() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsSortAlphabetical() {
+    default @Nullable Resource<Image> guiSpritesFriendsSortAlphabetical() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsSortPresence() {
+    default @Nullable Resource<Image> guiSpritesFriendsSortPresence() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsTab() {
+    default @Nullable Resource<Image> guiSpritesFriendsTab() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsTabFocused() {
+    default @Nullable Resource<Image> guiSpritesFriendsTabFocused() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsTabHighlighted() {
+    default @Nullable Resource<Image> guiSpritesFriendsTabHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsTabSelected() {
+    default @Nullable Resource<Image> guiSpritesFriendsTabSelected() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesFriendsToastBackground() {
+    default @Nullable Resource<Image> guiSpritesFriendsToastBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesGamemodeSwitcherSelection() {
+    default @Nullable Resource<Image> guiSpritesGamemodeSwitcherSelection() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesGamemodeSwitcherSlot() {
+    default @Nullable Resource<Image> guiSpritesGamemodeSwitcherSlot() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudAir() {
+    default @Nullable Resource<Image> guiSpritesHudAir() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudAirBursting() {
+    default @Nullable Resource<Image> guiSpritesHudAirBursting() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudAirEmpty() {
+    default @Nullable Resource<Image> guiSpritesHudAirEmpty() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudArmorEmpty() {
+    default @Nullable Resource<Image> guiSpritesHudArmorEmpty() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudArmorFull() {
+    default @Nullable Resource<Image> guiSpritesHudArmorFull() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudArmorHalf() {
+    default @Nullable Resource<Image> guiSpritesHudArmorHalf() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudCrosshair() {
+    default @Nullable Resource<Image> guiSpritesHudCrosshair() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudCrosshairAttackIndicatorBackground() {
+    default @Nullable Resource<Image> guiSpritesHudCrosshairAttackIndicatorBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudCrosshairAttackIndicatorFull() {
+    default @Nullable Resource<Image> guiSpritesHudCrosshairAttackIndicatorFull() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudCrosshairAttackIndicatorProgress() {
+    default @Nullable Resource<Image> guiSpritesHudCrosshairAttackIndicatorProgress() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudEffectBackground() {
+    default @Nullable Resource<Image> guiSpritesHudEffectBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudEffectBackgroundAmbient() {
+    default @Nullable Resource<Image> guiSpritesHudEffectBackgroundAmbient() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudExperienceBarBackground() {
+    default @Nullable Resource<Image> guiSpritesHudExperienceBarBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudExperienceBarProgress() {
+    default @Nullable Resource<Image> guiSpritesHudExperienceBarProgress() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudFoodEmpty() {
+    default @Nullable Resource<Image> guiSpritesHudFoodEmpty() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudFoodEmptyHunger() {
+    default @Nullable Resource<Image> guiSpritesHudFoodEmptyHunger() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudFoodFull() {
+    default @Nullable Resource<Image> guiSpritesHudFoodFull() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudFoodFullHunger() {
+    default @Nullable Resource<Image> guiSpritesHudFoodFullHunger() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudFoodHalf() {
+    default @Nullable Resource<Image> guiSpritesHudFoodHalf() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudFoodHalfHunger() {
+    default @Nullable Resource<Image> guiSpritesHudFoodHalfHunger() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartAbsorbingFull() {
+    default @Nullable Resource<Image> guiSpritesHudHeartAbsorbingFull() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartAbsorbingFullBlinking() {
+    default @Nullable Resource<Image> guiSpritesHudHeartAbsorbingFullBlinking() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartAbsorbingHalf() {
+    default @Nullable Resource<Image> guiSpritesHudHeartAbsorbingHalf() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartAbsorbingHalfBlinking() {
+    default @Nullable Resource<Image> guiSpritesHudHeartAbsorbingHalfBlinking() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartAbsorbingHardcoreFull() {
+    default @Nullable Resource<Image> guiSpritesHudHeartAbsorbingHardcoreFull() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartAbsorbingHardcoreFullBlinking() {
+    default @Nullable Resource<Image> guiSpritesHudHeartAbsorbingHardcoreFullBlinking() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartAbsorbingHardcoreHalf() {
+    default @Nullable Resource<Image> guiSpritesHudHeartAbsorbingHardcoreHalf() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartAbsorbingHardcoreHalfBlinking() {
+    default @Nullable Resource<Image> guiSpritesHudHeartAbsorbingHardcoreHalfBlinking() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartContainer() {
+    default @Nullable Resource<Image> guiSpritesHudHeartContainer() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartContainerBlinking() {
+    default @Nullable Resource<Image> guiSpritesHudHeartContainerBlinking() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartContainerHardcore() {
+    default @Nullable Resource<Image> guiSpritesHudHeartContainerHardcore() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartContainerHardcoreBlinking() {
+    default @Nullable Resource<Image> guiSpritesHudHeartContainerHardcoreBlinking() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartFrozenFull() {
+    default @Nullable Resource<Image> guiSpritesHudHeartFrozenFull() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartFrozenFullBlinking() {
+    default @Nullable Resource<Image> guiSpritesHudHeartFrozenFullBlinking() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartFrozenHalf() {
+    default @Nullable Resource<Image> guiSpritesHudHeartFrozenHalf() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartFrozenHalfBlinking() {
+    default @Nullable Resource<Image> guiSpritesHudHeartFrozenHalfBlinking() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartFrozenHardcoreFull() {
+    default @Nullable Resource<Image> guiSpritesHudHeartFrozenHardcoreFull() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartFrozenHardcoreFullBlinking() {
+    default @Nullable Resource<Image> guiSpritesHudHeartFrozenHardcoreFullBlinking() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartFrozenHardcoreHalf() {
+    default @Nullable Resource<Image> guiSpritesHudHeartFrozenHardcoreHalf() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartFrozenHardcoreHalfBlinking() {
+    default @Nullable Resource<Image> guiSpritesHudHeartFrozenHardcoreHalfBlinking() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartFull() {
+    default @Nullable Resource<Image> guiSpritesHudHeartFull() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartFullBlinking() {
+    default @Nullable Resource<Image> guiSpritesHudHeartFullBlinking() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartHalf() {
+    default @Nullable Resource<Image> guiSpritesHudHeartHalf() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartHalfBlinking() {
+    default @Nullable Resource<Image> guiSpritesHudHeartHalfBlinking() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartHardcoreFull() {
+    default @Nullable Resource<Image> guiSpritesHudHeartHardcoreFull() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartHardcoreFullBlinking() {
+    default @Nullable Resource<Image> guiSpritesHudHeartHardcoreFullBlinking() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartHardcoreHalf() {
+    default @Nullable Resource<Image> guiSpritesHudHeartHardcoreHalf() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartHardcoreHalfBlinking() {
+    default @Nullable Resource<Image> guiSpritesHudHeartHardcoreHalfBlinking() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartPoisonedFull() {
+    default @Nullable Resource<Image> guiSpritesHudHeartPoisonedFull() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartPoisonedFullBlinking() {
+    default @Nullable Resource<Image> guiSpritesHudHeartPoisonedFullBlinking() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartPoisonedHalf() {
+    default @Nullable Resource<Image> guiSpritesHudHeartPoisonedHalf() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartPoisonedHalfBlinking() {
+    default @Nullable Resource<Image> guiSpritesHudHeartPoisonedHalfBlinking() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartPoisonedHardcoreFull() {
+    default @Nullable Resource<Image> guiSpritesHudHeartPoisonedHardcoreFull() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartPoisonedHardcoreFullBlinking() {
+    default @Nullable Resource<Image> guiSpritesHudHeartPoisonedHardcoreFullBlinking() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartPoisonedHardcoreHalf() {
+    default @Nullable Resource<Image> guiSpritesHudHeartPoisonedHardcoreHalf() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartPoisonedHardcoreHalfBlinking() {
+    default @Nullable Resource<Image> guiSpritesHudHeartPoisonedHardcoreHalfBlinking() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartVehicleContainer() {
+    default @Nullable Resource<Image> guiSpritesHudHeartVehicleContainer() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartVehicleFull() {
+    default @Nullable Resource<Image> guiSpritesHudHeartVehicleFull() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartVehicleHalf() {
+    default @Nullable Resource<Image> guiSpritesHudHeartVehicleHalf() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartWitheredFull() {
+    default @Nullable Resource<Image> guiSpritesHudHeartWitheredFull() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartWitheredFullBlinking() {
+    default @Nullable Resource<Image> guiSpritesHudHeartWitheredFullBlinking() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartWitheredHalf() {
+    default @Nullable Resource<Image> guiSpritesHudHeartWitheredHalf() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartWitheredHalfBlinking() {
+    default @Nullable Resource<Image> guiSpritesHudHeartWitheredHalfBlinking() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartWitheredHardcoreFull() {
+    default @Nullable Resource<Image> guiSpritesHudHeartWitheredHardcoreFull() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartWitheredHardcoreFullBlinking() {
+    default @Nullable Resource<Image> guiSpritesHudHeartWitheredHardcoreFullBlinking() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartWitheredHardcoreHalf() {
+    default @Nullable Resource<Image> guiSpritesHudHeartWitheredHardcoreHalf() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHeartWitheredHardcoreHalfBlinking() {
+    default @Nullable Resource<Image> guiSpritesHudHeartWitheredHardcoreHalfBlinking() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHotbar() {
+    default @Nullable Resource<Image> guiSpritesHudHotbar() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHotbarAttackIndicatorBackground() {
+    default @Nullable Resource<Image> guiSpritesHudHotbarAttackIndicatorBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHotbarAttackIndicatorProgress() {
+    default @Nullable Resource<Image> guiSpritesHudHotbarAttackIndicatorProgress() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHotbarOffhandLeft() {
+    default @Nullable Resource<Image> guiSpritesHudHotbarOffhandLeft() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHotbarOffhandRight() {
+    default @Nullable Resource<Image> guiSpritesHudHotbarOffhandRight() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudHotbarSelection() {
+    default @Nullable Resource<Image> guiSpritesHudHotbarSelection() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudJumpBarBackground() {
+    default @Nullable Resource<Image> guiSpritesHudJumpBarBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudJumpBarCooldown() {
+    default @Nullable Resource<Image> guiSpritesHudJumpBarCooldown() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudJumpBarProgress() {
+    default @Nullable Resource<Image> guiSpritesHudJumpBarProgress() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudLocatorBarArrowDown() {
+    default @Nullable Resource<Image> guiSpritesHudLocatorBarArrowDown() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudLocatorBarArrowUp() {
+    default @Nullable Resource<Image> guiSpritesHudLocatorBarArrowUp() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudLocatorBarBackground() {
+    default @Nullable Resource<Image> guiSpritesHudLocatorBarBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudLocatorBarDotBowtie() {
+    default @Nullable Resource<Image> guiSpritesHudLocatorBarDotBowtie() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudLocatorBarDotDefault0() {
+    default @Nullable Resource<Image> guiSpritesHudLocatorBarDotDefault0() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudLocatorBarDotDefault1() {
+    default @Nullable Resource<Image> guiSpritesHudLocatorBarDotDefault1() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudLocatorBarDotDefault2() {
+    default @Nullable Resource<Image> guiSpritesHudLocatorBarDotDefault2() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesHudLocatorBarDotDefault3() {
+    default @Nullable Resource<Image> guiSpritesHudLocatorBarDotDefault3() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconAccessibility() {
+    default @Nullable Resource<Image> guiSpritesIconAccessibility() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconChatModified() {
+    default @Nullable Resource<Image> guiSpritesIconChatModified() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconCheckmark() {
+    default @Nullable Resource<Image> guiSpritesIconCheckmark() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconDraftReport() {
+    default @Nullable Resource<Image> guiSpritesIconDraftReport() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconInfo() {
+    default @Nullable Resource<Image> guiSpritesIconInfo() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconInvite() {
+    default @Nullable Resource<Image> guiSpritesIconInvite() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconLanguage() {
+    default @Nullable Resource<Image> guiSpritesIconLanguage() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconLink() {
+    default @Nullable Resource<Image> guiSpritesIconLink() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconLinkHighlighted() {
+    default @Nullable Resource<Image> guiSpritesIconLinkHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconMusicNotes() {
+    default @Nullable Resource<Image> guiSpritesIconMusicNotes() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconNewRealm() {
+    default @Nullable Resource<Image> guiSpritesIconNewRealm() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconNews() {
+    default @Nullable Resource<Image> guiSpritesIconNews() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconPing1() {
+    default @Nullable Resource<Image> guiSpritesIconPing1() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconPing2() {
+    default @Nullable Resource<Image> guiSpritesIconPing2() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconPing3() {
+    default @Nullable Resource<Image> guiSpritesIconPing3() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconPing4() {
+    default @Nullable Resource<Image> guiSpritesIconPing4() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconPing5() {
+    default @Nullable Resource<Image> guiSpritesIconPing5() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconPingUnknown() {
+    default @Nullable Resource<Image> guiSpritesIconPingUnknown() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconSearch() {
+    default @Nullable Resource<Image> guiSpritesIconSearch() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconTrialAvailable() {
+    default @Nullable Resource<Image> guiSpritesIconTrialAvailable() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconUnseenNotification() {
+    default @Nullable Resource<Image> guiSpritesIconUnseenNotification() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconVideoLink() {
+    default @Nullable Resource<Image> guiSpritesIconVideoLink() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesIconVideoLinkHighlighted() {
+    default @Nullable Resource<Image> guiSpritesIconVideoLinkHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesNotification1() {
+    default @Nullable Resource<Image> guiSpritesNotification1() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesNotification2() {
+    default @Nullable Resource<Image> guiSpritesNotification2() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesNotification3() {
+    default @Nullable Resource<Image> guiSpritesNotification3() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesNotification4() {
+    default @Nullable Resource<Image> guiSpritesNotification4() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesNotification5() {
+    default @Nullable Resource<Image> guiSpritesNotification5() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesNotificationMore() {
+    default @Nullable Resource<Image> guiSpritesNotificationMore() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesPauseMenuBug() {
+    default @Nullable Resource<Image> guiSpritesPauseMenuBug() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesPauseMenuFeedback() {
+    default @Nullable Resource<Image> guiSpritesPauseMenuFeedback() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesPauseMenuOtherPlayers() {
+    default @Nullable Resource<Image> guiSpritesPauseMenuOtherPlayers() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesPendingInviteAccept() {
+    default @Nullable Resource<Image> guiSpritesPendingInviteAccept() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesPendingInviteAcceptHighlighted() {
+    default @Nullable Resource<Image> guiSpritesPendingInviteAcceptHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesPendingInviteReject() {
+    default @Nullable Resource<Image> guiSpritesPendingInviteReject() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesPendingInviteRejectHighlighted() {
+    default @Nullable Resource<Image> guiSpritesPendingInviteRejectHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesPlayerListMakeOperator() {
+    default @Nullable Resource<Image> guiSpritesPlayerListMakeOperator() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesPlayerListRemoveOperator() {
+    default @Nullable Resource<Image> guiSpritesPlayerListRemoveOperator() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesPlayerListRemovePlayer() {
+    default @Nullable Resource<Image> guiSpritesPlayerListRemovePlayer() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesPopupBackground() {
+    default @Nullable Resource<Image> guiSpritesPopupBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRealmStatusClosed() {
+    default @Nullable Resource<Image> guiSpritesRealmStatusClosed() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRealmStatusExpired() {
+    default @Nullable Resource<Image> guiSpritesRealmStatusExpired() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRealmStatusExpiresSoon() {
+    default @Nullable Resource<Image> guiSpritesRealmStatusExpiresSoon() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRealmStatusOpen() {
+    default @Nullable Resource<Image> guiSpritesRealmStatusOpen() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookButton() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookButton() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookButtonHighlighted() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookButtonHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookCraftingOverlay() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookCraftingOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookCraftingOverlayDisabled() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookCraftingOverlayDisabled() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookCraftingOverlayDisabledHighlighted() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookCraftingOverlayDisabledHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookCraftingOverlayHighlighted() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookCraftingOverlayHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookFilterDisabled() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookFilterDisabled() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookFilterDisabledHighlighted() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookFilterDisabledHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookFilterEnabled() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookFilterEnabled() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookFilterEnabledHighlighted() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookFilterEnabledHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookFurnaceFilterDisabled() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookFurnaceFilterDisabled() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookFurnaceFilterDisabledHighlighted() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookFurnaceFilterDisabledHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookFurnaceFilterEnabled() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookFurnaceFilterEnabled() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookFurnaceFilterEnabledHighlighted() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookFurnaceFilterEnabledHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookFurnaceOverlay() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookFurnaceOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookFurnaceOverlayDisabled() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookFurnaceOverlayDisabled() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookFurnaceOverlayDisabledHighlighted() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookFurnaceOverlayDisabledHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookFurnaceOverlayHighlighted() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookFurnaceOverlayHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookOverlayRecipe() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookOverlayRecipe() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookPageBackward() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookPageBackward() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookPageBackwardHighlighted() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookPageBackwardHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookPageForward() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookPageForward() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookPageForwardHighlighted() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookPageForwardHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookSlotCraftable() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookSlotCraftable() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookSlotHighlightBack() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookSlotHighlightBack() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookSlotHighlightFront() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookSlotHighlightFront() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookSlotManyCraftable() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookSlotManyCraftable() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookSlotManyUncraftable() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookSlotManyUncraftable() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookSlotUncraftable() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookSlotUncraftable() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookTab() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookTab() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesRecipeBookTabSelected() {
+    default @Nullable Resource<Image> guiSpritesRecipeBookTabSelected() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesServerListIncompatible() {
+    default @Nullable Resource<Image> guiSpritesServerListIncompatible() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesServerListJoin() {
+    default @Nullable Resource<Image> guiSpritesServerListJoin() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesServerListJoinHighlighted() {
+    default @Nullable Resource<Image> guiSpritesServerListJoinHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesServerListMoveDown() {
+    default @Nullable Resource<Image> guiSpritesServerListMoveDown() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesServerListMoveDownHighlighted() {
+    default @Nullable Resource<Image> guiSpritesServerListMoveDownHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesServerListMoveUp() {
+    default @Nullable Resource<Image> guiSpritesServerListMoveUp() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesServerListMoveUpHighlighted() {
+    default @Nullable Resource<Image> guiSpritesServerListMoveUpHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesServerListPing1() {
+    default @Nullable Resource<Image> guiSpritesServerListPing1() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesServerListPing2() {
+    default @Nullable Resource<Image> guiSpritesServerListPing2() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesServerListPing3() {
+    default @Nullable Resource<Image> guiSpritesServerListPing3() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesServerListPing4() {
+    default @Nullable Resource<Image> guiSpritesServerListPing4() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesServerListPing5() {
+    default @Nullable Resource<Image> guiSpritesServerListPing5() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesServerListPinging1() {
+    default @Nullable Resource<Image> guiSpritesServerListPinging1() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesServerListPinging2() {
+    default @Nullable Resource<Image> guiSpritesServerListPinging2() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesServerListPinging3() {
+    default @Nullable Resource<Image> guiSpritesServerListPinging3() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesServerListPinging4() {
+    default @Nullable Resource<Image> guiSpritesServerListPinging4() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesServerListPinging5() {
+    default @Nullable Resource<Image> guiSpritesServerListPinging5() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesServerListUnreachable() {
+    default @Nullable Resource<Image> guiSpritesServerListUnreachable() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesSocialInteractionsBackground() {
+    default @Nullable Resource<Image> guiSpritesSocialInteractionsBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesSocialInteractionsMuteButton() {
+    default @Nullable Resource<Image> guiSpritesSocialInteractionsMuteButton() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesSocialInteractionsMuteButtonHighlighted() {
+    default @Nullable Resource<Image> guiSpritesSocialInteractionsMuteButtonHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesSocialInteractionsReportButton() {
+    default @Nullable Resource<Image> guiSpritesSocialInteractionsReportButton() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesSocialInteractionsReportButtonDisabled() {
+    default @Nullable Resource<Image> guiSpritesSocialInteractionsReportButtonDisabled() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesSocialInteractionsReportButtonHighlighted() {
+    default @Nullable Resource<Image> guiSpritesSocialInteractionsReportButtonHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesSocialInteractionsUnmuteButton() {
+    default @Nullable Resource<Image> guiSpritesSocialInteractionsUnmuteButton() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesSocialInteractionsUnmuteButtonHighlighted() {
+    default @Nullable Resource<Image> guiSpritesSocialInteractionsUnmuteButtonHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesSpectatorClose() {
+    default @Nullable Resource<Image> guiSpritesSpectatorClose() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesSpectatorScrollLeft() {
+    default @Nullable Resource<Image> guiSpritesSpectatorScrollLeft() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesSpectatorScrollRight() {
+    default @Nullable Resource<Image> guiSpritesSpectatorScrollRight() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesSpectatorTeleportToPlayer() {
+    default @Nullable Resource<Image> guiSpritesSpectatorTeleportToPlayer() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesSpectatorTeleportToTeam() {
+    default @Nullable Resource<Image> guiSpritesSpectatorTeleportToTeam() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesStatisticsBlockMined() {
+    default @Nullable Resource<Image> guiSpritesStatisticsBlockMined() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesStatisticsHeader() {
+    default @Nullable Resource<Image> guiSpritesStatisticsHeader() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesStatisticsItemBroken() {
+    default @Nullable Resource<Image> guiSpritesStatisticsItemBroken() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesStatisticsItemCrafted() {
+    default @Nullable Resource<Image> guiSpritesStatisticsItemCrafted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesStatisticsItemDropped() {
+    default @Nullable Resource<Image> guiSpritesStatisticsItemDropped() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesStatisticsItemPickedUp() {
+    default @Nullable Resource<Image> guiSpritesStatisticsItemPickedUp() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesStatisticsItemUsed() {
+    default @Nullable Resource<Image> guiSpritesStatisticsItemUsed() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesStatisticsSortDown() {
+    default @Nullable Resource<Image> guiSpritesStatisticsSortDown() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesStatisticsSortUp() {
+    default @Nullable Resource<Image> guiSpritesStatisticsSortUp() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesToastAdvancement() {
+    default @Nullable Resource<Image> guiSpritesToastAdvancement() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesToastMouse() {
+    default @Nullable Resource<Image> guiSpritesToastMouse() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesToastMovementKeys() {
+    default @Nullable Resource<Image> guiSpritesToastMovementKeys() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesToastNowPlaying() {
+    default @Nullable Resource<Image> guiSpritesToastNowPlaying() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesToastRecipe() {
+    default @Nullable Resource<Image> guiSpritesToastRecipe() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesToastRecipeBook() {
+    default @Nullable Resource<Image> guiSpritesToastRecipeBook() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesToastRightClick() {
+    default @Nullable Resource<Image> guiSpritesToastRightClick() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesToastSocialInteractions() {
+    default @Nullable Resource<Image> guiSpritesToastSocialInteractions() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesToastSystem() {
+    default @Nullable Resource<Image> guiSpritesToastSystem() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesToastTree() {
+    default @Nullable Resource<Image> guiSpritesToastTree() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesToastTutorial() {
+    default @Nullable Resource<Image> guiSpritesToastTutorial() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesToastWoodenPlanks() {
+    default @Nullable Resource<Image> guiSpritesToastWoodenPlanks() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesTooltipBackground() {
+    default @Nullable Resource<Image> guiSpritesTooltipBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesTooltipFrame() {
+    default @Nullable Resource<Image> guiSpritesTooltipFrame() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesTransferableListMoveDown() {
+    default @Nullable Resource<Image> guiSpritesTransferableListMoveDown() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesTransferableListMoveDownHighlighted() {
+    default @Nullable Resource<Image> guiSpritesTransferableListMoveDownHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesTransferableListMoveUp() {
+    default @Nullable Resource<Image> guiSpritesTransferableListMoveUp() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesTransferableListMoveUpHighlighted() {
+    default @Nullable Resource<Image> guiSpritesTransferableListMoveUpHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesTransferableListSelect() {
+    default @Nullable Resource<Image> guiSpritesTransferableListSelect() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesTransferableListSelectHighlighted() {
+    default @Nullable Resource<Image> guiSpritesTransferableListSelectHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesTransferableListUnselect() {
+    default @Nullable Resource<Image> guiSpritesTransferableListUnselect() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesTransferableListUnselectHighlighted() {
+    default @Nullable Resource<Image> guiSpritesTransferableListUnselectHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetButton() {
+    default @Nullable Resource<Image> guiSpritesWidgetButton() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetButtonDisabled() {
+    default @Nullable Resource<Image> guiSpritesWidgetButtonDisabled() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetButtonHighlighted() {
+    default @Nullable Resource<Image> guiSpritesWidgetButtonHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetCheckbox() {
+    default @Nullable Resource<Image> guiSpritesWidgetCheckbox() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetCheckboxHighlighted() {
+    default @Nullable Resource<Image> guiSpritesWidgetCheckboxHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetCheckboxSelected() {
+    default @Nullable Resource<Image> guiSpritesWidgetCheckboxSelected() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetCheckboxSelectedHighlighted() {
+    default @Nullable Resource<Image> guiSpritesWidgetCheckboxSelectedHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetCrossButton() {
+    default @Nullable Resource<Image> guiSpritesWidgetCrossButton() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetCrossButtonHighlighted() {
+    default @Nullable Resource<Image> guiSpritesWidgetCrossButtonHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetLoading() {
+    default @Nullable Resource<Image> guiSpritesWidgetLoading() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetLockedButton() {
+    default @Nullable Resource<Image> guiSpritesWidgetLockedButton() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetLockedButtonDisabled() {
+    default @Nullable Resource<Image> guiSpritesWidgetLockedButtonDisabled() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetLockedButtonHighlighted() {
+    default @Nullable Resource<Image> guiSpritesWidgetLockedButtonHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetPageBackward() {
+    default @Nullable Resource<Image> guiSpritesWidgetPageBackward() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetPageBackwardHighlighted() {
+    default @Nullable Resource<Image> guiSpritesWidgetPageBackwardHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetPageForward() {
+    default @Nullable Resource<Image> guiSpritesWidgetPageForward() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetPageForwardHighlighted() {
+    default @Nullable Resource<Image> guiSpritesWidgetPageForwardHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetPreedit() {
+    default @Nullable Resource<Image> guiSpritesWidgetPreedit() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetRealmsButton() {
+    default @Nullable Resource<Image> guiSpritesWidgetRealmsButton() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetRealmsButtonDisabled() {
+    default @Nullable Resource<Image> guiSpritesWidgetRealmsButtonDisabled() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetRealmsButtonHighlighted() {
+    default @Nullable Resource<Image> guiSpritesWidgetRealmsButtonHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetScroller() {
+    default @Nullable Resource<Image> guiSpritesWidgetScroller() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetScrollerBackground() {
+    default @Nullable Resource<Image> guiSpritesWidgetScrollerBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetSlider() {
+    default @Nullable Resource<Image> guiSpritesWidgetSlider() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetSliderHandle() {
+    default @Nullable Resource<Image> guiSpritesWidgetSliderHandle() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetSliderHandleHighlighted() {
+    default @Nullable Resource<Image> guiSpritesWidgetSliderHandleHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetSliderHighlighted() {
+    default @Nullable Resource<Image> guiSpritesWidgetSliderHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetSlotFrame() {
+    default @Nullable Resource<Image> guiSpritesWidgetSlotFrame() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetTab() {
+    default @Nullable Resource<Image> guiSpritesWidgetTab() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetTabHighlighted() {
+    default @Nullable Resource<Image> guiSpritesWidgetTabHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetTabSelected() {
+    default @Nullable Resource<Image> guiSpritesWidgetTabSelected() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetTabSelectedHighlighted() {
+    default @Nullable Resource<Image> guiSpritesWidgetTabSelectedHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetTextField() {
+    default @Nullable Resource<Image> guiSpritesWidgetTextField() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetTextFieldHighlighted() {
+    default @Nullable Resource<Image> guiSpritesWidgetTextFieldHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetUnlockedButton() {
+    default @Nullable Resource<Image> guiSpritesWidgetUnlockedButton() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetUnlockedButtonDisabled() {
+    default @Nullable Resource<Image> guiSpritesWidgetUnlockedButtonDisabled() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWidgetUnlockedButtonHighlighted() {
+    default @Nullable Resource<Image> guiSpritesWidgetUnlockedButtonHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWorldListError() {
+    default @Nullable Resource<Image> guiSpritesWorldListError() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWorldListErrorHighlighted() {
+    default @Nullable Resource<Image> guiSpritesWorldListErrorHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWorldListJoin() {
+    default @Nullable Resource<Image> guiSpritesWorldListJoin() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWorldListJoinHighlighted() {
+    default @Nullable Resource<Image> guiSpritesWorldListJoinHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWorldListMarkedJoin() {
+    default @Nullable Resource<Image> guiSpritesWorldListMarkedJoin() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWorldListMarkedJoinHighlighted() {
+    default @Nullable Resource<Image> guiSpritesWorldListMarkedJoinHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWorldListWarning() {
+    default @Nullable Resource<Image> guiSpritesWorldListWarning() {
         return null;
     }
 
-    default @Nullable ImageResource guiSpritesWorldListWarningHighlighted() {
+    default @Nullable Resource<Image> guiSpritesWorldListWarningHighlighted() {
         return null;
     }
 
-    default @Nullable ImageResource guiTabHeaderBackground() {
+    default @Nullable Resource<Image> guiTabHeaderBackground() {
         return null;
     }
 
-    default @Nullable ImageResource guiTitleBackgroundPanorama0() {
+    default @Nullable Resource<Image> guiTitleBackgroundPanorama0() {
         return null;
     }
 
-    default @Nullable ImageResource guiTitleBackgroundPanorama1() {
+    default @Nullable Resource<Image> guiTitleBackgroundPanorama1() {
         return null;
     }
 
-    default @Nullable ImageResource guiTitleBackgroundPanorama2() {
+    default @Nullable Resource<Image> guiTitleBackgroundPanorama2() {
         return null;
     }
 
-    default @Nullable ImageResource guiTitleBackgroundPanorama3() {
+    default @Nullable Resource<Image> guiTitleBackgroundPanorama3() {
         return null;
     }
 
-    default @Nullable ImageResource guiTitleBackgroundPanorama4() {
+    default @Nullable Resource<Image> guiTitleBackgroundPanorama4() {
         return null;
     }
 
-    default @Nullable ImageResource guiTitleBackgroundPanorama5() {
+    default @Nullable Resource<Image> guiTitleBackgroundPanorama5() {
         return null;
     }
 
-    default @Nullable ImageResource guiTitleBackgroundPanoramaOverlay() {
+    default @Nullable Resource<Image> guiTitleBackgroundPanoramaOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource guiTitleEdition() {
+    default @Nullable Resource<Image> guiTitleEdition() {
         return null;
     }
 
-    default @Nullable ImageResource guiTitleMinceraft() {
+    default @Nullable Resource<Image> guiTitleMinceraft() {
         return null;
     }
 
-    default @Nullable ImageResource guiTitleMinecraft() {
+    default @Nullable Resource<Image> guiTitleMinecraft() {
         return null;
     }
 
-    default @Nullable ImageResource guiTitleMojangstudios() {
+    default @Nullable Resource<Image> guiTitleMojangstudios() {
         return null;
     }
 
-    default @Nullable ImageResource guiTitleRealms() {
+    default @Nullable Resource<Image> guiTitleRealms() {
         return null;
     }
 
-    default @Nullable ImageResource itemAbandonedCampMap() {
+    default @Nullable Resource<Image> itemAbandonedCampMap() {
         return null;
     }
 
-    default @Nullable ImageResource itemAcaciaBoat() {
+    default @Nullable Resource<Image> itemAcaciaBoat() {
         return null;
     }
 
-    default @Nullable ImageResource itemAcaciaChestBoat() {
+    default @Nullable Resource<Image> itemAcaciaChestBoat() {
         return null;
     }
 
-    default @Nullable ImageResource itemAcaciaDoor() {
+    default @Nullable Resource<Image> itemAcaciaDoor() {
         return null;
     }
 
-    default @Nullable ImageResource itemAcaciaHangingSign() {
+    default @Nullable Resource<Image> itemAcaciaHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemAcaciaSign() {
+    default @Nullable Resource<Image> itemAcaciaSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemAllaySpawnEgg() {
+    default @Nullable Resource<Image> itemAllaySpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemAmethystShard() {
+    default @Nullable Resource<Image> itemAmethystShard() {
         return null;
     }
 
-    default @Nullable ImageResource itemAnglerPotterySherd() {
+    default @Nullable Resource<Image> itemAnglerPotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemApple() {
+    default @Nullable Resource<Image> itemApple() {
         return null;
     }
 
-    default @Nullable ImageResource itemArcherPotterySherd() {
+    default @Nullable Resource<Image> itemArcherPotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemArmadilloScute() {
+    default @Nullable Resource<Image> itemArmadilloScute() {
         return null;
     }
 
-    default @Nullable ImageResource itemArmadilloSpawnEgg() {
+    default @Nullable Resource<Image> itemArmadilloSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemArmorStand() {
+    default @Nullable Resource<Image> itemArmorStand() {
         return null;
     }
 
-    default @Nullable ImageResource itemArmsUpPotterySherd() {
+    default @Nullable Resource<Image> itemArmsUpPotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemArrow() {
+    default @Nullable Resource<Image> itemArrow() {
         return null;
     }
 
-    default @Nullable ImageResource itemAxolotlBucket() {
+    default @Nullable Resource<Image> itemAxolotlBucket() {
         return null;
     }
 
-    default @Nullable ImageResource itemAxolotlSpawnEgg() {
+    default @Nullable Resource<Image> itemAxolotlSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemBakedPotato() {
+    default @Nullable Resource<Image> itemBakedPotato() {
         return null;
     }
 
-    default @Nullable ImageResource itemBamboo() {
+    default @Nullable Resource<Image> itemBamboo() {
         return null;
     }
 
-    default @Nullable ImageResource itemBambooChestRaft() {
+    default @Nullable Resource<Image> itemBambooChestRaft() {
         return null;
     }
 
-    default @Nullable ImageResource itemBambooDoor() {
+    default @Nullable Resource<Image> itemBambooDoor() {
         return null;
     }
 
-    default @Nullable ImageResource itemBambooHangingSign() {
+    default @Nullable Resource<Image> itemBambooHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemBambooRaft() {
+    default @Nullable Resource<Image> itemBambooRaft() {
         return null;
     }
 
-    default @Nullable ImageResource itemBambooSign() {
+    default @Nullable Resource<Image> itemBambooSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemBarrier() {
+    default @Nullable Resource<Image> itemBarrier() {
         return null;
     }
 
-    default @Nullable ImageResource itemBatSpawnEgg() {
+    default @Nullable Resource<Image> itemBatSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemBeeSpawnEgg() {
+    default @Nullable Resource<Image> itemBeeSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemBeef() {
+    default @Nullable Resource<Image> itemBeef() {
         return null;
     }
 
-    default @Nullable ImageResource itemBeetroot() {
+    default @Nullable Resource<Image> itemBeetroot() {
         return null;
     }
 
-    default @Nullable ImageResource itemBeetrootSeeds() {
+    default @Nullable Resource<Image> itemBeetrootSeeds() {
         return null;
     }
 
-    default @Nullable ImageResource itemBeetrootSoup() {
+    default @Nullable Resource<Image> itemBeetrootSoup() {
         return null;
     }
 
-    default @Nullable ImageResource itemBell() {
+    default @Nullable Resource<Image> itemBell() {
         return null;
     }
 
-    default @Nullable ImageResource itemBirchBoat() {
+    default @Nullable Resource<Image> itemBirchBoat() {
         return null;
     }
 
-    default @Nullable ImageResource itemBirchChestBoat() {
+    default @Nullable Resource<Image> itemBirchChestBoat() {
         return null;
     }
 
-    default @Nullable ImageResource itemBirchDoor() {
+    default @Nullable Resource<Image> itemBirchDoor() {
         return null;
     }
 
-    default @Nullable ImageResource itemBirchHangingSign() {
+    default @Nullable Resource<Image> itemBirchHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemBirchSign() {
+    default @Nullable Resource<Image> itemBirchSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemBlackBundle() {
+    default @Nullable Resource<Image> itemBlackBundle() {
         return null;
     }
 
-    default @Nullable ImageResource itemBlackBundleOpenBack() {
+    default @Nullable Resource<Image> itemBlackBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ImageResource itemBlackBundleOpenFront() {
+    default @Nullable Resource<Image> itemBlackBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ImageResource itemBlackCandle() {
+    default @Nullable Resource<Image> itemBlackCandle() {
         return null;
     }
 
-    default @Nullable ImageResource itemBlackCushion() {
+    default @Nullable Resource<Image> itemBlackCushion() {
         return null;
     }
 
-    default @Nullable ImageResource itemBlackDye() {
+    default @Nullable Resource<Image> itemBlackDye() {
         return null;
     }
 
-    default @Nullable ImageResource itemBlackHarness() {
+    default @Nullable Resource<Image> itemBlackHarness() {
         return null;
     }
 
-    default @Nullable ImageResource itemBladePotterySherd() {
+    default @Nullable Resource<Image> itemBladePotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemBlazePowder() {
+    default @Nullable Resource<Image> itemBlazePowder() {
         return null;
     }
 
-    default @Nullable ImageResource itemBlazeRod() {
+    default @Nullable Resource<Image> itemBlazeRod() {
         return null;
     }
 
-    default @Nullable ImageResource itemBlazeSpawnEgg() {
+    default @Nullable Resource<Image> itemBlazeSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemBlueBundle() {
+    default @Nullable Resource<Image> itemBlueBundle() {
         return null;
     }
 
-    default @Nullable ImageResource itemBlueBundleOpenBack() {
+    default @Nullable Resource<Image> itemBlueBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ImageResource itemBlueBundleOpenFront() {
+    default @Nullable Resource<Image> itemBlueBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ImageResource itemBlueCandle() {
+    default @Nullable Resource<Image> itemBlueCandle() {
         return null;
     }
 
-    default @Nullable ImageResource itemBlueCushion() {
+    default @Nullable Resource<Image> itemBlueCushion() {
         return null;
     }
 
-    default @Nullable ImageResource itemBlueDye() {
+    default @Nullable Resource<Image> itemBlueDye() {
         return null;
     }
 
-    default @Nullable ImageResource itemBlueEgg() {
+    default @Nullable Resource<Image> itemBlueEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemBlueHarness() {
+    default @Nullable Resource<Image> itemBlueHarness() {
         return null;
     }
 
-    default @Nullable ImageResource itemBoggedSpawnEgg() {
+    default @Nullable Resource<Image> itemBoggedSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemBoltArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Image> itemBoltArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemBone() {
+    default @Nullable Resource<Image> itemBone() {
         return null;
     }
 
-    default @Nullable ImageResource itemBoneMeal() {
+    default @Nullable Resource<Image> itemBoneMeal() {
         return null;
     }
 
-    default @Nullable ImageResource itemBook() {
+    default @Nullable Resource<Image> itemBook() {
         return null;
     }
 
-    default @Nullable ImageResource itemBordureIndentedBannerPattern() {
+    default @Nullable Resource<Image> itemBordureIndentedBannerPattern() {
         return null;
     }
 
-    default @Nullable ImageResource itemBow() {
+    default @Nullable Resource<Image> itemBow() {
         return null;
     }
 
-    default @Nullable ImageResource itemBowPulling0() {
+    default @Nullable Resource<Image> itemBowPulling0() {
         return null;
     }
 
-    default @Nullable ImageResource itemBowPulling1() {
+    default @Nullable Resource<Image> itemBowPulling1() {
         return null;
     }
 
-    default @Nullable ImageResource itemBowPulling2() {
+    default @Nullable Resource<Image> itemBowPulling2() {
         return null;
     }
 
-    default @Nullable ImageResource itemBowl() {
+    default @Nullable Resource<Image> itemBowl() {
         return null;
     }
 
-    default @Nullable ImageResource itemBread() {
+    default @Nullable Resource<Image> itemBread() {
         return null;
     }
 
-    default @Nullable ImageResource itemBreezeRod() {
+    default @Nullable Resource<Image> itemBreezeRod() {
         return null;
     }
 
-    default @Nullable ImageResource itemBreezeSpawnEgg() {
+    default @Nullable Resource<Image> itemBreezeSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemBrewerPotterySherd() {
+    default @Nullable Resource<Image> itemBrewerPotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemBrewingStand() {
+    default @Nullable Resource<Image> itemBrewingStand() {
         return null;
     }
 
-    default @Nullable ImageResource itemBrick() {
+    default @Nullable Resource<Image> itemBrick() {
         return null;
     }
 
-    default @Nullable ImageResource itemBrokenElytra() {
+    default @Nullable Resource<Image> itemBrokenElytra() {
         return null;
     }
 
-    default @Nullable ImageResource itemBrownBundle() {
+    default @Nullable Resource<Image> itemBrownBundle() {
         return null;
     }
 
-    default @Nullable ImageResource itemBrownBundleOpenBack() {
+    default @Nullable Resource<Image> itemBrownBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ImageResource itemBrownBundleOpenFront() {
+    default @Nullable Resource<Image> itemBrownBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ImageResource itemBrownCandle() {
+    default @Nullable Resource<Image> itemBrownCandle() {
         return null;
     }
 
-    default @Nullable ImageResource itemBrownCushion() {
+    default @Nullable Resource<Image> itemBrownCushion() {
         return null;
     }
 
-    default @Nullable ImageResource itemBrownDye() {
+    default @Nullable Resource<Image> itemBrownDye() {
         return null;
     }
 
-    default @Nullable ImageResource itemBrownEgg() {
+    default @Nullable Resource<Image> itemBrownEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemBrownHarness() {
+    default @Nullable Resource<Image> itemBrownHarness() {
         return null;
     }
 
-    default @Nullable ImageResource itemBrush() {
+    default @Nullable Resource<Image> itemBrush() {
         return null;
     }
 
-    default @Nullable ImageResource itemBucket() {
+    default @Nullable Resource<Image> itemBucket() {
         return null;
     }
 
-    default @Nullable ImageResource itemBundle() {
+    default @Nullable Resource<Image> itemBundle() {
         return null;
     }
 
-    default @Nullable ImageResource itemBundleFilled() {
+    default @Nullable Resource<Image> itemBundleFilled() {
         return null;
     }
 
-    default @Nullable ImageResource itemBundleOpenBack() {
+    default @Nullable Resource<Image> itemBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ImageResource itemBundleOpenFront() {
+    default @Nullable Resource<Image> itemBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ImageResource itemBuriedAncientCityMap() {
+    default @Nullable Resource<Image> itemBuriedAncientCityMap() {
         return null;
     }
 
-    default @Nullable ImageResource itemBuriedMineshaftMap() {
+    default @Nullable Resource<Image> itemBuriedMineshaftMap() {
         return null;
     }
 
-    default @Nullable ImageResource itemBuriedTreasureMap() {
+    default @Nullable Resource<Image> itemBuriedTreasureMap() {
         return null;
     }
 
-    default @Nullable ImageResource itemBuriedTrialChambersMap() {
+    default @Nullable Resource<Image> itemBuriedTrialChambersMap() {
         return null;
     }
 
-    default @Nullable ImageResource itemBurnPotterySherd() {
+    default @Nullable Resource<Image> itemBurnPotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemCake() {
+    default @Nullable Resource<Image> itemCake() {
         return null;
     }
 
-    default @Nullable ImageResource itemCamelHuskSpawnEgg() {
+    default @Nullable Resource<Image> itemCamelHuskSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemCamelSpawnEgg() {
+    default @Nullable Resource<Image> itemCamelSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemCampfire() {
+    default @Nullable Resource<Image> itemCampfire() {
         return null;
     }
 
-    default @Nullable ImageResource itemCandle() {
+    default @Nullable Resource<Image> itemCandle() {
         return null;
     }
 
-    default @Nullable ImageResource itemCarrot() {
+    default @Nullable Resource<Image> itemCarrot() {
         return null;
     }
 
-    default @Nullable ImageResource itemCarrotOnAStick() {
+    default @Nullable Resource<Image> itemCarrotOnAStick() {
         return null;
     }
 
-    default @Nullable ImageResource itemCatSpawnEgg() {
+    default @Nullable Resource<Image> itemCatSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemCauldron() {
+    default @Nullable Resource<Image> itemCauldron() {
         return null;
     }
 
-    default @Nullable ImageResource itemCaveSpiderSpawnEgg() {
+    default @Nullable Resource<Image> itemCaveSpiderSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemChain() {
+    default @Nullable Resource<Image> itemChain() {
         return null;
     }
 
-    default @Nullable ImageResource itemChainmailBoots() {
+    default @Nullable Resource<Image> itemChainmailBoots() {
         return null;
     }
 
-    default @Nullable ImageResource itemChainmailChestplate() {
+    default @Nullable Resource<Image> itemChainmailChestplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemChainmailHelmet() {
+    default @Nullable Resource<Image> itemChainmailHelmet() {
         return null;
     }
 
-    default @Nullable ImageResource itemChainmailLeggings() {
+    default @Nullable Resource<Image> itemChainmailLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource itemCharcoal() {
+    default @Nullable Resource<Image> itemCharcoal() {
         return null;
     }
 
-    default @Nullable ImageResource itemCherryBoat() {
+    default @Nullable Resource<Image> itemCherryBoat() {
         return null;
     }
 
-    default @Nullable ImageResource itemCherryChestBoat() {
+    default @Nullable Resource<Image> itemCherryChestBoat() {
         return null;
     }
 
-    default @Nullable ImageResource itemCherryDoor() {
+    default @Nullable Resource<Image> itemCherryDoor() {
         return null;
     }
 
-    default @Nullable ImageResource itemCherryHangingSign() {
+    default @Nullable Resource<Image> itemCherryHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemCherrySign() {
+    default @Nullable Resource<Image> itemCherrySign() {
         return null;
     }
 
-    default @Nullable ImageResource itemChestMinecart() {
+    default @Nullable Resource<Image> itemChestMinecart() {
         return null;
     }
 
-    default @Nullable ImageResource itemChicken() {
+    default @Nullable Resource<Image> itemChicken() {
         return null;
     }
 
-    default @Nullable ImageResource itemChickenSpawnEgg() {
+    default @Nullable Resource<Image> itemChickenSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemChorusFruit() {
+    default @Nullable Resource<Image> itemChorusFruit() {
         return null;
     }
 
-    default @Nullable ImageResource itemClayBall() {
+    default @Nullable Resource<Image> itemClayBall() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock00() {
+    default @Nullable Resource<Image> itemClock00() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock01() {
+    default @Nullable Resource<Image> itemClock01() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock02() {
+    default @Nullable Resource<Image> itemClock02() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock03() {
+    default @Nullable Resource<Image> itemClock03() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock04() {
+    default @Nullable Resource<Image> itemClock04() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock05() {
+    default @Nullable Resource<Image> itemClock05() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock06() {
+    default @Nullable Resource<Image> itemClock06() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock07() {
+    default @Nullable Resource<Image> itemClock07() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock08() {
+    default @Nullable Resource<Image> itemClock08() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock09() {
+    default @Nullable Resource<Image> itemClock09() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock10() {
+    default @Nullable Resource<Image> itemClock10() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock11() {
+    default @Nullable Resource<Image> itemClock11() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock12() {
+    default @Nullable Resource<Image> itemClock12() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock13() {
+    default @Nullable Resource<Image> itemClock13() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock14() {
+    default @Nullable Resource<Image> itemClock14() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock15() {
+    default @Nullable Resource<Image> itemClock15() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock16() {
+    default @Nullable Resource<Image> itemClock16() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock17() {
+    default @Nullable Resource<Image> itemClock17() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock18() {
+    default @Nullable Resource<Image> itemClock18() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock19() {
+    default @Nullable Resource<Image> itemClock19() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock20() {
+    default @Nullable Resource<Image> itemClock20() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock21() {
+    default @Nullable Resource<Image> itemClock21() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock22() {
+    default @Nullable Resource<Image> itemClock22() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock23() {
+    default @Nullable Resource<Image> itemClock23() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock24() {
+    default @Nullable Resource<Image> itemClock24() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock25() {
+    default @Nullable Resource<Image> itemClock25() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock26() {
+    default @Nullable Resource<Image> itemClock26() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock27() {
+    default @Nullable Resource<Image> itemClock27() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock28() {
+    default @Nullable Resource<Image> itemClock28() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock29() {
+    default @Nullable Resource<Image> itemClock29() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock30() {
+    default @Nullable Resource<Image> itemClock30() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock31() {
+    default @Nullable Resource<Image> itemClock31() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock32() {
+    default @Nullable Resource<Image> itemClock32() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock33() {
+    default @Nullable Resource<Image> itemClock33() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock34() {
+    default @Nullable Resource<Image> itemClock34() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock35() {
+    default @Nullable Resource<Image> itemClock35() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock36() {
+    default @Nullable Resource<Image> itemClock36() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock37() {
+    default @Nullable Resource<Image> itemClock37() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock38() {
+    default @Nullable Resource<Image> itemClock38() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock39() {
+    default @Nullable Resource<Image> itemClock39() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock40() {
+    default @Nullable Resource<Image> itemClock40() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock41() {
+    default @Nullable Resource<Image> itemClock41() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock42() {
+    default @Nullable Resource<Image> itemClock42() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock43() {
+    default @Nullable Resource<Image> itemClock43() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock44() {
+    default @Nullable Resource<Image> itemClock44() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock45() {
+    default @Nullable Resource<Image> itemClock45() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock46() {
+    default @Nullable Resource<Image> itemClock46() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock47() {
+    default @Nullable Resource<Image> itemClock47() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock48() {
+    default @Nullable Resource<Image> itemClock48() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock49() {
+    default @Nullable Resource<Image> itemClock49() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock50() {
+    default @Nullable Resource<Image> itemClock50() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock51() {
+    default @Nullable Resource<Image> itemClock51() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock52() {
+    default @Nullable Resource<Image> itemClock52() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock53() {
+    default @Nullable Resource<Image> itemClock53() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock54() {
+    default @Nullable Resource<Image> itemClock54() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock55() {
+    default @Nullable Resource<Image> itemClock55() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock56() {
+    default @Nullable Resource<Image> itemClock56() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock57() {
+    default @Nullable Resource<Image> itemClock57() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock58() {
+    default @Nullable Resource<Image> itemClock58() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock59() {
+    default @Nullable Resource<Image> itemClock59() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock60() {
+    default @Nullable Resource<Image> itemClock60() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock61() {
+    default @Nullable Resource<Image> itemClock61() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock62() {
+    default @Nullable Resource<Image> itemClock62() {
         return null;
     }
 
-    default @Nullable ImageResource itemClock63() {
+    default @Nullable Resource<Image> itemClock63() {
         return null;
     }
 
-    default @Nullable ImageResource itemCoal() {
+    default @Nullable Resource<Image> itemCoal() {
         return null;
     }
 
-    default @Nullable ImageResource itemCoastArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Image> itemCoastArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemCocoaBeans() {
+    default @Nullable Resource<Image> itemCocoaBeans() {
         return null;
     }
 
-    default @Nullable ImageResource itemCod() {
+    default @Nullable Resource<Image> itemCod() {
         return null;
     }
 
-    default @Nullable ImageResource itemCodBucket() {
+    default @Nullable Resource<Image> itemCodBucket() {
         return null;
     }
 
-    default @Nullable ImageResource itemCodSpawnEgg() {
+    default @Nullable Resource<Image> itemCodSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemCommandBlockMinecart() {
+    default @Nullable Resource<Image> itemCommandBlockMinecart() {
         return null;
     }
 
-    default @Nullable ImageResource itemComparator() {
+    default @Nullable Resource<Image> itemComparator() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass00() {
+    default @Nullable Resource<Image> itemCompass00() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass01() {
+    default @Nullable Resource<Image> itemCompass01() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass02() {
+    default @Nullable Resource<Image> itemCompass02() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass03() {
+    default @Nullable Resource<Image> itemCompass03() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass04() {
+    default @Nullable Resource<Image> itemCompass04() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass05() {
+    default @Nullable Resource<Image> itemCompass05() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass06() {
+    default @Nullable Resource<Image> itemCompass06() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass07() {
+    default @Nullable Resource<Image> itemCompass07() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass08() {
+    default @Nullable Resource<Image> itemCompass08() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass09() {
+    default @Nullable Resource<Image> itemCompass09() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass10() {
+    default @Nullable Resource<Image> itemCompass10() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass11() {
+    default @Nullable Resource<Image> itemCompass11() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass12() {
+    default @Nullable Resource<Image> itemCompass12() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass13() {
+    default @Nullable Resource<Image> itemCompass13() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass14() {
+    default @Nullable Resource<Image> itemCompass14() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass15() {
+    default @Nullable Resource<Image> itemCompass15() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass16() {
+    default @Nullable Resource<Image> itemCompass16() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass17() {
+    default @Nullable Resource<Image> itemCompass17() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass18() {
+    default @Nullable Resource<Image> itemCompass18() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass19() {
+    default @Nullable Resource<Image> itemCompass19() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass20() {
+    default @Nullable Resource<Image> itemCompass20() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass21() {
+    default @Nullable Resource<Image> itemCompass21() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass22() {
+    default @Nullable Resource<Image> itemCompass22() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass23() {
+    default @Nullable Resource<Image> itemCompass23() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass24() {
+    default @Nullable Resource<Image> itemCompass24() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass25() {
+    default @Nullable Resource<Image> itemCompass25() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass26() {
+    default @Nullable Resource<Image> itemCompass26() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass27() {
+    default @Nullable Resource<Image> itemCompass27() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass28() {
+    default @Nullable Resource<Image> itemCompass28() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass29() {
+    default @Nullable Resource<Image> itemCompass29() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass30() {
+    default @Nullable Resource<Image> itemCompass30() {
         return null;
     }
 
-    default @Nullable ImageResource itemCompass31() {
+    default @Nullable Resource<Image> itemCompass31() {
         return null;
     }
 
-    default @Nullable ImageResource itemCookedBeef() {
+    default @Nullable Resource<Image> itemCookedBeef() {
         return null;
     }
 
-    default @Nullable ImageResource itemCookedChicken() {
+    default @Nullable Resource<Image> itemCookedChicken() {
         return null;
     }
 
-    default @Nullable ImageResource itemCookedCod() {
+    default @Nullable Resource<Image> itemCookedCod() {
         return null;
     }
 
-    default @Nullable ImageResource itemCookedMutton() {
+    default @Nullable Resource<Image> itemCookedMutton() {
         return null;
     }
 
-    default @Nullable ImageResource itemCookedPorkchop() {
+    default @Nullable Resource<Image> itemCookedPorkchop() {
         return null;
     }
 
-    default @Nullable ImageResource itemCookedRabbit() {
+    default @Nullable Resource<Image> itemCookedRabbit() {
         return null;
     }
 
-    default @Nullable ImageResource itemCookedSalmon() {
+    default @Nullable Resource<Image> itemCookedSalmon() {
         return null;
     }
 
-    default @Nullable ImageResource itemCookie() {
+    default @Nullable Resource<Image> itemCookie() {
         return null;
     }
 
-    default @Nullable ImageResource itemCopperAxe() {
+    default @Nullable Resource<Image> itemCopperAxe() {
         return null;
     }
 
-    default @Nullable ImageResource itemCopperBoots() {
+    default @Nullable Resource<Image> itemCopperBoots() {
         return null;
     }
 
-    default @Nullable ImageResource itemCopperChain() {
+    default @Nullable Resource<Image> itemCopperChain() {
         return null;
     }
 
-    default @Nullable ImageResource itemCopperChestplate() {
+    default @Nullable Resource<Image> itemCopperChestplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemCopperDoor() {
+    default @Nullable Resource<Image> itemCopperDoor() {
         return null;
     }
 
-    default @Nullable ImageResource itemCopperGolemSpawnEgg() {
+    default @Nullable Resource<Image> itemCopperGolemSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemCopperHelmet() {
+    default @Nullable Resource<Image> itemCopperHelmet() {
         return null;
     }
 
-    default @Nullable ImageResource itemCopperHoe() {
+    default @Nullable Resource<Image> itemCopperHoe() {
         return null;
     }
 
-    default @Nullable ImageResource itemCopperHorseArmor() {
+    default @Nullable Resource<Image> itemCopperHorseArmor() {
         return null;
     }
 
-    default @Nullable ImageResource itemCopperIngot() {
+    default @Nullable Resource<Image> itemCopperIngot() {
         return null;
     }
 
-    default @Nullable ImageResource itemCopperLantern() {
+    default @Nullable Resource<Image> itemCopperLantern() {
         return null;
     }
 
-    default @Nullable ImageResource itemCopperLeggings() {
+    default @Nullable Resource<Image> itemCopperLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource itemCopperNautilusArmor() {
+    default @Nullable Resource<Image> itemCopperNautilusArmor() {
         return null;
     }
 
-    default @Nullable ImageResource itemCopperNugget() {
+    default @Nullable Resource<Image> itemCopperNugget() {
         return null;
     }
 
-    default @Nullable ImageResource itemCopperPickaxe() {
+    default @Nullable Resource<Image> itemCopperPickaxe() {
         return null;
     }
 
-    default @Nullable ImageResource itemCopperShovel() {
+    default @Nullable Resource<Image> itemCopperShovel() {
         return null;
     }
 
-    default @Nullable ImageResource itemCopperSpear() {
+    default @Nullable Resource<Image> itemCopperSpear() {
         return null;
     }
 
-    default @Nullable ImageResource itemCopperSpearInHand() {
+    default @Nullable Resource<Image> itemCopperSpearInHand() {
         return null;
     }
 
-    default @Nullable ImageResource itemCopperSword() {
+    default @Nullable Resource<Image> itemCopperSword() {
         return null;
     }
 
-    default @Nullable ImageResource itemCowSpawnEgg() {
+    default @Nullable Resource<Image> itemCowSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemCreakingSpawnEgg() {
+    default @Nullable Resource<Image> itemCreakingSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemCreeperBannerPattern() {
+    default @Nullable Resource<Image> itemCreeperBannerPattern() {
         return null;
     }
 
-    default @Nullable ImageResource itemCreeperSpawnEgg() {
+    default @Nullable Resource<Image> itemCreeperSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemCrimsonDoor() {
+    default @Nullable Resource<Image> itemCrimsonDoor() {
         return null;
     }
 
-    default @Nullable ImageResource itemCrimsonHangingSign() {
+    default @Nullable Resource<Image> itemCrimsonHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemCrimsonSign() {
+    default @Nullable Resource<Image> itemCrimsonSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemCrossbowArrow() {
+    default @Nullable Resource<Image> itemCrossbowArrow() {
         return null;
     }
 
-    default @Nullable ImageResource itemCrossbowFirework() {
+    default @Nullable Resource<Image> itemCrossbowFirework() {
         return null;
     }
 
-    default @Nullable ImageResource itemCrossbowPulling0() {
+    default @Nullable Resource<Image> itemCrossbowPulling0() {
         return null;
     }
 
-    default @Nullable ImageResource itemCrossbowPulling1() {
+    default @Nullable Resource<Image> itemCrossbowPulling1() {
         return null;
     }
 
-    default @Nullable ImageResource itemCrossbowPulling2() {
+    default @Nullable Resource<Image> itemCrossbowPulling2() {
         return null;
     }
 
-    default @Nullable ImageResource itemCrossbowStandby() {
+    default @Nullable Resource<Image> itemCrossbowStandby() {
         return null;
     }
 
-    default @Nullable ImageResource itemCyanBundle() {
+    default @Nullable Resource<Image> itemCyanBundle() {
         return null;
     }
 
-    default @Nullable ImageResource itemCyanBundleOpenBack() {
+    default @Nullable Resource<Image> itemCyanBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ImageResource itemCyanBundleOpenFront() {
+    default @Nullable Resource<Image> itemCyanBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ImageResource itemCyanCandle() {
+    default @Nullable Resource<Image> itemCyanCandle() {
         return null;
     }
 
-    default @Nullable ImageResource itemCyanCushion() {
+    default @Nullable Resource<Image> itemCyanCushion() {
         return null;
     }
 
-    default @Nullable ImageResource itemCyanDye() {
+    default @Nullable Resource<Image> itemCyanDye() {
         return null;
     }
 
-    default @Nullable ImageResource itemCyanHarness() {
+    default @Nullable Resource<Image> itemCyanHarness() {
         return null;
     }
 
-    default @Nullable ImageResource itemDangerPotterySherd() {
+    default @Nullable Resource<Image> itemDangerPotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemDarkOakBoat() {
+    default @Nullable Resource<Image> itemDarkOakBoat() {
         return null;
     }
 
-    default @Nullable ImageResource itemDarkOakChestBoat() {
+    default @Nullable Resource<Image> itemDarkOakChestBoat() {
         return null;
     }
 
-    default @Nullable ImageResource itemDarkOakDoor() {
+    default @Nullable Resource<Image> itemDarkOakDoor() {
         return null;
     }
 
-    default @Nullable ImageResource itemDarkOakHangingSign() {
+    default @Nullable Resource<Image> itemDarkOakHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemDarkOakSign() {
+    default @Nullable Resource<Image> itemDarkOakSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemDesertPyramidMap() {
+    default @Nullable Resource<Image> itemDesertPyramidMap() {
         return null;
     }
 
-    default @Nullable ImageResource itemDesertVillageMap() {
+    default @Nullable Resource<Image> itemDesertVillageMap() {
         return null;
     }
 
-    default @Nullable ImageResource itemDiamond() {
+    default @Nullable Resource<Image> itemDiamond() {
         return null;
     }
 
-    default @Nullable ImageResource itemDiamondAxe() {
+    default @Nullable Resource<Image> itemDiamondAxe() {
         return null;
     }
 
-    default @Nullable ImageResource itemDiamondBoots() {
+    default @Nullable Resource<Image> itemDiamondBoots() {
         return null;
     }
 
-    default @Nullable ImageResource itemDiamondChestplate() {
+    default @Nullable Resource<Image> itemDiamondChestplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemDiamondHelmet() {
+    default @Nullable Resource<Image> itemDiamondHelmet() {
         return null;
     }
 
-    default @Nullable ImageResource itemDiamondHoe() {
+    default @Nullable Resource<Image> itemDiamondHoe() {
         return null;
     }
 
-    default @Nullable ImageResource itemDiamondHorseArmor() {
+    default @Nullable Resource<Image> itemDiamondHorseArmor() {
         return null;
     }
 
-    default @Nullable ImageResource itemDiamondLeggings() {
+    default @Nullable Resource<Image> itemDiamondLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource itemDiamondNautilusArmor() {
+    default @Nullable Resource<Image> itemDiamondNautilusArmor() {
         return null;
     }
 
-    default @Nullable ImageResource itemDiamondPickaxe() {
+    default @Nullable Resource<Image> itemDiamondPickaxe() {
         return null;
     }
 
-    default @Nullable ImageResource itemDiamondShovel() {
+    default @Nullable Resource<Image> itemDiamondShovel() {
         return null;
     }
 
-    default @Nullable ImageResource itemDiamondSpear() {
+    default @Nullable Resource<Image> itemDiamondSpear() {
         return null;
     }
 
-    default @Nullable ImageResource itemDiamondSpearInHand() {
+    default @Nullable Resource<Image> itemDiamondSpearInHand() {
         return null;
     }
 
-    default @Nullable ImageResource itemDiamondSword() {
+    default @Nullable Resource<Image> itemDiamondSword() {
         return null;
     }
 
-    default @Nullable ImageResource itemDiscFragment5() {
+    default @Nullable Resource<Image> itemDiscFragment5() {
         return null;
     }
 
-    default @Nullable ImageResource itemDolphinSpawnEgg() {
+    default @Nullable Resource<Image> itemDolphinSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemDonkeySpawnEgg() {
+    default @Nullable Resource<Image> itemDonkeySpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemDragonBreath() {
+    default @Nullable Resource<Image> itemDragonBreath() {
         return null;
     }
 
-    default @Nullable ImageResource itemDriedKelp() {
+    default @Nullable Resource<Image> itemDriedKelp() {
         return null;
     }
 
-    default @Nullable ImageResource itemDrownedSpawnEgg() {
+    default @Nullable Resource<Image> itemDrownedSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemDuneArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Image> itemDuneArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemEchoShard() {
+    default @Nullable Resource<Image> itemEchoShard() {
         return null;
     }
 
-    default @Nullable ImageResource itemEgg() {
+    default @Nullable Resource<Image> itemEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemElderGuardianSpawnEgg() {
+    default @Nullable Resource<Image> itemElderGuardianSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemElytra() {
+    default @Nullable Resource<Image> itemElytra() {
         return null;
     }
 
-    default @Nullable ImageResource itemElytraBroken() {
+    default @Nullable Resource<Image> itemElytraBroken() {
         return null;
     }
 
-    default @Nullable ImageResource itemEmerald() {
+    default @Nullable Resource<Image> itemEmerald() {
         return null;
     }
 
-    default @Nullable ImageResource itemEmptyArmorSlotBoots() {
+    default @Nullable Resource<Image> itemEmptyArmorSlotBoots() {
         return null;
     }
 
-    default @Nullable ImageResource itemEmptyArmorSlotChestplate() {
+    default @Nullable Resource<Image> itemEmptyArmorSlotChestplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemEmptyArmorSlotHelmet() {
+    default @Nullable Resource<Image> itemEmptyArmorSlotHelmet() {
         return null;
     }
 
-    default @Nullable ImageResource itemEmptyArmorSlotLeggings() {
+    default @Nullable Resource<Image> itemEmptyArmorSlotLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource itemEmptyArmorSlotShield() {
+    default @Nullable Resource<Image> itemEmptyArmorSlotShield() {
         return null;
     }
 
-    default @Nullable ImageResource itemEmptySlotAmethystShard() {
+    default @Nullable Resource<Image> itemEmptySlotAmethystShard() {
         return null;
     }
 
-    default @Nullable ImageResource itemEmptySlotAxe() {
+    default @Nullable Resource<Image> itemEmptySlotAxe() {
         return null;
     }
 
-    default @Nullable ImageResource itemEmptySlotDiamond() {
+    default @Nullable Resource<Image> itemEmptySlotDiamond() {
         return null;
     }
 
-    default @Nullable ImageResource itemEmptySlotEmerald() {
+    default @Nullable Resource<Image> itemEmptySlotEmerald() {
         return null;
     }
 
-    default @Nullable ImageResource itemEmptySlotHoe() {
+    default @Nullable Resource<Image> itemEmptySlotHoe() {
         return null;
     }
 
-    default @Nullable ImageResource itemEmptySlotIngot() {
+    default @Nullable Resource<Image> itemEmptySlotIngot() {
         return null;
     }
 
-    default @Nullable ImageResource itemEmptySlotLapisLazuli() {
+    default @Nullable Resource<Image> itemEmptySlotLapisLazuli() {
         return null;
     }
 
-    default @Nullable ImageResource itemEmptySlotPickaxe() {
+    default @Nullable Resource<Image> itemEmptySlotPickaxe() {
         return null;
     }
 
-    default @Nullable ImageResource itemEmptySlotQuartz() {
+    default @Nullable Resource<Image> itemEmptySlotQuartz() {
         return null;
     }
 
-    default @Nullable ImageResource itemEmptySlotRedstoneDust() {
+    default @Nullable Resource<Image> itemEmptySlotRedstoneDust() {
         return null;
     }
 
-    default @Nullable ImageResource itemEmptySlotShovel() {
+    default @Nullable Resource<Image> itemEmptySlotShovel() {
         return null;
     }
 
-    default @Nullable ImageResource itemEmptySlotSmithingTemplateArmorTrim() {
+    default @Nullable Resource<Image> itemEmptySlotSmithingTemplateArmorTrim() {
         return null;
     }
 
-    default @Nullable ImageResource itemEmptySlotSmithingTemplateNetheriteUpgrade() {
+    default @Nullable Resource<Image> itemEmptySlotSmithingTemplateNetheriteUpgrade() {
         return null;
     }
 
-    default @Nullable ImageResource itemEmptySlotSword() {
+    default @Nullable Resource<Image> itemEmptySlotSword() {
         return null;
     }
 
-    default @Nullable ImageResource itemEnchantedBook() {
+    default @Nullable Resource<Image> itemEnchantedBook() {
         return null;
     }
 
-    default @Nullable ImageResource itemEndCrystal() {
+    default @Nullable Resource<Image> itemEndCrystal() {
         return null;
     }
 
-    default @Nullable ImageResource itemEnderDragonSpawnEgg() {
+    default @Nullable Resource<Image> itemEnderDragonSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemEnderEye() {
+    default @Nullable Resource<Image> itemEnderEye() {
         return null;
     }
 
-    default @Nullable ImageResource itemEnderPearl() {
+    default @Nullable Resource<Image> itemEnderPearl() {
         return null;
     }
 
-    default @Nullable ImageResource itemEndermanSpawnEgg() {
+    default @Nullable Resource<Image> itemEndermanSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemEndermiteSpawnEgg() {
+    default @Nullable Resource<Image> itemEndermiteSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemEvokerSpawnEgg() {
+    default @Nullable Resource<Image> itemEvokerSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemExperienceBottle() {
+    default @Nullable Resource<Image> itemExperienceBottle() {
         return null;
     }
 
-    default @Nullable ImageResource itemExplorerPotterySherd() {
+    default @Nullable Resource<Image> itemExplorerPotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemExposedCopperChain() {
+    default @Nullable Resource<Image> itemExposedCopperChain() {
         return null;
     }
 
-    default @Nullable ImageResource itemExposedCopperDoor() {
+    default @Nullable Resource<Image> itemExposedCopperDoor() {
         return null;
     }
 
-    default @Nullable ImageResource itemExposedCopperLantern() {
+    default @Nullable Resource<Image> itemExposedCopperLantern() {
         return null;
     }
 
-    default @Nullable ImageResource itemEyeArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Image> itemEyeArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemFeather() {
+    default @Nullable Resource<Image> itemFeather() {
         return null;
     }
 
-    default @Nullable ImageResource itemFermentedSpiderEye() {
+    default @Nullable Resource<Image> itemFermentedSpiderEye() {
         return null;
     }
 
-    default @Nullable ImageResource itemFieldMasonedBannerPattern() {
+    default @Nullable Resource<Image> itemFieldMasonedBannerPattern() {
         return null;
     }
 
-    default @Nullable ImageResource itemFilledMap() {
+    default @Nullable Resource<Image> itemFilledMap() {
         return null;
     }
 
-    default @Nullable ImageResource itemFilledMapMarkings() {
+    default @Nullable Resource<Image> itemFilledMapMarkings() {
         return null;
     }
 
-    default @Nullable ImageResource itemFireCharge() {
+    default @Nullable Resource<Image> itemFireCharge() {
         return null;
     }
 
-    default @Nullable ImageResource itemFireflyBush() {
+    default @Nullable Resource<Image> itemFireflyBush() {
         return null;
     }
 
-    default @Nullable ImageResource itemFireworkRocket() {
+    default @Nullable Resource<Image> itemFireworkRocket() {
         return null;
     }
 
-    default @Nullable ImageResource itemFireworkStar() {
+    default @Nullable Resource<Image> itemFireworkStar() {
         return null;
     }
 
-    default @Nullable ImageResource itemFireworkStarOverlay() {
+    default @Nullable Resource<Image> itemFireworkStarOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource itemFishingRod() {
+    default @Nullable Resource<Image> itemFishingRod() {
         return null;
     }
 
-    default @Nullable ImageResource itemFishingRodCast() {
+    default @Nullable Resource<Image> itemFishingRodCast() {
         return null;
     }
 
-    default @Nullable ImageResource itemFlint() {
+    default @Nullable Resource<Image> itemFlint() {
         return null;
     }
 
-    default @Nullable ImageResource itemFlintAndSteel() {
+    default @Nullable Resource<Image> itemFlintAndSteel() {
         return null;
     }
 
-    default @Nullable ImageResource itemFlowArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Image> itemFlowArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemFlowBannerPattern() {
+    default @Nullable Resource<Image> itemFlowBannerPattern() {
         return null;
     }
 
-    default @Nullable ImageResource itemFlowPotterySherd() {
+    default @Nullable Resource<Image> itemFlowPotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemFlowerBannerPattern() {
+    default @Nullable Resource<Image> itemFlowerBannerPattern() {
         return null;
     }
 
-    default @Nullable ImageResource itemFlowerPot() {
+    default @Nullable Resource<Image> itemFlowerPot() {
         return null;
     }
 
-    default @Nullable ImageResource itemFoxSpawnEgg() {
+    default @Nullable Resource<Image> itemFoxSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemFriendPotterySherd() {
+    default @Nullable Resource<Image> itemFriendPotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemFrogSpawnEgg() {
+    default @Nullable Resource<Image> itemFrogSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemFrostbiteSpawnEgg() {
+    default @Nullable Resource<Image> itemFrostbiteSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemFurnaceMinecart() {
+    default @Nullable Resource<Image> itemFurnaceMinecart() {
         return null;
     }
 
-    default @Nullable ImageResource itemGhastSpawnEgg() {
+    default @Nullable Resource<Image> itemGhastSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemGhastTear() {
+    default @Nullable Resource<Image> itemGhastTear() {
         return null;
     }
 
-    default @Nullable ImageResource itemGlassBottle() {
+    default @Nullable Resource<Image> itemGlassBottle() {
         return null;
     }
 
-    default @Nullable ImageResource itemGlisteringMelonSlice() {
+    default @Nullable Resource<Image> itemGlisteringMelonSlice() {
         return null;
     }
 
-    default @Nullable ImageResource itemGlobeBannerPattern() {
+    default @Nullable Resource<Image> itemGlobeBannerPattern() {
         return null;
     }
 
-    default @Nullable ImageResource itemGlowBerries() {
+    default @Nullable Resource<Image> itemGlowBerries() {
         return null;
     }
 
-    default @Nullable ImageResource itemGlowInkSac() {
+    default @Nullable Resource<Image> itemGlowInkSac() {
         return null;
     }
 
-    default @Nullable ImageResource itemGlowItemFrame() {
+    default @Nullable Resource<Image> itemGlowItemFrame() {
         return null;
     }
 
-    default @Nullable ImageResource itemGlowSquidSpawnEgg() {
+    default @Nullable Resource<Image> itemGlowSquidSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemGlowstoneDust() {
+    default @Nullable Resource<Image> itemGlowstoneDust() {
         return null;
     }
 
-    default @Nullable ImageResource itemGoatHorn() {
+    default @Nullable Resource<Image> itemGoatHorn() {
         return null;
     }
 
-    default @Nullable ImageResource itemGoatSpawnEgg() {
+    default @Nullable Resource<Image> itemGoatSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemGoldIngot() {
+    default @Nullable Resource<Image> itemGoldIngot() {
         return null;
     }
 
-    default @Nullable ImageResource itemGoldNugget() {
+    default @Nullable Resource<Image> itemGoldNugget() {
         return null;
     }
 
-    default @Nullable ImageResource itemGoldenApple() {
+    default @Nullable Resource<Image> itemGoldenApple() {
         return null;
     }
 
-    default @Nullable ImageResource itemGoldenAxe() {
+    default @Nullable Resource<Image> itemGoldenAxe() {
         return null;
     }
 
-    default @Nullable ImageResource itemGoldenBoots() {
+    default @Nullable Resource<Image> itemGoldenBoots() {
         return null;
     }
 
-    default @Nullable ImageResource itemGoldenCarrot() {
+    default @Nullable Resource<Image> itemGoldenCarrot() {
         return null;
     }
 
-    default @Nullable ImageResource itemGoldenChestplate() {
+    default @Nullable Resource<Image> itemGoldenChestplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemGoldenHelmet() {
+    default @Nullable Resource<Image> itemGoldenHelmet() {
         return null;
     }
 
-    default @Nullable ImageResource itemGoldenHoe() {
+    default @Nullable Resource<Image> itemGoldenHoe() {
         return null;
     }
 
-    default @Nullable ImageResource itemGoldenHorseArmor() {
+    default @Nullable Resource<Image> itemGoldenHorseArmor() {
         return null;
     }
 
-    default @Nullable ImageResource itemGoldenLeggings() {
+    default @Nullable Resource<Image> itemGoldenLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource itemGoldenNautilusArmor() {
+    default @Nullable Resource<Image> itemGoldenNautilusArmor() {
         return null;
     }
 
-    default @Nullable ImageResource itemGoldenPickaxe() {
+    default @Nullable Resource<Image> itemGoldenPickaxe() {
         return null;
     }
 
-    default @Nullable ImageResource itemGoldenShovel() {
+    default @Nullable Resource<Image> itemGoldenShovel() {
         return null;
     }
 
-    default @Nullable ImageResource itemGoldenSpear() {
+    default @Nullable Resource<Image> itemGoldenSpear() {
         return null;
     }
 
-    default @Nullable ImageResource itemGoldenSpearInHand() {
+    default @Nullable Resource<Image> itemGoldenSpearInHand() {
         return null;
     }
 
-    default @Nullable ImageResource itemGoldenSword() {
+    default @Nullable Resource<Image> itemGoldenSword() {
         return null;
     }
 
-    default @Nullable ImageResource itemGrayBundle() {
+    default @Nullable Resource<Image> itemGrayBundle() {
         return null;
     }
 
-    default @Nullable ImageResource itemGrayBundleOpenBack() {
+    default @Nullable Resource<Image> itemGrayBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ImageResource itemGrayBundleOpenFront() {
+    default @Nullable Resource<Image> itemGrayBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ImageResource itemGrayCandle() {
+    default @Nullable Resource<Image> itemGrayCandle() {
         return null;
     }
 
-    default @Nullable ImageResource itemGrayCushion() {
+    default @Nullable Resource<Image> itemGrayCushion() {
         return null;
     }
 
-    default @Nullable ImageResource itemGrayDye() {
+    default @Nullable Resource<Image> itemGrayDye() {
         return null;
     }
 
-    default @Nullable ImageResource itemGrayHarness() {
+    default @Nullable Resource<Image> itemGrayHarness() {
         return null;
     }
 
-    default @Nullable ImageResource itemGreenBundle() {
+    default @Nullable Resource<Image> itemGreenBundle() {
         return null;
     }
 
-    default @Nullable ImageResource itemGreenBundleOpenBack() {
+    default @Nullable Resource<Image> itemGreenBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ImageResource itemGreenBundleOpenFront() {
+    default @Nullable Resource<Image> itemGreenBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ImageResource itemGreenCandle() {
+    default @Nullable Resource<Image> itemGreenCandle() {
         return null;
     }
 
-    default @Nullable ImageResource itemGreenCushion() {
+    default @Nullable Resource<Image> itemGreenCushion() {
         return null;
     }
 
-    default @Nullable ImageResource itemGreenDye() {
+    default @Nullable Resource<Image> itemGreenDye() {
         return null;
     }
 
-    default @Nullable ImageResource itemGreenHarness() {
+    default @Nullable Resource<Image> itemGreenHarness() {
         return null;
     }
 
-    default @Nullable ImageResource itemGuardianSpawnEgg() {
+    default @Nullable Resource<Image> itemGuardianSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemGunpowder() {
+    default @Nullable Resource<Image> itemGunpowder() {
         return null;
     }
 
-    default @Nullable ImageResource itemGusterBannerPattern() {
+    default @Nullable Resource<Image> itemGusterBannerPattern() {
         return null;
     }
 
-    default @Nullable ImageResource itemGusterPotterySherd() {
+    default @Nullable Resource<Image> itemGusterPotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemHappyGhastSpawnEgg() {
+    default @Nullable Resource<Image> itemHappyGhastSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemHeartOfTheSea() {
+    default @Nullable Resource<Image> itemHeartOfTheSea() {
         return null;
     }
 
-    default @Nullable ImageResource itemHeartPotterySherd() {
+    default @Nullable Resource<Image> itemHeartPotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemHeartbreakPotterySherd() {
+    default @Nullable Resource<Image> itemHeartbreakPotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemHoglinSpawnEgg() {
+    default @Nullable Resource<Image> itemHoglinSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemHoneyBottle() {
+    default @Nullable Resource<Image> itemHoneyBottle() {
         return null;
     }
 
-    default @Nullable ImageResource itemHoneycomb() {
+    default @Nullable Resource<Image> itemHoneycomb() {
         return null;
     }
 
-    default @Nullable ImageResource itemHopper() {
+    default @Nullable Resource<Image> itemHopper() {
         return null;
     }
 
-    default @Nullable ImageResource itemHopperMinecart() {
+    default @Nullable Resource<Image> itemHopperMinecart() {
         return null;
     }
 
-    default @Nullable ImageResource itemHorseSpawnEgg() {
+    default @Nullable Resource<Image> itemHorseSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemHostArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Image> itemHostArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemHowlPotterySherd() {
+    default @Nullable Resource<Image> itemHowlPotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemHuskSpawnEgg() {
+    default @Nullable Resource<Image> itemHuskSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemIceBall() {
+    default @Nullable Resource<Image> itemIceBall() {
         return null;
     }
 
-    default @Nullable ImageResource itemIceCrystal() {
+    default @Nullable Resource<Image> itemIceCrystal() {
         return null;
     }
 
-    default @Nullable ImageResource itemIcicle() {
+    default @Nullable Resource<Image> itemIcicle() {
         return null;
     }
 
-    default @Nullable ImageResource itemInkSac() {
+    default @Nullable Resource<Image> itemInkSac() {
         return null;
     }
 
-    default @Nullable ImageResource itemIronAxe() {
+    default @Nullable Resource<Image> itemIronAxe() {
         return null;
     }
 
-    default @Nullable ImageResource itemIronBoots() {
+    default @Nullable Resource<Image> itemIronBoots() {
         return null;
     }
 
-    default @Nullable ImageResource itemIronChain() {
+    default @Nullable Resource<Image> itemIronChain() {
         return null;
     }
 
-    default @Nullable ImageResource itemIronChestplate() {
+    default @Nullable Resource<Image> itemIronChestplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemIronDoor() {
+    default @Nullable Resource<Image> itemIronDoor() {
         return null;
     }
 
-    default @Nullable ImageResource itemIronGolemSpawnEgg() {
+    default @Nullable Resource<Image> itemIronGolemSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemIronHelmet() {
+    default @Nullable Resource<Image> itemIronHelmet() {
         return null;
     }
 
-    default @Nullable ImageResource itemIronHoe() {
+    default @Nullable Resource<Image> itemIronHoe() {
         return null;
     }
 
-    default @Nullable ImageResource itemIronHorseArmor() {
+    default @Nullable Resource<Image> itemIronHorseArmor() {
         return null;
     }
 
-    default @Nullable ImageResource itemIronIngot() {
+    default @Nullable Resource<Image> itemIronIngot() {
         return null;
     }
 
-    default @Nullable ImageResource itemIronLeggings() {
+    default @Nullable Resource<Image> itemIronLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource itemIronNautilusArmor() {
+    default @Nullable Resource<Image> itemIronNautilusArmor() {
         return null;
     }
 
-    default @Nullable ImageResource itemIronNugget() {
+    default @Nullable Resource<Image> itemIronNugget() {
         return null;
     }
 
-    default @Nullable ImageResource itemIronPickaxe() {
+    default @Nullable Resource<Image> itemIronPickaxe() {
         return null;
     }
 
-    default @Nullable ImageResource itemIronShovel() {
+    default @Nullable Resource<Image> itemIronShovel() {
         return null;
     }
 
-    default @Nullable ImageResource itemIronSpear() {
+    default @Nullable Resource<Image> itemIronSpear() {
         return null;
     }
 
-    default @Nullable ImageResource itemIronSpearInHand() {
+    default @Nullable Resource<Image> itemIronSpearInHand() {
         return null;
     }
 
-    default @Nullable ImageResource itemIronSword() {
+    default @Nullable Resource<Image> itemIronSword() {
         return null;
     }
 
-    default @Nullable ImageResource itemItemFrame() {
+    default @Nullable Resource<Image> itemItemFrame() {
         return null;
     }
 
-    default @Nullable ImageResource itemJungleBoat() {
+    default @Nullable Resource<Image> itemJungleBoat() {
         return null;
     }
 
-    default @Nullable ImageResource itemJungleChestBoat() {
+    default @Nullable Resource<Image> itemJungleChestBoat() {
         return null;
     }
 
-    default @Nullable ImageResource itemJungleDoor() {
+    default @Nullable Resource<Image> itemJungleDoor() {
         return null;
     }
 
-    default @Nullable ImageResource itemJungleHangingSign() {
+    default @Nullable Resource<Image> itemJungleHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemJunglePyramidMap() {
+    default @Nullable Resource<Image> itemJunglePyramidMap() {
         return null;
     }
 
-    default @Nullable ImageResource itemJungleSign() {
+    default @Nullable Resource<Image> itemJungleSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemKelp() {
+    default @Nullable Resource<Image> itemKelp() {
         return null;
     }
 
-    default @Nullable ImageResource itemKnowledgeBook() {
+    default @Nullable Resource<Image> itemKnowledgeBook() {
         return null;
     }
 
-    default @Nullable ImageResource itemLantern() {
+    default @Nullable Resource<Image> itemLantern() {
         return null;
     }
 
-    default @Nullable ImageResource itemLapisLazuli() {
+    default @Nullable Resource<Image> itemLapisLazuli() {
         return null;
     }
 
-    default @Nullable ImageResource itemLavaBucket() {
+    default @Nullable Resource<Image> itemLavaBucket() {
         return null;
     }
 
-    default @Nullable ImageResource itemLead() {
+    default @Nullable Resource<Image> itemLead() {
         return null;
     }
 
-    default @Nullable ImageResource itemLeafLitter() {
+    default @Nullable Resource<Image> itemLeafLitter() {
         return null;
     }
 
-    default @Nullable ImageResource itemLeather() {
+    default @Nullable Resource<Image> itemLeather() {
         return null;
     }
 
-    default @Nullable ImageResource itemLeatherBoots() {
+    default @Nullable Resource<Image> itemLeatherBoots() {
         return null;
     }
 
-    default @Nullable ImageResource itemLeatherBootsOverlay() {
+    default @Nullable Resource<Image> itemLeatherBootsOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource itemLeatherChestplate() {
+    default @Nullable Resource<Image> itemLeatherChestplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemLeatherChestplateOverlay() {
+    default @Nullable Resource<Image> itemLeatherChestplateOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource itemLeatherHelmet() {
+    default @Nullable Resource<Image> itemLeatherHelmet() {
         return null;
     }
 
-    default @Nullable ImageResource itemLeatherHelmetOverlay() {
+    default @Nullable Resource<Image> itemLeatherHelmetOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource itemLeatherHorseArmor() {
+    default @Nullable Resource<Image> itemLeatherHorseArmor() {
         return null;
     }
 
-    default @Nullable ImageResource itemLeatherHorseArmorOverlay() {
+    default @Nullable Resource<Image> itemLeatherHorseArmorOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource itemLeatherLeggings() {
+    default @Nullable Resource<Image> itemLeatherLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource itemLeatherLeggingsOverlay() {
+    default @Nullable Resource<Image> itemLeatherLeggingsOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource itemLight() {
+    default @Nullable Resource<Image> itemLight() {
         return null;
     }
 
-    default @Nullable ImageResource itemLight00() {
+    default @Nullable Resource<Image> itemLight00() {
         return null;
     }
 
-    default @Nullable ImageResource itemLight01() {
+    default @Nullable Resource<Image> itemLight01() {
         return null;
     }
 
-    default @Nullable ImageResource itemLight02() {
+    default @Nullable Resource<Image> itemLight02() {
         return null;
     }
 
-    default @Nullable ImageResource itemLight03() {
+    default @Nullable Resource<Image> itemLight03() {
         return null;
     }
 
-    default @Nullable ImageResource itemLight04() {
+    default @Nullable Resource<Image> itemLight04() {
         return null;
     }
 
-    default @Nullable ImageResource itemLight05() {
+    default @Nullable Resource<Image> itemLight05() {
         return null;
     }
 
-    default @Nullable ImageResource itemLight06() {
+    default @Nullable Resource<Image> itemLight06() {
         return null;
     }
 
-    default @Nullable ImageResource itemLight07() {
+    default @Nullable Resource<Image> itemLight07() {
         return null;
     }
 
-    default @Nullable ImageResource itemLight08() {
+    default @Nullable Resource<Image> itemLight08() {
         return null;
     }
 
-    default @Nullable ImageResource itemLight09() {
+    default @Nullable Resource<Image> itemLight09() {
         return null;
     }
 
-    default @Nullable ImageResource itemLight10() {
+    default @Nullable Resource<Image> itemLight10() {
         return null;
     }
 
-    default @Nullable ImageResource itemLight11() {
+    default @Nullable Resource<Image> itemLight11() {
         return null;
     }
 
-    default @Nullable ImageResource itemLight12() {
+    default @Nullable Resource<Image> itemLight12() {
         return null;
     }
 
-    default @Nullable ImageResource itemLight13() {
+    default @Nullable Resource<Image> itemLight13() {
         return null;
     }
 
-    default @Nullable ImageResource itemLight14() {
+    default @Nullable Resource<Image> itemLight14() {
         return null;
     }
 
-    default @Nullable ImageResource itemLight15() {
+    default @Nullable Resource<Image> itemLight15() {
         return null;
     }
 
-    default @Nullable ImageResource itemLightBlueBundle() {
+    default @Nullable Resource<Image> itemLightBlueBundle() {
         return null;
     }
 
-    default @Nullable ImageResource itemLightBlueBundleOpenBack() {
+    default @Nullable Resource<Image> itemLightBlueBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ImageResource itemLightBlueBundleOpenFront() {
+    default @Nullable Resource<Image> itemLightBlueBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ImageResource itemLightBlueCandle() {
+    default @Nullable Resource<Image> itemLightBlueCandle() {
         return null;
     }
 
-    default @Nullable ImageResource itemLightBlueCushion() {
+    default @Nullable Resource<Image> itemLightBlueCushion() {
         return null;
     }
 
-    default @Nullable ImageResource itemLightBlueDye() {
+    default @Nullable Resource<Image> itemLightBlueDye() {
         return null;
     }
 
-    default @Nullable ImageResource itemLightBlueHarness() {
+    default @Nullable Resource<Image> itemLightBlueHarness() {
         return null;
     }
 
-    default @Nullable ImageResource itemLightGrayBundle() {
+    default @Nullable Resource<Image> itemLightGrayBundle() {
         return null;
     }
 
-    default @Nullable ImageResource itemLightGrayBundleOpenBack() {
+    default @Nullable Resource<Image> itemLightGrayBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ImageResource itemLightGrayBundleOpenFront() {
+    default @Nullable Resource<Image> itemLightGrayBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ImageResource itemLightGrayCandle() {
+    default @Nullable Resource<Image> itemLightGrayCandle() {
         return null;
     }
 
-    default @Nullable ImageResource itemLightGrayCushion() {
+    default @Nullable Resource<Image> itemLightGrayCushion() {
         return null;
     }
 
-    default @Nullable ImageResource itemLightGrayDye() {
+    default @Nullable Resource<Image> itemLightGrayDye() {
         return null;
     }
 
-    default @Nullable ImageResource itemLightGrayHarness() {
+    default @Nullable Resource<Image> itemLightGrayHarness() {
         return null;
     }
 
-    default @Nullable ImageResource itemLimeBundle() {
+    default @Nullable Resource<Image> itemLimeBundle() {
         return null;
     }
 
-    default @Nullable ImageResource itemLimeBundleOpenBack() {
+    default @Nullable Resource<Image> itemLimeBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ImageResource itemLimeBundleOpenFront() {
+    default @Nullable Resource<Image> itemLimeBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ImageResource itemLimeCandle() {
+    default @Nullable Resource<Image> itemLimeCandle() {
         return null;
     }
 
-    default @Nullable ImageResource itemLimeCushion() {
+    default @Nullable Resource<Image> itemLimeCushion() {
         return null;
     }
 
-    default @Nullable ImageResource itemLimeDye() {
+    default @Nullable Resource<Image> itemLimeDye() {
         return null;
     }
 
-    default @Nullable ImageResource itemLimeHarness() {
+    default @Nullable Resource<Image> itemLimeHarness() {
         return null;
     }
 
-    default @Nullable ImageResource itemLingeringPotion() {
+    default @Nullable Resource<Image> itemLingeringPotion() {
         return null;
     }
 
-    default @Nullable ImageResource itemLlamaSpawnEgg() {
+    default @Nullable Resource<Image> itemLlamaSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemMace() {
+    default @Nullable Resource<Image> itemMace() {
         return null;
     }
 
-    default @Nullable ImageResource itemMagentaBundle() {
+    default @Nullable Resource<Image> itemMagentaBundle() {
         return null;
     }
 
-    default @Nullable ImageResource itemMagentaBundleOpenBack() {
+    default @Nullable Resource<Image> itemMagentaBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ImageResource itemMagentaBundleOpenFront() {
+    default @Nullable Resource<Image> itemMagentaBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ImageResource itemMagentaCandle() {
+    default @Nullable Resource<Image> itemMagentaCandle() {
         return null;
     }
 
-    default @Nullable ImageResource itemMagentaCushion() {
+    default @Nullable Resource<Image> itemMagentaCushion() {
         return null;
     }
 
-    default @Nullable ImageResource itemMagentaDye() {
+    default @Nullable Resource<Image> itemMagentaDye() {
         return null;
     }
 
-    default @Nullable ImageResource itemMagentaHarness() {
+    default @Nullable Resource<Image> itemMagentaHarness() {
         return null;
     }
 
-    default @Nullable ImageResource itemMagmaCream() {
+    default @Nullable Resource<Image> itemMagmaCream() {
         return null;
     }
 
-    default @Nullable ImageResource itemMagmaCubeSpawnEgg() {
+    default @Nullable Resource<Image> itemMagmaCubeSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemMangroveBoat() {
+    default @Nullable Resource<Image> itemMangroveBoat() {
         return null;
     }
 
-    default @Nullable ImageResource itemMangroveChestBoat() {
+    default @Nullable Resource<Image> itemMangroveChestBoat() {
         return null;
     }
 
-    default @Nullable ImageResource itemMangroveDoor() {
+    default @Nullable Resource<Image> itemMangroveDoor() {
         return null;
     }
 
-    default @Nullable ImageResource itemMangroveHangingSign() {
+    default @Nullable Resource<Image> itemMangroveHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemMangrovePropagule() {
+    default @Nullable Resource<Image> itemMangrovePropagule() {
         return null;
     }
 
-    default @Nullable ImageResource itemMangroveSign() {
+    default @Nullable Resource<Image> itemMangroveSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemMap() {
+    default @Nullable Resource<Image> itemMap() {
         return null;
     }
 
-    default @Nullable ImageResource itemMelonSeeds() {
+    default @Nullable Resource<Image> itemMelonSeeds() {
         return null;
     }
 
-    default @Nullable ImageResource itemMelonSlice() {
+    default @Nullable Resource<Image> itemMelonSlice() {
         return null;
     }
 
-    default @Nullable ImageResource itemMilkBucket() {
+    default @Nullable Resource<Image> itemMilkBucket() {
         return null;
     }
 
-    default @Nullable ImageResource itemMinecart() {
+    default @Nullable Resource<Image> itemMinecart() {
         return null;
     }
 
-    default @Nullable ImageResource itemMinerPotterySherd() {
+    default @Nullable Resource<Image> itemMinerPotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemMojangBannerPattern() {
+    default @Nullable Resource<Image> itemMojangBannerPattern() {
         return null;
     }
 
-    default @Nullable ImageResource itemMooshroomSpawnEgg() {
+    default @Nullable Resource<Image> itemMooshroomSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemMournerPotterySherd() {
+    default @Nullable Resource<Image> itemMournerPotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemMuleSpawnEgg() {
+    default @Nullable Resource<Image> itemMuleSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemMushroomStew() {
+    default @Nullable Resource<Image> itemMushroomStew() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDisc11() {
+    default @Nullable Resource<Image> itemMusicDisc11() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDisc13() {
+    default @Nullable Resource<Image> itemMusicDisc13() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDisc5() {
+    default @Nullable Resource<Image> itemMusicDisc5() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDiscBlocks() {
+    default @Nullable Resource<Image> itemMusicDiscBlocks() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDiscBounce() {
+    default @Nullable Resource<Image> itemMusicDiscBounce() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDiscCat() {
+    default @Nullable Resource<Image> itemMusicDiscCat() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDiscChirp() {
+    default @Nullable Resource<Image> itemMusicDiscChirp() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDiscCreator() {
+    default @Nullable Resource<Image> itemMusicDiscCreator() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDiscCreatorMusicBox() {
+    default @Nullable Resource<Image> itemMusicDiscCreatorMusicBox() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDiscFar() {
+    default @Nullable Resource<Image> itemMusicDiscFar() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDiscFlurry() {
+    default @Nullable Resource<Image> itemMusicDiscFlurry() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDiscLavaChicken() {
+    default @Nullable Resource<Image> itemMusicDiscLavaChicken() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDiscMall() {
+    default @Nullable Resource<Image> itemMusicDiscMall() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDiscMellohi() {
+    default @Nullable Resource<Image> itemMusicDiscMellohi() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDiscOtherside() {
+    default @Nullable Resource<Image> itemMusicDiscOtherside() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDiscPigstep() {
+    default @Nullable Resource<Image> itemMusicDiscPigstep() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDiscPrecipice() {
+    default @Nullable Resource<Image> itemMusicDiscPrecipice() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDiscRelic() {
+    default @Nullable Resource<Image> itemMusicDiscRelic() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDiscStal() {
+    default @Nullable Resource<Image> itemMusicDiscStal() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDiscStrad() {
+    default @Nullable Resource<Image> itemMusicDiscStrad() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDiscTears() {
+    default @Nullable Resource<Image> itemMusicDiscTears() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDiscWait() {
+    default @Nullable Resource<Image> itemMusicDiscWait() {
         return null;
     }
 
-    default @Nullable ImageResource itemMusicDiscWard() {
+    default @Nullable Resource<Image> itemMusicDiscWard() {
         return null;
     }
 
-    default @Nullable ImageResource itemMutton() {
+    default @Nullable Resource<Image> itemMutton() {
         return null;
     }
 
-    default @Nullable ImageResource itemNameTag() {
+    default @Nullable Resource<Image> itemNameTag() {
         return null;
     }
 
-    default @Nullable ImageResource itemNautilusShell() {
+    default @Nullable Resource<Image> itemNautilusShell() {
         return null;
     }
 
-    default @Nullable ImageResource itemNautilusSpawnEgg() {
+    default @Nullable Resource<Image> itemNautilusSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemNetherBrick() {
+    default @Nullable Resource<Image> itemNetherBrick() {
         return null;
     }
 
-    default @Nullable ImageResource itemNetherSprouts() {
+    default @Nullable Resource<Image> itemNetherSprouts() {
         return null;
     }
 
-    default @Nullable ImageResource itemNetherStar() {
+    default @Nullable Resource<Image> itemNetherStar() {
         return null;
     }
 
-    default @Nullable ImageResource itemNetherWart() {
+    default @Nullable Resource<Image> itemNetherWart() {
         return null;
     }
 
-    default @Nullable ImageResource itemNetheriteAxe() {
+    default @Nullable Resource<Image> itemNetheriteAxe() {
         return null;
     }
 
-    default @Nullable ImageResource itemNetheriteBoots() {
+    default @Nullable Resource<Image> itemNetheriteBoots() {
         return null;
     }
 
-    default @Nullable ImageResource itemNetheriteChestplate() {
+    default @Nullable Resource<Image> itemNetheriteChestplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemNetheriteHelmet() {
+    default @Nullable Resource<Image> itemNetheriteHelmet() {
         return null;
     }
 
-    default @Nullable ImageResource itemNetheriteHoe() {
+    default @Nullable Resource<Image> itemNetheriteHoe() {
         return null;
     }
 
-    default @Nullable ImageResource itemNetheriteHorseArmor() {
+    default @Nullable Resource<Image> itemNetheriteHorseArmor() {
         return null;
     }
 
-    default @Nullable ImageResource itemNetheriteIngot() {
+    default @Nullable Resource<Image> itemNetheriteIngot() {
         return null;
     }
 
-    default @Nullable ImageResource itemNetheriteLeggings() {
+    default @Nullable Resource<Image> itemNetheriteLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource itemNetheriteNautilusArmor() {
+    default @Nullable Resource<Image> itemNetheriteNautilusArmor() {
         return null;
     }
 
-    default @Nullable ImageResource itemNetheritePickaxe() {
+    default @Nullable Resource<Image> itemNetheritePickaxe() {
         return null;
     }
 
-    default @Nullable ImageResource itemNetheriteScrap() {
+    default @Nullable Resource<Image> itemNetheriteScrap() {
         return null;
     }
 
-    default @Nullable ImageResource itemNetheriteShovel() {
+    default @Nullable Resource<Image> itemNetheriteShovel() {
         return null;
     }
 
-    default @Nullable ImageResource itemNetheriteSpear() {
+    default @Nullable Resource<Image> itemNetheriteSpear() {
         return null;
     }
 
-    default @Nullable ImageResource itemNetheriteSpearInHand() {
+    default @Nullable Resource<Image> itemNetheriteSpearInHand() {
         return null;
     }
 
-    default @Nullable ImageResource itemNetheriteSword() {
+    default @Nullable Resource<Image> itemNetheriteSword() {
         return null;
     }
 
-    default @Nullable ImageResource itemNetheriteUpgradeSmithingTemplate() {
+    default @Nullable Resource<Image> itemNetheriteUpgradeSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemOakBoat() {
+    default @Nullable Resource<Image> itemOakBoat() {
         return null;
     }
 
-    default @Nullable ImageResource itemOakChestBoat() {
+    default @Nullable Resource<Image> itemOakChestBoat() {
         return null;
     }
 
-    default @Nullable ImageResource itemOakDoor() {
+    default @Nullable Resource<Image> itemOakDoor() {
         return null;
     }
 
-    default @Nullable ImageResource itemOakHangingSign() {
+    default @Nullable Resource<Image> itemOakHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemOakSign() {
+    default @Nullable Resource<Image> itemOakSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemOceanMonumentMap() {
+    default @Nullable Resource<Image> itemOceanMonumentMap() {
         return null;
     }
 
-    default @Nullable ImageResource itemOcelotSpawnEgg() {
+    default @Nullable Resource<Image> itemOcelotSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemOminousBottle() {
+    default @Nullable Resource<Image> itemOminousBottle() {
         return null;
     }
 
-    default @Nullable ImageResource itemOminousTrialKey() {
+    default @Nullable Resource<Image> itemOminousTrialKey() {
         return null;
     }
 
-    default @Nullable ImageResource itemOrangeBundle() {
+    default @Nullable Resource<Image> itemOrangeBundle() {
         return null;
     }
 
-    default @Nullable ImageResource itemOrangeBundleOpenBack() {
+    default @Nullable Resource<Image> itemOrangeBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ImageResource itemOrangeBundleOpenFront() {
+    default @Nullable Resource<Image> itemOrangeBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ImageResource itemOrangeCandle() {
+    default @Nullable Resource<Image> itemOrangeCandle() {
         return null;
     }
 
-    default @Nullable ImageResource itemOrangeCushion() {
+    default @Nullable Resource<Image> itemOrangeCushion() {
         return null;
     }
 
-    default @Nullable ImageResource itemOrangeDye() {
+    default @Nullable Resource<Image> itemOrangeDye() {
         return null;
     }
 
-    default @Nullable ImageResource itemOrangeHarness() {
+    default @Nullable Resource<Image> itemOrangeHarness() {
         return null;
     }
 
-    default @Nullable ImageResource itemOxidizedCopperChain() {
+    default @Nullable Resource<Image> itemOxidizedCopperChain() {
         return null;
     }
 
-    default @Nullable ImageResource itemOxidizedCopperDoor() {
+    default @Nullable Resource<Image> itemOxidizedCopperDoor() {
         return null;
     }
 
-    default @Nullable ImageResource itemOxidizedCopperLantern() {
+    default @Nullable Resource<Image> itemOxidizedCopperLantern() {
         return null;
     }
 
-    default @Nullable ImageResource itemPainting() {
+    default @Nullable Resource<Image> itemPainting() {
         return null;
     }
 
-    default @Nullable ImageResource itemPaleOakBoat() {
+    default @Nullable Resource<Image> itemPaleOakBoat() {
         return null;
     }
 
-    default @Nullable ImageResource itemPaleOakChestBoat() {
+    default @Nullable Resource<Image> itemPaleOakChestBoat() {
         return null;
     }
 
-    default @Nullable ImageResource itemPaleOakDoor() {
+    default @Nullable Resource<Image> itemPaleOakDoor() {
         return null;
     }
 
-    default @Nullable ImageResource itemPaleOakHangingSign() {
+    default @Nullable Resource<Image> itemPaleOakHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemPaleOakSign() {
+    default @Nullable Resource<Image> itemPaleOakSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemPandaSpawnEgg() {
+    default @Nullable Resource<Image> itemPandaSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemPaper() {
+    default @Nullable Resource<Image> itemPaper() {
         return null;
     }
 
-    default @Nullable ImageResource itemParchedSpawnEgg() {
+    default @Nullable Resource<Image> itemParchedSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemParrotSpawnEgg() {
+    default @Nullable Resource<Image> itemParrotSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemPhantomMembrane() {
+    default @Nullable Resource<Image> itemPhantomMembrane() {
         return null;
     }
 
-    default @Nullable ImageResource itemPhantomSpawnEgg() {
+    default @Nullable Resource<Image> itemPhantomSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemPigSpawnEgg() {
+    default @Nullable Resource<Image> itemPigSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemPiglinBannerPattern() {
+    default @Nullable Resource<Image> itemPiglinBannerPattern() {
         return null;
     }
 
-    default @Nullable ImageResource itemPiglinBruteSpawnEgg() {
+    default @Nullable Resource<Image> itemPiglinBruteSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemPiglinSpawnEgg() {
+    default @Nullable Resource<Image> itemPiglinSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemPillagerSpawnEgg() {
+    default @Nullable Resource<Image> itemPillagerSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemPinkBundle() {
+    default @Nullable Resource<Image> itemPinkBundle() {
         return null;
     }
 
-    default @Nullable ImageResource itemPinkBundleOpenBack() {
+    default @Nullable Resource<Image> itemPinkBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ImageResource itemPinkBundleOpenFront() {
+    default @Nullable Resource<Image> itemPinkBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ImageResource itemPinkCandle() {
+    default @Nullable Resource<Image> itemPinkCandle() {
         return null;
     }
 
-    default @Nullable ImageResource itemPinkCushion() {
+    default @Nullable Resource<Image> itemPinkCushion() {
         return null;
     }
 
-    default @Nullable ImageResource itemPinkDye() {
+    default @Nullable Resource<Image> itemPinkDye() {
         return null;
     }
 
-    default @Nullable ImageResource itemPinkHarness() {
+    default @Nullable Resource<Image> itemPinkHarness() {
         return null;
     }
 
-    default @Nullable ImageResource itemPinkPetals() {
+    default @Nullable Resource<Image> itemPinkPetals() {
         return null;
     }
 
-    default @Nullable ImageResource itemPitcherPlant() {
+    default @Nullable Resource<Image> itemPitcherPlant() {
         return null;
     }
 
-    default @Nullable ImageResource itemPitcherPod() {
+    default @Nullable Resource<Image> itemPitcherPod() {
         return null;
     }
 
-    default @Nullable ImageResource itemPlainsVillageMap() {
+    default @Nullable Resource<Image> itemPlainsVillageMap() {
         return null;
     }
 
-    default @Nullable ImageResource itemPlentyPotterySherd() {
+    default @Nullable Resource<Image> itemPlentyPotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemPointedDripstone() {
+    default @Nullable Resource<Image> itemPointedDripstone() {
         return null;
     }
 
-    default @Nullable ImageResource itemPoisonousPotato() {
+    default @Nullable Resource<Image> itemPoisonousPotato() {
         return null;
     }
 
-    default @Nullable ImageResource itemPolarBearSpawnEgg() {
+    default @Nullable Resource<Image> itemPolarBearSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemPoplarBoat() {
+    default @Nullable Resource<Image> itemPoplarBoat() {
         return null;
     }
 
-    default @Nullable ImageResource itemPoplarChestBoat() {
+    default @Nullable Resource<Image> itemPoplarChestBoat() {
         return null;
     }
 
-    default @Nullable ImageResource itemPoplarDoor() {
+    default @Nullable Resource<Image> itemPoplarDoor() {
         return null;
     }
 
-    default @Nullable ImageResource itemPoplarHangingSign() {
+    default @Nullable Resource<Image> itemPoplarHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemPoplarSign() {
+    default @Nullable Resource<Image> itemPoplarSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemPoppedChorusFruit() {
+    default @Nullable Resource<Image> itemPoppedChorusFruit() {
         return null;
     }
 
-    default @Nullable ImageResource itemPorkchop() {
+    default @Nullable Resource<Image> itemPorkchop() {
         return null;
     }
 
-    default @Nullable ImageResource itemPotato() {
+    default @Nullable Resource<Image> itemPotato() {
         return null;
     }
 
-    default @Nullable ImageResource itemPotion() {
+    default @Nullable Resource<Image> itemPotion() {
         return null;
     }
 
-    default @Nullable ImageResource itemPotionOverlay() {
+    default @Nullable Resource<Image> itemPotionOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource itemPowderSnowBucket() {
+    default @Nullable Resource<Image> itemPowderSnowBucket() {
         return null;
     }
 
-    default @Nullable ImageResource itemPrismarineCrystals() {
+    default @Nullable Resource<Image> itemPrismarineCrystals() {
         return null;
     }
 
-    default @Nullable ImageResource itemPrismarineShard() {
+    default @Nullable Resource<Image> itemPrismarineShard() {
         return null;
     }
 
-    default @Nullable ImageResource itemPrizePotterySherd() {
+    default @Nullable Resource<Image> itemPrizePotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemPufferfish() {
+    default @Nullable Resource<Image> itemPufferfish() {
         return null;
     }
 
-    default @Nullable ImageResource itemPufferfishBucket() {
+    default @Nullable Resource<Image> itemPufferfishBucket() {
         return null;
     }
 
-    default @Nullable ImageResource itemPufferfishSpawnEgg() {
+    default @Nullable Resource<Image> itemPufferfishSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemPumpkinPie() {
+    default @Nullable Resource<Image> itemPumpkinPie() {
         return null;
     }
 
-    default @Nullable ImageResource itemPumpkinSeeds() {
+    default @Nullable Resource<Image> itemPumpkinSeeds() {
         return null;
     }
 
-    default @Nullable ImageResource itemPurpleBundle() {
+    default @Nullable Resource<Image> itemPurpleBundle() {
         return null;
     }
 
-    default @Nullable ImageResource itemPurpleBundleOpenBack() {
+    default @Nullable Resource<Image> itemPurpleBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ImageResource itemPurpleBundleOpenFront() {
+    default @Nullable Resource<Image> itemPurpleBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ImageResource itemPurpleCandle() {
+    default @Nullable Resource<Image> itemPurpleCandle() {
         return null;
     }
 
-    default @Nullable ImageResource itemPurpleCushion() {
+    default @Nullable Resource<Image> itemPurpleCushion() {
         return null;
     }
 
-    default @Nullable ImageResource itemPurpleDye() {
+    default @Nullable Resource<Image> itemPurpleDye() {
         return null;
     }
 
-    default @Nullable ImageResource itemPurpleHarness() {
+    default @Nullable Resource<Image> itemPurpleHarness() {
         return null;
     }
 
-    default @Nullable ImageResource itemQuartz() {
+    default @Nullable Resource<Image> itemQuartz() {
         return null;
     }
 
-    default @Nullable ImageResource itemRabbit() {
+    default @Nullable Resource<Image> itemRabbit() {
         return null;
     }
 
-    default @Nullable ImageResource itemRabbitFoot() {
+    default @Nullable Resource<Image> itemRabbitFoot() {
         return null;
     }
 
-    default @Nullable ImageResource itemRabbitHide() {
+    default @Nullable Resource<Image> itemRabbitHide() {
         return null;
     }
 
-    default @Nullable ImageResource itemRabbitSpawnEgg() {
+    default @Nullable Resource<Image> itemRabbitSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemRabbitStew() {
+    default @Nullable Resource<Image> itemRabbitStew() {
         return null;
     }
 
-    default @Nullable ImageResource itemRaiserArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Image> itemRaiserArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemRavagerSpawnEgg() {
+    default @Nullable Resource<Image> itemRavagerSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemRawCopper() {
+    default @Nullable Resource<Image> itemRawCopper() {
         return null;
     }
 
-    default @Nullable ImageResource itemRawGold() {
+    default @Nullable Resource<Image> itemRawGold() {
         return null;
     }
 
-    default @Nullable ImageResource itemRawIron() {
+    default @Nullable Resource<Image> itemRawIron() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass00() {
+    default @Nullable Resource<Image> itemRecoveryCompass00() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass01() {
+    default @Nullable Resource<Image> itemRecoveryCompass01() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass02() {
+    default @Nullable Resource<Image> itemRecoveryCompass02() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass03() {
+    default @Nullable Resource<Image> itemRecoveryCompass03() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass04() {
+    default @Nullable Resource<Image> itemRecoveryCompass04() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass05() {
+    default @Nullable Resource<Image> itemRecoveryCompass05() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass06() {
+    default @Nullable Resource<Image> itemRecoveryCompass06() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass07() {
+    default @Nullable Resource<Image> itemRecoveryCompass07() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass08() {
+    default @Nullable Resource<Image> itemRecoveryCompass08() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass09() {
+    default @Nullable Resource<Image> itemRecoveryCompass09() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass10() {
+    default @Nullable Resource<Image> itemRecoveryCompass10() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass11() {
+    default @Nullable Resource<Image> itemRecoveryCompass11() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass12() {
+    default @Nullable Resource<Image> itemRecoveryCompass12() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass13() {
+    default @Nullable Resource<Image> itemRecoveryCompass13() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass14() {
+    default @Nullable Resource<Image> itemRecoveryCompass14() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass15() {
+    default @Nullable Resource<Image> itemRecoveryCompass15() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass16() {
+    default @Nullable Resource<Image> itemRecoveryCompass16() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass17() {
+    default @Nullable Resource<Image> itemRecoveryCompass17() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass18() {
+    default @Nullable Resource<Image> itemRecoveryCompass18() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass19() {
+    default @Nullable Resource<Image> itemRecoveryCompass19() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass20() {
+    default @Nullable Resource<Image> itemRecoveryCompass20() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass21() {
+    default @Nullable Resource<Image> itemRecoveryCompass21() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass22() {
+    default @Nullable Resource<Image> itemRecoveryCompass22() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass23() {
+    default @Nullable Resource<Image> itemRecoveryCompass23() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass24() {
+    default @Nullable Resource<Image> itemRecoveryCompass24() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass25() {
+    default @Nullable Resource<Image> itemRecoveryCompass25() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass26() {
+    default @Nullable Resource<Image> itemRecoveryCompass26() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass27() {
+    default @Nullable Resource<Image> itemRecoveryCompass27() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass28() {
+    default @Nullable Resource<Image> itemRecoveryCompass28() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass29() {
+    default @Nullable Resource<Image> itemRecoveryCompass29() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass30() {
+    default @Nullable Resource<Image> itemRecoveryCompass30() {
         return null;
     }
 
-    default @Nullable ImageResource itemRecoveryCompass31() {
+    default @Nullable Resource<Image> itemRecoveryCompass31() {
         return null;
     }
 
-    default @Nullable ImageResource itemRedBundle() {
+    default @Nullable Resource<Image> itemRedBundle() {
         return null;
     }
 
-    default @Nullable ImageResource itemRedBundleOpenBack() {
+    default @Nullable Resource<Image> itemRedBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ImageResource itemRedBundleOpenFront() {
+    default @Nullable Resource<Image> itemRedBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ImageResource itemRedCandle() {
+    default @Nullable Resource<Image> itemRedCandle() {
         return null;
     }
 
-    default @Nullable ImageResource itemRedCushion() {
+    default @Nullable Resource<Image> itemRedCushion() {
         return null;
     }
 
-    default @Nullable ImageResource itemRedDye() {
+    default @Nullable Resource<Image> itemRedDye() {
         return null;
     }
 
-    default @Nullable ImageResource itemRedHarness() {
+    default @Nullable Resource<Image> itemRedHarness() {
         return null;
     }
 
-    default @Nullable ImageResource itemRedstone() {
+    default @Nullable Resource<Image> itemRedstone() {
         return null;
     }
 
-    default @Nullable ImageResource itemRepeater() {
+    default @Nullable Resource<Image> itemRepeater() {
         return null;
     }
 
-    default @Nullable ImageResource itemResinBrick() {
+    default @Nullable Resource<Image> itemResinBrick() {
         return null;
     }
 
-    default @Nullable ImageResource itemResinClump() {
+    default @Nullable Resource<Image> itemResinClump() {
         return null;
     }
 
-    default @Nullable ImageResource itemRibArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Image> itemRibArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemRottenFlesh() {
+    default @Nullable Resource<Image> itemRottenFlesh() {
         return null;
     }
 
-    default @Nullable ImageResource itemSaddle() {
+    default @Nullable Resource<Image> itemSaddle() {
         return null;
     }
 
-    default @Nullable ImageResource itemSalmon() {
+    default @Nullable Resource<Image> itemSalmon() {
         return null;
     }
 
-    default @Nullable ImageResource itemSalmonBucket() {
+    default @Nullable Resource<Image> itemSalmonBucket() {
         return null;
     }
 
-    default @Nullable ImageResource itemSalmonSpawnEgg() {
+    default @Nullable Resource<Image> itemSalmonSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemSavannaVillageMap() {
+    default @Nullable Resource<Image> itemSavannaVillageMap() {
         return null;
     }
 
-    default @Nullable ImageResource itemScrapePotterySherd() {
+    default @Nullable Resource<Image> itemScrapePotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemSeaPickle() {
+    default @Nullable Resource<Image> itemSeaPickle() {
         return null;
     }
 
-    default @Nullable ImageResource itemSeagrass() {
+    default @Nullable Resource<Image> itemSeagrass() {
         return null;
     }
 
-    default @Nullable ImageResource itemSentryArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Image> itemSentryArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemShaperArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Image> itemShaperArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemSheafPotterySherd() {
+    default @Nullable Resource<Image> itemSheafPotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemShears() {
+    default @Nullable Resource<Image> itemShears() {
         return null;
     }
 
-    default @Nullable ImageResource itemSheepSpawnEgg() {
+    default @Nullable Resource<Image> itemSheepSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemShelterPotterySherd() {
+    default @Nullable Resource<Image> itemShelterPotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemShulkerShell() {
+    default @Nullable Resource<Image> itemShulkerShell() {
         return null;
     }
 
-    default @Nullable ImageResource itemShulkerSpawnEgg() {
+    default @Nullable Resource<Image> itemShulkerSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemSilenceArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Image> itemSilenceArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemSilverfishSpawnEgg() {
+    default @Nullable Resource<Image> itemSilverfishSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemSkeletonHorseSpawnEgg() {
+    default @Nullable Resource<Image> itemSkeletonHorseSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemSkeletonSpawnEgg() {
+    default @Nullable Resource<Image> itemSkeletonSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemSkullBannerPattern() {
+    default @Nullable Resource<Image> itemSkullBannerPattern() {
         return null;
     }
 
-    default @Nullable ImageResource itemSkullPotterySherd() {
+    default @Nullable Resource<Image> itemSkullPotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemSlimeBall() {
+    default @Nullable Resource<Image> itemSlimeBall() {
         return null;
     }
 
-    default @Nullable ImageResource itemSlimeSpawnEgg() {
+    default @Nullable Resource<Image> itemSlimeSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemSnifferEgg() {
+    default @Nullable Resource<Image> itemSnifferEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemSnifferSpawnEgg() {
+    default @Nullable Resource<Image> itemSnifferSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemSnortPotterySherd() {
+    default @Nullable Resource<Image> itemSnortPotterySherd() {
         return null;
     }
 
-    default @Nullable ImageResource itemSnoutArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Image> itemSnoutArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemSnowGolemSpawnEgg() {
+    default @Nullable Resource<Image> itemSnowGolemSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemSnowball() {
+    default @Nullable Resource<Image> itemSnowball() {
         return null;
     }
 
-    default @Nullable ImageResource itemSnowyVillageMap() {
+    default @Nullable Resource<Image> itemSnowyVillageMap() {
         return null;
     }
 
-    default @Nullable ImageResource itemSoulCampfire() {
+    default @Nullable Resource<Image> itemSoulCampfire() {
         return null;
     }
 
-    default @Nullable ImageResource itemSoulLantern() {
+    default @Nullable Resource<Image> itemSoulLantern() {
         return null;
     }
 
-    default @Nullable ImageResource itemSpawnEgg() {
+    default @Nullable Resource<Image> itemSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemSpawnEggOverlay() {
+    default @Nullable Resource<Image> itemSpawnEggOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource itemSpectralArrow() {
+    default @Nullable Resource<Image> itemSpectralArrow() {
         return null;
     }
 
-    default @Nullable ImageResource itemSpiderEye() {
+    default @Nullable Resource<Image> itemSpiderEye() {
         return null;
     }
 
-    default @Nullable ImageResource itemSpiderSpawnEgg() {
+    default @Nullable Resource<Image> itemSpiderSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemSpireArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Image> itemSpireArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemSplashPotion() {
+    default @Nullable Resource<Image> itemSplashPotion() {
         return null;
     }
 
-    default @Nullable ImageResource itemSpruceBoat() {
+    default @Nullable Resource<Image> itemSpruceBoat() {
         return null;
     }
 
-    default @Nullable ImageResource itemSpruceChestBoat() {
+    default @Nullable Resource<Image> itemSpruceChestBoat() {
         return null;
     }
 
-    default @Nullable ImageResource itemSpruceDoor() {
+    default @Nullable Resource<Image> itemSpruceDoor() {
         return null;
     }
 
-    default @Nullable ImageResource itemSpruceHangingSign() {
+    default @Nullable Resource<Image> itemSpruceHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemSpruceSign() {
+    default @Nullable Resource<Image> itemSpruceSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemSpyglass() {
+    default @Nullable Resource<Image> itemSpyglass() {
         return null;
     }
 
-    default @Nullable ImageResource itemSpyglassModel() {
+    default @Nullable Resource<Image> itemSpyglassModel() {
         return null;
     }
 
-    default @Nullable ImageResource itemSquidSpawnEgg() {
+    default @Nullable Resource<Image> itemSquidSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemStick() {
+    default @Nullable Resource<Image> itemStick() {
         return null;
     }
 
-    default @Nullable ImageResource itemStoneAxe() {
+    default @Nullable Resource<Image> itemStoneAxe() {
         return null;
     }
 
-    default @Nullable ImageResource itemStoneHoe() {
+    default @Nullable Resource<Image> itemStoneHoe() {
         return null;
     }
 
-    default @Nullable ImageResource itemStonePickaxe() {
+    default @Nullable Resource<Image> itemStonePickaxe() {
         return null;
     }
 
-    default @Nullable ImageResource itemStoneShovel() {
+    default @Nullable Resource<Image> itemStoneShovel() {
         return null;
     }
 
-    default @Nullable ImageResource itemStoneSpear() {
+    default @Nullable Resource<Image> itemStoneSpear() {
         return null;
     }
 
-    default @Nullable ImageResource itemStoneSpearInHand() {
+    default @Nullable Resource<Image> itemStoneSpearInHand() {
         return null;
     }
 
-    default @Nullable ImageResource itemStoneSword() {
+    default @Nullable Resource<Image> itemStoneSword() {
         return null;
     }
 
-    default @Nullable ImageResource itemStraySpawnEgg() {
+    default @Nullable Resource<Image> itemStraySpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemStriderSpawnEgg() {
+    default @Nullable Resource<Image> itemStriderSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemString() {
+    default @Nullable Resource<Image> itemString() {
         return null;
     }
 
-    default @Nullable ImageResource itemStructureVoid() {
+    default @Nullable Resource<Image> itemStructureVoid() {
         return null;
     }
 
-    default @Nullable ImageResource itemSugar() {
+    default @Nullable Resource<Image> itemSugar() {
         return null;
     }
 
-    default @Nullable ImageResource itemSugarCane() {
+    default @Nullable Resource<Image> itemSugarCane() {
         return null;
     }
 
-    default @Nullable ImageResource itemSulfurCubeBucket() {
+    default @Nullable Resource<Image> itemSulfurCubeBucket() {
         return null;
     }
 
-    default @Nullable ImageResource itemSulfurCubeSpawnEgg() {
+    default @Nullable Resource<Image> itemSulfurCubeSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemSulfurSpike() {
+    default @Nullable Resource<Image> itemSulfurSpike() {
         return null;
     }
 
-    default @Nullable ImageResource itemSuspiciousStew() {
+    default @Nullable Resource<Image> itemSuspiciousStew() {
         return null;
     }
 
-    default @Nullable ImageResource itemSwampHutMap() {
+    default @Nullable Resource<Image> itemSwampHutMap() {
         return null;
     }
 
-    default @Nullable ImageResource itemSweetBerries() {
+    default @Nullable Resource<Image> itemSweetBerries() {
         return null;
     }
 
-    default @Nullable ImageResource itemTadpoleBucket() {
+    default @Nullable Resource<Image> itemTadpoleBucket() {
         return null;
     }
 
-    default @Nullable ImageResource itemTadpoleSpawnEgg() {
+    default @Nullable Resource<Image> itemTadpoleSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemTaigaVillageMap() {
+    default @Nullable Resource<Image> itemTaigaVillageMap() {
         return null;
     }
 
-    default @Nullable ImageResource itemTideArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Image> itemTideArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemTippedArrowBase() {
+    default @Nullable Resource<Image> itemTippedArrowBase() {
         return null;
     }
 
-    default @Nullable ImageResource itemTippedArrowHead() {
+    default @Nullable Resource<Image> itemTippedArrowHead() {
         return null;
     }
 
-    default @Nullable ImageResource itemTntMinecart() {
+    default @Nullable Resource<Image> itemTntMinecart() {
         return null;
     }
 
-    default @Nullable ImageResource itemTorchflowerSeeds() {
+    default @Nullable Resource<Image> itemTorchflowerSeeds() {
         return null;
     }
 
-    default @Nullable ImageResource itemTotemOfUndying() {
+    default @Nullable Resource<Image> itemTotemOfUndying() {
         return null;
     }
 
-    default @Nullable ImageResource itemTraderLlamaSpawnEgg() {
+    default @Nullable Resource<Image> itemTraderLlamaSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemTrialKey() {
+    default @Nullable Resource<Image> itemTrialKey() {
         return null;
     }
 
-    default @Nullable ImageResource itemTrident() {
+    default @Nullable Resource<Image> itemTrident() {
         return null;
     }
 
-    default @Nullable ImageResource itemTropicalFish() {
+    default @Nullable Resource<Image> itemTropicalFish() {
         return null;
     }
 
-    default @Nullable ImageResource itemTropicalFishBucket() {
+    default @Nullable Resource<Image> itemTropicalFishBucket() {
         return null;
     }
 
-    default @Nullable ImageResource itemTropicalFishSpawnEgg() {
+    default @Nullable Resource<Image> itemTropicalFishSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemTurtleEgg() {
+    default @Nullable Resource<Image> itemTurtleEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemTurtleHelmet() {
+    default @Nullable Resource<Image> itemTurtleHelmet() {
         return null;
     }
 
-    default @Nullable ImageResource itemTurtleScute() {
+    default @Nullable Resource<Image> itemTurtleScute() {
         return null;
     }
 
-    default @Nullable ImageResource itemTurtleSpawnEgg() {
+    default @Nullable Resource<Image> itemTurtleSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemVexArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Image> itemVexArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemVexSpawnEgg() {
+    default @Nullable Resource<Image> itemVexSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemVillagerSpawnEgg() {
+    default @Nullable Resource<Image> itemVillagerSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemVindicatorSpawnEgg() {
+    default @Nullable Resource<Image> itemVindicatorSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemWanderingTraderSpawnEgg() {
+    default @Nullable Resource<Image> itemWanderingTraderSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemWardArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Image> itemWardArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemWardenSpawnEgg() {
+    default @Nullable Resource<Image> itemWardenSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemWarmOceanRuinsMap() {
+    default @Nullable Resource<Image> itemWarmOceanRuinsMap() {
         return null;
     }
 
-    default @Nullable ImageResource itemWarpedDoor() {
+    default @Nullable Resource<Image> itemWarpedDoor() {
         return null;
     }
 
-    default @Nullable ImageResource itemWarpedFungusOnAStick() {
+    default @Nullable Resource<Image> itemWarpedFungusOnAStick() {
         return null;
     }
 
-    default @Nullable ImageResource itemWarpedHangingSign() {
+    default @Nullable Resource<Image> itemWarpedHangingSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemWarpedSign() {
+    default @Nullable Resource<Image> itemWarpedSign() {
         return null;
     }
 
-    default @Nullable ImageResource itemWaterBucket() {
+    default @Nullable Resource<Image> itemWaterBucket() {
         return null;
     }
 
-    default @Nullable ImageResource itemWayfinderArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Image> itemWayfinderArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemWeatheredCopperChain() {
+    default @Nullable Resource<Image> itemWeatheredCopperChain() {
         return null;
     }
 
-    default @Nullable ImageResource itemWeatheredCopperDoor() {
+    default @Nullable Resource<Image> itemWeatheredCopperDoor() {
         return null;
     }
 
-    default @Nullable ImageResource itemWeatheredCopperLantern() {
+    default @Nullable Resource<Image> itemWeatheredCopperLantern() {
         return null;
     }
 
-    default @Nullable ImageResource itemWheat() {
+    default @Nullable Resource<Image> itemWheat() {
         return null;
     }
 
-    default @Nullable ImageResource itemWheatSeeds() {
+    default @Nullable Resource<Image> itemWheatSeeds() {
         return null;
     }
 
-    default @Nullable ImageResource itemWhiteBundle() {
+    default @Nullable Resource<Image> itemWhiteBundle() {
         return null;
     }
 
-    default @Nullable ImageResource itemWhiteBundleOpenBack() {
+    default @Nullable Resource<Image> itemWhiteBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ImageResource itemWhiteBundleOpenFront() {
+    default @Nullable Resource<Image> itemWhiteBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ImageResource itemWhiteCandle() {
+    default @Nullable Resource<Image> itemWhiteCandle() {
         return null;
     }
 
-    default @Nullable ImageResource itemWhiteCushion() {
+    default @Nullable Resource<Image> itemWhiteCushion() {
         return null;
     }
 
-    default @Nullable ImageResource itemWhiteDye() {
+    default @Nullable Resource<Image> itemWhiteDye() {
         return null;
     }
 
-    default @Nullable ImageResource itemWhiteHarness() {
+    default @Nullable Resource<Image> itemWhiteHarness() {
         return null;
     }
 
-    default @Nullable ImageResource itemWildArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Image> itemWildArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ImageResource itemWildflowers() {
+    default @Nullable Resource<Image> itemWildflowers() {
         return null;
     }
 
-    default @Nullable ImageResource itemWindCharge() {
+    default @Nullable Resource<Image> itemWindCharge() {
         return null;
     }
 
-    default @Nullable ImageResource itemWitchSpawnEgg() {
+    default @Nullable Resource<Image> itemWitchSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemWitherSkeletonSpawnEgg() {
+    default @Nullable Resource<Image> itemWitherSkeletonSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemWitherSpawnEgg() {
+    default @Nullable Resource<Image> itemWitherSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemWolfArmor() {
+    default @Nullable Resource<Image> itemWolfArmor() {
         return null;
     }
 
-    default @Nullable ImageResource itemWolfArmorOverlay() {
+    default @Nullable Resource<Image> itemWolfArmorOverlay() {
         return null;
     }
 
-    default @Nullable ImageResource itemWolfSpawnEgg() {
+    default @Nullable Resource<Image> itemWolfSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemWoodenAxe() {
+    default @Nullable Resource<Image> itemWoodenAxe() {
         return null;
     }
 
-    default @Nullable ImageResource itemWoodenHoe() {
+    default @Nullable Resource<Image> itemWoodenHoe() {
         return null;
     }
 
-    default @Nullable ImageResource itemWoodenPickaxe() {
+    default @Nullable Resource<Image> itemWoodenPickaxe() {
         return null;
     }
 
-    default @Nullable ImageResource itemWoodenShovel() {
+    default @Nullable Resource<Image> itemWoodenShovel() {
         return null;
     }
 
-    default @Nullable ImageResource itemWoodenSpear() {
+    default @Nullable Resource<Image> itemWoodenSpear() {
         return null;
     }
 
-    default @Nullable ImageResource itemWoodenSpearInHand() {
+    default @Nullable Resource<Image> itemWoodenSpearInHand() {
         return null;
     }
 
-    default @Nullable ImageResource itemWoodenSword() {
+    default @Nullable Resource<Image> itemWoodenSword() {
         return null;
     }
 
-    default @Nullable ImageResource itemWoodlandMansionMap() {
+    default @Nullable Resource<Image> itemWoodlandMansionMap() {
         return null;
     }
 
-    default @Nullable ImageResource itemWritableBook() {
+    default @Nullable Resource<Image> itemWritableBook() {
         return null;
     }
 
-    default @Nullable ImageResource itemWrittenBook() {
+    default @Nullable Resource<Image> itemWrittenBook() {
         return null;
     }
 
-    default @Nullable ImageResource itemYellowBundle() {
+    default @Nullable Resource<Image> itemYellowBundle() {
         return null;
     }
 
-    default @Nullable ImageResource itemYellowBundleOpenBack() {
+    default @Nullable Resource<Image> itemYellowBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ImageResource itemYellowBundleOpenFront() {
+    default @Nullable Resource<Image> itemYellowBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ImageResource itemYellowCandle() {
+    default @Nullable Resource<Image> itemYellowCandle() {
         return null;
     }
 
-    default @Nullable ImageResource itemYellowCushion() {
+    default @Nullable Resource<Image> itemYellowCushion() {
         return null;
     }
 
-    default @Nullable ImageResource itemYellowDye() {
+    default @Nullable Resource<Image> itemYellowDye() {
         return null;
     }
 
-    default @Nullable ImageResource itemYellowHarness() {
+    default @Nullable Resource<Image> itemYellowHarness() {
         return null;
     }
 
-    default @Nullable ImageResource itemZoglinSpawnEgg() {
+    default @Nullable Resource<Image> itemZoglinSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemZombieHorseSpawnEgg() {
+    default @Nullable Resource<Image> itemZombieHorseSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemZombieNautilusSpawnEgg() {
+    default @Nullable Resource<Image> itemZombieNautilusSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemZombieSpawnEgg() {
+    default @Nullable Resource<Image> itemZombieSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemZombieVillagerSpawnEgg() {
+    default @Nullable Resource<Image> itemZombieVillagerSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource itemZombifiedPiglinSpawnEgg() {
+    default @Nullable Resource<Image> itemZombifiedPiglinSpawnEgg() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsAbandonedCamp() {
+    default @Nullable Resource<Image> mapDecorationsAbandonedCamp() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsAncientCity() {
+    default @Nullable Resource<Image> mapDecorationsAncientCity() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsBlackBanner() {
+    default @Nullable Resource<Image> mapDecorationsBlackBanner() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsBlueBanner() {
+    default @Nullable Resource<Image> mapDecorationsBlueBanner() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsBlueMarker() {
+    default @Nullable Resource<Image> mapDecorationsBlueMarker() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsBrownBanner() {
+    default @Nullable Resource<Image> mapDecorationsBrownBanner() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsCyanBanner() {
+    default @Nullable Resource<Image> mapDecorationsCyanBanner() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsDesertPyramid() {
+    default @Nullable Resource<Image> mapDecorationsDesertPyramid() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsDesertVillage() {
+    default @Nullable Resource<Image> mapDecorationsDesertVillage() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsFrame() {
+    default @Nullable Resource<Image> mapDecorationsFrame() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsGrayBanner() {
+    default @Nullable Resource<Image> mapDecorationsGrayBanner() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsGreenBanner() {
+    default @Nullable Resource<Image> mapDecorationsGreenBanner() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsJungleTemple() {
+    default @Nullable Resource<Image> mapDecorationsJungleTemple() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsLightBlueBanner() {
+    default @Nullable Resource<Image> mapDecorationsLightBlueBanner() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsLightGrayBanner() {
+    default @Nullable Resource<Image> mapDecorationsLightGrayBanner() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsLimeBanner() {
+    default @Nullable Resource<Image> mapDecorationsLimeBanner() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsMagentaBanner() {
+    default @Nullable Resource<Image> mapDecorationsMagentaBanner() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsMineshaft() {
+    default @Nullable Resource<Image> mapDecorationsMineshaft() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsOceanMonument() {
+    default @Nullable Resource<Image> mapDecorationsOceanMonument() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsOrangeBanner() {
+    default @Nullable Resource<Image> mapDecorationsOrangeBanner() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsPinkBanner() {
+    default @Nullable Resource<Image> mapDecorationsPinkBanner() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsPlainsVillage() {
+    default @Nullable Resource<Image> mapDecorationsPlainsVillage() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsPlayer() {
+    default @Nullable Resource<Image> mapDecorationsPlayer() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsPlayerOffLimits() {
+    default @Nullable Resource<Image> mapDecorationsPlayerOffLimits() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsPlayerOffMap() {
+    default @Nullable Resource<Image> mapDecorationsPlayerOffMap() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsPurpleBanner() {
+    default @Nullable Resource<Image> mapDecorationsPurpleBanner() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsRedBanner() {
+    default @Nullable Resource<Image> mapDecorationsRedBanner() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsRedMarker() {
+    default @Nullable Resource<Image> mapDecorationsRedMarker() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsRedX() {
+    default @Nullable Resource<Image> mapDecorationsRedX() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsSavannaVillage() {
+    default @Nullable Resource<Image> mapDecorationsSavannaVillage() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsSnowyVillage() {
+    default @Nullable Resource<Image> mapDecorationsSnowyVillage() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsSwampHut() {
+    default @Nullable Resource<Image> mapDecorationsSwampHut() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsTaigaVillage() {
+    default @Nullable Resource<Image> mapDecorationsTaigaVillage() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsTargetPoint() {
+    default @Nullable Resource<Image> mapDecorationsTargetPoint() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsTargetX() {
+    default @Nullable Resource<Image> mapDecorationsTargetX() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsTrialChambers() {
+    default @Nullable Resource<Image> mapDecorationsTrialChambers() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsWarmOceanRuins() {
+    default @Nullable Resource<Image> mapDecorationsWarmOceanRuins() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsWhiteBanner() {
+    default @Nullable Resource<Image> mapDecorationsWhiteBanner() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsWoodlandMansion() {
+    default @Nullable Resource<Image> mapDecorationsWoodlandMansion() {
         return null;
     }
 
-    default @Nullable ImageResource mapDecorationsYellowBanner() {
+    default @Nullable Resource<Image> mapDecorationsYellowBanner() {
         return null;
     }
 
-    default @Nullable ImageResource mapMapBackground() {
+    default @Nullable Resource<Image> mapMapBackground() {
         return null;
     }
 
-    default @Nullable ImageResource mapMapBackgroundCheckerboard() {
+    default @Nullable Resource<Image> mapMapBackgroundCheckerboard() {
         return null;
     }
 
-    default @Nullable ImageResource miscCreditsVignette() {
+    default @Nullable Resource<Image> miscCreditsVignette() {
         return null;
     }
 
-    default @Nullable ImageResource miscEnchantedGlintArmor() {
+    default @Nullable Resource<Image> miscEnchantedGlintArmor() {
         return null;
     }
 
-    default @Nullable ImageResource miscEnchantedGlintEntity() {
+    default @Nullable Resource<Image> miscEnchantedGlintEntity() {
         return null;
     }
 
-    default @Nullable ImageResource miscEnchantedGlintItem() {
+    default @Nullable Resource<Image> miscEnchantedGlintItem() {
         return null;
     }
 
-    default @Nullable ImageResource miscForcefield() {
+    default @Nullable Resource<Image> miscForcefield() {
         return null;
     }
 
-    default @Nullable ImageResource miscNausea() {
+    default @Nullable Resource<Image> miscNausea() {
         return null;
     }
 
-    default @Nullable ImageResource miscPowderSnowOutline() {
+    default @Nullable Resource<Image> miscPowderSnowOutline() {
         return null;
     }
 
-    default @Nullable ImageResource miscPumpkinblur() {
+    default @Nullable Resource<Image> miscPumpkinblur() {
         return null;
     }
 
-    default @Nullable ImageResource miscShadow() {
+    default @Nullable Resource<Image> miscShadow() {
         return null;
     }
 
-    default @Nullable ImageResource miscSpyglassScope() {
+    default @Nullable Resource<Image> miscSpyglassScope() {
         return null;
     }
 
-    default @Nullable ImageResource miscUnderwater() {
+    default @Nullable Resource<Image> miscUnderwater() {
         return null;
     }
 
-    default @Nullable ImageResource miscUnknownPack() {
+    default @Nullable Resource<Image> miscUnknownPack() {
         return null;
     }
 
-    default @Nullable ImageResource miscUnknownServer() {
+    default @Nullable Resource<Image> miscUnknownServer() {
         return null;
     }
 
-    default @Nullable ImageResource miscVignette() {
+    default @Nullable Resource<Image> miscVignette() {
         return null;
     }
 
-    default @Nullable ImageResource miscWhite() {
+    default @Nullable Resource<Image> miscWhite() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectAbsorption() {
+    default @Nullable Resource<Image> mobEffectAbsorption() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectBadOmen() {
+    default @Nullable Resource<Image> mobEffectBadOmen() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectBlindness() {
+    default @Nullable Resource<Image> mobEffectBlindness() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectBreathOfTheNautilus() {
+    default @Nullable Resource<Image> mobEffectBreathOfTheNautilus() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectConduitPower() {
+    default @Nullable Resource<Image> mobEffectConduitPower() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectDarkness() {
+    default @Nullable Resource<Image> mobEffectDarkness() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectDolphinsGrace() {
+    default @Nullable Resource<Image> mobEffectDolphinsGrace() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectFireResistance() {
+    default @Nullable Resource<Image> mobEffectFireResistance() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectFreezing() {
+    default @Nullable Resource<Image> mobEffectFreezing() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectGlowing() {
+    default @Nullable Resource<Image> mobEffectGlowing() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectHaste() {
+    default @Nullable Resource<Image> mobEffectHaste() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectHealthBoost() {
+    default @Nullable Resource<Image> mobEffectHealthBoost() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectHeroOfTheVillage() {
+    default @Nullable Resource<Image> mobEffectHeroOfTheVillage() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectHunger() {
+    default @Nullable Resource<Image> mobEffectHunger() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectInfested() {
+    default @Nullable Resource<Image> mobEffectInfested() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectInstantDamage() {
+    default @Nullable Resource<Image> mobEffectInstantDamage() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectInstantHealth() {
+    default @Nullable Resource<Image> mobEffectInstantHealth() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectInvisibility() {
+    default @Nullable Resource<Image> mobEffectInvisibility() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectJumpBoost() {
+    default @Nullable Resource<Image> mobEffectJumpBoost() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectLevitation() {
+    default @Nullable Resource<Image> mobEffectLevitation() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectLuck() {
+    default @Nullable Resource<Image> mobEffectLuck() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectMiningFatigue() {
+    default @Nullable Resource<Image> mobEffectMiningFatigue() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectNausea() {
+    default @Nullable Resource<Image> mobEffectNausea() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectNightVision() {
+    default @Nullable Resource<Image> mobEffectNightVision() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectOozing() {
+    default @Nullable Resource<Image> mobEffectOozing() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectPoison() {
+    default @Nullable Resource<Image> mobEffectPoison() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectRaidOmen() {
+    default @Nullable Resource<Image> mobEffectRaidOmen() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectRegeneration() {
+    default @Nullable Resource<Image> mobEffectRegeneration() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectResistance() {
+    default @Nullable Resource<Image> mobEffectResistance() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectSaturation() {
+    default @Nullable Resource<Image> mobEffectSaturation() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectSlowFalling() {
+    default @Nullable Resource<Image> mobEffectSlowFalling() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectSlowness() {
+    default @Nullable Resource<Image> mobEffectSlowness() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectSpeed() {
+    default @Nullable Resource<Image> mobEffectSpeed() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectStrength() {
+    default @Nullable Resource<Image> mobEffectStrength() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectTrialOmen() {
+    default @Nullable Resource<Image> mobEffectTrialOmen() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectUnluck() {
+    default @Nullable Resource<Image> mobEffectUnluck() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectWaterBreathing() {
+    default @Nullable Resource<Image> mobEffectWaterBreathing() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectWeakness() {
+    default @Nullable Resource<Image> mobEffectWeakness() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectWeaving() {
+    default @Nullable Resource<Image> mobEffectWeaving() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectWindCharged() {
+    default @Nullable Resource<Image> mobEffectWindCharged() {
         return null;
     }
 
-    default @Nullable ImageResource mobEffectWither() {
+    default @Nullable Resource<Image> mobEffectWither() {
         return null;
     }
 
-    default @Nullable ImageResource modelsArmorChainmailLayer1() {
+    default @Nullable Resource<Image> modelsArmorChainmailLayer1() {
         return null;
     }
 
-    default @Nullable ImageResource modelsArmorChainmailLayer2() {
+    default @Nullable Resource<Image> modelsArmorChainmailLayer2() {
         return null;
     }
 
-    default @Nullable ImageResource modelsArmorDiamondLayer1() {
+    default @Nullable Resource<Image> modelsArmorDiamondLayer1() {
         return null;
     }
 
-    default @Nullable ImageResource modelsArmorDiamondLayer2() {
+    default @Nullable Resource<Image> modelsArmorDiamondLayer2() {
         return null;
     }
 
-    default @Nullable ImageResource modelsArmorGoldLayer1() {
+    default @Nullable Resource<Image> modelsArmorGoldLayer1() {
         return null;
     }
 
-    default @Nullable ImageResource modelsArmorGoldLayer2() {
+    default @Nullable Resource<Image> modelsArmorGoldLayer2() {
         return null;
     }
 
-    default @Nullable ImageResource modelsArmorIronLayer1() {
+    default @Nullable Resource<Image> modelsArmorIronLayer1() {
         return null;
     }
 
-    default @Nullable ImageResource modelsArmorIronLayer2() {
+    default @Nullable Resource<Image> modelsArmorIronLayer2() {
         return null;
     }
 
-    default @Nullable ImageResource modelsArmorLeatherLayer1() {
+    default @Nullable Resource<Image> modelsArmorLeatherLayer1() {
         return null;
     }
 
-    default @Nullable ImageResource modelsArmorLeatherLayer1Overlay() {
+    default @Nullable Resource<Image> modelsArmorLeatherLayer1Overlay() {
         return null;
     }
 
-    default @Nullable ImageResource modelsArmorLeatherLayer2() {
+    default @Nullable Resource<Image> modelsArmorLeatherLayer2() {
         return null;
     }
 
-    default @Nullable ImageResource modelsArmorLeatherLayer2Overlay() {
+    default @Nullable Resource<Image> modelsArmorLeatherLayer2Overlay() {
         return null;
     }
 
-    default @Nullable ImageResource modelsArmorNetheriteLayer1() {
+    default @Nullable Resource<Image> modelsArmorNetheriteLayer1() {
         return null;
     }
 
-    default @Nullable ImageResource modelsArmorNetheriteLayer2() {
+    default @Nullable Resource<Image> modelsArmorNetheriteLayer2() {
         return null;
     }
 
-    default @Nullable ImageResource modelsArmorTurtleLayer1() {
+    default @Nullable Resource<Image> modelsArmorTurtleLayer1() {
         return null;
     }
 
-    default @Nullable ImageResource paintingAlban() {
+    default @Nullable Resource<Image> paintingAlban() {
         return null;
     }
 
-    default @Nullable ImageResource paintingAztec() {
+    default @Nullable Resource<Image> paintingAztec() {
         return null;
     }
 
-    default @Nullable ImageResource paintingAztec2() {
+    default @Nullable Resource<Image> paintingAztec2() {
         return null;
     }
 
-    default @Nullable ImageResource paintingBack() {
+    default @Nullable Resource<Image> paintingBack() {
         return null;
     }
 
-    default @Nullable ImageResource paintingBackyard() {
+    default @Nullable Resource<Image> paintingBackyard() {
         return null;
     }
 
-    default @Nullable ImageResource paintingBaroque() {
+    default @Nullable Resource<Image> paintingBaroque() {
         return null;
     }
 
-    default @Nullable ImageResource paintingBomb() {
+    default @Nullable Resource<Image> paintingBomb() {
         return null;
     }
 
-    default @Nullable ImageResource paintingBouquet() {
+    default @Nullable Resource<Image> paintingBouquet() {
         return null;
     }
 
-    default @Nullable ImageResource paintingBurningSkull() {
+    default @Nullable Resource<Image> paintingBurningSkull() {
         return null;
     }
 
-    default @Nullable ImageResource paintingBust() {
+    default @Nullable Resource<Image> paintingBust() {
         return null;
     }
 
-    default @Nullable ImageResource paintingCavebird() {
+    default @Nullable Resource<Image> paintingCavebird() {
         return null;
     }
 
-    default @Nullable ImageResource paintingChanging() {
+    default @Nullable Resource<Image> paintingChanging() {
         return null;
     }
 
-    default @Nullable ImageResource paintingCotan() {
+    default @Nullable Resource<Image> paintingCotan() {
         return null;
     }
 
-    default @Nullable ImageResource paintingCourbet() {
+    default @Nullable Resource<Image> paintingCourbet() {
         return null;
     }
 
-    default @Nullable ImageResource paintingCreebet() {
+    default @Nullable Resource<Image> paintingCreebet() {
         return null;
     }
 
-    default @Nullable ImageResource paintingDennis() {
+    default @Nullable Resource<Image> paintingDennis() {
         return null;
     }
 
-    default @Nullable ImageResource paintingDonkeyKong() {
+    default @Nullable Resource<Image> paintingDonkeyKong() {
         return null;
     }
 
-    default @Nullable ImageResource paintingEarth() {
+    default @Nullable Resource<Image> paintingEarth() {
         return null;
     }
 
-    default @Nullable ImageResource paintingEndboss() {
+    default @Nullable Resource<Image> paintingEndboss() {
         return null;
     }
 
-    default @Nullable ImageResource paintingFern() {
+    default @Nullable Resource<Image> paintingFern() {
         return null;
     }
 
-    default @Nullable ImageResource paintingFighters() {
+    default @Nullable Resource<Image> paintingFighters() {
         return null;
     }
 
-    default @Nullable ImageResource paintingFinding() {
+    default @Nullable Resource<Image> paintingFinding() {
         return null;
     }
 
-    default @Nullable ImageResource paintingFire() {
+    default @Nullable Resource<Image> paintingFire() {
         return null;
     }
 
-    default @Nullable ImageResource paintingGraham() {
+    default @Nullable Resource<Image> paintingGraham() {
         return null;
     }
 
-    default @Nullable ImageResource paintingHumble() {
+    default @Nullable Resource<Image> paintingHumble() {
         return null;
     }
 
-    default @Nullable ImageResource paintingKebab() {
+    default @Nullable Resource<Image> paintingKebab() {
         return null;
     }
 
-    default @Nullable ImageResource paintingLowmist() {
+    default @Nullable Resource<Image> paintingLowmist() {
         return null;
     }
 
-    default @Nullable ImageResource paintingMatch() {
+    default @Nullable Resource<Image> paintingMatch() {
         return null;
     }
 
-    default @Nullable ImageResource paintingMeditative() {
+    default @Nullable Resource<Image> paintingMeditative() {
         return null;
     }
 
-    default @Nullable ImageResource paintingOrb() {
+    default @Nullable Resource<Image> paintingOrb() {
         return null;
     }
 
-    default @Nullable ImageResource paintingOwlemons() {
+    default @Nullable Resource<Image> paintingOwlemons() {
         return null;
     }
 
-    default @Nullable ImageResource paintingPassage() {
+    default @Nullable Resource<Image> paintingPassage() {
         return null;
     }
 
-    default @Nullable ImageResource paintingPigscene() {
+    default @Nullable Resource<Image> paintingPigscene() {
         return null;
     }
 
-    default @Nullable ImageResource paintingPlant() {
+    default @Nullable Resource<Image> paintingPlant() {
         return null;
     }
 
-    default @Nullable ImageResource paintingPointer() {
+    default @Nullable Resource<Image> paintingPointer() {
         return null;
     }
 
-    default @Nullable ImageResource paintingPond() {
+    default @Nullable Resource<Image> paintingPond() {
         return null;
     }
 
-    default @Nullable ImageResource paintingPool() {
+    default @Nullable Resource<Image> paintingPool() {
         return null;
     }
 
-    default @Nullable ImageResource paintingPrairieRide() {
+    default @Nullable Resource<Image> paintingPrairieRide() {
         return null;
     }
 
-    default @Nullable ImageResource paintingSea() {
+    default @Nullable Resource<Image> paintingSea() {
         return null;
     }
 
-    default @Nullable ImageResource paintingSkeleton() {
+    default @Nullable Resource<Image> paintingSkeleton() {
         return null;
     }
 
-    default @Nullable ImageResource paintingSkullAndRoses() {
+    default @Nullable Resource<Image> paintingSkullAndRoses() {
         return null;
     }
 
-    default @Nullable ImageResource paintingStage() {
+    default @Nullable Resource<Image> paintingStage() {
         return null;
     }
 
-    default @Nullable ImageResource paintingSunflowers() {
+    default @Nullable Resource<Image> paintingSunflowers() {
         return null;
     }
 
-    default @Nullable ImageResource paintingSunset() {
+    default @Nullable Resource<Image> paintingSunset() {
         return null;
     }
 
-    default @Nullable ImageResource paintingTides() {
+    default @Nullable Resource<Image> paintingTides() {
         return null;
     }
 
-    default @Nullable ImageResource paintingUnpacked() {
+    default @Nullable Resource<Image> paintingUnpacked() {
         return null;
     }
 
-    default @Nullable ImageResource paintingVoid() {
+    default @Nullable Resource<Image> paintingVoid() {
         return null;
     }
 
-    default @Nullable ImageResource paintingWanderer() {
+    default @Nullable Resource<Image> paintingWanderer() {
         return null;
     }
 
-    default @Nullable ImageResource paintingWasteland() {
+    default @Nullable Resource<Image> paintingWasteland() {
         return null;
     }
 
-    default @Nullable ImageResource paintingWater() {
+    default @Nullable Resource<Image> paintingWater() {
         return null;
     }
 
-    default @Nullable ImageResource paintingWind() {
+    default @Nullable Resource<Image> paintingWind() {
         return null;
     }
 
-    default @Nullable ImageResource paintingWither() {
+    default @Nullable Resource<Image> paintingWither() {
         return null;
     }
 
-    default @Nullable ImageResource palettesTrimAmethyst() {
+    default @Nullable Resource<Image> palettesTrimAmethyst() {
         return null;
     }
 
-    default @Nullable ImageResource palettesTrimCopper() {
+    default @Nullable Resource<Image> palettesTrimCopper() {
         return null;
     }
 
-    default @Nullable ImageResource palettesTrimCopperDarker() {
+    default @Nullable Resource<Image> palettesTrimCopperDarker() {
         return null;
     }
 
-    default @Nullable ImageResource palettesTrimDiamond() {
+    default @Nullable Resource<Image> palettesTrimDiamond() {
         return null;
     }
 
-    default @Nullable ImageResource palettesTrimDiamondDarker() {
+    default @Nullable Resource<Image> palettesTrimDiamondDarker() {
         return null;
     }
 
-    default @Nullable ImageResource palettesTrimEmerald() {
+    default @Nullable Resource<Image> palettesTrimEmerald() {
         return null;
     }
 
-    default @Nullable ImageResource palettesTrimGold() {
+    default @Nullable Resource<Image> palettesTrimGold() {
         return null;
     }
 
-    default @Nullable ImageResource palettesTrimGoldDarker() {
+    default @Nullable Resource<Image> palettesTrimGoldDarker() {
         return null;
     }
 
-    default @Nullable ImageResource palettesTrimIron() {
+    default @Nullable Resource<Image> palettesTrimIron() {
         return null;
     }
 
-    default @Nullable ImageResource palettesTrimIronDarker() {
+    default @Nullable Resource<Image> palettesTrimIronDarker() {
         return null;
     }
 
-    default @Nullable ImageResource palettesTrimLapis() {
+    default @Nullable Resource<Image> palettesTrimLapis() {
         return null;
     }
 
-    default @Nullable ImageResource palettesTrimNetherite() {
+    default @Nullable Resource<Image> palettesTrimNetherite() {
         return null;
     }
 
-    default @Nullable ImageResource palettesTrimNetheriteDarker() {
+    default @Nullable Resource<Image> palettesTrimNetheriteDarker() {
         return null;
     }
 
-    default @Nullable ImageResource palettesTrimQuartz() {
+    default @Nullable Resource<Image> palettesTrimQuartz() {
         return null;
     }
 
-    default @Nullable ImageResource palettesTrimRedstone() {
+    default @Nullable Resource<Image> palettesTrimRedstone() {
         return null;
     }
 
-    default @Nullable ImageResource palettesTrimResin() {
+    default @Nullable Resource<Image> palettesTrimResin() {
         return null;
     }
 
-    default @Nullable ImageResource palettesTrimBase() {
+    default @Nullable Resource<Image> palettesTrimBase() {
         return null;
     }
 
-    default @Nullable ImageResource particleAngry() {
+    default @Nullable Resource<Image> particleAngry() {
         return null;
     }
 
-    default @Nullable ImageResource particleBigSmoke0() {
+    default @Nullable Resource<Image> particleBigSmoke0() {
         return null;
     }
 
-    default @Nullable ImageResource particleBigSmoke1() {
+    default @Nullable Resource<Image> particleBigSmoke1() {
         return null;
     }
 
-    default @Nullable ImageResource particleBigSmoke10() {
+    default @Nullable Resource<Image> particleBigSmoke10() {
         return null;
     }
 
-    default @Nullable ImageResource particleBigSmoke11() {
+    default @Nullable Resource<Image> particleBigSmoke11() {
         return null;
     }
 
-    default @Nullable ImageResource particleBigSmoke2() {
+    default @Nullable Resource<Image> particleBigSmoke2() {
         return null;
     }
 
-    default @Nullable ImageResource particleBigSmoke3() {
+    default @Nullable Resource<Image> particleBigSmoke3() {
         return null;
     }
 
-    default @Nullable ImageResource particleBigSmoke4() {
+    default @Nullable Resource<Image> particleBigSmoke4() {
         return null;
     }
 
-    default @Nullable ImageResource particleBigSmoke5() {
+    default @Nullable Resource<Image> particleBigSmoke5() {
         return null;
     }
 
-    default @Nullable ImageResource particleBigSmoke6() {
+    default @Nullable Resource<Image> particleBigSmoke6() {
         return null;
     }
 
-    default @Nullable ImageResource particleBigSmoke7() {
+    default @Nullable Resource<Image> particleBigSmoke7() {
         return null;
     }
 
-    default @Nullable ImageResource particleBigSmoke8() {
+    default @Nullable Resource<Image> particleBigSmoke8() {
         return null;
     }
 
-    default @Nullable ImageResource particleBigSmoke9() {
+    default @Nullable Resource<Image> particleBigSmoke9() {
         return null;
     }
 
-    default @Nullable ImageResource particleBubble() {
+    default @Nullable Resource<Image> particleBubble() {
         return null;
     }
 
-    default @Nullable ImageResource particleBubblePop0() {
+    default @Nullable Resource<Image> particleBubblePop0() {
         return null;
     }
 
-    default @Nullable ImageResource particleBubblePop1() {
+    default @Nullable Resource<Image> particleBubblePop1() {
         return null;
     }
 
-    default @Nullable ImageResource particleBubblePop2() {
+    default @Nullable Resource<Image> particleBubblePop2() {
         return null;
     }
 
-    default @Nullable ImageResource particleBubblePop3() {
+    default @Nullable Resource<Image> particleBubblePop3() {
         return null;
     }
 
-    default @Nullable ImageResource particleBubblePop4() {
+    default @Nullable Resource<Image> particleBubblePop4() {
         return null;
     }
 
-    default @Nullable ImageResource particleBubbleWhite() {
+    default @Nullable Resource<Image> particleBubbleWhite() {
         return null;
     }
 
-    default @Nullable ImageResource particleCherry0() {
+    default @Nullable Resource<Image> particleCherry0() {
         return null;
     }
 
-    default @Nullable ImageResource particleCherry1() {
+    default @Nullable Resource<Image> particleCherry1() {
         return null;
     }
 
-    default @Nullable ImageResource particleCherry10() {
+    default @Nullable Resource<Image> particleCherry10() {
         return null;
     }
 
-    default @Nullable ImageResource particleCherry11() {
+    default @Nullable Resource<Image> particleCherry11() {
         return null;
     }
 
-    default @Nullable ImageResource particleCherry2() {
+    default @Nullable Resource<Image> particleCherry2() {
         return null;
     }
 
-    default @Nullable ImageResource particleCherry3() {
+    default @Nullable Resource<Image> particleCherry3() {
         return null;
     }
 
-    default @Nullable ImageResource particleCherry4() {
+    default @Nullable Resource<Image> particleCherry4() {
         return null;
     }
 
-    default @Nullable ImageResource particleCherry5() {
+    default @Nullable Resource<Image> particleCherry5() {
         return null;
     }
 
-    default @Nullable ImageResource particleCherry6() {
+    default @Nullable Resource<Image> particleCherry6() {
         return null;
     }
 
-    default @Nullable ImageResource particleCherry7() {
+    default @Nullable Resource<Image> particleCherry7() {
         return null;
     }
 
-    default @Nullable ImageResource particleCherry8() {
+    default @Nullable Resource<Image> particleCherry8() {
         return null;
     }
 
-    default @Nullable ImageResource particleCherry9() {
+    default @Nullable Resource<Image> particleCherry9() {
         return null;
     }
 
-    default @Nullable ImageResource particleCopperFireFlame() {
+    default @Nullable Resource<Image> particleCopperFireFlame() {
         return null;
     }
 
-    default @Nullable ImageResource particleCriticalHit() {
+    default @Nullable Resource<Image> particleCriticalHit() {
         return null;
     }
 
-    default @Nullable ImageResource particleDamage() {
+    default @Nullable Resource<Image> particleDamage() {
         return null;
     }
 
-    default @Nullable ImageResource particleDripFall() {
+    default @Nullable Resource<Image> particleDripFall() {
         return null;
     }
 
-    default @Nullable ImageResource particleDripHang() {
+    default @Nullable Resource<Image> particleDripHang() {
         return null;
     }
 
-    default @Nullable ImageResource particleDripLand() {
+    default @Nullable Resource<Image> particleDripLand() {
         return null;
     }
 
-    default @Nullable ImageResource particleEffect0() {
+    default @Nullable Resource<Image> particleEffect0() {
         return null;
     }
 
-    default @Nullable ImageResource particleEffect1() {
+    default @Nullable Resource<Image> particleEffect1() {
         return null;
     }
 
-    default @Nullable ImageResource particleEffect2() {
+    default @Nullable Resource<Image> particleEffect2() {
         return null;
     }
 
-    default @Nullable ImageResource particleEffect3() {
+    default @Nullable Resource<Image> particleEffect3() {
         return null;
     }
 
-    default @Nullable ImageResource particleEffect4() {
+    default @Nullable Resource<Image> particleEffect4() {
         return null;
     }
 
-    default @Nullable ImageResource particleEffect5() {
+    default @Nullable Resource<Image> particleEffect5() {
         return null;
     }
 
-    default @Nullable ImageResource particleEffect6() {
+    default @Nullable Resource<Image> particleEffect6() {
         return null;
     }
 
-    default @Nullable ImageResource particleEffect7() {
+    default @Nullable Resource<Image> particleEffect7() {
         return null;
     }
 
-    default @Nullable ImageResource particleEnchantedHit() {
+    default @Nullable Resource<Image> particleEnchantedHit() {
         return null;
     }
 
-    default @Nullable ImageResource particleExplosion0() {
+    default @Nullable Resource<Image> particleExplosion0() {
         return null;
     }
 
-    default @Nullable ImageResource particleExplosion1() {
+    default @Nullable Resource<Image> particleExplosion1() {
         return null;
     }
 
-    default @Nullable ImageResource particleExplosion10() {
+    default @Nullable Resource<Image> particleExplosion10() {
         return null;
     }
 
-    default @Nullable ImageResource particleExplosion11() {
+    default @Nullable Resource<Image> particleExplosion11() {
         return null;
     }
 
-    default @Nullable ImageResource particleExplosion12() {
+    default @Nullable Resource<Image> particleExplosion12() {
         return null;
     }
 
-    default @Nullable ImageResource particleExplosion13() {
+    default @Nullable Resource<Image> particleExplosion13() {
         return null;
     }
 
-    default @Nullable ImageResource particleExplosion14() {
+    default @Nullable Resource<Image> particleExplosion14() {
         return null;
     }
 
-    default @Nullable ImageResource particleExplosion15() {
+    default @Nullable Resource<Image> particleExplosion15() {
         return null;
     }
 
-    default @Nullable ImageResource particleExplosion2() {
+    default @Nullable Resource<Image> particleExplosion2() {
         return null;
     }
 
-    default @Nullable ImageResource particleExplosion3() {
+    default @Nullable Resource<Image> particleExplosion3() {
         return null;
     }
 
-    default @Nullable ImageResource particleExplosion4() {
+    default @Nullable Resource<Image> particleExplosion4() {
         return null;
     }
 
-    default @Nullable ImageResource particleExplosion5() {
+    default @Nullable Resource<Image> particleExplosion5() {
         return null;
     }
 
-    default @Nullable ImageResource particleExplosion6() {
+    default @Nullable Resource<Image> particleExplosion6() {
         return null;
     }
 
-    default @Nullable ImageResource particleExplosion7() {
+    default @Nullable Resource<Image> particleExplosion7() {
         return null;
     }
 
-    default @Nullable ImageResource particleExplosion8() {
+    default @Nullable Resource<Image> particleExplosion8() {
         return null;
     }
 
-    default @Nullable ImageResource particleExplosion9() {
+    default @Nullable Resource<Image> particleExplosion9() {
         return null;
     }
 
-    default @Nullable ImageResource particleFirefly() {
+    default @Nullable Resource<Image> particleFirefly() {
         return null;
     }
 
-    default @Nullable ImageResource particleFlame() {
+    default @Nullable Resource<Image> particleFlame() {
         return null;
     }
 
-    default @Nullable ImageResource particleFlash() {
+    default @Nullable Resource<Image> particleFlash() {
         return null;
     }
 
-    default @Nullable ImageResource particleFreezing0() {
+    default @Nullable Resource<Image> particleFreezing0() {
         return null;
     }
 
-    default @Nullable ImageResource particleFreezing1() {
+    default @Nullable Resource<Image> particleFreezing1() {
         return null;
     }
 
-    default @Nullable ImageResource particleFreezing2() {
+    default @Nullable Resource<Image> particleFreezing2() {
         return null;
     }
 
-    default @Nullable ImageResource particleFreezing3() {
+    default @Nullable Resource<Image> particleFreezing3() {
         return null;
     }
 
-    default @Nullable ImageResource particleFreezing4() {
+    default @Nullable Resource<Image> particleFreezing4() {
         return null;
     }
 
-    default @Nullable ImageResource particleFreezing5() {
+    default @Nullable Resource<Image> particleFreezing5() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeneric0() {
+    default @Nullable Resource<Image> particleGeneric0() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeneric1() {
+    default @Nullable Resource<Image> particleGeneric1() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeneric2() {
+    default @Nullable Resource<Image> particleGeneric2() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeneric3() {
+    default @Nullable Resource<Image> particleGeneric3() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeneric4() {
+    default @Nullable Resource<Image> particleGeneric4() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeneric5() {
+    default @Nullable Resource<Image> particleGeneric5() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeneric6() {
+    default @Nullable Resource<Image> particleGeneric6() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeneric7() {
+    default @Nullable Resource<Image> particleGeneric7() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserBase01() {
+    default @Nullable Resource<Image> particleGeyserBase01() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserBase02() {
+    default @Nullable Resource<Image> particleGeyserBase02() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserBase03() {
+    default @Nullable Resource<Image> particleGeyserBase03() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserBase04() {
+    default @Nullable Resource<Image> particleGeyserBase04() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserBase05() {
+    default @Nullable Resource<Image> particleGeyserBase05() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserBase06() {
+    default @Nullable Resource<Image> particleGeyserBase06() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserBase07() {
+    default @Nullable Resource<Image> particleGeyserBase07() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserBase08() {
+    default @Nullable Resource<Image> particleGeyserBase08() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserPlume01() {
+    default @Nullable Resource<Image> particleGeyserPlume01() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserPlume02() {
+    default @Nullable Resource<Image> particleGeyserPlume02() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserPlume03() {
+    default @Nullable Resource<Image> particleGeyserPlume03() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserPlume04() {
+    default @Nullable Resource<Image> particleGeyserPlume04() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserPlume05() {
+    default @Nullable Resource<Image> particleGeyserPlume05() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserPlume06() {
+    default @Nullable Resource<Image> particleGeyserPlume06() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserPlume07() {
+    default @Nullable Resource<Image> particleGeyserPlume07() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserPlume08() {
+    default @Nullable Resource<Image> particleGeyserPlume08() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserPoof01() {
+    default @Nullable Resource<Image> particleGeyserPoof01() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserPoof02() {
+    default @Nullable Resource<Image> particleGeyserPoof02() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserPoof03() {
+    default @Nullable Resource<Image> particleGeyserPoof03() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserPoof04() {
+    default @Nullable Resource<Image> particleGeyserPoof04() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserPoof05() {
+    default @Nullable Resource<Image> particleGeyserPoof05() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserPoof06() {
+    default @Nullable Resource<Image> particleGeyserPoof06() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserPoof07() {
+    default @Nullable Resource<Image> particleGeyserPoof07() {
         return null;
     }
 
-    default @Nullable ImageResource particleGeyserPoof08() {
+    default @Nullable Resource<Image> particleGeyserPoof08() {
         return null;
     }
 
-    default @Nullable ImageResource particleGlint() {
+    default @Nullable Resource<Image> particleGlint() {
         return null;
     }
 
-    default @Nullable ImageResource particleGlitter0() {
+    default @Nullable Resource<Image> particleGlitter0() {
         return null;
     }
 
-    default @Nullable ImageResource particleGlitter1() {
+    default @Nullable Resource<Image> particleGlitter1() {
         return null;
     }
 
-    default @Nullable ImageResource particleGlitter2() {
+    default @Nullable Resource<Image> particleGlitter2() {
         return null;
     }
 
-    default @Nullable ImageResource particleGlitter3() {
+    default @Nullable Resource<Image> particleGlitter3() {
         return null;
     }
 
-    default @Nullable ImageResource particleGlitter4() {
+    default @Nullable Resource<Image> particleGlitter4() {
         return null;
     }
 
-    default @Nullable ImageResource particleGlitter5() {
+    default @Nullable Resource<Image> particleGlitter5() {
         return null;
     }
 
-    default @Nullable ImageResource particleGlitter6() {
+    default @Nullable Resource<Image> particleGlitter6() {
         return null;
     }
 
-    default @Nullable ImageResource particleGlitter7() {
+    default @Nullable Resource<Image> particleGlitter7() {
         return null;
     }
 
-    default @Nullable ImageResource particleGlow() {
+    default @Nullable Resource<Image> particleGlow() {
         return null;
     }
 
-    default @Nullable ImageResource particleGoldheart0() {
+    default @Nullable Resource<Image> particleGoldheart0() {
         return null;
     }
 
-    default @Nullable ImageResource particleGoldheart1() {
+    default @Nullable Resource<Image> particleGoldheart1() {
         return null;
     }
 
-    default @Nullable ImageResource particleGoldheart2() {
+    default @Nullable Resource<Image> particleGoldheart2() {
         return null;
     }
 
-    default @Nullable ImageResource particleGust0() {
+    default @Nullable Resource<Image> particleGust0() {
         return null;
     }
 
-    default @Nullable ImageResource particleGust1() {
+    default @Nullable Resource<Image> particleGust1() {
         return null;
     }
 
-    default @Nullable ImageResource particleGust10() {
+    default @Nullable Resource<Image> particleGust10() {
         return null;
     }
 
-    default @Nullable ImageResource particleGust11() {
+    default @Nullable Resource<Image> particleGust11() {
         return null;
     }
 
-    default @Nullable ImageResource particleGust2() {
+    default @Nullable Resource<Image> particleGust2() {
         return null;
     }
 
-    default @Nullable ImageResource particleGust3() {
+    default @Nullable Resource<Image> particleGust3() {
         return null;
     }
 
-    default @Nullable ImageResource particleGust4() {
+    default @Nullable Resource<Image> particleGust4() {
         return null;
     }
 
-    default @Nullable ImageResource particleGust5() {
+    default @Nullable Resource<Image> particleGust5() {
         return null;
     }
 
-    default @Nullable ImageResource particleGust6() {
+    default @Nullable Resource<Image> particleGust6() {
         return null;
     }
 
-    default @Nullable ImageResource particleGust7() {
+    default @Nullable Resource<Image> particleGust7() {
         return null;
     }
 
-    default @Nullable ImageResource particleGust8() {
+    default @Nullable Resource<Image> particleGust8() {
         return null;
     }
 
-    default @Nullable ImageResource particleGust9() {
+    default @Nullable Resource<Image> particleGust9() {
         return null;
     }
 
-    default @Nullable ImageResource particleHeart() {
+    default @Nullable Resource<Image> particleHeart() {
         return null;
     }
 
-    default @Nullable ImageResource particleInfested() {
+    default @Nullable Resource<Image> particleInfested() {
         return null;
     }
 
-    default @Nullable ImageResource particleLava() {
+    default @Nullable Resource<Image> particleLava() {
         return null;
     }
 
-    default @Nullable ImageResource particleLeaf0() {
+    default @Nullable Resource<Image> particleLeaf0() {
         return null;
     }
 
-    default @Nullable ImageResource particleLeaf1() {
+    default @Nullable Resource<Image> particleLeaf1() {
         return null;
     }
 
-    default @Nullable ImageResource particleLeaf10() {
+    default @Nullable Resource<Image> particleLeaf10() {
         return null;
     }
 
-    default @Nullable ImageResource particleLeaf11() {
+    default @Nullable Resource<Image> particleLeaf11() {
         return null;
     }
 
-    default @Nullable ImageResource particleLeaf2() {
+    default @Nullable Resource<Image> particleLeaf2() {
         return null;
     }
 
-    default @Nullable ImageResource particleLeaf3() {
+    default @Nullable Resource<Image> particleLeaf3() {
         return null;
     }
 
-    default @Nullable ImageResource particleLeaf4() {
+    default @Nullable Resource<Image> particleLeaf4() {
         return null;
     }
 
-    default @Nullable ImageResource particleLeaf5() {
+    default @Nullable Resource<Image> particleLeaf5() {
         return null;
     }
 
-    default @Nullable ImageResource particleLeaf6() {
+    default @Nullable Resource<Image> particleLeaf6() {
         return null;
     }
 
-    default @Nullable ImageResource particleLeaf7() {
+    default @Nullable Resource<Image> particleLeaf7() {
         return null;
     }
 
-    default @Nullable ImageResource particleLeaf8() {
+    default @Nullable Resource<Image> particleLeaf8() {
         return null;
     }
 
-    default @Nullable ImageResource particleLeaf9() {
+    default @Nullable Resource<Image> particleLeaf9() {
         return null;
     }
 
-    default @Nullable ImageResource particleNautilus() {
+    default @Nullable Resource<Image> particleNautilus() {
         return null;
     }
 
-    default @Nullable ImageResource particleNote() {
+    default @Nullable Resource<Image> particleNote() {
         return null;
     }
 
-    default @Nullable ImageResource particleNoxiousGas01() {
+    default @Nullable Resource<Image> particleNoxiousGas01() {
         return null;
     }
 
-    default @Nullable ImageResource particleNoxiousGas02() {
+    default @Nullable Resource<Image> particleNoxiousGas02() {
         return null;
     }
 
-    default @Nullable ImageResource particleNoxiousGas03() {
+    default @Nullable Resource<Image> particleNoxiousGas03() {
         return null;
     }
 
-    default @Nullable ImageResource particleNoxiousGas04() {
+    default @Nullable Resource<Image> particleNoxiousGas04() {
         return null;
     }
 
-    default @Nullable ImageResource particleNoxiousGas05() {
+    default @Nullable Resource<Image> particleNoxiousGas05() {
         return null;
     }
 
-    default @Nullable ImageResource particleNoxiousGas06() {
+    default @Nullable Resource<Image> particleNoxiousGas06() {
         return null;
     }
 
-    default @Nullable ImageResource particleNoxiousGas07() {
+    default @Nullable Resource<Image> particleNoxiousGas07() {
         return null;
     }
 
-    default @Nullable ImageResource particleNoxiousGas08() {
+    default @Nullable Resource<Image> particleNoxiousGas08() {
         return null;
     }
 
-    default @Nullable ImageResource particleOminousSpawning() {
+    default @Nullable Resource<Image> particleOminousSpawning() {
         return null;
     }
 
-    default @Nullable ImageResource particleOrangePoplar1() {
+    default @Nullable Resource<Image> particleOrangePoplar1() {
         return null;
     }
 
-    default @Nullable ImageResource particleOrangePoplar2() {
+    default @Nullable Resource<Image> particleOrangePoplar2() {
         return null;
     }
 
-    default @Nullable ImageResource particleOrangePoplar3() {
+    default @Nullable Resource<Image> particleOrangePoplar3() {
         return null;
     }
 
-    default @Nullable ImageResource particleOrangePoplar4() {
+    default @Nullable Resource<Image> particleOrangePoplar4() {
         return null;
     }
 
-    default @Nullable ImageResource particlePaleOak0() {
+    default @Nullable Resource<Image> particlePaleOak0() {
         return null;
     }
 
-    default @Nullable ImageResource particlePaleOak1() {
+    default @Nullable Resource<Image> particlePaleOak1() {
         return null;
     }
 
-    default @Nullable ImageResource particlePaleOak10() {
+    default @Nullable Resource<Image> particlePaleOak10() {
         return null;
     }
 
-    default @Nullable ImageResource particlePaleOak11() {
+    default @Nullable Resource<Image> particlePaleOak11() {
         return null;
     }
 
-    default @Nullable ImageResource particlePaleOak2() {
+    default @Nullable Resource<Image> particlePaleOak2() {
         return null;
     }
 
-    default @Nullable ImageResource particlePaleOak3() {
+    default @Nullable Resource<Image> particlePaleOak3() {
         return null;
     }
 
-    default @Nullable ImageResource particlePaleOak4() {
+    default @Nullable Resource<Image> particlePaleOak4() {
         return null;
     }
 
-    default @Nullable ImageResource particlePaleOak5() {
+    default @Nullable Resource<Image> particlePaleOak5() {
         return null;
     }
 
-    default @Nullable ImageResource particlePaleOak6() {
+    default @Nullable Resource<Image> particlePaleOak6() {
         return null;
     }
 
-    default @Nullable ImageResource particlePaleOak7() {
+    default @Nullable Resource<Image> particlePaleOak7() {
         return null;
     }
 
-    default @Nullable ImageResource particlePaleOak8() {
+    default @Nullable Resource<Image> particlePaleOak8() {
         return null;
     }
 
-    default @Nullable ImageResource particlePaleOak9() {
+    default @Nullable Resource<Image> particlePaleOak9() {
         return null;
     }
 
-    default @Nullable ImageResource particleRaidOmen() {
+    default @Nullable Resource<Image> particleRaidOmen() {
         return null;
     }
 
-    default @Nullable ImageResource particleRedPoplar1() {
+    default @Nullable Resource<Image> particleRedPoplar1() {
         return null;
     }
 
-    default @Nullable ImageResource particleRedPoplar2() {
+    default @Nullable Resource<Image> particleRedPoplar2() {
         return null;
     }
 
-    default @Nullable ImageResource particleRedPoplar3() {
+    default @Nullable Resource<Image> particleRedPoplar3() {
         return null;
     }
 
-    default @Nullable ImageResource particleRedPoplar4() {
+    default @Nullable Resource<Image> particleRedPoplar4() {
         return null;
     }
 
-    default @Nullable ImageResource particleSculkCharge0() {
+    default @Nullable Resource<Image> particleSculkCharge0() {
         return null;
     }
 
-    default @Nullable ImageResource particleSculkCharge1() {
+    default @Nullable Resource<Image> particleSculkCharge1() {
         return null;
     }
 
-    default @Nullable ImageResource particleSculkCharge2() {
+    default @Nullable Resource<Image> particleSculkCharge2() {
         return null;
     }
 
-    default @Nullable ImageResource particleSculkCharge3() {
+    default @Nullable Resource<Image> particleSculkCharge3() {
         return null;
     }
 
-    default @Nullable ImageResource particleSculkCharge4() {
+    default @Nullable Resource<Image> particleSculkCharge4() {
         return null;
     }
 
-    default @Nullable ImageResource particleSculkCharge5() {
+    default @Nullable Resource<Image> particleSculkCharge5() {
         return null;
     }
 
-    default @Nullable ImageResource particleSculkCharge6() {
+    default @Nullable Resource<Image> particleSculkCharge6() {
         return null;
     }
 
-    default @Nullable ImageResource particleSculkChargePop0() {
+    default @Nullable Resource<Image> particleSculkChargePop0() {
         return null;
     }
 
-    default @Nullable ImageResource particleSculkChargePop1() {
+    default @Nullable Resource<Image> particleSculkChargePop1() {
         return null;
     }
 
-    default @Nullable ImageResource particleSculkChargePop2() {
+    default @Nullable Resource<Image> particleSculkChargePop2() {
         return null;
     }
 
-    default @Nullable ImageResource particleSculkChargePop3() {
+    default @Nullable Resource<Image> particleSculkChargePop3() {
         return null;
     }
 
-    default @Nullable ImageResource particleSculkSoul0() {
+    default @Nullable Resource<Image> particleSculkSoul0() {
         return null;
     }
 
-    default @Nullable ImageResource particleSculkSoul1() {
+    default @Nullable Resource<Image> particleSculkSoul1() {
         return null;
     }
 
-    default @Nullable ImageResource particleSculkSoul10() {
+    default @Nullable Resource<Image> particleSculkSoul10() {
         return null;
     }
 
-    default @Nullable ImageResource particleSculkSoul2() {
+    default @Nullable Resource<Image> particleSculkSoul2() {
         return null;
     }
 
-    default @Nullable ImageResource particleSculkSoul3() {
+    default @Nullable Resource<Image> particleSculkSoul3() {
         return null;
     }
 
-    default @Nullable ImageResource particleSculkSoul4() {
+    default @Nullable Resource<Image> particleSculkSoul4() {
         return null;
     }
 
-    default @Nullable ImageResource particleSculkSoul5() {
+    default @Nullable Resource<Image> particleSculkSoul5() {
         return null;
     }
 
-    default @Nullable ImageResource particleSculkSoul6() {
+    default @Nullable Resource<Image> particleSculkSoul6() {
         return null;
     }
 
-    default @Nullable ImageResource particleSculkSoul7() {
+    default @Nullable Resource<Image> particleSculkSoul7() {
         return null;
     }
 
-    default @Nullable ImageResource particleSculkSoul8() {
+    default @Nullable Resource<Image> particleSculkSoul8() {
         return null;
     }
 
-    default @Nullable ImageResource particleSculkSoul9() {
+    default @Nullable Resource<Image> particleSculkSoul9() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaA() {
+    default @Nullable Resource<Image> particleSgaA() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaB() {
+    default @Nullable Resource<Image> particleSgaB() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaC() {
+    default @Nullable Resource<Image> particleSgaC() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaD() {
+    default @Nullable Resource<Image> particleSgaD() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaE() {
+    default @Nullable Resource<Image> particleSgaE() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaF() {
+    default @Nullable Resource<Image> particleSgaF() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaG() {
+    default @Nullable Resource<Image> particleSgaG() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaH() {
+    default @Nullable Resource<Image> particleSgaH() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaI() {
+    default @Nullable Resource<Image> particleSgaI() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaJ() {
+    default @Nullable Resource<Image> particleSgaJ() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaK() {
+    default @Nullable Resource<Image> particleSgaK() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaL() {
+    default @Nullable Resource<Image> particleSgaL() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaM() {
+    default @Nullable Resource<Image> particleSgaM() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaN() {
+    default @Nullable Resource<Image> particleSgaN() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaO() {
+    default @Nullable Resource<Image> particleSgaO() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaP() {
+    default @Nullable Resource<Image> particleSgaP() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaQ() {
+    default @Nullable Resource<Image> particleSgaQ() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaR() {
+    default @Nullable Resource<Image> particleSgaR() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaS() {
+    default @Nullable Resource<Image> particleSgaS() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaT() {
+    default @Nullable Resource<Image> particleSgaT() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaU() {
+    default @Nullable Resource<Image> particleSgaU() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaV() {
+    default @Nullable Resource<Image> particleSgaV() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaW() {
+    default @Nullable Resource<Image> particleSgaW() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaX() {
+    default @Nullable Resource<Image> particleSgaX() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaY() {
+    default @Nullable Resource<Image> particleSgaY() {
         return null;
     }
 
-    default @Nullable ImageResource particleSgaZ() {
+    default @Nullable Resource<Image> particleSgaZ() {
         return null;
     }
 
-    default @Nullable ImageResource particleShriek() {
+    default @Nullable Resource<Image> particleShriek() {
         return null;
     }
 
-    default @Nullable ImageResource particleSmallGust0() {
+    default @Nullable Resource<Image> particleSmallGust0() {
         return null;
     }
 
-    default @Nullable ImageResource particleSmallGust1() {
+    default @Nullable Resource<Image> particleSmallGust1() {
         return null;
     }
 
-    default @Nullable ImageResource particleSmallGust2() {
+    default @Nullable Resource<Image> particleSmallGust2() {
         return null;
     }
 
-    default @Nullable ImageResource particleSmallGust3() {
+    default @Nullable Resource<Image> particleSmallGust3() {
         return null;
     }
 
-    default @Nullable ImageResource particleSmallGust4() {
+    default @Nullable Resource<Image> particleSmallGust4() {
         return null;
     }
 
-    default @Nullable ImageResource particleSmallGust5() {
+    default @Nullable Resource<Image> particleSmallGust5() {
         return null;
     }
 
-    default @Nullable ImageResource particleSmallGust6() {
+    default @Nullable Resource<Image> particleSmallGust6() {
         return null;
     }
 
-    default @Nullable ImageResource particleSonicBoom0() {
+    default @Nullable Resource<Image> particleSonicBoom0() {
         return null;
     }
 
-    default @Nullable ImageResource particleSonicBoom1() {
+    default @Nullable Resource<Image> particleSonicBoom1() {
         return null;
     }
 
-    default @Nullable ImageResource particleSonicBoom10() {
+    default @Nullable Resource<Image> particleSonicBoom10() {
         return null;
     }
 
-    default @Nullable ImageResource particleSonicBoom11() {
+    default @Nullable Resource<Image> particleSonicBoom11() {
         return null;
     }
 
-    default @Nullable ImageResource particleSonicBoom12() {
+    default @Nullable Resource<Image> particleSonicBoom12() {
         return null;
     }
 
-    default @Nullable ImageResource particleSonicBoom13() {
+    default @Nullable Resource<Image> particleSonicBoom13() {
         return null;
     }
 
-    default @Nullable ImageResource particleSonicBoom14() {
+    default @Nullable Resource<Image> particleSonicBoom14() {
         return null;
     }
 
-    default @Nullable ImageResource particleSonicBoom15() {
+    default @Nullable Resource<Image> particleSonicBoom15() {
         return null;
     }
 
-    default @Nullable ImageResource particleSonicBoom2() {
+    default @Nullable Resource<Image> particleSonicBoom2() {
         return null;
     }
 
-    default @Nullable ImageResource particleSonicBoom3() {
+    default @Nullable Resource<Image> particleSonicBoom3() {
         return null;
     }
 
-    default @Nullable ImageResource particleSonicBoom4() {
+    default @Nullable Resource<Image> particleSonicBoom4() {
         return null;
     }
 
-    default @Nullable ImageResource particleSonicBoom5() {
+    default @Nullable Resource<Image> particleSonicBoom5() {
         return null;
     }
 
-    default @Nullable ImageResource particleSonicBoom6() {
+    default @Nullable Resource<Image> particleSonicBoom6() {
         return null;
     }
 
-    default @Nullable ImageResource particleSonicBoom7() {
+    default @Nullable Resource<Image> particleSonicBoom7() {
         return null;
     }
 
-    default @Nullable ImageResource particleSonicBoom8() {
+    default @Nullable Resource<Image> particleSonicBoom8() {
         return null;
     }
 
-    default @Nullable ImageResource particleSonicBoom9() {
+    default @Nullable Resource<Image> particleSonicBoom9() {
         return null;
     }
 
-    default @Nullable ImageResource particleSoul0() {
+    default @Nullable Resource<Image> particleSoul0() {
         return null;
     }
 
-    default @Nullable ImageResource particleSoul1() {
+    default @Nullable Resource<Image> particleSoul1() {
         return null;
     }
 
-    default @Nullable ImageResource particleSoul10() {
+    default @Nullable Resource<Image> particleSoul10() {
         return null;
     }
 
-    default @Nullable ImageResource particleSoul2() {
+    default @Nullable Resource<Image> particleSoul2() {
         return null;
     }
 
-    default @Nullable ImageResource particleSoul3() {
+    default @Nullable Resource<Image> particleSoul3() {
         return null;
     }
 
-    default @Nullable ImageResource particleSoul4() {
+    default @Nullable Resource<Image> particleSoul4() {
         return null;
     }
 
-    default @Nullable ImageResource particleSoul5() {
+    default @Nullable Resource<Image> particleSoul5() {
         return null;
     }
 
-    default @Nullable ImageResource particleSoul6() {
+    default @Nullable Resource<Image> particleSoul6() {
         return null;
     }
 
-    default @Nullable ImageResource particleSoul7() {
+    default @Nullable Resource<Image> particleSoul7() {
         return null;
     }
 
-    default @Nullable ImageResource particleSoul8() {
+    default @Nullable Resource<Image> particleSoul8() {
         return null;
     }
 
-    default @Nullable ImageResource particleSoul9() {
+    default @Nullable Resource<Image> particleSoul9() {
         return null;
     }
 
-    default @Nullable ImageResource particleSoulFireFlame() {
+    default @Nullable Resource<Image> particleSoulFireFlame() {
         return null;
     }
 
-    default @Nullable ImageResource particleSpark0() {
+    default @Nullable Resource<Image> particleSpark0() {
         return null;
     }
 
-    default @Nullable ImageResource particleSpark1() {
+    default @Nullable Resource<Image> particleSpark1() {
         return null;
     }
 
-    default @Nullable ImageResource particleSpark2() {
+    default @Nullable Resource<Image> particleSpark2() {
         return null;
     }
 
-    default @Nullable ImageResource particleSpark3() {
+    default @Nullable Resource<Image> particleSpark3() {
         return null;
     }
 
-    default @Nullable ImageResource particleSpark4() {
+    default @Nullable Resource<Image> particleSpark4() {
         return null;
     }
 
-    default @Nullable ImageResource particleSpark5() {
+    default @Nullable Resource<Image> particleSpark5() {
         return null;
     }
 
-    default @Nullable ImageResource particleSpark6() {
+    default @Nullable Resource<Image> particleSpark6() {
         return null;
     }
 
-    default @Nullable ImageResource particleSpark7() {
+    default @Nullable Resource<Image> particleSpark7() {
         return null;
     }
 
-    default @Nullable ImageResource particleSpell0() {
+    default @Nullable Resource<Image> particleSpell0() {
         return null;
     }
 
-    default @Nullable ImageResource particleSpell1() {
+    default @Nullable Resource<Image> particleSpell1() {
         return null;
     }
 
-    default @Nullable ImageResource particleSpell2() {
+    default @Nullable Resource<Image> particleSpell2() {
         return null;
     }
 
-    default @Nullable ImageResource particleSpell3() {
+    default @Nullable Resource<Image> particleSpell3() {
         return null;
     }
 
-    default @Nullable ImageResource particleSpell4() {
+    default @Nullable Resource<Image> particleSpell4() {
         return null;
     }
 
-    default @Nullable ImageResource particleSpell5() {
+    default @Nullable Resource<Image> particleSpell5() {
         return null;
     }
 
-    default @Nullable ImageResource particleSpell6() {
+    default @Nullable Resource<Image> particleSpell6() {
         return null;
     }
 
-    default @Nullable ImageResource particleSpell7() {
+    default @Nullable Resource<Image> particleSpell7() {
         return null;
     }
 
-    default @Nullable ImageResource particleSplash0() {
+    default @Nullable Resource<Image> particleSplash0() {
         return null;
     }
 
-    default @Nullable ImageResource particleSplash1() {
+    default @Nullable Resource<Image> particleSplash1() {
         return null;
     }
 
-    default @Nullable ImageResource particleSplash2() {
+    default @Nullable Resource<Image> particleSplash2() {
         return null;
     }
 
-    default @Nullable ImageResource particleSplash3() {
+    default @Nullable Resource<Image> particleSplash3() {
         return null;
     }
 
-    default @Nullable ImageResource particleSulfurCubeGoo() {
+    default @Nullable Resource<Image> particleSulfurCubeGoo() {
         return null;
     }
 
-    default @Nullable ImageResource particleSweep0() {
+    default @Nullable Resource<Image> particleSweep0() {
         return null;
     }
 
-    default @Nullable ImageResource particleSweep1() {
+    default @Nullable Resource<Image> particleSweep1() {
         return null;
     }
 
-    default @Nullable ImageResource particleSweep2() {
+    default @Nullable Resource<Image> particleSweep2() {
         return null;
     }
 
-    default @Nullable ImageResource particleSweep3() {
+    default @Nullable Resource<Image> particleSweep3() {
         return null;
     }
 
-    default @Nullable ImageResource particleSweep4() {
+    default @Nullable Resource<Image> particleSweep4() {
         return null;
     }
 
-    default @Nullable ImageResource particleSweep5() {
+    default @Nullable Resource<Image> particleSweep5() {
         return null;
     }
 
-    default @Nullable ImageResource particleSweep6() {
+    default @Nullable Resource<Image> particleSweep6() {
         return null;
     }
 
-    default @Nullable ImageResource particleSweep7() {
+    default @Nullable Resource<Image> particleSweep7() {
         return null;
     }
 
-    default @Nullable ImageResource particleTrialOmen() {
+    default @Nullable Resource<Image> particleTrialOmen() {
         return null;
     }
 
-    default @Nullable ImageResource particleTrialSpawnerDetection0() {
+    default @Nullable Resource<Image> particleTrialSpawnerDetection0() {
         return null;
     }
 
-    default @Nullable ImageResource particleTrialSpawnerDetection1() {
+    default @Nullable Resource<Image> particleTrialSpawnerDetection1() {
         return null;
     }
 
-    default @Nullable ImageResource particleTrialSpawnerDetection2() {
+    default @Nullable Resource<Image> particleTrialSpawnerDetection2() {
         return null;
     }
 
-    default @Nullable ImageResource particleTrialSpawnerDetection3() {
+    default @Nullable Resource<Image> particleTrialSpawnerDetection3() {
         return null;
     }
 
-    default @Nullable ImageResource particleTrialSpawnerDetection4() {
+    default @Nullable Resource<Image> particleTrialSpawnerDetection4() {
         return null;
     }
 
-    default @Nullable ImageResource particleTrialSpawnerDetectionOminous0() {
+    default @Nullable Resource<Image> particleTrialSpawnerDetectionOminous0() {
         return null;
     }
 
-    default @Nullable ImageResource particleTrialSpawnerDetectionOminous1() {
+    default @Nullable Resource<Image> particleTrialSpawnerDetectionOminous1() {
         return null;
     }
 
-    default @Nullable ImageResource particleTrialSpawnerDetectionOminous2() {
+    default @Nullable Resource<Image> particleTrialSpawnerDetectionOminous2() {
         return null;
     }
 
-    default @Nullable ImageResource particleTrialSpawnerDetectionOminous3() {
+    default @Nullable Resource<Image> particleTrialSpawnerDetectionOminous3() {
         return null;
     }
 
-    default @Nullable ImageResource particleTrialSpawnerDetectionOminous4() {
+    default @Nullable Resource<Image> particleTrialSpawnerDetectionOminous4() {
         return null;
     }
 
-    default @Nullable ImageResource particleVaultConnection() {
+    default @Nullable Resource<Image> particleVaultConnection() {
         return null;
     }
 
-    default @Nullable ImageResource particleVibration() {
+    default @Nullable Resource<Image> particleVibration() {
         return null;
     }
 
-    default @Nullable ImageResource particleYellowPoplar1() {
+    default @Nullable Resource<Image> particleYellowPoplar1() {
         return null;
     }
 
-    default @Nullable ImageResource particleYellowPoplar2() {
+    default @Nullable Resource<Image> particleYellowPoplar2() {
         return null;
     }
 
-    default @Nullable ImageResource particleYellowPoplar3() {
+    default @Nullable Resource<Image> particleYellowPoplar3() {
         return null;
     }
 
-    default @Nullable ImageResource particleYellowPoplar4() {
+    default @Nullable Resource<Image> particleYellowPoplar4() {
         return null;
     }
 
-    default @Nullable ImageResource trimsColorPalettesAmethyst() {
+    default @Nullable Resource<Image> trimsColorPalettesAmethyst() {
         return null;
     }
 
-    default @Nullable ImageResource trimsColorPalettesCopper() {
+    default @Nullable Resource<Image> trimsColorPalettesCopper() {
         return null;
     }
 
-    default @Nullable ImageResource trimsColorPalettesDiamond() {
+    default @Nullable Resource<Image> trimsColorPalettesDiamond() {
         return null;
     }
 
-    default @Nullable ImageResource trimsColorPalettesDiamondDarker() {
+    default @Nullable Resource<Image> trimsColorPalettesDiamondDarker() {
         return null;
     }
 
-    default @Nullable ImageResource trimsColorPalettesEmerald() {
+    default @Nullable Resource<Image> trimsColorPalettesEmerald() {
         return null;
     }
 
-    default @Nullable ImageResource trimsColorPalettesGold() {
+    default @Nullable Resource<Image> trimsColorPalettesGold() {
         return null;
     }
 
-    default @Nullable ImageResource trimsColorPalettesGoldDarker() {
+    default @Nullable Resource<Image> trimsColorPalettesGoldDarker() {
         return null;
     }
 
-    default @Nullable ImageResource trimsColorPalettesIron() {
+    default @Nullable Resource<Image> trimsColorPalettesIron() {
         return null;
     }
 
-    default @Nullable ImageResource trimsColorPalettesIronDarker() {
+    default @Nullable Resource<Image> trimsColorPalettesIronDarker() {
         return null;
     }
 
-    default @Nullable ImageResource trimsColorPalettesLapis() {
+    default @Nullable Resource<Image> trimsColorPalettesLapis() {
         return null;
     }
 
-    default @Nullable ImageResource trimsColorPalettesNetherite() {
+    default @Nullable Resource<Image> trimsColorPalettesNetherite() {
         return null;
     }
 
-    default @Nullable ImageResource trimsColorPalettesNetheriteDarker() {
+    default @Nullable Resource<Image> trimsColorPalettesNetheriteDarker() {
         return null;
     }
 
-    default @Nullable ImageResource trimsColorPalettesQuartz() {
+    default @Nullable Resource<Image> trimsColorPalettesQuartz() {
         return null;
     }
 
-    default @Nullable ImageResource trimsColorPalettesRedstone() {
+    default @Nullable Resource<Image> trimsColorPalettesRedstone() {
         return null;
     }
 
-    default @Nullable ImageResource trimsColorPalettesTrimPalette() {
+    default @Nullable Resource<Image> trimsColorPalettesTrimPalette() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidBolt() {
+    default @Nullable Resource<Image> trimsEntityHumanoidBolt() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidCoast() {
+    default @Nullable Resource<Image> trimsEntityHumanoidCoast() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidDune() {
+    default @Nullable Resource<Image> trimsEntityHumanoidDune() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidEye() {
+    default @Nullable Resource<Image> trimsEntityHumanoidEye() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidFlow() {
+    default @Nullable Resource<Image> trimsEntityHumanoidFlow() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidHost() {
+    default @Nullable Resource<Image> trimsEntityHumanoidHost() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidRaiser() {
+    default @Nullable Resource<Image> trimsEntityHumanoidRaiser() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidRib() {
+    default @Nullable Resource<Image> trimsEntityHumanoidRib() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidSentry() {
+    default @Nullable Resource<Image> trimsEntityHumanoidSentry() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidShaper() {
+    default @Nullable Resource<Image> trimsEntityHumanoidShaper() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidSilence() {
+    default @Nullable Resource<Image> trimsEntityHumanoidSilence() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidSnout() {
+    default @Nullable Resource<Image> trimsEntityHumanoidSnout() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidSpire() {
+    default @Nullable Resource<Image> trimsEntityHumanoidSpire() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidTide() {
+    default @Nullable Resource<Image> trimsEntityHumanoidTide() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidVex() {
+    default @Nullable Resource<Image> trimsEntityHumanoidVex() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidWard() {
+    default @Nullable Resource<Image> trimsEntityHumanoidWard() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidWayfinder() {
+    default @Nullable Resource<Image> trimsEntityHumanoidWayfinder() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidWild() {
+    default @Nullable Resource<Image> trimsEntityHumanoidWild() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidLeggingsBolt() {
+    default @Nullable Resource<Image> trimsEntityHumanoidLeggingsBolt() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidLeggingsCoast() {
+    default @Nullable Resource<Image> trimsEntityHumanoidLeggingsCoast() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidLeggingsDune() {
+    default @Nullable Resource<Image> trimsEntityHumanoidLeggingsDune() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidLeggingsEye() {
+    default @Nullable Resource<Image> trimsEntityHumanoidLeggingsEye() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidLeggingsFlow() {
+    default @Nullable Resource<Image> trimsEntityHumanoidLeggingsFlow() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidLeggingsHost() {
+    default @Nullable Resource<Image> trimsEntityHumanoidLeggingsHost() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidLeggingsRaiser() {
+    default @Nullable Resource<Image> trimsEntityHumanoidLeggingsRaiser() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidLeggingsRib() {
+    default @Nullable Resource<Image> trimsEntityHumanoidLeggingsRib() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidLeggingsSentry() {
+    default @Nullable Resource<Image> trimsEntityHumanoidLeggingsSentry() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidLeggingsShaper() {
+    default @Nullable Resource<Image> trimsEntityHumanoidLeggingsShaper() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidLeggingsSilence() {
+    default @Nullable Resource<Image> trimsEntityHumanoidLeggingsSilence() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidLeggingsSnout() {
+    default @Nullable Resource<Image> trimsEntityHumanoidLeggingsSnout() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidLeggingsSpire() {
+    default @Nullable Resource<Image> trimsEntityHumanoidLeggingsSpire() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidLeggingsTide() {
+    default @Nullable Resource<Image> trimsEntityHumanoidLeggingsTide() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidLeggingsVex() {
+    default @Nullable Resource<Image> trimsEntityHumanoidLeggingsVex() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidLeggingsWard() {
+    default @Nullable Resource<Image> trimsEntityHumanoidLeggingsWard() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidLeggingsWayfinder() {
+    default @Nullable Resource<Image> trimsEntityHumanoidLeggingsWayfinder() {
         return null;
     }
 
-    default @Nullable ImageResource trimsEntityHumanoidLeggingsWild() {
+    default @Nullable Resource<Image> trimsEntityHumanoidLeggingsWild() {
         return null;
     }
 
-    default @Nullable ImageResource trimsItemsBootsTrim() {
+    default @Nullable Resource<Image> trimsItemsBootsTrim() {
         return null;
     }
 
-    default @Nullable ImageResource trimsItemsChestplateTrim() {
+    default @Nullable Resource<Image> trimsItemsChestplateTrim() {
         return null;
     }
 
-    default @Nullable ImageResource trimsItemsHelmetTrim() {
+    default @Nullable Resource<Image> trimsItemsHelmetTrim() {
         return null;
     }
 
-    default @Nullable ImageResource trimsItemsLeggingsTrim() {
+    default @Nullable Resource<Image> trimsItemsLeggingsTrim() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorBolt() {
+    default @Nullable Resource<Image> trimsModelsArmorBolt() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorBoltLeggings() {
+    default @Nullable Resource<Image> trimsModelsArmorBoltLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorCoast() {
+    default @Nullable Resource<Image> trimsModelsArmorCoast() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorCoastLeggings() {
+    default @Nullable Resource<Image> trimsModelsArmorCoastLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorDune() {
+    default @Nullable Resource<Image> trimsModelsArmorDune() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorDuneLeggings() {
+    default @Nullable Resource<Image> trimsModelsArmorDuneLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorEye() {
+    default @Nullable Resource<Image> trimsModelsArmorEye() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorEyeLeggings() {
+    default @Nullable Resource<Image> trimsModelsArmorEyeLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorFlow() {
+    default @Nullable Resource<Image> trimsModelsArmorFlow() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorFlowLeggings() {
+    default @Nullable Resource<Image> trimsModelsArmorFlowLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorHost() {
+    default @Nullable Resource<Image> trimsModelsArmorHost() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorHostLeggings() {
+    default @Nullable Resource<Image> trimsModelsArmorHostLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorRaiser() {
+    default @Nullable Resource<Image> trimsModelsArmorRaiser() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorRaiserLeggings() {
+    default @Nullable Resource<Image> trimsModelsArmorRaiserLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorRib() {
+    default @Nullable Resource<Image> trimsModelsArmorRib() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorRibLeggings() {
+    default @Nullable Resource<Image> trimsModelsArmorRibLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorSentry() {
+    default @Nullable Resource<Image> trimsModelsArmorSentry() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorSentryLeggings() {
+    default @Nullable Resource<Image> trimsModelsArmorSentryLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorShaper() {
+    default @Nullable Resource<Image> trimsModelsArmorShaper() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorShaperLeggings() {
+    default @Nullable Resource<Image> trimsModelsArmorShaperLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorSilence() {
+    default @Nullable Resource<Image> trimsModelsArmorSilence() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorSilenceLeggings() {
+    default @Nullable Resource<Image> trimsModelsArmorSilenceLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorSnout() {
+    default @Nullable Resource<Image> trimsModelsArmorSnout() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorSnoutLeggings() {
+    default @Nullable Resource<Image> trimsModelsArmorSnoutLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorSpire() {
+    default @Nullable Resource<Image> trimsModelsArmorSpire() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorSpireLeggings() {
+    default @Nullable Resource<Image> trimsModelsArmorSpireLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorTide() {
+    default @Nullable Resource<Image> trimsModelsArmorTide() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorTideLeggings() {
+    default @Nullable Resource<Image> trimsModelsArmorTideLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorVex() {
+    default @Nullable Resource<Image> trimsModelsArmorVex() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorVexLeggings() {
+    default @Nullable Resource<Image> trimsModelsArmorVexLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorWard() {
+    default @Nullable Resource<Image> trimsModelsArmorWard() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorWardLeggings() {
+    default @Nullable Resource<Image> trimsModelsArmorWardLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorWayfinder() {
+    default @Nullable Resource<Image> trimsModelsArmorWayfinder() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorWayfinderLeggings() {
+    default @Nullable Resource<Image> trimsModelsArmorWayfinderLeggings() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorWild() {
+    default @Nullable Resource<Image> trimsModelsArmorWild() {
         return null;
     }
 
-    default @Nullable ImageResource trimsModelsArmorWildLeggings() {
+    default @Nullable Resource<Image> trimsModelsArmorWildLeggings() {
         return null;
     }
 

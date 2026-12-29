@@ -17,7 +17,8 @@ import dev.lucaargolo.nexo.api.feature.loot.LootEntry;
 import dev.lucaargolo.nexo.api.feature.loot.LootPool;
 import dev.lucaargolo.nexo.api.feature.loot.SimpleLoot;
 import dev.lucaargolo.nexo.api.feature.test.SimpleTest;
-import dev.lucaargolo.nexo.api.resource.model.ModelResource;
+import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.role.loot.BlockLootRole;
 import dev.lucaargolo.nexo.api.role.loot.ContainerLootRole;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
@@ -48,8 +49,8 @@ public final class LootTest {
     private LootTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
-        ModelResource itemModel = ModelTestHelper.model(nexo, NexoTestMod.id("models/item_custom.json"));
-        ModelResource blockModel = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom.json"));
+        Resource<Model> itemModel = ModelTestHelper.model(nexo, NexoTestMod.id("models/item_custom.json"));
+        Resource<Model> blockModel = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom.json"));
 
         ItemBase lootGem = nexo.registerFeature(new SimpleItem(itemModel, category), LOOT_GEM);
         ItemBase lootBonus = nexo.registerFeature(new SimpleItem(itemModel, category), LOOT_BONUS);

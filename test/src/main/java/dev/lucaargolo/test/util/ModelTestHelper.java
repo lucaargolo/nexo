@@ -11,7 +11,7 @@ import dev.lucaargolo.nexo.api.feature.item.SimpleItem;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.resource.Resource;
-import dev.lucaargolo.nexo.api.resource.model.ModelResource;
+import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.role.screen.InventoryRole;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
@@ -23,16 +23,16 @@ public final class ModelTestHelper {
 
     private ModelTestHelper() {}
 
-    public static @NotNull ModelResource model(@NotNull Nexo nexo, @NotNull Location location) {
+    public static @NotNull Resource<Model> model(@NotNull Nexo nexo, @NotNull Location location) {
         return requireNonNull(nexo.getResource(Resource.Type.MODEL, location), "Missing model resource: " + location);
     }
 
-    public static void registerBlock(@NotNull Nexo nexo, @NotNull ItemCategoryBase category, @NotNull Location location, @NotNull ModelResource model) {
+    public static void registerBlock(@NotNull Nexo nexo, @NotNull ItemCategoryBase category, @NotNull Location location, @NotNull Resource<Model> model) {
         BlockBase block = nexo.registerFeature(new SimpleBlock(model), location);
         nexo.registerFeature(new BlockItem(block, category), block.location());
     }
 
-    public static void registerItem(@NotNull Nexo nexo, @NotNull ItemCategoryBase category, @NotNull Location location, @NotNull ModelResource model) {
+    public static void registerItem(@NotNull Nexo nexo, @NotNull ItemCategoryBase category, @NotNull Location location, @NotNull Resource<Model> model) {
         ItemBase item = new SimpleItem(model, category);
         nexo.registerFeature(item, location);
     }

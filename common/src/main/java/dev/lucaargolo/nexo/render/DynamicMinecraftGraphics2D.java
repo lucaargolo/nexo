@@ -15,7 +15,8 @@ import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.render.Program;
 import dev.lucaargolo.nexo.api.render.util.*;
-import dev.lucaargolo.nexo.api.resource.shader.ShaderResource;
+import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.shader.Shader;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.render.font.MinecraftText;
 import dev.lucaargolo.nexo.render.shader.MinecraftShaderProgram;
@@ -138,7 +139,7 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
     }
 
     @Override
-    public @NotNull Program createProgram(@NotNull ShaderResource resource) {
+    public @NotNull Program createProgram(@NotNull Resource<Shader> resource) {
         return nexo.getRenderingHandler().shaderHandler().createProgram(resource);
     }
 

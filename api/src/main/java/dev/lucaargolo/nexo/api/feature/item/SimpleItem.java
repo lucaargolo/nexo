@@ -4,7 +4,8 @@ import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.render.Graphics3D;
 import dev.lucaargolo.nexo.api.render.Renderer;
 import dev.lucaargolo.nexo.api.render.ModelRenderer;
-import dev.lucaargolo.nexo.api.resource.model.ModelResource;
+import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -16,11 +17,11 @@ public class SimpleItem extends ItemBase {
     private final @Nullable Renderer<Graphics3D, ItemUnit> renderer;
     private final @Nullable ItemCategoryBase category;
 
-    public SimpleItem(@Nullable ModelResource resource, @Nullable ItemCategoryBase category) {
+    public SimpleItem(@Nullable Resource<Model> resource, @Nullable ItemCategoryBase category) {
         this(resource, category, null);
     }
 
-    public SimpleItem(@Nullable ModelResource resource, @Nullable ItemCategoryBase category, @Nullable ItemBase template) {
+    public SimpleItem(@Nullable Resource<Model> resource, @Nullable ItemCategoryBase category, @Nullable ItemBase template) {
         super(template);
         this.renderer = resource != null ? new ModelRenderer<>(resource) : null;
         this.category = category;

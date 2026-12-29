@@ -9,7 +9,8 @@ import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.packet.PacketBase;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
-import dev.lucaargolo.nexo.api.resource.audio.AudioResource;
+import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.audio.Audio;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.util.Key;
@@ -43,7 +44,7 @@ public class MinecraftAudioHandler {
     protected final @NotNull NexoMinecraft nexo;
 
     private final Map<Location, SoundBase> registeredSounds = new ConcurrentHashMap<>();
-    private final Map<Location, AudioResource> registeredResources = new ConcurrentHashMap<>();
+    private final Map<Location, Resource<Audio>> registeredResources = new ConcurrentHashMap<>();
 
     public MinecraftAudioHandler(@NotNull NexoMinecraft nexo) {
         this.nexo = nexo;
@@ -59,11 +60,11 @@ public class MinecraftAudioHandler {
         registeredSounds.put(sound.location(), sound);
     }
 
-    public void registerResource(@NotNull AudioResource resource) {
+    public void registerResource(@NotNull Resource<Audio> resource) {
         registeredResources.put(resource.location(), resource);
     }
 
-    public @Nullable AudioResource registeredResource(@NotNull Location location) {
+    public @Nullable Resource<Audio> registeredResource(@NotNull Location location) {
         return registeredResources.get(location);
     }
 

@@ -9,7 +9,8 @@ import dev.lucaargolo.nexo.api.render.StaticRenderer;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.render.Program;
 import dev.lucaargolo.nexo.api.render.util.*;
-import dev.lucaargolo.nexo.api.resource.shader.ShaderResource;
+import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.shader.Shader;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -107,7 +108,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
     }
 
     @Override
-    public @NotNull Program createProgram(@NotNull ShaderResource resource) {
+    public @NotNull Program createProgram(@NotNull Resource<Shader> resource) {
         throw unsupported("shaders while baking a model");
     }
 

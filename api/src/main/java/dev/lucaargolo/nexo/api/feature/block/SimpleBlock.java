@@ -6,7 +6,8 @@ import dev.lucaargolo.nexo.api.feature.loot.LootBase;
 import dev.lucaargolo.nexo.api.render.Graphics3D;
 import dev.lucaargolo.nexo.api.render.StaticRenderer;
 import dev.lucaargolo.nexo.api.render.ModelRenderer;
-import dev.lucaargolo.nexo.api.resource.model.ModelResource;
+import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -21,11 +22,11 @@ public class SimpleBlock extends BlockBase {
     private boolean computedLoot = false;
     private @Nullable LootBase loot = null;
 
-    public SimpleBlock(@Nullable ModelResource resource) {
+    public SimpleBlock(@Nullable Resource<Model> resource) {
         this(resource, null);
     }
 
-    public SimpleBlock(@Nullable ModelResource resource, @Nullable BlockBase template) {
+    public SimpleBlock(@Nullable Resource<Model> resource, @Nullable BlockBase template) {
         super(template);
         this.renderer = resource != null ? new ModelRenderer<>(resource) : null;
     }

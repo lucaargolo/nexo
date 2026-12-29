@@ -12,7 +12,8 @@ import dev.lucaargolo.nexo.api.feature.item.SimpleItem;
 import dev.lucaargolo.nexo.api.feature.recipe.Ingredient;
 import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
 import dev.lucaargolo.nexo.api.feature.test.SimpleTest;
-import dev.lucaargolo.nexo.api.resource.model.ModelResource;
+import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -46,8 +47,8 @@ public final class TagTest {
         Feature.Tag planks = Objects.requireNonNull(nexo.minecraft().itemTags().planks());
         Feature.Tag blasting = Objects.requireNonNull(nexo.minecraft().recipeTags().blasting());
 
-        ModelResource blockModel = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom.json"));
-        ModelResource itemModel = ModelTestHelper.model(nexo, NexoTestMod.id("models/item_custom.json"));
+        Resource<Model> blockModel = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom.json"));
+        Resource<Model> itemModel = ModelTestHelper.model(nexo, NexoTestMod.id("models/item_custom.json"));
 
         BlockBase taggedBlock = nexo.registerFeature(new SimpleBlock(blockModel) {
             @Override

@@ -1,20109 +1,20110 @@
 package dev.lucaargolo.nexo.api.platform.minecraft.resource.model;
 
-import dev.lucaargolo.nexo.api.resource.model.ModelResource;
+import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.model.Model;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
 @ApiStatus.NonExtendable
 public interface MinecraftModels {
 
-    default @Nullable ModelResource blockAcaciaButton() {
+    default @Nullable Resource<Model> blockAcaciaButton() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaButtonInventory() {
+    default @Nullable Resource<Model> blockAcaciaButtonInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaButtonPressed() {
+    default @Nullable Resource<Model> blockAcaciaButtonPressed() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaDoorBottomLeft() {
+    default @Nullable Resource<Model> blockAcaciaDoorBottomLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaDoorBottomLeftOpen() {
+    default @Nullable Resource<Model> blockAcaciaDoorBottomLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaDoorBottomRight() {
+    default @Nullable Resource<Model> blockAcaciaDoorBottomRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaDoorBottomRightOpen() {
+    default @Nullable Resource<Model> blockAcaciaDoorBottomRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaDoorTopLeft() {
+    default @Nullable Resource<Model> blockAcaciaDoorTopLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaDoorTopLeftOpen() {
+    default @Nullable Resource<Model> blockAcaciaDoorTopLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaDoorTopRight() {
+    default @Nullable Resource<Model> blockAcaciaDoorTopRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaDoorTopRightOpen() {
+    default @Nullable Resource<Model> blockAcaciaDoorTopRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaFenceGate() {
+    default @Nullable Resource<Model> blockAcaciaFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaFenceGateOpen() {
+    default @Nullable Resource<Model> blockAcaciaFenceGateOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaFenceGateWall() {
+    default @Nullable Resource<Model> blockAcaciaFenceGateWall() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaFenceGateWallOpen() {
+    default @Nullable Resource<Model> blockAcaciaFenceGateWallOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaFenceInventory() {
+    default @Nullable Resource<Model> blockAcaciaFenceInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaFencePost() {
+    default @Nullable Resource<Model> blockAcaciaFencePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaFenceSide() {
+    default @Nullable Resource<Model> blockAcaciaFenceSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaHangingSign() {
+    default @Nullable Resource<Model> blockAcaciaHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaHangingSignAttachedRot0() {
+    default @Nullable Resource<Model> blockAcaciaHangingSignAttachedRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaHangingSignAttachedRot1() {
+    default @Nullable Resource<Model> blockAcaciaHangingSignAttachedRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaHangingSignAttachedRot2() {
+    default @Nullable Resource<Model> blockAcaciaHangingSignAttachedRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaHangingSignAttachedRot3() {
+    default @Nullable Resource<Model> blockAcaciaHangingSignAttachedRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaHangingSignRot0() {
+    default @Nullable Resource<Model> blockAcaciaHangingSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaHangingSignRot1() {
+    default @Nullable Resource<Model> blockAcaciaHangingSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaHangingSignRot2() {
+    default @Nullable Resource<Model> blockAcaciaHangingSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaHangingSignRot3() {
+    default @Nullable Resource<Model> blockAcaciaHangingSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaLeaves() {
+    default @Nullable Resource<Model> blockAcaciaLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaLog() {
+    default @Nullable Resource<Model> blockAcaciaLog() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaLogHorizontal() {
+    default @Nullable Resource<Model> blockAcaciaLogHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaPlanks() {
+    default @Nullable Resource<Model> blockAcaciaPlanks() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaPressurePlate() {
+    default @Nullable Resource<Model> blockAcaciaPressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaPressurePlateDown() {
+    default @Nullable Resource<Model> blockAcaciaPressurePlateDown() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaSapling() {
+    default @Nullable Resource<Model> blockAcaciaSapling() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaShelf() {
+    default @Nullable Resource<Model> blockAcaciaShelf() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaShelfCenter() {
+    default @Nullable Resource<Model> blockAcaciaShelfCenter() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaShelfInventory() {
+    default @Nullable Resource<Model> blockAcaciaShelfInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaShelfLeft() {
+    default @Nullable Resource<Model> blockAcaciaShelfLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaShelfRight() {
+    default @Nullable Resource<Model> blockAcaciaShelfRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaShelfUnconnected() {
+    default @Nullable Resource<Model> blockAcaciaShelfUnconnected() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaShelfUnpowered() {
+    default @Nullable Resource<Model> blockAcaciaShelfUnpowered() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaSign() {
+    default @Nullable Resource<Model> blockAcaciaSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaSignRot0() {
+    default @Nullable Resource<Model> blockAcaciaSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaSignRot1() {
+    default @Nullable Resource<Model> blockAcaciaSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaSignRot2() {
+    default @Nullable Resource<Model> blockAcaciaSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaSignRot3() {
+    default @Nullable Resource<Model> blockAcaciaSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaSlab() {
+    default @Nullable Resource<Model> blockAcaciaSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaSlabTop() {
+    default @Nullable Resource<Model> blockAcaciaSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaStairs() {
+    default @Nullable Resource<Model> blockAcaciaStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaStairsInner() {
+    default @Nullable Resource<Model> blockAcaciaStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaStairsOuter() {
+    default @Nullable Resource<Model> blockAcaciaStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaTrapdoorBottom() {
+    default @Nullable Resource<Model> blockAcaciaTrapdoorBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaTrapdoorOpen() {
+    default @Nullable Resource<Model> blockAcaciaTrapdoorOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaTrapdoorTop() {
+    default @Nullable Resource<Model> blockAcaciaTrapdoorTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaWallHangingSign() {
+    default @Nullable Resource<Model> blockAcaciaWallHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaWallSign() {
+    default @Nullable Resource<Model> blockAcaciaWallSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockAcaciaWood() {
+    default @Nullable Resource<Model> blockAcaciaWood() {
         return null;
     }
 
-    default @Nullable ModelResource blockActivatorRail() {
+    default @Nullable Resource<Model> blockActivatorRail() {
         return null;
     }
 
-    default @Nullable ModelResource blockActivatorRailOn() {
+    default @Nullable Resource<Model> blockActivatorRailOn() {
         return null;
     }
 
-    default @Nullable ModelResource blockActivatorRailOnRaisedNe() {
+    default @Nullable Resource<Model> blockActivatorRailOnRaisedNe() {
         return null;
     }
 
-    default @Nullable ModelResource blockActivatorRailOnRaisedSw() {
+    default @Nullable Resource<Model> blockActivatorRailOnRaisedSw() {
         return null;
     }
 
-    default @Nullable ModelResource blockActivatorRailRaisedNe() {
+    default @Nullable Resource<Model> blockActivatorRailRaisedNe() {
         return null;
     }
 
-    default @Nullable ModelResource blockActivatorRailRaisedSw() {
+    default @Nullable Resource<Model> blockActivatorRailRaisedSw() {
         return null;
     }
 
-    default @Nullable ModelResource blockAir() {
+    default @Nullable Resource<Model> blockAir() {
         return null;
     }
 
-    default @Nullable ModelResource blockAllium() {
+    default @Nullable Resource<Model> blockAllium() {
         return null;
     }
 
-    default @Nullable ModelResource blockAmethystBlock() {
+    default @Nullable Resource<Model> blockAmethystBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockAmethystCluster() {
+    default @Nullable Resource<Model> blockAmethystCluster() {
         return null;
     }
 
-    default @Nullable ModelResource blockAncientDebris() {
+    default @Nullable Resource<Model> blockAncientDebris() {
         return null;
     }
 
-    default @Nullable ModelResource blockAndesite() {
+    default @Nullable Resource<Model> blockAndesite() {
         return null;
     }
 
-    default @Nullable ModelResource blockAndesiteSlab() {
+    default @Nullable Resource<Model> blockAndesiteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockAndesiteSlabTop() {
+    default @Nullable Resource<Model> blockAndesiteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockAndesiteStairs() {
+    default @Nullable Resource<Model> blockAndesiteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockAndesiteStairsInner() {
+    default @Nullable Resource<Model> blockAndesiteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockAndesiteStairsOuter() {
+    default @Nullable Resource<Model> blockAndesiteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockAndesiteWallInventory() {
+    default @Nullable Resource<Model> blockAndesiteWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockAndesiteWallPost() {
+    default @Nullable Resource<Model> blockAndesiteWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockAndesiteWallSide() {
+    default @Nullable Resource<Model> blockAndesiteWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockAndesiteWallSideTall() {
+    default @Nullable Resource<Model> blockAndesiteWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockAnvil() {
+    default @Nullable Resource<Model> blockAnvil() {
         return null;
     }
 
-    default @Nullable ModelResource blockAttachedMelonStem() {
+    default @Nullable Resource<Model> blockAttachedMelonStem() {
         return null;
     }
 
-    default @Nullable ModelResource blockAttachedPumpkinStem() {
+    default @Nullable Resource<Model> blockAttachedPumpkinStem() {
         return null;
     }
 
-    default @Nullable ModelResource blockAzalea() {
+    default @Nullable Resource<Model> blockAzalea() {
         return null;
     }
 
-    default @Nullable ModelResource blockAzaleaLeaves() {
+    default @Nullable Resource<Model> blockAzaleaLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource blockAzureBluet() {
+    default @Nullable Resource<Model> blockAzureBluet() {
         return null;
     }
 
-    default @Nullable ModelResource blockBamboo1Age0() {
+    default @Nullable Resource<Model> blockBamboo1Age0() {
         return null;
     }
 
-    default @Nullable ModelResource blockBamboo1Age1() {
+    default @Nullable Resource<Model> blockBamboo1Age1() {
         return null;
     }
 
-    default @Nullable ModelResource blockBamboo2Age0() {
+    default @Nullable Resource<Model> blockBamboo2Age0() {
         return null;
     }
 
-    default @Nullable ModelResource blockBamboo2Age1() {
+    default @Nullable Resource<Model> blockBamboo2Age1() {
         return null;
     }
 
-    default @Nullable ModelResource blockBamboo3Age0() {
+    default @Nullable Resource<Model> blockBamboo3Age0() {
         return null;
     }
 
-    default @Nullable ModelResource blockBamboo3Age1() {
+    default @Nullable Resource<Model> blockBamboo3Age1() {
         return null;
     }
 
-    default @Nullable ModelResource blockBamboo4Age0() {
+    default @Nullable Resource<Model> blockBamboo4Age0() {
         return null;
     }
 
-    default @Nullable ModelResource blockBamboo4Age1() {
+    default @Nullable Resource<Model> blockBamboo4Age1() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooBlock() {
+    default @Nullable Resource<Model> blockBambooBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooBlockX() {
+    default @Nullable Resource<Model> blockBambooBlockX() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooBlockY() {
+    default @Nullable Resource<Model> blockBambooBlockY() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooBlockZ() {
+    default @Nullable Resource<Model> blockBambooBlockZ() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooButton() {
+    default @Nullable Resource<Model> blockBambooButton() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooButtonInventory() {
+    default @Nullable Resource<Model> blockBambooButtonInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooButtonPressed() {
+    default @Nullable Resource<Model> blockBambooButtonPressed() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooDoorBottomLeft() {
+    default @Nullable Resource<Model> blockBambooDoorBottomLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooDoorBottomLeftOpen() {
+    default @Nullable Resource<Model> blockBambooDoorBottomLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooDoorBottomRight() {
+    default @Nullable Resource<Model> blockBambooDoorBottomRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooDoorBottomRightOpen() {
+    default @Nullable Resource<Model> blockBambooDoorBottomRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooDoorTopLeft() {
+    default @Nullable Resource<Model> blockBambooDoorTopLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooDoorTopLeftOpen() {
+    default @Nullable Resource<Model> blockBambooDoorTopLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooDoorTopRight() {
+    default @Nullable Resource<Model> blockBambooDoorTopRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooDoorTopRightOpen() {
+    default @Nullable Resource<Model> blockBambooDoorTopRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooFenceGate() {
+    default @Nullable Resource<Model> blockBambooFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooFenceGateOpen() {
+    default @Nullable Resource<Model> blockBambooFenceGateOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooFenceGateWall() {
+    default @Nullable Resource<Model> blockBambooFenceGateWall() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooFenceGateWallOpen() {
+    default @Nullable Resource<Model> blockBambooFenceGateWallOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooFenceInventory() {
+    default @Nullable Resource<Model> blockBambooFenceInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooFencePost() {
+    default @Nullable Resource<Model> blockBambooFencePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooFenceSideEast() {
+    default @Nullable Resource<Model> blockBambooFenceSideEast() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooFenceSideNorth() {
+    default @Nullable Resource<Model> blockBambooFenceSideNorth() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooFenceSideSouth() {
+    default @Nullable Resource<Model> blockBambooFenceSideSouth() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooFenceSideWest() {
+    default @Nullable Resource<Model> blockBambooFenceSideWest() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooHangingSign() {
+    default @Nullable Resource<Model> blockBambooHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooHangingSignAttachedRot0() {
+    default @Nullable Resource<Model> blockBambooHangingSignAttachedRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooHangingSignAttachedRot1() {
+    default @Nullable Resource<Model> blockBambooHangingSignAttachedRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooHangingSignAttachedRot2() {
+    default @Nullable Resource<Model> blockBambooHangingSignAttachedRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooHangingSignAttachedRot3() {
+    default @Nullable Resource<Model> blockBambooHangingSignAttachedRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooHangingSignRot0() {
+    default @Nullable Resource<Model> blockBambooHangingSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooHangingSignRot1() {
+    default @Nullable Resource<Model> blockBambooHangingSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooHangingSignRot2() {
+    default @Nullable Resource<Model> blockBambooHangingSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooHangingSignRot3() {
+    default @Nullable Resource<Model> blockBambooHangingSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooLargeLeaves() {
+    default @Nullable Resource<Model> blockBambooLargeLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooMosaic() {
+    default @Nullable Resource<Model> blockBambooMosaic() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooMosaicSlab() {
+    default @Nullable Resource<Model> blockBambooMosaicSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooMosaicSlabTop() {
+    default @Nullable Resource<Model> blockBambooMosaicSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooMosaicStairs() {
+    default @Nullable Resource<Model> blockBambooMosaicStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooMosaicStairsInner() {
+    default @Nullable Resource<Model> blockBambooMosaicStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooMosaicStairsOuter() {
+    default @Nullable Resource<Model> blockBambooMosaicStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooPlanks() {
+    default @Nullable Resource<Model> blockBambooPlanks() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooPressurePlate() {
+    default @Nullable Resource<Model> blockBambooPressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooPressurePlateDown() {
+    default @Nullable Resource<Model> blockBambooPressurePlateDown() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooSapling() {
+    default @Nullable Resource<Model> blockBambooSapling() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooShelf() {
+    default @Nullable Resource<Model> blockBambooShelf() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooShelfCenter() {
+    default @Nullable Resource<Model> blockBambooShelfCenter() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooShelfInventory() {
+    default @Nullable Resource<Model> blockBambooShelfInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooShelfLeft() {
+    default @Nullable Resource<Model> blockBambooShelfLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooShelfRight() {
+    default @Nullable Resource<Model> blockBambooShelfRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooShelfUnconnected() {
+    default @Nullable Resource<Model> blockBambooShelfUnconnected() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooShelfUnpowered() {
+    default @Nullable Resource<Model> blockBambooShelfUnpowered() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooSign() {
+    default @Nullable Resource<Model> blockBambooSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooSignRot0() {
+    default @Nullable Resource<Model> blockBambooSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooSignRot1() {
+    default @Nullable Resource<Model> blockBambooSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooSignRot2() {
+    default @Nullable Resource<Model> blockBambooSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooSignRot3() {
+    default @Nullable Resource<Model> blockBambooSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooSlab() {
+    default @Nullable Resource<Model> blockBambooSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooSlabTop() {
+    default @Nullable Resource<Model> blockBambooSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooSmallLeaves() {
+    default @Nullable Resource<Model> blockBambooSmallLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooStairs() {
+    default @Nullable Resource<Model> blockBambooStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooStairsInner() {
+    default @Nullable Resource<Model> blockBambooStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooStairsOuter() {
+    default @Nullable Resource<Model> blockBambooStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooTrapdoorBottom() {
+    default @Nullable Resource<Model> blockBambooTrapdoorBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooTrapdoorOpen() {
+    default @Nullable Resource<Model> blockBambooTrapdoorOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooTrapdoorTop() {
+    default @Nullable Resource<Model> blockBambooTrapdoorTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooWallHangingSign() {
+    default @Nullable Resource<Model> blockBambooWallHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockBambooWallSign() {
+    default @Nullable Resource<Model> blockBambooWallSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockBanner() {
+    default @Nullable Resource<Model> blockBanner() {
         return null;
     }
 
-    default @Nullable ModelResource blockBarrel() {
+    default @Nullable Resource<Model> blockBarrel() {
         return null;
     }
 
-    default @Nullable ModelResource blockBarrelOpen() {
+    default @Nullable Resource<Model> blockBarrelOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockBarrier() {
+    default @Nullable Resource<Model> blockBarrier() {
         return null;
     }
 
-    default @Nullable ModelResource blockBasalt() {
+    default @Nullable Resource<Model> blockBasalt() {
         return null;
     }
 
-    default @Nullable ModelResource blockBeacon() {
+    default @Nullable Resource<Model> blockBeacon() {
         return null;
     }
 
-    default @Nullable ModelResource blockBed() {
+    default @Nullable Resource<Model> blockBed() {
         return null;
     }
 
-    default @Nullable ModelResource blockBedrock() {
+    default @Nullable Resource<Model> blockBedrock() {
         return null;
     }
 
-    default @Nullable ModelResource blockBedrockMirrored() {
+    default @Nullable Resource<Model> blockBedrockMirrored() {
         return null;
     }
 
-    default @Nullable ModelResource blockBeeNest() {
+    default @Nullable Resource<Model> blockBeeNest() {
         return null;
     }
 
-    default @Nullable ModelResource blockBeeNestEmpty() {
+    default @Nullable Resource<Model> blockBeeNestEmpty() {
         return null;
     }
 
-    default @Nullable ModelResource blockBeeNestHoney() {
+    default @Nullable Resource<Model> blockBeeNestHoney() {
         return null;
     }
 
-    default @Nullable ModelResource blockBeehive() {
+    default @Nullable Resource<Model> blockBeehive() {
         return null;
     }
 
-    default @Nullable ModelResource blockBeehiveEmpty() {
+    default @Nullable Resource<Model> blockBeehiveEmpty() {
         return null;
     }
 
-    default @Nullable ModelResource blockBeehiveHoney() {
+    default @Nullable Resource<Model> blockBeehiveHoney() {
         return null;
     }
 
-    default @Nullable ModelResource blockBeetrootsStage0() {
+    default @Nullable Resource<Model> blockBeetrootsStage0() {
         return null;
     }
 
-    default @Nullable ModelResource blockBeetrootsStage1() {
+    default @Nullable Resource<Model> blockBeetrootsStage1() {
         return null;
     }
 
-    default @Nullable ModelResource blockBeetrootsStage2() {
+    default @Nullable Resource<Model> blockBeetrootsStage2() {
         return null;
     }
 
-    default @Nullable ModelResource blockBeetrootsStage3() {
+    default @Nullable Resource<Model> blockBeetrootsStage3() {
         return null;
     }
 
-    default @Nullable ModelResource blockBellBetweenWalls() {
+    default @Nullable Resource<Model> blockBellBetweenWalls() {
         return null;
     }
 
-    default @Nullable ModelResource blockBellCeiling() {
+    default @Nullable Resource<Model> blockBellCeiling() {
         return null;
     }
 
-    default @Nullable ModelResource blockBellFloor() {
+    default @Nullable Resource<Model> blockBellFloor() {
         return null;
     }
 
-    default @Nullable ModelResource blockBellWall() {
+    default @Nullable Resource<Model> blockBellWall() {
         return null;
     }
 
-    default @Nullable ModelResource blockBigDripleaf() {
+    default @Nullable Resource<Model> blockBigDripleaf() {
         return null;
     }
 
-    default @Nullable ModelResource blockBigDripleafFullTilt() {
+    default @Nullable Resource<Model> blockBigDripleafFullTilt() {
         return null;
     }
 
-    default @Nullable ModelResource blockBigDripleafPartialTilt() {
+    default @Nullable Resource<Model> blockBigDripleafPartialTilt() {
         return null;
     }
 
-    default @Nullable ModelResource blockBigDripleafStem() {
+    default @Nullable Resource<Model> blockBigDripleafStem() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchButton() {
+    default @Nullable Resource<Model> blockBirchButton() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchButtonInventory() {
+    default @Nullable Resource<Model> blockBirchButtonInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchButtonPressed() {
+    default @Nullable Resource<Model> blockBirchButtonPressed() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchDoorBottomLeft() {
+    default @Nullable Resource<Model> blockBirchDoorBottomLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchDoorBottomLeftOpen() {
+    default @Nullable Resource<Model> blockBirchDoorBottomLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchDoorBottomRight() {
+    default @Nullable Resource<Model> blockBirchDoorBottomRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchDoorBottomRightOpen() {
+    default @Nullable Resource<Model> blockBirchDoorBottomRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchDoorTopLeft() {
+    default @Nullable Resource<Model> blockBirchDoorTopLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchDoorTopLeftOpen() {
+    default @Nullable Resource<Model> blockBirchDoorTopLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchDoorTopRight() {
+    default @Nullable Resource<Model> blockBirchDoorTopRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchDoorTopRightOpen() {
+    default @Nullable Resource<Model> blockBirchDoorTopRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchFenceGate() {
+    default @Nullable Resource<Model> blockBirchFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchFenceGateOpen() {
+    default @Nullable Resource<Model> blockBirchFenceGateOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchFenceGateWall() {
+    default @Nullable Resource<Model> blockBirchFenceGateWall() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchFenceGateWallOpen() {
+    default @Nullable Resource<Model> blockBirchFenceGateWallOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchFenceInventory() {
+    default @Nullable Resource<Model> blockBirchFenceInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchFencePost() {
+    default @Nullable Resource<Model> blockBirchFencePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchFenceSide() {
+    default @Nullable Resource<Model> blockBirchFenceSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchHangingSign() {
+    default @Nullable Resource<Model> blockBirchHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchHangingSignAttachedRot0() {
+    default @Nullable Resource<Model> blockBirchHangingSignAttachedRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchHangingSignAttachedRot1() {
+    default @Nullable Resource<Model> blockBirchHangingSignAttachedRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchHangingSignAttachedRot2() {
+    default @Nullable Resource<Model> blockBirchHangingSignAttachedRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchHangingSignAttachedRot3() {
+    default @Nullable Resource<Model> blockBirchHangingSignAttachedRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchHangingSignRot0() {
+    default @Nullable Resource<Model> blockBirchHangingSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchHangingSignRot1() {
+    default @Nullable Resource<Model> blockBirchHangingSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchHangingSignRot2() {
+    default @Nullable Resource<Model> blockBirchHangingSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchHangingSignRot3() {
+    default @Nullable Resource<Model> blockBirchHangingSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchLeaves() {
+    default @Nullable Resource<Model> blockBirchLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchLog() {
+    default @Nullable Resource<Model> blockBirchLog() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchLogHorizontal() {
+    default @Nullable Resource<Model> blockBirchLogHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchPlanks() {
+    default @Nullable Resource<Model> blockBirchPlanks() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchPressurePlate() {
+    default @Nullable Resource<Model> blockBirchPressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchPressurePlateDown() {
+    default @Nullable Resource<Model> blockBirchPressurePlateDown() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchSapling() {
+    default @Nullable Resource<Model> blockBirchSapling() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchShelf() {
+    default @Nullable Resource<Model> blockBirchShelf() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchShelfCenter() {
+    default @Nullable Resource<Model> blockBirchShelfCenter() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchShelfInventory() {
+    default @Nullable Resource<Model> blockBirchShelfInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchShelfLeft() {
+    default @Nullable Resource<Model> blockBirchShelfLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchShelfRight() {
+    default @Nullable Resource<Model> blockBirchShelfRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchShelfUnconnected() {
+    default @Nullable Resource<Model> blockBirchShelfUnconnected() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchShelfUnpowered() {
+    default @Nullable Resource<Model> blockBirchShelfUnpowered() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchSign() {
+    default @Nullable Resource<Model> blockBirchSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchSignRot0() {
+    default @Nullable Resource<Model> blockBirchSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchSignRot1() {
+    default @Nullable Resource<Model> blockBirchSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchSignRot2() {
+    default @Nullable Resource<Model> blockBirchSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchSignRot3() {
+    default @Nullable Resource<Model> blockBirchSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchSlab() {
+    default @Nullable Resource<Model> blockBirchSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchSlabTop() {
+    default @Nullable Resource<Model> blockBirchSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchStairs() {
+    default @Nullable Resource<Model> blockBirchStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchStairsInner() {
+    default @Nullable Resource<Model> blockBirchStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchStairsOuter() {
+    default @Nullable Resource<Model> blockBirchStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchTrapdoorBottom() {
+    default @Nullable Resource<Model> blockBirchTrapdoorBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchTrapdoorOpen() {
+    default @Nullable Resource<Model> blockBirchTrapdoorOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchTrapdoorTop() {
+    default @Nullable Resource<Model> blockBirchTrapdoorTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchWallHangingSign() {
+    default @Nullable Resource<Model> blockBirchWallHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchWallSign() {
+    default @Nullable Resource<Model> blockBirchWallSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockBirchWood() {
+    default @Nullable Resource<Model> blockBirchWood() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackBedFoot() {
+    default @Nullable Resource<Model> blockBlackBedFoot() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackBedHead() {
+    default @Nullable Resource<Model> blockBlackBedHead() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackCandleCake() {
+    default @Nullable Resource<Model> blockBlackCandleCake() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackCandleCakeLit() {
+    default @Nullable Resource<Model> blockBlackCandleCakeLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackCandleFourCandles() {
+    default @Nullable Resource<Model> blockBlackCandleFourCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackCandleFourCandlesLit() {
+    default @Nullable Resource<Model> blockBlackCandleFourCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackCandleOneCandle() {
+    default @Nullable Resource<Model> blockBlackCandleOneCandle() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackCandleOneCandleLit() {
+    default @Nullable Resource<Model> blockBlackCandleOneCandleLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackCandleThreeCandles() {
+    default @Nullable Resource<Model> blockBlackCandleThreeCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackCandleThreeCandlesLit() {
+    default @Nullable Resource<Model> blockBlackCandleThreeCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackCandleTwoCandles() {
+    default @Nullable Resource<Model> blockBlackCandleTwoCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackCandleTwoCandlesLit() {
+    default @Nullable Resource<Model> blockBlackCandleTwoCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackCarpet() {
+    default @Nullable Resource<Model> blockBlackCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackConcrete() {
+    default @Nullable Resource<Model> blockBlackConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackConcretePowder() {
+    default @Nullable Resource<Model> blockBlackConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackConcreteSlab() {
+    default @Nullable Resource<Model> blockBlackConcreteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackConcreteSlabTop() {
+    default @Nullable Resource<Model> blockBlackConcreteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackConcreteStairs() {
+    default @Nullable Resource<Model> blockBlackConcreteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackConcreteStairsInner() {
+    default @Nullable Resource<Model> blockBlackConcreteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackConcreteStairsOuter() {
+    default @Nullable Resource<Model> blockBlackConcreteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackGlazedTerracotta() {
+    default @Nullable Resource<Model> blockBlackGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackShulkerBox() {
+    default @Nullable Resource<Model> blockBlackShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackStainedGlass() {
+    default @Nullable Resource<Model> blockBlackStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackStainedGlassPaneNoside() {
+    default @Nullable Resource<Model> blockBlackStainedGlassPaneNoside() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackStainedGlassPaneNosideAlt() {
+    default @Nullable Resource<Model> blockBlackStainedGlassPaneNosideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackStainedGlassPanePost() {
+    default @Nullable Resource<Model> blockBlackStainedGlassPanePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackStainedGlassPaneSide() {
+    default @Nullable Resource<Model> blockBlackStainedGlassPaneSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackStainedGlassPaneSideAlt() {
+    default @Nullable Resource<Model> blockBlackStainedGlassPaneSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackTerracotta() {
+    default @Nullable Resource<Model> blockBlackTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackWool() {
+    default @Nullable Resource<Model> blockBlackWool() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackWoolSlab() {
+    default @Nullable Resource<Model> blockBlackWoolSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackWoolSlabTop() {
+    default @Nullable Resource<Model> blockBlackWoolSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackWoolStairs() {
+    default @Nullable Resource<Model> blockBlackWoolStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackWoolStairsInner() {
+    default @Nullable Resource<Model> blockBlackWoolStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackWoolStairsOuter() {
+    default @Nullable Resource<Model> blockBlackWoolStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackstone() {
+    default @Nullable Resource<Model> blockBlackstone() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackstoneSlab() {
+    default @Nullable Resource<Model> blockBlackstoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackstoneSlabTop() {
+    default @Nullable Resource<Model> blockBlackstoneSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackstoneStairs() {
+    default @Nullable Resource<Model> blockBlackstoneStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackstoneStairsInner() {
+    default @Nullable Resource<Model> blockBlackstoneStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackstoneStairsOuter() {
+    default @Nullable Resource<Model> blockBlackstoneStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackstoneWallInventory() {
+    default @Nullable Resource<Model> blockBlackstoneWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackstoneWallPost() {
+    default @Nullable Resource<Model> blockBlackstoneWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackstoneWallSide() {
+    default @Nullable Resource<Model> blockBlackstoneWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlackstoneWallSideTall() {
+    default @Nullable Resource<Model> blockBlackstoneWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlastFurnace() {
+    default @Nullable Resource<Model> blockBlastFurnace() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlastFurnaceOn() {
+    default @Nullable Resource<Model> blockBlastFurnaceOn() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlock() {
+    default @Nullable Resource<Model> blockBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueBedFoot() {
+    default @Nullable Resource<Model> blockBlueBedFoot() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueBedHead() {
+    default @Nullable Resource<Model> blockBlueBedHead() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueCandleCake() {
+    default @Nullable Resource<Model> blockBlueCandleCake() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueCandleCakeLit() {
+    default @Nullable Resource<Model> blockBlueCandleCakeLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueCandleFourCandles() {
+    default @Nullable Resource<Model> blockBlueCandleFourCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueCandleFourCandlesLit() {
+    default @Nullable Resource<Model> blockBlueCandleFourCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueCandleOneCandle() {
+    default @Nullable Resource<Model> blockBlueCandleOneCandle() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueCandleOneCandleLit() {
+    default @Nullable Resource<Model> blockBlueCandleOneCandleLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueCandleThreeCandles() {
+    default @Nullable Resource<Model> blockBlueCandleThreeCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueCandleThreeCandlesLit() {
+    default @Nullable Resource<Model> blockBlueCandleThreeCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueCandleTwoCandles() {
+    default @Nullable Resource<Model> blockBlueCandleTwoCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueCandleTwoCandlesLit() {
+    default @Nullable Resource<Model> blockBlueCandleTwoCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueCarpet() {
+    default @Nullable Resource<Model> blockBlueCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueConcrete() {
+    default @Nullable Resource<Model> blockBlueConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueConcretePowder() {
+    default @Nullable Resource<Model> blockBlueConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueConcreteSlab() {
+    default @Nullable Resource<Model> blockBlueConcreteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueConcreteSlabTop() {
+    default @Nullable Resource<Model> blockBlueConcreteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueConcreteStairs() {
+    default @Nullable Resource<Model> blockBlueConcreteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueConcreteStairsInner() {
+    default @Nullable Resource<Model> blockBlueConcreteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueConcreteStairsOuter() {
+    default @Nullable Resource<Model> blockBlueConcreteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueGlazedTerracotta() {
+    default @Nullable Resource<Model> blockBlueGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueIce() {
+    default @Nullable Resource<Model> blockBlueIce() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueOrchid() {
+    default @Nullable Resource<Model> blockBlueOrchid() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueShulkerBox() {
+    default @Nullable Resource<Model> blockBlueShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueStainedGlass() {
+    default @Nullable Resource<Model> blockBlueStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueStainedGlassPaneNoside() {
+    default @Nullable Resource<Model> blockBlueStainedGlassPaneNoside() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueStainedGlassPaneNosideAlt() {
+    default @Nullable Resource<Model> blockBlueStainedGlassPaneNosideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueStainedGlassPanePost() {
+    default @Nullable Resource<Model> blockBlueStainedGlassPanePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueStainedGlassPaneSide() {
+    default @Nullable Resource<Model> blockBlueStainedGlassPaneSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueStainedGlassPaneSideAlt() {
+    default @Nullable Resource<Model> blockBlueStainedGlassPaneSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueTerracotta() {
+    default @Nullable Resource<Model> blockBlueTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueWool() {
+    default @Nullable Resource<Model> blockBlueWool() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueWoolSlab() {
+    default @Nullable Resource<Model> blockBlueWoolSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueWoolSlabTop() {
+    default @Nullable Resource<Model> blockBlueWoolSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueWoolStairs() {
+    default @Nullable Resource<Model> blockBlueWoolStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueWoolStairsInner() {
+    default @Nullable Resource<Model> blockBlueWoolStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockBlueWoolStairsOuter() {
+    default @Nullable Resource<Model> blockBlueWoolStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockBoneBlock() {
+    default @Nullable Resource<Model> blockBoneBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockBookshelf() {
+    default @Nullable Resource<Model> blockBookshelf() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrainCoral() {
+    default @Nullable Resource<Model> blockBrainCoral() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrainCoralBlock() {
+    default @Nullable Resource<Model> blockBrainCoralBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrainCoralFan() {
+    default @Nullable Resource<Model> blockBrainCoralFan() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrainCoralWallFan() {
+    default @Nullable Resource<Model> blockBrainCoralWallFan() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrewingStand() {
+    default @Nullable Resource<Model> blockBrewingStand() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrewingStandBottle0() {
+    default @Nullable Resource<Model> blockBrewingStandBottle0() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrewingStandBottle1() {
+    default @Nullable Resource<Model> blockBrewingStandBottle1() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrewingStandBottle2() {
+    default @Nullable Resource<Model> blockBrewingStandBottle2() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrewingStandEmpty0() {
+    default @Nullable Resource<Model> blockBrewingStandEmpty0() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrewingStandEmpty1() {
+    default @Nullable Resource<Model> blockBrewingStandEmpty1() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrewingStandEmpty2() {
+    default @Nullable Resource<Model> blockBrewingStandEmpty2() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrickSlab() {
+    default @Nullable Resource<Model> blockBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrickSlabTop() {
+    default @Nullable Resource<Model> blockBrickSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrickStairs() {
+    default @Nullable Resource<Model> blockBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrickStairsInner() {
+    default @Nullable Resource<Model> blockBrickStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrickStairsOuter() {
+    default @Nullable Resource<Model> blockBrickStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrickWallInventory() {
+    default @Nullable Resource<Model> blockBrickWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrickWallPost() {
+    default @Nullable Resource<Model> blockBrickWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrickWallSide() {
+    default @Nullable Resource<Model> blockBrickWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrickWallSideTall() {
+    default @Nullable Resource<Model> blockBrickWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockBricks() {
+    default @Nullable Resource<Model> blockBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrittleIce0() {
+    default @Nullable Resource<Model> blockBrittleIce0() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrittleIce1() {
+    default @Nullable Resource<Model> blockBrittleIce1() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrittleIce2() {
+    default @Nullable Resource<Model> blockBrittleIce2() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrittleIce3() {
+    default @Nullable Resource<Model> blockBrittleIce3() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownBedFoot() {
+    default @Nullable Resource<Model> blockBrownBedFoot() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownBedHead() {
+    default @Nullable Resource<Model> blockBrownBedHead() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownCandleCake() {
+    default @Nullable Resource<Model> blockBrownCandleCake() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownCandleCakeLit() {
+    default @Nullable Resource<Model> blockBrownCandleCakeLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownCandleFourCandles() {
+    default @Nullable Resource<Model> blockBrownCandleFourCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownCandleFourCandlesLit() {
+    default @Nullable Resource<Model> blockBrownCandleFourCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownCandleOneCandle() {
+    default @Nullable Resource<Model> blockBrownCandleOneCandle() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownCandleOneCandleLit() {
+    default @Nullable Resource<Model> blockBrownCandleOneCandleLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownCandleThreeCandles() {
+    default @Nullable Resource<Model> blockBrownCandleThreeCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownCandleThreeCandlesLit() {
+    default @Nullable Resource<Model> blockBrownCandleThreeCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownCandleTwoCandles() {
+    default @Nullable Resource<Model> blockBrownCandleTwoCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownCandleTwoCandlesLit() {
+    default @Nullable Resource<Model> blockBrownCandleTwoCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownCarpet() {
+    default @Nullable Resource<Model> blockBrownCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownConcrete() {
+    default @Nullable Resource<Model> blockBrownConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownConcretePowder() {
+    default @Nullable Resource<Model> blockBrownConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownConcreteSlab() {
+    default @Nullable Resource<Model> blockBrownConcreteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownConcreteSlabTop() {
+    default @Nullable Resource<Model> blockBrownConcreteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownConcreteStairs() {
+    default @Nullable Resource<Model> blockBrownConcreteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownConcreteStairsInner() {
+    default @Nullable Resource<Model> blockBrownConcreteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownConcreteStairsOuter() {
+    default @Nullable Resource<Model> blockBrownConcreteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownGlazedTerracotta() {
+    default @Nullable Resource<Model> blockBrownGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownMushroom() {
+    default @Nullable Resource<Model> blockBrownMushroom() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownMushroomBlock() {
+    default @Nullable Resource<Model> blockBrownMushroomBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownMushroomBlockInventory() {
+    default @Nullable Resource<Model> blockBrownMushroomBlockInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownShulkerBox() {
+    default @Nullable Resource<Model> blockBrownShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownStainedGlass() {
+    default @Nullable Resource<Model> blockBrownStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownStainedGlassPaneNoside() {
+    default @Nullable Resource<Model> blockBrownStainedGlassPaneNoside() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownStainedGlassPaneNosideAlt() {
+    default @Nullable Resource<Model> blockBrownStainedGlassPaneNosideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownStainedGlassPanePost() {
+    default @Nullable Resource<Model> blockBrownStainedGlassPanePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownStainedGlassPaneSide() {
+    default @Nullable Resource<Model> blockBrownStainedGlassPaneSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownStainedGlassPaneSideAlt() {
+    default @Nullable Resource<Model> blockBrownStainedGlassPaneSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownTerracotta() {
+    default @Nullable Resource<Model> blockBrownTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownWool() {
+    default @Nullable Resource<Model> blockBrownWool() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownWoolSlab() {
+    default @Nullable Resource<Model> blockBrownWoolSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownWoolSlabTop() {
+    default @Nullable Resource<Model> blockBrownWoolSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownWoolStairs() {
+    default @Nullable Resource<Model> blockBrownWoolStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownWoolStairsInner() {
+    default @Nullable Resource<Model> blockBrownWoolStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockBrownWoolStairsOuter() {
+    default @Nullable Resource<Model> blockBrownWoolStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockBubbleCoral() {
+    default @Nullable Resource<Model> blockBubbleCoral() {
         return null;
     }
 
-    default @Nullable ModelResource blockBubbleCoralBlock() {
+    default @Nullable Resource<Model> blockBubbleCoralBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockBubbleCoralFan() {
+    default @Nullable Resource<Model> blockBubbleCoralFan() {
         return null;
     }
 
-    default @Nullable ModelResource blockBubbleCoralWallFan() {
+    default @Nullable Resource<Model> blockBubbleCoralWallFan() {
         return null;
     }
 
-    default @Nullable ModelResource blockBuddingAmethyst() {
+    default @Nullable Resource<Model> blockBuddingAmethyst() {
         return null;
     }
 
-    default @Nullable ModelResource blockBush() {
+    default @Nullable Resource<Model> blockBush() {
         return null;
     }
 
-    default @Nullable ModelResource blockButton() {
+    default @Nullable Resource<Model> blockButton() {
         return null;
     }
 
-    default @Nullable ModelResource blockButtonInventory() {
+    default @Nullable Resource<Model> blockButtonInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockButtonPressed() {
+    default @Nullable Resource<Model> blockButtonPressed() {
         return null;
     }
 
-    default @Nullable ModelResource blockCactus() {
+    default @Nullable Resource<Model> blockCactus() {
         return null;
     }
 
-    default @Nullable ModelResource blockCactusFlower() {
+    default @Nullable Resource<Model> blockCactusFlower() {
         return null;
     }
 
-    default @Nullable ModelResource blockCake() {
+    default @Nullable Resource<Model> blockCake() {
         return null;
     }
 
-    default @Nullable ModelResource blockCakeSlice1() {
+    default @Nullable Resource<Model> blockCakeSlice1() {
         return null;
     }
 
-    default @Nullable ModelResource blockCakeSlice2() {
+    default @Nullable Resource<Model> blockCakeSlice2() {
         return null;
     }
 
-    default @Nullable ModelResource blockCakeSlice3() {
+    default @Nullable Resource<Model> blockCakeSlice3() {
         return null;
     }
 
-    default @Nullable ModelResource blockCakeSlice4() {
+    default @Nullable Resource<Model> blockCakeSlice4() {
         return null;
     }
 
-    default @Nullable ModelResource blockCakeSlice5() {
+    default @Nullable Resource<Model> blockCakeSlice5() {
         return null;
     }
 
-    default @Nullable ModelResource blockCakeSlice6() {
+    default @Nullable Resource<Model> blockCakeSlice6() {
         return null;
     }
 
-    default @Nullable ModelResource blockCalcite() {
+    default @Nullable Resource<Model> blockCalcite() {
         return null;
     }
 
-    default @Nullable ModelResource blockCalcitePillar() {
+    default @Nullable Resource<Model> blockCalcitePillar() {
         return null;
     }
 
-    default @Nullable ModelResource blockCalcitePillarHorizontal() {
+    default @Nullable Resource<Model> blockCalcitePillarHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockCalciteSlab() {
+    default @Nullable Resource<Model> blockCalciteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockCalciteSlabTop() {
+    default @Nullable Resource<Model> blockCalciteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockCalciteStairs() {
+    default @Nullable Resource<Model> blockCalciteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockCalciteStairsInner() {
+    default @Nullable Resource<Model> blockCalciteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockCalciteStairsOuter() {
+    default @Nullable Resource<Model> blockCalciteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockCalciteWallInventory() {
+    default @Nullable Resource<Model> blockCalciteWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockCalciteWallPost() {
+    default @Nullable Resource<Model> blockCalciteWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockCalciteWallSide() {
+    default @Nullable Resource<Model> blockCalciteWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockCalciteWallSideTall() {
+    default @Nullable Resource<Model> blockCalciteWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockCalibratedSculkSensor() {
+    default @Nullable Resource<Model> blockCalibratedSculkSensor() {
         return null;
     }
 
-    default @Nullable ModelResource blockCalibratedSculkSensorActive() {
+    default @Nullable Resource<Model> blockCalibratedSculkSensorActive() {
         return null;
     }
 
-    default @Nullable ModelResource blockCalibratedSculkSensorInactive() {
+    default @Nullable Resource<Model> blockCalibratedSculkSensorInactive() {
         return null;
     }
 
-    default @Nullable ModelResource blockCampfire() {
+    default @Nullable Resource<Model> blockCampfire() {
         return null;
     }
 
-    default @Nullable ModelResource blockCampfireOff() {
+    default @Nullable Resource<Model> blockCampfireOff() {
         return null;
     }
 
-    default @Nullable ModelResource blockCandleCake() {
+    default @Nullable Resource<Model> blockCandleCake() {
         return null;
     }
 
-    default @Nullable ModelResource blockCandleCakeLit() {
+    default @Nullable Resource<Model> blockCandleCakeLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockCandleFourCandles() {
+    default @Nullable Resource<Model> blockCandleFourCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockCandleFourCandlesLit() {
+    default @Nullable Resource<Model> blockCandleFourCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockCandleOneCandle() {
+    default @Nullable Resource<Model> blockCandleOneCandle() {
         return null;
     }
 
-    default @Nullable ModelResource blockCandleOneCandleLit() {
+    default @Nullable Resource<Model> blockCandleOneCandleLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockCandleThreeCandles() {
+    default @Nullable Resource<Model> blockCandleThreeCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockCandleThreeCandlesLit() {
+    default @Nullable Resource<Model> blockCandleThreeCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockCandleTwoCandles() {
+    default @Nullable Resource<Model> blockCandleTwoCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockCandleTwoCandlesLit() {
+    default @Nullable Resource<Model> blockCandleTwoCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockCarpet() {
+    default @Nullable Resource<Model> blockCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource blockCarrotsStage0() {
+    default @Nullable Resource<Model> blockCarrotsStage0() {
         return null;
     }
 
-    default @Nullable ModelResource blockCarrotsStage1() {
+    default @Nullable Resource<Model> blockCarrotsStage1() {
         return null;
     }
 
-    default @Nullable ModelResource blockCarrotsStage2() {
+    default @Nullable Resource<Model> blockCarrotsStage2() {
         return null;
     }
 
-    default @Nullable ModelResource blockCarrotsStage3() {
+    default @Nullable Resource<Model> blockCarrotsStage3() {
         return null;
     }
 
-    default @Nullable ModelResource blockCartographyTable() {
+    default @Nullable Resource<Model> blockCartographyTable() {
         return null;
     }
 
-    default @Nullable ModelResource blockCarvedPumpkin() {
+    default @Nullable Resource<Model> blockCarvedPumpkin() {
         return null;
     }
 
-    default @Nullable ModelResource blockCauldron() {
+    default @Nullable Resource<Model> blockCauldron() {
         return null;
     }
 
-    default @Nullable ModelResource blockCaveVines() {
+    default @Nullable Resource<Model> blockCaveVines() {
         return null;
     }
 
-    default @Nullable ModelResource blockCaveVinesLit() {
+    default @Nullable Resource<Model> blockCaveVinesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockCaveVinesPlant() {
+    default @Nullable Resource<Model> blockCaveVinesPlant() {
         return null;
     }
 
-    default @Nullable ModelResource blockCaveVinesPlantLit() {
+    default @Nullable Resource<Model> blockCaveVinesPlantLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockChain() {
+    default @Nullable Resource<Model> blockChain() {
         return null;
     }
 
-    default @Nullable ModelResource blockChainCommandBlock() {
+    default @Nullable Resource<Model> blockChainCommandBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockChainCommandBlockConditional() {
+    default @Nullable Resource<Model> blockChainCommandBlockConditional() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryButton() {
+    default @Nullable Resource<Model> blockCherryButton() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryButtonInventory() {
+    default @Nullable Resource<Model> blockCherryButtonInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryButtonPressed() {
+    default @Nullable Resource<Model> blockCherryButtonPressed() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryDoorBottomLeft() {
+    default @Nullable Resource<Model> blockCherryDoorBottomLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryDoorBottomLeftOpen() {
+    default @Nullable Resource<Model> blockCherryDoorBottomLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryDoorBottomRight() {
+    default @Nullable Resource<Model> blockCherryDoorBottomRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryDoorBottomRightOpen() {
+    default @Nullable Resource<Model> blockCherryDoorBottomRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryDoorTopLeft() {
+    default @Nullable Resource<Model> blockCherryDoorTopLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryDoorTopLeftOpen() {
+    default @Nullable Resource<Model> blockCherryDoorTopLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryDoorTopRight() {
+    default @Nullable Resource<Model> blockCherryDoorTopRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryDoorTopRightOpen() {
+    default @Nullable Resource<Model> blockCherryDoorTopRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryFenceGate() {
+    default @Nullable Resource<Model> blockCherryFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryFenceGateOpen() {
+    default @Nullable Resource<Model> blockCherryFenceGateOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryFenceGateWall() {
+    default @Nullable Resource<Model> blockCherryFenceGateWall() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryFenceGateWallOpen() {
+    default @Nullable Resource<Model> blockCherryFenceGateWallOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryFenceInventory() {
+    default @Nullable Resource<Model> blockCherryFenceInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryFencePost() {
+    default @Nullable Resource<Model> blockCherryFencePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryFenceSide() {
+    default @Nullable Resource<Model> blockCherryFenceSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryHangingSign() {
+    default @Nullable Resource<Model> blockCherryHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryHangingSignAttachedRot0() {
+    default @Nullable Resource<Model> blockCherryHangingSignAttachedRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryHangingSignAttachedRot1() {
+    default @Nullable Resource<Model> blockCherryHangingSignAttachedRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryHangingSignAttachedRot2() {
+    default @Nullable Resource<Model> blockCherryHangingSignAttachedRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryHangingSignAttachedRot3() {
+    default @Nullable Resource<Model> blockCherryHangingSignAttachedRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryHangingSignRot0() {
+    default @Nullable Resource<Model> blockCherryHangingSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryHangingSignRot1() {
+    default @Nullable Resource<Model> blockCherryHangingSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryHangingSignRot2() {
+    default @Nullable Resource<Model> blockCherryHangingSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryHangingSignRot3() {
+    default @Nullable Resource<Model> blockCherryHangingSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryLeaves() {
+    default @Nullable Resource<Model> blockCherryLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryLog() {
+    default @Nullable Resource<Model> blockCherryLog() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryLogX() {
+    default @Nullable Resource<Model> blockCherryLogX() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryLogY() {
+    default @Nullable Resource<Model> blockCherryLogY() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryLogZ() {
+    default @Nullable Resource<Model> blockCherryLogZ() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryPlanks() {
+    default @Nullable Resource<Model> blockCherryPlanks() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryPressurePlate() {
+    default @Nullable Resource<Model> blockCherryPressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryPressurePlateDown() {
+    default @Nullable Resource<Model> blockCherryPressurePlateDown() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherrySapling() {
+    default @Nullable Resource<Model> blockCherrySapling() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryShelf() {
+    default @Nullable Resource<Model> blockCherryShelf() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryShelfCenter() {
+    default @Nullable Resource<Model> blockCherryShelfCenter() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryShelfInventory() {
+    default @Nullable Resource<Model> blockCherryShelfInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryShelfLeft() {
+    default @Nullable Resource<Model> blockCherryShelfLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryShelfRight() {
+    default @Nullable Resource<Model> blockCherryShelfRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryShelfUnconnected() {
+    default @Nullable Resource<Model> blockCherryShelfUnconnected() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryShelfUnpowered() {
+    default @Nullable Resource<Model> blockCherryShelfUnpowered() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherrySign() {
+    default @Nullable Resource<Model> blockCherrySign() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherrySignRot0() {
+    default @Nullable Resource<Model> blockCherrySignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherrySignRot1() {
+    default @Nullable Resource<Model> blockCherrySignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherrySignRot2() {
+    default @Nullable Resource<Model> blockCherrySignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherrySignRot3() {
+    default @Nullable Resource<Model> blockCherrySignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherrySlab() {
+    default @Nullable Resource<Model> blockCherrySlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherrySlabTop() {
+    default @Nullable Resource<Model> blockCherrySlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryStairs() {
+    default @Nullable Resource<Model> blockCherryStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryStairsInner() {
+    default @Nullable Resource<Model> blockCherryStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryStairsOuter() {
+    default @Nullable Resource<Model> blockCherryStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryTrapdoorBottom() {
+    default @Nullable Resource<Model> blockCherryTrapdoorBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryTrapdoorOpen() {
+    default @Nullable Resource<Model> blockCherryTrapdoorOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryTrapdoorTop() {
+    default @Nullable Resource<Model> blockCherryTrapdoorTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryWallHangingSign() {
+    default @Nullable Resource<Model> blockCherryWallHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryWallSign() {
+    default @Nullable Resource<Model> blockCherryWallSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockCherryWood() {
+    default @Nullable Resource<Model> blockCherryWood() {
         return null;
     }
 
-    default @Nullable ModelResource blockChest() {
+    default @Nullable Resource<Model> blockChest() {
         return null;
     }
 
-    default @Nullable ModelResource blockChippedAnvil() {
+    default @Nullable Resource<Model> blockChippedAnvil() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledBookshelf() {
+    default @Nullable Resource<Model> blockChiseledBookshelf() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledBookshelfEmptySlotBottomLeft() {
+    default @Nullable Resource<Model> blockChiseledBookshelfEmptySlotBottomLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledBookshelfEmptySlotBottomMid() {
+    default @Nullable Resource<Model> blockChiseledBookshelfEmptySlotBottomMid() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledBookshelfEmptySlotBottomRight() {
+    default @Nullable Resource<Model> blockChiseledBookshelfEmptySlotBottomRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledBookshelfEmptySlotTopLeft() {
+    default @Nullable Resource<Model> blockChiseledBookshelfEmptySlotTopLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledBookshelfEmptySlotTopMid() {
+    default @Nullable Resource<Model> blockChiseledBookshelfEmptySlotTopMid() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledBookshelfEmptySlotTopRight() {
+    default @Nullable Resource<Model> blockChiseledBookshelfEmptySlotTopRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledBookshelfInventory() {
+    default @Nullable Resource<Model> blockChiseledBookshelfInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledBookshelfOccupiedSlotBottomLeft() {
+    default @Nullable Resource<Model> blockChiseledBookshelfOccupiedSlotBottomLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledBookshelfOccupiedSlotBottomMid() {
+    default @Nullable Resource<Model> blockChiseledBookshelfOccupiedSlotBottomMid() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledBookshelfOccupiedSlotBottomRight() {
+    default @Nullable Resource<Model> blockChiseledBookshelfOccupiedSlotBottomRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledBookshelfOccupiedSlotTopLeft() {
+    default @Nullable Resource<Model> blockChiseledBookshelfOccupiedSlotTopLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledBookshelfOccupiedSlotTopMid() {
+    default @Nullable Resource<Model> blockChiseledBookshelfOccupiedSlotTopMid() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledBookshelfOccupiedSlotTopRight() {
+    default @Nullable Resource<Model> blockChiseledBookshelfOccupiedSlotTopRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledCinnabar() {
+    default @Nullable Resource<Model> blockChiseledCinnabar() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledCopper() {
+    default @Nullable Resource<Model> blockChiseledCopper() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledDeepslate() {
+    default @Nullable Resource<Model> blockChiseledDeepslate() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledNetherBricks() {
+    default @Nullable Resource<Model> blockChiseledNetherBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledPackedIce() {
+    default @Nullable Resource<Model> blockChiseledPackedIce() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledPolishedBlackstone() {
+    default @Nullable Resource<Model> blockChiseledPolishedBlackstone() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledQuartzBlock() {
+    default @Nullable Resource<Model> blockChiseledQuartzBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledRedSandstone() {
+    default @Nullable Resource<Model> blockChiseledRedSandstone() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledResinBricks() {
+    default @Nullable Resource<Model> blockChiseledResinBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledSandstone() {
+    default @Nullable Resource<Model> blockChiseledSandstone() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledSoulshale() {
+    default @Nullable Resource<Model> blockChiseledSoulshale() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledStoneBricks() {
+    default @Nullable Resource<Model> blockChiseledStoneBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledSulfur() {
+    default @Nullable Resource<Model> blockChiseledSulfur() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledTuff() {
+    default @Nullable Resource<Model> blockChiseledTuff() {
         return null;
     }
 
-    default @Nullable ModelResource blockChiseledTuffBricks() {
+    default @Nullable Resource<Model> blockChiseledTuffBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockChorusFlower() {
+    default @Nullable Resource<Model> blockChorusFlower() {
         return null;
     }
 
-    default @Nullable ModelResource blockChorusFlowerDead() {
+    default @Nullable Resource<Model> blockChorusFlowerDead() {
         return null;
     }
 
-    default @Nullable ModelResource blockChorusPlant() {
+    default @Nullable Resource<Model> blockChorusPlant() {
         return null;
     }
 
-    default @Nullable ModelResource blockChorusPlantNoside() {
+    default @Nullable Resource<Model> blockChorusPlantNoside() {
         return null;
     }
 
-    default @Nullable ModelResource blockChorusPlantNoside1() {
+    default @Nullable Resource<Model> blockChorusPlantNoside1() {
         return null;
     }
 
-    default @Nullable ModelResource blockChorusPlantNoside2() {
+    default @Nullable Resource<Model> blockChorusPlantNoside2() {
         return null;
     }
 
-    default @Nullable ModelResource blockChorusPlantNoside3() {
+    default @Nullable Resource<Model> blockChorusPlantNoside3() {
         return null;
     }
 
-    default @Nullable ModelResource blockChorusPlantSide() {
+    default @Nullable Resource<Model> blockChorusPlantSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockCinnabar() {
+    default @Nullable Resource<Model> blockCinnabar() {
         return null;
     }
 
-    default @Nullable ModelResource blockCinnabarBrickSlab() {
+    default @Nullable Resource<Model> blockCinnabarBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockCinnabarBrickSlabTop() {
+    default @Nullable Resource<Model> blockCinnabarBrickSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockCinnabarBrickStairs() {
+    default @Nullable Resource<Model> blockCinnabarBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockCinnabarBrickStairsInner() {
+    default @Nullable Resource<Model> blockCinnabarBrickStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockCinnabarBrickStairsOuter() {
+    default @Nullable Resource<Model> blockCinnabarBrickStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockCinnabarBrickWallInventory() {
+    default @Nullable Resource<Model> blockCinnabarBrickWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockCinnabarBrickWallPost() {
+    default @Nullable Resource<Model> blockCinnabarBrickWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockCinnabarBrickWallSide() {
+    default @Nullable Resource<Model> blockCinnabarBrickWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockCinnabarBrickWallSideTall() {
+    default @Nullable Resource<Model> blockCinnabarBrickWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockCinnabarBricks() {
+    default @Nullable Resource<Model> blockCinnabarBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockCinnabarSlab() {
+    default @Nullable Resource<Model> blockCinnabarSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockCinnabarSlabTop() {
+    default @Nullable Resource<Model> blockCinnabarSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockCinnabarStairs() {
+    default @Nullable Resource<Model> blockCinnabarStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockCinnabarStairsInner() {
+    default @Nullable Resource<Model> blockCinnabarStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockCinnabarStairsOuter() {
+    default @Nullable Resource<Model> blockCinnabarStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockCinnabarWallInventory() {
+    default @Nullable Resource<Model> blockCinnabarWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockCinnabarWallPost() {
+    default @Nullable Resource<Model> blockCinnabarWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockCinnabarWallSide() {
+    default @Nullable Resource<Model> blockCinnabarWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockCinnabarWallSideTall() {
+    default @Nullable Resource<Model> blockCinnabarWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockClay() {
+    default @Nullable Resource<Model> blockClay() {
         return null;
     }
 
-    default @Nullable ModelResource blockClosedEyeblossom() {
+    default @Nullable Resource<Model> blockClosedEyeblossom() {
         return null;
     }
 
-    default @Nullable ModelResource blockCoalBlock() {
+    default @Nullable Resource<Model> blockCoalBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockCoalOre() {
+    default @Nullable Resource<Model> blockCoalOre() {
         return null;
     }
 
-    default @Nullable ModelResource blockCoarseDirt() {
+    default @Nullable Resource<Model> blockCoarseDirt() {
         return null;
     }
 
-    default @Nullable ModelResource blockCobbledDeepslate() {
+    default @Nullable Resource<Model> blockCobbledDeepslate() {
         return null;
     }
 
-    default @Nullable ModelResource blockCobbledDeepslateSlab() {
+    default @Nullable Resource<Model> blockCobbledDeepslateSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockCobbledDeepslateSlabTop() {
+    default @Nullable Resource<Model> blockCobbledDeepslateSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockCobbledDeepslateStairs() {
+    default @Nullable Resource<Model> blockCobbledDeepslateStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockCobbledDeepslateStairsInner() {
+    default @Nullable Resource<Model> blockCobbledDeepslateStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockCobbledDeepslateStairsOuter() {
+    default @Nullable Resource<Model> blockCobbledDeepslateStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockCobbledDeepslateWallInventory() {
+    default @Nullable Resource<Model> blockCobbledDeepslateWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockCobbledDeepslateWallPost() {
+    default @Nullable Resource<Model> blockCobbledDeepslateWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockCobbledDeepslateWallSide() {
+    default @Nullable Resource<Model> blockCobbledDeepslateWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockCobbledDeepslateWallSideTall() {
+    default @Nullable Resource<Model> blockCobbledDeepslateWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockCobblestone() {
+    default @Nullable Resource<Model> blockCobblestone() {
         return null;
     }
 
-    default @Nullable ModelResource blockCobblestoneSlab() {
+    default @Nullable Resource<Model> blockCobblestoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockCobblestoneSlabTop() {
+    default @Nullable Resource<Model> blockCobblestoneSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockCobblestoneStairs() {
+    default @Nullable Resource<Model> blockCobblestoneStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockCobblestoneStairsInner() {
+    default @Nullable Resource<Model> blockCobblestoneStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockCobblestoneStairsOuter() {
+    default @Nullable Resource<Model> blockCobblestoneStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockCobblestoneWallInventory() {
+    default @Nullable Resource<Model> blockCobblestoneWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockCobblestoneWallPost() {
+    default @Nullable Resource<Model> blockCobblestoneWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockCobblestoneWallSide() {
+    default @Nullable Resource<Model> blockCobblestoneWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockCobblestoneWallSideTall() {
+    default @Nullable Resource<Model> blockCobblestoneWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockCobweb() {
+    default @Nullable Resource<Model> blockCobweb() {
         return null;
     }
 
-    default @Nullable ModelResource blockCocoaStage0() {
+    default @Nullable Resource<Model> blockCocoaStage0() {
         return null;
     }
 
-    default @Nullable ModelResource blockCocoaStage1() {
+    default @Nullable Resource<Model> blockCocoaStage1() {
         return null;
     }
 
-    default @Nullable ModelResource blockCocoaStage2() {
+    default @Nullable Resource<Model> blockCocoaStage2() {
         return null;
     }
 
-    default @Nullable ModelResource blockCommandBlock() {
+    default @Nullable Resource<Model> blockCommandBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockCommandBlockConditional() {
+    default @Nullable Resource<Model> blockCommandBlockConditional() {
         return null;
     }
 
-    default @Nullable ModelResource blockComparator() {
+    default @Nullable Resource<Model> blockComparator() {
         return null;
     }
 
-    default @Nullable ModelResource blockComparatorOn() {
+    default @Nullable Resource<Model> blockComparatorOn() {
         return null;
     }
 
-    default @Nullable ModelResource blockComparatorOnSubtract() {
+    default @Nullable Resource<Model> blockComparatorOnSubtract() {
         return null;
     }
 
-    default @Nullable ModelResource blockComparatorSubtract() {
+    default @Nullable Resource<Model> blockComparatorSubtract() {
         return null;
     }
 
-    default @Nullable ModelResource blockComposter() {
+    default @Nullable Resource<Model> blockComposter() {
         return null;
     }
 
-    default @Nullable ModelResource blockComposterContents1() {
+    default @Nullable Resource<Model> blockComposterContents1() {
         return null;
     }
 
-    default @Nullable ModelResource blockComposterContents2() {
+    default @Nullable Resource<Model> blockComposterContents2() {
         return null;
     }
 
-    default @Nullable ModelResource blockComposterContents3() {
+    default @Nullable Resource<Model> blockComposterContents3() {
         return null;
     }
 
-    default @Nullable ModelResource blockComposterContents4() {
+    default @Nullable Resource<Model> blockComposterContents4() {
         return null;
     }
 
-    default @Nullable ModelResource blockComposterContents5() {
+    default @Nullable Resource<Model> blockComposterContents5() {
         return null;
     }
 
-    default @Nullable ModelResource blockComposterContents6() {
+    default @Nullable Resource<Model> blockComposterContents6() {
         return null;
     }
 
-    default @Nullable ModelResource blockComposterContents7() {
+    default @Nullable Resource<Model> blockComposterContents7() {
         return null;
     }
 
-    default @Nullable ModelResource blockComposterContentsReady() {
+    default @Nullable Resource<Model> blockComposterContentsReady() {
         return null;
     }
 
-    default @Nullable ModelResource blockConduit() {
+    default @Nullable Resource<Model> blockConduit() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperBarsCap() {
+    default @Nullable Resource<Model> blockCopperBarsCap() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperBarsCapAlt() {
+    default @Nullable Resource<Model> blockCopperBarsCapAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperBarsPost() {
+    default @Nullable Resource<Model> blockCopperBarsPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperBarsPostEnds() {
+    default @Nullable Resource<Model> blockCopperBarsPostEnds() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperBarsSide() {
+    default @Nullable Resource<Model> blockCopperBarsSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperBarsSideAlt() {
+    default @Nullable Resource<Model> blockCopperBarsSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperBlock() {
+    default @Nullable Resource<Model> blockCopperBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperBulb() {
+    default @Nullable Resource<Model> blockCopperBulb() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperBulbLit() {
+    default @Nullable Resource<Model> blockCopperBulbLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperBulbLitPowered() {
+    default @Nullable Resource<Model> blockCopperBulbLitPowered() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperBulbPowered() {
+    default @Nullable Resource<Model> blockCopperBulbPowered() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperChain() {
+    default @Nullable Resource<Model> blockCopperChain() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperChest() {
+    default @Nullable Resource<Model> blockCopperChest() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperDoorBottomLeft() {
+    default @Nullable Resource<Model> blockCopperDoorBottomLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperDoorBottomLeftOpen() {
+    default @Nullable Resource<Model> blockCopperDoorBottomLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperDoorBottomRight() {
+    default @Nullable Resource<Model> blockCopperDoorBottomRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperDoorBottomRightOpen() {
+    default @Nullable Resource<Model> blockCopperDoorBottomRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperDoorTopLeft() {
+    default @Nullable Resource<Model> blockCopperDoorTopLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperDoorTopLeftOpen() {
+    default @Nullable Resource<Model> blockCopperDoorTopLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperDoorTopRight() {
+    default @Nullable Resource<Model> blockCopperDoorTopRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperDoorTopRightOpen() {
+    default @Nullable Resource<Model> blockCopperDoorTopRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperGolemStatue() {
+    default @Nullable Resource<Model> blockCopperGolemStatue() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperGrate() {
+    default @Nullable Resource<Model> blockCopperGrate() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperLantern() {
+    default @Nullable Resource<Model> blockCopperLantern() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperLanternHanging() {
+    default @Nullable Resource<Model> blockCopperLanternHanging() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperOre() {
+    default @Nullable Resource<Model> blockCopperOre() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperTorch() {
+    default @Nullable Resource<Model> blockCopperTorch() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperTrapdoorBottom() {
+    default @Nullable Resource<Model> blockCopperTrapdoorBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperTrapdoorOpen() {
+    default @Nullable Resource<Model> blockCopperTrapdoorOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperTrapdoorTop() {
+    default @Nullable Resource<Model> blockCopperTrapdoorTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockCopperWallTorch() {
+    default @Nullable Resource<Model> blockCopperWallTorch() {
         return null;
     }
 
-    default @Nullable ModelResource blockCoralFan() {
+    default @Nullable Resource<Model> blockCoralFan() {
         return null;
     }
 
-    default @Nullable ModelResource blockCoralWallFan() {
+    default @Nullable Resource<Model> blockCoralWallFan() {
         return null;
     }
 
-    default @Nullable ModelResource blockCornflower() {
+    default @Nullable Resource<Model> blockCornflower() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrackedDeepslateBricks() {
+    default @Nullable Resource<Model> blockCrackedDeepslateBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrackedDeepslateTiles() {
+    default @Nullable Resource<Model> blockCrackedDeepslateTiles() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrackedNetherBricks() {
+    default @Nullable Resource<Model> blockCrackedNetherBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrackedPolishedBlackstoneBricks() {
+    default @Nullable Resource<Model> blockCrackedPolishedBlackstoneBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrackedStoneBricks() {
+    default @Nullable Resource<Model> blockCrackedStoneBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrafter() {
+    default @Nullable Resource<Model> blockCrafter() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrafterCrafting() {
+    default @Nullable Resource<Model> blockCrafterCrafting() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrafterCraftingTriggered() {
+    default @Nullable Resource<Model> blockCrafterCraftingTriggered() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrafterTriggered() {
+    default @Nullable Resource<Model> blockCrafterTriggered() {
         return null;
     }
 
-    default @Nullable ModelResource blockCraftingTable() {
+    default @Nullable Resource<Model> blockCraftingTable() {
         return null;
     }
 
-    default @Nullable ModelResource blockCreakingHeart() {
+    default @Nullable Resource<Model> blockCreakingHeart() {
         return null;
     }
 
-    default @Nullable ModelResource blockCreakingHeartAwake() {
+    default @Nullable Resource<Model> blockCreakingHeartAwake() {
         return null;
     }
 
-    default @Nullable ModelResource blockCreakingHeartAwakeHorizontal() {
+    default @Nullable Resource<Model> blockCreakingHeartAwakeHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockCreakingHeartDormant() {
+    default @Nullable Resource<Model> blockCreakingHeartDormant() {
         return null;
     }
 
-    default @Nullable ModelResource blockCreakingHeartDormantHorizontal() {
+    default @Nullable Resource<Model> blockCreakingHeartDormantHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockCreakingHeartHorizontal() {
+    default @Nullable Resource<Model> blockCreakingHeartHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonButton() {
+    default @Nullable Resource<Model> blockCrimsonButton() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonButtonInventory() {
+    default @Nullable Resource<Model> blockCrimsonButtonInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonButtonPressed() {
+    default @Nullable Resource<Model> blockCrimsonButtonPressed() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonDoorBottomLeft() {
+    default @Nullable Resource<Model> blockCrimsonDoorBottomLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonDoorBottomLeftOpen() {
+    default @Nullable Resource<Model> blockCrimsonDoorBottomLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonDoorBottomRight() {
+    default @Nullable Resource<Model> blockCrimsonDoorBottomRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonDoorBottomRightOpen() {
+    default @Nullable Resource<Model> blockCrimsonDoorBottomRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonDoorTopLeft() {
+    default @Nullable Resource<Model> blockCrimsonDoorTopLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonDoorTopLeftOpen() {
+    default @Nullable Resource<Model> blockCrimsonDoorTopLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonDoorTopRight() {
+    default @Nullable Resource<Model> blockCrimsonDoorTopRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonDoorTopRightOpen() {
+    default @Nullable Resource<Model> blockCrimsonDoorTopRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonFenceGate() {
+    default @Nullable Resource<Model> blockCrimsonFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonFenceGateOpen() {
+    default @Nullable Resource<Model> blockCrimsonFenceGateOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonFenceGateWall() {
+    default @Nullable Resource<Model> blockCrimsonFenceGateWall() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonFenceGateWallOpen() {
+    default @Nullable Resource<Model> blockCrimsonFenceGateWallOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonFenceInventory() {
+    default @Nullable Resource<Model> blockCrimsonFenceInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonFencePost() {
+    default @Nullable Resource<Model> blockCrimsonFencePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonFenceSide() {
+    default @Nullable Resource<Model> blockCrimsonFenceSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonFungus() {
+    default @Nullable Resource<Model> blockCrimsonFungus() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonHangingSign() {
+    default @Nullable Resource<Model> blockCrimsonHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonHangingSignAttachedRot0() {
+    default @Nullable Resource<Model> blockCrimsonHangingSignAttachedRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonHangingSignAttachedRot1() {
+    default @Nullable Resource<Model> blockCrimsonHangingSignAttachedRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonHangingSignAttachedRot2() {
+    default @Nullable Resource<Model> blockCrimsonHangingSignAttachedRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonHangingSignAttachedRot3() {
+    default @Nullable Resource<Model> blockCrimsonHangingSignAttachedRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonHangingSignRot0() {
+    default @Nullable Resource<Model> blockCrimsonHangingSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonHangingSignRot1() {
+    default @Nullable Resource<Model> blockCrimsonHangingSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonHangingSignRot2() {
+    default @Nullable Resource<Model> blockCrimsonHangingSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonHangingSignRot3() {
+    default @Nullable Resource<Model> blockCrimsonHangingSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonHyphae() {
+    default @Nullable Resource<Model> blockCrimsonHyphae() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonNylium() {
+    default @Nullable Resource<Model> blockCrimsonNylium() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonPlanks() {
+    default @Nullable Resource<Model> blockCrimsonPlanks() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonPressurePlate() {
+    default @Nullable Resource<Model> blockCrimsonPressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonPressurePlateDown() {
+    default @Nullable Resource<Model> blockCrimsonPressurePlateDown() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonRoots() {
+    default @Nullable Resource<Model> blockCrimsonRoots() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonShelf() {
+    default @Nullable Resource<Model> blockCrimsonShelf() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonShelfCenter() {
+    default @Nullable Resource<Model> blockCrimsonShelfCenter() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonShelfInventory() {
+    default @Nullable Resource<Model> blockCrimsonShelfInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonShelfLeft() {
+    default @Nullable Resource<Model> blockCrimsonShelfLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonShelfRight() {
+    default @Nullable Resource<Model> blockCrimsonShelfRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonShelfUnconnected() {
+    default @Nullable Resource<Model> blockCrimsonShelfUnconnected() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonShelfUnpowered() {
+    default @Nullable Resource<Model> blockCrimsonShelfUnpowered() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonSign() {
+    default @Nullable Resource<Model> blockCrimsonSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonSignRot0() {
+    default @Nullable Resource<Model> blockCrimsonSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonSignRot1() {
+    default @Nullable Resource<Model> blockCrimsonSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonSignRot2() {
+    default @Nullable Resource<Model> blockCrimsonSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonSignRot3() {
+    default @Nullable Resource<Model> blockCrimsonSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonSlab() {
+    default @Nullable Resource<Model> blockCrimsonSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonSlabTop() {
+    default @Nullable Resource<Model> blockCrimsonSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonStairs() {
+    default @Nullable Resource<Model> blockCrimsonStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonStairsInner() {
+    default @Nullable Resource<Model> blockCrimsonStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonStairsOuter() {
+    default @Nullable Resource<Model> blockCrimsonStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonStem() {
+    default @Nullable Resource<Model> blockCrimsonStem() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonTrapdoorBottom() {
+    default @Nullable Resource<Model> blockCrimsonTrapdoorBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonTrapdoorOpen() {
+    default @Nullable Resource<Model> blockCrimsonTrapdoorOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonTrapdoorTop() {
+    default @Nullable Resource<Model> blockCrimsonTrapdoorTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonWallHangingSign() {
+    default @Nullable Resource<Model> blockCrimsonWallHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrimsonWallSign() {
+    default @Nullable Resource<Model> blockCrimsonWallSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrop() {
+    default @Nullable Resource<Model> blockCrop() {
         return null;
     }
 
-    default @Nullable ModelResource blockCross() {
+    default @Nullable Resource<Model> blockCross() {
         return null;
     }
 
-    default @Nullable ModelResource blockCrossEmissive() {
+    default @Nullable Resource<Model> blockCrossEmissive() {
         return null;
     }
 
-    default @Nullable ModelResource blockCryingObsidian() {
+    default @Nullable Resource<Model> blockCryingObsidian() {
         return null;
     }
 
-    default @Nullable ModelResource blockCube() {
+    default @Nullable Resource<Model> blockCube() {
         return null;
     }
 
-    default @Nullable ModelResource blockCubeAll() {
+    default @Nullable Resource<Model> blockCubeAll() {
         return null;
     }
 
-    default @Nullable ModelResource blockCubeAllInnerFaces() {
+    default @Nullable Resource<Model> blockCubeAllInnerFaces() {
         return null;
     }
 
-    default @Nullable ModelResource blockCubeBottomTop() {
+    default @Nullable Resource<Model> blockCubeBottomTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockCubeBottomTopInnerFaces() {
+    default @Nullable Resource<Model> blockCubeBottomTopInnerFaces() {
         return null;
     }
 
-    default @Nullable ModelResource blockCubeColumn() {
+    default @Nullable Resource<Model> blockCubeColumn() {
         return null;
     }
 
-    default @Nullable ModelResource blockCubeColumnHorizontal() {
+    default @Nullable Resource<Model> blockCubeColumnHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockCubeColumnMirrored() {
+    default @Nullable Resource<Model> blockCubeColumnMirrored() {
         return null;
     }
 
-    default @Nullable ModelResource blockCubeColumnUvLockedX() {
+    default @Nullable Resource<Model> blockCubeColumnUvLockedX() {
         return null;
     }
 
-    default @Nullable ModelResource blockCubeColumnUvLockedY() {
+    default @Nullable Resource<Model> blockCubeColumnUvLockedY() {
         return null;
     }
 
-    default @Nullable ModelResource blockCubeColumnUvLockedZ() {
+    default @Nullable Resource<Model> blockCubeColumnUvLockedZ() {
         return null;
     }
 
-    default @Nullable ModelResource blockCubeDirectional() {
+    default @Nullable Resource<Model> blockCubeDirectional() {
         return null;
     }
 
-    default @Nullable ModelResource blockCubeMirrored() {
+    default @Nullable Resource<Model> blockCubeMirrored() {
         return null;
     }
 
-    default @Nullable ModelResource blockCubeMirroredAll() {
+    default @Nullable Resource<Model> blockCubeMirroredAll() {
         return null;
     }
 
-    default @Nullable ModelResource blockCubeNorthWestMirrored() {
+    default @Nullable Resource<Model> blockCubeNorthWestMirrored() {
         return null;
     }
 
-    default @Nullable ModelResource blockCubeNorthWestMirroredAll() {
+    default @Nullable Resource<Model> blockCubeNorthWestMirroredAll() {
         return null;
     }
 
-    default @Nullable ModelResource blockCubeTop() {
+    default @Nullable Resource<Model> blockCubeTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockCustomFenceInventory() {
+    default @Nullable Resource<Model> blockCustomFenceInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockCustomFencePost() {
+    default @Nullable Resource<Model> blockCustomFencePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockCustomFenceSideEast() {
+    default @Nullable Resource<Model> blockCustomFenceSideEast() {
         return null;
     }
 
-    default @Nullable ModelResource blockCustomFenceSideNorth() {
+    default @Nullable Resource<Model> blockCustomFenceSideNorth() {
         return null;
     }
 
-    default @Nullable ModelResource blockCustomFenceSideSouth() {
+    default @Nullable Resource<Model> blockCustomFenceSideSouth() {
         return null;
     }
 
-    default @Nullable ModelResource blockCustomFenceSideWest() {
+    default @Nullable Resource<Model> blockCustomFenceSideWest() {
         return null;
     }
 
-    default @Nullable ModelResource blockCutCopper() {
+    default @Nullable Resource<Model> blockCutCopper() {
         return null;
     }
 
-    default @Nullable ModelResource blockCutCopperSlab() {
+    default @Nullable Resource<Model> blockCutCopperSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockCutCopperSlabTop() {
+    default @Nullable Resource<Model> blockCutCopperSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockCutCopperStairs() {
+    default @Nullable Resource<Model> blockCutCopperStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockCutCopperStairsInner() {
+    default @Nullable Resource<Model> blockCutCopperStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockCutCopperStairsOuter() {
+    default @Nullable Resource<Model> blockCutCopperStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockCutRedSandstone() {
+    default @Nullable Resource<Model> blockCutRedSandstone() {
         return null;
     }
 
-    default @Nullable ModelResource blockCutRedSandstoneSlab() {
+    default @Nullable Resource<Model> blockCutRedSandstoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockCutRedSandstoneSlabTop() {
+    default @Nullable Resource<Model> blockCutRedSandstoneSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockCutSandstone() {
+    default @Nullable Resource<Model> blockCutSandstone() {
         return null;
     }
 
-    default @Nullable ModelResource blockCutSandstoneSlab() {
+    default @Nullable Resource<Model> blockCutSandstoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockCutSandstoneSlabTop() {
+    default @Nullable Resource<Model> blockCutSandstoneSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanBedFoot() {
+    default @Nullable Resource<Model> blockCyanBedFoot() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanBedHead() {
+    default @Nullable Resource<Model> blockCyanBedHead() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanCandleCake() {
+    default @Nullable Resource<Model> blockCyanCandleCake() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanCandleCakeLit() {
+    default @Nullable Resource<Model> blockCyanCandleCakeLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanCandleFourCandles() {
+    default @Nullable Resource<Model> blockCyanCandleFourCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanCandleFourCandlesLit() {
+    default @Nullable Resource<Model> blockCyanCandleFourCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanCandleOneCandle() {
+    default @Nullable Resource<Model> blockCyanCandleOneCandle() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanCandleOneCandleLit() {
+    default @Nullable Resource<Model> blockCyanCandleOneCandleLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanCandleThreeCandles() {
+    default @Nullable Resource<Model> blockCyanCandleThreeCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanCandleThreeCandlesLit() {
+    default @Nullable Resource<Model> blockCyanCandleThreeCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanCandleTwoCandles() {
+    default @Nullable Resource<Model> blockCyanCandleTwoCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanCandleTwoCandlesLit() {
+    default @Nullable Resource<Model> blockCyanCandleTwoCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanCarpet() {
+    default @Nullable Resource<Model> blockCyanCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanConcrete() {
+    default @Nullable Resource<Model> blockCyanConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanConcretePowder() {
+    default @Nullable Resource<Model> blockCyanConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanConcreteSlab() {
+    default @Nullable Resource<Model> blockCyanConcreteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanConcreteSlabTop() {
+    default @Nullable Resource<Model> blockCyanConcreteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanConcreteStairs() {
+    default @Nullable Resource<Model> blockCyanConcreteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanConcreteStairsInner() {
+    default @Nullable Resource<Model> blockCyanConcreteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanConcreteStairsOuter() {
+    default @Nullable Resource<Model> blockCyanConcreteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanGlazedTerracotta() {
+    default @Nullable Resource<Model> blockCyanGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanShulkerBox() {
+    default @Nullable Resource<Model> blockCyanShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanStainedGlass() {
+    default @Nullable Resource<Model> blockCyanStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanStainedGlassPaneNoside() {
+    default @Nullable Resource<Model> blockCyanStainedGlassPaneNoside() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanStainedGlassPaneNosideAlt() {
+    default @Nullable Resource<Model> blockCyanStainedGlassPaneNosideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanStainedGlassPanePost() {
+    default @Nullable Resource<Model> blockCyanStainedGlassPanePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanStainedGlassPaneSide() {
+    default @Nullable Resource<Model> blockCyanStainedGlassPaneSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanStainedGlassPaneSideAlt() {
+    default @Nullable Resource<Model> blockCyanStainedGlassPaneSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanTerracotta() {
+    default @Nullable Resource<Model> blockCyanTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanWool() {
+    default @Nullable Resource<Model> blockCyanWool() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanWoolSlab() {
+    default @Nullable Resource<Model> blockCyanWoolSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanWoolSlabTop() {
+    default @Nullable Resource<Model> blockCyanWoolSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanWoolStairs() {
+    default @Nullable Resource<Model> blockCyanWoolStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanWoolStairsInner() {
+    default @Nullable Resource<Model> blockCyanWoolStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockCyanWoolStairsOuter() {
+    default @Nullable Resource<Model> blockCyanWoolStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockDamagedAnvil() {
+    default @Nullable Resource<Model> blockDamagedAnvil() {
         return null;
     }
 
-    default @Nullable ModelResource blockDandelion() {
+    default @Nullable Resource<Model> blockDandelion() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakButton() {
+    default @Nullable Resource<Model> blockDarkOakButton() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakButtonInventory() {
+    default @Nullable Resource<Model> blockDarkOakButtonInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakButtonPressed() {
+    default @Nullable Resource<Model> blockDarkOakButtonPressed() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakDoorBottomLeft() {
+    default @Nullable Resource<Model> blockDarkOakDoorBottomLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakDoorBottomLeftOpen() {
+    default @Nullable Resource<Model> blockDarkOakDoorBottomLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakDoorBottomRight() {
+    default @Nullable Resource<Model> blockDarkOakDoorBottomRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakDoorBottomRightOpen() {
+    default @Nullable Resource<Model> blockDarkOakDoorBottomRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakDoorTopLeft() {
+    default @Nullable Resource<Model> blockDarkOakDoorTopLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakDoorTopLeftOpen() {
+    default @Nullable Resource<Model> blockDarkOakDoorTopLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakDoorTopRight() {
+    default @Nullable Resource<Model> blockDarkOakDoorTopRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakDoorTopRightOpen() {
+    default @Nullable Resource<Model> blockDarkOakDoorTopRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakFenceGate() {
+    default @Nullable Resource<Model> blockDarkOakFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakFenceGateOpen() {
+    default @Nullable Resource<Model> blockDarkOakFenceGateOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakFenceGateWall() {
+    default @Nullable Resource<Model> blockDarkOakFenceGateWall() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakFenceGateWallOpen() {
+    default @Nullable Resource<Model> blockDarkOakFenceGateWallOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakFenceInventory() {
+    default @Nullable Resource<Model> blockDarkOakFenceInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakFencePost() {
+    default @Nullable Resource<Model> blockDarkOakFencePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakFenceSide() {
+    default @Nullable Resource<Model> blockDarkOakFenceSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakHangingSign() {
+    default @Nullable Resource<Model> blockDarkOakHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakHangingSignAttachedRot0() {
+    default @Nullable Resource<Model> blockDarkOakHangingSignAttachedRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakHangingSignAttachedRot1() {
+    default @Nullable Resource<Model> blockDarkOakHangingSignAttachedRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakHangingSignAttachedRot2() {
+    default @Nullable Resource<Model> blockDarkOakHangingSignAttachedRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakHangingSignAttachedRot3() {
+    default @Nullable Resource<Model> blockDarkOakHangingSignAttachedRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakHangingSignRot0() {
+    default @Nullable Resource<Model> blockDarkOakHangingSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakHangingSignRot1() {
+    default @Nullable Resource<Model> blockDarkOakHangingSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakHangingSignRot2() {
+    default @Nullable Resource<Model> blockDarkOakHangingSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakHangingSignRot3() {
+    default @Nullable Resource<Model> blockDarkOakHangingSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakLeaves() {
+    default @Nullable Resource<Model> blockDarkOakLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakLog() {
+    default @Nullable Resource<Model> blockDarkOakLog() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakLogHorizontal() {
+    default @Nullable Resource<Model> blockDarkOakLogHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakPlanks() {
+    default @Nullable Resource<Model> blockDarkOakPlanks() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakPressurePlate() {
+    default @Nullable Resource<Model> blockDarkOakPressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakPressurePlateDown() {
+    default @Nullable Resource<Model> blockDarkOakPressurePlateDown() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakSapling() {
+    default @Nullable Resource<Model> blockDarkOakSapling() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakShelf() {
+    default @Nullable Resource<Model> blockDarkOakShelf() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakShelfCenter() {
+    default @Nullable Resource<Model> blockDarkOakShelfCenter() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakShelfInventory() {
+    default @Nullable Resource<Model> blockDarkOakShelfInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakShelfLeft() {
+    default @Nullable Resource<Model> blockDarkOakShelfLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakShelfRight() {
+    default @Nullable Resource<Model> blockDarkOakShelfRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakShelfUnconnected() {
+    default @Nullable Resource<Model> blockDarkOakShelfUnconnected() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakShelfUnpowered() {
+    default @Nullable Resource<Model> blockDarkOakShelfUnpowered() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakSign() {
+    default @Nullable Resource<Model> blockDarkOakSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakSignRot0() {
+    default @Nullable Resource<Model> blockDarkOakSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakSignRot1() {
+    default @Nullable Resource<Model> blockDarkOakSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakSignRot2() {
+    default @Nullable Resource<Model> blockDarkOakSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakSignRot3() {
+    default @Nullable Resource<Model> blockDarkOakSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakSlab() {
+    default @Nullable Resource<Model> blockDarkOakSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakSlabTop() {
+    default @Nullable Resource<Model> blockDarkOakSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakStairs() {
+    default @Nullable Resource<Model> blockDarkOakStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakStairsInner() {
+    default @Nullable Resource<Model> blockDarkOakStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakStairsOuter() {
+    default @Nullable Resource<Model> blockDarkOakStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakTrapdoorBottom() {
+    default @Nullable Resource<Model> blockDarkOakTrapdoorBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakTrapdoorOpen() {
+    default @Nullable Resource<Model> blockDarkOakTrapdoorOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakTrapdoorTop() {
+    default @Nullable Resource<Model> blockDarkOakTrapdoorTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakWallHangingSign() {
+    default @Nullable Resource<Model> blockDarkOakWallHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakWallSign() {
+    default @Nullable Resource<Model> blockDarkOakWallSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkOakWood() {
+    default @Nullable Resource<Model> blockDarkOakWood() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkPrismarine() {
+    default @Nullable Resource<Model> blockDarkPrismarine() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkPrismarineSlab() {
+    default @Nullable Resource<Model> blockDarkPrismarineSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkPrismarineSlabTop() {
+    default @Nullable Resource<Model> blockDarkPrismarineSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkPrismarineStairs() {
+    default @Nullable Resource<Model> blockDarkPrismarineStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkPrismarineStairsInner() {
+    default @Nullable Resource<Model> blockDarkPrismarineStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockDarkPrismarineStairsOuter() {
+    default @Nullable Resource<Model> blockDarkPrismarineStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockDaylightDetector() {
+    default @Nullable Resource<Model> blockDaylightDetector() {
         return null;
     }
 
-    default @Nullable ModelResource blockDaylightDetectorInverted() {
+    default @Nullable Resource<Model> blockDaylightDetectorInverted() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeadBrainCoral() {
+    default @Nullable Resource<Model> blockDeadBrainCoral() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeadBrainCoralBlock() {
+    default @Nullable Resource<Model> blockDeadBrainCoralBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeadBrainCoralFan() {
+    default @Nullable Resource<Model> blockDeadBrainCoralFan() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeadBrainCoralWallFan() {
+    default @Nullable Resource<Model> blockDeadBrainCoralWallFan() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeadBubbleCoral() {
+    default @Nullable Resource<Model> blockDeadBubbleCoral() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeadBubbleCoralBlock() {
+    default @Nullable Resource<Model> blockDeadBubbleCoralBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeadBubbleCoralFan() {
+    default @Nullable Resource<Model> blockDeadBubbleCoralFan() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeadBubbleCoralWallFan() {
+    default @Nullable Resource<Model> blockDeadBubbleCoralWallFan() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeadBush() {
+    default @Nullable Resource<Model> blockDeadBush() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeadFireCoral() {
+    default @Nullable Resource<Model> blockDeadFireCoral() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeadFireCoralBlock() {
+    default @Nullable Resource<Model> blockDeadFireCoralBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeadFireCoralFan() {
+    default @Nullable Resource<Model> blockDeadFireCoralFan() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeadFireCoralWallFan() {
+    default @Nullable Resource<Model> blockDeadFireCoralWallFan() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeadHornCoral() {
+    default @Nullable Resource<Model> blockDeadHornCoral() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeadHornCoralBlock() {
+    default @Nullable Resource<Model> blockDeadHornCoralBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeadHornCoralFan() {
+    default @Nullable Resource<Model> blockDeadHornCoralFan() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeadHornCoralWallFan() {
+    default @Nullable Resource<Model> blockDeadHornCoralWallFan() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeadSeaPickle() {
+    default @Nullable Resource<Model> blockDeadSeaPickle() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeadTubeCoral() {
+    default @Nullable Resource<Model> blockDeadTubeCoral() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeadTubeCoralBlock() {
+    default @Nullable Resource<Model> blockDeadTubeCoralBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeadTubeCoralFan() {
+    default @Nullable Resource<Model> blockDeadTubeCoralFan() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeadTubeCoralWallFan() {
+    default @Nullable Resource<Model> blockDeadTubeCoralWallFan() {
         return null;
     }
 
-    default @Nullable ModelResource blockDecoratedPot() {
+    default @Nullable Resource<Model> blockDecoratedPot() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslate() {
+    default @Nullable Resource<Model> blockDeepslate() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateBrickSlab() {
+    default @Nullable Resource<Model> blockDeepslateBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateBrickSlabTop() {
+    default @Nullable Resource<Model> blockDeepslateBrickSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateBrickStairs() {
+    default @Nullable Resource<Model> blockDeepslateBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateBrickStairsInner() {
+    default @Nullable Resource<Model> blockDeepslateBrickStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateBrickStairsOuter() {
+    default @Nullable Resource<Model> blockDeepslateBrickStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateBrickWallInventory() {
+    default @Nullable Resource<Model> blockDeepslateBrickWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateBrickWallPost() {
+    default @Nullable Resource<Model> blockDeepslateBrickWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateBrickWallSide() {
+    default @Nullable Resource<Model> blockDeepslateBrickWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateBrickWallSideTall() {
+    default @Nullable Resource<Model> blockDeepslateBrickWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateBricks() {
+    default @Nullable Resource<Model> blockDeepslateBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateCoalOre() {
+    default @Nullable Resource<Model> blockDeepslateCoalOre() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateCopperOre() {
+    default @Nullable Resource<Model> blockDeepslateCopperOre() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateDiamondOre() {
+    default @Nullable Resource<Model> blockDeepslateDiamondOre() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateEmeraldOre() {
+    default @Nullable Resource<Model> blockDeepslateEmeraldOre() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateGoldOre() {
+    default @Nullable Resource<Model> blockDeepslateGoldOre() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateIronOre() {
+    default @Nullable Resource<Model> blockDeepslateIronOre() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateLapisOre() {
+    default @Nullable Resource<Model> blockDeepslateLapisOre() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateMirrored() {
+    default @Nullable Resource<Model> blockDeepslateMirrored() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateRedstoneOre() {
+    default @Nullable Resource<Model> blockDeepslateRedstoneOre() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateTileSlab() {
+    default @Nullable Resource<Model> blockDeepslateTileSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateTileSlabTop() {
+    default @Nullable Resource<Model> blockDeepslateTileSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateTileStairs() {
+    default @Nullable Resource<Model> blockDeepslateTileStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateTileStairsInner() {
+    default @Nullable Resource<Model> blockDeepslateTileStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateTileStairsOuter() {
+    default @Nullable Resource<Model> blockDeepslateTileStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateTileWallInventory() {
+    default @Nullable Resource<Model> blockDeepslateTileWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateTileWallPost() {
+    default @Nullable Resource<Model> blockDeepslateTileWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateTileWallSide() {
+    default @Nullable Resource<Model> blockDeepslateTileWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateTileWallSideTall() {
+    default @Nullable Resource<Model> blockDeepslateTileWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockDeepslateTiles() {
+    default @Nullable Resource<Model> blockDeepslateTiles() {
         return null;
     }
 
-    default @Nullable ModelResource blockDetectorRail() {
+    default @Nullable Resource<Model> blockDetectorRail() {
         return null;
     }
 
-    default @Nullable ModelResource blockDetectorRailOn() {
+    default @Nullable Resource<Model> blockDetectorRailOn() {
         return null;
     }
 
-    default @Nullable ModelResource blockDetectorRailOnRaisedNe() {
+    default @Nullable Resource<Model> blockDetectorRailOnRaisedNe() {
         return null;
     }
 
-    default @Nullable ModelResource blockDetectorRailOnRaisedSw() {
+    default @Nullable Resource<Model> blockDetectorRailOnRaisedSw() {
         return null;
     }
 
-    default @Nullable ModelResource blockDetectorRailRaisedNe() {
+    default @Nullable Resource<Model> blockDetectorRailRaisedNe() {
         return null;
     }
 
-    default @Nullable ModelResource blockDetectorRailRaisedSw() {
+    default @Nullable Resource<Model> blockDetectorRailRaisedSw() {
         return null;
     }
 
-    default @Nullable ModelResource blockDiamondBlock() {
+    default @Nullable Resource<Model> blockDiamondBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockDiamondOre() {
+    default @Nullable Resource<Model> blockDiamondOre() {
         return null;
     }
 
-    default @Nullable ModelResource blockDiorite() {
+    default @Nullable Resource<Model> blockDiorite() {
         return null;
     }
 
-    default @Nullable ModelResource blockDioriteSlab() {
+    default @Nullable Resource<Model> blockDioriteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockDioriteSlabTop() {
+    default @Nullable Resource<Model> blockDioriteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockDioriteStairs() {
+    default @Nullable Resource<Model> blockDioriteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockDioriteStairsInner() {
+    default @Nullable Resource<Model> blockDioriteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockDioriteStairsOuter() {
+    default @Nullable Resource<Model> blockDioriteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockDioriteWallInventory() {
+    default @Nullable Resource<Model> blockDioriteWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockDioriteWallPost() {
+    default @Nullable Resource<Model> blockDioriteWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockDioriteWallSide() {
+    default @Nullable Resource<Model> blockDioriteWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockDioriteWallSideTall() {
+    default @Nullable Resource<Model> blockDioriteWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockDirt() {
+    default @Nullable Resource<Model> blockDirt() {
         return null;
     }
 
-    default @Nullable ModelResource blockDirtPath() {
+    default @Nullable Resource<Model> blockDirtPath() {
         return null;
     }
 
-    default @Nullable ModelResource blockDispenser() {
+    default @Nullable Resource<Model> blockDispenser() {
         return null;
     }
 
-    default @Nullable ModelResource blockDispenserVertical() {
+    default @Nullable Resource<Model> blockDispenserVertical() {
         return null;
     }
 
-    default @Nullable ModelResource blockDoorBottomLeft() {
+    default @Nullable Resource<Model> blockDoorBottomLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockDoorBottomLeftOpen() {
+    default @Nullable Resource<Model> blockDoorBottomLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockDoorBottomRight() {
+    default @Nullable Resource<Model> blockDoorBottomRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockDoorBottomRightOpen() {
+    default @Nullable Resource<Model> blockDoorBottomRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockDoorTopLeft() {
+    default @Nullable Resource<Model> blockDoorTopLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockDoorTopLeftOpen() {
+    default @Nullable Resource<Model> blockDoorTopLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockDoorTopRight() {
+    default @Nullable Resource<Model> blockDoorTopRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockDoorTopRightOpen() {
+    default @Nullable Resource<Model> blockDoorTopRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockDragonEgg() {
+    default @Nullable Resource<Model> blockDragonEgg() {
         return null;
     }
 
-    default @Nullable ModelResource blockDriedGhast() {
+    default @Nullable Resource<Model> blockDriedGhast() {
         return null;
     }
 
-    default @Nullable ModelResource blockDriedGhastHydration0() {
+    default @Nullable Resource<Model> blockDriedGhastHydration0() {
         return null;
     }
 
-    default @Nullable ModelResource blockDriedGhastHydration1() {
+    default @Nullable Resource<Model> blockDriedGhastHydration1() {
         return null;
     }
 
-    default @Nullable ModelResource blockDriedGhastHydration2() {
+    default @Nullable Resource<Model> blockDriedGhastHydration2() {
         return null;
     }
 
-    default @Nullable ModelResource blockDriedGhastHydration3() {
+    default @Nullable Resource<Model> blockDriedGhastHydration3() {
         return null;
     }
 
-    default @Nullable ModelResource blockDriedKelpBlock() {
+    default @Nullable Resource<Model> blockDriedKelpBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockDripstoneBlock() {
+    default @Nullable Resource<Model> blockDripstoneBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockDropper() {
+    default @Nullable Resource<Model> blockDropper() {
         return null;
     }
 
-    default @Nullable ModelResource blockDropperVertical() {
+    default @Nullable Resource<Model> blockDropperVertical() {
         return null;
     }
 
-    default @Nullable ModelResource blockEmeraldBlock() {
+    default @Nullable Resource<Model> blockEmeraldBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockEmeraldOre() {
+    default @Nullable Resource<Model> blockEmeraldOre() {
         return null;
     }
 
-    default @Nullable ModelResource blockEnchantingTable() {
+    default @Nullable Resource<Model> blockEnchantingTable() {
         return null;
     }
 
-    default @Nullable ModelResource blockEndGateway() {
+    default @Nullable Resource<Model> blockEndGateway() {
         return null;
     }
 
-    default @Nullable ModelResource blockEndPortal() {
+    default @Nullable Resource<Model> blockEndPortal() {
         return null;
     }
 
-    default @Nullable ModelResource blockEndPortalFrame() {
+    default @Nullable Resource<Model> blockEndPortalFrame() {
         return null;
     }
 
-    default @Nullable ModelResource blockEndPortalFrameFilled() {
+    default @Nullable Resource<Model> blockEndPortalFrameFilled() {
         return null;
     }
 
-    default @Nullable ModelResource blockEndRod() {
+    default @Nullable Resource<Model> blockEndRod() {
         return null;
     }
 
-    default @Nullable ModelResource blockEndStone() {
+    default @Nullable Resource<Model> blockEndStone() {
         return null;
     }
 
-    default @Nullable ModelResource blockEndStoneBrickSlab() {
+    default @Nullable Resource<Model> blockEndStoneBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockEndStoneBrickSlabTop() {
+    default @Nullable Resource<Model> blockEndStoneBrickSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockEndStoneBrickStairs() {
+    default @Nullable Resource<Model> blockEndStoneBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockEndStoneBrickStairsInner() {
+    default @Nullable Resource<Model> blockEndStoneBrickStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockEndStoneBrickStairsOuter() {
+    default @Nullable Resource<Model> blockEndStoneBrickStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockEndStoneBrickWallInventory() {
+    default @Nullable Resource<Model> blockEndStoneBrickWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockEndStoneBrickWallPost() {
+    default @Nullable Resource<Model> blockEndStoneBrickWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockEndStoneBrickWallSide() {
+    default @Nullable Resource<Model> blockEndStoneBrickWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockEndStoneBrickWallSideTall() {
+    default @Nullable Resource<Model> blockEndStoneBrickWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockEndStoneBricks() {
+    default @Nullable Resource<Model> blockEndStoneBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockEnderChest() {
+    default @Nullable Resource<Model> blockEnderChest() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedChiseledCopper() {
+    default @Nullable Resource<Model> blockExposedChiseledCopper() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopper() {
+    default @Nullable Resource<Model> blockExposedCopper() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperBarsCap() {
+    default @Nullable Resource<Model> blockExposedCopperBarsCap() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperBarsCapAlt() {
+    default @Nullable Resource<Model> blockExposedCopperBarsCapAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperBarsPost() {
+    default @Nullable Resource<Model> blockExposedCopperBarsPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperBarsPostEnds() {
+    default @Nullable Resource<Model> blockExposedCopperBarsPostEnds() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperBarsSide() {
+    default @Nullable Resource<Model> blockExposedCopperBarsSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperBarsSideAlt() {
+    default @Nullable Resource<Model> blockExposedCopperBarsSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperBulb() {
+    default @Nullable Resource<Model> blockExposedCopperBulb() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperBulbLit() {
+    default @Nullable Resource<Model> blockExposedCopperBulbLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperBulbLitPowered() {
+    default @Nullable Resource<Model> blockExposedCopperBulbLitPowered() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperBulbPowered() {
+    default @Nullable Resource<Model> blockExposedCopperBulbPowered() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperChain() {
+    default @Nullable Resource<Model> blockExposedCopperChain() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperChest() {
+    default @Nullable Resource<Model> blockExposedCopperChest() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperDoorBottomLeft() {
+    default @Nullable Resource<Model> blockExposedCopperDoorBottomLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperDoorBottomLeftOpen() {
+    default @Nullable Resource<Model> blockExposedCopperDoorBottomLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperDoorBottomRight() {
+    default @Nullable Resource<Model> blockExposedCopperDoorBottomRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperDoorBottomRightOpen() {
+    default @Nullable Resource<Model> blockExposedCopperDoorBottomRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperDoorTopLeft() {
+    default @Nullable Resource<Model> blockExposedCopperDoorTopLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperDoorTopLeftOpen() {
+    default @Nullable Resource<Model> blockExposedCopperDoorTopLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperDoorTopRight() {
+    default @Nullable Resource<Model> blockExposedCopperDoorTopRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperDoorTopRightOpen() {
+    default @Nullable Resource<Model> blockExposedCopperDoorTopRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperGolemStatue() {
+    default @Nullable Resource<Model> blockExposedCopperGolemStatue() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperGrate() {
+    default @Nullable Resource<Model> blockExposedCopperGrate() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperLantern() {
+    default @Nullable Resource<Model> blockExposedCopperLantern() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperLanternHanging() {
+    default @Nullable Resource<Model> blockExposedCopperLanternHanging() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperTrapdoorBottom() {
+    default @Nullable Resource<Model> blockExposedCopperTrapdoorBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperTrapdoorOpen() {
+    default @Nullable Resource<Model> blockExposedCopperTrapdoorOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCopperTrapdoorTop() {
+    default @Nullable Resource<Model> blockExposedCopperTrapdoorTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCutCopper() {
+    default @Nullable Resource<Model> blockExposedCutCopper() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCutCopperSlab() {
+    default @Nullable Resource<Model> blockExposedCutCopperSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCutCopperSlabTop() {
+    default @Nullable Resource<Model> blockExposedCutCopperSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCutCopperStairs() {
+    default @Nullable Resource<Model> blockExposedCutCopperStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCutCopperStairsInner() {
+    default @Nullable Resource<Model> blockExposedCutCopperStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedCutCopperStairsOuter() {
+    default @Nullable Resource<Model> blockExposedCutCopperStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockExposedLightningRod() {
+    default @Nullable Resource<Model> blockExposedLightningRod() {
         return null;
     }
 
-    default @Nullable ModelResource blockFarmland() {
+    default @Nullable Resource<Model> blockFarmland() {
         return null;
     }
 
-    default @Nullable ModelResource blockFarmlandMoist() {
+    default @Nullable Resource<Model> blockFarmlandMoist() {
         return null;
     }
 
-    default @Nullable ModelResource blockFenceInventory() {
+    default @Nullable Resource<Model> blockFenceInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockFencePost() {
+    default @Nullable Resource<Model> blockFencePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockFenceSide() {
+    default @Nullable Resource<Model> blockFenceSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockFern() {
+    default @Nullable Resource<Model> blockFern() {
         return null;
     }
 
-    default @Nullable ModelResource blockFireCoral() {
+    default @Nullable Resource<Model> blockFireCoral() {
         return null;
     }
 
-    default @Nullable ModelResource blockFireCoralBlock() {
+    default @Nullable Resource<Model> blockFireCoralBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockFireCoralFan() {
+    default @Nullable Resource<Model> blockFireCoralFan() {
         return null;
     }
 
-    default @Nullable ModelResource blockFireCoralWallFan() {
+    default @Nullable Resource<Model> blockFireCoralWallFan() {
         return null;
     }
 
-    default @Nullable ModelResource blockFireFloor0() {
+    default @Nullable Resource<Model> blockFireFloor0() {
         return null;
     }
 
-    default @Nullable ModelResource blockFireFloor1() {
+    default @Nullable Resource<Model> blockFireFloor1() {
         return null;
     }
 
-    default @Nullable ModelResource blockFireSide0() {
+    default @Nullable Resource<Model> blockFireSide0() {
         return null;
     }
 
-    default @Nullable ModelResource blockFireSide1() {
+    default @Nullable Resource<Model> blockFireSide1() {
         return null;
     }
 
-    default @Nullable ModelResource blockFireSideAlt0() {
+    default @Nullable Resource<Model> blockFireSideAlt0() {
         return null;
     }
 
-    default @Nullable ModelResource blockFireSideAlt1() {
+    default @Nullable Resource<Model> blockFireSideAlt1() {
         return null;
     }
 
-    default @Nullable ModelResource blockFireUp0() {
+    default @Nullable Resource<Model> blockFireUp0() {
         return null;
     }
 
-    default @Nullable ModelResource blockFireUp1() {
+    default @Nullable Resource<Model> blockFireUp1() {
         return null;
     }
 
-    default @Nullable ModelResource blockFireUpAlt0() {
+    default @Nullable Resource<Model> blockFireUpAlt0() {
         return null;
     }
 
-    default @Nullable ModelResource blockFireUpAlt1() {
+    default @Nullable Resource<Model> blockFireUpAlt1() {
         return null;
     }
 
-    default @Nullable ModelResource blockFireflyBush() {
+    default @Nullable Resource<Model> blockFireflyBush() {
         return null;
     }
 
-    default @Nullable ModelResource blockFletchingTable() {
+    default @Nullable Resource<Model> blockFletchingTable() {
         return null;
     }
 
-    default @Nullable ModelResource blockFlowerPot() {
+    default @Nullable Resource<Model> blockFlowerPot() {
         return null;
     }
 
-    default @Nullable ModelResource blockFlowerPotCross() {
+    default @Nullable Resource<Model> blockFlowerPotCross() {
         return null;
     }
 
-    default @Nullable ModelResource blockFlowerPotCrossEmissive() {
+    default @Nullable Resource<Model> blockFlowerPotCrossEmissive() {
         return null;
     }
 
-    default @Nullable ModelResource blockFlowerbed1() {
+    default @Nullable Resource<Model> blockFlowerbed1() {
         return null;
     }
 
-    default @Nullable ModelResource blockFlowerbed2() {
+    default @Nullable Resource<Model> blockFlowerbed2() {
         return null;
     }
 
-    default @Nullable ModelResource blockFlowerbed3() {
+    default @Nullable Resource<Model> blockFlowerbed3() {
         return null;
     }
 
-    default @Nullable ModelResource blockFlowerbed4() {
+    default @Nullable Resource<Model> blockFlowerbed4() {
         return null;
     }
 
-    default @Nullable ModelResource blockFloweringAzalea() {
+    default @Nullable Resource<Model> blockFloweringAzalea() {
         return null;
     }
 
-    default @Nullable ModelResource blockFloweringAzaleaLeaves() {
+    default @Nullable Resource<Model> blockFloweringAzaleaLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource blockFourDeadSeaPickles() {
+    default @Nullable Resource<Model> blockFourDeadSeaPickles() {
         return null;
     }
 
-    default @Nullable ModelResource blockFourSeaPickles() {
+    default @Nullable Resource<Model> blockFourSeaPickles() {
         return null;
     }
 
-    default @Nullable ModelResource blockFourSlightlyCrackedTurtleEggs() {
+    default @Nullable Resource<Model> blockFourSlightlyCrackedTurtleEggs() {
         return null;
     }
 
-    default @Nullable ModelResource blockFourTurtleEggs() {
+    default @Nullable Resource<Model> blockFourTurtleEggs() {
         return null;
     }
 
-    default @Nullable ModelResource blockFourVeryCrackedTurtleEggs() {
+    default @Nullable Resource<Model> blockFourVeryCrackedTurtleEggs() {
         return null;
     }
 
-    default @Nullable ModelResource blockFrogspawn() {
+    default @Nullable Resource<Model> blockFrogspawn() {
         return null;
     }
 
-    default @Nullable ModelResource blockFrostedIce0() {
+    default @Nullable Resource<Model> blockFrostedIce0() {
         return null;
     }
 
-    default @Nullable ModelResource blockFrostedIce1() {
+    default @Nullable Resource<Model> blockFrostedIce1() {
         return null;
     }
 
-    default @Nullable ModelResource blockFrostedIce2() {
+    default @Nullable Resource<Model> blockFrostedIce2() {
         return null;
     }
 
-    default @Nullable ModelResource blockFrostedIce3() {
+    default @Nullable Resource<Model> blockFrostedIce3() {
         return null;
     }
 
-    default @Nullable ModelResource blockFurnace() {
+    default @Nullable Resource<Model> blockFurnace() {
         return null;
     }
 
-    default @Nullable ModelResource blockFurnaceOn() {
+    default @Nullable Resource<Model> blockFurnaceOn() {
         return null;
     }
 
-    default @Nullable ModelResource blockGildedBlackstone() {
+    default @Nullable Resource<Model> blockGildedBlackstone() {
         return null;
     }
 
-    default @Nullable ModelResource blockGlass() {
+    default @Nullable Resource<Model> blockGlass() {
         return null;
     }
 
-    default @Nullable ModelResource blockGlassPaneNoside() {
+    default @Nullable Resource<Model> blockGlassPaneNoside() {
         return null;
     }
 
-    default @Nullable ModelResource blockGlassPaneNosideAlt() {
+    default @Nullable Resource<Model> blockGlassPaneNosideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockGlassPanePost() {
+    default @Nullable Resource<Model> blockGlassPanePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockGlassPaneSide() {
+    default @Nullable Resource<Model> blockGlassPaneSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockGlassPaneSideAlt() {
+    default @Nullable Resource<Model> blockGlassPaneSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockGlowItemFrame() {
+    default @Nullable Resource<Model> blockGlowItemFrame() {
         return null;
     }
 
-    default @Nullable ModelResource blockGlowItemFrameMap() {
+    default @Nullable Resource<Model> blockGlowItemFrameMap() {
         return null;
     }
 
-    default @Nullable ModelResource blockGlowLichen() {
+    default @Nullable Resource<Model> blockGlowLichen() {
         return null;
     }
 
-    default @Nullable ModelResource blockGlowstone() {
+    default @Nullable Resource<Model> blockGlowstone() {
         return null;
     }
 
-    default @Nullable ModelResource blockGoldBlock() {
+    default @Nullable Resource<Model> blockGoldBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockGoldOre() {
+    default @Nullable Resource<Model> blockGoldOre() {
         return null;
     }
 
-    default @Nullable ModelResource blockGoldenDandelion() {
+    default @Nullable Resource<Model> blockGoldenDandelion() {
         return null;
     }
 
-    default @Nullable ModelResource blockGranite() {
+    default @Nullable Resource<Model> blockGranite() {
         return null;
     }
 
-    default @Nullable ModelResource blockGraniteSlab() {
+    default @Nullable Resource<Model> blockGraniteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockGraniteSlabTop() {
+    default @Nullable Resource<Model> blockGraniteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockGraniteStairs() {
+    default @Nullable Resource<Model> blockGraniteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockGraniteStairsInner() {
+    default @Nullable Resource<Model> blockGraniteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockGraniteStairsOuter() {
+    default @Nullable Resource<Model> blockGraniteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockGraniteWallInventory() {
+    default @Nullable Resource<Model> blockGraniteWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockGraniteWallPost() {
+    default @Nullable Resource<Model> blockGraniteWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockGraniteWallSide() {
+    default @Nullable Resource<Model> blockGraniteWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockGraniteWallSideTall() {
+    default @Nullable Resource<Model> blockGraniteWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrassBlock() {
+    default @Nullable Resource<Model> blockGrassBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrassBlockSnow() {
+    default @Nullable Resource<Model> blockGrassBlockSnow() {
         return null;
     }
 
-    default @Nullable ModelResource blockGravel() {
+    default @Nullable Resource<Model> blockGravel() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayBedFoot() {
+    default @Nullable Resource<Model> blockGrayBedFoot() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayBedHead() {
+    default @Nullable Resource<Model> blockGrayBedHead() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayCandleCake() {
+    default @Nullable Resource<Model> blockGrayCandleCake() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayCandleCakeLit() {
+    default @Nullable Resource<Model> blockGrayCandleCakeLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayCandleFourCandles() {
+    default @Nullable Resource<Model> blockGrayCandleFourCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayCandleFourCandlesLit() {
+    default @Nullable Resource<Model> blockGrayCandleFourCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayCandleOneCandle() {
+    default @Nullable Resource<Model> blockGrayCandleOneCandle() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayCandleOneCandleLit() {
+    default @Nullable Resource<Model> blockGrayCandleOneCandleLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayCandleThreeCandles() {
+    default @Nullable Resource<Model> blockGrayCandleThreeCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayCandleThreeCandlesLit() {
+    default @Nullable Resource<Model> blockGrayCandleThreeCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayCandleTwoCandles() {
+    default @Nullable Resource<Model> blockGrayCandleTwoCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayCandleTwoCandlesLit() {
+    default @Nullable Resource<Model> blockGrayCandleTwoCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayCarpet() {
+    default @Nullable Resource<Model> blockGrayCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayConcrete() {
+    default @Nullable Resource<Model> blockGrayConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayConcretePowder() {
+    default @Nullable Resource<Model> blockGrayConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayConcreteSlab() {
+    default @Nullable Resource<Model> blockGrayConcreteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayConcreteSlabTop() {
+    default @Nullable Resource<Model> blockGrayConcreteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayConcreteStairs() {
+    default @Nullable Resource<Model> blockGrayConcreteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayConcreteStairsInner() {
+    default @Nullable Resource<Model> blockGrayConcreteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayConcreteStairsOuter() {
+    default @Nullable Resource<Model> blockGrayConcreteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayGlazedTerracotta() {
+    default @Nullable Resource<Model> blockGrayGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayShulkerBox() {
+    default @Nullable Resource<Model> blockGrayShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayStainedGlass() {
+    default @Nullable Resource<Model> blockGrayStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayStainedGlassPaneNoside() {
+    default @Nullable Resource<Model> blockGrayStainedGlassPaneNoside() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayStainedGlassPaneNosideAlt() {
+    default @Nullable Resource<Model> blockGrayStainedGlassPaneNosideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayStainedGlassPanePost() {
+    default @Nullable Resource<Model> blockGrayStainedGlassPanePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayStainedGlassPaneSide() {
+    default @Nullable Resource<Model> blockGrayStainedGlassPaneSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayStainedGlassPaneSideAlt() {
+    default @Nullable Resource<Model> blockGrayStainedGlassPaneSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayTerracotta() {
+    default @Nullable Resource<Model> blockGrayTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayWool() {
+    default @Nullable Resource<Model> blockGrayWool() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayWoolSlab() {
+    default @Nullable Resource<Model> blockGrayWoolSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayWoolSlabTop() {
+    default @Nullable Resource<Model> blockGrayWoolSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayWoolStairs() {
+    default @Nullable Resource<Model> blockGrayWoolStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayWoolStairsInner() {
+    default @Nullable Resource<Model> blockGrayWoolStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrayWoolStairsOuter() {
+    default @Nullable Resource<Model> blockGrayWoolStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenBedFoot() {
+    default @Nullable Resource<Model> blockGreenBedFoot() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenBedHead() {
+    default @Nullable Resource<Model> blockGreenBedHead() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenCandleCake() {
+    default @Nullable Resource<Model> blockGreenCandleCake() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenCandleCakeLit() {
+    default @Nullable Resource<Model> blockGreenCandleCakeLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenCandleFourCandles() {
+    default @Nullable Resource<Model> blockGreenCandleFourCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenCandleFourCandlesLit() {
+    default @Nullable Resource<Model> blockGreenCandleFourCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenCandleOneCandle() {
+    default @Nullable Resource<Model> blockGreenCandleOneCandle() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenCandleOneCandleLit() {
+    default @Nullable Resource<Model> blockGreenCandleOneCandleLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenCandleThreeCandles() {
+    default @Nullable Resource<Model> blockGreenCandleThreeCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenCandleThreeCandlesLit() {
+    default @Nullable Resource<Model> blockGreenCandleThreeCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenCandleTwoCandles() {
+    default @Nullable Resource<Model> blockGreenCandleTwoCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenCandleTwoCandlesLit() {
+    default @Nullable Resource<Model> blockGreenCandleTwoCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenCarpet() {
+    default @Nullable Resource<Model> blockGreenCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenConcrete() {
+    default @Nullable Resource<Model> blockGreenConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenConcretePowder() {
+    default @Nullable Resource<Model> blockGreenConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenConcreteSlab() {
+    default @Nullable Resource<Model> blockGreenConcreteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenConcreteSlabTop() {
+    default @Nullable Resource<Model> blockGreenConcreteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenConcreteStairs() {
+    default @Nullable Resource<Model> blockGreenConcreteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenConcreteStairsInner() {
+    default @Nullable Resource<Model> blockGreenConcreteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenConcreteStairsOuter() {
+    default @Nullable Resource<Model> blockGreenConcreteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenGlazedTerracotta() {
+    default @Nullable Resource<Model> blockGreenGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenShulkerBox() {
+    default @Nullable Resource<Model> blockGreenShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenStainedGlass() {
+    default @Nullable Resource<Model> blockGreenStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenStainedGlassPaneNoside() {
+    default @Nullable Resource<Model> blockGreenStainedGlassPaneNoside() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenStainedGlassPaneNosideAlt() {
+    default @Nullable Resource<Model> blockGreenStainedGlassPaneNosideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenStainedGlassPanePost() {
+    default @Nullable Resource<Model> blockGreenStainedGlassPanePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenStainedGlassPaneSide() {
+    default @Nullable Resource<Model> blockGreenStainedGlassPaneSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenStainedGlassPaneSideAlt() {
+    default @Nullable Resource<Model> blockGreenStainedGlassPaneSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenTerracotta() {
+    default @Nullable Resource<Model> blockGreenTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenWool() {
+    default @Nullable Resource<Model> blockGreenWool() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenWoolSlab() {
+    default @Nullable Resource<Model> blockGreenWoolSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenWoolSlabTop() {
+    default @Nullable Resource<Model> blockGreenWoolSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenWoolStairs() {
+    default @Nullable Resource<Model> blockGreenWoolStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenWoolStairsInner() {
+    default @Nullable Resource<Model> blockGreenWoolStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockGreenWoolStairsOuter() {
+    default @Nullable Resource<Model> blockGreenWoolStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockGrindstone() {
+    default @Nullable Resource<Model> blockGrindstone() {
         return null;
     }
 
-    default @Nullable ModelResource blockHangingRoots() {
+    default @Nullable Resource<Model> blockHangingRoots() {
         return null;
     }
 
-    default @Nullable ModelResource blockHayBlock() {
+    default @Nullable Resource<Model> blockHayBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockHayBlockHorizontal() {
+    default @Nullable Resource<Model> blockHayBlockHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockHeavyCore() {
+    default @Nullable Resource<Model> blockHeavyCore() {
         return null;
     }
 
-    default @Nullable ModelResource blockHeavyWeightedPressurePlate() {
+    default @Nullable Resource<Model> blockHeavyWeightedPressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource blockHeavyWeightedPressurePlateDown() {
+    default @Nullable Resource<Model> blockHeavyWeightedPressurePlateDown() {
         return null;
     }
 
-    default @Nullable ModelResource blockHoneyBlock() {
+    default @Nullable Resource<Model> blockHoneyBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockHoneycombBlock() {
+    default @Nullable Resource<Model> blockHoneycombBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockHopper() {
+    default @Nullable Resource<Model> blockHopper() {
         return null;
     }
 
-    default @Nullable ModelResource blockHopperSide() {
+    default @Nullable Resource<Model> blockHopperSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockHornCoral() {
+    default @Nullable Resource<Model> blockHornCoral() {
         return null;
     }
 
-    default @Nullable ModelResource blockHornCoralBlock() {
+    default @Nullable Resource<Model> blockHornCoralBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockHornCoralFan() {
+    default @Nullable Resource<Model> blockHornCoralFan() {
         return null;
     }
 
-    default @Nullable ModelResource blockHornCoralWallFan() {
+    default @Nullable Resource<Model> blockHornCoralWallFan() {
         return null;
     }
 
-    default @Nullable ModelResource blockIce() {
+    default @Nullable Resource<Model> blockIce() {
         return null;
     }
 
-    default @Nullable ModelResource blockIceCrystal() {
+    default @Nullable Resource<Model> blockIceCrystal() {
         return null;
     }
 
-    default @Nullable ModelResource blockIcicleBase() {
+    default @Nullable Resource<Model> blockIcicleBase() {
         return null;
     }
 
-    default @Nullable ModelResource blockIcicleBaseBase() {
+    default @Nullable Resource<Model> blockIcicleBaseBase() {
         return null;
     }
 
-    default @Nullable ModelResource blockIcicleBaseFrustum() {
+    default @Nullable Resource<Model> blockIcicleBaseFrustum() {
         return null;
     }
 
-    default @Nullable ModelResource blockIcicleBaseMiddle() {
+    default @Nullable Resource<Model> blockIcicleBaseMiddle() {
         return null;
     }
 
-    default @Nullable ModelResource blockIcicleBaseTip() {
+    default @Nullable Resource<Model> blockIcicleBaseTip() {
         return null;
     }
 
-    default @Nullable ModelResource blockIcicleBaseTipMerge() {
+    default @Nullable Resource<Model> blockIcicleBaseTipMerge() {
         return null;
     }
 
-    default @Nullable ModelResource blockIcicleFrustum() {
+    default @Nullable Resource<Model> blockIcicleFrustum() {
         return null;
     }
 
-    default @Nullable ModelResource blockIcicleMiddle() {
+    default @Nullable Resource<Model> blockIcicleMiddle() {
         return null;
     }
 
-    default @Nullable ModelResource blockIcicleTip() {
+    default @Nullable Resource<Model> blockIcicleTip() {
         return null;
     }
 
-    default @Nullable ModelResource blockIcicleTipMerge() {
+    default @Nullable Resource<Model> blockIcicleTipMerge() {
         return null;
     }
 
-    default @Nullable ModelResource blockInnerStairs() {
+    default @Nullable Resource<Model> blockInnerStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockIronBarsCap() {
+    default @Nullable Resource<Model> blockIronBarsCap() {
         return null;
     }
 
-    default @Nullable ModelResource blockIronBarsCapAlt() {
+    default @Nullable Resource<Model> blockIronBarsCapAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockIronBarsPost() {
+    default @Nullable Resource<Model> blockIronBarsPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockIronBarsPostEnds() {
+    default @Nullable Resource<Model> blockIronBarsPostEnds() {
         return null;
     }
 
-    default @Nullable ModelResource blockIronBarsSide() {
+    default @Nullable Resource<Model> blockIronBarsSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockIronBarsSideAlt() {
+    default @Nullable Resource<Model> blockIronBarsSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockIronBlock() {
+    default @Nullable Resource<Model> blockIronBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockIronChain() {
+    default @Nullable Resource<Model> blockIronChain() {
         return null;
     }
 
-    default @Nullable ModelResource blockIronDoorBottomLeft() {
+    default @Nullable Resource<Model> blockIronDoorBottomLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockIronDoorBottomLeftOpen() {
+    default @Nullable Resource<Model> blockIronDoorBottomLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockIronDoorBottomRight() {
+    default @Nullable Resource<Model> blockIronDoorBottomRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockIronDoorBottomRightOpen() {
+    default @Nullable Resource<Model> blockIronDoorBottomRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockIronDoorTopLeft() {
+    default @Nullable Resource<Model> blockIronDoorTopLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockIronDoorTopLeftOpen() {
+    default @Nullable Resource<Model> blockIronDoorTopLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockIronDoorTopRight() {
+    default @Nullable Resource<Model> blockIronDoorTopRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockIronDoorTopRightOpen() {
+    default @Nullable Resource<Model> blockIronDoorTopRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockIronOre() {
+    default @Nullable Resource<Model> blockIronOre() {
         return null;
     }
 
-    default @Nullable ModelResource blockIronTrapdoorBottom() {
+    default @Nullable Resource<Model> blockIronTrapdoorBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockIronTrapdoorOpen() {
+    default @Nullable Resource<Model> blockIronTrapdoorOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockIronTrapdoorTop() {
+    default @Nullable Resource<Model> blockIronTrapdoorTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockItemFrame() {
+    default @Nullable Resource<Model> blockItemFrame() {
         return null;
     }
 
-    default @Nullable ModelResource blockItemFrameMap() {
+    default @Nullable Resource<Model> blockItemFrameMap() {
         return null;
     }
 
-    default @Nullable ModelResource blockJackOLantern() {
+    default @Nullable Resource<Model> blockJackOLantern() {
         return null;
     }
 
-    default @Nullable ModelResource blockJigsaw() {
+    default @Nullable Resource<Model> blockJigsaw() {
         return null;
     }
 
-    default @Nullable ModelResource blockJukebox() {
+    default @Nullable Resource<Model> blockJukebox() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleButton() {
+    default @Nullable Resource<Model> blockJungleButton() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleButtonInventory() {
+    default @Nullable Resource<Model> blockJungleButtonInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleButtonPressed() {
+    default @Nullable Resource<Model> blockJungleButtonPressed() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleDoorBottomLeft() {
+    default @Nullable Resource<Model> blockJungleDoorBottomLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleDoorBottomLeftOpen() {
+    default @Nullable Resource<Model> blockJungleDoorBottomLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleDoorBottomRight() {
+    default @Nullable Resource<Model> blockJungleDoorBottomRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleDoorBottomRightOpen() {
+    default @Nullable Resource<Model> blockJungleDoorBottomRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleDoorTopLeft() {
+    default @Nullable Resource<Model> blockJungleDoorTopLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleDoorTopLeftOpen() {
+    default @Nullable Resource<Model> blockJungleDoorTopLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleDoorTopRight() {
+    default @Nullable Resource<Model> blockJungleDoorTopRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleDoorTopRightOpen() {
+    default @Nullable Resource<Model> blockJungleDoorTopRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleFenceGate() {
+    default @Nullable Resource<Model> blockJungleFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleFenceGateOpen() {
+    default @Nullable Resource<Model> blockJungleFenceGateOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleFenceGateWall() {
+    default @Nullable Resource<Model> blockJungleFenceGateWall() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleFenceGateWallOpen() {
+    default @Nullable Resource<Model> blockJungleFenceGateWallOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleFenceInventory() {
+    default @Nullable Resource<Model> blockJungleFenceInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleFencePost() {
+    default @Nullable Resource<Model> blockJungleFencePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleFenceSide() {
+    default @Nullable Resource<Model> blockJungleFenceSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleHangingSign() {
+    default @Nullable Resource<Model> blockJungleHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleHangingSignAttachedRot0() {
+    default @Nullable Resource<Model> blockJungleHangingSignAttachedRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleHangingSignAttachedRot1() {
+    default @Nullable Resource<Model> blockJungleHangingSignAttachedRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleHangingSignAttachedRot2() {
+    default @Nullable Resource<Model> blockJungleHangingSignAttachedRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleHangingSignAttachedRot3() {
+    default @Nullable Resource<Model> blockJungleHangingSignAttachedRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleHangingSignRot0() {
+    default @Nullable Resource<Model> blockJungleHangingSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleHangingSignRot1() {
+    default @Nullable Resource<Model> blockJungleHangingSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleHangingSignRot2() {
+    default @Nullable Resource<Model> blockJungleHangingSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleHangingSignRot3() {
+    default @Nullable Resource<Model> blockJungleHangingSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleLeaves() {
+    default @Nullable Resource<Model> blockJungleLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleLog() {
+    default @Nullable Resource<Model> blockJungleLog() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleLogHorizontal() {
+    default @Nullable Resource<Model> blockJungleLogHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockJunglePlanks() {
+    default @Nullable Resource<Model> blockJunglePlanks() {
         return null;
     }
 
-    default @Nullable ModelResource blockJunglePressurePlate() {
+    default @Nullable Resource<Model> blockJunglePressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource blockJunglePressurePlateDown() {
+    default @Nullable Resource<Model> blockJunglePressurePlateDown() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleSapling() {
+    default @Nullable Resource<Model> blockJungleSapling() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleShelf() {
+    default @Nullable Resource<Model> blockJungleShelf() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleShelfCenter() {
+    default @Nullable Resource<Model> blockJungleShelfCenter() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleShelfInventory() {
+    default @Nullable Resource<Model> blockJungleShelfInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleShelfLeft() {
+    default @Nullable Resource<Model> blockJungleShelfLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleShelfRight() {
+    default @Nullable Resource<Model> blockJungleShelfRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleShelfUnconnected() {
+    default @Nullable Resource<Model> blockJungleShelfUnconnected() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleShelfUnpowered() {
+    default @Nullable Resource<Model> blockJungleShelfUnpowered() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleSign() {
+    default @Nullable Resource<Model> blockJungleSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleSignRot0() {
+    default @Nullable Resource<Model> blockJungleSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleSignRot1() {
+    default @Nullable Resource<Model> blockJungleSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleSignRot2() {
+    default @Nullable Resource<Model> blockJungleSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleSignRot3() {
+    default @Nullable Resource<Model> blockJungleSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleSlab() {
+    default @Nullable Resource<Model> blockJungleSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleSlabTop() {
+    default @Nullable Resource<Model> blockJungleSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleStairs() {
+    default @Nullable Resource<Model> blockJungleStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleStairsInner() {
+    default @Nullable Resource<Model> blockJungleStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleStairsOuter() {
+    default @Nullable Resource<Model> blockJungleStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleTrapdoorBottom() {
+    default @Nullable Resource<Model> blockJungleTrapdoorBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleTrapdoorOpen() {
+    default @Nullable Resource<Model> blockJungleTrapdoorOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleTrapdoorTop() {
+    default @Nullable Resource<Model> blockJungleTrapdoorTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleWallHangingSign() {
+    default @Nullable Resource<Model> blockJungleWallHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleWallSign() {
+    default @Nullable Resource<Model> blockJungleWallSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockJungleWood() {
+    default @Nullable Resource<Model> blockJungleWood() {
         return null;
     }
 
-    default @Nullable ModelResource blockKelp() {
+    default @Nullable Resource<Model> blockKelp() {
         return null;
     }
 
-    default @Nullable ModelResource blockKelpPlant() {
+    default @Nullable Resource<Model> blockKelpPlant() {
         return null;
     }
 
-    default @Nullable ModelResource blockLadder() {
+    default @Nullable Resource<Model> blockLadder() {
         return null;
     }
 
-    default @Nullable ModelResource blockLantern() {
+    default @Nullable Resource<Model> blockLantern() {
         return null;
     }
 
-    default @Nullable ModelResource blockLanternHanging() {
+    default @Nullable Resource<Model> blockLanternHanging() {
         return null;
     }
 
-    default @Nullable ModelResource blockLapisBlock() {
+    default @Nullable Resource<Model> blockLapisBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockLapisOre() {
+    default @Nullable Resource<Model> blockLapisOre() {
         return null;
     }
 
-    default @Nullable ModelResource blockLargeAmethystBud() {
+    default @Nullable Resource<Model> blockLargeAmethystBud() {
         return null;
     }
 
-    default @Nullable ModelResource blockLargeFernBottom() {
+    default @Nullable Resource<Model> blockLargeFernBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockLargeFernTop() {
+    default @Nullable Resource<Model> blockLargeFernTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockLava() {
+    default @Nullable Resource<Model> blockLava() {
         return null;
     }
 
-    default @Nullable ModelResource blockLavaCauldron() {
+    default @Nullable Resource<Model> blockLavaCauldron() {
         return null;
     }
 
-    default @Nullable ModelResource blockLeafLitter1() {
+    default @Nullable Resource<Model> blockLeafLitter1() {
         return null;
     }
 
-    default @Nullable ModelResource blockLeafLitter2() {
+    default @Nullable Resource<Model> blockLeafLitter2() {
         return null;
     }
 
-    default @Nullable ModelResource blockLeafLitter3() {
+    default @Nullable Resource<Model> blockLeafLitter3() {
         return null;
     }
 
-    default @Nullable ModelResource blockLeafLitter4() {
+    default @Nullable Resource<Model> blockLeafLitter4() {
         return null;
     }
 
-    default @Nullable ModelResource blockLeaves() {
+    default @Nullable Resource<Model> blockLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource blockLectern() {
+    default @Nullable Resource<Model> blockLectern() {
         return null;
     }
 
-    default @Nullable ModelResource blockLever() {
+    default @Nullable Resource<Model> blockLever() {
         return null;
     }
 
-    default @Nullable ModelResource blockLeverOn() {
+    default @Nullable Resource<Model> blockLeverOn() {
         return null;
     }
 
-    default @Nullable ModelResource blockLight00() {
+    default @Nullable Resource<Model> blockLight00() {
         return null;
     }
 
-    default @Nullable ModelResource blockLight01() {
+    default @Nullable Resource<Model> blockLight01() {
         return null;
     }
 
-    default @Nullable ModelResource blockLight02() {
+    default @Nullable Resource<Model> blockLight02() {
         return null;
     }
 
-    default @Nullable ModelResource blockLight03() {
+    default @Nullable Resource<Model> blockLight03() {
         return null;
     }
 
-    default @Nullable ModelResource blockLight04() {
+    default @Nullable Resource<Model> blockLight04() {
         return null;
     }
 
-    default @Nullable ModelResource blockLight05() {
+    default @Nullable Resource<Model> blockLight05() {
         return null;
     }
 
-    default @Nullable ModelResource blockLight06() {
+    default @Nullable Resource<Model> blockLight06() {
         return null;
     }
 
-    default @Nullable ModelResource blockLight07() {
+    default @Nullable Resource<Model> blockLight07() {
         return null;
     }
 
-    default @Nullable ModelResource blockLight08() {
+    default @Nullable Resource<Model> blockLight08() {
         return null;
     }
 
-    default @Nullable ModelResource blockLight09() {
+    default @Nullable Resource<Model> blockLight09() {
         return null;
     }
 
-    default @Nullable ModelResource blockLight10() {
+    default @Nullable Resource<Model> blockLight10() {
         return null;
     }
 
-    default @Nullable ModelResource blockLight11() {
+    default @Nullable Resource<Model> blockLight11() {
         return null;
     }
 
-    default @Nullable ModelResource blockLight12() {
+    default @Nullable Resource<Model> blockLight12() {
         return null;
     }
 
-    default @Nullable ModelResource blockLight13() {
+    default @Nullable Resource<Model> blockLight13() {
         return null;
     }
 
-    default @Nullable ModelResource blockLight14() {
+    default @Nullable Resource<Model> blockLight14() {
         return null;
     }
 
-    default @Nullable ModelResource blockLight15() {
+    default @Nullable Resource<Model> blockLight15() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueBedFoot() {
+    default @Nullable Resource<Model> blockLightBlueBedFoot() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueBedHead() {
+    default @Nullable Resource<Model> blockLightBlueBedHead() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueCandleCake() {
+    default @Nullable Resource<Model> blockLightBlueCandleCake() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueCandleCakeLit() {
+    default @Nullable Resource<Model> blockLightBlueCandleCakeLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueCandleFourCandles() {
+    default @Nullable Resource<Model> blockLightBlueCandleFourCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueCandleFourCandlesLit() {
+    default @Nullable Resource<Model> blockLightBlueCandleFourCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueCandleOneCandle() {
+    default @Nullable Resource<Model> blockLightBlueCandleOneCandle() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueCandleOneCandleLit() {
+    default @Nullable Resource<Model> blockLightBlueCandleOneCandleLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueCandleThreeCandles() {
+    default @Nullable Resource<Model> blockLightBlueCandleThreeCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueCandleThreeCandlesLit() {
+    default @Nullable Resource<Model> blockLightBlueCandleThreeCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueCandleTwoCandles() {
+    default @Nullable Resource<Model> blockLightBlueCandleTwoCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueCandleTwoCandlesLit() {
+    default @Nullable Resource<Model> blockLightBlueCandleTwoCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueCarpet() {
+    default @Nullable Resource<Model> blockLightBlueCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueConcrete() {
+    default @Nullable Resource<Model> blockLightBlueConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueConcretePowder() {
+    default @Nullable Resource<Model> blockLightBlueConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueConcreteSlab() {
+    default @Nullable Resource<Model> blockLightBlueConcreteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueConcreteSlabTop() {
+    default @Nullable Resource<Model> blockLightBlueConcreteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueConcreteStairs() {
+    default @Nullable Resource<Model> blockLightBlueConcreteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueConcreteStairsInner() {
+    default @Nullable Resource<Model> blockLightBlueConcreteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueConcreteStairsOuter() {
+    default @Nullable Resource<Model> blockLightBlueConcreteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueGlazedTerracotta() {
+    default @Nullable Resource<Model> blockLightBlueGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueShulkerBox() {
+    default @Nullable Resource<Model> blockLightBlueShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueStainedGlass() {
+    default @Nullable Resource<Model> blockLightBlueStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueStainedGlassPaneNoside() {
+    default @Nullable Resource<Model> blockLightBlueStainedGlassPaneNoside() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueStainedGlassPaneNosideAlt() {
+    default @Nullable Resource<Model> blockLightBlueStainedGlassPaneNosideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueStainedGlassPanePost() {
+    default @Nullable Resource<Model> blockLightBlueStainedGlassPanePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueStainedGlassPaneSide() {
+    default @Nullable Resource<Model> blockLightBlueStainedGlassPaneSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueStainedGlassPaneSideAlt() {
+    default @Nullable Resource<Model> blockLightBlueStainedGlassPaneSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueTerracotta() {
+    default @Nullable Resource<Model> blockLightBlueTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueWool() {
+    default @Nullable Resource<Model> blockLightBlueWool() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueWoolSlab() {
+    default @Nullable Resource<Model> blockLightBlueWoolSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueWoolSlabTop() {
+    default @Nullable Resource<Model> blockLightBlueWoolSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueWoolStairs() {
+    default @Nullable Resource<Model> blockLightBlueWoolStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueWoolStairsInner() {
+    default @Nullable Resource<Model> blockLightBlueWoolStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightBlueWoolStairsOuter() {
+    default @Nullable Resource<Model> blockLightBlueWoolStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayBedFoot() {
+    default @Nullable Resource<Model> blockLightGrayBedFoot() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayBedHead() {
+    default @Nullable Resource<Model> blockLightGrayBedHead() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayCandleCake() {
+    default @Nullable Resource<Model> blockLightGrayCandleCake() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayCandleCakeLit() {
+    default @Nullable Resource<Model> blockLightGrayCandleCakeLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayCandleFourCandles() {
+    default @Nullable Resource<Model> blockLightGrayCandleFourCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayCandleFourCandlesLit() {
+    default @Nullable Resource<Model> blockLightGrayCandleFourCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayCandleOneCandle() {
+    default @Nullable Resource<Model> blockLightGrayCandleOneCandle() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayCandleOneCandleLit() {
+    default @Nullable Resource<Model> blockLightGrayCandleOneCandleLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayCandleThreeCandles() {
+    default @Nullable Resource<Model> blockLightGrayCandleThreeCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayCandleThreeCandlesLit() {
+    default @Nullable Resource<Model> blockLightGrayCandleThreeCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayCandleTwoCandles() {
+    default @Nullable Resource<Model> blockLightGrayCandleTwoCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayCandleTwoCandlesLit() {
+    default @Nullable Resource<Model> blockLightGrayCandleTwoCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayCarpet() {
+    default @Nullable Resource<Model> blockLightGrayCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayConcrete() {
+    default @Nullable Resource<Model> blockLightGrayConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayConcretePowder() {
+    default @Nullable Resource<Model> blockLightGrayConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayConcreteSlab() {
+    default @Nullable Resource<Model> blockLightGrayConcreteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayConcreteSlabTop() {
+    default @Nullable Resource<Model> blockLightGrayConcreteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayConcreteStairs() {
+    default @Nullable Resource<Model> blockLightGrayConcreteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayConcreteStairsInner() {
+    default @Nullable Resource<Model> blockLightGrayConcreteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayConcreteStairsOuter() {
+    default @Nullable Resource<Model> blockLightGrayConcreteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayGlazedTerracotta() {
+    default @Nullable Resource<Model> blockLightGrayGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayShulkerBox() {
+    default @Nullable Resource<Model> blockLightGrayShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayStainedGlass() {
+    default @Nullable Resource<Model> blockLightGrayStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayStainedGlassPaneNoside() {
+    default @Nullable Resource<Model> blockLightGrayStainedGlassPaneNoside() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayStainedGlassPaneNosideAlt() {
+    default @Nullable Resource<Model> blockLightGrayStainedGlassPaneNosideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayStainedGlassPanePost() {
+    default @Nullable Resource<Model> blockLightGrayStainedGlassPanePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayStainedGlassPaneSide() {
+    default @Nullable Resource<Model> blockLightGrayStainedGlassPaneSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayStainedGlassPaneSideAlt() {
+    default @Nullable Resource<Model> blockLightGrayStainedGlassPaneSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayTerracotta() {
+    default @Nullable Resource<Model> blockLightGrayTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayWool() {
+    default @Nullable Resource<Model> blockLightGrayWool() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayWoolSlab() {
+    default @Nullable Resource<Model> blockLightGrayWoolSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayWoolSlabTop() {
+    default @Nullable Resource<Model> blockLightGrayWoolSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayWoolStairs() {
+    default @Nullable Resource<Model> blockLightGrayWoolStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayWoolStairsInner() {
+    default @Nullable Resource<Model> blockLightGrayWoolStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightGrayWoolStairsOuter() {
+    default @Nullable Resource<Model> blockLightGrayWoolStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightWeightedPressurePlate() {
+    default @Nullable Resource<Model> blockLightWeightedPressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightWeightedPressurePlateDown() {
+    default @Nullable Resource<Model> blockLightWeightedPressurePlateDown() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightningRod() {
+    default @Nullable Resource<Model> blockLightningRod() {
         return null;
     }
 
-    default @Nullable ModelResource blockLightningRodOn() {
+    default @Nullable Resource<Model> blockLightningRodOn() {
         return null;
     }
 
-    default @Nullable ModelResource blockLilacBottom() {
+    default @Nullable Resource<Model> blockLilacBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockLilacTop() {
+    default @Nullable Resource<Model> blockLilacTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockLilyOfTheValley() {
+    default @Nullable Resource<Model> blockLilyOfTheValley() {
         return null;
     }
 
-    default @Nullable ModelResource blockLilyPad() {
+    default @Nullable Resource<Model> blockLilyPad() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeBedFoot() {
+    default @Nullable Resource<Model> blockLimeBedFoot() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeBedHead() {
+    default @Nullable Resource<Model> blockLimeBedHead() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeCandleCake() {
+    default @Nullable Resource<Model> blockLimeCandleCake() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeCandleCakeLit() {
+    default @Nullable Resource<Model> blockLimeCandleCakeLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeCandleFourCandles() {
+    default @Nullable Resource<Model> blockLimeCandleFourCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeCandleFourCandlesLit() {
+    default @Nullable Resource<Model> blockLimeCandleFourCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeCandleOneCandle() {
+    default @Nullable Resource<Model> blockLimeCandleOneCandle() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeCandleOneCandleLit() {
+    default @Nullable Resource<Model> blockLimeCandleOneCandleLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeCandleThreeCandles() {
+    default @Nullable Resource<Model> blockLimeCandleThreeCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeCandleThreeCandlesLit() {
+    default @Nullable Resource<Model> blockLimeCandleThreeCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeCandleTwoCandles() {
+    default @Nullable Resource<Model> blockLimeCandleTwoCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeCandleTwoCandlesLit() {
+    default @Nullable Resource<Model> blockLimeCandleTwoCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeCarpet() {
+    default @Nullable Resource<Model> blockLimeCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeConcrete() {
+    default @Nullable Resource<Model> blockLimeConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeConcretePowder() {
+    default @Nullable Resource<Model> blockLimeConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeConcreteSlab() {
+    default @Nullable Resource<Model> blockLimeConcreteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeConcreteSlabTop() {
+    default @Nullable Resource<Model> blockLimeConcreteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeConcreteStairs() {
+    default @Nullable Resource<Model> blockLimeConcreteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeConcreteStairsInner() {
+    default @Nullable Resource<Model> blockLimeConcreteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeConcreteStairsOuter() {
+    default @Nullable Resource<Model> blockLimeConcreteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeGlazedTerracotta() {
+    default @Nullable Resource<Model> blockLimeGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeShulkerBox() {
+    default @Nullable Resource<Model> blockLimeShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeStainedGlass() {
+    default @Nullable Resource<Model> blockLimeStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeStainedGlassPaneNoside() {
+    default @Nullable Resource<Model> blockLimeStainedGlassPaneNoside() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeStainedGlassPaneNosideAlt() {
+    default @Nullable Resource<Model> blockLimeStainedGlassPaneNosideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeStainedGlassPanePost() {
+    default @Nullable Resource<Model> blockLimeStainedGlassPanePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeStainedGlassPaneSide() {
+    default @Nullable Resource<Model> blockLimeStainedGlassPaneSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeStainedGlassPaneSideAlt() {
+    default @Nullable Resource<Model> blockLimeStainedGlassPaneSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeTerracotta() {
+    default @Nullable Resource<Model> blockLimeTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeWool() {
+    default @Nullable Resource<Model> blockLimeWool() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeWoolSlab() {
+    default @Nullable Resource<Model> blockLimeWoolSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeWoolSlabTop() {
+    default @Nullable Resource<Model> blockLimeWoolSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeWoolStairs() {
+    default @Nullable Resource<Model> blockLimeWoolStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeWoolStairsInner() {
+    default @Nullable Resource<Model> blockLimeWoolStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockLimeWoolStairsOuter() {
+    default @Nullable Resource<Model> blockLimeWoolStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockLodestone() {
+    default @Nullable Resource<Model> blockLodestone() {
         return null;
     }
 
-    default @Nullable ModelResource blockLoom() {
+    default @Nullable Resource<Model> blockLoom() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaBedFoot() {
+    default @Nullable Resource<Model> blockMagentaBedFoot() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaBedHead() {
+    default @Nullable Resource<Model> blockMagentaBedHead() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaCandleCake() {
+    default @Nullable Resource<Model> blockMagentaCandleCake() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaCandleCakeLit() {
+    default @Nullable Resource<Model> blockMagentaCandleCakeLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaCandleFourCandles() {
+    default @Nullable Resource<Model> blockMagentaCandleFourCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaCandleFourCandlesLit() {
+    default @Nullable Resource<Model> blockMagentaCandleFourCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaCandleOneCandle() {
+    default @Nullable Resource<Model> blockMagentaCandleOneCandle() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaCandleOneCandleLit() {
+    default @Nullable Resource<Model> blockMagentaCandleOneCandleLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaCandleThreeCandles() {
+    default @Nullable Resource<Model> blockMagentaCandleThreeCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaCandleThreeCandlesLit() {
+    default @Nullable Resource<Model> blockMagentaCandleThreeCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaCandleTwoCandles() {
+    default @Nullable Resource<Model> blockMagentaCandleTwoCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaCandleTwoCandlesLit() {
+    default @Nullable Resource<Model> blockMagentaCandleTwoCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaCarpet() {
+    default @Nullable Resource<Model> blockMagentaCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaConcrete() {
+    default @Nullable Resource<Model> blockMagentaConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaConcretePowder() {
+    default @Nullable Resource<Model> blockMagentaConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaConcreteSlab() {
+    default @Nullable Resource<Model> blockMagentaConcreteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaConcreteSlabTop() {
+    default @Nullable Resource<Model> blockMagentaConcreteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaConcreteStairs() {
+    default @Nullable Resource<Model> blockMagentaConcreteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaConcreteStairsInner() {
+    default @Nullable Resource<Model> blockMagentaConcreteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaConcreteStairsOuter() {
+    default @Nullable Resource<Model> blockMagentaConcreteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaGlazedTerracotta() {
+    default @Nullable Resource<Model> blockMagentaGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaShulkerBox() {
+    default @Nullable Resource<Model> blockMagentaShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaStainedGlass() {
+    default @Nullable Resource<Model> blockMagentaStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaStainedGlassPaneNoside() {
+    default @Nullable Resource<Model> blockMagentaStainedGlassPaneNoside() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaStainedGlassPaneNosideAlt() {
+    default @Nullable Resource<Model> blockMagentaStainedGlassPaneNosideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaStainedGlassPanePost() {
+    default @Nullable Resource<Model> blockMagentaStainedGlassPanePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaStainedGlassPaneSide() {
+    default @Nullable Resource<Model> blockMagentaStainedGlassPaneSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaStainedGlassPaneSideAlt() {
+    default @Nullable Resource<Model> blockMagentaStainedGlassPaneSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaTerracotta() {
+    default @Nullable Resource<Model> blockMagentaTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaWool() {
+    default @Nullable Resource<Model> blockMagentaWool() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaWoolSlab() {
+    default @Nullable Resource<Model> blockMagentaWoolSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaWoolSlabTop() {
+    default @Nullable Resource<Model> blockMagentaWoolSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaWoolStairs() {
+    default @Nullable Resource<Model> blockMagentaWoolStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaWoolStairsInner() {
+    default @Nullable Resource<Model> blockMagentaWoolStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagentaWoolStairsOuter() {
+    default @Nullable Resource<Model> blockMagentaWoolStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockMagmaBlock() {
+    default @Nullable Resource<Model> blockMagmaBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveButton() {
+    default @Nullable Resource<Model> blockMangroveButton() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveButtonInventory() {
+    default @Nullable Resource<Model> blockMangroveButtonInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveButtonPressed() {
+    default @Nullable Resource<Model> blockMangroveButtonPressed() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveDoorBottomLeft() {
+    default @Nullable Resource<Model> blockMangroveDoorBottomLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveDoorBottomLeftOpen() {
+    default @Nullable Resource<Model> blockMangroveDoorBottomLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveDoorBottomRight() {
+    default @Nullable Resource<Model> blockMangroveDoorBottomRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveDoorBottomRightOpen() {
+    default @Nullable Resource<Model> blockMangroveDoorBottomRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveDoorTopLeft() {
+    default @Nullable Resource<Model> blockMangroveDoorTopLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveDoorTopLeftOpen() {
+    default @Nullable Resource<Model> blockMangroveDoorTopLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveDoorTopRight() {
+    default @Nullable Resource<Model> blockMangroveDoorTopRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveDoorTopRightOpen() {
+    default @Nullable Resource<Model> blockMangroveDoorTopRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveFenceGate() {
+    default @Nullable Resource<Model> blockMangroveFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveFenceGateOpen() {
+    default @Nullable Resource<Model> blockMangroveFenceGateOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveFenceGateWall() {
+    default @Nullable Resource<Model> blockMangroveFenceGateWall() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveFenceGateWallOpen() {
+    default @Nullable Resource<Model> blockMangroveFenceGateWallOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveFenceInventory() {
+    default @Nullable Resource<Model> blockMangroveFenceInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveFencePost() {
+    default @Nullable Resource<Model> blockMangroveFencePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveFenceSide() {
+    default @Nullable Resource<Model> blockMangroveFenceSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveHangingSign() {
+    default @Nullable Resource<Model> blockMangroveHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveHangingSignAttachedRot0() {
+    default @Nullable Resource<Model> blockMangroveHangingSignAttachedRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveHangingSignAttachedRot1() {
+    default @Nullable Resource<Model> blockMangroveHangingSignAttachedRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveHangingSignAttachedRot2() {
+    default @Nullable Resource<Model> blockMangroveHangingSignAttachedRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveHangingSignAttachedRot3() {
+    default @Nullable Resource<Model> blockMangroveHangingSignAttachedRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveHangingSignRot0() {
+    default @Nullable Resource<Model> blockMangroveHangingSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveHangingSignRot1() {
+    default @Nullable Resource<Model> blockMangroveHangingSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveHangingSignRot2() {
+    default @Nullable Resource<Model> blockMangroveHangingSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveHangingSignRot3() {
+    default @Nullable Resource<Model> blockMangroveHangingSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveLeaves() {
+    default @Nullable Resource<Model> blockMangroveLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveLog() {
+    default @Nullable Resource<Model> blockMangroveLog() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveLogHorizontal() {
+    default @Nullable Resource<Model> blockMangroveLogHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangrovePlanks() {
+    default @Nullable Resource<Model> blockMangrovePlanks() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangrovePressurePlate() {
+    default @Nullable Resource<Model> blockMangrovePressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangrovePressurePlateDown() {
+    default @Nullable Resource<Model> blockMangrovePressurePlateDown() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangrovePropagule() {
+    default @Nullable Resource<Model> blockMangrovePropagule() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangrovePropaguleHanging0() {
+    default @Nullable Resource<Model> blockMangrovePropaguleHanging0() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangrovePropaguleHanging1() {
+    default @Nullable Resource<Model> blockMangrovePropaguleHanging1() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangrovePropaguleHanging2() {
+    default @Nullable Resource<Model> blockMangrovePropaguleHanging2() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangrovePropaguleHanging3() {
+    default @Nullable Resource<Model> blockMangrovePropaguleHanging3() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangrovePropaguleHanging4() {
+    default @Nullable Resource<Model> blockMangrovePropaguleHanging4() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveRoots() {
+    default @Nullable Resource<Model> blockMangroveRoots() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveShelf() {
+    default @Nullable Resource<Model> blockMangroveShelf() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveShelfCenter() {
+    default @Nullable Resource<Model> blockMangroveShelfCenter() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveShelfInventory() {
+    default @Nullable Resource<Model> blockMangroveShelfInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveShelfLeft() {
+    default @Nullable Resource<Model> blockMangroveShelfLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveShelfRight() {
+    default @Nullable Resource<Model> blockMangroveShelfRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveShelfUnconnected() {
+    default @Nullable Resource<Model> blockMangroveShelfUnconnected() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveShelfUnpowered() {
+    default @Nullable Resource<Model> blockMangroveShelfUnpowered() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveSign() {
+    default @Nullable Resource<Model> blockMangroveSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveSignRot0() {
+    default @Nullable Resource<Model> blockMangroveSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveSignRot1() {
+    default @Nullable Resource<Model> blockMangroveSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveSignRot2() {
+    default @Nullable Resource<Model> blockMangroveSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveSignRot3() {
+    default @Nullable Resource<Model> blockMangroveSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveSlab() {
+    default @Nullable Resource<Model> blockMangroveSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveSlabTop() {
+    default @Nullable Resource<Model> blockMangroveSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveStairs() {
+    default @Nullable Resource<Model> blockMangroveStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveStairsInner() {
+    default @Nullable Resource<Model> blockMangroveStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveStairsOuter() {
+    default @Nullable Resource<Model> blockMangroveStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveTrapdoorBottom() {
+    default @Nullable Resource<Model> blockMangroveTrapdoorBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveTrapdoorOpen() {
+    default @Nullable Resource<Model> blockMangroveTrapdoorOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveTrapdoorTop() {
+    default @Nullable Resource<Model> blockMangroveTrapdoorTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveWallHangingSign() {
+    default @Nullable Resource<Model> blockMangroveWallHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveWallSign() {
+    default @Nullable Resource<Model> blockMangroveWallSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockMangroveWood() {
+    default @Nullable Resource<Model> blockMangroveWood() {
         return null;
     }
 
-    default @Nullable ModelResource blockMediumAmethystBud() {
+    default @Nullable Resource<Model> blockMediumAmethystBud() {
         return null;
     }
 
-    default @Nullable ModelResource blockMelon() {
+    default @Nullable Resource<Model> blockMelon() {
         return null;
     }
 
-    default @Nullable ModelResource blockMelonStemStage0() {
+    default @Nullable Resource<Model> blockMelonStemStage0() {
         return null;
     }
 
-    default @Nullable ModelResource blockMelonStemStage1() {
+    default @Nullable Resource<Model> blockMelonStemStage1() {
         return null;
     }
 
-    default @Nullable ModelResource blockMelonStemStage2() {
+    default @Nullable Resource<Model> blockMelonStemStage2() {
         return null;
     }
 
-    default @Nullable ModelResource blockMelonStemStage3() {
+    default @Nullable Resource<Model> blockMelonStemStage3() {
         return null;
     }
 
-    default @Nullable ModelResource blockMelonStemStage4() {
+    default @Nullable Resource<Model> blockMelonStemStage4() {
         return null;
     }
 
-    default @Nullable ModelResource blockMelonStemStage5() {
+    default @Nullable Resource<Model> blockMelonStemStage5() {
         return null;
     }
 
-    default @Nullable ModelResource blockMelonStemStage6() {
+    default @Nullable Resource<Model> blockMelonStemStage6() {
         return null;
     }
 
-    default @Nullable ModelResource blockMelonStemStage7() {
+    default @Nullable Resource<Model> blockMelonStemStage7() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossBlock() {
+    default @Nullable Resource<Model> blockMossBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossCarpet() {
+    default @Nullable Resource<Model> blockMossCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossyCarpetSide() {
+    default @Nullable Resource<Model> blockMossyCarpetSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossyCobblestone() {
+    default @Nullable Resource<Model> blockMossyCobblestone() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossyCobblestoneSlab() {
+    default @Nullable Resource<Model> blockMossyCobblestoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossyCobblestoneSlabTop() {
+    default @Nullable Resource<Model> blockMossyCobblestoneSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossyCobblestoneStairs() {
+    default @Nullable Resource<Model> blockMossyCobblestoneStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossyCobblestoneStairsInner() {
+    default @Nullable Resource<Model> blockMossyCobblestoneStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossyCobblestoneStairsOuter() {
+    default @Nullable Resource<Model> blockMossyCobblestoneStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossyCobblestoneWallInventory() {
+    default @Nullable Resource<Model> blockMossyCobblestoneWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossyCobblestoneWallPost() {
+    default @Nullable Resource<Model> blockMossyCobblestoneWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossyCobblestoneWallSide() {
+    default @Nullable Resource<Model> blockMossyCobblestoneWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossyCobblestoneWallSideTall() {
+    default @Nullable Resource<Model> blockMossyCobblestoneWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossyStoneBrickSlab() {
+    default @Nullable Resource<Model> blockMossyStoneBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossyStoneBrickSlabTop() {
+    default @Nullable Resource<Model> blockMossyStoneBrickSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossyStoneBrickStairs() {
+    default @Nullable Resource<Model> blockMossyStoneBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossyStoneBrickStairsInner() {
+    default @Nullable Resource<Model> blockMossyStoneBrickStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossyStoneBrickStairsOuter() {
+    default @Nullable Resource<Model> blockMossyStoneBrickStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossyStoneBrickWallInventory() {
+    default @Nullable Resource<Model> blockMossyStoneBrickWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossyStoneBrickWallPost() {
+    default @Nullable Resource<Model> blockMossyStoneBrickWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossyStoneBrickWallSide() {
+    default @Nullable Resource<Model> blockMossyStoneBrickWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossyStoneBrickWallSideTall() {
+    default @Nullable Resource<Model> blockMossyStoneBrickWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockMossyStoneBricks() {
+    default @Nullable Resource<Model> blockMossyStoneBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockMovingPiston() {
+    default @Nullable Resource<Model> blockMovingPiston() {
         return null;
     }
 
-    default @Nullable ModelResource blockMud() {
+    default @Nullable Resource<Model> blockMud() {
         return null;
     }
 
-    default @Nullable ModelResource blockMudBrickSlab() {
+    default @Nullable Resource<Model> blockMudBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockMudBrickSlabTop() {
+    default @Nullable Resource<Model> blockMudBrickSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockMudBrickStairs() {
+    default @Nullable Resource<Model> blockMudBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockMudBrickStairsInner() {
+    default @Nullable Resource<Model> blockMudBrickStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockMudBrickStairsOuter() {
+    default @Nullable Resource<Model> blockMudBrickStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockMudBrickWallInventory() {
+    default @Nullable Resource<Model> blockMudBrickWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockMudBrickWallPost() {
+    default @Nullable Resource<Model> blockMudBrickWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockMudBrickWallSide() {
+    default @Nullable Resource<Model> blockMudBrickWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockMudBrickWallSideTall() {
+    default @Nullable Resource<Model> blockMudBrickWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockMudBricks() {
+    default @Nullable Resource<Model> blockMudBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockMudBricksNorthWestMirrored() {
+    default @Nullable Resource<Model> blockMudBricksNorthWestMirrored() {
         return null;
     }
 
-    default @Nullable ModelResource blockMuddyMangroveRoots() {
+    default @Nullable Resource<Model> blockMuddyMangroveRoots() {
         return null;
     }
 
-    default @Nullable ModelResource blockMushroomBlockInside() {
+    default @Nullable Resource<Model> blockMushroomBlockInside() {
         return null;
     }
 
-    default @Nullable ModelResource blockMushroomStem() {
+    default @Nullable Resource<Model> blockMushroomStem() {
         return null;
     }
 
-    default @Nullable ModelResource blockMushroomStemInventory() {
+    default @Nullable Resource<Model> blockMushroomStemInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockMycelium() {
+    default @Nullable Resource<Model> blockMycelium() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherBrickFenceInventory() {
+    default @Nullable Resource<Model> blockNetherBrickFenceInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherBrickFencePost() {
+    default @Nullable Resource<Model> blockNetherBrickFencePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherBrickFenceSide() {
+    default @Nullable Resource<Model> blockNetherBrickFenceSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherBrickSlab() {
+    default @Nullable Resource<Model> blockNetherBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherBrickSlabTop() {
+    default @Nullable Resource<Model> blockNetherBrickSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherBrickStairs() {
+    default @Nullable Resource<Model> blockNetherBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherBrickStairsInner() {
+    default @Nullable Resource<Model> blockNetherBrickStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherBrickStairsOuter() {
+    default @Nullable Resource<Model> blockNetherBrickStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherBrickWallInventory() {
+    default @Nullable Resource<Model> blockNetherBrickWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherBrickWallPost() {
+    default @Nullable Resource<Model> blockNetherBrickWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherBrickWallSide() {
+    default @Nullable Resource<Model> blockNetherBrickWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherBrickWallSideTall() {
+    default @Nullable Resource<Model> blockNetherBrickWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherBricks() {
+    default @Nullable Resource<Model> blockNetherBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherGoldOre() {
+    default @Nullable Resource<Model> blockNetherGoldOre() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherPortalEw() {
+    default @Nullable Resource<Model> blockNetherPortalEw() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherPortalNs() {
+    default @Nullable Resource<Model> blockNetherPortalNs() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherQuartzOre() {
+    default @Nullable Resource<Model> blockNetherQuartzOre() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherSprouts() {
+    default @Nullable Resource<Model> blockNetherSprouts() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherWartBlock() {
+    default @Nullable Resource<Model> blockNetherWartBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherWartStage0() {
+    default @Nullable Resource<Model> blockNetherWartStage0() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherWartStage1() {
+    default @Nullable Resource<Model> blockNetherWartStage1() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherWartStage2() {
+    default @Nullable Resource<Model> blockNetherWartStage2() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetheriteBlock() {
+    default @Nullable Resource<Model> blockNetheriteBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockNetherrack() {
+    default @Nullable Resource<Model> blockNetherrack() {
         return null;
     }
 
-    default @Nullable ModelResource blockNoteBlock() {
+    default @Nullable Resource<Model> blockNoteBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakButton() {
+    default @Nullable Resource<Model> blockOakButton() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakButtonInventory() {
+    default @Nullable Resource<Model> blockOakButtonInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakButtonPressed() {
+    default @Nullable Resource<Model> blockOakButtonPressed() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakDoorBottomLeft() {
+    default @Nullable Resource<Model> blockOakDoorBottomLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakDoorBottomLeftOpen() {
+    default @Nullable Resource<Model> blockOakDoorBottomLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakDoorBottomRight() {
+    default @Nullable Resource<Model> blockOakDoorBottomRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakDoorBottomRightOpen() {
+    default @Nullable Resource<Model> blockOakDoorBottomRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakDoorTopLeft() {
+    default @Nullable Resource<Model> blockOakDoorTopLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakDoorTopLeftOpen() {
+    default @Nullable Resource<Model> blockOakDoorTopLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakDoorTopRight() {
+    default @Nullable Resource<Model> blockOakDoorTopRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakDoorTopRightOpen() {
+    default @Nullable Resource<Model> blockOakDoorTopRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakFenceGate() {
+    default @Nullable Resource<Model> blockOakFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakFenceGateOpen() {
+    default @Nullable Resource<Model> blockOakFenceGateOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakFenceGateWall() {
+    default @Nullable Resource<Model> blockOakFenceGateWall() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakFenceGateWallOpen() {
+    default @Nullable Resource<Model> blockOakFenceGateWallOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakFenceInventory() {
+    default @Nullable Resource<Model> blockOakFenceInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakFencePost() {
+    default @Nullable Resource<Model> blockOakFencePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakFenceSide() {
+    default @Nullable Resource<Model> blockOakFenceSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakHangingSign() {
+    default @Nullable Resource<Model> blockOakHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakHangingSignAttachedRot0() {
+    default @Nullable Resource<Model> blockOakHangingSignAttachedRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakHangingSignAttachedRot1() {
+    default @Nullable Resource<Model> blockOakHangingSignAttachedRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakHangingSignAttachedRot2() {
+    default @Nullable Resource<Model> blockOakHangingSignAttachedRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakHangingSignAttachedRot3() {
+    default @Nullable Resource<Model> blockOakHangingSignAttachedRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakHangingSignRot0() {
+    default @Nullable Resource<Model> blockOakHangingSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakHangingSignRot1() {
+    default @Nullable Resource<Model> blockOakHangingSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakHangingSignRot2() {
+    default @Nullable Resource<Model> blockOakHangingSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakHangingSignRot3() {
+    default @Nullable Resource<Model> blockOakHangingSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakLeaves() {
+    default @Nullable Resource<Model> blockOakLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakLog() {
+    default @Nullable Resource<Model> blockOakLog() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakLogHorizontal() {
+    default @Nullable Resource<Model> blockOakLogHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakPlanks() {
+    default @Nullable Resource<Model> blockOakPlanks() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakPressurePlate() {
+    default @Nullable Resource<Model> blockOakPressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakPressurePlateDown() {
+    default @Nullable Resource<Model> blockOakPressurePlateDown() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakSapling() {
+    default @Nullable Resource<Model> blockOakSapling() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakShelf() {
+    default @Nullable Resource<Model> blockOakShelf() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakShelfCenter() {
+    default @Nullable Resource<Model> blockOakShelfCenter() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakShelfInventory() {
+    default @Nullable Resource<Model> blockOakShelfInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakShelfLeft() {
+    default @Nullable Resource<Model> blockOakShelfLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakShelfRight() {
+    default @Nullable Resource<Model> blockOakShelfRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakShelfUnconnected() {
+    default @Nullable Resource<Model> blockOakShelfUnconnected() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakShelfUnpowered() {
+    default @Nullable Resource<Model> blockOakShelfUnpowered() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakSign() {
+    default @Nullable Resource<Model> blockOakSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakSignRot0() {
+    default @Nullable Resource<Model> blockOakSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakSignRot1() {
+    default @Nullable Resource<Model> blockOakSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakSignRot2() {
+    default @Nullable Resource<Model> blockOakSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakSignRot3() {
+    default @Nullable Resource<Model> blockOakSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakSlab() {
+    default @Nullable Resource<Model> blockOakSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakSlabTop() {
+    default @Nullable Resource<Model> blockOakSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakStairs() {
+    default @Nullable Resource<Model> blockOakStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakStairsInner() {
+    default @Nullable Resource<Model> blockOakStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakStairsOuter() {
+    default @Nullable Resource<Model> blockOakStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakTrapdoorBottom() {
+    default @Nullable Resource<Model> blockOakTrapdoorBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakTrapdoorOpen() {
+    default @Nullable Resource<Model> blockOakTrapdoorOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakTrapdoorTop() {
+    default @Nullable Resource<Model> blockOakTrapdoorTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakWallHangingSign() {
+    default @Nullable Resource<Model> blockOakWallHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakWallSign() {
+    default @Nullable Resource<Model> blockOakWallSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockOakWood() {
+    default @Nullable Resource<Model> blockOakWood() {
         return null;
     }
 
-    default @Nullable ModelResource blockObserver() {
+    default @Nullable Resource<Model> blockObserver() {
         return null;
     }
 
-    default @Nullable ModelResource blockObserverOn() {
+    default @Nullable Resource<Model> blockObserverOn() {
         return null;
     }
 
-    default @Nullable ModelResource blockObsidian() {
+    default @Nullable Resource<Model> blockObsidian() {
         return null;
     }
 
-    default @Nullable ModelResource blockOchreFroglight() {
+    default @Nullable Resource<Model> blockOchreFroglight() {
         return null;
     }
 
-    default @Nullable ModelResource blockOchreFroglightHorizontal() {
+    default @Nullable Resource<Model> blockOchreFroglightHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockOpenEyeblossom() {
+    default @Nullable Resource<Model> blockOpenEyeblossom() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeBedFoot() {
+    default @Nullable Resource<Model> blockOrangeBedFoot() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeBedHead() {
+    default @Nullable Resource<Model> blockOrangeBedHead() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeCandleCake() {
+    default @Nullable Resource<Model> blockOrangeCandleCake() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeCandleCakeLit() {
+    default @Nullable Resource<Model> blockOrangeCandleCakeLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeCandleFourCandles() {
+    default @Nullable Resource<Model> blockOrangeCandleFourCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeCandleFourCandlesLit() {
+    default @Nullable Resource<Model> blockOrangeCandleFourCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeCandleOneCandle() {
+    default @Nullable Resource<Model> blockOrangeCandleOneCandle() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeCandleOneCandleLit() {
+    default @Nullable Resource<Model> blockOrangeCandleOneCandleLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeCandleThreeCandles() {
+    default @Nullable Resource<Model> blockOrangeCandleThreeCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeCandleThreeCandlesLit() {
+    default @Nullable Resource<Model> blockOrangeCandleThreeCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeCandleTwoCandles() {
+    default @Nullable Resource<Model> blockOrangeCandleTwoCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeCandleTwoCandlesLit() {
+    default @Nullable Resource<Model> blockOrangeCandleTwoCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeCarpet() {
+    default @Nullable Resource<Model> blockOrangeCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeConcrete() {
+    default @Nullable Resource<Model> blockOrangeConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeConcretePowder() {
+    default @Nullable Resource<Model> blockOrangeConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeConcreteSlab() {
+    default @Nullable Resource<Model> blockOrangeConcreteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeConcreteSlabTop() {
+    default @Nullable Resource<Model> blockOrangeConcreteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeConcreteStairs() {
+    default @Nullable Resource<Model> blockOrangeConcreteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeConcreteStairsInner() {
+    default @Nullable Resource<Model> blockOrangeConcreteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeConcreteStairsOuter() {
+    default @Nullable Resource<Model> blockOrangeConcreteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeGlazedTerracotta() {
+    default @Nullable Resource<Model> blockOrangeGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangePoplarLeaves() {
+    default @Nullable Resource<Model> blockOrangePoplarLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeShulkerBox() {
+    default @Nullable Resource<Model> blockOrangeShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeStainedGlass() {
+    default @Nullable Resource<Model> blockOrangeStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeStainedGlassPaneNoside() {
+    default @Nullable Resource<Model> blockOrangeStainedGlassPaneNoside() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeStainedGlassPaneNosideAlt() {
+    default @Nullable Resource<Model> blockOrangeStainedGlassPaneNosideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeStainedGlassPanePost() {
+    default @Nullable Resource<Model> blockOrangeStainedGlassPanePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeStainedGlassPaneSide() {
+    default @Nullable Resource<Model> blockOrangeStainedGlassPaneSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeStainedGlassPaneSideAlt() {
+    default @Nullable Resource<Model> blockOrangeStainedGlassPaneSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeTerracotta() {
+    default @Nullable Resource<Model> blockOrangeTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeTulip() {
+    default @Nullable Resource<Model> blockOrangeTulip() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeWool() {
+    default @Nullable Resource<Model> blockOrangeWool() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeWoolSlab() {
+    default @Nullable Resource<Model> blockOrangeWoolSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeWoolSlabTop() {
+    default @Nullable Resource<Model> blockOrangeWoolSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeWoolStairs() {
+    default @Nullable Resource<Model> blockOrangeWoolStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeWoolStairsInner() {
+    default @Nullable Resource<Model> blockOrangeWoolStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrangeWoolStairsOuter() {
+    default @Nullable Resource<Model> blockOrangeWoolStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrientable() {
+    default @Nullable Resource<Model> blockOrientable() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrientableVertical() {
+    default @Nullable Resource<Model> blockOrientableVertical() {
         return null;
     }
 
-    default @Nullable ModelResource blockOrientableWithBottom() {
+    default @Nullable Resource<Model> blockOrientableWithBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockOuterStairs() {
+    default @Nullable Resource<Model> blockOuterStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxeyeDaisy() {
+    default @Nullable Resource<Model> blockOxeyeDaisy() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedChiseledCopper() {
+    default @Nullable Resource<Model> blockOxidizedChiseledCopper() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopper() {
+    default @Nullable Resource<Model> blockOxidizedCopper() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperBarsCap() {
+    default @Nullable Resource<Model> blockOxidizedCopperBarsCap() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperBarsCapAlt() {
+    default @Nullable Resource<Model> blockOxidizedCopperBarsCapAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperBarsPost() {
+    default @Nullable Resource<Model> blockOxidizedCopperBarsPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperBarsPostEnds() {
+    default @Nullable Resource<Model> blockOxidizedCopperBarsPostEnds() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperBarsSide() {
+    default @Nullable Resource<Model> blockOxidizedCopperBarsSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperBarsSideAlt() {
+    default @Nullable Resource<Model> blockOxidizedCopperBarsSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperBulb() {
+    default @Nullable Resource<Model> blockOxidizedCopperBulb() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperBulbLit() {
+    default @Nullable Resource<Model> blockOxidizedCopperBulbLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperBulbLitPowered() {
+    default @Nullable Resource<Model> blockOxidizedCopperBulbLitPowered() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperBulbPowered() {
+    default @Nullable Resource<Model> blockOxidizedCopperBulbPowered() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperChain() {
+    default @Nullable Resource<Model> blockOxidizedCopperChain() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperChest() {
+    default @Nullable Resource<Model> blockOxidizedCopperChest() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperDoorBottomLeft() {
+    default @Nullable Resource<Model> blockOxidizedCopperDoorBottomLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperDoorBottomLeftOpen() {
+    default @Nullable Resource<Model> blockOxidizedCopperDoorBottomLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperDoorBottomRight() {
+    default @Nullable Resource<Model> blockOxidizedCopperDoorBottomRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperDoorBottomRightOpen() {
+    default @Nullable Resource<Model> blockOxidizedCopperDoorBottomRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperDoorTopLeft() {
+    default @Nullable Resource<Model> blockOxidizedCopperDoorTopLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperDoorTopLeftOpen() {
+    default @Nullable Resource<Model> blockOxidizedCopperDoorTopLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperDoorTopRight() {
+    default @Nullable Resource<Model> blockOxidizedCopperDoorTopRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperDoorTopRightOpen() {
+    default @Nullable Resource<Model> blockOxidizedCopperDoorTopRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperGolemStatue() {
+    default @Nullable Resource<Model> blockOxidizedCopperGolemStatue() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperGrate() {
+    default @Nullable Resource<Model> blockOxidizedCopperGrate() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperLantern() {
+    default @Nullable Resource<Model> blockOxidizedCopperLantern() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperLanternHanging() {
+    default @Nullable Resource<Model> blockOxidizedCopperLanternHanging() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperTrapdoorBottom() {
+    default @Nullable Resource<Model> blockOxidizedCopperTrapdoorBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperTrapdoorOpen() {
+    default @Nullable Resource<Model> blockOxidizedCopperTrapdoorOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCopperTrapdoorTop() {
+    default @Nullable Resource<Model> blockOxidizedCopperTrapdoorTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCutCopper() {
+    default @Nullable Resource<Model> blockOxidizedCutCopper() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCutCopperSlab() {
+    default @Nullable Resource<Model> blockOxidizedCutCopperSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCutCopperSlabTop() {
+    default @Nullable Resource<Model> blockOxidizedCutCopperSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCutCopperStairs() {
+    default @Nullable Resource<Model> blockOxidizedCutCopperStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCutCopperStairsInner() {
+    default @Nullable Resource<Model> blockOxidizedCutCopperStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedCutCopperStairsOuter() {
+    default @Nullable Resource<Model> blockOxidizedCutCopperStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockOxidizedLightningRod() {
+    default @Nullable Resource<Model> blockOxidizedLightningRod() {
         return null;
     }
 
-    default @Nullable ModelResource blockPackedIce() {
+    default @Nullable Resource<Model> blockPackedIce() {
         return null;
     }
 
-    default @Nullable ModelResource blockPackedIceBrickSlab() {
+    default @Nullable Resource<Model> blockPackedIceBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockPackedIceBrickSlabTop() {
+    default @Nullable Resource<Model> blockPackedIceBrickSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPackedIceBrickStairs() {
+    default @Nullable Resource<Model> blockPackedIceBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockPackedIceBrickStairsInner() {
+    default @Nullable Resource<Model> blockPackedIceBrickStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockPackedIceBrickStairsOuter() {
+    default @Nullable Resource<Model> blockPackedIceBrickStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockPackedIceBrickWallInventory() {
+    default @Nullable Resource<Model> blockPackedIceBrickWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockPackedIceBrickWallPost() {
+    default @Nullable Resource<Model> blockPackedIceBrickWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockPackedIceBrickWallSide() {
+    default @Nullable Resource<Model> blockPackedIceBrickWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockPackedIceBrickWallSideTall() {
+    default @Nullable Resource<Model> blockPackedIceBrickWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockPackedIceBricks() {
+    default @Nullable Resource<Model> blockPackedIceBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockPackedMud() {
+    default @Nullable Resource<Model> blockPackedMud() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleHangingMoss() {
+    default @Nullable Resource<Model> blockPaleHangingMoss() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleHangingMossTip() {
+    default @Nullable Resource<Model> blockPaleHangingMossTip() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleMossBlock() {
+    default @Nullable Resource<Model> blockPaleMossBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleMossCarpet() {
+    default @Nullable Resource<Model> blockPaleMossCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleMossCarpetSideSmall() {
+    default @Nullable Resource<Model> blockPaleMossCarpetSideSmall() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleMossCarpetSideTall() {
+    default @Nullable Resource<Model> blockPaleMossCarpetSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakButton() {
+    default @Nullable Resource<Model> blockPaleOakButton() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakButtonInventory() {
+    default @Nullable Resource<Model> blockPaleOakButtonInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakButtonPressed() {
+    default @Nullable Resource<Model> blockPaleOakButtonPressed() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakDoorBottomLeft() {
+    default @Nullable Resource<Model> blockPaleOakDoorBottomLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakDoorBottomLeftOpen() {
+    default @Nullable Resource<Model> blockPaleOakDoorBottomLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakDoorBottomRight() {
+    default @Nullable Resource<Model> blockPaleOakDoorBottomRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakDoorBottomRightOpen() {
+    default @Nullable Resource<Model> blockPaleOakDoorBottomRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakDoorTopLeft() {
+    default @Nullable Resource<Model> blockPaleOakDoorTopLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakDoorTopLeftOpen() {
+    default @Nullable Resource<Model> blockPaleOakDoorTopLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakDoorTopRight() {
+    default @Nullable Resource<Model> blockPaleOakDoorTopRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakDoorTopRightOpen() {
+    default @Nullable Resource<Model> blockPaleOakDoorTopRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakFenceGate() {
+    default @Nullable Resource<Model> blockPaleOakFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakFenceGateOpen() {
+    default @Nullable Resource<Model> blockPaleOakFenceGateOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakFenceGateWall() {
+    default @Nullable Resource<Model> blockPaleOakFenceGateWall() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakFenceGateWallOpen() {
+    default @Nullable Resource<Model> blockPaleOakFenceGateWallOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakFenceInventory() {
+    default @Nullable Resource<Model> blockPaleOakFenceInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakFencePost() {
+    default @Nullable Resource<Model> blockPaleOakFencePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakFenceSide() {
+    default @Nullable Resource<Model> blockPaleOakFenceSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakHangingSignAttachedRot0() {
+    default @Nullable Resource<Model> blockPaleOakHangingSignAttachedRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakHangingSignAttachedRot1() {
+    default @Nullable Resource<Model> blockPaleOakHangingSignAttachedRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakHangingSignAttachedRot2() {
+    default @Nullable Resource<Model> blockPaleOakHangingSignAttachedRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakHangingSignAttachedRot3() {
+    default @Nullable Resource<Model> blockPaleOakHangingSignAttachedRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakHangingSignRot0() {
+    default @Nullable Resource<Model> blockPaleOakHangingSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakHangingSignRot1() {
+    default @Nullable Resource<Model> blockPaleOakHangingSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakHangingSignRot2() {
+    default @Nullable Resource<Model> blockPaleOakHangingSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakHangingSignRot3() {
+    default @Nullable Resource<Model> blockPaleOakHangingSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakLeaves() {
+    default @Nullable Resource<Model> blockPaleOakLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakLog() {
+    default @Nullable Resource<Model> blockPaleOakLog() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakLogHorizontal() {
+    default @Nullable Resource<Model> blockPaleOakLogHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakPlanks() {
+    default @Nullable Resource<Model> blockPaleOakPlanks() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakPressurePlate() {
+    default @Nullable Resource<Model> blockPaleOakPressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakPressurePlateDown() {
+    default @Nullable Resource<Model> blockPaleOakPressurePlateDown() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakSapling() {
+    default @Nullable Resource<Model> blockPaleOakSapling() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakShelf() {
+    default @Nullable Resource<Model> blockPaleOakShelf() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakShelfCenter() {
+    default @Nullable Resource<Model> blockPaleOakShelfCenter() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakShelfInventory() {
+    default @Nullable Resource<Model> blockPaleOakShelfInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakShelfLeft() {
+    default @Nullable Resource<Model> blockPaleOakShelfLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakShelfRight() {
+    default @Nullable Resource<Model> blockPaleOakShelfRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakShelfUnconnected() {
+    default @Nullable Resource<Model> blockPaleOakShelfUnconnected() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakShelfUnpowered() {
+    default @Nullable Resource<Model> blockPaleOakShelfUnpowered() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakSignRot0() {
+    default @Nullable Resource<Model> blockPaleOakSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakSignRot1() {
+    default @Nullable Resource<Model> blockPaleOakSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakSignRot2() {
+    default @Nullable Resource<Model> blockPaleOakSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakSignRot3() {
+    default @Nullable Resource<Model> blockPaleOakSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakSlab() {
+    default @Nullable Resource<Model> blockPaleOakSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakSlabTop() {
+    default @Nullable Resource<Model> blockPaleOakSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakStairs() {
+    default @Nullable Resource<Model> blockPaleOakStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakStairsInner() {
+    default @Nullable Resource<Model> blockPaleOakStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakStairsOuter() {
+    default @Nullable Resource<Model> blockPaleOakStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakTrapdoorBottom() {
+    default @Nullable Resource<Model> blockPaleOakTrapdoorBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakTrapdoorOpen() {
+    default @Nullable Resource<Model> blockPaleOakTrapdoorOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakTrapdoorTop() {
+    default @Nullable Resource<Model> blockPaleOakTrapdoorTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakWallHangingSign() {
+    default @Nullable Resource<Model> blockPaleOakWallHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakWallSign() {
+    default @Nullable Resource<Model> blockPaleOakWallSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockPaleOakWood() {
+    default @Nullable Resource<Model> blockPaleOakWood() {
         return null;
     }
 
-    default @Nullable ModelResource blockPearlescentFroglight() {
+    default @Nullable Resource<Model> blockPearlescentFroglight() {
         return null;
     }
 
-    default @Nullable ModelResource blockPearlescentFroglightHorizontal() {
+    default @Nullable Resource<Model> blockPearlescentFroglightHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockPeonyBottom() {
+    default @Nullable Resource<Model> blockPeonyBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockPeonyTop() {
+    default @Nullable Resource<Model> blockPeonyTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPetrifiedOakSlab() {
+    default @Nullable Resource<Model> blockPetrifiedOakSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockPetrifiedOakSlabTop() {
+    default @Nullable Resource<Model> blockPetrifiedOakSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkBedFoot() {
+    default @Nullable Resource<Model> blockPinkBedFoot() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkBedHead() {
+    default @Nullable Resource<Model> blockPinkBedHead() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkCandleCake() {
+    default @Nullable Resource<Model> blockPinkCandleCake() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkCandleCakeLit() {
+    default @Nullable Resource<Model> blockPinkCandleCakeLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkCandleFourCandles() {
+    default @Nullable Resource<Model> blockPinkCandleFourCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkCandleFourCandlesLit() {
+    default @Nullable Resource<Model> blockPinkCandleFourCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkCandleOneCandle() {
+    default @Nullable Resource<Model> blockPinkCandleOneCandle() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkCandleOneCandleLit() {
+    default @Nullable Resource<Model> blockPinkCandleOneCandleLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkCandleThreeCandles() {
+    default @Nullable Resource<Model> blockPinkCandleThreeCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkCandleThreeCandlesLit() {
+    default @Nullable Resource<Model> blockPinkCandleThreeCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkCandleTwoCandles() {
+    default @Nullable Resource<Model> blockPinkCandleTwoCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkCandleTwoCandlesLit() {
+    default @Nullable Resource<Model> blockPinkCandleTwoCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkCarpet() {
+    default @Nullable Resource<Model> blockPinkCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkConcrete() {
+    default @Nullable Resource<Model> blockPinkConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkConcretePowder() {
+    default @Nullable Resource<Model> blockPinkConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkConcreteSlab() {
+    default @Nullable Resource<Model> blockPinkConcreteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkConcreteSlabTop() {
+    default @Nullable Resource<Model> blockPinkConcreteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkConcreteStairs() {
+    default @Nullable Resource<Model> blockPinkConcreteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkConcreteStairsInner() {
+    default @Nullable Resource<Model> blockPinkConcreteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkConcreteStairsOuter() {
+    default @Nullable Resource<Model> blockPinkConcreteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkGlazedTerracotta() {
+    default @Nullable Resource<Model> blockPinkGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkPetals1() {
+    default @Nullable Resource<Model> blockPinkPetals1() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkPetals2() {
+    default @Nullable Resource<Model> blockPinkPetals2() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkPetals3() {
+    default @Nullable Resource<Model> blockPinkPetals3() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkPetals4() {
+    default @Nullable Resource<Model> blockPinkPetals4() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkShulkerBox() {
+    default @Nullable Resource<Model> blockPinkShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkStainedGlass() {
+    default @Nullable Resource<Model> blockPinkStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkStainedGlassPaneNoside() {
+    default @Nullable Resource<Model> blockPinkStainedGlassPaneNoside() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkStainedGlassPaneNosideAlt() {
+    default @Nullable Resource<Model> blockPinkStainedGlassPaneNosideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkStainedGlassPanePost() {
+    default @Nullable Resource<Model> blockPinkStainedGlassPanePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkStainedGlassPaneSide() {
+    default @Nullable Resource<Model> blockPinkStainedGlassPaneSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkStainedGlassPaneSideAlt() {
+    default @Nullable Resource<Model> blockPinkStainedGlassPaneSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkTerracotta() {
+    default @Nullable Resource<Model> blockPinkTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkTulip() {
+    default @Nullable Resource<Model> blockPinkTulip() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkWool() {
+    default @Nullable Resource<Model> blockPinkWool() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkWoolSlab() {
+    default @Nullable Resource<Model> blockPinkWoolSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkWoolSlabTop() {
+    default @Nullable Resource<Model> blockPinkWoolSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkWoolStairs() {
+    default @Nullable Resource<Model> blockPinkWoolStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkWoolStairsInner() {
+    default @Nullable Resource<Model> blockPinkWoolStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockPinkWoolStairsOuter() {
+    default @Nullable Resource<Model> blockPinkWoolStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockPiston() {
+    default @Nullable Resource<Model> blockPiston() {
         return null;
     }
 
-    default @Nullable ModelResource blockPistonBase() {
+    default @Nullable Resource<Model> blockPistonBase() {
         return null;
     }
 
-    default @Nullable ModelResource blockPistonExtended() {
+    default @Nullable Resource<Model> blockPistonExtended() {
         return null;
     }
 
-    default @Nullable ModelResource blockPistonHead() {
+    default @Nullable Resource<Model> blockPistonHead() {
         return null;
     }
 
-    default @Nullable ModelResource blockPistonHeadShort() {
+    default @Nullable Resource<Model> blockPistonHeadShort() {
         return null;
     }
 
-    default @Nullable ModelResource blockPistonHeadShortSticky() {
+    default @Nullable Resource<Model> blockPistonHeadShortSticky() {
         return null;
     }
 
-    default @Nullable ModelResource blockPistonHeadSticky() {
+    default @Nullable Resource<Model> blockPistonHeadSticky() {
         return null;
     }
 
-    default @Nullable ModelResource blockPistonInventory() {
+    default @Nullable Resource<Model> blockPistonInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockPitcherCropBottomStage0() {
+    default @Nullable Resource<Model> blockPitcherCropBottomStage0() {
         return null;
     }
 
-    default @Nullable ModelResource blockPitcherCropBottomStage1() {
+    default @Nullable Resource<Model> blockPitcherCropBottomStage1() {
         return null;
     }
 
-    default @Nullable ModelResource blockPitcherCropBottomStage2() {
+    default @Nullable Resource<Model> blockPitcherCropBottomStage2() {
         return null;
     }
 
-    default @Nullable ModelResource blockPitcherCropBottomStage3() {
+    default @Nullable Resource<Model> blockPitcherCropBottomStage3() {
         return null;
     }
 
-    default @Nullable ModelResource blockPitcherCropBottomStage4() {
+    default @Nullable Resource<Model> blockPitcherCropBottomStage4() {
         return null;
     }
 
-    default @Nullable ModelResource blockPitcherCropTopStage0() {
+    default @Nullable Resource<Model> blockPitcherCropTopStage0() {
         return null;
     }
 
-    default @Nullable ModelResource blockPitcherCropTopStage1() {
+    default @Nullable Resource<Model> blockPitcherCropTopStage1() {
         return null;
     }
 
-    default @Nullable ModelResource blockPitcherCropTopStage2() {
+    default @Nullable Resource<Model> blockPitcherCropTopStage2() {
         return null;
     }
 
-    default @Nullable ModelResource blockPitcherCropTopStage3() {
+    default @Nullable Resource<Model> blockPitcherCropTopStage3() {
         return null;
     }
 
-    default @Nullable ModelResource blockPitcherCropTopStage4() {
+    default @Nullable Resource<Model> blockPitcherCropTopStage4() {
         return null;
     }
 
-    default @Nullable ModelResource blockPitcherPlantBottom() {
+    default @Nullable Resource<Model> blockPitcherPlantBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockPitcherPlantTop() {
+    default @Nullable Resource<Model> blockPitcherPlantTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPodzol() {
+    default @Nullable Resource<Model> blockPodzol() {
         return null;
     }
 
-    default @Nullable ModelResource blockPointedDripstone() {
+    default @Nullable Resource<Model> blockPointedDripstone() {
         return null;
     }
 
-    default @Nullable ModelResource blockPointedDripstoneDownBase() {
+    default @Nullable Resource<Model> blockPointedDripstoneDownBase() {
         return null;
     }
 
-    default @Nullable ModelResource blockPointedDripstoneDownFrustum() {
+    default @Nullable Resource<Model> blockPointedDripstoneDownFrustum() {
         return null;
     }
 
-    default @Nullable ModelResource blockPointedDripstoneDownMiddle() {
+    default @Nullable Resource<Model> blockPointedDripstoneDownMiddle() {
         return null;
     }
 
-    default @Nullable ModelResource blockPointedDripstoneDownTip() {
+    default @Nullable Resource<Model> blockPointedDripstoneDownTip() {
         return null;
     }
 
-    default @Nullable ModelResource blockPointedDripstoneDownTipMerge() {
+    default @Nullable Resource<Model> blockPointedDripstoneDownTipMerge() {
         return null;
     }
 
-    default @Nullable ModelResource blockPointedDripstoneUpBase() {
+    default @Nullable Resource<Model> blockPointedDripstoneUpBase() {
         return null;
     }
 
-    default @Nullable ModelResource blockPointedDripstoneUpFrustum() {
+    default @Nullable Resource<Model> blockPointedDripstoneUpFrustum() {
         return null;
     }
 
-    default @Nullable ModelResource blockPointedDripstoneUpMiddle() {
+    default @Nullable Resource<Model> blockPointedDripstoneUpMiddle() {
         return null;
     }
 
-    default @Nullable ModelResource blockPointedDripstoneUpTip() {
+    default @Nullable Resource<Model> blockPointedDripstoneUpTip() {
         return null;
     }
 
-    default @Nullable ModelResource blockPointedDripstoneUpTipMerge() {
+    default @Nullable Resource<Model> blockPointedDripstoneUpTipMerge() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedAndesite() {
+    default @Nullable Resource<Model> blockPolishedAndesite() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedAndesiteSlab() {
+    default @Nullable Resource<Model> blockPolishedAndesiteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedAndesiteSlabTop() {
+    default @Nullable Resource<Model> blockPolishedAndesiteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedAndesiteStairs() {
+    default @Nullable Resource<Model> blockPolishedAndesiteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedAndesiteStairsInner() {
+    default @Nullable Resource<Model> blockPolishedAndesiteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedAndesiteStairsOuter() {
+    default @Nullable Resource<Model> blockPolishedAndesiteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBasalt() {
+    default @Nullable Resource<Model> blockPolishedBasalt() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstone() {
+    default @Nullable Resource<Model> blockPolishedBlackstone() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstoneBrickSlab() {
+    default @Nullable Resource<Model> blockPolishedBlackstoneBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstoneBrickSlabTop() {
+    default @Nullable Resource<Model> blockPolishedBlackstoneBrickSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstoneBrickStairs() {
+    default @Nullable Resource<Model> blockPolishedBlackstoneBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstoneBrickStairsInner() {
+    default @Nullable Resource<Model> blockPolishedBlackstoneBrickStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstoneBrickStairsOuter() {
+    default @Nullable Resource<Model> blockPolishedBlackstoneBrickStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstoneBrickWallInventory() {
+    default @Nullable Resource<Model> blockPolishedBlackstoneBrickWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstoneBrickWallPost() {
+    default @Nullable Resource<Model> blockPolishedBlackstoneBrickWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstoneBrickWallSide() {
+    default @Nullable Resource<Model> blockPolishedBlackstoneBrickWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstoneBrickWallSideTall() {
+    default @Nullable Resource<Model> blockPolishedBlackstoneBrickWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstoneBricks() {
+    default @Nullable Resource<Model> blockPolishedBlackstoneBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstoneButton() {
+    default @Nullable Resource<Model> blockPolishedBlackstoneButton() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstoneButtonInventory() {
+    default @Nullable Resource<Model> blockPolishedBlackstoneButtonInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstoneButtonPressed() {
+    default @Nullable Resource<Model> blockPolishedBlackstoneButtonPressed() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstonePressurePlate() {
+    default @Nullable Resource<Model> blockPolishedBlackstonePressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstonePressurePlateDown() {
+    default @Nullable Resource<Model> blockPolishedBlackstonePressurePlateDown() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstoneSlab() {
+    default @Nullable Resource<Model> blockPolishedBlackstoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstoneSlabTop() {
+    default @Nullable Resource<Model> blockPolishedBlackstoneSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstoneStairs() {
+    default @Nullable Resource<Model> blockPolishedBlackstoneStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstoneStairsInner() {
+    default @Nullable Resource<Model> blockPolishedBlackstoneStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstoneStairsOuter() {
+    default @Nullable Resource<Model> blockPolishedBlackstoneStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstoneWallInventory() {
+    default @Nullable Resource<Model> blockPolishedBlackstoneWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstoneWallPost() {
+    default @Nullable Resource<Model> blockPolishedBlackstoneWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstoneWallSide() {
+    default @Nullable Resource<Model> blockPolishedBlackstoneWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedBlackstoneWallSideTall() {
+    default @Nullable Resource<Model> blockPolishedBlackstoneWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCalcite() {
+    default @Nullable Resource<Model> blockPolishedCalcite() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCalciteBrickSlab() {
+    default @Nullable Resource<Model> blockPolishedCalciteBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCalciteBrickSlabTop() {
+    default @Nullable Resource<Model> blockPolishedCalciteBrickSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCalciteBrickStairs() {
+    default @Nullable Resource<Model> blockPolishedCalciteBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCalciteBrickStairsInner() {
+    default @Nullable Resource<Model> blockPolishedCalciteBrickStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCalciteBrickStairsOuter() {
+    default @Nullable Resource<Model> blockPolishedCalciteBrickStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCalciteBrickWallInventory() {
+    default @Nullable Resource<Model> blockPolishedCalciteBrickWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCalciteBrickWallPost() {
+    default @Nullable Resource<Model> blockPolishedCalciteBrickWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCalciteBrickWallSide() {
+    default @Nullable Resource<Model> blockPolishedCalciteBrickWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCalciteBrickWallSideTall() {
+    default @Nullable Resource<Model> blockPolishedCalciteBrickWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCalciteBricks() {
+    default @Nullable Resource<Model> blockPolishedCalciteBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCalciteSlab() {
+    default @Nullable Resource<Model> blockPolishedCalciteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCalciteSlabDouble() {
+    default @Nullable Resource<Model> blockPolishedCalciteSlabDouble() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCalciteSlabTop() {
+    default @Nullable Resource<Model> blockPolishedCalciteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCalciteStairs() {
+    default @Nullable Resource<Model> blockPolishedCalciteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCalciteStairsInner() {
+    default @Nullable Resource<Model> blockPolishedCalciteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCalciteStairsOuter() {
+    default @Nullable Resource<Model> blockPolishedCalciteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCalciteWallInventory() {
+    default @Nullable Resource<Model> blockPolishedCalciteWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCalciteWallPost() {
+    default @Nullable Resource<Model> blockPolishedCalciteWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCalciteWallSide() {
+    default @Nullable Resource<Model> blockPolishedCalciteWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCalciteWallSideTall() {
+    default @Nullable Resource<Model> blockPolishedCalciteWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCinnabar() {
+    default @Nullable Resource<Model> blockPolishedCinnabar() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCinnabarSlab() {
+    default @Nullable Resource<Model> blockPolishedCinnabarSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCinnabarSlabTop() {
+    default @Nullable Resource<Model> blockPolishedCinnabarSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCinnabarStairs() {
+    default @Nullable Resource<Model> blockPolishedCinnabarStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCinnabarStairsInner() {
+    default @Nullable Resource<Model> blockPolishedCinnabarStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCinnabarStairsOuter() {
+    default @Nullable Resource<Model> blockPolishedCinnabarStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCinnabarWallInventory() {
+    default @Nullable Resource<Model> blockPolishedCinnabarWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCinnabarWallPost() {
+    default @Nullable Resource<Model> blockPolishedCinnabarWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCinnabarWallSide() {
+    default @Nullable Resource<Model> blockPolishedCinnabarWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedCinnabarWallSideTall() {
+    default @Nullable Resource<Model> blockPolishedCinnabarWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedDeepslate() {
+    default @Nullable Resource<Model> blockPolishedDeepslate() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedDeepslateSlab() {
+    default @Nullable Resource<Model> blockPolishedDeepslateSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedDeepslateSlabTop() {
+    default @Nullable Resource<Model> blockPolishedDeepslateSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedDeepslateStairs() {
+    default @Nullable Resource<Model> blockPolishedDeepslateStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedDeepslateStairsInner() {
+    default @Nullable Resource<Model> blockPolishedDeepslateStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedDeepslateStairsOuter() {
+    default @Nullable Resource<Model> blockPolishedDeepslateStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedDeepslateWallInventory() {
+    default @Nullable Resource<Model> blockPolishedDeepslateWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedDeepslateWallPost() {
+    default @Nullable Resource<Model> blockPolishedDeepslateWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedDeepslateWallSide() {
+    default @Nullable Resource<Model> blockPolishedDeepslateWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedDeepslateWallSideTall() {
+    default @Nullable Resource<Model> blockPolishedDeepslateWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedDiorite() {
+    default @Nullable Resource<Model> blockPolishedDiorite() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedDioriteSlab() {
+    default @Nullable Resource<Model> blockPolishedDioriteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedDioriteSlabTop() {
+    default @Nullable Resource<Model> blockPolishedDioriteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedDioriteStairs() {
+    default @Nullable Resource<Model> blockPolishedDioriteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedDioriteStairsInner() {
+    default @Nullable Resource<Model> blockPolishedDioriteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedDioriteStairsOuter() {
+    default @Nullable Resource<Model> blockPolishedDioriteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedGranite() {
+    default @Nullable Resource<Model> blockPolishedGranite() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedGraniteSlab() {
+    default @Nullable Resource<Model> blockPolishedGraniteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedGraniteSlabTop() {
+    default @Nullable Resource<Model> blockPolishedGraniteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedGraniteStairs() {
+    default @Nullable Resource<Model> blockPolishedGraniteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedGraniteStairsInner() {
+    default @Nullable Resource<Model> blockPolishedGraniteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedGraniteStairsOuter() {
+    default @Nullable Resource<Model> blockPolishedGraniteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedSulfur() {
+    default @Nullable Resource<Model> blockPolishedSulfur() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedSulfurSlab() {
+    default @Nullable Resource<Model> blockPolishedSulfurSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedSulfurSlabTop() {
+    default @Nullable Resource<Model> blockPolishedSulfurSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedSulfurStairs() {
+    default @Nullable Resource<Model> blockPolishedSulfurStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedSulfurStairsInner() {
+    default @Nullable Resource<Model> blockPolishedSulfurStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedSulfurStairsOuter() {
+    default @Nullable Resource<Model> blockPolishedSulfurStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedSulfurWallInventory() {
+    default @Nullable Resource<Model> blockPolishedSulfurWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedSulfurWallPost() {
+    default @Nullable Resource<Model> blockPolishedSulfurWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedSulfurWallSide() {
+    default @Nullable Resource<Model> blockPolishedSulfurWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedSulfurWallSideTall() {
+    default @Nullable Resource<Model> blockPolishedSulfurWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedTuff() {
+    default @Nullable Resource<Model> blockPolishedTuff() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedTuffSlab() {
+    default @Nullable Resource<Model> blockPolishedTuffSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedTuffSlabTop() {
+    default @Nullable Resource<Model> blockPolishedTuffSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedTuffStairs() {
+    default @Nullable Resource<Model> blockPolishedTuffStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedTuffStairsInner() {
+    default @Nullable Resource<Model> blockPolishedTuffStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedTuffStairsOuter() {
+    default @Nullable Resource<Model> blockPolishedTuffStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedTuffWallInventory() {
+    default @Nullable Resource<Model> blockPolishedTuffWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedTuffWallPost() {
+    default @Nullable Resource<Model> blockPolishedTuffWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedTuffWallSide() {
+    default @Nullable Resource<Model> blockPolishedTuffWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockPolishedTuffWallSideTall() {
+    default @Nullable Resource<Model> blockPolishedTuffWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarButton() {
+    default @Nullable Resource<Model> blockPoplarButton() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarButtonInventory() {
+    default @Nullable Resource<Model> blockPoplarButtonInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarButtonPressed() {
+    default @Nullable Resource<Model> blockPoplarButtonPressed() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarDoorBottomLeft() {
+    default @Nullable Resource<Model> blockPoplarDoorBottomLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarDoorBottomLeftOpen() {
+    default @Nullable Resource<Model> blockPoplarDoorBottomLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarDoorBottomRight() {
+    default @Nullable Resource<Model> blockPoplarDoorBottomRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarDoorBottomRightOpen() {
+    default @Nullable Resource<Model> blockPoplarDoorBottomRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarDoorTopLeft() {
+    default @Nullable Resource<Model> blockPoplarDoorTopLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarDoorTopLeftOpen() {
+    default @Nullable Resource<Model> blockPoplarDoorTopLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarDoorTopRight() {
+    default @Nullable Resource<Model> blockPoplarDoorTopRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarDoorTopRightOpen() {
+    default @Nullable Resource<Model> blockPoplarDoorTopRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarFenceGate() {
+    default @Nullable Resource<Model> blockPoplarFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarFenceGateOpen() {
+    default @Nullable Resource<Model> blockPoplarFenceGateOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarFenceGateWall() {
+    default @Nullable Resource<Model> blockPoplarFenceGateWall() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarFenceGateWallOpen() {
+    default @Nullable Resource<Model> blockPoplarFenceGateWallOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarFenceInventory() {
+    default @Nullable Resource<Model> blockPoplarFenceInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarFencePost() {
+    default @Nullable Resource<Model> blockPoplarFencePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarFenceSide() {
+    default @Nullable Resource<Model> blockPoplarFenceSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarHangingSignAttachedRot0() {
+    default @Nullable Resource<Model> blockPoplarHangingSignAttachedRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarHangingSignAttachedRot1() {
+    default @Nullable Resource<Model> blockPoplarHangingSignAttachedRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarHangingSignAttachedRot2() {
+    default @Nullable Resource<Model> blockPoplarHangingSignAttachedRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarHangingSignAttachedRot3() {
+    default @Nullable Resource<Model> blockPoplarHangingSignAttachedRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarHangingSignRot0() {
+    default @Nullable Resource<Model> blockPoplarHangingSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarHangingSignRot1() {
+    default @Nullable Resource<Model> blockPoplarHangingSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarHangingSignRot2() {
+    default @Nullable Resource<Model> blockPoplarHangingSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarHangingSignRot3() {
+    default @Nullable Resource<Model> blockPoplarHangingSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarLog() {
+    default @Nullable Resource<Model> blockPoplarLog() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarLogHorizontal() {
+    default @Nullable Resource<Model> blockPoplarLogHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarPlanks() {
+    default @Nullable Resource<Model> blockPoplarPlanks() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarPressurePlate() {
+    default @Nullable Resource<Model> blockPoplarPressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarPressurePlateDown() {
+    default @Nullable Resource<Model> blockPoplarPressurePlateDown() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarSapling() {
+    default @Nullable Resource<Model> blockPoplarSapling() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarShelf() {
+    default @Nullable Resource<Model> blockPoplarShelf() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarShelfCenter() {
+    default @Nullable Resource<Model> blockPoplarShelfCenter() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarShelfInventory() {
+    default @Nullable Resource<Model> blockPoplarShelfInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarShelfLeft() {
+    default @Nullable Resource<Model> blockPoplarShelfLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarShelfRight() {
+    default @Nullable Resource<Model> blockPoplarShelfRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarShelfUnconnected() {
+    default @Nullable Resource<Model> blockPoplarShelfUnconnected() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarShelfUnpowered() {
+    default @Nullable Resource<Model> blockPoplarShelfUnpowered() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarSignRot0() {
+    default @Nullable Resource<Model> blockPoplarSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarSignRot1() {
+    default @Nullable Resource<Model> blockPoplarSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarSignRot2() {
+    default @Nullable Resource<Model> blockPoplarSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarSignRot3() {
+    default @Nullable Resource<Model> blockPoplarSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarSlab() {
+    default @Nullable Resource<Model> blockPoplarSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarSlabTop() {
+    default @Nullable Resource<Model> blockPoplarSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarStairs() {
+    default @Nullable Resource<Model> blockPoplarStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarStairsInner() {
+    default @Nullable Resource<Model> blockPoplarStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarStairsOuter() {
+    default @Nullable Resource<Model> blockPoplarStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarTrapdoorBottom() {
+    default @Nullable Resource<Model> blockPoplarTrapdoorBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarTrapdoorOpen() {
+    default @Nullable Resource<Model> blockPoplarTrapdoorOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarTrapdoorTop() {
+    default @Nullable Resource<Model> blockPoplarTrapdoorTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarWallHangingSign() {
+    default @Nullable Resource<Model> blockPoplarWallHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarWallSign() {
+    default @Nullable Resource<Model> blockPoplarWallSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoplarWood() {
+    default @Nullable Resource<Model> blockPoplarWood() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoppy() {
+    default @Nullable Resource<Model> blockPoppy() {
         return null;
     }
 
-    default @Nullable ModelResource blockPotatoesStage0() {
+    default @Nullable Resource<Model> blockPotatoesStage0() {
         return null;
     }
 
-    default @Nullable ModelResource blockPotatoesStage1() {
+    default @Nullable Resource<Model> blockPotatoesStage1() {
         return null;
     }
 
-    default @Nullable ModelResource blockPotatoesStage2() {
+    default @Nullable Resource<Model> blockPotatoesStage2() {
         return null;
     }
 
-    default @Nullable ModelResource blockPotatoesStage3() {
+    default @Nullable Resource<Model> blockPotatoesStage3() {
         return null;
     }
 
-    default @Nullable ModelResource blockPotentSulfur() {
+    default @Nullable Resource<Model> blockPotentSulfur() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedAcaciaSapling() {
+    default @Nullable Resource<Model> blockPottedAcaciaSapling() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedAllium() {
+    default @Nullable Resource<Model> blockPottedAllium() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedAzaleaBush() {
+    default @Nullable Resource<Model> blockPottedAzaleaBush() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedAzureBluet() {
+    default @Nullable Resource<Model> blockPottedAzureBluet() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedBamboo() {
+    default @Nullable Resource<Model> blockPottedBamboo() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedBirchSapling() {
+    default @Nullable Resource<Model> blockPottedBirchSapling() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedBlueOrchid() {
+    default @Nullable Resource<Model> blockPottedBlueOrchid() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedBrownMushroom() {
+    default @Nullable Resource<Model> blockPottedBrownMushroom() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedCactus() {
+    default @Nullable Resource<Model> blockPottedCactus() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedCherrySapling() {
+    default @Nullable Resource<Model> blockPottedCherrySapling() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedClosedEyeblossom() {
+    default @Nullable Resource<Model> blockPottedClosedEyeblossom() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedCornflower() {
+    default @Nullable Resource<Model> blockPottedCornflower() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedCrimsonFungus() {
+    default @Nullable Resource<Model> blockPottedCrimsonFungus() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedCrimsonRoots() {
+    default @Nullable Resource<Model> blockPottedCrimsonRoots() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedDandelion() {
+    default @Nullable Resource<Model> blockPottedDandelion() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedDarkOakSapling() {
+    default @Nullable Resource<Model> blockPottedDarkOakSapling() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedDeadBush() {
+    default @Nullable Resource<Model> blockPottedDeadBush() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedFern() {
+    default @Nullable Resource<Model> blockPottedFern() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedFloweringAzaleaBush() {
+    default @Nullable Resource<Model> blockPottedFloweringAzaleaBush() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedGoldenDandelion() {
+    default @Nullable Resource<Model> blockPottedGoldenDandelion() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedJungleSapling() {
+    default @Nullable Resource<Model> blockPottedJungleSapling() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedLilyOfTheValley() {
+    default @Nullable Resource<Model> blockPottedLilyOfTheValley() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedMangrovePropagule() {
+    default @Nullable Resource<Model> blockPottedMangrovePropagule() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedOakSapling() {
+    default @Nullable Resource<Model> blockPottedOakSapling() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedOpenEyeblossom() {
+    default @Nullable Resource<Model> blockPottedOpenEyeblossom() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedOrangeTulip() {
+    default @Nullable Resource<Model> blockPottedOrangeTulip() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedOxeyeDaisy() {
+    default @Nullable Resource<Model> blockPottedOxeyeDaisy() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedPaleOakSapling() {
+    default @Nullable Resource<Model> blockPottedPaleOakSapling() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedPinkTulip() {
+    default @Nullable Resource<Model> blockPottedPinkTulip() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedPoplarSapling() {
+    default @Nullable Resource<Model> blockPottedPoplarSapling() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedPoppy() {
+    default @Nullable Resource<Model> blockPottedPoppy() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedRedMushroom() {
+    default @Nullable Resource<Model> blockPottedRedMushroom() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedRedTulip() {
+    default @Nullable Resource<Model> blockPottedRedTulip() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedSpruceSapling() {
+    default @Nullable Resource<Model> blockPottedSpruceSapling() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedTorchflower() {
+    default @Nullable Resource<Model> blockPottedTorchflower() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedWarpedFungus() {
+    default @Nullable Resource<Model> blockPottedWarpedFungus() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedWarpedRoots() {
+    default @Nullable Resource<Model> blockPottedWarpedRoots() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedWhiteTulip() {
+    default @Nullable Resource<Model> blockPottedWhiteTulip() {
         return null;
     }
 
-    default @Nullable ModelResource blockPottedWitherRose() {
+    default @Nullable Resource<Model> blockPottedWitherRose() {
         return null;
     }
 
-    default @Nullable ModelResource blockPowderSnow() {
+    default @Nullable Resource<Model> blockPowderSnow() {
         return null;
     }
 
-    default @Nullable ModelResource blockPowderSnowCauldronFull() {
+    default @Nullable Resource<Model> blockPowderSnowCauldronFull() {
         return null;
     }
 
-    default @Nullable ModelResource blockPowderSnowCauldronLevel1() {
+    default @Nullable Resource<Model> blockPowderSnowCauldronLevel1() {
         return null;
     }
 
-    default @Nullable ModelResource blockPowderSnowCauldronLevel2() {
+    default @Nullable Resource<Model> blockPowderSnowCauldronLevel2() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoweredRail() {
+    default @Nullable Resource<Model> blockPoweredRail() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoweredRailOn() {
+    default @Nullable Resource<Model> blockPoweredRailOn() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoweredRailOnRaisedNe() {
+    default @Nullable Resource<Model> blockPoweredRailOnRaisedNe() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoweredRailOnRaisedSw() {
+    default @Nullable Resource<Model> blockPoweredRailOnRaisedSw() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoweredRailRaisedNe() {
+    default @Nullable Resource<Model> blockPoweredRailRaisedNe() {
         return null;
     }
 
-    default @Nullable ModelResource blockPoweredRailRaisedSw() {
+    default @Nullable Resource<Model> blockPoweredRailRaisedSw() {
         return null;
     }
 
-    default @Nullable ModelResource blockPressurePlateDown() {
+    default @Nullable Resource<Model> blockPressurePlateDown() {
         return null;
     }
 
-    default @Nullable ModelResource blockPressurePlateUp() {
+    default @Nullable Resource<Model> blockPressurePlateUp() {
         return null;
     }
 
-    default @Nullable ModelResource blockPrismarine() {
+    default @Nullable Resource<Model> blockPrismarine() {
         return null;
     }
 
-    default @Nullable ModelResource blockPrismarineBrickSlab() {
+    default @Nullable Resource<Model> blockPrismarineBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockPrismarineBrickSlabTop() {
+    default @Nullable Resource<Model> blockPrismarineBrickSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPrismarineBrickStairs() {
+    default @Nullable Resource<Model> blockPrismarineBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockPrismarineBrickStairsInner() {
+    default @Nullable Resource<Model> blockPrismarineBrickStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockPrismarineBrickStairsOuter() {
+    default @Nullable Resource<Model> blockPrismarineBrickStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockPrismarineBricks() {
+    default @Nullable Resource<Model> blockPrismarineBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockPrismarineSlab() {
+    default @Nullable Resource<Model> blockPrismarineSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockPrismarineSlabTop() {
+    default @Nullable Resource<Model> blockPrismarineSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPrismarineStairs() {
+    default @Nullable Resource<Model> blockPrismarineStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockPrismarineStairsInner() {
+    default @Nullable Resource<Model> blockPrismarineStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockPrismarineStairsOuter() {
+    default @Nullable Resource<Model> blockPrismarineStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockPrismarineWallInventory() {
+    default @Nullable Resource<Model> blockPrismarineWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockPrismarineWallPost() {
+    default @Nullable Resource<Model> blockPrismarineWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockPrismarineWallSide() {
+    default @Nullable Resource<Model> blockPrismarineWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockPrismarineWallSideTall() {
+    default @Nullable Resource<Model> blockPrismarineWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockPumpkin() {
+    default @Nullable Resource<Model> blockPumpkin() {
         return null;
     }
 
-    default @Nullable ModelResource blockPumpkinStemStage0() {
+    default @Nullable Resource<Model> blockPumpkinStemStage0() {
         return null;
     }
 
-    default @Nullable ModelResource blockPumpkinStemStage1() {
+    default @Nullable Resource<Model> blockPumpkinStemStage1() {
         return null;
     }
 
-    default @Nullable ModelResource blockPumpkinStemStage2() {
+    default @Nullable Resource<Model> blockPumpkinStemStage2() {
         return null;
     }
 
-    default @Nullable ModelResource blockPumpkinStemStage3() {
+    default @Nullable Resource<Model> blockPumpkinStemStage3() {
         return null;
     }
 
-    default @Nullable ModelResource blockPumpkinStemStage4() {
+    default @Nullable Resource<Model> blockPumpkinStemStage4() {
         return null;
     }
 
-    default @Nullable ModelResource blockPumpkinStemStage5() {
+    default @Nullable Resource<Model> blockPumpkinStemStage5() {
         return null;
     }
 
-    default @Nullable ModelResource blockPumpkinStemStage6() {
+    default @Nullable Resource<Model> blockPumpkinStemStage6() {
         return null;
     }
 
-    default @Nullable ModelResource blockPumpkinStemStage7() {
+    default @Nullable Resource<Model> blockPumpkinStemStage7() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleBedFoot() {
+    default @Nullable Resource<Model> blockPurpleBedFoot() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleBedHead() {
+    default @Nullable Resource<Model> blockPurpleBedHead() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleCandleCake() {
+    default @Nullable Resource<Model> blockPurpleCandleCake() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleCandleCakeLit() {
+    default @Nullable Resource<Model> blockPurpleCandleCakeLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleCandleFourCandles() {
+    default @Nullable Resource<Model> blockPurpleCandleFourCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleCandleFourCandlesLit() {
+    default @Nullable Resource<Model> blockPurpleCandleFourCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleCandleOneCandle() {
+    default @Nullable Resource<Model> blockPurpleCandleOneCandle() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleCandleOneCandleLit() {
+    default @Nullable Resource<Model> blockPurpleCandleOneCandleLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleCandleThreeCandles() {
+    default @Nullable Resource<Model> blockPurpleCandleThreeCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleCandleThreeCandlesLit() {
+    default @Nullable Resource<Model> blockPurpleCandleThreeCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleCandleTwoCandles() {
+    default @Nullable Resource<Model> blockPurpleCandleTwoCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleCandleTwoCandlesLit() {
+    default @Nullable Resource<Model> blockPurpleCandleTwoCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleCarpet() {
+    default @Nullable Resource<Model> blockPurpleCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleConcrete() {
+    default @Nullable Resource<Model> blockPurpleConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleConcretePowder() {
+    default @Nullable Resource<Model> blockPurpleConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleConcreteSlab() {
+    default @Nullable Resource<Model> blockPurpleConcreteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleConcreteSlabTop() {
+    default @Nullable Resource<Model> blockPurpleConcreteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleConcreteStairs() {
+    default @Nullable Resource<Model> blockPurpleConcreteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleConcreteStairsInner() {
+    default @Nullable Resource<Model> blockPurpleConcreteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleConcreteStairsOuter() {
+    default @Nullable Resource<Model> blockPurpleConcreteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleGlazedTerracotta() {
+    default @Nullable Resource<Model> blockPurpleGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleShulkerBox() {
+    default @Nullable Resource<Model> blockPurpleShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleStainedGlass() {
+    default @Nullable Resource<Model> blockPurpleStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleStainedGlassPaneNoside() {
+    default @Nullable Resource<Model> blockPurpleStainedGlassPaneNoside() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleStainedGlassPaneNosideAlt() {
+    default @Nullable Resource<Model> blockPurpleStainedGlassPaneNosideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleStainedGlassPanePost() {
+    default @Nullable Resource<Model> blockPurpleStainedGlassPanePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleStainedGlassPaneSide() {
+    default @Nullable Resource<Model> blockPurpleStainedGlassPaneSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleStainedGlassPaneSideAlt() {
+    default @Nullable Resource<Model> blockPurpleStainedGlassPaneSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleTerracotta() {
+    default @Nullable Resource<Model> blockPurpleTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleWool() {
+    default @Nullable Resource<Model> blockPurpleWool() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleWoolSlab() {
+    default @Nullable Resource<Model> blockPurpleWoolSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleWoolSlabTop() {
+    default @Nullable Resource<Model> blockPurpleWoolSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleWoolStairs() {
+    default @Nullable Resource<Model> blockPurpleWoolStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleWoolStairsInner() {
+    default @Nullable Resource<Model> blockPurpleWoolStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpleWoolStairsOuter() {
+    default @Nullable Resource<Model> blockPurpleWoolStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpurBlock() {
+    default @Nullable Resource<Model> blockPurpurBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpurPillar() {
+    default @Nullable Resource<Model> blockPurpurPillar() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpurPillarHorizontal() {
+    default @Nullable Resource<Model> blockPurpurPillarHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpurSlab() {
+    default @Nullable Resource<Model> blockPurpurSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpurSlabTop() {
+    default @Nullable Resource<Model> blockPurpurSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpurStairs() {
+    default @Nullable Resource<Model> blockPurpurStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpurStairsInner() {
+    default @Nullable Resource<Model> blockPurpurStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockPurpurStairsOuter() {
+    default @Nullable Resource<Model> blockPurpurStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockQuartzBlock() {
+    default @Nullable Resource<Model> blockQuartzBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockQuartzBricks() {
+    default @Nullable Resource<Model> blockQuartzBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockQuartzPillar() {
+    default @Nullable Resource<Model> blockQuartzPillar() {
         return null;
     }
 
-    default @Nullable ModelResource blockQuartzPillarHorizontal() {
+    default @Nullable Resource<Model> blockQuartzPillarHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockQuartzSlab() {
+    default @Nullable Resource<Model> blockQuartzSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockQuartzSlabTop() {
+    default @Nullable Resource<Model> blockQuartzSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockQuartzStairs() {
+    default @Nullable Resource<Model> blockQuartzStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockQuartzStairsInner() {
+    default @Nullable Resource<Model> blockQuartzStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockQuartzStairsOuter() {
+    default @Nullable Resource<Model> blockQuartzStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockRail() {
+    default @Nullable Resource<Model> blockRail() {
         return null;
     }
 
-    default @Nullable ModelResource blockRailCorner() {
+    default @Nullable Resource<Model> blockRailCorner() {
         return null;
     }
 
-    default @Nullable ModelResource blockRailCurved() {
+    default @Nullable Resource<Model> blockRailCurved() {
         return null;
     }
 
-    default @Nullable ModelResource blockRailFlat() {
+    default @Nullable Resource<Model> blockRailFlat() {
         return null;
     }
 
-    default @Nullable ModelResource blockRailRaisedNe() {
+    default @Nullable Resource<Model> blockRailRaisedNe() {
         return null;
     }
 
-    default @Nullable ModelResource blockRailRaisedSw() {
+    default @Nullable Resource<Model> blockRailRaisedSw() {
         return null;
     }
 
-    default @Nullable ModelResource blockRawCopperBlock() {
+    default @Nullable Resource<Model> blockRawCopperBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockRawGoldBlock() {
+    default @Nullable Resource<Model> blockRawGoldBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockRawIronBlock() {
+    default @Nullable Resource<Model> blockRawIronBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedBedFoot() {
+    default @Nullable Resource<Model> blockRedBedFoot() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedBedHead() {
+    default @Nullable Resource<Model> blockRedBedHead() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedCandleCake() {
+    default @Nullable Resource<Model> blockRedCandleCake() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedCandleCakeLit() {
+    default @Nullable Resource<Model> blockRedCandleCakeLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedCandleFourCandles() {
+    default @Nullable Resource<Model> blockRedCandleFourCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedCandleFourCandlesLit() {
+    default @Nullable Resource<Model> blockRedCandleFourCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedCandleOneCandle() {
+    default @Nullable Resource<Model> blockRedCandleOneCandle() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedCandleOneCandleLit() {
+    default @Nullable Resource<Model> blockRedCandleOneCandleLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedCandleThreeCandles() {
+    default @Nullable Resource<Model> blockRedCandleThreeCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedCandleThreeCandlesLit() {
+    default @Nullable Resource<Model> blockRedCandleThreeCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedCandleTwoCandles() {
+    default @Nullable Resource<Model> blockRedCandleTwoCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedCandleTwoCandlesLit() {
+    default @Nullable Resource<Model> blockRedCandleTwoCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedCarpet() {
+    default @Nullable Resource<Model> blockRedCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedConcrete() {
+    default @Nullable Resource<Model> blockRedConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedConcretePowder() {
+    default @Nullable Resource<Model> blockRedConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedConcreteSlab() {
+    default @Nullable Resource<Model> blockRedConcreteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedConcreteSlabTop() {
+    default @Nullable Resource<Model> blockRedConcreteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedConcreteStairs() {
+    default @Nullable Resource<Model> blockRedConcreteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedConcreteStairsInner() {
+    default @Nullable Resource<Model> blockRedConcreteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedConcreteStairsOuter() {
+    default @Nullable Resource<Model> blockRedConcreteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedGlazedTerracotta() {
+    default @Nullable Resource<Model> blockRedGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedMushroom() {
+    default @Nullable Resource<Model> blockRedMushroom() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedMushroomBlock() {
+    default @Nullable Resource<Model> blockRedMushroomBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedMushroomBlockInventory() {
+    default @Nullable Resource<Model> blockRedMushroomBlockInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedNetherBrickSlab() {
+    default @Nullable Resource<Model> blockRedNetherBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedNetherBrickSlabTop() {
+    default @Nullable Resource<Model> blockRedNetherBrickSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedNetherBrickStairs() {
+    default @Nullable Resource<Model> blockRedNetherBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedNetherBrickStairsInner() {
+    default @Nullable Resource<Model> blockRedNetherBrickStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedNetherBrickStairsOuter() {
+    default @Nullable Resource<Model> blockRedNetherBrickStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedNetherBrickWallInventory() {
+    default @Nullable Resource<Model> blockRedNetherBrickWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedNetherBrickWallPost() {
+    default @Nullable Resource<Model> blockRedNetherBrickWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedNetherBrickWallSide() {
+    default @Nullable Resource<Model> blockRedNetherBrickWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedNetherBrickWallSideTall() {
+    default @Nullable Resource<Model> blockRedNetherBrickWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedNetherBricks() {
+    default @Nullable Resource<Model> blockRedNetherBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedPoplarLeaves() {
+    default @Nullable Resource<Model> blockRedPoplarLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedSand() {
+    default @Nullable Resource<Model> blockRedSand() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedSandstone() {
+    default @Nullable Resource<Model> blockRedSandstone() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedSandstoneSlab() {
+    default @Nullable Resource<Model> blockRedSandstoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedSandstoneSlabTop() {
+    default @Nullable Resource<Model> blockRedSandstoneSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedSandstoneStairs() {
+    default @Nullable Resource<Model> blockRedSandstoneStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedSandstoneStairsInner() {
+    default @Nullable Resource<Model> blockRedSandstoneStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedSandstoneStairsOuter() {
+    default @Nullable Resource<Model> blockRedSandstoneStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedSandstoneWallInventory() {
+    default @Nullable Resource<Model> blockRedSandstoneWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedSandstoneWallPost() {
+    default @Nullable Resource<Model> blockRedSandstoneWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedSandstoneWallSide() {
+    default @Nullable Resource<Model> blockRedSandstoneWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedSandstoneWallSideTall() {
+    default @Nullable Resource<Model> blockRedSandstoneWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedShrub() {
+    default @Nullable Resource<Model> blockRedShrub() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedShulkerBox() {
+    default @Nullable Resource<Model> blockRedShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedStainedGlass() {
+    default @Nullable Resource<Model> blockRedStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedStainedGlassPaneNoside() {
+    default @Nullable Resource<Model> blockRedStainedGlassPaneNoside() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedStainedGlassPaneNosideAlt() {
+    default @Nullable Resource<Model> blockRedStainedGlassPaneNosideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedStainedGlassPanePost() {
+    default @Nullable Resource<Model> blockRedStainedGlassPanePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedStainedGlassPaneSide() {
+    default @Nullable Resource<Model> blockRedStainedGlassPaneSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedStainedGlassPaneSideAlt() {
+    default @Nullable Resource<Model> blockRedStainedGlassPaneSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedTerracotta() {
+    default @Nullable Resource<Model> blockRedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedTulip() {
+    default @Nullable Resource<Model> blockRedTulip() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedWool() {
+    default @Nullable Resource<Model> blockRedWool() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedWoolSlab() {
+    default @Nullable Resource<Model> blockRedWoolSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedWoolSlabTop() {
+    default @Nullable Resource<Model> blockRedWoolSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedWoolStairs() {
+    default @Nullable Resource<Model> blockRedWoolStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedWoolStairsInner() {
+    default @Nullable Resource<Model> blockRedWoolStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedWoolStairsOuter() {
+    default @Nullable Resource<Model> blockRedWoolStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedstoneBlock() {
+    default @Nullable Resource<Model> blockRedstoneBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedstoneDustDot() {
+    default @Nullable Resource<Model> blockRedstoneDustDot() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedstoneDustSide() {
+    default @Nullable Resource<Model> blockRedstoneDustSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedstoneDustSide0() {
+    default @Nullable Resource<Model> blockRedstoneDustSide0() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedstoneDustSide1() {
+    default @Nullable Resource<Model> blockRedstoneDustSide1() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedstoneDustSideAlt() {
+    default @Nullable Resource<Model> blockRedstoneDustSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedstoneDustSideAlt0() {
+    default @Nullable Resource<Model> blockRedstoneDustSideAlt0() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedstoneDustSideAlt1() {
+    default @Nullable Resource<Model> blockRedstoneDustSideAlt1() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedstoneDustUp() {
+    default @Nullable Resource<Model> blockRedstoneDustUp() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedstoneLamp() {
+    default @Nullable Resource<Model> blockRedstoneLamp() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedstoneLampOn() {
+    default @Nullable Resource<Model> blockRedstoneLampOn() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedstoneOre() {
+    default @Nullable Resource<Model> blockRedstoneOre() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedstoneTorch() {
+    default @Nullable Resource<Model> blockRedstoneTorch() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedstoneTorchOff() {
+    default @Nullable Resource<Model> blockRedstoneTorchOff() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedstoneWallTorch() {
+    default @Nullable Resource<Model> blockRedstoneWallTorch() {
         return null;
     }
 
-    default @Nullable ModelResource blockRedstoneWallTorchOff() {
+    default @Nullable Resource<Model> blockRedstoneWallTorchOff() {
         return null;
     }
 
-    default @Nullable ModelResource blockReinforcedDeepslate() {
+    default @Nullable Resource<Model> blockReinforcedDeepslate() {
         return null;
     }
 
-    default @Nullable ModelResource blockRepeater1tick() {
+    default @Nullable Resource<Model> blockRepeater1tick() {
         return null;
     }
 
-    default @Nullable ModelResource blockRepeater1tickLocked() {
+    default @Nullable Resource<Model> blockRepeater1tickLocked() {
         return null;
     }
 
-    default @Nullable ModelResource blockRepeater1tickOn() {
+    default @Nullable Resource<Model> blockRepeater1tickOn() {
         return null;
     }
 
-    default @Nullable ModelResource blockRepeater1tickOnLocked() {
+    default @Nullable Resource<Model> blockRepeater1tickOnLocked() {
         return null;
     }
 
-    default @Nullable ModelResource blockRepeater2tick() {
+    default @Nullable Resource<Model> blockRepeater2tick() {
         return null;
     }
 
-    default @Nullable ModelResource blockRepeater2tickLocked() {
+    default @Nullable Resource<Model> blockRepeater2tickLocked() {
         return null;
     }
 
-    default @Nullable ModelResource blockRepeater2tickOn() {
+    default @Nullable Resource<Model> blockRepeater2tickOn() {
         return null;
     }
 
-    default @Nullable ModelResource blockRepeater2tickOnLocked() {
+    default @Nullable Resource<Model> blockRepeater2tickOnLocked() {
         return null;
     }
 
-    default @Nullable ModelResource blockRepeater3tick() {
+    default @Nullable Resource<Model> blockRepeater3tick() {
         return null;
     }
 
-    default @Nullable ModelResource blockRepeater3tickLocked() {
+    default @Nullable Resource<Model> blockRepeater3tickLocked() {
         return null;
     }
 
-    default @Nullable ModelResource blockRepeater3tickOn() {
+    default @Nullable Resource<Model> blockRepeater3tickOn() {
         return null;
     }
 
-    default @Nullable ModelResource blockRepeater3tickOnLocked() {
+    default @Nullable Resource<Model> blockRepeater3tickOnLocked() {
         return null;
     }
 
-    default @Nullable ModelResource blockRepeater4tick() {
+    default @Nullable Resource<Model> blockRepeater4tick() {
         return null;
     }
 
-    default @Nullable ModelResource blockRepeater4tickLocked() {
+    default @Nullable Resource<Model> blockRepeater4tickLocked() {
         return null;
     }
 
-    default @Nullable ModelResource blockRepeater4tickOn() {
+    default @Nullable Resource<Model> blockRepeater4tickOn() {
         return null;
     }
 
-    default @Nullable ModelResource blockRepeater4tickOnLocked() {
+    default @Nullable Resource<Model> blockRepeater4tickOnLocked() {
         return null;
     }
 
-    default @Nullable ModelResource blockRepeatingCommandBlock() {
+    default @Nullable Resource<Model> blockRepeatingCommandBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockRepeatingCommandBlockConditional() {
+    default @Nullable Resource<Model> blockRepeatingCommandBlockConditional() {
         return null;
     }
 
-    default @Nullable ModelResource blockResinBlock() {
+    default @Nullable Resource<Model> blockResinBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockResinBrickSlab() {
+    default @Nullable Resource<Model> blockResinBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockResinBrickSlabTop() {
+    default @Nullable Resource<Model> blockResinBrickSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockResinBrickStairs() {
+    default @Nullable Resource<Model> blockResinBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockResinBrickStairsInner() {
+    default @Nullable Resource<Model> blockResinBrickStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockResinBrickStairsOuter() {
+    default @Nullable Resource<Model> blockResinBrickStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockResinBrickWallInventory() {
+    default @Nullable Resource<Model> blockResinBrickWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockResinBrickWallPost() {
+    default @Nullable Resource<Model> blockResinBrickWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockResinBrickWallSide() {
+    default @Nullable Resource<Model> blockResinBrickWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockResinBrickWallSideTall() {
+    default @Nullable Resource<Model> blockResinBrickWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockResinBricks() {
+    default @Nullable Resource<Model> blockResinBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockResinClump() {
+    default @Nullable Resource<Model> blockResinClump() {
         return null;
     }
 
-    default @Nullable ModelResource blockRespawnAnchor0() {
+    default @Nullable Resource<Model> blockRespawnAnchor0() {
         return null;
     }
 
-    default @Nullable ModelResource blockRespawnAnchor1() {
+    default @Nullable Resource<Model> blockRespawnAnchor1() {
         return null;
     }
 
-    default @Nullable ModelResource blockRespawnAnchor2() {
+    default @Nullable Resource<Model> blockRespawnAnchor2() {
         return null;
     }
 
-    default @Nullable ModelResource blockRespawnAnchor3() {
+    default @Nullable Resource<Model> blockRespawnAnchor3() {
         return null;
     }
 
-    default @Nullable ModelResource blockRespawnAnchor4() {
+    default @Nullable Resource<Model> blockRespawnAnchor4() {
         return null;
     }
 
-    default @Nullable ModelResource blockRootedDirt() {
+    default @Nullable Resource<Model> blockRootedDirt() {
         return null;
     }
 
-    default @Nullable ModelResource blockRoseBushBottom() {
+    default @Nullable Resource<Model> blockRoseBushBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockRoseBushTop() {
+    default @Nullable Resource<Model> blockRoseBushTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockSand() {
+    default @Nullable Resource<Model> blockSand() {
         return null;
     }
 
-    default @Nullable ModelResource blockSandstone() {
+    default @Nullable Resource<Model> blockSandstone() {
         return null;
     }
 
-    default @Nullable ModelResource blockSandstoneSlab() {
+    default @Nullable Resource<Model> blockSandstoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockSandstoneSlabTop() {
+    default @Nullable Resource<Model> blockSandstoneSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockSandstoneStairs() {
+    default @Nullable Resource<Model> blockSandstoneStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockSandstoneStairsInner() {
+    default @Nullable Resource<Model> blockSandstoneStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockSandstoneStairsOuter() {
+    default @Nullable Resource<Model> blockSandstoneStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockSandstoneWallInventory() {
+    default @Nullable Resource<Model> blockSandstoneWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockSandstoneWallPost() {
+    default @Nullable Resource<Model> blockSandstoneWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockSandstoneWallSide() {
+    default @Nullable Resource<Model> blockSandstoneWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockSandstoneWallSideTall() {
+    default @Nullable Resource<Model> blockSandstoneWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockScaffoldingStable() {
+    default @Nullable Resource<Model> blockScaffoldingStable() {
         return null;
     }
 
-    default @Nullable ModelResource blockScaffoldingUnstable() {
+    default @Nullable Resource<Model> blockScaffoldingUnstable() {
         return null;
     }
 
-    default @Nullable ModelResource blockSculk() {
+    default @Nullable Resource<Model> blockSculk() {
         return null;
     }
 
-    default @Nullable ModelResource blockSculkCatalyst() {
+    default @Nullable Resource<Model> blockSculkCatalyst() {
         return null;
     }
 
-    default @Nullable ModelResource blockSculkCatalystBloom() {
+    default @Nullable Resource<Model> blockSculkCatalystBloom() {
         return null;
     }
 
-    default @Nullable ModelResource blockSculkMirrored() {
+    default @Nullable Resource<Model> blockSculkMirrored() {
         return null;
     }
 
-    default @Nullable ModelResource blockSculkSensor() {
+    default @Nullable Resource<Model> blockSculkSensor() {
         return null;
     }
 
-    default @Nullable ModelResource blockSculkSensorActive() {
+    default @Nullable Resource<Model> blockSculkSensorActive() {
         return null;
     }
 
-    default @Nullable ModelResource blockSculkSensorInactive() {
+    default @Nullable Resource<Model> blockSculkSensorInactive() {
         return null;
     }
 
-    default @Nullable ModelResource blockSculkShrieker() {
+    default @Nullable Resource<Model> blockSculkShrieker() {
         return null;
     }
 
-    default @Nullable ModelResource blockSculkShriekerCanSummon() {
+    default @Nullable Resource<Model> blockSculkShriekerCanSummon() {
         return null;
     }
 
-    default @Nullable ModelResource blockSculkVein() {
+    default @Nullable Resource<Model> blockSculkVein() {
         return null;
     }
 
-    default @Nullable ModelResource blockSeaLantern() {
+    default @Nullable Resource<Model> blockSeaLantern() {
         return null;
     }
 
-    default @Nullable ModelResource blockSeaPickle() {
+    default @Nullable Resource<Model> blockSeaPickle() {
         return null;
     }
 
-    default @Nullable ModelResource blockSeagrass() {
+    default @Nullable Resource<Model> blockSeagrass() {
         return null;
     }
 
-    default @Nullable ModelResource blockShelfMushroomStage0() {
+    default @Nullable Resource<Model> blockShelfMushroomStage0() {
         return null;
     }
 
-    default @Nullable ModelResource blockShelfMushroomStage1() {
+    default @Nullable Resource<Model> blockShelfMushroomStage1() {
         return null;
     }
 
-    default @Nullable ModelResource blockShortDryGrass() {
+    default @Nullable Resource<Model> blockShortDryGrass() {
         return null;
     }
 
-    default @Nullable ModelResource blockShortGrass() {
+    default @Nullable Resource<Model> blockShortGrass() {
         return null;
     }
 
-    default @Nullable ModelResource blockShroomlight() {
+    default @Nullable Resource<Model> blockShroomlight() {
         return null;
     }
 
-    default @Nullable ModelResource blockShulkerBox() {
+    default @Nullable Resource<Model> blockShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource blockSkull() {
+    default @Nullable Resource<Model> blockSkull() {
         return null;
     }
 
-    default @Nullable ModelResource blockSlab() {
+    default @Nullable Resource<Model> blockSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockSlabTop() {
+    default @Nullable Resource<Model> blockSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockSlightlyCrackedTurtleEgg() {
+    default @Nullable Resource<Model> blockSlightlyCrackedTurtleEgg() {
         return null;
     }
 
-    default @Nullable ModelResource blockSlimeBlock() {
+    default @Nullable Resource<Model> blockSlimeBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmallAmethystBud() {
+    default @Nullable Resource<Model> blockSmallAmethystBud() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmallDripleafBottom() {
+    default @Nullable Resource<Model> blockSmallDripleafBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmallDripleafTop() {
+    default @Nullable Resource<Model> blockSmallDripleafTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmithingTable() {
+    default @Nullable Resource<Model> blockSmithingTable() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoker() {
+    default @Nullable Resource<Model> blockSmoker() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmokerOn() {
+    default @Nullable Resource<Model> blockSmokerOn() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothBasalt() {
+    default @Nullable Resource<Model> blockSmoothBasalt() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothQuartz() {
+    default @Nullable Resource<Model> blockSmoothQuartz() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothQuartzSlab() {
+    default @Nullable Resource<Model> blockSmoothQuartzSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothQuartzSlabTop() {
+    default @Nullable Resource<Model> blockSmoothQuartzSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothQuartzStairs() {
+    default @Nullable Resource<Model> blockSmoothQuartzStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothQuartzStairsInner() {
+    default @Nullable Resource<Model> blockSmoothQuartzStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothQuartzStairsOuter() {
+    default @Nullable Resource<Model> blockSmoothQuartzStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothRedSandstone() {
+    default @Nullable Resource<Model> blockSmoothRedSandstone() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothRedSandstoneSlab() {
+    default @Nullable Resource<Model> blockSmoothRedSandstoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothRedSandstoneSlabTop() {
+    default @Nullable Resource<Model> blockSmoothRedSandstoneSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothRedSandstoneStairs() {
+    default @Nullable Resource<Model> blockSmoothRedSandstoneStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothRedSandstoneStairsInner() {
+    default @Nullable Resource<Model> blockSmoothRedSandstoneStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothRedSandstoneStairsOuter() {
+    default @Nullable Resource<Model> blockSmoothRedSandstoneStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothSandstone() {
+    default @Nullable Resource<Model> blockSmoothSandstone() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothSandstoneSlab() {
+    default @Nullable Resource<Model> blockSmoothSandstoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothSandstoneSlabTop() {
+    default @Nullable Resource<Model> blockSmoothSandstoneSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothSandstoneStairs() {
+    default @Nullable Resource<Model> blockSmoothSandstoneStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothSandstoneStairsInner() {
+    default @Nullable Resource<Model> blockSmoothSandstoneStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothSandstoneStairsOuter() {
+    default @Nullable Resource<Model> blockSmoothSandstoneStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothStone() {
+    default @Nullable Resource<Model> blockSmoothStone() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothStoneSlab() {
+    default @Nullable Resource<Model> blockSmoothStoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothStoneSlabDouble() {
+    default @Nullable Resource<Model> blockSmoothStoneSlabDouble() {
         return null;
     }
 
-    default @Nullable ModelResource blockSmoothStoneSlabTop() {
+    default @Nullable Resource<Model> blockSmoothStoneSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockSnifferEgg() {
+    default @Nullable Resource<Model> blockSnifferEgg() {
         return null;
     }
 
-    default @Nullable ModelResource blockSnifferEggNotCracked() {
+    default @Nullable Resource<Model> blockSnifferEggNotCracked() {
         return null;
     }
 
-    default @Nullable ModelResource blockSnifferEggSlightlyCracked() {
+    default @Nullable Resource<Model> blockSnifferEggSlightlyCracked() {
         return null;
     }
 
-    default @Nullable ModelResource blockSnifferEggVeryCracked() {
+    default @Nullable Resource<Model> blockSnifferEggVeryCracked() {
         return null;
     }
 
-    default @Nullable ModelResource blockSnowBlock() {
+    default @Nullable Resource<Model> blockSnowBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockSnowBrickSlab() {
+    default @Nullable Resource<Model> blockSnowBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockSnowBrickSlabTop() {
+    default @Nullable Resource<Model> blockSnowBrickSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockSnowBrickStairs() {
+    default @Nullable Resource<Model> blockSnowBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockSnowBrickStairsInner() {
+    default @Nullable Resource<Model> blockSnowBrickStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockSnowBrickStairsOuter() {
+    default @Nullable Resource<Model> blockSnowBrickStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockSnowBrickWallInventory() {
+    default @Nullable Resource<Model> blockSnowBrickWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockSnowBrickWallPost() {
+    default @Nullable Resource<Model> blockSnowBrickWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockSnowBrickWallSide() {
+    default @Nullable Resource<Model> blockSnowBrickWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockSnowBrickWallSideTall() {
+    default @Nullable Resource<Model> blockSnowBrickWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockSnowBricks() {
+    default @Nullable Resource<Model> blockSnowBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockSnowHeight10() {
+    default @Nullable Resource<Model> blockSnowHeight10() {
         return null;
     }
 
-    default @Nullable ModelResource blockSnowHeight12() {
+    default @Nullable Resource<Model> blockSnowHeight12() {
         return null;
     }
 
-    default @Nullable ModelResource blockSnowHeight14() {
+    default @Nullable Resource<Model> blockSnowHeight14() {
         return null;
     }
 
-    default @Nullable ModelResource blockSnowHeight2() {
+    default @Nullable Resource<Model> blockSnowHeight2() {
         return null;
     }
 
-    default @Nullable ModelResource blockSnowHeight4() {
+    default @Nullable Resource<Model> blockSnowHeight4() {
         return null;
     }
 
-    default @Nullable ModelResource blockSnowHeight6() {
+    default @Nullable Resource<Model> blockSnowHeight6() {
         return null;
     }
 
-    default @Nullable ModelResource blockSnowHeight8() {
+    default @Nullable Resource<Model> blockSnowHeight8() {
         return null;
     }
 
-    default @Nullable ModelResource blockSoulCampfire() {
+    default @Nullable Resource<Model> blockSoulCampfire() {
         return null;
     }
 
-    default @Nullable ModelResource blockSoulFireFloor0() {
+    default @Nullable Resource<Model> blockSoulFireFloor0() {
         return null;
     }
 
-    default @Nullable ModelResource blockSoulFireFloor1() {
+    default @Nullable Resource<Model> blockSoulFireFloor1() {
         return null;
     }
 
-    default @Nullable ModelResource blockSoulFireSide0() {
+    default @Nullable Resource<Model> blockSoulFireSide0() {
         return null;
     }
 
-    default @Nullable ModelResource blockSoulFireSide1() {
+    default @Nullable Resource<Model> blockSoulFireSide1() {
         return null;
     }
 
-    default @Nullable ModelResource blockSoulFireSideAlt0() {
+    default @Nullable Resource<Model> blockSoulFireSideAlt0() {
         return null;
     }
 
-    default @Nullable ModelResource blockSoulFireSideAlt1() {
+    default @Nullable Resource<Model> blockSoulFireSideAlt1() {
         return null;
     }
 
-    default @Nullable ModelResource blockSoulLantern() {
+    default @Nullable Resource<Model> blockSoulLantern() {
         return null;
     }
 
-    default @Nullable ModelResource blockSoulLanternHanging() {
+    default @Nullable Resource<Model> blockSoulLanternHanging() {
         return null;
     }
 
-    default @Nullable ModelResource blockSoulSand() {
+    default @Nullable Resource<Model> blockSoulSand() {
         return null;
     }
 
-    default @Nullable ModelResource blockSoulSoil() {
+    default @Nullable Resource<Model> blockSoulSoil() {
         return null;
     }
 
-    default @Nullable ModelResource blockSoulTorch() {
+    default @Nullable Resource<Model> blockSoulTorch() {
         return null;
     }
 
-    default @Nullable ModelResource blockSoulWallTorch() {
+    default @Nullable Resource<Model> blockSoulWallTorch() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpawner() {
+    default @Nullable Resource<Model> blockSpawner() {
         return null;
     }
 
-    default @Nullable ModelResource blockSponge() {
+    default @Nullable Resource<Model> blockSponge() {
         return null;
     }
 
-    default @Nullable ModelResource blockSporeBlossom() {
+    default @Nullable Resource<Model> blockSporeBlossom() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceButton() {
+    default @Nullable Resource<Model> blockSpruceButton() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceButtonInventory() {
+    default @Nullable Resource<Model> blockSpruceButtonInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceButtonPressed() {
+    default @Nullable Resource<Model> blockSpruceButtonPressed() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceDoorBottomLeft() {
+    default @Nullable Resource<Model> blockSpruceDoorBottomLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceDoorBottomLeftOpen() {
+    default @Nullable Resource<Model> blockSpruceDoorBottomLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceDoorBottomRight() {
+    default @Nullable Resource<Model> blockSpruceDoorBottomRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceDoorBottomRightOpen() {
+    default @Nullable Resource<Model> blockSpruceDoorBottomRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceDoorTopLeft() {
+    default @Nullable Resource<Model> blockSpruceDoorTopLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceDoorTopLeftOpen() {
+    default @Nullable Resource<Model> blockSpruceDoorTopLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceDoorTopRight() {
+    default @Nullable Resource<Model> blockSpruceDoorTopRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceDoorTopRightOpen() {
+    default @Nullable Resource<Model> blockSpruceDoorTopRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceFenceGate() {
+    default @Nullable Resource<Model> blockSpruceFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceFenceGateOpen() {
+    default @Nullable Resource<Model> blockSpruceFenceGateOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceFenceGateWall() {
+    default @Nullable Resource<Model> blockSpruceFenceGateWall() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceFenceGateWallOpen() {
+    default @Nullable Resource<Model> blockSpruceFenceGateWallOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceFenceInventory() {
+    default @Nullable Resource<Model> blockSpruceFenceInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceFencePost() {
+    default @Nullable Resource<Model> blockSpruceFencePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceFenceSide() {
+    default @Nullable Resource<Model> blockSpruceFenceSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceHangingSign() {
+    default @Nullable Resource<Model> blockSpruceHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceHangingSignAttachedRot0() {
+    default @Nullable Resource<Model> blockSpruceHangingSignAttachedRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceHangingSignAttachedRot1() {
+    default @Nullable Resource<Model> blockSpruceHangingSignAttachedRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceHangingSignAttachedRot2() {
+    default @Nullable Resource<Model> blockSpruceHangingSignAttachedRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceHangingSignAttachedRot3() {
+    default @Nullable Resource<Model> blockSpruceHangingSignAttachedRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceHangingSignRot0() {
+    default @Nullable Resource<Model> blockSpruceHangingSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceHangingSignRot1() {
+    default @Nullable Resource<Model> blockSpruceHangingSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceHangingSignRot2() {
+    default @Nullable Resource<Model> blockSpruceHangingSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceHangingSignRot3() {
+    default @Nullable Resource<Model> blockSpruceHangingSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceLeaves() {
+    default @Nullable Resource<Model> blockSpruceLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceLog() {
+    default @Nullable Resource<Model> blockSpruceLog() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceLogHorizontal() {
+    default @Nullable Resource<Model> blockSpruceLogHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockSprucePlanks() {
+    default @Nullable Resource<Model> blockSprucePlanks() {
         return null;
     }
 
-    default @Nullable ModelResource blockSprucePressurePlate() {
+    default @Nullable Resource<Model> blockSprucePressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource blockSprucePressurePlateDown() {
+    default @Nullable Resource<Model> blockSprucePressurePlateDown() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceSapling() {
+    default @Nullable Resource<Model> blockSpruceSapling() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceShelf() {
+    default @Nullable Resource<Model> blockSpruceShelf() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceShelfCenter() {
+    default @Nullable Resource<Model> blockSpruceShelfCenter() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceShelfInventory() {
+    default @Nullable Resource<Model> blockSpruceShelfInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceShelfLeft() {
+    default @Nullable Resource<Model> blockSpruceShelfLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceShelfRight() {
+    default @Nullable Resource<Model> blockSpruceShelfRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceShelfUnconnected() {
+    default @Nullable Resource<Model> blockSpruceShelfUnconnected() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceShelfUnpowered() {
+    default @Nullable Resource<Model> blockSpruceShelfUnpowered() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceSign() {
+    default @Nullable Resource<Model> blockSpruceSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceSignRot0() {
+    default @Nullable Resource<Model> blockSpruceSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceSignRot1() {
+    default @Nullable Resource<Model> blockSpruceSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceSignRot2() {
+    default @Nullable Resource<Model> blockSpruceSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceSignRot3() {
+    default @Nullable Resource<Model> blockSpruceSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceSlab() {
+    default @Nullable Resource<Model> blockSpruceSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceSlabTop() {
+    default @Nullable Resource<Model> blockSpruceSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceStairs() {
+    default @Nullable Resource<Model> blockSpruceStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceStairsInner() {
+    default @Nullable Resource<Model> blockSpruceStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceStairsOuter() {
+    default @Nullable Resource<Model> blockSpruceStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceTrapdoorBottom() {
+    default @Nullable Resource<Model> blockSpruceTrapdoorBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceTrapdoorOpen() {
+    default @Nullable Resource<Model> blockSpruceTrapdoorOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceTrapdoorTop() {
+    default @Nullable Resource<Model> blockSpruceTrapdoorTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceWallHangingSign() {
+    default @Nullable Resource<Model> blockSpruceWallHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceWallSign() {
+    default @Nullable Resource<Model> blockSpruceWallSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockSpruceWood() {
+    default @Nullable Resource<Model> blockSpruceWood() {
         return null;
     }
 
-    default @Nullable ModelResource blockStairs() {
+    default @Nullable Resource<Model> blockStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockStemFruit() {
+    default @Nullable Resource<Model> blockStemFruit() {
         return null;
     }
 
-    default @Nullable ModelResource blockStemGrowth0() {
+    default @Nullable Resource<Model> blockStemGrowth0() {
         return null;
     }
 
-    default @Nullable ModelResource blockStemGrowth1() {
+    default @Nullable Resource<Model> blockStemGrowth1() {
         return null;
     }
 
-    default @Nullable ModelResource blockStemGrowth2() {
+    default @Nullable Resource<Model> blockStemGrowth2() {
         return null;
     }
 
-    default @Nullable ModelResource blockStemGrowth3() {
+    default @Nullable Resource<Model> blockStemGrowth3() {
         return null;
     }
 
-    default @Nullable ModelResource blockStemGrowth4() {
+    default @Nullable Resource<Model> blockStemGrowth4() {
         return null;
     }
 
-    default @Nullable ModelResource blockStemGrowth5() {
+    default @Nullable Resource<Model> blockStemGrowth5() {
         return null;
     }
 
-    default @Nullable ModelResource blockStemGrowth6() {
+    default @Nullable Resource<Model> blockStemGrowth6() {
         return null;
     }
 
-    default @Nullable ModelResource blockStemGrowth7() {
+    default @Nullable Resource<Model> blockStemGrowth7() {
         return null;
     }
 
-    default @Nullable ModelResource blockStickyPiston() {
+    default @Nullable Resource<Model> blockStickyPiston() {
         return null;
     }
 
-    default @Nullable ModelResource blockStickyPistonInventory() {
+    default @Nullable Resource<Model> blockStickyPistonInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockStone() {
+    default @Nullable Resource<Model> blockStone() {
         return null;
     }
 
-    default @Nullable ModelResource blockStoneBrickSlab() {
+    default @Nullable Resource<Model> blockStoneBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockStoneBrickSlabTop() {
+    default @Nullable Resource<Model> blockStoneBrickSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockStoneBrickStairs() {
+    default @Nullable Resource<Model> blockStoneBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockStoneBrickStairsInner() {
+    default @Nullable Resource<Model> blockStoneBrickStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockStoneBrickStairsOuter() {
+    default @Nullable Resource<Model> blockStoneBrickStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockStoneBrickWallInventory() {
+    default @Nullable Resource<Model> blockStoneBrickWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockStoneBrickWallPost() {
+    default @Nullable Resource<Model> blockStoneBrickWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockStoneBrickWallSide() {
+    default @Nullable Resource<Model> blockStoneBrickWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockStoneBrickWallSideTall() {
+    default @Nullable Resource<Model> blockStoneBrickWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockStoneBricks() {
+    default @Nullable Resource<Model> blockStoneBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockStoneButton() {
+    default @Nullable Resource<Model> blockStoneButton() {
         return null;
     }
 
-    default @Nullable ModelResource blockStoneButtonInventory() {
+    default @Nullable Resource<Model> blockStoneButtonInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockStoneButtonPressed() {
+    default @Nullable Resource<Model> blockStoneButtonPressed() {
         return null;
     }
 
-    default @Nullable ModelResource blockStoneMirrored() {
+    default @Nullable Resource<Model> blockStoneMirrored() {
         return null;
     }
 
-    default @Nullable ModelResource blockStonePressurePlate() {
+    default @Nullable Resource<Model> blockStonePressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource blockStonePressurePlateDown() {
+    default @Nullable Resource<Model> blockStonePressurePlateDown() {
         return null;
     }
 
-    default @Nullable ModelResource blockStoneSlab() {
+    default @Nullable Resource<Model> blockStoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockStoneSlabTop() {
+    default @Nullable Resource<Model> blockStoneSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockStoneStairs() {
+    default @Nullable Resource<Model> blockStoneStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockStoneStairsInner() {
+    default @Nullable Resource<Model> blockStoneStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockStoneStairsOuter() {
+    default @Nullable Resource<Model> blockStoneStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockStonecutter() {
+    default @Nullable Resource<Model> blockStonecutter() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrawBedFoot() {
+    default @Nullable Resource<Model> blockStrawBedFoot() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrawBedHead() {
+    default @Nullable Resource<Model> blockStrawBedHead() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedAcaciaLog() {
+    default @Nullable Resource<Model> blockStrippedAcaciaLog() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedAcaciaLogHorizontal() {
+    default @Nullable Resource<Model> blockStrippedAcaciaLogHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedAcaciaWood() {
+    default @Nullable Resource<Model> blockStrippedAcaciaWood() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedBambooBlock() {
+    default @Nullable Resource<Model> blockStrippedBambooBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedBambooBlockX() {
+    default @Nullable Resource<Model> blockStrippedBambooBlockX() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedBambooBlockY() {
+    default @Nullable Resource<Model> blockStrippedBambooBlockY() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedBambooBlockZ() {
+    default @Nullable Resource<Model> blockStrippedBambooBlockZ() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedBirchLog() {
+    default @Nullable Resource<Model> blockStrippedBirchLog() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedBirchLogHorizontal() {
+    default @Nullable Resource<Model> blockStrippedBirchLogHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedBirchWood() {
+    default @Nullable Resource<Model> blockStrippedBirchWood() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedCherryLog() {
+    default @Nullable Resource<Model> blockStrippedCherryLog() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedCherryLogX() {
+    default @Nullable Resource<Model> blockStrippedCherryLogX() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedCherryLogY() {
+    default @Nullable Resource<Model> blockStrippedCherryLogY() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedCherryLogZ() {
+    default @Nullable Resource<Model> blockStrippedCherryLogZ() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedCherryWood() {
+    default @Nullable Resource<Model> blockStrippedCherryWood() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedCrimsonHyphae() {
+    default @Nullable Resource<Model> blockStrippedCrimsonHyphae() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedCrimsonStem() {
+    default @Nullable Resource<Model> blockStrippedCrimsonStem() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedDarkOakLog() {
+    default @Nullable Resource<Model> blockStrippedDarkOakLog() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedDarkOakLogHorizontal() {
+    default @Nullable Resource<Model> blockStrippedDarkOakLogHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedDarkOakWood() {
+    default @Nullable Resource<Model> blockStrippedDarkOakWood() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedJungleLog() {
+    default @Nullable Resource<Model> blockStrippedJungleLog() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedJungleLogHorizontal() {
+    default @Nullable Resource<Model> blockStrippedJungleLogHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedJungleWood() {
+    default @Nullable Resource<Model> blockStrippedJungleWood() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedMangroveLog() {
+    default @Nullable Resource<Model> blockStrippedMangroveLog() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedMangroveLogHorizontal() {
+    default @Nullable Resource<Model> blockStrippedMangroveLogHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedMangroveWood() {
+    default @Nullable Resource<Model> blockStrippedMangroveWood() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedOakLog() {
+    default @Nullable Resource<Model> blockStrippedOakLog() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedOakLogHorizontal() {
+    default @Nullable Resource<Model> blockStrippedOakLogHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedOakWood() {
+    default @Nullable Resource<Model> blockStrippedOakWood() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedPaleOakLog() {
+    default @Nullable Resource<Model> blockStrippedPaleOakLog() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedPaleOakLogHorizontal() {
+    default @Nullable Resource<Model> blockStrippedPaleOakLogHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedPaleOakWood() {
+    default @Nullable Resource<Model> blockStrippedPaleOakWood() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedPoplarLog() {
+    default @Nullable Resource<Model> blockStrippedPoplarLog() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedPoplarLogHorizontal() {
+    default @Nullable Resource<Model> blockStrippedPoplarLogHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedPoplarWood() {
+    default @Nullable Resource<Model> blockStrippedPoplarWood() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedSpruceLog() {
+    default @Nullable Resource<Model> blockStrippedSpruceLog() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedSpruceLogHorizontal() {
+    default @Nullable Resource<Model> blockStrippedSpruceLogHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedSpruceWood() {
+    default @Nullable Resource<Model> blockStrippedSpruceWood() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedWarpedHyphae() {
+    default @Nullable Resource<Model> blockStrippedWarpedHyphae() {
         return null;
     }
 
-    default @Nullable ModelResource blockStrippedWarpedStem() {
+    default @Nullable Resource<Model> blockStrippedWarpedStem() {
         return null;
     }
 
-    default @Nullable ModelResource blockStructureBlock() {
+    default @Nullable Resource<Model> blockStructureBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockStructureBlockCorner() {
+    default @Nullable Resource<Model> blockStructureBlockCorner() {
         return null;
     }
 
-    default @Nullable ModelResource blockStructureBlockData() {
+    default @Nullable Resource<Model> blockStructureBlockData() {
         return null;
     }
 
-    default @Nullable ModelResource blockStructureBlockLoad() {
+    default @Nullable Resource<Model> blockStructureBlockLoad() {
         return null;
     }
 
-    default @Nullable ModelResource blockStructureBlockSave() {
+    default @Nullable Resource<Model> blockStructureBlockSave() {
         return null;
     }
 
-    default @Nullable ModelResource blockStructureVoid() {
+    default @Nullable Resource<Model> blockStructureVoid() {
         return null;
     }
 
-    default @Nullable ModelResource blockSugarCane() {
+    default @Nullable Resource<Model> blockSugarCane() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfur() {
+    default @Nullable Resource<Model> blockSulfur() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurBrickSlab() {
+    default @Nullable Resource<Model> blockSulfurBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurBrickSlabTop() {
+    default @Nullable Resource<Model> blockSulfurBrickSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurBrickStairs() {
+    default @Nullable Resource<Model> blockSulfurBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurBrickStairsInner() {
+    default @Nullable Resource<Model> blockSulfurBrickStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurBrickStairsOuter() {
+    default @Nullable Resource<Model> blockSulfurBrickStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurBrickWallInventory() {
+    default @Nullable Resource<Model> blockSulfurBrickWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurBrickWallPost() {
+    default @Nullable Resource<Model> blockSulfurBrickWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurBrickWallSide() {
+    default @Nullable Resource<Model> blockSulfurBrickWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurBrickWallSideTall() {
+    default @Nullable Resource<Model> blockSulfurBrickWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurBricks() {
+    default @Nullable Resource<Model> blockSulfurBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurSlab() {
+    default @Nullable Resource<Model> blockSulfurSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurSlabTop() {
+    default @Nullable Resource<Model> blockSulfurSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurSpikeDownBase() {
+    default @Nullable Resource<Model> blockSulfurSpikeDownBase() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurSpikeDownFrustum() {
+    default @Nullable Resource<Model> blockSulfurSpikeDownFrustum() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurSpikeDownMiddle() {
+    default @Nullable Resource<Model> blockSulfurSpikeDownMiddle() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurSpikeDownTip() {
+    default @Nullable Resource<Model> blockSulfurSpikeDownTip() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurSpikeDownTipMerge() {
+    default @Nullable Resource<Model> blockSulfurSpikeDownTipMerge() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurSpikeUpBase() {
+    default @Nullable Resource<Model> blockSulfurSpikeUpBase() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurSpikeUpFrustum() {
+    default @Nullable Resource<Model> blockSulfurSpikeUpFrustum() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurSpikeUpMiddle() {
+    default @Nullable Resource<Model> blockSulfurSpikeUpMiddle() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurSpikeUpTip() {
+    default @Nullable Resource<Model> blockSulfurSpikeUpTip() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurSpikeUpTipMerge() {
+    default @Nullable Resource<Model> blockSulfurSpikeUpTipMerge() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurStairs() {
+    default @Nullable Resource<Model> blockSulfurStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurStairsInner() {
+    default @Nullable Resource<Model> blockSulfurStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurStairsOuter() {
+    default @Nullable Resource<Model> blockSulfurStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurWallInventory() {
+    default @Nullable Resource<Model> blockSulfurWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurWallPost() {
+    default @Nullable Resource<Model> blockSulfurWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurWallSide() {
+    default @Nullable Resource<Model> blockSulfurWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockSulfurWallSideTall() {
+    default @Nullable Resource<Model> blockSulfurWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockSunflowerBottom() {
+    default @Nullable Resource<Model> blockSunflowerBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockSunflowerTop() {
+    default @Nullable Resource<Model> blockSunflowerTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockSuspiciousGravel0() {
+    default @Nullable Resource<Model> blockSuspiciousGravel0() {
         return null;
     }
 
-    default @Nullable ModelResource blockSuspiciousGravel1() {
+    default @Nullable Resource<Model> blockSuspiciousGravel1() {
         return null;
     }
 
-    default @Nullable ModelResource blockSuspiciousGravel2() {
+    default @Nullable Resource<Model> blockSuspiciousGravel2() {
         return null;
     }
 
-    default @Nullable ModelResource blockSuspiciousGravel3() {
+    default @Nullable Resource<Model> blockSuspiciousGravel3() {
         return null;
     }
 
-    default @Nullable ModelResource blockSuspiciousSand0() {
+    default @Nullable Resource<Model> blockSuspiciousSand0() {
         return null;
     }
 
-    default @Nullable ModelResource blockSuspiciousSand1() {
+    default @Nullable Resource<Model> blockSuspiciousSand1() {
         return null;
     }
 
-    default @Nullable ModelResource blockSuspiciousSand2() {
+    default @Nullable Resource<Model> blockSuspiciousSand2() {
         return null;
     }
 
-    default @Nullable ModelResource blockSuspiciousSand3() {
+    default @Nullable Resource<Model> blockSuspiciousSand3() {
         return null;
     }
 
-    default @Nullable ModelResource blockSweetBerryBushStage0() {
+    default @Nullable Resource<Model> blockSweetBerryBushStage0() {
         return null;
     }
 
-    default @Nullable ModelResource blockSweetBerryBushStage1() {
+    default @Nullable Resource<Model> blockSweetBerryBushStage1() {
         return null;
     }
 
-    default @Nullable ModelResource blockSweetBerryBushStage2() {
+    default @Nullable Resource<Model> blockSweetBerryBushStage2() {
         return null;
     }
 
-    default @Nullable ModelResource blockSweetBerryBushStage3() {
+    default @Nullable Resource<Model> blockSweetBerryBushStage3() {
         return null;
     }
 
-    default @Nullable ModelResource blockTallDryGrass() {
+    default @Nullable Resource<Model> blockTallDryGrass() {
         return null;
     }
 
-    default @Nullable ModelResource blockTallGrassBottom() {
+    default @Nullable Resource<Model> blockTallGrassBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockTallGrassTop() {
+    default @Nullable Resource<Model> blockTallGrassTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockTallSeagrassBottom() {
+    default @Nullable Resource<Model> blockTallSeagrassBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockTallSeagrassTop() {
+    default @Nullable Resource<Model> blockTallSeagrassTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockTarget() {
+    default @Nullable Resource<Model> blockTarget() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateAnvil() {
+    default @Nullable Resource<Model> blockTemplateAnvil() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateAttachedHangingSignRot0() {
+    default @Nullable Resource<Model> blockTemplateAttachedHangingSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateAttachedHangingSignRot1() {
+    default @Nullable Resource<Model> blockTemplateAttachedHangingSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateAttachedHangingSignRot2() {
+    default @Nullable Resource<Model> blockTemplateAttachedHangingSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateAttachedHangingSignRot3() {
+    default @Nullable Resource<Model> blockTemplateAttachedHangingSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateAzalea() {
+    default @Nullable Resource<Model> blockTemplateAzalea() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateBarsCap() {
+    default @Nullable Resource<Model> blockTemplateBarsCap() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateBarsCapAlt() {
+    default @Nullable Resource<Model> blockTemplateBarsCapAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateBarsPost() {
+    default @Nullable Resource<Model> blockTemplateBarsPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateBarsPostEnds() {
+    default @Nullable Resource<Model> blockTemplateBarsPostEnds() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateBarsSide() {
+    default @Nullable Resource<Model> blockTemplateBarsSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateBarsSideAlt() {
+    default @Nullable Resource<Model> blockTemplateBarsSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateBed() {
+    default @Nullable Resource<Model> blockTemplateBed() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateBedFoot() {
+    default @Nullable Resource<Model> blockTemplateBedFoot() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateBedHead() {
+    default @Nullable Resource<Model> blockTemplateBedHead() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateCakeWithCandle() {
+    default @Nullable Resource<Model> blockTemplateCakeWithCandle() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateCampfire() {
+    default @Nullable Resource<Model> blockTemplateCampfire() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateCandle() {
+    default @Nullable Resource<Model> blockTemplateCandle() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateCauldronFull() {
+    default @Nullable Resource<Model> blockTemplateCauldronFull() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateCauldronLevel1() {
+    default @Nullable Resource<Model> blockTemplateCauldronLevel1() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateCauldronLevel2() {
+    default @Nullable Resource<Model> blockTemplateCauldronLevel2() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateChain() {
+    default @Nullable Resource<Model> blockTemplateChain() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateChiseledBookshelfSlotBottomLeft() {
+    default @Nullable Resource<Model> blockTemplateChiseledBookshelfSlotBottomLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateChiseledBookshelfSlotBottomMid() {
+    default @Nullable Resource<Model> blockTemplateChiseledBookshelfSlotBottomMid() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateChiseledBookshelfSlotBottomRight() {
+    default @Nullable Resource<Model> blockTemplateChiseledBookshelfSlotBottomRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateChiseledBookshelfSlotTopLeft() {
+    default @Nullable Resource<Model> blockTemplateChiseledBookshelfSlotTopLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateChiseledBookshelfSlotTopMid() {
+    default @Nullable Resource<Model> blockTemplateChiseledBookshelfSlotTopMid() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateChiseledBookshelfSlotTopRight() {
+    default @Nullable Resource<Model> blockTemplateChiseledBookshelfSlotTopRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateChorusFlower() {
+    default @Nullable Resource<Model> blockTemplateChorusFlower() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateCommandBlock() {
+    default @Nullable Resource<Model> blockTemplateCommandBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateCubeBottomTopIndented() {
+    default @Nullable Resource<Model> blockTemplateCubeBottomTopIndented() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateCustomFenceGate() {
+    default @Nullable Resource<Model> blockTemplateCustomFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateCustomFenceGateOpen() {
+    default @Nullable Resource<Model> blockTemplateCustomFenceGateOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateCustomFenceGateWall() {
+    default @Nullable Resource<Model> blockTemplateCustomFenceGateWall() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateCustomFenceGateWallOpen() {
+    default @Nullable Resource<Model> blockTemplateCustomFenceGateWallOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateDaylightDetector() {
+    default @Nullable Resource<Model> blockTemplateDaylightDetector() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateFarmland() {
+    default @Nullable Resource<Model> blockTemplateFarmland() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateFenceGate() {
+    default @Nullable Resource<Model> blockTemplateFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateFenceGateOpen() {
+    default @Nullable Resource<Model> blockTemplateFenceGateOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateFenceGateWall() {
+    default @Nullable Resource<Model> blockTemplateFenceGateWall() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateFenceGateWallOpen() {
+    default @Nullable Resource<Model> blockTemplateFenceGateWallOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateFireFloor() {
+    default @Nullable Resource<Model> blockTemplateFireFloor() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateFireSide() {
+    default @Nullable Resource<Model> blockTemplateFireSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateFireSideAlt() {
+    default @Nullable Resource<Model> blockTemplateFireSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateFireUp() {
+    default @Nullable Resource<Model> blockTemplateFireUp() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateFireUpAlt() {
+    default @Nullable Resource<Model> blockTemplateFireUpAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateFourCandles() {
+    default @Nullable Resource<Model> blockTemplateFourCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateFourTurtleEggs() {
+    default @Nullable Resource<Model> blockTemplateFourTurtleEggs() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateGlassPaneNoside() {
+    default @Nullable Resource<Model> blockTemplateGlassPaneNoside() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateGlassPaneNosideAlt() {
+    default @Nullable Resource<Model> blockTemplateGlassPaneNosideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateGlassPanePost() {
+    default @Nullable Resource<Model> blockTemplateGlassPanePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateGlassPaneSide() {
+    default @Nullable Resource<Model> blockTemplateGlassPaneSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateGlassPaneSideAlt() {
+    default @Nullable Resource<Model> blockTemplateGlassPaneSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateGlazedTerracotta() {
+    default @Nullable Resource<Model> blockTemplateGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateHangingLantern() {
+    default @Nullable Resource<Model> blockTemplateHangingLantern() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateHangingSignRot0() {
+    default @Nullable Resource<Model> blockTemplateHangingSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateHangingSignRot1() {
+    default @Nullable Resource<Model> blockTemplateHangingSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateHangingSignRot2() {
+    default @Nullable Resource<Model> blockTemplateHangingSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateHangingSignRot3() {
+    default @Nullable Resource<Model> blockTemplateHangingSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateIcicle() {
+    default @Nullable Resource<Model> blockTemplateIcicle() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateIcicleBase() {
+    default @Nullable Resource<Model> blockTemplateIcicleBase() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateItemFrame() {
+    default @Nullable Resource<Model> blockTemplateItemFrame() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateItemFrameMap() {
+    default @Nullable Resource<Model> blockTemplateItemFrameMap() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateLantern() {
+    default @Nullable Resource<Model> blockTemplateLantern() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateLeafLitter1() {
+    default @Nullable Resource<Model> blockTemplateLeafLitter1() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateLeafLitter2() {
+    default @Nullable Resource<Model> blockTemplateLeafLitter2() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateLeafLitter3() {
+    default @Nullable Resource<Model> blockTemplateLeafLitter3() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateLeafLitter4() {
+    default @Nullable Resource<Model> blockTemplateLeafLitter4() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateLightningRod() {
+    default @Nullable Resource<Model> blockTemplateLightningRod() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateOrientableTrapdoorBottom() {
+    default @Nullable Resource<Model> blockTemplateOrientableTrapdoorBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateOrientableTrapdoorOpen() {
+    default @Nullable Resource<Model> blockTemplateOrientableTrapdoorOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateOrientableTrapdoorTop() {
+    default @Nullable Resource<Model> blockTemplateOrientableTrapdoorTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplatePiston() {
+    default @Nullable Resource<Model> blockTemplatePiston() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplatePistonHead() {
+    default @Nullable Resource<Model> blockTemplatePistonHead() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplatePistonHeadShort() {
+    default @Nullable Resource<Model> blockTemplatePistonHeadShort() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplatePottedAzaleaBush() {
+    default @Nullable Resource<Model> blockTemplatePottedAzaleaBush() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateRailRaisedNe() {
+    default @Nullable Resource<Model> blockTemplateRailRaisedNe() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateRailRaisedSw() {
+    default @Nullable Resource<Model> blockTemplateRailRaisedSw() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateRedstoneTorch() {
+    default @Nullable Resource<Model> blockTemplateRedstoneTorch() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateRedstoneTorchWall() {
+    default @Nullable Resource<Model> blockTemplateRedstoneTorchWall() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateSculkShrieker() {
+    default @Nullable Resource<Model> blockTemplateSculkShrieker() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateSeagrass() {
+    default @Nullable Resource<Model> blockTemplateSeagrass() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateShelfBody() {
+    default @Nullable Resource<Model> blockTemplateShelfBody() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateShelfCenter() {
+    default @Nullable Resource<Model> blockTemplateShelfCenter() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateShelfInventory() {
+    default @Nullable Resource<Model> blockTemplateShelfInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateShelfLeft() {
+    default @Nullable Resource<Model> blockTemplateShelfLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateShelfRight() {
+    default @Nullable Resource<Model> blockTemplateShelfRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateShelfUnconnected() {
+    default @Nullable Resource<Model> blockTemplateShelfUnconnected() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateShelfUnpowered() {
+    default @Nullable Resource<Model> blockTemplateShelfUnpowered() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateSignRot0() {
+    default @Nullable Resource<Model> blockTemplateSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateSignRot1() {
+    default @Nullable Resource<Model> blockTemplateSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateSignRot2() {
+    default @Nullable Resource<Model> blockTemplateSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateSignRot3() {
+    default @Nullable Resource<Model> blockTemplateSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateSingleFace() {
+    default @Nullable Resource<Model> blockTemplateSingleFace() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateThreeCandles() {
+    default @Nullable Resource<Model> blockTemplateThreeCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateThreeTurtleEggs() {
+    default @Nullable Resource<Model> blockTemplateThreeTurtleEggs() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateTorch() {
+    default @Nullable Resource<Model> blockTemplateTorch() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateTorchUnlit() {
+    default @Nullable Resource<Model> blockTemplateTorchUnlit() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateTorchWall() {
+    default @Nullable Resource<Model> blockTemplateTorchWall() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateTorchWallUnlit() {
+    default @Nullable Resource<Model> blockTemplateTorchWallUnlit() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateTrapdoorBottom() {
+    default @Nullable Resource<Model> blockTemplateTrapdoorBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateTrapdoorOpen() {
+    default @Nullable Resource<Model> blockTemplateTrapdoorOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateTrapdoorTop() {
+    default @Nullable Resource<Model> blockTemplateTrapdoorTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateTurtleEgg() {
+    default @Nullable Resource<Model> blockTemplateTurtleEgg() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateTwoCandles() {
+    default @Nullable Resource<Model> blockTemplateTwoCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateTwoTurtleEggs() {
+    default @Nullable Resource<Model> blockTemplateTwoTurtleEggs() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateVault() {
+    default @Nullable Resource<Model> blockTemplateVault() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateWallHangingSign() {
+    default @Nullable Resource<Model> blockTemplateWallHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateWallPost() {
+    default @Nullable Resource<Model> blockTemplateWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateWallSide() {
+    default @Nullable Resource<Model> blockTemplateWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateWallSideTall() {
+    default @Nullable Resource<Model> blockTemplateWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockTemplateWallSign() {
+    default @Nullable Resource<Model> blockTemplateWallSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockTerracotta() {
+    default @Nullable Resource<Model> blockTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockTestBlockAccept() {
+    default @Nullable Resource<Model> blockTestBlockAccept() {
         return null;
     }
 
-    default @Nullable ModelResource blockTestBlockFail() {
+    default @Nullable Resource<Model> blockTestBlockFail() {
         return null;
     }
 
-    default @Nullable ModelResource blockTestBlockLog() {
+    default @Nullable Resource<Model> blockTestBlockLog() {
         return null;
     }
 
-    default @Nullable ModelResource blockTestBlockStart() {
+    default @Nullable Resource<Model> blockTestBlockStart() {
         return null;
     }
 
-    default @Nullable ModelResource blockTestInstanceBlock() {
+    default @Nullable Resource<Model> blockTestInstanceBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockThinBlock() {
+    default @Nullable Resource<Model> blockThinBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockThreeDeadSeaPickles() {
+    default @Nullable Resource<Model> blockThreeDeadSeaPickles() {
         return null;
     }
 
-    default @Nullable ModelResource blockThreeSeaPickles() {
+    default @Nullable Resource<Model> blockThreeSeaPickles() {
         return null;
     }
 
-    default @Nullable ModelResource blockThreeSlightlyCrackedTurtleEggs() {
+    default @Nullable Resource<Model> blockThreeSlightlyCrackedTurtleEggs() {
         return null;
     }
 
-    default @Nullable ModelResource blockThreeTurtleEggs() {
+    default @Nullable Resource<Model> blockThreeTurtleEggs() {
         return null;
     }
 
-    default @Nullable ModelResource blockThreeVeryCrackedTurtleEggs() {
+    default @Nullable Resource<Model> blockThreeVeryCrackedTurtleEggs() {
         return null;
     }
 
-    default @Nullable ModelResource blockTintedCross() {
+    default @Nullable Resource<Model> blockTintedCross() {
         return null;
     }
 
-    default @Nullable ModelResource blockTintedFlowerPotCross() {
+    default @Nullable Resource<Model> blockTintedFlowerPotCross() {
         return null;
     }
 
-    default @Nullable ModelResource blockTintedGlass() {
+    default @Nullable Resource<Model> blockTintedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource blockTnt() {
+    default @Nullable Resource<Model> blockTnt() {
         return null;
     }
 
-    default @Nullable ModelResource blockTorch() {
+    default @Nullable Resource<Model> blockTorch() {
         return null;
     }
 
-    default @Nullable ModelResource blockTorchflower() {
+    default @Nullable Resource<Model> blockTorchflower() {
         return null;
     }
 
-    default @Nullable ModelResource blockTorchflowerCropStage0() {
+    default @Nullable Resource<Model> blockTorchflowerCropStage0() {
         return null;
     }
 
-    default @Nullable ModelResource blockTorchflowerCropStage1() {
+    default @Nullable Resource<Model> blockTorchflowerCropStage1() {
         return null;
     }
 
-    default @Nullable ModelResource blockTrappedChest() {
+    default @Nullable Resource<Model> blockTrappedChest() {
         return null;
     }
 
-    default @Nullable ModelResource blockTrialSpawner() {
+    default @Nullable Resource<Model> blockTrialSpawner() {
         return null;
     }
 
-    default @Nullable ModelResource blockTrialSpawnerActive() {
+    default @Nullable Resource<Model> blockTrialSpawnerActive() {
         return null;
     }
 
-    default @Nullable ModelResource blockTrialSpawnerActiveOminous() {
+    default @Nullable Resource<Model> blockTrialSpawnerActiveOminous() {
         return null;
     }
 
-    default @Nullable ModelResource blockTrialSpawnerEjectingReward() {
+    default @Nullable Resource<Model> blockTrialSpawnerEjectingReward() {
         return null;
     }
 
-    default @Nullable ModelResource blockTrialSpawnerEjectingRewardOminous() {
+    default @Nullable Resource<Model> blockTrialSpawnerEjectingRewardOminous() {
         return null;
     }
 
-    default @Nullable ModelResource blockTrialSpawnerInactiveOminous() {
+    default @Nullable Resource<Model> blockTrialSpawnerInactiveOminous() {
         return null;
     }
 
-    default @Nullable ModelResource blockTripwireAttachedN() {
+    default @Nullable Resource<Model> blockTripwireAttachedN() {
         return null;
     }
 
-    default @Nullable ModelResource blockTripwireAttachedNe() {
+    default @Nullable Resource<Model> blockTripwireAttachedNe() {
         return null;
     }
 
-    default @Nullable ModelResource blockTripwireAttachedNs() {
+    default @Nullable Resource<Model> blockTripwireAttachedNs() {
         return null;
     }
 
-    default @Nullable ModelResource blockTripwireAttachedNse() {
+    default @Nullable Resource<Model> blockTripwireAttachedNse() {
         return null;
     }
 
-    default @Nullable ModelResource blockTripwireAttachedNsew() {
+    default @Nullable Resource<Model> blockTripwireAttachedNsew() {
         return null;
     }
 
-    default @Nullable ModelResource blockTripwireHook() {
+    default @Nullable Resource<Model> blockTripwireHook() {
         return null;
     }
 
-    default @Nullable ModelResource blockTripwireHookAttached() {
+    default @Nullable Resource<Model> blockTripwireHookAttached() {
         return null;
     }
 
-    default @Nullable ModelResource blockTripwireHookAttachedOn() {
+    default @Nullable Resource<Model> blockTripwireHookAttachedOn() {
         return null;
     }
 
-    default @Nullable ModelResource blockTripwireHookOn() {
+    default @Nullable Resource<Model> blockTripwireHookOn() {
         return null;
     }
 
-    default @Nullable ModelResource blockTripwireN() {
+    default @Nullable Resource<Model> blockTripwireN() {
         return null;
     }
 
-    default @Nullable ModelResource blockTripwireNe() {
+    default @Nullable Resource<Model> blockTripwireNe() {
         return null;
     }
 
-    default @Nullable ModelResource blockTripwireNs() {
+    default @Nullable Resource<Model> blockTripwireNs() {
         return null;
     }
 
-    default @Nullable ModelResource blockTripwireNse() {
+    default @Nullable Resource<Model> blockTripwireNse() {
         return null;
     }
 
-    default @Nullable ModelResource blockTripwireNsew() {
+    default @Nullable Resource<Model> blockTripwireNsew() {
         return null;
     }
 
-    default @Nullable ModelResource blockTubeCoral() {
+    default @Nullable Resource<Model> blockTubeCoral() {
         return null;
     }
 
-    default @Nullable ModelResource blockTubeCoralBlock() {
+    default @Nullable Resource<Model> blockTubeCoralBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockTubeCoralFan() {
+    default @Nullable Resource<Model> blockTubeCoralFan() {
         return null;
     }
 
-    default @Nullable ModelResource blockTubeCoralWallFan() {
+    default @Nullable Resource<Model> blockTubeCoralWallFan() {
         return null;
     }
 
-    default @Nullable ModelResource blockTuff() {
+    default @Nullable Resource<Model> blockTuff() {
         return null;
     }
 
-    default @Nullable ModelResource blockTuffBrickSlab() {
+    default @Nullable Resource<Model> blockTuffBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockTuffBrickSlabTop() {
+    default @Nullable Resource<Model> blockTuffBrickSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockTuffBrickStairs() {
+    default @Nullable Resource<Model> blockTuffBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockTuffBrickStairsInner() {
+    default @Nullable Resource<Model> blockTuffBrickStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockTuffBrickStairsOuter() {
+    default @Nullable Resource<Model> blockTuffBrickStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockTuffBrickWallInventory() {
+    default @Nullable Resource<Model> blockTuffBrickWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockTuffBrickWallPost() {
+    default @Nullable Resource<Model> blockTuffBrickWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockTuffBrickWallSide() {
+    default @Nullable Resource<Model> blockTuffBrickWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockTuffBrickWallSideTall() {
+    default @Nullable Resource<Model> blockTuffBrickWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockTuffBricks() {
+    default @Nullable Resource<Model> blockTuffBricks() {
         return null;
     }
 
-    default @Nullable ModelResource blockTuffSlab() {
+    default @Nullable Resource<Model> blockTuffSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockTuffSlabTop() {
+    default @Nullable Resource<Model> blockTuffSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockTuffStairs() {
+    default @Nullable Resource<Model> blockTuffStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockTuffStairsInner() {
+    default @Nullable Resource<Model> blockTuffStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockTuffStairsOuter() {
+    default @Nullable Resource<Model> blockTuffStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockTuffWallInventory() {
+    default @Nullable Resource<Model> blockTuffWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockTuffWallPost() {
+    default @Nullable Resource<Model> blockTuffWallPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockTuffWallSide() {
+    default @Nullable Resource<Model> blockTuffWallSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockTuffWallSideTall() {
+    default @Nullable Resource<Model> blockTuffWallSideTall() {
         return null;
     }
 
-    default @Nullable ModelResource blockTurtleEgg() {
+    default @Nullable Resource<Model> blockTurtleEgg() {
         return null;
     }
 
-    default @Nullable ModelResource blockTwistingVines() {
+    default @Nullable Resource<Model> blockTwistingVines() {
         return null;
     }
 
-    default @Nullable ModelResource blockTwistingVinesPlant() {
+    default @Nullable Resource<Model> blockTwistingVinesPlant() {
         return null;
     }
 
-    default @Nullable ModelResource blockTwoDeadSeaPickles() {
+    default @Nullable Resource<Model> blockTwoDeadSeaPickles() {
         return null;
     }
 
-    default @Nullable ModelResource blockTwoSeaPickles() {
+    default @Nullable Resource<Model> blockTwoSeaPickles() {
         return null;
     }
 
-    default @Nullable ModelResource blockTwoSlightlyCrackedTurtleEggs() {
+    default @Nullable Resource<Model> blockTwoSlightlyCrackedTurtleEggs() {
         return null;
     }
 
-    default @Nullable ModelResource blockTwoTurtleEggs() {
+    default @Nullable Resource<Model> blockTwoTurtleEggs() {
         return null;
     }
 
-    default @Nullable ModelResource blockTwoVeryCrackedTurtleEggs() {
+    default @Nullable Resource<Model> blockTwoVeryCrackedTurtleEggs() {
         return null;
     }
 
-    default @Nullable ModelResource blockVault() {
+    default @Nullable Resource<Model> blockVault() {
         return null;
     }
 
-    default @Nullable ModelResource blockVaultActive() {
+    default @Nullable Resource<Model> blockVaultActive() {
         return null;
     }
 
-    default @Nullable ModelResource blockVaultActiveOminous() {
+    default @Nullable Resource<Model> blockVaultActiveOminous() {
         return null;
     }
 
-    default @Nullable ModelResource blockVaultEjectingReward() {
+    default @Nullable Resource<Model> blockVaultEjectingReward() {
         return null;
     }
 
-    default @Nullable ModelResource blockVaultEjectingRewardOminous() {
+    default @Nullable Resource<Model> blockVaultEjectingRewardOminous() {
         return null;
     }
 
-    default @Nullable ModelResource blockVaultOminous() {
+    default @Nullable Resource<Model> blockVaultOminous() {
         return null;
     }
 
-    default @Nullable ModelResource blockVaultUnlocking() {
+    default @Nullable Resource<Model> blockVaultUnlocking() {
         return null;
     }
 
-    default @Nullable ModelResource blockVaultUnlockingOminous() {
+    default @Nullable Resource<Model> blockVaultUnlockingOminous() {
         return null;
     }
 
-    default @Nullable ModelResource blockVerdantFroglight() {
+    default @Nullable Resource<Model> blockVerdantFroglight() {
         return null;
     }
 
-    default @Nullable ModelResource blockVerdantFroglightHorizontal() {
+    default @Nullable Resource<Model> blockVerdantFroglightHorizontal() {
         return null;
     }
 
-    default @Nullable ModelResource blockVeryCrackedTurtleEgg() {
+    default @Nullable Resource<Model> blockVeryCrackedTurtleEgg() {
         return null;
     }
 
-    default @Nullable ModelResource blockVine() {
+    default @Nullable Resource<Model> blockVine() {
         return null;
     }
 
-    default @Nullable ModelResource blockWallInventory() {
+    default @Nullable Resource<Model> blockWallInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockWallTorch() {
+    default @Nullable Resource<Model> blockWallTorch() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedButton() {
+    default @Nullable Resource<Model> blockWarpedButton() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedButtonInventory() {
+    default @Nullable Resource<Model> blockWarpedButtonInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedButtonPressed() {
+    default @Nullable Resource<Model> blockWarpedButtonPressed() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedDoorBottomLeft() {
+    default @Nullable Resource<Model> blockWarpedDoorBottomLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedDoorBottomLeftOpen() {
+    default @Nullable Resource<Model> blockWarpedDoorBottomLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedDoorBottomRight() {
+    default @Nullable Resource<Model> blockWarpedDoorBottomRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedDoorBottomRightOpen() {
+    default @Nullable Resource<Model> blockWarpedDoorBottomRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedDoorTopLeft() {
+    default @Nullable Resource<Model> blockWarpedDoorTopLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedDoorTopLeftOpen() {
+    default @Nullable Resource<Model> blockWarpedDoorTopLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedDoorTopRight() {
+    default @Nullable Resource<Model> blockWarpedDoorTopRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedDoorTopRightOpen() {
+    default @Nullable Resource<Model> blockWarpedDoorTopRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedFenceGate() {
+    default @Nullable Resource<Model> blockWarpedFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedFenceGateOpen() {
+    default @Nullable Resource<Model> blockWarpedFenceGateOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedFenceGateWall() {
+    default @Nullable Resource<Model> blockWarpedFenceGateWall() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedFenceGateWallOpen() {
+    default @Nullable Resource<Model> blockWarpedFenceGateWallOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedFenceInventory() {
+    default @Nullable Resource<Model> blockWarpedFenceInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedFencePost() {
+    default @Nullable Resource<Model> blockWarpedFencePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedFenceSide() {
+    default @Nullable Resource<Model> blockWarpedFenceSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedFungus() {
+    default @Nullable Resource<Model> blockWarpedFungus() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedHangingSign() {
+    default @Nullable Resource<Model> blockWarpedHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedHangingSignAttachedRot0() {
+    default @Nullable Resource<Model> blockWarpedHangingSignAttachedRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedHangingSignAttachedRot1() {
+    default @Nullable Resource<Model> blockWarpedHangingSignAttachedRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedHangingSignAttachedRot2() {
+    default @Nullable Resource<Model> blockWarpedHangingSignAttachedRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedHangingSignAttachedRot3() {
+    default @Nullable Resource<Model> blockWarpedHangingSignAttachedRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedHangingSignRot0() {
+    default @Nullable Resource<Model> blockWarpedHangingSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedHangingSignRot1() {
+    default @Nullable Resource<Model> blockWarpedHangingSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedHangingSignRot2() {
+    default @Nullable Resource<Model> blockWarpedHangingSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedHangingSignRot3() {
+    default @Nullable Resource<Model> blockWarpedHangingSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedHyphae() {
+    default @Nullable Resource<Model> blockWarpedHyphae() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedNylium() {
+    default @Nullable Resource<Model> blockWarpedNylium() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedPlanks() {
+    default @Nullable Resource<Model> blockWarpedPlanks() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedPressurePlate() {
+    default @Nullable Resource<Model> blockWarpedPressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedPressurePlateDown() {
+    default @Nullable Resource<Model> blockWarpedPressurePlateDown() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedRoots() {
+    default @Nullable Resource<Model> blockWarpedRoots() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedShelf() {
+    default @Nullable Resource<Model> blockWarpedShelf() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedShelfCenter() {
+    default @Nullable Resource<Model> blockWarpedShelfCenter() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedShelfInventory() {
+    default @Nullable Resource<Model> blockWarpedShelfInventory() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedShelfLeft() {
+    default @Nullable Resource<Model> blockWarpedShelfLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedShelfRight() {
+    default @Nullable Resource<Model> blockWarpedShelfRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedShelfUnconnected() {
+    default @Nullable Resource<Model> blockWarpedShelfUnconnected() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedShelfUnpowered() {
+    default @Nullable Resource<Model> blockWarpedShelfUnpowered() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedSign() {
+    default @Nullable Resource<Model> blockWarpedSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedSignRot0() {
+    default @Nullable Resource<Model> blockWarpedSignRot0() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedSignRot1() {
+    default @Nullable Resource<Model> blockWarpedSignRot1() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedSignRot2() {
+    default @Nullable Resource<Model> blockWarpedSignRot2() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedSignRot3() {
+    default @Nullable Resource<Model> blockWarpedSignRot3() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedSlab() {
+    default @Nullable Resource<Model> blockWarpedSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedSlabTop() {
+    default @Nullable Resource<Model> blockWarpedSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedStairs() {
+    default @Nullable Resource<Model> blockWarpedStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedStairsInner() {
+    default @Nullable Resource<Model> blockWarpedStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedStairsOuter() {
+    default @Nullable Resource<Model> blockWarpedStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedStem() {
+    default @Nullable Resource<Model> blockWarpedStem() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedTrapdoorBottom() {
+    default @Nullable Resource<Model> blockWarpedTrapdoorBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedTrapdoorOpen() {
+    default @Nullable Resource<Model> blockWarpedTrapdoorOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedTrapdoorTop() {
+    default @Nullable Resource<Model> blockWarpedTrapdoorTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedWallHangingSign() {
+    default @Nullable Resource<Model> blockWarpedWallHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedWallSign() {
+    default @Nullable Resource<Model> blockWarpedWallSign() {
         return null;
     }
 
-    default @Nullable ModelResource blockWarpedWartBlock() {
+    default @Nullable Resource<Model> blockWarpedWartBlock() {
         return null;
     }
 
-    default @Nullable ModelResource blockWater() {
+    default @Nullable Resource<Model> blockWater() {
         return null;
     }
 
-    default @Nullable ModelResource blockWaterCauldronFull() {
+    default @Nullable Resource<Model> blockWaterCauldronFull() {
         return null;
     }
 
-    default @Nullable ModelResource blockWaterCauldronLevel1() {
+    default @Nullable Resource<Model> blockWaterCauldronLevel1() {
         return null;
     }
 
-    default @Nullable ModelResource blockWaterCauldronLevel2() {
+    default @Nullable Resource<Model> blockWaterCauldronLevel2() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredChiseledCopper() {
+    default @Nullable Resource<Model> blockWeatheredChiseledCopper() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopper() {
+    default @Nullable Resource<Model> blockWeatheredCopper() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperBarsCap() {
+    default @Nullable Resource<Model> blockWeatheredCopperBarsCap() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperBarsCapAlt() {
+    default @Nullable Resource<Model> blockWeatheredCopperBarsCapAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperBarsPost() {
+    default @Nullable Resource<Model> blockWeatheredCopperBarsPost() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperBarsPostEnds() {
+    default @Nullable Resource<Model> blockWeatheredCopperBarsPostEnds() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperBarsSide() {
+    default @Nullable Resource<Model> blockWeatheredCopperBarsSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperBarsSideAlt() {
+    default @Nullable Resource<Model> blockWeatheredCopperBarsSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperBulb() {
+    default @Nullable Resource<Model> blockWeatheredCopperBulb() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperBulbLit() {
+    default @Nullable Resource<Model> blockWeatheredCopperBulbLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperBulbLitPowered() {
+    default @Nullable Resource<Model> blockWeatheredCopperBulbLitPowered() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperBulbPowered() {
+    default @Nullable Resource<Model> blockWeatheredCopperBulbPowered() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperChain() {
+    default @Nullable Resource<Model> blockWeatheredCopperChain() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperChest() {
+    default @Nullable Resource<Model> blockWeatheredCopperChest() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperDoorBottomLeft() {
+    default @Nullable Resource<Model> blockWeatheredCopperDoorBottomLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperDoorBottomLeftOpen() {
+    default @Nullable Resource<Model> blockWeatheredCopperDoorBottomLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperDoorBottomRight() {
+    default @Nullable Resource<Model> blockWeatheredCopperDoorBottomRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperDoorBottomRightOpen() {
+    default @Nullable Resource<Model> blockWeatheredCopperDoorBottomRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperDoorTopLeft() {
+    default @Nullable Resource<Model> blockWeatheredCopperDoorTopLeft() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperDoorTopLeftOpen() {
+    default @Nullable Resource<Model> blockWeatheredCopperDoorTopLeftOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperDoorTopRight() {
+    default @Nullable Resource<Model> blockWeatheredCopperDoorTopRight() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperDoorTopRightOpen() {
+    default @Nullable Resource<Model> blockWeatheredCopperDoorTopRightOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperGolemStatue() {
+    default @Nullable Resource<Model> blockWeatheredCopperGolemStatue() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperGrate() {
+    default @Nullable Resource<Model> blockWeatheredCopperGrate() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperLantern() {
+    default @Nullable Resource<Model> blockWeatheredCopperLantern() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperLanternHanging() {
+    default @Nullable Resource<Model> blockWeatheredCopperLanternHanging() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperTrapdoorBottom() {
+    default @Nullable Resource<Model> blockWeatheredCopperTrapdoorBottom() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperTrapdoorOpen() {
+    default @Nullable Resource<Model> blockWeatheredCopperTrapdoorOpen() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCopperTrapdoorTop() {
+    default @Nullable Resource<Model> blockWeatheredCopperTrapdoorTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCutCopper() {
+    default @Nullable Resource<Model> blockWeatheredCutCopper() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCutCopperSlab() {
+    default @Nullable Resource<Model> blockWeatheredCutCopperSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCutCopperSlabTop() {
+    default @Nullable Resource<Model> blockWeatheredCutCopperSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCutCopperStairs() {
+    default @Nullable Resource<Model> blockWeatheredCutCopperStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCutCopperStairsInner() {
+    default @Nullable Resource<Model> blockWeatheredCutCopperStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredCutCopperStairsOuter() {
+    default @Nullable Resource<Model> blockWeatheredCutCopperStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeatheredLightningRod() {
+    default @Nullable Resource<Model> blockWeatheredLightningRod() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeepingVines() {
+    default @Nullable Resource<Model> blockWeepingVines() {
         return null;
     }
 
-    default @Nullable ModelResource blockWeepingVinesPlant() {
+    default @Nullable Resource<Model> blockWeepingVinesPlant() {
         return null;
     }
 
-    default @Nullable ModelResource blockWetSponge() {
+    default @Nullable Resource<Model> blockWetSponge() {
         return null;
     }
 
-    default @Nullable ModelResource blockWheatStage0() {
+    default @Nullable Resource<Model> blockWheatStage0() {
         return null;
     }
 
-    default @Nullable ModelResource blockWheatStage1() {
+    default @Nullable Resource<Model> blockWheatStage1() {
         return null;
     }
 
-    default @Nullable ModelResource blockWheatStage2() {
+    default @Nullable Resource<Model> blockWheatStage2() {
         return null;
     }
 
-    default @Nullable ModelResource blockWheatStage3() {
+    default @Nullable Resource<Model> blockWheatStage3() {
         return null;
     }
 
-    default @Nullable ModelResource blockWheatStage4() {
+    default @Nullable Resource<Model> blockWheatStage4() {
         return null;
     }
 
-    default @Nullable ModelResource blockWheatStage5() {
+    default @Nullable Resource<Model> blockWheatStage5() {
         return null;
     }
 
-    default @Nullable ModelResource blockWheatStage6() {
+    default @Nullable Resource<Model> blockWheatStage6() {
         return null;
     }
 
-    default @Nullable ModelResource blockWheatStage7() {
+    default @Nullable Resource<Model> blockWheatStage7() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteBedFoot() {
+    default @Nullable Resource<Model> blockWhiteBedFoot() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteBedHead() {
+    default @Nullable Resource<Model> blockWhiteBedHead() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteCandleCake() {
+    default @Nullable Resource<Model> blockWhiteCandleCake() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteCandleCakeLit() {
+    default @Nullable Resource<Model> blockWhiteCandleCakeLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteCandleFourCandles() {
+    default @Nullable Resource<Model> blockWhiteCandleFourCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteCandleFourCandlesLit() {
+    default @Nullable Resource<Model> blockWhiteCandleFourCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteCandleOneCandle() {
+    default @Nullable Resource<Model> blockWhiteCandleOneCandle() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteCandleOneCandleLit() {
+    default @Nullable Resource<Model> blockWhiteCandleOneCandleLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteCandleThreeCandles() {
+    default @Nullable Resource<Model> blockWhiteCandleThreeCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteCandleThreeCandlesLit() {
+    default @Nullable Resource<Model> blockWhiteCandleThreeCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteCandleTwoCandles() {
+    default @Nullable Resource<Model> blockWhiteCandleTwoCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteCandleTwoCandlesLit() {
+    default @Nullable Resource<Model> blockWhiteCandleTwoCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteCarpet() {
+    default @Nullable Resource<Model> blockWhiteCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteConcrete() {
+    default @Nullable Resource<Model> blockWhiteConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteConcretePowder() {
+    default @Nullable Resource<Model> blockWhiteConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteConcreteSlab() {
+    default @Nullable Resource<Model> blockWhiteConcreteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteConcreteSlabTop() {
+    default @Nullable Resource<Model> blockWhiteConcreteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteConcreteStairs() {
+    default @Nullable Resource<Model> blockWhiteConcreteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteConcreteStairsInner() {
+    default @Nullable Resource<Model> blockWhiteConcreteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteConcreteStairsOuter() {
+    default @Nullable Resource<Model> blockWhiteConcreteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteGlazedTerracotta() {
+    default @Nullable Resource<Model> blockWhiteGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteShulkerBox() {
+    default @Nullable Resource<Model> blockWhiteShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteStainedGlass() {
+    default @Nullable Resource<Model> blockWhiteStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteStainedGlassPaneNoside() {
+    default @Nullable Resource<Model> blockWhiteStainedGlassPaneNoside() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteStainedGlassPaneNosideAlt() {
+    default @Nullable Resource<Model> blockWhiteStainedGlassPaneNosideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteStainedGlassPanePost() {
+    default @Nullable Resource<Model> blockWhiteStainedGlassPanePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteStainedGlassPaneSide() {
+    default @Nullable Resource<Model> blockWhiteStainedGlassPaneSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteStainedGlassPaneSideAlt() {
+    default @Nullable Resource<Model> blockWhiteStainedGlassPaneSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteTerracotta() {
+    default @Nullable Resource<Model> blockWhiteTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteTulip() {
+    default @Nullable Resource<Model> blockWhiteTulip() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteWool() {
+    default @Nullable Resource<Model> blockWhiteWool() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteWoolSlab() {
+    default @Nullable Resource<Model> blockWhiteWoolSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteWoolSlabTop() {
+    default @Nullable Resource<Model> blockWhiteWoolSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteWoolStairs() {
+    default @Nullable Resource<Model> blockWhiteWoolStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteWoolStairsInner() {
+    default @Nullable Resource<Model> blockWhiteWoolStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockWhiteWoolStairsOuter() {
+    default @Nullable Resource<Model> blockWhiteWoolStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockWildflowers1() {
+    default @Nullable Resource<Model> blockWildflowers1() {
         return null;
     }
 
-    default @Nullable ModelResource blockWildflowers2() {
+    default @Nullable Resource<Model> blockWildflowers2() {
         return null;
     }
 
-    default @Nullable ModelResource blockWildflowers3() {
+    default @Nullable Resource<Model> blockWildflowers3() {
         return null;
     }
 
-    default @Nullable ModelResource blockWildflowers4() {
+    default @Nullable Resource<Model> blockWildflowers4() {
         return null;
     }
 
-    default @Nullable ModelResource blockWitherRose() {
+    default @Nullable Resource<Model> blockWitherRose() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowBedFoot() {
+    default @Nullable Resource<Model> blockYellowBedFoot() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowBedHead() {
+    default @Nullable Resource<Model> blockYellowBedHead() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowCandleCake() {
+    default @Nullable Resource<Model> blockYellowCandleCake() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowCandleCakeLit() {
+    default @Nullable Resource<Model> blockYellowCandleCakeLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowCandleFourCandles() {
+    default @Nullable Resource<Model> blockYellowCandleFourCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowCandleFourCandlesLit() {
+    default @Nullable Resource<Model> blockYellowCandleFourCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowCandleOneCandle() {
+    default @Nullable Resource<Model> blockYellowCandleOneCandle() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowCandleOneCandleLit() {
+    default @Nullable Resource<Model> blockYellowCandleOneCandleLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowCandleThreeCandles() {
+    default @Nullable Resource<Model> blockYellowCandleThreeCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowCandleThreeCandlesLit() {
+    default @Nullable Resource<Model> blockYellowCandleThreeCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowCandleTwoCandles() {
+    default @Nullable Resource<Model> blockYellowCandleTwoCandles() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowCandleTwoCandlesLit() {
+    default @Nullable Resource<Model> blockYellowCandleTwoCandlesLit() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowCarpet() {
+    default @Nullable Resource<Model> blockYellowCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowConcrete() {
+    default @Nullable Resource<Model> blockYellowConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowConcretePowder() {
+    default @Nullable Resource<Model> blockYellowConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowConcreteSlab() {
+    default @Nullable Resource<Model> blockYellowConcreteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowConcreteSlabTop() {
+    default @Nullable Resource<Model> blockYellowConcreteSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowConcreteStairs() {
+    default @Nullable Resource<Model> blockYellowConcreteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowConcreteStairsInner() {
+    default @Nullable Resource<Model> blockYellowConcreteStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowConcreteStairsOuter() {
+    default @Nullable Resource<Model> blockYellowConcreteStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowGlazedTerracotta() {
+    default @Nullable Resource<Model> blockYellowGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowPoplarLeaves() {
+    default @Nullable Resource<Model> blockYellowPoplarLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowShulkerBox() {
+    default @Nullable Resource<Model> blockYellowShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowStainedGlass() {
+    default @Nullable Resource<Model> blockYellowStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowStainedGlassPaneNoside() {
+    default @Nullable Resource<Model> blockYellowStainedGlassPaneNoside() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowStainedGlassPaneNosideAlt() {
+    default @Nullable Resource<Model> blockYellowStainedGlassPaneNosideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowStainedGlassPanePost() {
+    default @Nullable Resource<Model> blockYellowStainedGlassPanePost() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowStainedGlassPaneSide() {
+    default @Nullable Resource<Model> blockYellowStainedGlassPaneSide() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowStainedGlassPaneSideAlt() {
+    default @Nullable Resource<Model> blockYellowStainedGlassPaneSideAlt() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowTerracotta() {
+    default @Nullable Resource<Model> blockYellowTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowWool() {
+    default @Nullable Resource<Model> blockYellowWool() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowWoolSlab() {
+    default @Nullable Resource<Model> blockYellowWoolSlab() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowWoolSlabTop() {
+    default @Nullable Resource<Model> blockYellowWoolSlabTop() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowWoolStairs() {
+    default @Nullable Resource<Model> blockYellowWoolStairs() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowWoolStairsInner() {
+    default @Nullable Resource<Model> blockYellowWoolStairsInner() {
         return null;
     }
 
-    default @Nullable ModelResource blockYellowWoolStairsOuter() {
+    default @Nullable Resource<Model> blockYellowWoolStairsOuter() {
         return null;
     }
 
-    default @Nullable ModelResource itemAbandonedCampMap() {
+    default @Nullable Resource<Model> itemAbandonedCampMap() {
         return null;
     }
 
-    default @Nullable ModelResource itemAcaciaBoat() {
+    default @Nullable Resource<Model> itemAcaciaBoat() {
         return null;
     }
 
-    default @Nullable ModelResource itemAcaciaButton() {
+    default @Nullable Resource<Model> itemAcaciaButton() {
         return null;
     }
 
-    default @Nullable ModelResource itemAcaciaChestBoat() {
+    default @Nullable Resource<Model> itemAcaciaChestBoat() {
         return null;
     }
 
-    default @Nullable ModelResource itemAcaciaDoor() {
+    default @Nullable Resource<Model> itemAcaciaDoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemAcaciaFence() {
+    default @Nullable Resource<Model> itemAcaciaFence() {
         return null;
     }
 
-    default @Nullable ModelResource itemAcaciaFenceGate() {
+    default @Nullable Resource<Model> itemAcaciaFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource itemAcaciaHangingSign() {
+    default @Nullable Resource<Model> itemAcaciaHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemAcaciaLeaves() {
+    default @Nullable Resource<Model> itemAcaciaLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource itemAcaciaLog() {
+    default @Nullable Resource<Model> itemAcaciaLog() {
         return null;
     }
 
-    default @Nullable ModelResource itemAcaciaPlanks() {
+    default @Nullable Resource<Model> itemAcaciaPlanks() {
         return null;
     }
 
-    default @Nullable ModelResource itemAcaciaPressurePlate() {
+    default @Nullable Resource<Model> itemAcaciaPressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource itemAcaciaSapling() {
+    default @Nullable Resource<Model> itemAcaciaSapling() {
         return null;
     }
 
-    default @Nullable ModelResource itemAcaciaSign() {
+    default @Nullable Resource<Model> itemAcaciaSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemAcaciaSlab() {
+    default @Nullable Resource<Model> itemAcaciaSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemAcaciaStairs() {
+    default @Nullable Resource<Model> itemAcaciaStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemAcaciaTrapdoor() {
+    default @Nullable Resource<Model> itemAcaciaTrapdoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemAcaciaWood() {
+    default @Nullable Resource<Model> itemAcaciaWood() {
         return null;
     }
 
-    default @Nullable ModelResource itemActivatorRail() {
+    default @Nullable Resource<Model> itemActivatorRail() {
         return null;
     }
 
-    default @Nullable ModelResource itemAir() {
+    default @Nullable Resource<Model> itemAir() {
         return null;
     }
 
-    default @Nullable ModelResource itemAllaySpawnEgg() {
+    default @Nullable Resource<Model> itemAllaySpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemAllium() {
+    default @Nullable Resource<Model> itemAllium() {
         return null;
     }
 
-    default @Nullable ModelResource itemAmethystBlock() {
+    default @Nullable Resource<Model> itemAmethystBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemAmethystBud() {
+    default @Nullable Resource<Model> itemAmethystBud() {
         return null;
     }
 
-    default @Nullable ModelResource itemAmethystCluster() {
+    default @Nullable Resource<Model> itemAmethystCluster() {
         return null;
     }
 
-    default @Nullable ModelResource itemAmethystShard() {
+    default @Nullable Resource<Model> itemAmethystShard() {
         return null;
     }
 
-    default @Nullable ModelResource itemAncientDebris() {
+    default @Nullable Resource<Model> itemAncientDebris() {
         return null;
     }
 
-    default @Nullable ModelResource itemAndesite() {
+    default @Nullable Resource<Model> itemAndesite() {
         return null;
     }
 
-    default @Nullable ModelResource itemAndesiteSlab() {
+    default @Nullable Resource<Model> itemAndesiteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemAndesiteStairs() {
+    default @Nullable Resource<Model> itemAndesiteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemAndesiteWall() {
+    default @Nullable Resource<Model> itemAndesiteWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemAnglerPotterySherd() {
+    default @Nullable Resource<Model> itemAnglerPotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemAnvil() {
+    default @Nullable Resource<Model> itemAnvil() {
         return null;
     }
 
-    default @Nullable ModelResource itemApple() {
+    default @Nullable Resource<Model> itemApple() {
         return null;
     }
 
-    default @Nullable ModelResource itemArcherPotterySherd() {
+    default @Nullable Resource<Model> itemArcherPotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemArmadilloScute() {
+    default @Nullable Resource<Model> itemArmadilloScute() {
         return null;
     }
 
-    default @Nullable ModelResource itemArmadilloSpawnEgg() {
+    default @Nullable Resource<Model> itemArmadilloSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemArmorStand() {
+    default @Nullable Resource<Model> itemArmorStand() {
         return null;
     }
 
-    default @Nullable ModelResource itemArmsUpPotterySherd() {
+    default @Nullable Resource<Model> itemArmsUpPotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemArrow() {
+    default @Nullable Resource<Model> itemArrow() {
         return null;
     }
 
-    default @Nullable ModelResource itemAxolotlBucket() {
+    default @Nullable Resource<Model> itemAxolotlBucket() {
         return null;
     }
 
-    default @Nullable ModelResource itemAxolotlSpawnEgg() {
+    default @Nullable Resource<Model> itemAxolotlSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemAzalea() {
+    default @Nullable Resource<Model> itemAzalea() {
         return null;
     }
 
-    default @Nullable ModelResource itemAzaleaLeaves() {
+    default @Nullable Resource<Model> itemAzaleaLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource itemAzureBluet() {
+    default @Nullable Resource<Model> itemAzureBluet() {
         return null;
     }
 
-    default @Nullable ModelResource itemBakedPotato() {
+    default @Nullable Resource<Model> itemBakedPotato() {
         return null;
     }
 
-    default @Nullable ModelResource itemBamboo() {
+    default @Nullable Resource<Model> itemBamboo() {
         return null;
     }
 
-    default @Nullable ModelResource itemBambooBlock() {
+    default @Nullable Resource<Model> itemBambooBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemBambooButton() {
+    default @Nullable Resource<Model> itemBambooButton() {
         return null;
     }
 
-    default @Nullable ModelResource itemBambooChestRaft() {
+    default @Nullable Resource<Model> itemBambooChestRaft() {
         return null;
     }
 
-    default @Nullable ModelResource itemBambooDoor() {
+    default @Nullable Resource<Model> itemBambooDoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemBambooFence() {
+    default @Nullable Resource<Model> itemBambooFence() {
         return null;
     }
 
-    default @Nullable ModelResource itemBambooFenceGate() {
+    default @Nullable Resource<Model> itemBambooFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource itemBambooHangingSign() {
+    default @Nullable Resource<Model> itemBambooHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemBambooMosaic() {
+    default @Nullable Resource<Model> itemBambooMosaic() {
         return null;
     }
 
-    default @Nullable ModelResource itemBambooMosaicSlab() {
+    default @Nullable Resource<Model> itemBambooMosaicSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemBambooMosaicStairs() {
+    default @Nullable Resource<Model> itemBambooMosaicStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemBambooPlanks() {
+    default @Nullable Resource<Model> itemBambooPlanks() {
         return null;
     }
 
-    default @Nullable ModelResource itemBambooPressurePlate() {
+    default @Nullable Resource<Model> itemBambooPressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource itemBambooRaft() {
+    default @Nullable Resource<Model> itemBambooRaft() {
         return null;
     }
 
-    default @Nullable ModelResource itemBambooSign() {
+    default @Nullable Resource<Model> itemBambooSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemBambooSlab() {
+    default @Nullable Resource<Model> itemBambooSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemBambooStairs() {
+    default @Nullable Resource<Model> itemBambooStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemBambooTrapdoor() {
+    default @Nullable Resource<Model> itemBambooTrapdoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemBarrel() {
+    default @Nullable Resource<Model> itemBarrel() {
         return null;
     }
 
-    default @Nullable ModelResource itemBarrier() {
+    default @Nullable Resource<Model> itemBarrier() {
         return null;
     }
 
-    default @Nullable ModelResource itemBasalt() {
+    default @Nullable Resource<Model> itemBasalt() {
         return null;
     }
 
-    default @Nullable ModelResource itemBatSpawnEgg() {
+    default @Nullable Resource<Model> itemBatSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemBeacon() {
+    default @Nullable Resource<Model> itemBeacon() {
         return null;
     }
 
-    default @Nullable ModelResource itemBedrock() {
+    default @Nullable Resource<Model> itemBedrock() {
         return null;
     }
 
-    default @Nullable ModelResource itemBeeNest() {
+    default @Nullable Resource<Model> itemBeeNest() {
         return null;
     }
 
-    default @Nullable ModelResource itemBeeSpawnEgg() {
+    default @Nullable Resource<Model> itemBeeSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemBeef() {
+    default @Nullable Resource<Model> itemBeef() {
         return null;
     }
 
-    default @Nullable ModelResource itemBeehive() {
+    default @Nullable Resource<Model> itemBeehive() {
         return null;
     }
 
-    default @Nullable ModelResource itemBeetroot() {
+    default @Nullable Resource<Model> itemBeetroot() {
         return null;
     }
 
-    default @Nullable ModelResource itemBeetrootSeeds() {
+    default @Nullable Resource<Model> itemBeetrootSeeds() {
         return null;
     }
 
-    default @Nullable ModelResource itemBeetrootSoup() {
+    default @Nullable Resource<Model> itemBeetrootSoup() {
         return null;
     }
 
-    default @Nullable ModelResource itemBell() {
+    default @Nullable Resource<Model> itemBell() {
         return null;
     }
 
-    default @Nullable ModelResource itemBigDripleaf() {
+    default @Nullable Resource<Model> itemBigDripleaf() {
         return null;
     }
 
-    default @Nullable ModelResource itemBirchBoat() {
+    default @Nullable Resource<Model> itemBirchBoat() {
         return null;
     }
 
-    default @Nullable ModelResource itemBirchButton() {
+    default @Nullable Resource<Model> itemBirchButton() {
         return null;
     }
 
-    default @Nullable ModelResource itemBirchChestBoat() {
+    default @Nullable Resource<Model> itemBirchChestBoat() {
         return null;
     }
 
-    default @Nullable ModelResource itemBirchDoor() {
+    default @Nullable Resource<Model> itemBirchDoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemBirchFence() {
+    default @Nullable Resource<Model> itemBirchFence() {
         return null;
     }
 
-    default @Nullable ModelResource itemBirchFenceGate() {
+    default @Nullable Resource<Model> itemBirchFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource itemBirchHangingSign() {
+    default @Nullable Resource<Model> itemBirchHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemBirchLeaves() {
+    default @Nullable Resource<Model> itemBirchLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource itemBirchLog() {
+    default @Nullable Resource<Model> itemBirchLog() {
         return null;
     }
 
-    default @Nullable ModelResource itemBirchPlanks() {
+    default @Nullable Resource<Model> itemBirchPlanks() {
         return null;
     }
 
-    default @Nullable ModelResource itemBirchPressurePlate() {
+    default @Nullable Resource<Model> itemBirchPressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource itemBirchSapling() {
+    default @Nullable Resource<Model> itemBirchSapling() {
         return null;
     }
 
-    default @Nullable ModelResource itemBirchSign() {
+    default @Nullable Resource<Model> itemBirchSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemBirchSlab() {
+    default @Nullable Resource<Model> itemBirchSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemBirchStairs() {
+    default @Nullable Resource<Model> itemBirchStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemBirchTrapdoor() {
+    default @Nullable Resource<Model> itemBirchTrapdoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemBirchWood() {
+    default @Nullable Resource<Model> itemBirchWood() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlackBanner() {
+    default @Nullable Resource<Model> itemBlackBanner() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlackBed() {
+    default @Nullable Resource<Model> itemBlackBed() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlackBundle() {
+    default @Nullable Resource<Model> itemBlackBundle() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlackBundleOpenBack() {
+    default @Nullable Resource<Model> itemBlackBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlackBundleOpenFront() {
+    default @Nullable Resource<Model> itemBlackBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlackCandle() {
+    default @Nullable Resource<Model> itemBlackCandle() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlackCarpet() {
+    default @Nullable Resource<Model> itemBlackCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlackConcrete() {
+    default @Nullable Resource<Model> itemBlackConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlackConcretePowder() {
+    default @Nullable Resource<Model> itemBlackConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlackCushion() {
+    default @Nullable Resource<Model> itemBlackCushion() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlackDye() {
+    default @Nullable Resource<Model> itemBlackDye() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlackGlazedTerracotta() {
+    default @Nullable Resource<Model> itemBlackGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlackHarness() {
+    default @Nullable Resource<Model> itemBlackHarness() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlackShulkerBox() {
+    default @Nullable Resource<Model> itemBlackShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlackStainedGlass() {
+    default @Nullable Resource<Model> itemBlackStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlackStainedGlassPane() {
+    default @Nullable Resource<Model> itemBlackStainedGlassPane() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlackTerracotta() {
+    default @Nullable Resource<Model> itemBlackTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlackWool() {
+    default @Nullable Resource<Model> itemBlackWool() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlackstone() {
+    default @Nullable Resource<Model> itemBlackstone() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlackstoneSlab() {
+    default @Nullable Resource<Model> itemBlackstoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlackstoneStairs() {
+    default @Nullable Resource<Model> itemBlackstoneStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlackstoneWall() {
+    default @Nullable Resource<Model> itemBlackstoneWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemBladePotterySherd() {
+    default @Nullable Resource<Model> itemBladePotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlastFurnace() {
+    default @Nullable Resource<Model> itemBlastFurnace() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlazePowder() {
+    default @Nullable Resource<Model> itemBlazePowder() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlazeRod() {
+    default @Nullable Resource<Model> itemBlazeRod() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlazeSpawnEgg() {
+    default @Nullable Resource<Model> itemBlazeSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlueBanner() {
+    default @Nullable Resource<Model> itemBlueBanner() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlueBed() {
+    default @Nullable Resource<Model> itemBlueBed() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlueBundle() {
+    default @Nullable Resource<Model> itemBlueBundle() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlueBundleOpenBack() {
+    default @Nullable Resource<Model> itemBlueBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlueBundleOpenFront() {
+    default @Nullable Resource<Model> itemBlueBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlueCandle() {
+    default @Nullable Resource<Model> itemBlueCandle() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlueCarpet() {
+    default @Nullable Resource<Model> itemBlueCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlueConcrete() {
+    default @Nullable Resource<Model> itemBlueConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlueConcretePowder() {
+    default @Nullable Resource<Model> itemBlueConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlueCushion() {
+    default @Nullable Resource<Model> itemBlueCushion() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlueDye() {
+    default @Nullable Resource<Model> itemBlueDye() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlueEgg() {
+    default @Nullable Resource<Model> itemBlueEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlueGlazedTerracotta() {
+    default @Nullable Resource<Model> itemBlueGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlueHarness() {
+    default @Nullable Resource<Model> itemBlueHarness() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlueIce() {
+    default @Nullable Resource<Model> itemBlueIce() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlueOrchid() {
+    default @Nullable Resource<Model> itemBlueOrchid() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlueShulkerBox() {
+    default @Nullable Resource<Model> itemBlueShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlueStainedGlass() {
+    default @Nullable Resource<Model> itemBlueStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlueStainedGlassPane() {
+    default @Nullable Resource<Model> itemBlueStainedGlassPane() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlueTerracotta() {
+    default @Nullable Resource<Model> itemBlueTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemBlueWool() {
+    default @Nullable Resource<Model> itemBlueWool() {
         return null;
     }
 
-    default @Nullable ModelResource itemBoggedSpawnEgg() {
+    default @Nullable Resource<Model> itemBoggedSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemBoltArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Model> itemBoltArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemBone() {
+    default @Nullable Resource<Model> itemBone() {
         return null;
     }
 
-    default @Nullable ModelResource itemBoneBlock() {
+    default @Nullable Resource<Model> itemBoneBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemBoneMeal() {
+    default @Nullable Resource<Model> itemBoneMeal() {
         return null;
     }
 
-    default @Nullable ModelResource itemBook() {
+    default @Nullable Resource<Model> itemBook() {
         return null;
     }
 
-    default @Nullable ModelResource itemBookshelf() {
+    default @Nullable Resource<Model> itemBookshelf() {
         return null;
     }
 
-    default @Nullable ModelResource itemBordureIndentedBannerPattern() {
+    default @Nullable Resource<Model> itemBordureIndentedBannerPattern() {
         return null;
     }
 
-    default @Nullable ModelResource itemBow() {
+    default @Nullable Resource<Model> itemBow() {
         return null;
     }
 
-    default @Nullable ModelResource itemBowPulling0() {
+    default @Nullable Resource<Model> itemBowPulling0() {
         return null;
     }
 
-    default @Nullable ModelResource itemBowPulling1() {
+    default @Nullable Resource<Model> itemBowPulling1() {
         return null;
     }
 
-    default @Nullable ModelResource itemBowPulling2() {
+    default @Nullable Resource<Model> itemBowPulling2() {
         return null;
     }
 
-    default @Nullable ModelResource itemBowl() {
+    default @Nullable Resource<Model> itemBowl() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrainCoral() {
+    default @Nullable Resource<Model> itemBrainCoral() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrainCoralBlock() {
+    default @Nullable Resource<Model> itemBrainCoralBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrainCoralFan() {
+    default @Nullable Resource<Model> itemBrainCoralFan() {
         return null;
     }
 
-    default @Nullable ModelResource itemBread() {
+    default @Nullable Resource<Model> itemBread() {
         return null;
     }
 
-    default @Nullable ModelResource itemBreezeRod() {
+    default @Nullable Resource<Model> itemBreezeRod() {
         return null;
     }
 
-    default @Nullable ModelResource itemBreezeSpawnEgg() {
+    default @Nullable Resource<Model> itemBreezeSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrewerPotterySherd() {
+    default @Nullable Resource<Model> itemBrewerPotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrewingStand() {
+    default @Nullable Resource<Model> itemBrewingStand() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrick() {
+    default @Nullable Resource<Model> itemBrick() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrickSlab() {
+    default @Nullable Resource<Model> itemBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrickStairs() {
+    default @Nullable Resource<Model> itemBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrickWall() {
+    default @Nullable Resource<Model> itemBrickWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemBricks() {
+    default @Nullable Resource<Model> itemBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrokenElytra() {
+    default @Nullable Resource<Model> itemBrokenElytra() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrownBanner() {
+    default @Nullable Resource<Model> itemBrownBanner() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrownBed() {
+    default @Nullable Resource<Model> itemBrownBed() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrownBundle() {
+    default @Nullable Resource<Model> itemBrownBundle() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrownBundleOpenBack() {
+    default @Nullable Resource<Model> itemBrownBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrownBundleOpenFront() {
+    default @Nullable Resource<Model> itemBrownBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrownCandle() {
+    default @Nullable Resource<Model> itemBrownCandle() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrownCarpet() {
+    default @Nullable Resource<Model> itemBrownCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrownConcrete() {
+    default @Nullable Resource<Model> itemBrownConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrownConcretePowder() {
+    default @Nullable Resource<Model> itemBrownConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrownCushion() {
+    default @Nullable Resource<Model> itemBrownCushion() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrownDye() {
+    default @Nullable Resource<Model> itemBrownDye() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrownEgg() {
+    default @Nullable Resource<Model> itemBrownEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrownGlazedTerracotta() {
+    default @Nullable Resource<Model> itemBrownGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrownHarness() {
+    default @Nullable Resource<Model> itemBrownHarness() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrownMushroom() {
+    default @Nullable Resource<Model> itemBrownMushroom() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrownMushroomBlock() {
+    default @Nullable Resource<Model> itemBrownMushroomBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrownShulkerBox() {
+    default @Nullable Resource<Model> itemBrownShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrownStainedGlass() {
+    default @Nullable Resource<Model> itemBrownStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrownStainedGlassPane() {
+    default @Nullable Resource<Model> itemBrownStainedGlassPane() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrownTerracotta() {
+    default @Nullable Resource<Model> itemBrownTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrownWool() {
+    default @Nullable Resource<Model> itemBrownWool() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrush() {
+    default @Nullable Resource<Model> itemBrush() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrushBrushing0() {
+    default @Nullable Resource<Model> itemBrushBrushing0() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrushBrushing1() {
+    default @Nullable Resource<Model> itemBrushBrushing1() {
         return null;
     }
 
-    default @Nullable ModelResource itemBrushBrushing2() {
+    default @Nullable Resource<Model> itemBrushBrushing2() {
         return null;
     }
 
-    default @Nullable ModelResource itemBubbleCoral() {
+    default @Nullable Resource<Model> itemBubbleCoral() {
         return null;
     }
 
-    default @Nullable ModelResource itemBubbleCoralBlock() {
+    default @Nullable Resource<Model> itemBubbleCoralBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemBubbleCoralFan() {
+    default @Nullable Resource<Model> itemBubbleCoralFan() {
         return null;
     }
 
-    default @Nullable ModelResource itemBucket() {
+    default @Nullable Resource<Model> itemBucket() {
         return null;
     }
 
-    default @Nullable ModelResource itemBuddingAmethyst() {
+    default @Nullable Resource<Model> itemBuddingAmethyst() {
         return null;
     }
 
-    default @Nullable ModelResource itemBundle() {
+    default @Nullable Resource<Model> itemBundle() {
         return null;
     }
 
-    default @Nullable ModelResource itemBundleFilled() {
+    default @Nullable Resource<Model> itemBundleFilled() {
         return null;
     }
 
-    default @Nullable ModelResource itemBundleOpenBack() {
+    default @Nullable Resource<Model> itemBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ModelResource itemBundleOpenFront() {
+    default @Nullable Resource<Model> itemBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ModelResource itemBuriedAncientCityMap() {
+    default @Nullable Resource<Model> itemBuriedAncientCityMap() {
         return null;
     }
 
-    default @Nullable ModelResource itemBuriedMineshaftMap() {
+    default @Nullable Resource<Model> itemBuriedMineshaftMap() {
         return null;
     }
 
-    default @Nullable ModelResource itemBuriedTreasureMap() {
+    default @Nullable Resource<Model> itemBuriedTreasureMap() {
         return null;
     }
 
-    default @Nullable ModelResource itemBuriedTrialChambersMap() {
+    default @Nullable Resource<Model> itemBuriedTrialChambersMap() {
         return null;
     }
 
-    default @Nullable ModelResource itemBurnPotterySherd() {
+    default @Nullable Resource<Model> itemBurnPotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemBush() {
+    default @Nullable Resource<Model> itemBush() {
         return null;
     }
 
-    default @Nullable ModelResource itemCactus() {
+    default @Nullable Resource<Model> itemCactus() {
         return null;
     }
 
-    default @Nullable ModelResource itemCactusFlower() {
+    default @Nullable Resource<Model> itemCactusFlower() {
         return null;
     }
 
-    default @Nullable ModelResource itemCake() {
+    default @Nullable Resource<Model> itemCake() {
         return null;
     }
 
-    default @Nullable ModelResource itemCalcite() {
+    default @Nullable Resource<Model> itemCalcite() {
         return null;
     }
 
-    default @Nullable ModelResource itemCalibratedSculkSensor() {
+    default @Nullable Resource<Model> itemCalibratedSculkSensor() {
         return null;
     }
 
-    default @Nullable ModelResource itemCamelHuskSpawnEgg() {
+    default @Nullable Resource<Model> itemCamelHuskSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemCamelSpawnEgg() {
+    default @Nullable Resource<Model> itemCamelSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemCampfire() {
+    default @Nullable Resource<Model> itemCampfire() {
         return null;
     }
 
-    default @Nullable ModelResource itemCandle() {
+    default @Nullable Resource<Model> itemCandle() {
         return null;
     }
 
-    default @Nullable ModelResource itemCarrot() {
+    default @Nullable Resource<Model> itemCarrot() {
         return null;
     }
 
-    default @Nullable ModelResource itemCarrotOnAStick() {
+    default @Nullable Resource<Model> itemCarrotOnAStick() {
         return null;
     }
 
-    default @Nullable ModelResource itemCartographyTable() {
+    default @Nullable Resource<Model> itemCartographyTable() {
         return null;
     }
 
-    default @Nullable ModelResource itemCarvedPumpkin() {
+    default @Nullable Resource<Model> itemCarvedPumpkin() {
         return null;
     }
 
-    default @Nullable ModelResource itemCatSpawnEgg() {
+    default @Nullable Resource<Model> itemCatSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemCauldron() {
+    default @Nullable Resource<Model> itemCauldron() {
         return null;
     }
 
-    default @Nullable ModelResource itemCaveSpiderSpawnEgg() {
+    default @Nullable Resource<Model> itemCaveSpiderSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemChain() {
+    default @Nullable Resource<Model> itemChain() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainCommandBlock() {
+    default @Nullable Resource<Model> itemChainCommandBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailBoots() {
+    default @Nullable Resource<Model> itemChainmailBoots() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailBootsAmethystTrim() {
+    default @Nullable Resource<Model> itemChainmailBootsAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailBootsCopperTrim() {
+    default @Nullable Resource<Model> itemChainmailBootsCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailBootsDiamondTrim() {
+    default @Nullable Resource<Model> itemChainmailBootsDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailBootsEmeraldTrim() {
+    default @Nullable Resource<Model> itemChainmailBootsEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailBootsGoldTrim() {
+    default @Nullable Resource<Model> itemChainmailBootsGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailBootsIronTrim() {
+    default @Nullable Resource<Model> itemChainmailBootsIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailBootsLapisTrim() {
+    default @Nullable Resource<Model> itemChainmailBootsLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailBootsNetheriteTrim() {
+    default @Nullable Resource<Model> itemChainmailBootsNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailBootsQuartzTrim() {
+    default @Nullable Resource<Model> itemChainmailBootsQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailBootsRedstoneTrim() {
+    default @Nullable Resource<Model> itemChainmailBootsRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailBootsResinTrim() {
+    default @Nullable Resource<Model> itemChainmailBootsResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailChestplate() {
+    default @Nullable Resource<Model> itemChainmailChestplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailChestplateAmethystTrim() {
+    default @Nullable Resource<Model> itemChainmailChestplateAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailChestplateCopperTrim() {
+    default @Nullable Resource<Model> itemChainmailChestplateCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailChestplateDiamondTrim() {
+    default @Nullable Resource<Model> itemChainmailChestplateDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailChestplateEmeraldTrim() {
+    default @Nullable Resource<Model> itemChainmailChestplateEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailChestplateGoldTrim() {
+    default @Nullable Resource<Model> itemChainmailChestplateGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailChestplateIronTrim() {
+    default @Nullable Resource<Model> itemChainmailChestplateIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailChestplateLapisTrim() {
+    default @Nullable Resource<Model> itemChainmailChestplateLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailChestplateNetheriteTrim() {
+    default @Nullable Resource<Model> itemChainmailChestplateNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailChestplateQuartzTrim() {
+    default @Nullable Resource<Model> itemChainmailChestplateQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailChestplateRedstoneTrim() {
+    default @Nullable Resource<Model> itemChainmailChestplateRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailChestplateResinTrim() {
+    default @Nullable Resource<Model> itemChainmailChestplateResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailHelmet() {
+    default @Nullable Resource<Model> itemChainmailHelmet() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailHelmetAmethystTrim() {
+    default @Nullable Resource<Model> itemChainmailHelmetAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailHelmetCopperTrim() {
+    default @Nullable Resource<Model> itemChainmailHelmetCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailHelmetDiamondTrim() {
+    default @Nullable Resource<Model> itemChainmailHelmetDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailHelmetEmeraldTrim() {
+    default @Nullable Resource<Model> itemChainmailHelmetEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailHelmetGoldTrim() {
+    default @Nullable Resource<Model> itemChainmailHelmetGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailHelmetIronTrim() {
+    default @Nullable Resource<Model> itemChainmailHelmetIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailHelmetLapisTrim() {
+    default @Nullable Resource<Model> itemChainmailHelmetLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailHelmetNetheriteTrim() {
+    default @Nullable Resource<Model> itemChainmailHelmetNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailHelmetQuartzTrim() {
+    default @Nullable Resource<Model> itemChainmailHelmetQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailHelmetRedstoneTrim() {
+    default @Nullable Resource<Model> itemChainmailHelmetRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailHelmetResinTrim() {
+    default @Nullable Resource<Model> itemChainmailHelmetResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailLeggings() {
+    default @Nullable Resource<Model> itemChainmailLeggings() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailLeggingsAmethystTrim() {
+    default @Nullable Resource<Model> itemChainmailLeggingsAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailLeggingsCopperTrim() {
+    default @Nullable Resource<Model> itemChainmailLeggingsCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailLeggingsDiamondTrim() {
+    default @Nullable Resource<Model> itemChainmailLeggingsDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailLeggingsEmeraldTrim() {
+    default @Nullable Resource<Model> itemChainmailLeggingsEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailLeggingsGoldTrim() {
+    default @Nullable Resource<Model> itemChainmailLeggingsGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailLeggingsIronTrim() {
+    default @Nullable Resource<Model> itemChainmailLeggingsIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailLeggingsLapisTrim() {
+    default @Nullable Resource<Model> itemChainmailLeggingsLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailLeggingsNetheriteTrim() {
+    default @Nullable Resource<Model> itemChainmailLeggingsNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailLeggingsQuartzTrim() {
+    default @Nullable Resource<Model> itemChainmailLeggingsQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailLeggingsRedstoneTrim() {
+    default @Nullable Resource<Model> itemChainmailLeggingsRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemChainmailLeggingsResinTrim() {
+    default @Nullable Resource<Model> itemChainmailLeggingsResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCharcoal() {
+    default @Nullable Resource<Model> itemCharcoal() {
         return null;
     }
 
-    default @Nullable ModelResource itemCherryBoat() {
+    default @Nullable Resource<Model> itemCherryBoat() {
         return null;
     }
 
-    default @Nullable ModelResource itemCherryButton() {
+    default @Nullable Resource<Model> itemCherryButton() {
         return null;
     }
 
-    default @Nullable ModelResource itemCherryChestBoat() {
+    default @Nullable Resource<Model> itemCherryChestBoat() {
         return null;
     }
 
-    default @Nullable ModelResource itemCherryDoor() {
+    default @Nullable Resource<Model> itemCherryDoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemCherryFence() {
+    default @Nullable Resource<Model> itemCherryFence() {
         return null;
     }
 
-    default @Nullable ModelResource itemCherryFenceGate() {
+    default @Nullable Resource<Model> itemCherryFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource itemCherryHangingSign() {
+    default @Nullable Resource<Model> itemCherryHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemCherryLeaves() {
+    default @Nullable Resource<Model> itemCherryLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource itemCherryLog() {
+    default @Nullable Resource<Model> itemCherryLog() {
         return null;
     }
 
-    default @Nullable ModelResource itemCherryPlanks() {
+    default @Nullable Resource<Model> itemCherryPlanks() {
         return null;
     }
 
-    default @Nullable ModelResource itemCherryPressurePlate() {
+    default @Nullable Resource<Model> itemCherryPressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource itemCherrySapling() {
+    default @Nullable Resource<Model> itemCherrySapling() {
         return null;
     }
 
-    default @Nullable ModelResource itemCherrySign() {
+    default @Nullable Resource<Model> itemCherrySign() {
         return null;
     }
 
-    default @Nullable ModelResource itemCherrySlab() {
+    default @Nullable Resource<Model> itemCherrySlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemCherryStairs() {
+    default @Nullable Resource<Model> itemCherryStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemCherryTrapdoor() {
+    default @Nullable Resource<Model> itemCherryTrapdoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemCherryWood() {
+    default @Nullable Resource<Model> itemCherryWood() {
         return null;
     }
 
-    default @Nullable ModelResource itemChest() {
+    default @Nullable Resource<Model> itemChest() {
         return null;
     }
 
-    default @Nullable ModelResource itemChestMinecart() {
+    default @Nullable Resource<Model> itemChestMinecart() {
         return null;
     }
 
-    default @Nullable ModelResource itemChicken() {
+    default @Nullable Resource<Model> itemChicken() {
         return null;
     }
 
-    default @Nullable ModelResource itemChickenSpawnEgg() {
+    default @Nullable Resource<Model> itemChickenSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemChippedAnvil() {
+    default @Nullable Resource<Model> itemChippedAnvil() {
         return null;
     }
 
-    default @Nullable ModelResource itemChiseledBookshelf() {
+    default @Nullable Resource<Model> itemChiseledBookshelf() {
         return null;
     }
 
-    default @Nullable ModelResource itemChiseledCopper() {
+    default @Nullable Resource<Model> itemChiseledCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemChiseledDeepslate() {
+    default @Nullable Resource<Model> itemChiseledDeepslate() {
         return null;
     }
 
-    default @Nullable ModelResource itemChiseledNetherBricks() {
+    default @Nullable Resource<Model> itemChiseledNetherBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemChiseledPolishedBlackstone() {
+    default @Nullable Resource<Model> itemChiseledPolishedBlackstone() {
         return null;
     }
 
-    default @Nullable ModelResource itemChiseledQuartzBlock() {
+    default @Nullable Resource<Model> itemChiseledQuartzBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemChiseledRedSandstone() {
+    default @Nullable Resource<Model> itemChiseledRedSandstone() {
         return null;
     }
 
-    default @Nullable ModelResource itemChiseledSandstone() {
+    default @Nullable Resource<Model> itemChiseledSandstone() {
         return null;
     }
 
-    default @Nullable ModelResource itemChiseledStoneBricks() {
+    default @Nullable Resource<Model> itemChiseledStoneBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemChiseledTuff() {
+    default @Nullable Resource<Model> itemChiseledTuff() {
         return null;
     }
 
-    default @Nullable ModelResource itemChiseledTuffBricks() {
+    default @Nullable Resource<Model> itemChiseledTuffBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemChorusFlower() {
+    default @Nullable Resource<Model> itemChorusFlower() {
         return null;
     }
 
-    default @Nullable ModelResource itemChorusFruit() {
+    default @Nullable Resource<Model> itemChorusFruit() {
         return null;
     }
 
-    default @Nullable ModelResource itemChorusPlant() {
+    default @Nullable Resource<Model> itemChorusPlant() {
         return null;
     }
 
-    default @Nullable ModelResource itemClay() {
+    default @Nullable Resource<Model> itemClay() {
         return null;
     }
 
-    default @Nullable ModelResource itemClayBall() {
+    default @Nullable Resource<Model> itemClayBall() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock() {
+    default @Nullable Resource<Model> itemClock() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock00() {
+    default @Nullable Resource<Model> itemClock00() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock01() {
+    default @Nullable Resource<Model> itemClock01() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock02() {
+    default @Nullable Resource<Model> itemClock02() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock03() {
+    default @Nullable Resource<Model> itemClock03() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock04() {
+    default @Nullable Resource<Model> itemClock04() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock05() {
+    default @Nullable Resource<Model> itemClock05() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock06() {
+    default @Nullable Resource<Model> itemClock06() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock07() {
+    default @Nullable Resource<Model> itemClock07() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock08() {
+    default @Nullable Resource<Model> itemClock08() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock09() {
+    default @Nullable Resource<Model> itemClock09() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock10() {
+    default @Nullable Resource<Model> itemClock10() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock11() {
+    default @Nullable Resource<Model> itemClock11() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock12() {
+    default @Nullable Resource<Model> itemClock12() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock13() {
+    default @Nullable Resource<Model> itemClock13() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock14() {
+    default @Nullable Resource<Model> itemClock14() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock15() {
+    default @Nullable Resource<Model> itemClock15() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock16() {
+    default @Nullable Resource<Model> itemClock16() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock17() {
+    default @Nullable Resource<Model> itemClock17() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock18() {
+    default @Nullable Resource<Model> itemClock18() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock19() {
+    default @Nullable Resource<Model> itemClock19() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock20() {
+    default @Nullable Resource<Model> itemClock20() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock21() {
+    default @Nullable Resource<Model> itemClock21() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock22() {
+    default @Nullable Resource<Model> itemClock22() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock23() {
+    default @Nullable Resource<Model> itemClock23() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock24() {
+    default @Nullable Resource<Model> itemClock24() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock25() {
+    default @Nullable Resource<Model> itemClock25() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock26() {
+    default @Nullable Resource<Model> itemClock26() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock27() {
+    default @Nullable Resource<Model> itemClock27() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock28() {
+    default @Nullable Resource<Model> itemClock28() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock29() {
+    default @Nullable Resource<Model> itemClock29() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock30() {
+    default @Nullable Resource<Model> itemClock30() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock31() {
+    default @Nullable Resource<Model> itemClock31() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock32() {
+    default @Nullable Resource<Model> itemClock32() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock33() {
+    default @Nullable Resource<Model> itemClock33() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock34() {
+    default @Nullable Resource<Model> itemClock34() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock35() {
+    default @Nullable Resource<Model> itemClock35() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock36() {
+    default @Nullable Resource<Model> itemClock36() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock37() {
+    default @Nullable Resource<Model> itemClock37() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock38() {
+    default @Nullable Resource<Model> itemClock38() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock39() {
+    default @Nullable Resource<Model> itemClock39() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock40() {
+    default @Nullable Resource<Model> itemClock40() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock41() {
+    default @Nullable Resource<Model> itemClock41() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock42() {
+    default @Nullable Resource<Model> itemClock42() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock43() {
+    default @Nullable Resource<Model> itemClock43() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock44() {
+    default @Nullable Resource<Model> itemClock44() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock45() {
+    default @Nullable Resource<Model> itemClock45() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock46() {
+    default @Nullable Resource<Model> itemClock46() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock47() {
+    default @Nullable Resource<Model> itemClock47() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock48() {
+    default @Nullable Resource<Model> itemClock48() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock49() {
+    default @Nullable Resource<Model> itemClock49() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock50() {
+    default @Nullable Resource<Model> itemClock50() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock51() {
+    default @Nullable Resource<Model> itemClock51() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock52() {
+    default @Nullable Resource<Model> itemClock52() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock53() {
+    default @Nullable Resource<Model> itemClock53() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock54() {
+    default @Nullable Resource<Model> itemClock54() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock55() {
+    default @Nullable Resource<Model> itemClock55() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock56() {
+    default @Nullable Resource<Model> itemClock56() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock57() {
+    default @Nullable Resource<Model> itemClock57() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock58() {
+    default @Nullable Resource<Model> itemClock58() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock59() {
+    default @Nullable Resource<Model> itemClock59() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock60() {
+    default @Nullable Resource<Model> itemClock60() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock61() {
+    default @Nullable Resource<Model> itemClock61() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock62() {
+    default @Nullable Resource<Model> itemClock62() {
         return null;
     }
 
-    default @Nullable ModelResource itemClock63() {
+    default @Nullable Resource<Model> itemClock63() {
         return null;
     }
 
-    default @Nullable ModelResource itemClosedEyeblossom() {
+    default @Nullable Resource<Model> itemClosedEyeblossom() {
         return null;
     }
 
-    default @Nullable ModelResource itemCoal() {
+    default @Nullable Resource<Model> itemCoal() {
         return null;
     }
 
-    default @Nullable ModelResource itemCoalBlock() {
+    default @Nullable Resource<Model> itemCoalBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemCoalOre() {
+    default @Nullable Resource<Model> itemCoalOre() {
         return null;
     }
 
-    default @Nullable ModelResource itemCoarseDirt() {
+    default @Nullable Resource<Model> itemCoarseDirt() {
         return null;
     }
 
-    default @Nullable ModelResource itemCoastArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Model> itemCoastArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemCobbledDeepslate() {
+    default @Nullable Resource<Model> itemCobbledDeepslate() {
         return null;
     }
 
-    default @Nullable ModelResource itemCobbledDeepslateSlab() {
+    default @Nullable Resource<Model> itemCobbledDeepslateSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemCobbledDeepslateStairs() {
+    default @Nullable Resource<Model> itemCobbledDeepslateStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemCobbledDeepslateWall() {
+    default @Nullable Resource<Model> itemCobbledDeepslateWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemCobblestone() {
+    default @Nullable Resource<Model> itemCobblestone() {
         return null;
     }
 
-    default @Nullable ModelResource itemCobblestoneSlab() {
+    default @Nullable Resource<Model> itemCobblestoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemCobblestoneStairs() {
+    default @Nullable Resource<Model> itemCobblestoneStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemCobblestoneWall() {
+    default @Nullable Resource<Model> itemCobblestoneWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemCobweb() {
+    default @Nullable Resource<Model> itemCobweb() {
         return null;
     }
 
-    default @Nullable ModelResource itemCocoaBeans() {
+    default @Nullable Resource<Model> itemCocoaBeans() {
         return null;
     }
 
-    default @Nullable ModelResource itemCod() {
+    default @Nullable Resource<Model> itemCod() {
         return null;
     }
 
-    default @Nullable ModelResource itemCodBucket() {
+    default @Nullable Resource<Model> itemCodBucket() {
         return null;
     }
 
-    default @Nullable ModelResource itemCodSpawnEgg() {
+    default @Nullable Resource<Model> itemCodSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemCommandBlock() {
+    default @Nullable Resource<Model> itemCommandBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemCommandBlockMinecart() {
+    default @Nullable Resource<Model> itemCommandBlockMinecart() {
         return null;
     }
 
-    default @Nullable ModelResource itemComparator() {
+    default @Nullable Resource<Model> itemComparator() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass() {
+    default @Nullable Resource<Model> itemCompass() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass00() {
+    default @Nullable Resource<Model> itemCompass00() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass01() {
+    default @Nullable Resource<Model> itemCompass01() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass02() {
+    default @Nullable Resource<Model> itemCompass02() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass03() {
+    default @Nullable Resource<Model> itemCompass03() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass04() {
+    default @Nullable Resource<Model> itemCompass04() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass05() {
+    default @Nullable Resource<Model> itemCompass05() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass06() {
+    default @Nullable Resource<Model> itemCompass06() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass07() {
+    default @Nullable Resource<Model> itemCompass07() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass08() {
+    default @Nullable Resource<Model> itemCompass08() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass09() {
+    default @Nullable Resource<Model> itemCompass09() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass10() {
+    default @Nullable Resource<Model> itemCompass10() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass11() {
+    default @Nullable Resource<Model> itemCompass11() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass12() {
+    default @Nullable Resource<Model> itemCompass12() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass13() {
+    default @Nullable Resource<Model> itemCompass13() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass14() {
+    default @Nullable Resource<Model> itemCompass14() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass15() {
+    default @Nullable Resource<Model> itemCompass15() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass16() {
+    default @Nullable Resource<Model> itemCompass16() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass17() {
+    default @Nullable Resource<Model> itemCompass17() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass18() {
+    default @Nullable Resource<Model> itemCompass18() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass19() {
+    default @Nullable Resource<Model> itemCompass19() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass20() {
+    default @Nullable Resource<Model> itemCompass20() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass21() {
+    default @Nullable Resource<Model> itemCompass21() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass22() {
+    default @Nullable Resource<Model> itemCompass22() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass23() {
+    default @Nullable Resource<Model> itemCompass23() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass24() {
+    default @Nullable Resource<Model> itemCompass24() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass25() {
+    default @Nullable Resource<Model> itemCompass25() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass26() {
+    default @Nullable Resource<Model> itemCompass26() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass27() {
+    default @Nullable Resource<Model> itemCompass27() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass28() {
+    default @Nullable Resource<Model> itemCompass28() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass29() {
+    default @Nullable Resource<Model> itemCompass29() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass30() {
+    default @Nullable Resource<Model> itemCompass30() {
         return null;
     }
 
-    default @Nullable ModelResource itemCompass31() {
+    default @Nullable Resource<Model> itemCompass31() {
         return null;
     }
 
-    default @Nullable ModelResource itemComposter() {
+    default @Nullable Resource<Model> itemComposter() {
         return null;
     }
 
-    default @Nullable ModelResource itemConduit() {
+    default @Nullable Resource<Model> itemConduit() {
         return null;
     }
 
-    default @Nullable ModelResource itemCookedBeef() {
+    default @Nullable Resource<Model> itemCookedBeef() {
         return null;
     }
 
-    default @Nullable ModelResource itemCookedChicken() {
+    default @Nullable Resource<Model> itemCookedChicken() {
         return null;
     }
 
-    default @Nullable ModelResource itemCookedCod() {
+    default @Nullable Resource<Model> itemCookedCod() {
         return null;
     }
 
-    default @Nullable ModelResource itemCookedMutton() {
+    default @Nullable Resource<Model> itemCookedMutton() {
         return null;
     }
 
-    default @Nullable ModelResource itemCookedPorkchop() {
+    default @Nullable Resource<Model> itemCookedPorkchop() {
         return null;
     }
 
-    default @Nullable ModelResource itemCookedRabbit() {
+    default @Nullable Resource<Model> itemCookedRabbit() {
         return null;
     }
 
-    default @Nullable ModelResource itemCookedSalmon() {
+    default @Nullable Resource<Model> itemCookedSalmon() {
         return null;
     }
 
-    default @Nullable ModelResource itemCookie() {
+    default @Nullable Resource<Model> itemCookie() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperAxe() {
+    default @Nullable Resource<Model> itemCopperAxe() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperBars() {
+    default @Nullable Resource<Model> itemCopperBars() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperBlock() {
+    default @Nullable Resource<Model> itemCopperBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperBoots() {
+    default @Nullable Resource<Model> itemCopperBoots() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperBootsAmethystTrim() {
+    default @Nullable Resource<Model> itemCopperBootsAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperBootsCopperTrim() {
+    default @Nullable Resource<Model> itemCopperBootsCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperBootsDiamondTrim() {
+    default @Nullable Resource<Model> itemCopperBootsDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperBootsEmeraldTrim() {
+    default @Nullable Resource<Model> itemCopperBootsEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperBootsGoldTrim() {
+    default @Nullable Resource<Model> itemCopperBootsGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperBootsIronTrim() {
+    default @Nullable Resource<Model> itemCopperBootsIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperBootsLapisTrim() {
+    default @Nullable Resource<Model> itemCopperBootsLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperBootsNetheriteTrim() {
+    default @Nullable Resource<Model> itemCopperBootsNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperBootsQuartzTrim() {
+    default @Nullable Resource<Model> itemCopperBootsQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperBootsRedstoneTrim() {
+    default @Nullable Resource<Model> itemCopperBootsRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperBootsResinTrim() {
+    default @Nullable Resource<Model> itemCopperBootsResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperBulb() {
+    default @Nullable Resource<Model> itemCopperBulb() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperChain() {
+    default @Nullable Resource<Model> itemCopperChain() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperChest() {
+    default @Nullable Resource<Model> itemCopperChest() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperChestplate() {
+    default @Nullable Resource<Model> itemCopperChestplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperChestplateAmethystTrim() {
+    default @Nullable Resource<Model> itemCopperChestplateAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperChestplateCopperTrim() {
+    default @Nullable Resource<Model> itemCopperChestplateCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperChestplateDiamondTrim() {
+    default @Nullable Resource<Model> itemCopperChestplateDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperChestplateEmeraldTrim() {
+    default @Nullable Resource<Model> itemCopperChestplateEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperChestplateGoldTrim() {
+    default @Nullable Resource<Model> itemCopperChestplateGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperChestplateIronTrim() {
+    default @Nullable Resource<Model> itemCopperChestplateIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperChestplateLapisTrim() {
+    default @Nullable Resource<Model> itemCopperChestplateLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperChestplateNetheriteTrim() {
+    default @Nullable Resource<Model> itemCopperChestplateNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperChestplateQuartzTrim() {
+    default @Nullable Resource<Model> itemCopperChestplateQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperChestplateRedstoneTrim() {
+    default @Nullable Resource<Model> itemCopperChestplateRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperChestplateResinTrim() {
+    default @Nullable Resource<Model> itemCopperChestplateResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperDoor() {
+    default @Nullable Resource<Model> itemCopperDoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperGolemSpawnEgg() {
+    default @Nullable Resource<Model> itemCopperGolemSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperGrate() {
+    default @Nullable Resource<Model> itemCopperGrate() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperHelmet() {
+    default @Nullable Resource<Model> itemCopperHelmet() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperHelmetAmethystTrim() {
+    default @Nullable Resource<Model> itemCopperHelmetAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperHelmetCopperTrim() {
+    default @Nullable Resource<Model> itemCopperHelmetCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperHelmetDiamondTrim() {
+    default @Nullable Resource<Model> itemCopperHelmetDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperHelmetEmeraldTrim() {
+    default @Nullable Resource<Model> itemCopperHelmetEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperHelmetGoldTrim() {
+    default @Nullable Resource<Model> itemCopperHelmetGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperHelmetIronTrim() {
+    default @Nullable Resource<Model> itemCopperHelmetIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperHelmetLapisTrim() {
+    default @Nullable Resource<Model> itemCopperHelmetLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperHelmetNetheriteTrim() {
+    default @Nullable Resource<Model> itemCopperHelmetNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperHelmetQuartzTrim() {
+    default @Nullable Resource<Model> itemCopperHelmetQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperHelmetRedstoneTrim() {
+    default @Nullable Resource<Model> itemCopperHelmetRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperHelmetResinTrim() {
+    default @Nullable Resource<Model> itemCopperHelmetResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperHoe() {
+    default @Nullable Resource<Model> itemCopperHoe() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperHorseArmor() {
+    default @Nullable Resource<Model> itemCopperHorseArmor() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperIngot() {
+    default @Nullable Resource<Model> itemCopperIngot() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperLantern() {
+    default @Nullable Resource<Model> itemCopperLantern() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperLeggings() {
+    default @Nullable Resource<Model> itemCopperLeggings() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperLeggingsAmethystTrim() {
+    default @Nullable Resource<Model> itemCopperLeggingsAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperLeggingsCopperTrim() {
+    default @Nullable Resource<Model> itemCopperLeggingsCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperLeggingsDiamondTrim() {
+    default @Nullable Resource<Model> itemCopperLeggingsDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperLeggingsEmeraldTrim() {
+    default @Nullable Resource<Model> itemCopperLeggingsEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperLeggingsGoldTrim() {
+    default @Nullable Resource<Model> itemCopperLeggingsGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperLeggingsIronTrim() {
+    default @Nullable Resource<Model> itemCopperLeggingsIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperLeggingsLapisTrim() {
+    default @Nullable Resource<Model> itemCopperLeggingsLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperLeggingsNetheriteTrim() {
+    default @Nullable Resource<Model> itemCopperLeggingsNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperLeggingsQuartzTrim() {
+    default @Nullable Resource<Model> itemCopperLeggingsQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperLeggingsRedstoneTrim() {
+    default @Nullable Resource<Model> itemCopperLeggingsRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperLeggingsResinTrim() {
+    default @Nullable Resource<Model> itemCopperLeggingsResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperNautilusArmor() {
+    default @Nullable Resource<Model> itemCopperNautilusArmor() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperNugget() {
+    default @Nullable Resource<Model> itemCopperNugget() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperOre() {
+    default @Nullable Resource<Model> itemCopperOre() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperPickaxe() {
+    default @Nullable Resource<Model> itemCopperPickaxe() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperShovel() {
+    default @Nullable Resource<Model> itemCopperShovel() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperSpear() {
+    default @Nullable Resource<Model> itemCopperSpear() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperSpearInHand() {
+    default @Nullable Resource<Model> itemCopperSpearInHand() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperSword() {
+    default @Nullable Resource<Model> itemCopperSword() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperTorch() {
+    default @Nullable Resource<Model> itemCopperTorch() {
         return null;
     }
 
-    default @Nullable ModelResource itemCopperTrapdoor() {
+    default @Nullable Resource<Model> itemCopperTrapdoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemCornflower() {
+    default @Nullable Resource<Model> itemCornflower() {
         return null;
     }
 
-    default @Nullable ModelResource itemCowSpawnEgg() {
+    default @Nullable Resource<Model> itemCowSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrackedDeepslateBricks() {
+    default @Nullable Resource<Model> itemCrackedDeepslateBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrackedDeepslateTiles() {
+    default @Nullable Resource<Model> itemCrackedDeepslateTiles() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrackedNetherBricks() {
+    default @Nullable Resource<Model> itemCrackedNetherBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrackedPolishedBlackstoneBricks() {
+    default @Nullable Resource<Model> itemCrackedPolishedBlackstoneBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrackedStoneBricks() {
+    default @Nullable Resource<Model> itemCrackedStoneBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrafter() {
+    default @Nullable Resource<Model> itemCrafter() {
         return null;
     }
 
-    default @Nullable ModelResource itemCraftingTable() {
+    default @Nullable Resource<Model> itemCraftingTable() {
         return null;
     }
 
-    default @Nullable ModelResource itemCreakingSpawnEgg() {
+    default @Nullable Resource<Model> itemCreakingSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemCreeperBannerPattern() {
+    default @Nullable Resource<Model> itemCreeperBannerPattern() {
         return null;
     }
 
-    default @Nullable ModelResource itemCreeperHead() {
+    default @Nullable Resource<Model> itemCreeperHead() {
         return null;
     }
 
-    default @Nullable ModelResource itemCreeperSpawnEgg() {
+    default @Nullable Resource<Model> itemCreeperSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrimsonButton() {
+    default @Nullable Resource<Model> itemCrimsonButton() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrimsonDoor() {
+    default @Nullable Resource<Model> itemCrimsonDoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrimsonFence() {
+    default @Nullable Resource<Model> itemCrimsonFence() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrimsonFenceGate() {
+    default @Nullable Resource<Model> itemCrimsonFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrimsonFungus() {
+    default @Nullable Resource<Model> itemCrimsonFungus() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrimsonHangingSign() {
+    default @Nullable Resource<Model> itemCrimsonHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrimsonHyphae() {
+    default @Nullable Resource<Model> itemCrimsonHyphae() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrimsonNylium() {
+    default @Nullable Resource<Model> itemCrimsonNylium() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrimsonPlanks() {
+    default @Nullable Resource<Model> itemCrimsonPlanks() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrimsonPressurePlate() {
+    default @Nullable Resource<Model> itemCrimsonPressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrimsonRoots() {
+    default @Nullable Resource<Model> itemCrimsonRoots() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrimsonSign() {
+    default @Nullable Resource<Model> itemCrimsonSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrimsonSlab() {
+    default @Nullable Resource<Model> itemCrimsonSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrimsonStairs() {
+    default @Nullable Resource<Model> itemCrimsonStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrimsonStem() {
+    default @Nullable Resource<Model> itemCrimsonStem() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrimsonTrapdoor() {
+    default @Nullable Resource<Model> itemCrimsonTrapdoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrossbow() {
+    default @Nullable Resource<Model> itemCrossbow() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrossbowArrow() {
+    default @Nullable Resource<Model> itemCrossbowArrow() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrossbowFirework() {
+    default @Nullable Resource<Model> itemCrossbowFirework() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrossbowPulling0() {
+    default @Nullable Resource<Model> itemCrossbowPulling0() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrossbowPulling1() {
+    default @Nullable Resource<Model> itemCrossbowPulling1() {
         return null;
     }
 
-    default @Nullable ModelResource itemCrossbowPulling2() {
+    default @Nullable Resource<Model> itemCrossbowPulling2() {
         return null;
     }
 
-    default @Nullable ModelResource itemCryingObsidian() {
+    default @Nullable Resource<Model> itemCryingObsidian() {
         return null;
     }
 
-    default @Nullable ModelResource itemCutCopper() {
+    default @Nullable Resource<Model> itemCutCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemCutCopperSlab() {
+    default @Nullable Resource<Model> itemCutCopperSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemCutCopperStairs() {
+    default @Nullable Resource<Model> itemCutCopperStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemCutRedSandstone() {
+    default @Nullable Resource<Model> itemCutRedSandstone() {
         return null;
     }
 
-    default @Nullable ModelResource itemCutRedSandstoneSlab() {
+    default @Nullable Resource<Model> itemCutRedSandstoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemCutSandstone() {
+    default @Nullable Resource<Model> itemCutSandstone() {
         return null;
     }
 
-    default @Nullable ModelResource itemCutSandstoneSlab() {
+    default @Nullable Resource<Model> itemCutSandstoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemCyanBanner() {
+    default @Nullable Resource<Model> itemCyanBanner() {
         return null;
     }
 
-    default @Nullable ModelResource itemCyanBed() {
+    default @Nullable Resource<Model> itemCyanBed() {
         return null;
     }
 
-    default @Nullable ModelResource itemCyanBundle() {
+    default @Nullable Resource<Model> itemCyanBundle() {
         return null;
     }
 
-    default @Nullable ModelResource itemCyanBundleOpenBack() {
+    default @Nullable Resource<Model> itemCyanBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ModelResource itemCyanBundleOpenFront() {
+    default @Nullable Resource<Model> itemCyanBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ModelResource itemCyanCandle() {
+    default @Nullable Resource<Model> itemCyanCandle() {
         return null;
     }
 
-    default @Nullable ModelResource itemCyanCarpet() {
+    default @Nullable Resource<Model> itemCyanCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource itemCyanConcrete() {
+    default @Nullable Resource<Model> itemCyanConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource itemCyanConcretePowder() {
+    default @Nullable Resource<Model> itemCyanConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource itemCyanCushion() {
+    default @Nullable Resource<Model> itemCyanCushion() {
         return null;
     }
 
-    default @Nullable ModelResource itemCyanDye() {
+    default @Nullable Resource<Model> itemCyanDye() {
         return null;
     }
 
-    default @Nullable ModelResource itemCyanGlazedTerracotta() {
+    default @Nullable Resource<Model> itemCyanGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemCyanHarness() {
+    default @Nullable Resource<Model> itemCyanHarness() {
         return null;
     }
 
-    default @Nullable ModelResource itemCyanShulkerBox() {
+    default @Nullable Resource<Model> itemCyanShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource itemCyanStainedGlass() {
+    default @Nullable Resource<Model> itemCyanStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource itemCyanStainedGlassPane() {
+    default @Nullable Resource<Model> itemCyanStainedGlassPane() {
         return null;
     }
 
-    default @Nullable ModelResource itemCyanTerracotta() {
+    default @Nullable Resource<Model> itemCyanTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemCyanWool() {
+    default @Nullable Resource<Model> itemCyanWool() {
         return null;
     }
 
-    default @Nullable ModelResource itemDamagedAnvil() {
+    default @Nullable Resource<Model> itemDamagedAnvil() {
         return null;
     }
 
-    default @Nullable ModelResource itemDandelion() {
+    default @Nullable Resource<Model> itemDandelion() {
         return null;
     }
 
-    default @Nullable ModelResource itemDangerPotterySherd() {
+    default @Nullable Resource<Model> itemDangerPotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemDarkOakBoat() {
+    default @Nullable Resource<Model> itemDarkOakBoat() {
         return null;
     }
 
-    default @Nullable ModelResource itemDarkOakButton() {
+    default @Nullable Resource<Model> itemDarkOakButton() {
         return null;
     }
 
-    default @Nullable ModelResource itemDarkOakChestBoat() {
+    default @Nullable Resource<Model> itemDarkOakChestBoat() {
         return null;
     }
 
-    default @Nullable ModelResource itemDarkOakDoor() {
+    default @Nullable Resource<Model> itemDarkOakDoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemDarkOakFence() {
+    default @Nullable Resource<Model> itemDarkOakFence() {
         return null;
     }
 
-    default @Nullable ModelResource itemDarkOakFenceGate() {
+    default @Nullable Resource<Model> itemDarkOakFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource itemDarkOakHangingSign() {
+    default @Nullable Resource<Model> itemDarkOakHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemDarkOakLeaves() {
+    default @Nullable Resource<Model> itemDarkOakLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource itemDarkOakLog() {
+    default @Nullable Resource<Model> itemDarkOakLog() {
         return null;
     }
 
-    default @Nullable ModelResource itemDarkOakPlanks() {
+    default @Nullable Resource<Model> itemDarkOakPlanks() {
         return null;
     }
 
-    default @Nullable ModelResource itemDarkOakPressurePlate() {
+    default @Nullable Resource<Model> itemDarkOakPressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource itemDarkOakSapling() {
+    default @Nullable Resource<Model> itemDarkOakSapling() {
         return null;
     }
 
-    default @Nullable ModelResource itemDarkOakSign() {
+    default @Nullable Resource<Model> itemDarkOakSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemDarkOakSlab() {
+    default @Nullable Resource<Model> itemDarkOakSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemDarkOakStairs() {
+    default @Nullable Resource<Model> itemDarkOakStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemDarkOakTrapdoor() {
+    default @Nullable Resource<Model> itemDarkOakTrapdoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemDarkOakWood() {
+    default @Nullable Resource<Model> itemDarkOakWood() {
         return null;
     }
 
-    default @Nullable ModelResource itemDarkPrismarine() {
+    default @Nullable Resource<Model> itemDarkPrismarine() {
         return null;
     }
 
-    default @Nullable ModelResource itemDarkPrismarineSlab() {
+    default @Nullable Resource<Model> itemDarkPrismarineSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemDarkPrismarineStairs() {
+    default @Nullable Resource<Model> itemDarkPrismarineStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemDaylightDetector() {
+    default @Nullable Resource<Model> itemDaylightDetector() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeadBrainCoral() {
+    default @Nullable Resource<Model> itemDeadBrainCoral() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeadBrainCoralBlock() {
+    default @Nullable Resource<Model> itemDeadBrainCoralBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeadBrainCoralFan() {
+    default @Nullable Resource<Model> itemDeadBrainCoralFan() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeadBubbleCoral() {
+    default @Nullable Resource<Model> itemDeadBubbleCoral() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeadBubbleCoralBlock() {
+    default @Nullable Resource<Model> itemDeadBubbleCoralBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeadBubbleCoralFan() {
+    default @Nullable Resource<Model> itemDeadBubbleCoralFan() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeadBush() {
+    default @Nullable Resource<Model> itemDeadBush() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeadFireCoral() {
+    default @Nullable Resource<Model> itemDeadFireCoral() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeadFireCoralBlock() {
+    default @Nullable Resource<Model> itemDeadFireCoralBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeadFireCoralFan() {
+    default @Nullable Resource<Model> itemDeadFireCoralFan() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeadHornCoral() {
+    default @Nullable Resource<Model> itemDeadHornCoral() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeadHornCoralBlock() {
+    default @Nullable Resource<Model> itemDeadHornCoralBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeadHornCoralFan() {
+    default @Nullable Resource<Model> itemDeadHornCoralFan() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeadTubeCoral() {
+    default @Nullable Resource<Model> itemDeadTubeCoral() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeadTubeCoralBlock() {
+    default @Nullable Resource<Model> itemDeadTubeCoralBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeadTubeCoralFan() {
+    default @Nullable Resource<Model> itemDeadTubeCoralFan() {
         return null;
     }
 
-    default @Nullable ModelResource itemDebugStick() {
+    default @Nullable Resource<Model> itemDebugStick() {
         return null;
     }
 
-    default @Nullable ModelResource itemDecoratedPot() {
+    default @Nullable Resource<Model> itemDecoratedPot() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeepslate() {
+    default @Nullable Resource<Model> itemDeepslate() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeepslateBrickSlab() {
+    default @Nullable Resource<Model> itemDeepslateBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeepslateBrickStairs() {
+    default @Nullable Resource<Model> itemDeepslateBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeepslateBrickWall() {
+    default @Nullable Resource<Model> itemDeepslateBrickWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeepslateBricks() {
+    default @Nullable Resource<Model> itemDeepslateBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeepslateCoalOre() {
+    default @Nullable Resource<Model> itemDeepslateCoalOre() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeepslateCopperOre() {
+    default @Nullable Resource<Model> itemDeepslateCopperOre() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeepslateDiamondOre() {
+    default @Nullable Resource<Model> itemDeepslateDiamondOre() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeepslateEmeraldOre() {
+    default @Nullable Resource<Model> itemDeepslateEmeraldOre() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeepslateGoldOre() {
+    default @Nullable Resource<Model> itemDeepslateGoldOre() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeepslateIronOre() {
+    default @Nullable Resource<Model> itemDeepslateIronOre() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeepslateLapisOre() {
+    default @Nullable Resource<Model> itemDeepslateLapisOre() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeepslateRedstoneOre() {
+    default @Nullable Resource<Model> itemDeepslateRedstoneOre() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeepslateTileSlab() {
+    default @Nullable Resource<Model> itemDeepslateTileSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeepslateTileStairs() {
+    default @Nullable Resource<Model> itemDeepslateTileStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeepslateTileWall() {
+    default @Nullable Resource<Model> itemDeepslateTileWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemDeepslateTiles() {
+    default @Nullable Resource<Model> itemDeepslateTiles() {
         return null;
     }
 
-    default @Nullable ModelResource itemDesertPyramidMap() {
+    default @Nullable Resource<Model> itemDesertPyramidMap() {
         return null;
     }
 
-    default @Nullable ModelResource itemDesertVillageMap() {
+    default @Nullable Resource<Model> itemDesertVillageMap() {
         return null;
     }
 
-    default @Nullable ModelResource itemDetectorRail() {
+    default @Nullable Resource<Model> itemDetectorRail() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamond() {
+    default @Nullable Resource<Model> itemDiamond() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondAxe() {
+    default @Nullable Resource<Model> itemDiamondAxe() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondBlock() {
+    default @Nullable Resource<Model> itemDiamondBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondBoots() {
+    default @Nullable Resource<Model> itemDiamondBoots() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondBootsAmethystTrim() {
+    default @Nullable Resource<Model> itemDiamondBootsAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondBootsCopperTrim() {
+    default @Nullable Resource<Model> itemDiamondBootsCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondBootsDiamondDarkerTrim() {
+    default @Nullable Resource<Model> itemDiamondBootsDiamondDarkerTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondBootsDiamondTrim() {
+    default @Nullable Resource<Model> itemDiamondBootsDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondBootsEmeraldTrim() {
+    default @Nullable Resource<Model> itemDiamondBootsEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondBootsGoldTrim() {
+    default @Nullable Resource<Model> itemDiamondBootsGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondBootsIronTrim() {
+    default @Nullable Resource<Model> itemDiamondBootsIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondBootsLapisTrim() {
+    default @Nullable Resource<Model> itemDiamondBootsLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondBootsNetheriteTrim() {
+    default @Nullable Resource<Model> itemDiamondBootsNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondBootsQuartzTrim() {
+    default @Nullable Resource<Model> itemDiamondBootsQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondBootsRedstoneTrim() {
+    default @Nullable Resource<Model> itemDiamondBootsRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondBootsResinTrim() {
+    default @Nullable Resource<Model> itemDiamondBootsResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondChestplate() {
+    default @Nullable Resource<Model> itemDiamondChestplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondChestplateAmethystTrim() {
+    default @Nullable Resource<Model> itemDiamondChestplateAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondChestplateCopperTrim() {
+    default @Nullable Resource<Model> itemDiamondChestplateCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondChestplateDiamondDarkerTrim() {
+    default @Nullable Resource<Model> itemDiamondChestplateDiamondDarkerTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondChestplateDiamondTrim() {
+    default @Nullable Resource<Model> itemDiamondChestplateDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondChestplateEmeraldTrim() {
+    default @Nullable Resource<Model> itemDiamondChestplateEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondChestplateGoldTrim() {
+    default @Nullable Resource<Model> itemDiamondChestplateGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondChestplateIronTrim() {
+    default @Nullable Resource<Model> itemDiamondChestplateIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondChestplateLapisTrim() {
+    default @Nullable Resource<Model> itemDiamondChestplateLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondChestplateNetheriteTrim() {
+    default @Nullable Resource<Model> itemDiamondChestplateNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondChestplateQuartzTrim() {
+    default @Nullable Resource<Model> itemDiamondChestplateQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondChestplateRedstoneTrim() {
+    default @Nullable Resource<Model> itemDiamondChestplateRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondChestplateResinTrim() {
+    default @Nullable Resource<Model> itemDiamondChestplateResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondHelmet() {
+    default @Nullable Resource<Model> itemDiamondHelmet() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondHelmetAmethystTrim() {
+    default @Nullable Resource<Model> itemDiamondHelmetAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondHelmetCopperTrim() {
+    default @Nullable Resource<Model> itemDiamondHelmetCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondHelmetDiamondDarkerTrim() {
+    default @Nullable Resource<Model> itemDiamondHelmetDiamondDarkerTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondHelmetDiamondTrim() {
+    default @Nullable Resource<Model> itemDiamondHelmetDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondHelmetEmeraldTrim() {
+    default @Nullable Resource<Model> itemDiamondHelmetEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondHelmetGoldTrim() {
+    default @Nullable Resource<Model> itemDiamondHelmetGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondHelmetIronTrim() {
+    default @Nullable Resource<Model> itemDiamondHelmetIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondHelmetLapisTrim() {
+    default @Nullable Resource<Model> itemDiamondHelmetLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondHelmetNetheriteTrim() {
+    default @Nullable Resource<Model> itemDiamondHelmetNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondHelmetQuartzTrim() {
+    default @Nullable Resource<Model> itemDiamondHelmetQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondHelmetRedstoneTrim() {
+    default @Nullable Resource<Model> itemDiamondHelmetRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondHelmetResinTrim() {
+    default @Nullable Resource<Model> itemDiamondHelmetResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondHoe() {
+    default @Nullable Resource<Model> itemDiamondHoe() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondHorseArmor() {
+    default @Nullable Resource<Model> itemDiamondHorseArmor() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondLeggings() {
+    default @Nullable Resource<Model> itemDiamondLeggings() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondLeggingsAmethystTrim() {
+    default @Nullable Resource<Model> itemDiamondLeggingsAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondLeggingsCopperTrim() {
+    default @Nullable Resource<Model> itemDiamondLeggingsCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondLeggingsDiamondDarkerTrim() {
+    default @Nullable Resource<Model> itemDiamondLeggingsDiamondDarkerTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondLeggingsDiamondTrim() {
+    default @Nullable Resource<Model> itemDiamondLeggingsDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondLeggingsEmeraldTrim() {
+    default @Nullable Resource<Model> itemDiamondLeggingsEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondLeggingsGoldTrim() {
+    default @Nullable Resource<Model> itemDiamondLeggingsGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondLeggingsIronTrim() {
+    default @Nullable Resource<Model> itemDiamondLeggingsIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondLeggingsLapisTrim() {
+    default @Nullable Resource<Model> itemDiamondLeggingsLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondLeggingsNetheriteTrim() {
+    default @Nullable Resource<Model> itemDiamondLeggingsNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondLeggingsQuartzTrim() {
+    default @Nullable Resource<Model> itemDiamondLeggingsQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondLeggingsRedstoneTrim() {
+    default @Nullable Resource<Model> itemDiamondLeggingsRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondLeggingsResinTrim() {
+    default @Nullable Resource<Model> itemDiamondLeggingsResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondNautilusArmor() {
+    default @Nullable Resource<Model> itemDiamondNautilusArmor() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondOre() {
+    default @Nullable Resource<Model> itemDiamondOre() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondPickaxe() {
+    default @Nullable Resource<Model> itemDiamondPickaxe() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondShovel() {
+    default @Nullable Resource<Model> itemDiamondShovel() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondSpear() {
+    default @Nullable Resource<Model> itemDiamondSpear() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondSpearInHand() {
+    default @Nullable Resource<Model> itemDiamondSpearInHand() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiamondSword() {
+    default @Nullable Resource<Model> itemDiamondSword() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiorite() {
+    default @Nullable Resource<Model> itemDiorite() {
         return null;
     }
 
-    default @Nullable ModelResource itemDioriteSlab() {
+    default @Nullable Resource<Model> itemDioriteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemDioriteStairs() {
+    default @Nullable Resource<Model> itemDioriteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemDioriteWall() {
+    default @Nullable Resource<Model> itemDioriteWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemDirt() {
+    default @Nullable Resource<Model> itemDirt() {
         return null;
     }
 
-    default @Nullable ModelResource itemDirtPath() {
+    default @Nullable Resource<Model> itemDirtPath() {
         return null;
     }
 
-    default @Nullable ModelResource itemDiscFragment5() {
+    default @Nullable Resource<Model> itemDiscFragment5() {
         return null;
     }
 
-    default @Nullable ModelResource itemDispenser() {
+    default @Nullable Resource<Model> itemDispenser() {
         return null;
     }
 
-    default @Nullable ModelResource itemDolphinSpawnEgg() {
+    default @Nullable Resource<Model> itemDolphinSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemDonkeySpawnEgg() {
+    default @Nullable Resource<Model> itemDonkeySpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemDragonBreath() {
+    default @Nullable Resource<Model> itemDragonBreath() {
         return null;
     }
 
-    default @Nullable ModelResource itemDragonEgg() {
+    default @Nullable Resource<Model> itemDragonEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemDragonHead() {
+    default @Nullable Resource<Model> itemDragonHead() {
         return null;
     }
 
-    default @Nullable ModelResource itemDriedKelp() {
+    default @Nullable Resource<Model> itemDriedKelp() {
         return null;
     }
 
-    default @Nullable ModelResource itemDriedKelpBlock() {
+    default @Nullable Resource<Model> itemDriedKelpBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemDripstoneBlock() {
+    default @Nullable Resource<Model> itemDripstoneBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemDropper() {
+    default @Nullable Resource<Model> itemDropper() {
         return null;
     }
 
-    default @Nullable ModelResource itemDrownedSpawnEgg() {
+    default @Nullable Resource<Model> itemDrownedSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemDuneArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Model> itemDuneArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemEchoShard() {
+    default @Nullable Resource<Model> itemEchoShard() {
         return null;
     }
 
-    default @Nullable ModelResource itemEgg() {
+    default @Nullable Resource<Model> itemEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemElderGuardianSpawnEgg() {
+    default @Nullable Resource<Model> itemElderGuardianSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemElytra() {
+    default @Nullable Resource<Model> itemElytra() {
         return null;
     }
 
-    default @Nullable ModelResource itemElytraBroken() {
+    default @Nullable Resource<Model> itemElytraBroken() {
         return null;
     }
 
-    default @Nullable ModelResource itemEmerald() {
+    default @Nullable Resource<Model> itemEmerald() {
         return null;
     }
 
-    default @Nullable ModelResource itemEmeraldBlock() {
+    default @Nullable Resource<Model> itemEmeraldBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemEmeraldOre() {
+    default @Nullable Resource<Model> itemEmeraldOre() {
         return null;
     }
 
-    default @Nullable ModelResource itemEnchantedBook() {
+    default @Nullable Resource<Model> itemEnchantedBook() {
         return null;
     }
 
-    default @Nullable ModelResource itemEnchantedGoldenApple() {
+    default @Nullable Resource<Model> itemEnchantedGoldenApple() {
         return null;
     }
 
-    default @Nullable ModelResource itemEnchantingTable() {
+    default @Nullable Resource<Model> itemEnchantingTable() {
         return null;
     }
 
-    default @Nullable ModelResource itemEndCrystal() {
+    default @Nullable Resource<Model> itemEndCrystal() {
         return null;
     }
 
-    default @Nullable ModelResource itemEndPortalFrame() {
+    default @Nullable Resource<Model> itemEndPortalFrame() {
         return null;
     }
 
-    default @Nullable ModelResource itemEndRod() {
+    default @Nullable Resource<Model> itemEndRod() {
         return null;
     }
 
-    default @Nullable ModelResource itemEndStone() {
+    default @Nullable Resource<Model> itemEndStone() {
         return null;
     }
 
-    default @Nullable ModelResource itemEndStoneBrickSlab() {
+    default @Nullable Resource<Model> itemEndStoneBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemEndStoneBrickStairs() {
+    default @Nullable Resource<Model> itemEndStoneBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemEndStoneBrickWall() {
+    default @Nullable Resource<Model> itemEndStoneBrickWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemEndStoneBricks() {
+    default @Nullable Resource<Model> itemEndStoneBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemEnderChest() {
+    default @Nullable Resource<Model> itemEnderChest() {
         return null;
     }
 
-    default @Nullable ModelResource itemEnderDragonSpawnEgg() {
+    default @Nullable Resource<Model> itemEnderDragonSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemEnderEye() {
+    default @Nullable Resource<Model> itemEnderEye() {
         return null;
     }
 
-    default @Nullable ModelResource itemEnderPearl() {
+    default @Nullable Resource<Model> itemEnderPearl() {
         return null;
     }
 
-    default @Nullable ModelResource itemEndermanSpawnEgg() {
+    default @Nullable Resource<Model> itemEndermanSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemEndermiteSpawnEgg() {
+    default @Nullable Resource<Model> itemEndermiteSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemEvokerSpawnEgg() {
+    default @Nullable Resource<Model> itemEvokerSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemExperienceBottle() {
+    default @Nullable Resource<Model> itemExperienceBottle() {
         return null;
     }
 
-    default @Nullable ModelResource itemExplorerPotterySherd() {
+    default @Nullable Resource<Model> itemExplorerPotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemExposedChiseledCopper() {
+    default @Nullable Resource<Model> itemExposedChiseledCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemExposedCopper() {
+    default @Nullable Resource<Model> itemExposedCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemExposedCopperBars() {
+    default @Nullable Resource<Model> itemExposedCopperBars() {
         return null;
     }
 
-    default @Nullable ModelResource itemExposedCopperBulb() {
+    default @Nullable Resource<Model> itemExposedCopperBulb() {
         return null;
     }
 
-    default @Nullable ModelResource itemExposedCopperChain() {
+    default @Nullable Resource<Model> itemExposedCopperChain() {
         return null;
     }
 
-    default @Nullable ModelResource itemExposedCopperChest() {
+    default @Nullable Resource<Model> itemExposedCopperChest() {
         return null;
     }
 
-    default @Nullable ModelResource itemExposedCopperDoor() {
+    default @Nullable Resource<Model> itemExposedCopperDoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemExposedCopperGrate() {
+    default @Nullable Resource<Model> itemExposedCopperGrate() {
         return null;
     }
 
-    default @Nullable ModelResource itemExposedCopperLantern() {
+    default @Nullable Resource<Model> itemExposedCopperLantern() {
         return null;
     }
 
-    default @Nullable ModelResource itemExposedCopperTrapdoor() {
+    default @Nullable Resource<Model> itemExposedCopperTrapdoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemExposedCutCopper() {
+    default @Nullable Resource<Model> itemExposedCutCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemExposedCutCopperSlab() {
+    default @Nullable Resource<Model> itemExposedCutCopperSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemExposedCutCopperStairs() {
+    default @Nullable Resource<Model> itemExposedCutCopperStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemEyeArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Model> itemEyeArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemFarmland() {
+    default @Nullable Resource<Model> itemFarmland() {
         return null;
     }
 
-    default @Nullable ModelResource itemFeather() {
+    default @Nullable Resource<Model> itemFeather() {
         return null;
     }
 
-    default @Nullable ModelResource itemFermentedSpiderEye() {
+    default @Nullable Resource<Model> itemFermentedSpiderEye() {
         return null;
     }
 
-    default @Nullable ModelResource itemFern() {
+    default @Nullable Resource<Model> itemFern() {
         return null;
     }
 
-    default @Nullable ModelResource itemFieldMasonedBannerPattern() {
+    default @Nullable Resource<Model> itemFieldMasonedBannerPattern() {
         return null;
     }
 
-    default @Nullable ModelResource itemFilledMap() {
+    default @Nullable Resource<Model> itemFilledMap() {
         return null;
     }
 
-    default @Nullable ModelResource itemFireCharge() {
+    default @Nullable Resource<Model> itemFireCharge() {
         return null;
     }
 
-    default @Nullable ModelResource itemFireCoral() {
+    default @Nullable Resource<Model> itemFireCoral() {
         return null;
     }
 
-    default @Nullable ModelResource itemFireCoralBlock() {
+    default @Nullable Resource<Model> itemFireCoralBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemFireCoralFan() {
+    default @Nullable Resource<Model> itemFireCoralFan() {
         return null;
     }
 
-    default @Nullable ModelResource itemFireflyBush() {
+    default @Nullable Resource<Model> itemFireflyBush() {
         return null;
     }
 
-    default @Nullable ModelResource itemFireworkRocket() {
+    default @Nullable Resource<Model> itemFireworkRocket() {
         return null;
     }
 
-    default @Nullable ModelResource itemFireworkStar() {
+    default @Nullable Resource<Model> itemFireworkStar() {
         return null;
     }
 
-    default @Nullable ModelResource itemFishingRod() {
+    default @Nullable Resource<Model> itemFishingRod() {
         return null;
     }
 
-    default @Nullable ModelResource itemFishingRodCast() {
+    default @Nullable Resource<Model> itemFishingRodCast() {
         return null;
     }
 
-    default @Nullable ModelResource itemFletchingTable() {
+    default @Nullable Resource<Model> itemFletchingTable() {
         return null;
     }
 
-    default @Nullable ModelResource itemFlint() {
+    default @Nullable Resource<Model> itemFlint() {
         return null;
     }
 
-    default @Nullable ModelResource itemFlintAndSteel() {
+    default @Nullable Resource<Model> itemFlintAndSteel() {
         return null;
     }
 
-    default @Nullable ModelResource itemFlowArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Model> itemFlowArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemFlowBannerPattern() {
+    default @Nullable Resource<Model> itemFlowBannerPattern() {
         return null;
     }
 
-    default @Nullable ModelResource itemFlowPotterySherd() {
+    default @Nullable Resource<Model> itemFlowPotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemFlowerBannerPattern() {
+    default @Nullable Resource<Model> itemFlowerBannerPattern() {
         return null;
     }
 
-    default @Nullable ModelResource itemFlowerPot() {
+    default @Nullable Resource<Model> itemFlowerPot() {
         return null;
     }
 
-    default @Nullable ModelResource itemFloweringAzalea() {
+    default @Nullable Resource<Model> itemFloweringAzalea() {
         return null;
     }
 
-    default @Nullable ModelResource itemFloweringAzaleaLeaves() {
+    default @Nullable Resource<Model> itemFloweringAzaleaLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource itemFoxSpawnEgg() {
+    default @Nullable Resource<Model> itemFoxSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemFriendPotterySherd() {
+    default @Nullable Resource<Model> itemFriendPotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemFrogSpawnEgg() {
+    default @Nullable Resource<Model> itemFrogSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemFrogspawn() {
+    default @Nullable Resource<Model> itemFrogspawn() {
         return null;
     }
 
-    default @Nullable ModelResource itemFrostbiteSpawnEgg() {
+    default @Nullable Resource<Model> itemFrostbiteSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemFurnace() {
+    default @Nullable Resource<Model> itemFurnace() {
         return null;
     }
 
-    default @Nullable ModelResource itemFurnaceMinecart() {
+    default @Nullable Resource<Model> itemFurnaceMinecart() {
         return null;
     }
 
-    default @Nullable ModelResource itemGenerated() {
+    default @Nullable Resource<Model> itemGenerated() {
         return null;
     }
 
-    default @Nullable ModelResource itemGhastSpawnEgg() {
+    default @Nullable Resource<Model> itemGhastSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemGhastTear() {
+    default @Nullable Resource<Model> itemGhastTear() {
         return null;
     }
 
-    default @Nullable ModelResource itemGildedBlackstone() {
+    default @Nullable Resource<Model> itemGildedBlackstone() {
         return null;
     }
 
-    default @Nullable ModelResource itemGlass() {
+    default @Nullable Resource<Model> itemGlass() {
         return null;
     }
 
-    default @Nullable ModelResource itemGlassBottle() {
+    default @Nullable Resource<Model> itemGlassBottle() {
         return null;
     }
 
-    default @Nullable ModelResource itemGlassPane() {
+    default @Nullable Resource<Model> itemGlassPane() {
         return null;
     }
 
-    default @Nullable ModelResource itemGlisteringMelonSlice() {
+    default @Nullable Resource<Model> itemGlisteringMelonSlice() {
         return null;
     }
 
-    default @Nullable ModelResource itemGlobeBannerPattern() {
+    default @Nullable Resource<Model> itemGlobeBannerPattern() {
         return null;
     }
 
-    default @Nullable ModelResource itemGlowBerries() {
+    default @Nullable Resource<Model> itemGlowBerries() {
         return null;
     }
 
-    default @Nullable ModelResource itemGlowInkSac() {
+    default @Nullable Resource<Model> itemGlowInkSac() {
         return null;
     }
 
-    default @Nullable ModelResource itemGlowItemFrame() {
+    default @Nullable Resource<Model> itemGlowItemFrame() {
         return null;
     }
 
-    default @Nullable ModelResource itemGlowLichen() {
+    default @Nullable Resource<Model> itemGlowLichen() {
         return null;
     }
 
-    default @Nullable ModelResource itemGlowSquidSpawnEgg() {
+    default @Nullable Resource<Model> itemGlowSquidSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemGlowstone() {
+    default @Nullable Resource<Model> itemGlowstone() {
         return null;
     }
 
-    default @Nullable ModelResource itemGlowstoneDust() {
+    default @Nullable Resource<Model> itemGlowstoneDust() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoatHorn() {
+    default @Nullable Resource<Model> itemGoatHorn() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoatSpawnEgg() {
+    default @Nullable Resource<Model> itemGoatSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldBlock() {
+    default @Nullable Resource<Model> itemGoldBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldIngot() {
+    default @Nullable Resource<Model> itemGoldIngot() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldNugget() {
+    default @Nullable Resource<Model> itemGoldNugget() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldOre() {
+    default @Nullable Resource<Model> itemGoldOre() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenApple() {
+    default @Nullable Resource<Model> itemGoldenApple() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenAxe() {
+    default @Nullable Resource<Model> itemGoldenAxe() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenBoots() {
+    default @Nullable Resource<Model> itemGoldenBoots() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenBootsAmethystTrim() {
+    default @Nullable Resource<Model> itemGoldenBootsAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenBootsCopperTrim() {
+    default @Nullable Resource<Model> itemGoldenBootsCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenBootsDiamondTrim() {
+    default @Nullable Resource<Model> itemGoldenBootsDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenBootsEmeraldTrim() {
+    default @Nullable Resource<Model> itemGoldenBootsEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenBootsGoldDarkerTrim() {
+    default @Nullable Resource<Model> itemGoldenBootsGoldDarkerTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenBootsGoldTrim() {
+    default @Nullable Resource<Model> itemGoldenBootsGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenBootsIronTrim() {
+    default @Nullable Resource<Model> itemGoldenBootsIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenBootsLapisTrim() {
+    default @Nullable Resource<Model> itemGoldenBootsLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenBootsNetheriteTrim() {
+    default @Nullable Resource<Model> itemGoldenBootsNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenBootsQuartzTrim() {
+    default @Nullable Resource<Model> itemGoldenBootsQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenBootsRedstoneTrim() {
+    default @Nullable Resource<Model> itemGoldenBootsRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenBootsResinTrim() {
+    default @Nullable Resource<Model> itemGoldenBootsResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenCarrot() {
+    default @Nullable Resource<Model> itemGoldenCarrot() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenChestplate() {
+    default @Nullable Resource<Model> itemGoldenChestplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenChestplateAmethystTrim() {
+    default @Nullable Resource<Model> itemGoldenChestplateAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenChestplateCopperTrim() {
+    default @Nullable Resource<Model> itemGoldenChestplateCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenChestplateDiamondTrim() {
+    default @Nullable Resource<Model> itemGoldenChestplateDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenChestplateEmeraldTrim() {
+    default @Nullable Resource<Model> itemGoldenChestplateEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenChestplateGoldDarkerTrim() {
+    default @Nullable Resource<Model> itemGoldenChestplateGoldDarkerTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenChestplateGoldTrim() {
+    default @Nullable Resource<Model> itemGoldenChestplateGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenChestplateIronTrim() {
+    default @Nullable Resource<Model> itemGoldenChestplateIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenChestplateLapisTrim() {
+    default @Nullable Resource<Model> itemGoldenChestplateLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenChestplateNetheriteTrim() {
+    default @Nullable Resource<Model> itemGoldenChestplateNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenChestplateQuartzTrim() {
+    default @Nullable Resource<Model> itemGoldenChestplateQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenChestplateRedstoneTrim() {
+    default @Nullable Resource<Model> itemGoldenChestplateRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenChestplateResinTrim() {
+    default @Nullable Resource<Model> itemGoldenChestplateResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenDandelion() {
+    default @Nullable Resource<Model> itemGoldenDandelion() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenHelmet() {
+    default @Nullable Resource<Model> itemGoldenHelmet() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenHelmetAmethystTrim() {
+    default @Nullable Resource<Model> itemGoldenHelmetAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenHelmetCopperTrim() {
+    default @Nullable Resource<Model> itemGoldenHelmetCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenHelmetDiamondTrim() {
+    default @Nullable Resource<Model> itemGoldenHelmetDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenHelmetEmeraldTrim() {
+    default @Nullable Resource<Model> itemGoldenHelmetEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenHelmetGoldDarkerTrim() {
+    default @Nullable Resource<Model> itemGoldenHelmetGoldDarkerTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenHelmetGoldTrim() {
+    default @Nullable Resource<Model> itemGoldenHelmetGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenHelmetIronTrim() {
+    default @Nullable Resource<Model> itemGoldenHelmetIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenHelmetLapisTrim() {
+    default @Nullable Resource<Model> itemGoldenHelmetLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenHelmetNetheriteTrim() {
+    default @Nullable Resource<Model> itemGoldenHelmetNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenHelmetQuartzTrim() {
+    default @Nullable Resource<Model> itemGoldenHelmetQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenHelmetRedstoneTrim() {
+    default @Nullable Resource<Model> itemGoldenHelmetRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenHelmetResinTrim() {
+    default @Nullable Resource<Model> itemGoldenHelmetResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenHoe() {
+    default @Nullable Resource<Model> itemGoldenHoe() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenHorseArmor() {
+    default @Nullable Resource<Model> itemGoldenHorseArmor() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenLeggings() {
+    default @Nullable Resource<Model> itemGoldenLeggings() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenLeggingsAmethystTrim() {
+    default @Nullable Resource<Model> itemGoldenLeggingsAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenLeggingsCopperTrim() {
+    default @Nullable Resource<Model> itemGoldenLeggingsCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenLeggingsDiamondTrim() {
+    default @Nullable Resource<Model> itemGoldenLeggingsDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenLeggingsEmeraldTrim() {
+    default @Nullable Resource<Model> itemGoldenLeggingsEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenLeggingsGoldDarkerTrim() {
+    default @Nullable Resource<Model> itemGoldenLeggingsGoldDarkerTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenLeggingsGoldTrim() {
+    default @Nullable Resource<Model> itemGoldenLeggingsGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenLeggingsIronTrim() {
+    default @Nullable Resource<Model> itemGoldenLeggingsIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenLeggingsLapisTrim() {
+    default @Nullable Resource<Model> itemGoldenLeggingsLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenLeggingsNetheriteTrim() {
+    default @Nullable Resource<Model> itemGoldenLeggingsNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenLeggingsQuartzTrim() {
+    default @Nullable Resource<Model> itemGoldenLeggingsQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenLeggingsRedstoneTrim() {
+    default @Nullable Resource<Model> itemGoldenLeggingsRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenLeggingsResinTrim() {
+    default @Nullable Resource<Model> itemGoldenLeggingsResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenNautilusArmor() {
+    default @Nullable Resource<Model> itemGoldenNautilusArmor() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenPickaxe() {
+    default @Nullable Resource<Model> itemGoldenPickaxe() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenShovel() {
+    default @Nullable Resource<Model> itemGoldenShovel() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenSpear() {
+    default @Nullable Resource<Model> itemGoldenSpear() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenSpearInHand() {
+    default @Nullable Resource<Model> itemGoldenSpearInHand() {
         return null;
     }
 
-    default @Nullable ModelResource itemGoldenSword() {
+    default @Nullable Resource<Model> itemGoldenSword() {
         return null;
     }
 
-    default @Nullable ModelResource itemGranite() {
+    default @Nullable Resource<Model> itemGranite() {
         return null;
     }
 
-    default @Nullable ModelResource itemGraniteSlab() {
+    default @Nullable Resource<Model> itemGraniteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemGraniteStairs() {
+    default @Nullable Resource<Model> itemGraniteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemGraniteWall() {
+    default @Nullable Resource<Model> itemGraniteWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemGrassBlock() {
+    default @Nullable Resource<Model> itemGrassBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemGravel() {
+    default @Nullable Resource<Model> itemGravel() {
         return null;
     }
 
-    default @Nullable ModelResource itemGrayBanner() {
+    default @Nullable Resource<Model> itemGrayBanner() {
         return null;
     }
 
-    default @Nullable ModelResource itemGrayBed() {
+    default @Nullable Resource<Model> itemGrayBed() {
         return null;
     }
 
-    default @Nullable ModelResource itemGrayBundle() {
+    default @Nullable Resource<Model> itemGrayBundle() {
         return null;
     }
 
-    default @Nullable ModelResource itemGrayBundleOpenBack() {
+    default @Nullable Resource<Model> itemGrayBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ModelResource itemGrayBundleOpenFront() {
+    default @Nullable Resource<Model> itemGrayBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ModelResource itemGrayCandle() {
+    default @Nullable Resource<Model> itemGrayCandle() {
         return null;
     }
 
-    default @Nullable ModelResource itemGrayCarpet() {
+    default @Nullable Resource<Model> itemGrayCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource itemGrayConcrete() {
+    default @Nullable Resource<Model> itemGrayConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource itemGrayConcretePowder() {
+    default @Nullable Resource<Model> itemGrayConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource itemGrayCushion() {
+    default @Nullable Resource<Model> itemGrayCushion() {
         return null;
     }
 
-    default @Nullable ModelResource itemGrayDye() {
+    default @Nullable Resource<Model> itemGrayDye() {
         return null;
     }
 
-    default @Nullable ModelResource itemGrayGlazedTerracotta() {
+    default @Nullable Resource<Model> itemGrayGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemGrayHarness() {
+    default @Nullable Resource<Model> itemGrayHarness() {
         return null;
     }
 
-    default @Nullable ModelResource itemGrayShulkerBox() {
+    default @Nullable Resource<Model> itemGrayShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource itemGrayStainedGlass() {
+    default @Nullable Resource<Model> itemGrayStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource itemGrayStainedGlassPane() {
+    default @Nullable Resource<Model> itemGrayStainedGlassPane() {
         return null;
     }
 
-    default @Nullable ModelResource itemGrayTerracotta() {
+    default @Nullable Resource<Model> itemGrayTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemGrayWool() {
+    default @Nullable Resource<Model> itemGrayWool() {
         return null;
     }
 
-    default @Nullable ModelResource itemGreenBanner() {
+    default @Nullable Resource<Model> itemGreenBanner() {
         return null;
     }
 
-    default @Nullable ModelResource itemGreenBed() {
+    default @Nullable Resource<Model> itemGreenBed() {
         return null;
     }
 
-    default @Nullable ModelResource itemGreenBundle() {
+    default @Nullable Resource<Model> itemGreenBundle() {
         return null;
     }
 
-    default @Nullable ModelResource itemGreenBundleOpenBack() {
+    default @Nullable Resource<Model> itemGreenBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ModelResource itemGreenBundleOpenFront() {
+    default @Nullable Resource<Model> itemGreenBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ModelResource itemGreenCandle() {
+    default @Nullable Resource<Model> itemGreenCandle() {
         return null;
     }
 
-    default @Nullable ModelResource itemGreenCarpet() {
+    default @Nullable Resource<Model> itemGreenCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource itemGreenConcrete() {
+    default @Nullable Resource<Model> itemGreenConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource itemGreenConcretePowder() {
+    default @Nullable Resource<Model> itemGreenConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource itemGreenCushion() {
+    default @Nullable Resource<Model> itemGreenCushion() {
         return null;
     }
 
-    default @Nullable ModelResource itemGreenDye() {
+    default @Nullable Resource<Model> itemGreenDye() {
         return null;
     }
 
-    default @Nullable ModelResource itemGreenGlazedTerracotta() {
+    default @Nullable Resource<Model> itemGreenGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemGreenHarness() {
+    default @Nullable Resource<Model> itemGreenHarness() {
         return null;
     }
 
-    default @Nullable ModelResource itemGreenShulkerBox() {
+    default @Nullable Resource<Model> itemGreenShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource itemGreenStainedGlass() {
+    default @Nullable Resource<Model> itemGreenStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource itemGreenStainedGlassPane() {
+    default @Nullable Resource<Model> itemGreenStainedGlassPane() {
         return null;
     }
 
-    default @Nullable ModelResource itemGreenTerracotta() {
+    default @Nullable Resource<Model> itemGreenTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemGreenWool() {
+    default @Nullable Resource<Model> itemGreenWool() {
         return null;
     }
 
-    default @Nullable ModelResource itemGrindstone() {
+    default @Nullable Resource<Model> itemGrindstone() {
         return null;
     }
 
-    default @Nullable ModelResource itemGuardianSpawnEgg() {
+    default @Nullable Resource<Model> itemGuardianSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemGunpowder() {
+    default @Nullable Resource<Model> itemGunpowder() {
         return null;
     }
 
-    default @Nullable ModelResource itemGusterBannerPattern() {
+    default @Nullable Resource<Model> itemGusterBannerPattern() {
         return null;
     }
 
-    default @Nullable ModelResource itemGusterPotterySherd() {
+    default @Nullable Resource<Model> itemGusterPotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemHandheld() {
+    default @Nullable Resource<Model> itemHandheld() {
         return null;
     }
 
-    default @Nullable ModelResource itemHandheldMace() {
+    default @Nullable Resource<Model> itemHandheldMace() {
         return null;
     }
 
-    default @Nullable ModelResource itemHandheldRod() {
+    default @Nullable Resource<Model> itemHandheldRod() {
         return null;
     }
 
-    default @Nullable ModelResource itemHangingRoots() {
+    default @Nullable Resource<Model> itemHangingRoots() {
         return null;
     }
 
-    default @Nullable ModelResource itemHappyGhastSpawnEgg() {
+    default @Nullable Resource<Model> itemHappyGhastSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemHayBlock() {
+    default @Nullable Resource<Model> itemHayBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemHeartOfTheSea() {
+    default @Nullable Resource<Model> itemHeartOfTheSea() {
         return null;
     }
 
-    default @Nullable ModelResource itemHeartPotterySherd() {
+    default @Nullable Resource<Model> itemHeartPotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemHeartbreakPotterySherd() {
+    default @Nullable Resource<Model> itemHeartbreakPotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemHeavyCore() {
+    default @Nullable Resource<Model> itemHeavyCore() {
         return null;
     }
 
-    default @Nullable ModelResource itemHeavyWeightedPressurePlate() {
+    default @Nullable Resource<Model> itemHeavyWeightedPressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource itemHoglinSpawnEgg() {
+    default @Nullable Resource<Model> itemHoglinSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemHoneyBlock() {
+    default @Nullable Resource<Model> itemHoneyBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemHoneyBottle() {
+    default @Nullable Resource<Model> itemHoneyBottle() {
         return null;
     }
 
-    default @Nullable ModelResource itemHoneycomb() {
+    default @Nullable Resource<Model> itemHoneycomb() {
         return null;
     }
 
-    default @Nullable ModelResource itemHoneycombBlock() {
+    default @Nullable Resource<Model> itemHoneycombBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemHopper() {
+    default @Nullable Resource<Model> itemHopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemHopperMinecart() {
+    default @Nullable Resource<Model> itemHopperMinecart() {
         return null;
     }
 
-    default @Nullable ModelResource itemHornCoral() {
+    default @Nullable Resource<Model> itemHornCoral() {
         return null;
     }
 
-    default @Nullable ModelResource itemHornCoralBlock() {
+    default @Nullable Resource<Model> itemHornCoralBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemHornCoralFan() {
+    default @Nullable Resource<Model> itemHornCoralFan() {
         return null;
     }
 
-    default @Nullable ModelResource itemHorseSpawnEgg() {
+    default @Nullable Resource<Model> itemHorseSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemHostArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Model> itemHostArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemHowlPotterySherd() {
+    default @Nullable Resource<Model> itemHowlPotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemHuskSpawnEgg() {
+    default @Nullable Resource<Model> itemHuskSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemIce() {
+    default @Nullable Resource<Model> itemIce() {
         return null;
     }
 
-    default @Nullable ModelResource itemIceBall() {
+    default @Nullable Resource<Model> itemIceBall() {
         return null;
     }
 
-    default @Nullable ModelResource itemIceCrystal() {
+    default @Nullable Resource<Model> itemIceCrystal() {
         return null;
     }
 
-    default @Nullable ModelResource itemIcicle() {
+    default @Nullable Resource<Model> itemIcicle() {
         return null;
     }
 
-    default @Nullable ModelResource itemInfestedChiseledStoneBricks() {
+    default @Nullable Resource<Model> itemInfestedChiseledStoneBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemInfestedCobblestone() {
+    default @Nullable Resource<Model> itemInfestedCobblestone() {
         return null;
     }
 
-    default @Nullable ModelResource itemInfestedCrackedStoneBricks() {
+    default @Nullable Resource<Model> itemInfestedCrackedStoneBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemInfestedDeepslate() {
+    default @Nullable Resource<Model> itemInfestedDeepslate() {
         return null;
     }
 
-    default @Nullable ModelResource itemInfestedMossyStoneBricks() {
+    default @Nullable Resource<Model> itemInfestedMossyStoneBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemInfestedStone() {
+    default @Nullable Resource<Model> itemInfestedStone() {
         return null;
     }
 
-    default @Nullable ModelResource itemInfestedStoneBricks() {
+    default @Nullable Resource<Model> itemInfestedStoneBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemInkSac() {
+    default @Nullable Resource<Model> itemInkSac() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronAxe() {
+    default @Nullable Resource<Model> itemIronAxe() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronBars() {
+    default @Nullable Resource<Model> itemIronBars() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronBlock() {
+    default @Nullable Resource<Model> itemIronBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronBoots() {
+    default @Nullable Resource<Model> itemIronBoots() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronBootsAmethystTrim() {
+    default @Nullable Resource<Model> itemIronBootsAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronBootsCopperTrim() {
+    default @Nullable Resource<Model> itemIronBootsCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronBootsDiamondTrim() {
+    default @Nullable Resource<Model> itemIronBootsDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronBootsEmeraldTrim() {
+    default @Nullable Resource<Model> itemIronBootsEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronBootsGoldTrim() {
+    default @Nullable Resource<Model> itemIronBootsGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronBootsIronDarkerTrim() {
+    default @Nullable Resource<Model> itemIronBootsIronDarkerTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronBootsIronTrim() {
+    default @Nullable Resource<Model> itemIronBootsIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronBootsLapisTrim() {
+    default @Nullable Resource<Model> itemIronBootsLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronBootsNetheriteTrim() {
+    default @Nullable Resource<Model> itemIronBootsNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronBootsQuartzTrim() {
+    default @Nullable Resource<Model> itemIronBootsQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronBootsRedstoneTrim() {
+    default @Nullable Resource<Model> itemIronBootsRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronBootsResinTrim() {
+    default @Nullable Resource<Model> itemIronBootsResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronChain() {
+    default @Nullable Resource<Model> itemIronChain() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronChestplate() {
+    default @Nullable Resource<Model> itemIronChestplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronChestplateAmethystTrim() {
+    default @Nullable Resource<Model> itemIronChestplateAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronChestplateCopperTrim() {
+    default @Nullable Resource<Model> itemIronChestplateCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronChestplateDiamondTrim() {
+    default @Nullable Resource<Model> itemIronChestplateDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronChestplateEmeraldTrim() {
+    default @Nullable Resource<Model> itemIronChestplateEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronChestplateGoldTrim() {
+    default @Nullable Resource<Model> itemIronChestplateGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronChestplateIronDarkerTrim() {
+    default @Nullable Resource<Model> itemIronChestplateIronDarkerTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronChestplateIronTrim() {
+    default @Nullable Resource<Model> itemIronChestplateIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronChestplateLapisTrim() {
+    default @Nullable Resource<Model> itemIronChestplateLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronChestplateNetheriteTrim() {
+    default @Nullable Resource<Model> itemIronChestplateNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronChestplateQuartzTrim() {
+    default @Nullable Resource<Model> itemIronChestplateQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronChestplateRedstoneTrim() {
+    default @Nullable Resource<Model> itemIronChestplateRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronChestplateResinTrim() {
+    default @Nullable Resource<Model> itemIronChestplateResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronDoor() {
+    default @Nullable Resource<Model> itemIronDoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronGolemSpawnEgg() {
+    default @Nullable Resource<Model> itemIronGolemSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronHelmet() {
+    default @Nullable Resource<Model> itemIronHelmet() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronHelmetAmethystTrim() {
+    default @Nullable Resource<Model> itemIronHelmetAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronHelmetCopperTrim() {
+    default @Nullable Resource<Model> itemIronHelmetCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronHelmetDiamondTrim() {
+    default @Nullable Resource<Model> itemIronHelmetDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronHelmetEmeraldTrim() {
+    default @Nullable Resource<Model> itemIronHelmetEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronHelmetGoldTrim() {
+    default @Nullable Resource<Model> itemIronHelmetGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronHelmetIronDarkerTrim() {
+    default @Nullable Resource<Model> itemIronHelmetIronDarkerTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronHelmetIronTrim() {
+    default @Nullable Resource<Model> itemIronHelmetIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronHelmetLapisTrim() {
+    default @Nullable Resource<Model> itemIronHelmetLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronHelmetNetheriteTrim() {
+    default @Nullable Resource<Model> itemIronHelmetNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronHelmetQuartzTrim() {
+    default @Nullable Resource<Model> itemIronHelmetQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronHelmetRedstoneTrim() {
+    default @Nullable Resource<Model> itemIronHelmetRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronHelmetResinTrim() {
+    default @Nullable Resource<Model> itemIronHelmetResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronHoe() {
+    default @Nullable Resource<Model> itemIronHoe() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronHorseArmor() {
+    default @Nullable Resource<Model> itemIronHorseArmor() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronIngot() {
+    default @Nullable Resource<Model> itemIronIngot() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronLeggings() {
+    default @Nullable Resource<Model> itemIronLeggings() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronLeggingsAmethystTrim() {
+    default @Nullable Resource<Model> itemIronLeggingsAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronLeggingsCopperTrim() {
+    default @Nullable Resource<Model> itemIronLeggingsCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronLeggingsDiamondTrim() {
+    default @Nullable Resource<Model> itemIronLeggingsDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronLeggingsEmeraldTrim() {
+    default @Nullable Resource<Model> itemIronLeggingsEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronLeggingsGoldTrim() {
+    default @Nullable Resource<Model> itemIronLeggingsGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronLeggingsIronDarkerTrim() {
+    default @Nullable Resource<Model> itemIronLeggingsIronDarkerTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronLeggingsIronTrim() {
+    default @Nullable Resource<Model> itemIronLeggingsIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronLeggingsLapisTrim() {
+    default @Nullable Resource<Model> itemIronLeggingsLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronLeggingsNetheriteTrim() {
+    default @Nullable Resource<Model> itemIronLeggingsNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronLeggingsQuartzTrim() {
+    default @Nullable Resource<Model> itemIronLeggingsQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronLeggingsRedstoneTrim() {
+    default @Nullable Resource<Model> itemIronLeggingsRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronLeggingsResinTrim() {
+    default @Nullable Resource<Model> itemIronLeggingsResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronNautilusArmor() {
+    default @Nullable Resource<Model> itemIronNautilusArmor() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronNugget() {
+    default @Nullable Resource<Model> itemIronNugget() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronOre() {
+    default @Nullable Resource<Model> itemIronOre() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronPickaxe() {
+    default @Nullable Resource<Model> itemIronPickaxe() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronShovel() {
+    default @Nullable Resource<Model> itemIronShovel() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronSpear() {
+    default @Nullable Resource<Model> itemIronSpear() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronSpearInHand() {
+    default @Nullable Resource<Model> itemIronSpearInHand() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronSword() {
+    default @Nullable Resource<Model> itemIronSword() {
         return null;
     }
 
-    default @Nullable ModelResource itemIronTrapdoor() {
+    default @Nullable Resource<Model> itemIronTrapdoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemItemFrame() {
+    default @Nullable Resource<Model> itemItemFrame() {
         return null;
     }
 
-    default @Nullable ModelResource itemJackOLantern() {
+    default @Nullable Resource<Model> itemJackOLantern() {
         return null;
     }
 
-    default @Nullable ModelResource itemJigsaw() {
+    default @Nullable Resource<Model> itemJigsaw() {
         return null;
     }
 
-    default @Nullable ModelResource itemJukebox() {
+    default @Nullable Resource<Model> itemJukebox() {
         return null;
     }
 
-    default @Nullable ModelResource itemJungleBoat() {
+    default @Nullable Resource<Model> itemJungleBoat() {
         return null;
     }
 
-    default @Nullable ModelResource itemJungleButton() {
+    default @Nullable Resource<Model> itemJungleButton() {
         return null;
     }
 
-    default @Nullable ModelResource itemJungleChestBoat() {
+    default @Nullable Resource<Model> itemJungleChestBoat() {
         return null;
     }
 
-    default @Nullable ModelResource itemJungleDoor() {
+    default @Nullable Resource<Model> itemJungleDoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemJungleFence() {
+    default @Nullable Resource<Model> itemJungleFence() {
         return null;
     }
 
-    default @Nullable ModelResource itemJungleFenceGate() {
+    default @Nullable Resource<Model> itemJungleFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource itemJungleHangingSign() {
+    default @Nullable Resource<Model> itemJungleHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemJungleLeaves() {
+    default @Nullable Resource<Model> itemJungleLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource itemJungleLog() {
+    default @Nullable Resource<Model> itemJungleLog() {
         return null;
     }
 
-    default @Nullable ModelResource itemJunglePlanks() {
+    default @Nullable Resource<Model> itemJunglePlanks() {
         return null;
     }
 
-    default @Nullable ModelResource itemJunglePressurePlate() {
+    default @Nullable Resource<Model> itemJunglePressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource itemJunglePyramidMap() {
+    default @Nullable Resource<Model> itemJunglePyramidMap() {
         return null;
     }
 
-    default @Nullable ModelResource itemJungleSapling() {
+    default @Nullable Resource<Model> itemJungleSapling() {
         return null;
     }
 
-    default @Nullable ModelResource itemJungleSign() {
+    default @Nullable Resource<Model> itemJungleSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemJungleSlab() {
+    default @Nullable Resource<Model> itemJungleSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemJungleStairs() {
+    default @Nullable Resource<Model> itemJungleStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemJungleTrapdoor() {
+    default @Nullable Resource<Model> itemJungleTrapdoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemJungleWood() {
+    default @Nullable Resource<Model> itemJungleWood() {
         return null;
     }
 
-    default @Nullable ModelResource itemKelp() {
+    default @Nullable Resource<Model> itemKelp() {
         return null;
     }
 
-    default @Nullable ModelResource itemKnowledgeBook() {
+    default @Nullable Resource<Model> itemKnowledgeBook() {
         return null;
     }
 
-    default @Nullable ModelResource itemLadder() {
+    default @Nullable Resource<Model> itemLadder() {
         return null;
     }
 
-    default @Nullable ModelResource itemLantern() {
+    default @Nullable Resource<Model> itemLantern() {
         return null;
     }
 
-    default @Nullable ModelResource itemLapisBlock() {
+    default @Nullable Resource<Model> itemLapisBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemLapisLazuli() {
+    default @Nullable Resource<Model> itemLapisLazuli() {
         return null;
     }
 
-    default @Nullable ModelResource itemLapisOre() {
+    default @Nullable Resource<Model> itemLapisOre() {
         return null;
     }
 
-    default @Nullable ModelResource itemLargeAmethystBud() {
+    default @Nullable Resource<Model> itemLargeAmethystBud() {
         return null;
     }
 
-    default @Nullable ModelResource itemLargeFern() {
+    default @Nullable Resource<Model> itemLargeFern() {
         return null;
     }
 
-    default @Nullable ModelResource itemLavaBucket() {
+    default @Nullable Resource<Model> itemLavaBucket() {
         return null;
     }
 
-    default @Nullable ModelResource itemLead() {
+    default @Nullable Resource<Model> itemLead() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeafLitter() {
+    default @Nullable Resource<Model> itemLeafLitter() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeather() {
+    default @Nullable Resource<Model> itemLeather() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherBoots() {
+    default @Nullable Resource<Model> itemLeatherBoots() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherBootsAmethystTrim() {
+    default @Nullable Resource<Model> itemLeatherBootsAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherBootsCopperTrim() {
+    default @Nullable Resource<Model> itemLeatherBootsCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherBootsDiamondTrim() {
+    default @Nullable Resource<Model> itemLeatherBootsDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherBootsEmeraldTrim() {
+    default @Nullable Resource<Model> itemLeatherBootsEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherBootsGoldTrim() {
+    default @Nullable Resource<Model> itemLeatherBootsGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherBootsIronTrim() {
+    default @Nullable Resource<Model> itemLeatherBootsIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherBootsLapisTrim() {
+    default @Nullable Resource<Model> itemLeatherBootsLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherBootsNetheriteTrim() {
+    default @Nullable Resource<Model> itemLeatherBootsNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherBootsQuartzTrim() {
+    default @Nullable Resource<Model> itemLeatherBootsQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherBootsRedstoneTrim() {
+    default @Nullable Resource<Model> itemLeatherBootsRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherBootsResinTrim() {
+    default @Nullable Resource<Model> itemLeatherBootsResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherChestplate() {
+    default @Nullable Resource<Model> itemLeatherChestplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherChestplateAmethystTrim() {
+    default @Nullable Resource<Model> itemLeatherChestplateAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherChestplateCopperTrim() {
+    default @Nullable Resource<Model> itemLeatherChestplateCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherChestplateDiamondTrim() {
+    default @Nullable Resource<Model> itemLeatherChestplateDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherChestplateEmeraldTrim() {
+    default @Nullable Resource<Model> itemLeatherChestplateEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherChestplateGoldTrim() {
+    default @Nullable Resource<Model> itemLeatherChestplateGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherChestplateIronTrim() {
+    default @Nullable Resource<Model> itemLeatherChestplateIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherChestplateLapisTrim() {
+    default @Nullable Resource<Model> itemLeatherChestplateLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherChestplateNetheriteTrim() {
+    default @Nullable Resource<Model> itemLeatherChestplateNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherChestplateQuartzTrim() {
+    default @Nullable Resource<Model> itemLeatherChestplateQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherChestplateRedstoneTrim() {
+    default @Nullable Resource<Model> itemLeatherChestplateRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherChestplateResinTrim() {
+    default @Nullable Resource<Model> itemLeatherChestplateResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherHelmet() {
+    default @Nullable Resource<Model> itemLeatherHelmet() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherHelmetAmethystTrim() {
+    default @Nullable Resource<Model> itemLeatherHelmetAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherHelmetCopperTrim() {
+    default @Nullable Resource<Model> itemLeatherHelmetCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherHelmetDiamondTrim() {
+    default @Nullable Resource<Model> itemLeatherHelmetDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherHelmetEmeraldTrim() {
+    default @Nullable Resource<Model> itemLeatherHelmetEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherHelmetGoldTrim() {
+    default @Nullable Resource<Model> itemLeatherHelmetGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherHelmetIronTrim() {
+    default @Nullable Resource<Model> itemLeatherHelmetIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherHelmetLapisTrim() {
+    default @Nullable Resource<Model> itemLeatherHelmetLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherHelmetNetheriteTrim() {
+    default @Nullable Resource<Model> itemLeatherHelmetNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherHelmetQuartzTrim() {
+    default @Nullable Resource<Model> itemLeatherHelmetQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherHelmetRedstoneTrim() {
+    default @Nullable Resource<Model> itemLeatherHelmetRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherHelmetResinTrim() {
+    default @Nullable Resource<Model> itemLeatherHelmetResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherHorseArmor() {
+    default @Nullable Resource<Model> itemLeatherHorseArmor() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherLeggings() {
+    default @Nullable Resource<Model> itemLeatherLeggings() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherLeggingsAmethystTrim() {
+    default @Nullable Resource<Model> itemLeatherLeggingsAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherLeggingsCopperTrim() {
+    default @Nullable Resource<Model> itemLeatherLeggingsCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherLeggingsDiamondTrim() {
+    default @Nullable Resource<Model> itemLeatherLeggingsDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherLeggingsEmeraldTrim() {
+    default @Nullable Resource<Model> itemLeatherLeggingsEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherLeggingsGoldTrim() {
+    default @Nullable Resource<Model> itemLeatherLeggingsGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherLeggingsIronTrim() {
+    default @Nullable Resource<Model> itemLeatherLeggingsIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherLeggingsLapisTrim() {
+    default @Nullable Resource<Model> itemLeatherLeggingsLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherLeggingsNetheriteTrim() {
+    default @Nullable Resource<Model> itemLeatherLeggingsNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherLeggingsQuartzTrim() {
+    default @Nullable Resource<Model> itemLeatherLeggingsQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherLeggingsRedstoneTrim() {
+    default @Nullable Resource<Model> itemLeatherLeggingsRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLeatherLeggingsResinTrim() {
+    default @Nullable Resource<Model> itemLeatherLeggingsResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemLectern() {
+    default @Nullable Resource<Model> itemLectern() {
         return null;
     }
 
-    default @Nullable ModelResource itemLever() {
+    default @Nullable Resource<Model> itemLever() {
         return null;
     }
 
-    default @Nullable ModelResource itemLight() {
+    default @Nullable Resource<Model> itemLight() {
         return null;
     }
 
-    default @Nullable ModelResource itemLight00() {
+    default @Nullable Resource<Model> itemLight00() {
         return null;
     }
 
-    default @Nullable ModelResource itemLight01() {
+    default @Nullable Resource<Model> itemLight01() {
         return null;
     }
 
-    default @Nullable ModelResource itemLight02() {
+    default @Nullable Resource<Model> itemLight02() {
         return null;
     }
 
-    default @Nullable ModelResource itemLight03() {
+    default @Nullable Resource<Model> itemLight03() {
         return null;
     }
 
-    default @Nullable ModelResource itemLight04() {
+    default @Nullable Resource<Model> itemLight04() {
         return null;
     }
 
-    default @Nullable ModelResource itemLight05() {
+    default @Nullable Resource<Model> itemLight05() {
         return null;
     }
 
-    default @Nullable ModelResource itemLight06() {
+    default @Nullable Resource<Model> itemLight06() {
         return null;
     }
 
-    default @Nullable ModelResource itemLight07() {
+    default @Nullable Resource<Model> itemLight07() {
         return null;
     }
 
-    default @Nullable ModelResource itemLight08() {
+    default @Nullable Resource<Model> itemLight08() {
         return null;
     }
 
-    default @Nullable ModelResource itemLight09() {
+    default @Nullable Resource<Model> itemLight09() {
         return null;
     }
 
-    default @Nullable ModelResource itemLight10() {
+    default @Nullable Resource<Model> itemLight10() {
         return null;
     }
 
-    default @Nullable ModelResource itemLight11() {
+    default @Nullable Resource<Model> itemLight11() {
         return null;
     }
 
-    default @Nullable ModelResource itemLight12() {
+    default @Nullable Resource<Model> itemLight12() {
         return null;
     }
 
-    default @Nullable ModelResource itemLight13() {
+    default @Nullable Resource<Model> itemLight13() {
         return null;
     }
 
-    default @Nullable ModelResource itemLight14() {
+    default @Nullable Resource<Model> itemLight14() {
         return null;
     }
 
-    default @Nullable ModelResource itemLight15() {
+    default @Nullable Resource<Model> itemLight15() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightBlueBanner() {
+    default @Nullable Resource<Model> itemLightBlueBanner() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightBlueBed() {
+    default @Nullable Resource<Model> itemLightBlueBed() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightBlueBundle() {
+    default @Nullable Resource<Model> itemLightBlueBundle() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightBlueBundleOpenBack() {
+    default @Nullable Resource<Model> itemLightBlueBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightBlueBundleOpenFront() {
+    default @Nullable Resource<Model> itemLightBlueBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightBlueCandle() {
+    default @Nullable Resource<Model> itemLightBlueCandle() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightBlueCarpet() {
+    default @Nullable Resource<Model> itemLightBlueCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightBlueConcrete() {
+    default @Nullable Resource<Model> itemLightBlueConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightBlueConcretePowder() {
+    default @Nullable Resource<Model> itemLightBlueConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightBlueCushion() {
+    default @Nullable Resource<Model> itemLightBlueCushion() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightBlueDye() {
+    default @Nullable Resource<Model> itemLightBlueDye() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightBlueGlazedTerracotta() {
+    default @Nullable Resource<Model> itemLightBlueGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightBlueHarness() {
+    default @Nullable Resource<Model> itemLightBlueHarness() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightBlueShulkerBox() {
+    default @Nullable Resource<Model> itemLightBlueShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightBlueStainedGlass() {
+    default @Nullable Resource<Model> itemLightBlueStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightBlueStainedGlassPane() {
+    default @Nullable Resource<Model> itemLightBlueStainedGlassPane() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightBlueTerracotta() {
+    default @Nullable Resource<Model> itemLightBlueTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightBlueWool() {
+    default @Nullable Resource<Model> itemLightBlueWool() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightGrayBanner() {
+    default @Nullable Resource<Model> itemLightGrayBanner() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightGrayBed() {
+    default @Nullable Resource<Model> itemLightGrayBed() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightGrayBundle() {
+    default @Nullable Resource<Model> itemLightGrayBundle() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightGrayBundleOpenBack() {
+    default @Nullable Resource<Model> itemLightGrayBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightGrayBundleOpenFront() {
+    default @Nullable Resource<Model> itemLightGrayBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightGrayCandle() {
+    default @Nullable Resource<Model> itemLightGrayCandle() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightGrayCarpet() {
+    default @Nullable Resource<Model> itemLightGrayCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightGrayConcrete() {
+    default @Nullable Resource<Model> itemLightGrayConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightGrayConcretePowder() {
+    default @Nullable Resource<Model> itemLightGrayConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightGrayCushion() {
+    default @Nullable Resource<Model> itemLightGrayCushion() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightGrayDye() {
+    default @Nullable Resource<Model> itemLightGrayDye() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightGrayGlazedTerracotta() {
+    default @Nullable Resource<Model> itemLightGrayGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightGrayHarness() {
+    default @Nullable Resource<Model> itemLightGrayHarness() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightGrayShulkerBox() {
+    default @Nullable Resource<Model> itemLightGrayShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightGrayStainedGlass() {
+    default @Nullable Resource<Model> itemLightGrayStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightGrayStainedGlassPane() {
+    default @Nullable Resource<Model> itemLightGrayStainedGlassPane() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightGrayTerracotta() {
+    default @Nullable Resource<Model> itemLightGrayTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightGrayWool() {
+    default @Nullable Resource<Model> itemLightGrayWool() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightWeightedPressurePlate() {
+    default @Nullable Resource<Model> itemLightWeightedPressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource itemLightningRod() {
+    default @Nullable Resource<Model> itemLightningRod() {
         return null;
     }
 
-    default @Nullable ModelResource itemLilac() {
+    default @Nullable Resource<Model> itemLilac() {
         return null;
     }
 
-    default @Nullable ModelResource itemLilyOfTheValley() {
+    default @Nullable Resource<Model> itemLilyOfTheValley() {
         return null;
     }
 
-    default @Nullable ModelResource itemLilyPad() {
+    default @Nullable Resource<Model> itemLilyPad() {
         return null;
     }
 
-    default @Nullable ModelResource itemLimeBanner() {
+    default @Nullable Resource<Model> itemLimeBanner() {
         return null;
     }
 
-    default @Nullable ModelResource itemLimeBed() {
+    default @Nullable Resource<Model> itemLimeBed() {
         return null;
     }
 
-    default @Nullable ModelResource itemLimeBundle() {
+    default @Nullable Resource<Model> itemLimeBundle() {
         return null;
     }
 
-    default @Nullable ModelResource itemLimeBundleOpenBack() {
+    default @Nullable Resource<Model> itemLimeBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ModelResource itemLimeBundleOpenFront() {
+    default @Nullable Resource<Model> itemLimeBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ModelResource itemLimeCandle() {
+    default @Nullable Resource<Model> itemLimeCandle() {
         return null;
     }
 
-    default @Nullable ModelResource itemLimeCarpet() {
+    default @Nullable Resource<Model> itemLimeCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource itemLimeConcrete() {
+    default @Nullable Resource<Model> itemLimeConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource itemLimeConcretePowder() {
+    default @Nullable Resource<Model> itemLimeConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource itemLimeCushion() {
+    default @Nullable Resource<Model> itemLimeCushion() {
         return null;
     }
 
-    default @Nullable ModelResource itemLimeDye() {
+    default @Nullable Resource<Model> itemLimeDye() {
         return null;
     }
 
-    default @Nullable ModelResource itemLimeGlazedTerracotta() {
+    default @Nullable Resource<Model> itemLimeGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemLimeHarness() {
+    default @Nullable Resource<Model> itemLimeHarness() {
         return null;
     }
 
-    default @Nullable ModelResource itemLimeShulkerBox() {
+    default @Nullable Resource<Model> itemLimeShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource itemLimeStainedGlass() {
+    default @Nullable Resource<Model> itemLimeStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource itemLimeStainedGlassPane() {
+    default @Nullable Resource<Model> itemLimeStainedGlassPane() {
         return null;
     }
 
-    default @Nullable ModelResource itemLimeTerracotta() {
+    default @Nullable Resource<Model> itemLimeTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemLimeWool() {
+    default @Nullable Resource<Model> itemLimeWool() {
         return null;
     }
 
-    default @Nullable ModelResource itemLingeringPotion() {
+    default @Nullable Resource<Model> itemLingeringPotion() {
         return null;
     }
 
-    default @Nullable ModelResource itemLlamaSpawnEgg() {
+    default @Nullable Resource<Model> itemLlamaSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemLodestone() {
+    default @Nullable Resource<Model> itemLodestone() {
         return null;
     }
 
-    default @Nullable ModelResource itemLoom() {
+    default @Nullable Resource<Model> itemLoom() {
         return null;
     }
 
-    default @Nullable ModelResource itemMace() {
+    default @Nullable Resource<Model> itemMace() {
         return null;
     }
 
-    default @Nullable ModelResource itemMagentaBanner() {
+    default @Nullable Resource<Model> itemMagentaBanner() {
         return null;
     }
 
-    default @Nullable ModelResource itemMagentaBed() {
+    default @Nullable Resource<Model> itemMagentaBed() {
         return null;
     }
 
-    default @Nullable ModelResource itemMagentaBundle() {
+    default @Nullable Resource<Model> itemMagentaBundle() {
         return null;
     }
 
-    default @Nullable ModelResource itemMagentaBundleOpenBack() {
+    default @Nullable Resource<Model> itemMagentaBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ModelResource itemMagentaBundleOpenFront() {
+    default @Nullable Resource<Model> itemMagentaBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ModelResource itemMagentaCandle() {
+    default @Nullable Resource<Model> itemMagentaCandle() {
         return null;
     }
 
-    default @Nullable ModelResource itemMagentaCarpet() {
+    default @Nullable Resource<Model> itemMagentaCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource itemMagentaConcrete() {
+    default @Nullable Resource<Model> itemMagentaConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource itemMagentaConcretePowder() {
+    default @Nullable Resource<Model> itemMagentaConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource itemMagentaCushion() {
+    default @Nullable Resource<Model> itemMagentaCushion() {
         return null;
     }
 
-    default @Nullable ModelResource itemMagentaDye() {
+    default @Nullable Resource<Model> itemMagentaDye() {
         return null;
     }
 
-    default @Nullable ModelResource itemMagentaGlazedTerracotta() {
+    default @Nullable Resource<Model> itemMagentaGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemMagentaHarness() {
+    default @Nullable Resource<Model> itemMagentaHarness() {
         return null;
     }
 
-    default @Nullable ModelResource itemMagentaShulkerBox() {
+    default @Nullable Resource<Model> itemMagentaShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource itemMagentaStainedGlass() {
+    default @Nullable Resource<Model> itemMagentaStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource itemMagentaStainedGlassPane() {
+    default @Nullable Resource<Model> itemMagentaStainedGlassPane() {
         return null;
     }
 
-    default @Nullable ModelResource itemMagentaTerracotta() {
+    default @Nullable Resource<Model> itemMagentaTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemMagentaWool() {
+    default @Nullable Resource<Model> itemMagentaWool() {
         return null;
     }
 
-    default @Nullable ModelResource itemMagmaBlock() {
+    default @Nullable Resource<Model> itemMagmaBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemMagmaCream() {
+    default @Nullable Resource<Model> itemMagmaCream() {
         return null;
     }
 
-    default @Nullable ModelResource itemMagmaCubeSpawnEgg() {
+    default @Nullable Resource<Model> itemMagmaCubeSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemMangroveBoat() {
+    default @Nullable Resource<Model> itemMangroveBoat() {
         return null;
     }
 
-    default @Nullable ModelResource itemMangroveButton() {
+    default @Nullable Resource<Model> itemMangroveButton() {
         return null;
     }
 
-    default @Nullable ModelResource itemMangroveChestBoat() {
+    default @Nullable Resource<Model> itemMangroveChestBoat() {
         return null;
     }
 
-    default @Nullable ModelResource itemMangroveDoor() {
+    default @Nullable Resource<Model> itemMangroveDoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemMangroveFence() {
+    default @Nullable Resource<Model> itemMangroveFence() {
         return null;
     }
 
-    default @Nullable ModelResource itemMangroveFenceGate() {
+    default @Nullable Resource<Model> itemMangroveFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource itemMangroveHangingSign() {
+    default @Nullable Resource<Model> itemMangroveHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemMangroveLeaves() {
+    default @Nullable Resource<Model> itemMangroveLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource itemMangroveLog() {
+    default @Nullable Resource<Model> itemMangroveLog() {
         return null;
     }
 
-    default @Nullable ModelResource itemMangrovePlanks() {
+    default @Nullable Resource<Model> itemMangrovePlanks() {
         return null;
     }
 
-    default @Nullable ModelResource itemMangrovePressurePlate() {
+    default @Nullable Resource<Model> itemMangrovePressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource itemMangrovePropagule() {
+    default @Nullable Resource<Model> itemMangrovePropagule() {
         return null;
     }
 
-    default @Nullable ModelResource itemMangroveRoots() {
+    default @Nullable Resource<Model> itemMangroveRoots() {
         return null;
     }
 
-    default @Nullable ModelResource itemMangroveSign() {
+    default @Nullable Resource<Model> itemMangroveSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemMangroveSlab() {
+    default @Nullable Resource<Model> itemMangroveSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemMangroveStairs() {
+    default @Nullable Resource<Model> itemMangroveStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemMangroveTrapdoor() {
+    default @Nullable Resource<Model> itemMangroveTrapdoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemMangroveWood() {
+    default @Nullable Resource<Model> itemMangroveWood() {
         return null;
     }
 
-    default @Nullable ModelResource itemMap() {
+    default @Nullable Resource<Model> itemMap() {
         return null;
     }
 
-    default @Nullable ModelResource itemMediumAmethystBud() {
+    default @Nullable Resource<Model> itemMediumAmethystBud() {
         return null;
     }
 
-    default @Nullable ModelResource itemMelon() {
+    default @Nullable Resource<Model> itemMelon() {
         return null;
     }
 
-    default @Nullable ModelResource itemMelonSeeds() {
+    default @Nullable Resource<Model> itemMelonSeeds() {
         return null;
     }
 
-    default @Nullable ModelResource itemMelonSlice() {
+    default @Nullable Resource<Model> itemMelonSlice() {
         return null;
     }
 
-    default @Nullable ModelResource itemMilkBucket() {
+    default @Nullable Resource<Model> itemMilkBucket() {
         return null;
     }
 
-    default @Nullable ModelResource itemMinecart() {
+    default @Nullable Resource<Model> itemMinecart() {
         return null;
     }
 
-    default @Nullable ModelResource itemMinerPotterySherd() {
+    default @Nullable Resource<Model> itemMinerPotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemMojangBannerPattern() {
+    default @Nullable Resource<Model> itemMojangBannerPattern() {
         return null;
     }
 
-    default @Nullable ModelResource itemMooshroomSpawnEgg() {
+    default @Nullable Resource<Model> itemMooshroomSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemMossBlock() {
+    default @Nullable Resource<Model> itemMossBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemMossCarpet() {
+    default @Nullable Resource<Model> itemMossCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource itemMossyCobblestone() {
+    default @Nullable Resource<Model> itemMossyCobblestone() {
         return null;
     }
 
-    default @Nullable ModelResource itemMossyCobblestoneSlab() {
+    default @Nullable Resource<Model> itemMossyCobblestoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemMossyCobblestoneStairs() {
+    default @Nullable Resource<Model> itemMossyCobblestoneStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemMossyCobblestoneWall() {
+    default @Nullable Resource<Model> itemMossyCobblestoneWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemMossyStoneBrickSlab() {
+    default @Nullable Resource<Model> itemMossyStoneBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemMossyStoneBrickStairs() {
+    default @Nullable Resource<Model> itemMossyStoneBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemMossyStoneBrickWall() {
+    default @Nullable Resource<Model> itemMossyStoneBrickWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemMossyStoneBricks() {
+    default @Nullable Resource<Model> itemMossyStoneBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemMournerPotterySherd() {
+    default @Nullable Resource<Model> itemMournerPotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemMud() {
+    default @Nullable Resource<Model> itemMud() {
         return null;
     }
 
-    default @Nullable ModelResource itemMudBrickSlab() {
+    default @Nullable Resource<Model> itemMudBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemMudBrickStairs() {
+    default @Nullable Resource<Model> itemMudBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemMudBrickWall() {
+    default @Nullable Resource<Model> itemMudBrickWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemMudBricks() {
+    default @Nullable Resource<Model> itemMudBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemMuddyMangroveRoots() {
+    default @Nullable Resource<Model> itemMuddyMangroveRoots() {
         return null;
     }
 
-    default @Nullable ModelResource itemMuleSpawnEgg() {
+    default @Nullable Resource<Model> itemMuleSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemMushroomStem() {
+    default @Nullable Resource<Model> itemMushroomStem() {
         return null;
     }
 
-    default @Nullable ModelResource itemMushroomStew() {
+    default @Nullable Resource<Model> itemMushroomStew() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDisc11() {
+    default @Nullable Resource<Model> itemMusicDisc11() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDisc13() {
+    default @Nullable Resource<Model> itemMusicDisc13() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDisc5() {
+    default @Nullable Resource<Model> itemMusicDisc5() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDiscBlocks() {
+    default @Nullable Resource<Model> itemMusicDiscBlocks() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDiscBounce() {
+    default @Nullable Resource<Model> itemMusicDiscBounce() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDiscCat() {
+    default @Nullable Resource<Model> itemMusicDiscCat() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDiscChirp() {
+    default @Nullable Resource<Model> itemMusicDiscChirp() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDiscCreator() {
+    default @Nullable Resource<Model> itemMusicDiscCreator() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDiscCreatorMusicBox() {
+    default @Nullable Resource<Model> itemMusicDiscCreatorMusicBox() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDiscFar() {
+    default @Nullable Resource<Model> itemMusicDiscFar() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDiscFlurry() {
+    default @Nullable Resource<Model> itemMusicDiscFlurry() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDiscLavaChicken() {
+    default @Nullable Resource<Model> itemMusicDiscLavaChicken() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDiscMall() {
+    default @Nullable Resource<Model> itemMusicDiscMall() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDiscMellohi() {
+    default @Nullable Resource<Model> itemMusicDiscMellohi() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDiscOtherside() {
+    default @Nullable Resource<Model> itemMusicDiscOtherside() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDiscPigstep() {
+    default @Nullable Resource<Model> itemMusicDiscPigstep() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDiscPrecipice() {
+    default @Nullable Resource<Model> itemMusicDiscPrecipice() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDiscRelic() {
+    default @Nullable Resource<Model> itemMusicDiscRelic() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDiscStal() {
+    default @Nullable Resource<Model> itemMusicDiscStal() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDiscStrad() {
+    default @Nullable Resource<Model> itemMusicDiscStrad() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDiscTears() {
+    default @Nullable Resource<Model> itemMusicDiscTears() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDiscWait() {
+    default @Nullable Resource<Model> itemMusicDiscWait() {
         return null;
     }
 
-    default @Nullable ModelResource itemMusicDiscWard() {
+    default @Nullable Resource<Model> itemMusicDiscWard() {
         return null;
     }
 
-    default @Nullable ModelResource itemMutton() {
+    default @Nullable Resource<Model> itemMutton() {
         return null;
     }
 
-    default @Nullable ModelResource itemMycelium() {
+    default @Nullable Resource<Model> itemMycelium() {
         return null;
     }
 
-    default @Nullable ModelResource itemNameTag() {
+    default @Nullable Resource<Model> itemNameTag() {
         return null;
     }
 
-    default @Nullable ModelResource itemNautilusShell() {
+    default @Nullable Resource<Model> itemNautilusShell() {
         return null;
     }
 
-    default @Nullable ModelResource itemNautilusSpawnEgg() {
+    default @Nullable Resource<Model> itemNautilusSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetherBrick() {
+    default @Nullable Resource<Model> itemNetherBrick() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetherBrickFence() {
+    default @Nullable Resource<Model> itemNetherBrickFence() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetherBrickSlab() {
+    default @Nullable Resource<Model> itemNetherBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetherBrickStairs() {
+    default @Nullable Resource<Model> itemNetherBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetherBrickWall() {
+    default @Nullable Resource<Model> itemNetherBrickWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetherBricks() {
+    default @Nullable Resource<Model> itemNetherBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetherGoldOre() {
+    default @Nullable Resource<Model> itemNetherGoldOre() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetherQuartzOre() {
+    default @Nullable Resource<Model> itemNetherQuartzOre() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetherSprouts() {
+    default @Nullable Resource<Model> itemNetherSprouts() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetherStar() {
+    default @Nullable Resource<Model> itemNetherStar() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetherWart() {
+    default @Nullable Resource<Model> itemNetherWart() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetherWartBlock() {
+    default @Nullable Resource<Model> itemNetherWartBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteAxe() {
+    default @Nullable Resource<Model> itemNetheriteAxe() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteBlock() {
+    default @Nullable Resource<Model> itemNetheriteBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteBoots() {
+    default @Nullable Resource<Model> itemNetheriteBoots() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteBootsAmethystTrim() {
+    default @Nullable Resource<Model> itemNetheriteBootsAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteBootsCopperTrim() {
+    default @Nullable Resource<Model> itemNetheriteBootsCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteBootsDiamondTrim() {
+    default @Nullable Resource<Model> itemNetheriteBootsDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteBootsEmeraldTrim() {
+    default @Nullable Resource<Model> itemNetheriteBootsEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteBootsGoldTrim() {
+    default @Nullable Resource<Model> itemNetheriteBootsGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteBootsIronTrim() {
+    default @Nullable Resource<Model> itemNetheriteBootsIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteBootsLapisTrim() {
+    default @Nullable Resource<Model> itemNetheriteBootsLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteBootsNetheriteDarkerTrim() {
+    default @Nullable Resource<Model> itemNetheriteBootsNetheriteDarkerTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteBootsNetheriteTrim() {
+    default @Nullable Resource<Model> itemNetheriteBootsNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteBootsQuartzTrim() {
+    default @Nullable Resource<Model> itemNetheriteBootsQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteBootsRedstoneTrim() {
+    default @Nullable Resource<Model> itemNetheriteBootsRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteBootsResinTrim() {
+    default @Nullable Resource<Model> itemNetheriteBootsResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteChestplate() {
+    default @Nullable Resource<Model> itemNetheriteChestplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteChestplateAmethystTrim() {
+    default @Nullable Resource<Model> itemNetheriteChestplateAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteChestplateCopperTrim() {
+    default @Nullable Resource<Model> itemNetheriteChestplateCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteChestplateDiamondTrim() {
+    default @Nullable Resource<Model> itemNetheriteChestplateDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteChestplateEmeraldTrim() {
+    default @Nullable Resource<Model> itemNetheriteChestplateEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteChestplateGoldTrim() {
+    default @Nullable Resource<Model> itemNetheriteChestplateGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteChestplateIronTrim() {
+    default @Nullable Resource<Model> itemNetheriteChestplateIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteChestplateLapisTrim() {
+    default @Nullable Resource<Model> itemNetheriteChestplateLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteChestplateNetheriteDarkerTrim() {
+    default @Nullable Resource<Model> itemNetheriteChestplateNetheriteDarkerTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteChestplateNetheriteTrim() {
+    default @Nullable Resource<Model> itemNetheriteChestplateNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteChestplateQuartzTrim() {
+    default @Nullable Resource<Model> itemNetheriteChestplateQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteChestplateRedstoneTrim() {
+    default @Nullable Resource<Model> itemNetheriteChestplateRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteChestplateResinTrim() {
+    default @Nullable Resource<Model> itemNetheriteChestplateResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteHelmet() {
+    default @Nullable Resource<Model> itemNetheriteHelmet() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteHelmetAmethystTrim() {
+    default @Nullable Resource<Model> itemNetheriteHelmetAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteHelmetCopperTrim() {
+    default @Nullable Resource<Model> itemNetheriteHelmetCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteHelmetDiamondTrim() {
+    default @Nullable Resource<Model> itemNetheriteHelmetDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteHelmetEmeraldTrim() {
+    default @Nullable Resource<Model> itemNetheriteHelmetEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteHelmetGoldTrim() {
+    default @Nullable Resource<Model> itemNetheriteHelmetGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteHelmetIronTrim() {
+    default @Nullable Resource<Model> itemNetheriteHelmetIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteHelmetLapisTrim() {
+    default @Nullable Resource<Model> itemNetheriteHelmetLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteHelmetNetheriteDarkerTrim() {
+    default @Nullable Resource<Model> itemNetheriteHelmetNetheriteDarkerTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteHelmetNetheriteTrim() {
+    default @Nullable Resource<Model> itemNetheriteHelmetNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteHelmetQuartzTrim() {
+    default @Nullable Resource<Model> itemNetheriteHelmetQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteHelmetRedstoneTrim() {
+    default @Nullable Resource<Model> itemNetheriteHelmetRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteHelmetResinTrim() {
+    default @Nullable Resource<Model> itemNetheriteHelmetResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteHoe() {
+    default @Nullable Resource<Model> itemNetheriteHoe() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteHorseArmor() {
+    default @Nullable Resource<Model> itemNetheriteHorseArmor() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteIngot() {
+    default @Nullable Resource<Model> itemNetheriteIngot() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteLeggings() {
+    default @Nullable Resource<Model> itemNetheriteLeggings() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteLeggingsAmethystTrim() {
+    default @Nullable Resource<Model> itemNetheriteLeggingsAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteLeggingsCopperTrim() {
+    default @Nullable Resource<Model> itemNetheriteLeggingsCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteLeggingsDiamondTrim() {
+    default @Nullable Resource<Model> itemNetheriteLeggingsDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteLeggingsEmeraldTrim() {
+    default @Nullable Resource<Model> itemNetheriteLeggingsEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteLeggingsGoldTrim() {
+    default @Nullable Resource<Model> itemNetheriteLeggingsGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteLeggingsIronTrim() {
+    default @Nullable Resource<Model> itemNetheriteLeggingsIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteLeggingsLapisTrim() {
+    default @Nullable Resource<Model> itemNetheriteLeggingsLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteLeggingsNetheriteDarkerTrim() {
+    default @Nullable Resource<Model> itemNetheriteLeggingsNetheriteDarkerTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteLeggingsNetheriteTrim() {
+    default @Nullable Resource<Model> itemNetheriteLeggingsNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteLeggingsQuartzTrim() {
+    default @Nullable Resource<Model> itemNetheriteLeggingsQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteLeggingsRedstoneTrim() {
+    default @Nullable Resource<Model> itemNetheriteLeggingsRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteLeggingsResinTrim() {
+    default @Nullable Resource<Model> itemNetheriteLeggingsResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteNautilusArmor() {
+    default @Nullable Resource<Model> itemNetheriteNautilusArmor() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheritePickaxe() {
+    default @Nullable Resource<Model> itemNetheritePickaxe() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteScrap() {
+    default @Nullable Resource<Model> itemNetheriteScrap() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteShovel() {
+    default @Nullable Resource<Model> itemNetheriteShovel() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteSpear() {
+    default @Nullable Resource<Model> itemNetheriteSpear() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteSpearInHand() {
+    default @Nullable Resource<Model> itemNetheriteSpearInHand() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteSword() {
+    default @Nullable Resource<Model> itemNetheriteSword() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetheriteUpgradeSmithingTemplate() {
+    default @Nullable Resource<Model> itemNetheriteUpgradeSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemNetherrack() {
+    default @Nullable Resource<Model> itemNetherrack() {
         return null;
     }
 
-    default @Nullable ModelResource itemNoteBlock() {
+    default @Nullable Resource<Model> itemNoteBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemOakBoat() {
+    default @Nullable Resource<Model> itemOakBoat() {
         return null;
     }
 
-    default @Nullable ModelResource itemOakButton() {
+    default @Nullable Resource<Model> itemOakButton() {
         return null;
     }
 
-    default @Nullable ModelResource itemOakChestBoat() {
+    default @Nullable Resource<Model> itemOakChestBoat() {
         return null;
     }
 
-    default @Nullable ModelResource itemOakDoor() {
+    default @Nullable Resource<Model> itemOakDoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemOakFence() {
+    default @Nullable Resource<Model> itemOakFence() {
         return null;
     }
 
-    default @Nullable ModelResource itemOakFenceGate() {
+    default @Nullable Resource<Model> itemOakFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource itemOakHangingSign() {
+    default @Nullable Resource<Model> itemOakHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemOakLeaves() {
+    default @Nullable Resource<Model> itemOakLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource itemOakLog() {
+    default @Nullable Resource<Model> itemOakLog() {
         return null;
     }
 
-    default @Nullable ModelResource itemOakPlanks() {
+    default @Nullable Resource<Model> itemOakPlanks() {
         return null;
     }
 
-    default @Nullable ModelResource itemOakPressurePlate() {
+    default @Nullable Resource<Model> itemOakPressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource itemOakSapling() {
+    default @Nullable Resource<Model> itemOakSapling() {
         return null;
     }
 
-    default @Nullable ModelResource itemOakSign() {
+    default @Nullable Resource<Model> itemOakSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemOakSlab() {
+    default @Nullable Resource<Model> itemOakSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemOakStairs() {
+    default @Nullable Resource<Model> itemOakStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemOakTrapdoor() {
+    default @Nullable Resource<Model> itemOakTrapdoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemOakWood() {
+    default @Nullable Resource<Model> itemOakWood() {
         return null;
     }
 
-    default @Nullable ModelResource itemObserver() {
+    default @Nullable Resource<Model> itemObserver() {
         return null;
     }
 
-    default @Nullable ModelResource itemObsidian() {
+    default @Nullable Resource<Model> itemObsidian() {
         return null;
     }
 
-    default @Nullable ModelResource itemOceanMonumentMap() {
+    default @Nullable Resource<Model> itemOceanMonumentMap() {
         return null;
     }
 
-    default @Nullable ModelResource itemOcelotSpawnEgg() {
+    default @Nullable Resource<Model> itemOcelotSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemOchreFroglight() {
+    default @Nullable Resource<Model> itemOchreFroglight() {
         return null;
     }
 
-    default @Nullable ModelResource itemOminousBottle() {
+    default @Nullable Resource<Model> itemOminousBottle() {
         return null;
     }
 
-    default @Nullable ModelResource itemOminousTrialKey() {
+    default @Nullable Resource<Model> itemOminousTrialKey() {
         return null;
     }
 
-    default @Nullable ModelResource itemOpenEyeblossom() {
+    default @Nullable Resource<Model> itemOpenEyeblossom() {
         return null;
     }
 
-    default @Nullable ModelResource itemOrangeBanner() {
+    default @Nullable Resource<Model> itemOrangeBanner() {
         return null;
     }
 
-    default @Nullable ModelResource itemOrangeBed() {
+    default @Nullable Resource<Model> itemOrangeBed() {
         return null;
     }
 
-    default @Nullable ModelResource itemOrangeBundle() {
+    default @Nullable Resource<Model> itemOrangeBundle() {
         return null;
     }
 
-    default @Nullable ModelResource itemOrangeBundleOpenBack() {
+    default @Nullable Resource<Model> itemOrangeBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ModelResource itemOrangeBundleOpenFront() {
+    default @Nullable Resource<Model> itemOrangeBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ModelResource itemOrangeCandle() {
+    default @Nullable Resource<Model> itemOrangeCandle() {
         return null;
     }
 
-    default @Nullable ModelResource itemOrangeCarpet() {
+    default @Nullable Resource<Model> itemOrangeCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource itemOrangeConcrete() {
+    default @Nullable Resource<Model> itemOrangeConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource itemOrangeConcretePowder() {
+    default @Nullable Resource<Model> itemOrangeConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource itemOrangeCushion() {
+    default @Nullable Resource<Model> itemOrangeCushion() {
         return null;
     }
 
-    default @Nullable ModelResource itemOrangeDye() {
+    default @Nullable Resource<Model> itemOrangeDye() {
         return null;
     }
 
-    default @Nullable ModelResource itemOrangeGlazedTerracotta() {
+    default @Nullable Resource<Model> itemOrangeGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemOrangeHarness() {
+    default @Nullable Resource<Model> itemOrangeHarness() {
         return null;
     }
 
-    default @Nullable ModelResource itemOrangeShulkerBox() {
+    default @Nullable Resource<Model> itemOrangeShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource itemOrangeStainedGlass() {
+    default @Nullable Resource<Model> itemOrangeStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource itemOrangeStainedGlassPane() {
+    default @Nullable Resource<Model> itemOrangeStainedGlassPane() {
         return null;
     }
 
-    default @Nullable ModelResource itemOrangeTerracotta() {
+    default @Nullable Resource<Model> itemOrangeTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemOrangeTulip() {
+    default @Nullable Resource<Model> itemOrangeTulip() {
         return null;
     }
 
-    default @Nullable ModelResource itemOrangeWool() {
+    default @Nullable Resource<Model> itemOrangeWool() {
         return null;
     }
 
-    default @Nullable ModelResource itemOxeyeDaisy() {
+    default @Nullable Resource<Model> itemOxeyeDaisy() {
         return null;
     }
 
-    default @Nullable ModelResource itemOxidizedChiseledCopper() {
+    default @Nullable Resource<Model> itemOxidizedChiseledCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemOxidizedCopper() {
+    default @Nullable Resource<Model> itemOxidizedCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemOxidizedCopperBars() {
+    default @Nullable Resource<Model> itemOxidizedCopperBars() {
         return null;
     }
 
-    default @Nullable ModelResource itemOxidizedCopperBulb() {
+    default @Nullable Resource<Model> itemOxidizedCopperBulb() {
         return null;
     }
 
-    default @Nullable ModelResource itemOxidizedCopperChain() {
+    default @Nullable Resource<Model> itemOxidizedCopperChain() {
         return null;
     }
 
-    default @Nullable ModelResource itemOxidizedCopperChest() {
+    default @Nullable Resource<Model> itemOxidizedCopperChest() {
         return null;
     }
 
-    default @Nullable ModelResource itemOxidizedCopperDoor() {
+    default @Nullable Resource<Model> itemOxidizedCopperDoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemOxidizedCopperGrate() {
+    default @Nullable Resource<Model> itemOxidizedCopperGrate() {
         return null;
     }
 
-    default @Nullable ModelResource itemOxidizedCopperLantern() {
+    default @Nullable Resource<Model> itemOxidizedCopperLantern() {
         return null;
     }
 
-    default @Nullable ModelResource itemOxidizedCopperTrapdoor() {
+    default @Nullable Resource<Model> itemOxidizedCopperTrapdoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemOxidizedCutCopper() {
+    default @Nullable Resource<Model> itemOxidizedCutCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemOxidizedCutCopperSlab() {
+    default @Nullable Resource<Model> itemOxidizedCutCopperSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemOxidizedCutCopperStairs() {
+    default @Nullable Resource<Model> itemOxidizedCutCopperStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemPackedIce() {
+    default @Nullable Resource<Model> itemPackedIce() {
         return null;
     }
 
-    default @Nullable ModelResource itemPackedMud() {
+    default @Nullable Resource<Model> itemPackedMud() {
         return null;
     }
 
-    default @Nullable ModelResource itemPainting() {
+    default @Nullable Resource<Model> itemPainting() {
         return null;
     }
 
-    default @Nullable ModelResource itemPaleHangingMoss() {
+    default @Nullable Resource<Model> itemPaleHangingMoss() {
         return null;
     }
 
-    default @Nullable ModelResource itemPaleOakBoat() {
+    default @Nullable Resource<Model> itemPaleOakBoat() {
         return null;
     }
 
-    default @Nullable ModelResource itemPaleOakChestBoat() {
+    default @Nullable Resource<Model> itemPaleOakChestBoat() {
         return null;
     }
 
-    default @Nullable ModelResource itemPaleOakDoor() {
+    default @Nullable Resource<Model> itemPaleOakDoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemPaleOakHangingSign() {
+    default @Nullable Resource<Model> itemPaleOakHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemPaleOakSapling() {
+    default @Nullable Resource<Model> itemPaleOakSapling() {
         return null;
     }
 
-    default @Nullable ModelResource itemPaleOakSign() {
+    default @Nullable Resource<Model> itemPaleOakSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemPandaSpawnEgg() {
+    default @Nullable Resource<Model> itemPandaSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemPaper() {
+    default @Nullable Resource<Model> itemPaper() {
         return null;
     }
 
-    default @Nullable ModelResource itemParchedSpawnEgg() {
+    default @Nullable Resource<Model> itemParchedSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemParrotSpawnEgg() {
+    default @Nullable Resource<Model> itemParrotSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemPearlescentFroglight() {
+    default @Nullable Resource<Model> itemPearlescentFroglight() {
         return null;
     }
 
-    default @Nullable ModelResource itemPeony() {
+    default @Nullable Resource<Model> itemPeony() {
         return null;
     }
 
-    default @Nullable ModelResource itemPetrifiedOakSlab() {
+    default @Nullable Resource<Model> itemPetrifiedOakSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemPhantomMembrane() {
+    default @Nullable Resource<Model> itemPhantomMembrane() {
         return null;
     }
 
-    default @Nullable ModelResource itemPhantomSpawnEgg() {
+    default @Nullable Resource<Model> itemPhantomSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemPigSpawnEgg() {
+    default @Nullable Resource<Model> itemPigSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemPiglinBannerPattern() {
+    default @Nullable Resource<Model> itemPiglinBannerPattern() {
         return null;
     }
 
-    default @Nullable ModelResource itemPiglinBruteSpawnEgg() {
+    default @Nullable Resource<Model> itemPiglinBruteSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemPiglinHead() {
+    default @Nullable Resource<Model> itemPiglinHead() {
         return null;
     }
 
-    default @Nullable ModelResource itemPiglinSpawnEgg() {
+    default @Nullable Resource<Model> itemPiglinSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemPillagerSpawnEgg() {
+    default @Nullable Resource<Model> itemPillagerSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemPinkBanner() {
+    default @Nullable Resource<Model> itemPinkBanner() {
         return null;
     }
 
-    default @Nullable ModelResource itemPinkBed() {
+    default @Nullable Resource<Model> itemPinkBed() {
         return null;
     }
 
-    default @Nullable ModelResource itemPinkBundle() {
+    default @Nullable Resource<Model> itemPinkBundle() {
         return null;
     }
 
-    default @Nullable ModelResource itemPinkBundleOpenBack() {
+    default @Nullable Resource<Model> itemPinkBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ModelResource itemPinkBundleOpenFront() {
+    default @Nullable Resource<Model> itemPinkBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ModelResource itemPinkCandle() {
+    default @Nullable Resource<Model> itemPinkCandle() {
         return null;
     }
 
-    default @Nullable ModelResource itemPinkCarpet() {
+    default @Nullable Resource<Model> itemPinkCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource itemPinkConcrete() {
+    default @Nullable Resource<Model> itemPinkConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource itemPinkConcretePowder() {
+    default @Nullable Resource<Model> itemPinkConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource itemPinkCushion() {
+    default @Nullable Resource<Model> itemPinkCushion() {
         return null;
     }
 
-    default @Nullable ModelResource itemPinkDye() {
+    default @Nullable Resource<Model> itemPinkDye() {
         return null;
     }
 
-    default @Nullable ModelResource itemPinkGlazedTerracotta() {
+    default @Nullable Resource<Model> itemPinkGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemPinkHarness() {
+    default @Nullable Resource<Model> itemPinkHarness() {
         return null;
     }
 
-    default @Nullable ModelResource itemPinkPetals() {
+    default @Nullable Resource<Model> itemPinkPetals() {
         return null;
     }
 
-    default @Nullable ModelResource itemPinkShulkerBox() {
+    default @Nullable Resource<Model> itemPinkShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource itemPinkStainedGlass() {
+    default @Nullable Resource<Model> itemPinkStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource itemPinkStainedGlassPane() {
+    default @Nullable Resource<Model> itemPinkStainedGlassPane() {
         return null;
     }
 
-    default @Nullable ModelResource itemPinkTerracotta() {
+    default @Nullable Resource<Model> itemPinkTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemPinkTulip() {
+    default @Nullable Resource<Model> itemPinkTulip() {
         return null;
     }
 
-    default @Nullable ModelResource itemPinkWool() {
+    default @Nullable Resource<Model> itemPinkWool() {
         return null;
     }
 
-    default @Nullable ModelResource itemPiston() {
+    default @Nullable Resource<Model> itemPiston() {
         return null;
     }
 
-    default @Nullable ModelResource itemPitcherPlant() {
+    default @Nullable Resource<Model> itemPitcherPlant() {
         return null;
     }
 
-    default @Nullable ModelResource itemPitcherPod() {
+    default @Nullable Resource<Model> itemPitcherPod() {
         return null;
     }
 
-    default @Nullable ModelResource itemPlainsVillageMap() {
+    default @Nullable Resource<Model> itemPlainsVillageMap() {
         return null;
     }
 
-    default @Nullable ModelResource itemPlayerHead() {
+    default @Nullable Resource<Model> itemPlayerHead() {
         return null;
     }
 
-    default @Nullable ModelResource itemPlentyPotterySherd() {
+    default @Nullable Resource<Model> itemPlentyPotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemPodzol() {
+    default @Nullable Resource<Model> itemPodzol() {
         return null;
     }
 
-    default @Nullable ModelResource itemPointedDripstone() {
+    default @Nullable Resource<Model> itemPointedDripstone() {
         return null;
     }
 
-    default @Nullable ModelResource itemPoisonousPotato() {
+    default @Nullable Resource<Model> itemPoisonousPotato() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolarBearSpawnEgg() {
+    default @Nullable Resource<Model> itemPolarBearSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedAndesite() {
+    default @Nullable Resource<Model> itemPolishedAndesite() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedAndesiteSlab() {
+    default @Nullable Resource<Model> itemPolishedAndesiteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedAndesiteStairs() {
+    default @Nullable Resource<Model> itemPolishedAndesiteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedBasalt() {
+    default @Nullable Resource<Model> itemPolishedBasalt() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedBlackstone() {
+    default @Nullable Resource<Model> itemPolishedBlackstone() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedBlackstoneBrickSlab() {
+    default @Nullable Resource<Model> itemPolishedBlackstoneBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedBlackstoneBrickStairs() {
+    default @Nullable Resource<Model> itemPolishedBlackstoneBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedBlackstoneBrickWall() {
+    default @Nullable Resource<Model> itemPolishedBlackstoneBrickWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedBlackstoneBricks() {
+    default @Nullable Resource<Model> itemPolishedBlackstoneBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedBlackstoneButton() {
+    default @Nullable Resource<Model> itemPolishedBlackstoneButton() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedBlackstonePressurePlate() {
+    default @Nullable Resource<Model> itemPolishedBlackstonePressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedBlackstoneSlab() {
+    default @Nullable Resource<Model> itemPolishedBlackstoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedBlackstoneStairs() {
+    default @Nullable Resource<Model> itemPolishedBlackstoneStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedBlackstoneWall() {
+    default @Nullable Resource<Model> itemPolishedBlackstoneWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedDeepslate() {
+    default @Nullable Resource<Model> itemPolishedDeepslate() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedDeepslateSlab() {
+    default @Nullable Resource<Model> itemPolishedDeepslateSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedDeepslateStairs() {
+    default @Nullable Resource<Model> itemPolishedDeepslateStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedDeepslateWall() {
+    default @Nullable Resource<Model> itemPolishedDeepslateWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedDiorite() {
+    default @Nullable Resource<Model> itemPolishedDiorite() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedDioriteSlab() {
+    default @Nullable Resource<Model> itemPolishedDioriteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedDioriteStairs() {
+    default @Nullable Resource<Model> itemPolishedDioriteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedGranite() {
+    default @Nullable Resource<Model> itemPolishedGranite() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedGraniteSlab() {
+    default @Nullable Resource<Model> itemPolishedGraniteSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedGraniteStairs() {
+    default @Nullable Resource<Model> itemPolishedGraniteStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedTuff() {
+    default @Nullable Resource<Model> itemPolishedTuff() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedTuffSlab() {
+    default @Nullable Resource<Model> itemPolishedTuffSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedTuffStairs() {
+    default @Nullable Resource<Model> itemPolishedTuffStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemPolishedTuffWall() {
+    default @Nullable Resource<Model> itemPolishedTuffWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemPoplarBoat() {
+    default @Nullable Resource<Model> itemPoplarBoat() {
         return null;
     }
 
-    default @Nullable ModelResource itemPoplarChestBoat() {
+    default @Nullable Resource<Model> itemPoplarChestBoat() {
         return null;
     }
 
-    default @Nullable ModelResource itemPoplarDoor() {
+    default @Nullable Resource<Model> itemPoplarDoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemPoplarHangingSign() {
+    default @Nullable Resource<Model> itemPoplarHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemPoplarSapling() {
+    default @Nullable Resource<Model> itemPoplarSapling() {
         return null;
     }
 
-    default @Nullable ModelResource itemPoplarSign() {
+    default @Nullable Resource<Model> itemPoplarSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemPoppedChorusFruit() {
+    default @Nullable Resource<Model> itemPoppedChorusFruit() {
         return null;
     }
 
-    default @Nullable ModelResource itemPoppy() {
+    default @Nullable Resource<Model> itemPoppy() {
         return null;
     }
 
-    default @Nullable ModelResource itemPorkchop() {
+    default @Nullable Resource<Model> itemPorkchop() {
         return null;
     }
 
-    default @Nullable ModelResource itemPotato() {
+    default @Nullable Resource<Model> itemPotato() {
         return null;
     }
 
-    default @Nullable ModelResource itemPotion() {
+    default @Nullable Resource<Model> itemPotion() {
         return null;
     }
 
-    default @Nullable ModelResource itemPowderSnowBucket() {
+    default @Nullable Resource<Model> itemPowderSnowBucket() {
         return null;
     }
 
-    default @Nullable ModelResource itemPoweredRail() {
+    default @Nullable Resource<Model> itemPoweredRail() {
         return null;
     }
 
-    default @Nullable ModelResource itemPrismarine() {
+    default @Nullable Resource<Model> itemPrismarine() {
         return null;
     }
 
-    default @Nullable ModelResource itemPrismarineBrickSlab() {
+    default @Nullable Resource<Model> itemPrismarineBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemPrismarineBrickStairs() {
+    default @Nullable Resource<Model> itemPrismarineBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemPrismarineBricks() {
+    default @Nullable Resource<Model> itemPrismarineBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemPrismarineCrystals() {
+    default @Nullable Resource<Model> itemPrismarineCrystals() {
         return null;
     }
 
-    default @Nullable ModelResource itemPrismarineShard() {
+    default @Nullable Resource<Model> itemPrismarineShard() {
         return null;
     }
 
-    default @Nullable ModelResource itemPrismarineSlab() {
+    default @Nullable Resource<Model> itemPrismarineSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemPrismarineStairs() {
+    default @Nullable Resource<Model> itemPrismarineStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemPrismarineWall() {
+    default @Nullable Resource<Model> itemPrismarineWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemPrizePotterySherd() {
+    default @Nullable Resource<Model> itemPrizePotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemPufferfish() {
+    default @Nullable Resource<Model> itemPufferfish() {
         return null;
     }
 
-    default @Nullable ModelResource itemPufferfishBucket() {
+    default @Nullable Resource<Model> itemPufferfishBucket() {
         return null;
     }
 
-    default @Nullable ModelResource itemPufferfishSpawnEgg() {
+    default @Nullable Resource<Model> itemPufferfishSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemPumpkin() {
+    default @Nullable Resource<Model> itemPumpkin() {
         return null;
     }
 
-    default @Nullable ModelResource itemPumpkinPie() {
+    default @Nullable Resource<Model> itemPumpkinPie() {
         return null;
     }
 
-    default @Nullable ModelResource itemPumpkinSeeds() {
+    default @Nullable Resource<Model> itemPumpkinSeeds() {
         return null;
     }
 
-    default @Nullable ModelResource itemPurpleBanner() {
+    default @Nullable Resource<Model> itemPurpleBanner() {
         return null;
     }
 
-    default @Nullable ModelResource itemPurpleBed() {
+    default @Nullable Resource<Model> itemPurpleBed() {
         return null;
     }
 
-    default @Nullable ModelResource itemPurpleBundle() {
+    default @Nullable Resource<Model> itemPurpleBundle() {
         return null;
     }
 
-    default @Nullable ModelResource itemPurpleBundleOpenBack() {
+    default @Nullable Resource<Model> itemPurpleBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ModelResource itemPurpleBundleOpenFront() {
+    default @Nullable Resource<Model> itemPurpleBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ModelResource itemPurpleCandle() {
+    default @Nullable Resource<Model> itemPurpleCandle() {
         return null;
     }
 
-    default @Nullable ModelResource itemPurpleCarpet() {
+    default @Nullable Resource<Model> itemPurpleCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource itemPurpleConcrete() {
+    default @Nullable Resource<Model> itemPurpleConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource itemPurpleConcretePowder() {
+    default @Nullable Resource<Model> itemPurpleConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource itemPurpleCushion() {
+    default @Nullable Resource<Model> itemPurpleCushion() {
         return null;
     }
 
-    default @Nullable ModelResource itemPurpleDye() {
+    default @Nullable Resource<Model> itemPurpleDye() {
         return null;
     }
 
-    default @Nullable ModelResource itemPurpleGlazedTerracotta() {
+    default @Nullable Resource<Model> itemPurpleGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemPurpleHarness() {
+    default @Nullable Resource<Model> itemPurpleHarness() {
         return null;
     }
 
-    default @Nullable ModelResource itemPurpleShulkerBox() {
+    default @Nullable Resource<Model> itemPurpleShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource itemPurpleStainedGlass() {
+    default @Nullable Resource<Model> itemPurpleStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource itemPurpleStainedGlassPane() {
+    default @Nullable Resource<Model> itemPurpleStainedGlassPane() {
         return null;
     }
 
-    default @Nullable ModelResource itemPurpleTerracotta() {
+    default @Nullable Resource<Model> itemPurpleTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemPurpleWool() {
+    default @Nullable Resource<Model> itemPurpleWool() {
         return null;
     }
 
-    default @Nullable ModelResource itemPurpurBlock() {
+    default @Nullable Resource<Model> itemPurpurBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemPurpurPillar() {
+    default @Nullable Resource<Model> itemPurpurPillar() {
         return null;
     }
 
-    default @Nullable ModelResource itemPurpurSlab() {
+    default @Nullable Resource<Model> itemPurpurSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemPurpurStairs() {
+    default @Nullable Resource<Model> itemPurpurStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemQuartz() {
+    default @Nullable Resource<Model> itemQuartz() {
         return null;
     }
 
-    default @Nullable ModelResource itemQuartzBlock() {
+    default @Nullable Resource<Model> itemQuartzBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemQuartzBricks() {
+    default @Nullable Resource<Model> itemQuartzBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemQuartzPillar() {
+    default @Nullable Resource<Model> itemQuartzPillar() {
         return null;
     }
 
-    default @Nullable ModelResource itemQuartzSlab() {
+    default @Nullable Resource<Model> itemQuartzSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemQuartzStairs() {
+    default @Nullable Resource<Model> itemQuartzStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemRabbit() {
+    default @Nullable Resource<Model> itemRabbit() {
         return null;
     }
 
-    default @Nullable ModelResource itemRabbitFoot() {
+    default @Nullable Resource<Model> itemRabbitFoot() {
         return null;
     }
 
-    default @Nullable ModelResource itemRabbitHide() {
+    default @Nullable Resource<Model> itemRabbitHide() {
         return null;
     }
 
-    default @Nullable ModelResource itemRabbitSpawnEgg() {
+    default @Nullable Resource<Model> itemRabbitSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemRabbitStew() {
+    default @Nullable Resource<Model> itemRabbitStew() {
         return null;
     }
 
-    default @Nullable ModelResource itemRail() {
+    default @Nullable Resource<Model> itemRail() {
         return null;
     }
 
-    default @Nullable ModelResource itemRaiserArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Model> itemRaiserArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemRavagerSpawnEgg() {
+    default @Nullable Resource<Model> itemRavagerSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemRawCopper() {
+    default @Nullable Resource<Model> itemRawCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemRawCopperBlock() {
+    default @Nullable Resource<Model> itemRawCopperBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemRawGold() {
+    default @Nullable Resource<Model> itemRawGold() {
         return null;
     }
 
-    default @Nullable ModelResource itemRawGoldBlock() {
+    default @Nullable Resource<Model> itemRawGoldBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemRawIron() {
+    default @Nullable Resource<Model> itemRawIron() {
         return null;
     }
 
-    default @Nullable ModelResource itemRawIronBlock() {
+    default @Nullable Resource<Model> itemRawIronBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass() {
+    default @Nullable Resource<Model> itemRecoveryCompass() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass00() {
+    default @Nullable Resource<Model> itemRecoveryCompass00() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass01() {
+    default @Nullable Resource<Model> itemRecoveryCompass01() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass02() {
+    default @Nullable Resource<Model> itemRecoveryCompass02() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass03() {
+    default @Nullable Resource<Model> itemRecoveryCompass03() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass04() {
+    default @Nullable Resource<Model> itemRecoveryCompass04() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass05() {
+    default @Nullable Resource<Model> itemRecoveryCompass05() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass06() {
+    default @Nullable Resource<Model> itemRecoveryCompass06() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass07() {
+    default @Nullable Resource<Model> itemRecoveryCompass07() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass08() {
+    default @Nullable Resource<Model> itemRecoveryCompass08() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass09() {
+    default @Nullable Resource<Model> itemRecoveryCompass09() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass10() {
+    default @Nullable Resource<Model> itemRecoveryCompass10() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass11() {
+    default @Nullable Resource<Model> itemRecoveryCompass11() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass12() {
+    default @Nullable Resource<Model> itemRecoveryCompass12() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass13() {
+    default @Nullable Resource<Model> itemRecoveryCompass13() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass14() {
+    default @Nullable Resource<Model> itemRecoveryCompass14() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass15() {
+    default @Nullable Resource<Model> itemRecoveryCompass15() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass16() {
+    default @Nullable Resource<Model> itemRecoveryCompass16() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass17() {
+    default @Nullable Resource<Model> itemRecoveryCompass17() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass18() {
+    default @Nullable Resource<Model> itemRecoveryCompass18() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass19() {
+    default @Nullable Resource<Model> itemRecoveryCompass19() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass20() {
+    default @Nullable Resource<Model> itemRecoveryCompass20() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass21() {
+    default @Nullable Resource<Model> itemRecoveryCompass21() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass22() {
+    default @Nullable Resource<Model> itemRecoveryCompass22() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass23() {
+    default @Nullable Resource<Model> itemRecoveryCompass23() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass24() {
+    default @Nullable Resource<Model> itemRecoveryCompass24() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass25() {
+    default @Nullable Resource<Model> itemRecoveryCompass25() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass26() {
+    default @Nullable Resource<Model> itemRecoveryCompass26() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass27() {
+    default @Nullable Resource<Model> itemRecoveryCompass27() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass28() {
+    default @Nullable Resource<Model> itemRecoveryCompass28() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass29() {
+    default @Nullable Resource<Model> itemRecoveryCompass29() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass30() {
+    default @Nullable Resource<Model> itemRecoveryCompass30() {
         return null;
     }
 
-    default @Nullable ModelResource itemRecoveryCompass31() {
+    default @Nullable Resource<Model> itemRecoveryCompass31() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedBanner() {
+    default @Nullable Resource<Model> itemRedBanner() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedBed() {
+    default @Nullable Resource<Model> itemRedBed() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedBundle() {
+    default @Nullable Resource<Model> itemRedBundle() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedBundleOpenBack() {
+    default @Nullable Resource<Model> itemRedBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedBundleOpenFront() {
+    default @Nullable Resource<Model> itemRedBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedCandle() {
+    default @Nullable Resource<Model> itemRedCandle() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedCarpet() {
+    default @Nullable Resource<Model> itemRedCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedConcrete() {
+    default @Nullable Resource<Model> itemRedConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedConcretePowder() {
+    default @Nullable Resource<Model> itemRedConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedCushion() {
+    default @Nullable Resource<Model> itemRedCushion() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedDye() {
+    default @Nullable Resource<Model> itemRedDye() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedGlazedTerracotta() {
+    default @Nullable Resource<Model> itemRedGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedHarness() {
+    default @Nullable Resource<Model> itemRedHarness() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedMushroom() {
+    default @Nullable Resource<Model> itemRedMushroom() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedMushroomBlock() {
+    default @Nullable Resource<Model> itemRedMushroomBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedNetherBrickSlab() {
+    default @Nullable Resource<Model> itemRedNetherBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedNetherBrickStairs() {
+    default @Nullable Resource<Model> itemRedNetherBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedNetherBrickWall() {
+    default @Nullable Resource<Model> itemRedNetherBrickWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedNetherBricks() {
+    default @Nullable Resource<Model> itemRedNetherBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedSand() {
+    default @Nullable Resource<Model> itemRedSand() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedSandstone() {
+    default @Nullable Resource<Model> itemRedSandstone() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedSandstoneSlab() {
+    default @Nullable Resource<Model> itemRedSandstoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedSandstoneStairs() {
+    default @Nullable Resource<Model> itemRedSandstoneStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedSandstoneWall() {
+    default @Nullable Resource<Model> itemRedSandstoneWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedShrub() {
+    default @Nullable Resource<Model> itemRedShrub() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedShulkerBox() {
+    default @Nullable Resource<Model> itemRedShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedStainedGlass() {
+    default @Nullable Resource<Model> itemRedStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedStainedGlassPane() {
+    default @Nullable Resource<Model> itemRedStainedGlassPane() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedTerracotta() {
+    default @Nullable Resource<Model> itemRedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedTulip() {
+    default @Nullable Resource<Model> itemRedTulip() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedWool() {
+    default @Nullable Resource<Model> itemRedWool() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedstone() {
+    default @Nullable Resource<Model> itemRedstone() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedstoneBlock() {
+    default @Nullable Resource<Model> itemRedstoneBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedstoneLamp() {
+    default @Nullable Resource<Model> itemRedstoneLamp() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedstoneOre() {
+    default @Nullable Resource<Model> itemRedstoneOre() {
         return null;
     }
 
-    default @Nullable ModelResource itemRedstoneTorch() {
+    default @Nullable Resource<Model> itemRedstoneTorch() {
         return null;
     }
 
-    default @Nullable ModelResource itemReinforcedDeepslate() {
+    default @Nullable Resource<Model> itemReinforcedDeepslate() {
         return null;
     }
 
-    default @Nullable ModelResource itemRepeater() {
+    default @Nullable Resource<Model> itemRepeater() {
         return null;
     }
 
-    default @Nullable ModelResource itemRepeatingCommandBlock() {
+    default @Nullable Resource<Model> itemRepeatingCommandBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemResinBrick() {
+    default @Nullable Resource<Model> itemResinBrick() {
         return null;
     }
 
-    default @Nullable ModelResource itemResinClump() {
+    default @Nullable Resource<Model> itemResinClump() {
         return null;
     }
 
-    default @Nullable ModelResource itemRespawnAnchor() {
+    default @Nullable Resource<Model> itemRespawnAnchor() {
         return null;
     }
 
-    default @Nullable ModelResource itemRibArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Model> itemRibArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemRootedDirt() {
+    default @Nullable Resource<Model> itemRootedDirt() {
         return null;
     }
 
-    default @Nullable ModelResource itemRoseBush() {
+    default @Nullable Resource<Model> itemRoseBush() {
         return null;
     }
 
-    default @Nullable ModelResource itemRottenFlesh() {
+    default @Nullable Resource<Model> itemRottenFlesh() {
         return null;
     }
 
-    default @Nullable ModelResource itemSaddle() {
+    default @Nullable Resource<Model> itemSaddle() {
         return null;
     }
 
-    default @Nullable ModelResource itemSalmon() {
+    default @Nullable Resource<Model> itemSalmon() {
         return null;
     }
 
-    default @Nullable ModelResource itemSalmonBucket() {
+    default @Nullable Resource<Model> itemSalmonBucket() {
         return null;
     }
 
-    default @Nullable ModelResource itemSalmonSpawnEgg() {
+    default @Nullable Resource<Model> itemSalmonSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemSand() {
+    default @Nullable Resource<Model> itemSand() {
         return null;
     }
 
-    default @Nullable ModelResource itemSandstone() {
+    default @Nullable Resource<Model> itemSandstone() {
         return null;
     }
 
-    default @Nullable ModelResource itemSandstoneSlab() {
+    default @Nullable Resource<Model> itemSandstoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemSandstoneStairs() {
+    default @Nullable Resource<Model> itemSandstoneStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemSandstoneWall() {
+    default @Nullable Resource<Model> itemSandstoneWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemSavannaVillageMap() {
+    default @Nullable Resource<Model> itemSavannaVillageMap() {
         return null;
     }
 
-    default @Nullable ModelResource itemScaffolding() {
+    default @Nullable Resource<Model> itemScaffolding() {
         return null;
     }
 
-    default @Nullable ModelResource itemScrapePotterySherd() {
+    default @Nullable Resource<Model> itemScrapePotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemSculk() {
+    default @Nullable Resource<Model> itemSculk() {
         return null;
     }
 
-    default @Nullable ModelResource itemSculkCatalyst() {
+    default @Nullable Resource<Model> itemSculkCatalyst() {
         return null;
     }
 
-    default @Nullable ModelResource itemSculkSensor() {
+    default @Nullable Resource<Model> itemSculkSensor() {
         return null;
     }
 
-    default @Nullable ModelResource itemSculkShrieker() {
+    default @Nullable Resource<Model> itemSculkShrieker() {
         return null;
     }
 
-    default @Nullable ModelResource itemSculkVein() {
+    default @Nullable Resource<Model> itemSculkVein() {
         return null;
     }
 
-    default @Nullable ModelResource itemSeaLantern() {
+    default @Nullable Resource<Model> itemSeaLantern() {
         return null;
     }
 
-    default @Nullable ModelResource itemSeaPickle() {
+    default @Nullable Resource<Model> itemSeaPickle() {
         return null;
     }
 
-    default @Nullable ModelResource itemSeagrass() {
+    default @Nullable Resource<Model> itemSeagrass() {
         return null;
     }
 
-    default @Nullable ModelResource itemSentryArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Model> itemSentryArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemShaperArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Model> itemShaperArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemSheafPotterySherd() {
+    default @Nullable Resource<Model> itemSheafPotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemShears() {
+    default @Nullable Resource<Model> itemShears() {
         return null;
     }
 
-    default @Nullable ModelResource itemSheepSpawnEgg() {
+    default @Nullable Resource<Model> itemSheepSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemShelterPotterySherd() {
+    default @Nullable Resource<Model> itemShelterPotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemShield() {
+    default @Nullable Resource<Model> itemShield() {
         return null;
     }
 
-    default @Nullable ModelResource itemShieldBlocking() {
+    default @Nullable Resource<Model> itemShieldBlocking() {
         return null;
     }
 
-    default @Nullable ModelResource itemShortDryGrass() {
+    default @Nullable Resource<Model> itemShortDryGrass() {
         return null;
     }
 
-    default @Nullable ModelResource itemShortGrass() {
+    default @Nullable Resource<Model> itemShortGrass() {
         return null;
     }
 
-    default @Nullable ModelResource itemShroomlight() {
+    default @Nullable Resource<Model> itemShroomlight() {
         return null;
     }
 
-    default @Nullable ModelResource itemShulkerBox() {
+    default @Nullable Resource<Model> itemShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource itemShulkerShell() {
+    default @Nullable Resource<Model> itemShulkerShell() {
         return null;
     }
 
-    default @Nullable ModelResource itemShulkerSpawnEgg() {
+    default @Nullable Resource<Model> itemShulkerSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemSilenceArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Model> itemSilenceArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemSilverfishSpawnEgg() {
+    default @Nullable Resource<Model> itemSilverfishSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemSkeletonHorseSpawnEgg() {
+    default @Nullable Resource<Model> itemSkeletonHorseSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemSkeletonSkull() {
+    default @Nullable Resource<Model> itemSkeletonSkull() {
         return null;
     }
 
-    default @Nullable ModelResource itemSkeletonSpawnEgg() {
+    default @Nullable Resource<Model> itemSkeletonSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemSkullBannerPattern() {
+    default @Nullable Resource<Model> itemSkullBannerPattern() {
         return null;
     }
 
-    default @Nullable ModelResource itemSkullPotterySherd() {
+    default @Nullable Resource<Model> itemSkullPotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemSlimeBall() {
+    default @Nullable Resource<Model> itemSlimeBall() {
         return null;
     }
 
-    default @Nullable ModelResource itemSlimeBlock() {
+    default @Nullable Resource<Model> itemSlimeBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemSlimeSpawnEgg() {
+    default @Nullable Resource<Model> itemSlimeSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemSmallAmethystBud() {
+    default @Nullable Resource<Model> itemSmallAmethystBud() {
         return null;
     }
 
-    default @Nullable ModelResource itemSmallDripleaf() {
+    default @Nullable Resource<Model> itemSmallDripleaf() {
         return null;
     }
 
-    default @Nullable ModelResource itemSmithingTable() {
+    default @Nullable Resource<Model> itemSmithingTable() {
         return null;
     }
 
-    default @Nullable ModelResource itemSmoker() {
+    default @Nullable Resource<Model> itemSmoker() {
         return null;
     }
 
-    default @Nullable ModelResource itemSmoothBasalt() {
+    default @Nullable Resource<Model> itemSmoothBasalt() {
         return null;
     }
 
-    default @Nullable ModelResource itemSmoothQuartz() {
+    default @Nullable Resource<Model> itemSmoothQuartz() {
         return null;
     }
 
-    default @Nullable ModelResource itemSmoothQuartzSlab() {
+    default @Nullable Resource<Model> itemSmoothQuartzSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemSmoothQuartzStairs() {
+    default @Nullable Resource<Model> itemSmoothQuartzStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemSmoothRedSandstone() {
+    default @Nullable Resource<Model> itemSmoothRedSandstone() {
         return null;
     }
 
-    default @Nullable ModelResource itemSmoothRedSandstoneSlab() {
+    default @Nullable Resource<Model> itemSmoothRedSandstoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemSmoothRedSandstoneStairs() {
+    default @Nullable Resource<Model> itemSmoothRedSandstoneStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemSmoothSandstone() {
+    default @Nullable Resource<Model> itemSmoothSandstone() {
         return null;
     }
 
-    default @Nullable ModelResource itemSmoothSandstoneSlab() {
+    default @Nullable Resource<Model> itemSmoothSandstoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemSmoothSandstoneStairs() {
+    default @Nullable Resource<Model> itemSmoothSandstoneStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemSmoothStone() {
+    default @Nullable Resource<Model> itemSmoothStone() {
         return null;
     }
 
-    default @Nullable ModelResource itemSmoothStoneSlab() {
+    default @Nullable Resource<Model> itemSmoothStoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemSnifferEgg() {
+    default @Nullable Resource<Model> itemSnifferEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemSnifferSpawnEgg() {
+    default @Nullable Resource<Model> itemSnifferSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemSnortPotterySherd() {
+    default @Nullable Resource<Model> itemSnortPotterySherd() {
         return null;
     }
 
-    default @Nullable ModelResource itemSnoutArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Model> itemSnoutArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemSnow() {
+    default @Nullable Resource<Model> itemSnow() {
         return null;
     }
 
-    default @Nullable ModelResource itemSnowBlock() {
+    default @Nullable Resource<Model> itemSnowBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemSnowGolemSpawnEgg() {
+    default @Nullable Resource<Model> itemSnowGolemSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemSnowball() {
+    default @Nullable Resource<Model> itemSnowball() {
         return null;
     }
 
-    default @Nullable ModelResource itemSnowyVillageMap() {
+    default @Nullable Resource<Model> itemSnowyVillageMap() {
         return null;
     }
 
-    default @Nullable ModelResource itemSoulCampfire() {
+    default @Nullable Resource<Model> itemSoulCampfire() {
         return null;
     }
 
-    default @Nullable ModelResource itemSoulLantern() {
+    default @Nullable Resource<Model> itemSoulLantern() {
         return null;
     }
 
-    default @Nullable ModelResource itemSoulSand() {
+    default @Nullable Resource<Model> itemSoulSand() {
         return null;
     }
 
-    default @Nullable ModelResource itemSoulSoil() {
+    default @Nullable Resource<Model> itemSoulSoil() {
         return null;
     }
 
-    default @Nullable ModelResource itemSoulTorch() {
+    default @Nullable Resource<Model> itemSoulTorch() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpawner() {
+    default @Nullable Resource<Model> itemSpawner() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpearInHand() {
+    default @Nullable Resource<Model> itemSpearInHand() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpectralArrow() {
+    default @Nullable Resource<Model> itemSpectralArrow() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpiderEye() {
+    default @Nullable Resource<Model> itemSpiderEye() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpiderSpawnEgg() {
+    default @Nullable Resource<Model> itemSpiderSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpireArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Model> itemSpireArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemSplashPotion() {
+    default @Nullable Resource<Model> itemSplashPotion() {
         return null;
     }
 
-    default @Nullable ModelResource itemSponge() {
+    default @Nullable Resource<Model> itemSponge() {
         return null;
     }
 
-    default @Nullable ModelResource itemSporeBlossom() {
+    default @Nullable Resource<Model> itemSporeBlossom() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpruceBoat() {
+    default @Nullable Resource<Model> itemSpruceBoat() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpruceButton() {
+    default @Nullable Resource<Model> itemSpruceButton() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpruceChestBoat() {
+    default @Nullable Resource<Model> itemSpruceChestBoat() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpruceDoor() {
+    default @Nullable Resource<Model> itemSpruceDoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpruceFence() {
+    default @Nullable Resource<Model> itemSpruceFence() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpruceFenceGate() {
+    default @Nullable Resource<Model> itemSpruceFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpruceHangingSign() {
+    default @Nullable Resource<Model> itemSpruceHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpruceLeaves() {
+    default @Nullable Resource<Model> itemSpruceLeaves() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpruceLog() {
+    default @Nullable Resource<Model> itemSpruceLog() {
         return null;
     }
 
-    default @Nullable ModelResource itemSprucePlanks() {
+    default @Nullable Resource<Model> itemSprucePlanks() {
         return null;
     }
 
-    default @Nullable ModelResource itemSprucePressurePlate() {
+    default @Nullable Resource<Model> itemSprucePressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpruceSapling() {
+    default @Nullable Resource<Model> itemSpruceSapling() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpruceSign() {
+    default @Nullable Resource<Model> itemSpruceSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpruceSlab() {
+    default @Nullable Resource<Model> itemSpruceSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpruceStairs() {
+    default @Nullable Resource<Model> itemSpruceStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpruceTrapdoor() {
+    default @Nullable Resource<Model> itemSpruceTrapdoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpruceWood() {
+    default @Nullable Resource<Model> itemSpruceWood() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpyglass() {
+    default @Nullable Resource<Model> itemSpyglass() {
         return null;
     }
 
-    default @Nullable ModelResource itemSpyglassInHand() {
+    default @Nullable Resource<Model> itemSpyglassInHand() {
         return null;
     }
 
-    default @Nullable ModelResource itemSquidSpawnEgg() {
+    default @Nullable Resource<Model> itemSquidSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemStick() {
+    default @Nullable Resource<Model> itemStick() {
         return null;
     }
 
-    default @Nullable ModelResource itemStickyPiston() {
+    default @Nullable Resource<Model> itemStickyPiston() {
         return null;
     }
 
-    default @Nullable ModelResource itemStone() {
+    default @Nullable Resource<Model> itemStone() {
         return null;
     }
 
-    default @Nullable ModelResource itemStoneAxe() {
+    default @Nullable Resource<Model> itemStoneAxe() {
         return null;
     }
 
-    default @Nullable ModelResource itemStoneBrickSlab() {
+    default @Nullable Resource<Model> itemStoneBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemStoneBrickStairs() {
+    default @Nullable Resource<Model> itemStoneBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemStoneBrickWall() {
+    default @Nullable Resource<Model> itemStoneBrickWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemStoneBricks() {
+    default @Nullable Resource<Model> itemStoneBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemStoneButton() {
+    default @Nullable Resource<Model> itemStoneButton() {
         return null;
     }
 
-    default @Nullable ModelResource itemStoneHoe() {
+    default @Nullable Resource<Model> itemStoneHoe() {
         return null;
     }
 
-    default @Nullable ModelResource itemStonePickaxe() {
+    default @Nullable Resource<Model> itemStonePickaxe() {
         return null;
     }
 
-    default @Nullable ModelResource itemStonePressurePlate() {
+    default @Nullable Resource<Model> itemStonePressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource itemStoneShovel() {
+    default @Nullable Resource<Model> itemStoneShovel() {
         return null;
     }
 
-    default @Nullable ModelResource itemStoneSlab() {
+    default @Nullable Resource<Model> itemStoneSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemStoneSpear() {
+    default @Nullable Resource<Model> itemStoneSpear() {
         return null;
     }
 
-    default @Nullable ModelResource itemStoneSpearInHand() {
+    default @Nullable Resource<Model> itemStoneSpearInHand() {
         return null;
     }
 
-    default @Nullable ModelResource itemStoneStairs() {
+    default @Nullable Resource<Model> itemStoneStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemStoneSword() {
+    default @Nullable Resource<Model> itemStoneSword() {
         return null;
     }
 
-    default @Nullable ModelResource itemStonecutter() {
+    default @Nullable Resource<Model> itemStonecutter() {
         return null;
     }
 
-    default @Nullable ModelResource itemStraySpawnEgg() {
+    default @Nullable Resource<Model> itemStraySpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemStriderSpawnEgg() {
+    default @Nullable Resource<Model> itemStriderSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemString() {
+    default @Nullable Resource<Model> itemString() {
         return null;
     }
 
-    default @Nullable ModelResource itemStrippedAcaciaLog() {
+    default @Nullable Resource<Model> itemStrippedAcaciaLog() {
         return null;
     }
 
-    default @Nullable ModelResource itemStrippedAcaciaWood() {
+    default @Nullable Resource<Model> itemStrippedAcaciaWood() {
         return null;
     }
 
-    default @Nullable ModelResource itemStrippedBambooBlock() {
+    default @Nullable Resource<Model> itemStrippedBambooBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemStrippedBirchLog() {
+    default @Nullable Resource<Model> itemStrippedBirchLog() {
         return null;
     }
 
-    default @Nullable ModelResource itemStrippedBirchWood() {
+    default @Nullable Resource<Model> itemStrippedBirchWood() {
         return null;
     }
 
-    default @Nullable ModelResource itemStrippedCherryLog() {
+    default @Nullable Resource<Model> itemStrippedCherryLog() {
         return null;
     }
 
-    default @Nullable ModelResource itemStrippedCherryWood() {
+    default @Nullable Resource<Model> itemStrippedCherryWood() {
         return null;
     }
 
-    default @Nullable ModelResource itemStrippedCrimsonHyphae() {
+    default @Nullable Resource<Model> itemStrippedCrimsonHyphae() {
         return null;
     }
 
-    default @Nullable ModelResource itemStrippedCrimsonStem() {
+    default @Nullable Resource<Model> itemStrippedCrimsonStem() {
         return null;
     }
 
-    default @Nullable ModelResource itemStrippedDarkOakLog() {
+    default @Nullable Resource<Model> itemStrippedDarkOakLog() {
         return null;
     }
 
-    default @Nullable ModelResource itemStrippedDarkOakWood() {
+    default @Nullable Resource<Model> itemStrippedDarkOakWood() {
         return null;
     }
 
-    default @Nullable ModelResource itemStrippedJungleLog() {
+    default @Nullable Resource<Model> itemStrippedJungleLog() {
         return null;
     }
 
-    default @Nullable ModelResource itemStrippedJungleWood() {
+    default @Nullable Resource<Model> itemStrippedJungleWood() {
         return null;
     }
 
-    default @Nullable ModelResource itemStrippedMangroveLog() {
+    default @Nullable Resource<Model> itemStrippedMangroveLog() {
         return null;
     }
 
-    default @Nullable ModelResource itemStrippedMangroveWood() {
+    default @Nullable Resource<Model> itemStrippedMangroveWood() {
         return null;
     }
 
-    default @Nullable ModelResource itemStrippedOakLog() {
+    default @Nullable Resource<Model> itemStrippedOakLog() {
         return null;
     }
 
-    default @Nullable ModelResource itemStrippedOakWood() {
+    default @Nullable Resource<Model> itemStrippedOakWood() {
         return null;
     }
 
-    default @Nullable ModelResource itemStrippedSpruceLog() {
+    default @Nullable Resource<Model> itemStrippedSpruceLog() {
         return null;
     }
 
-    default @Nullable ModelResource itemStrippedSpruceWood() {
+    default @Nullable Resource<Model> itemStrippedSpruceWood() {
         return null;
     }
 
-    default @Nullable ModelResource itemStrippedWarpedHyphae() {
+    default @Nullable Resource<Model> itemStrippedWarpedHyphae() {
         return null;
     }
 
-    default @Nullable ModelResource itemStrippedWarpedStem() {
+    default @Nullable Resource<Model> itemStrippedWarpedStem() {
         return null;
     }
 
-    default @Nullable ModelResource itemStructureBlock() {
+    default @Nullable Resource<Model> itemStructureBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemStructureVoid() {
+    default @Nullable Resource<Model> itemStructureVoid() {
         return null;
     }
 
-    default @Nullable ModelResource itemSugar() {
+    default @Nullable Resource<Model> itemSugar() {
         return null;
     }
 
-    default @Nullable ModelResource itemSugarCane() {
+    default @Nullable Resource<Model> itemSugarCane() {
         return null;
     }
 
-    default @Nullable ModelResource itemSulfurCubeBucket() {
+    default @Nullable Resource<Model> itemSulfurCubeBucket() {
         return null;
     }
 
-    default @Nullable ModelResource itemSulfurCubeSpawnEgg() {
+    default @Nullable Resource<Model> itemSulfurCubeSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemSulfurSpike() {
+    default @Nullable Resource<Model> itemSulfurSpike() {
         return null;
     }
 
-    default @Nullable ModelResource itemSunflower() {
+    default @Nullable Resource<Model> itemSunflower() {
         return null;
     }
 
-    default @Nullable ModelResource itemSuspiciousGravel() {
+    default @Nullable Resource<Model> itemSuspiciousGravel() {
         return null;
     }
 
-    default @Nullable ModelResource itemSuspiciousSand() {
+    default @Nullable Resource<Model> itemSuspiciousSand() {
         return null;
     }
 
-    default @Nullable ModelResource itemSuspiciousStew() {
+    default @Nullable Resource<Model> itemSuspiciousStew() {
         return null;
     }
 
-    default @Nullable ModelResource itemSwampHutMap() {
+    default @Nullable Resource<Model> itemSwampHutMap() {
         return null;
     }
 
-    default @Nullable ModelResource itemSweetBerries() {
+    default @Nullable Resource<Model> itemSweetBerries() {
         return null;
     }
 
-    default @Nullable ModelResource itemTadpoleBucket() {
+    default @Nullable Resource<Model> itemTadpoleBucket() {
         return null;
     }
 
-    default @Nullable ModelResource itemTadpoleSpawnEgg() {
+    default @Nullable Resource<Model> itemTadpoleSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemTaigaVillageMap() {
+    default @Nullable Resource<Model> itemTaigaVillageMap() {
         return null;
     }
 
-    default @Nullable ModelResource itemTallDryGrass() {
+    default @Nullable Resource<Model> itemTallDryGrass() {
         return null;
     }
 
-    default @Nullable ModelResource itemTallGrass() {
+    default @Nullable Resource<Model> itemTallGrass() {
         return null;
     }
 
-    default @Nullable ModelResource itemTarget() {
+    default @Nullable Resource<Model> itemTarget() {
         return null;
     }
 
-    default @Nullable ModelResource itemTemplateBanner() {
+    default @Nullable Resource<Model> itemTemplateBanner() {
         return null;
     }
 
-    default @Nullable ModelResource itemTemplateBed() {
+    default @Nullable Resource<Model> itemTemplateBed() {
         return null;
     }
 
-    default @Nullable ModelResource itemTemplateBundleOpenBack() {
+    default @Nullable Resource<Model> itemTemplateBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ModelResource itemTemplateBundleOpenFront() {
+    default @Nullable Resource<Model> itemTemplateBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ModelResource itemTemplateChest() {
+    default @Nullable Resource<Model> itemTemplateChest() {
         return null;
     }
 
-    default @Nullable ModelResource itemTemplateCopperGolemStatue() {
+    default @Nullable Resource<Model> itemTemplateCopperGolemStatue() {
         return null;
     }
 
-    default @Nullable ModelResource itemTemplateMusicDisc() {
+    default @Nullable Resource<Model> itemTemplateMusicDisc() {
         return null;
     }
 
-    default @Nullable ModelResource itemTemplateShulkerBox() {
+    default @Nullable Resource<Model> itemTemplateShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource itemTemplateSkull() {
+    default @Nullable Resource<Model> itemTemplateSkull() {
         return null;
     }
 
-    default @Nullable ModelResource itemTemplateSpawnEgg() {
+    default @Nullable Resource<Model> itemTemplateSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemTerracotta() {
+    default @Nullable Resource<Model> itemTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemTideArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Model> itemTideArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemTintedGlass() {
+    default @Nullable Resource<Model> itemTintedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource itemTippedArrow() {
+    default @Nullable Resource<Model> itemTippedArrow() {
         return null;
     }
 
-    default @Nullable ModelResource itemTnt() {
+    default @Nullable Resource<Model> itemTnt() {
         return null;
     }
 
-    default @Nullable ModelResource itemTntMinecart() {
+    default @Nullable Resource<Model> itemTntMinecart() {
         return null;
     }
 
-    default @Nullable ModelResource itemTootingGoatHorn() {
+    default @Nullable Resource<Model> itemTootingGoatHorn() {
         return null;
     }
 
-    default @Nullable ModelResource itemTorch() {
+    default @Nullable Resource<Model> itemTorch() {
         return null;
     }
 
-    default @Nullable ModelResource itemTorchflower() {
+    default @Nullable Resource<Model> itemTorchflower() {
         return null;
     }
 
-    default @Nullable ModelResource itemTorchflowerSeeds() {
+    default @Nullable Resource<Model> itemTorchflowerSeeds() {
         return null;
     }
 
-    default @Nullable ModelResource itemTotemOfUndying() {
+    default @Nullable Resource<Model> itemTotemOfUndying() {
         return null;
     }
 
-    default @Nullable ModelResource itemTraderLlamaSpawnEgg() {
+    default @Nullable Resource<Model> itemTraderLlamaSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemTrappedChest() {
+    default @Nullable Resource<Model> itemTrappedChest() {
         return null;
     }
 
-    default @Nullable ModelResource itemTrialKey() {
+    default @Nullable Resource<Model> itemTrialKey() {
         return null;
     }
 
-    default @Nullable ModelResource itemTrialSpawner() {
+    default @Nullable Resource<Model> itemTrialSpawner() {
         return null;
     }
 
-    default @Nullable ModelResource itemTrident() {
+    default @Nullable Resource<Model> itemTrident() {
         return null;
     }
 
-    default @Nullable ModelResource itemTridentInHand() {
+    default @Nullable Resource<Model> itemTridentInHand() {
         return null;
     }
 
-    default @Nullable ModelResource itemTridentThrowing() {
+    default @Nullable Resource<Model> itemTridentThrowing() {
         return null;
     }
 
-    default @Nullable ModelResource itemTripwireHook() {
+    default @Nullable Resource<Model> itemTripwireHook() {
         return null;
     }
 
-    default @Nullable ModelResource itemTropicalFish() {
+    default @Nullable Resource<Model> itemTropicalFish() {
         return null;
     }
 
-    default @Nullable ModelResource itemTropicalFishBucket() {
+    default @Nullable Resource<Model> itemTropicalFishBucket() {
         return null;
     }
 
-    default @Nullable ModelResource itemTropicalFishSpawnEgg() {
+    default @Nullable Resource<Model> itemTropicalFishSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemTubeCoral() {
+    default @Nullable Resource<Model> itemTubeCoral() {
         return null;
     }
 
-    default @Nullable ModelResource itemTubeCoralBlock() {
+    default @Nullable Resource<Model> itemTubeCoralBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemTubeCoralFan() {
+    default @Nullable Resource<Model> itemTubeCoralFan() {
         return null;
     }
 
-    default @Nullable ModelResource itemTuff() {
+    default @Nullable Resource<Model> itemTuff() {
         return null;
     }
 
-    default @Nullable ModelResource itemTuffBrickSlab() {
+    default @Nullable Resource<Model> itemTuffBrickSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemTuffBrickStairs() {
+    default @Nullable Resource<Model> itemTuffBrickStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemTuffBrickWall() {
+    default @Nullable Resource<Model> itemTuffBrickWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemTuffBricks() {
+    default @Nullable Resource<Model> itemTuffBricks() {
         return null;
     }
 
-    default @Nullable ModelResource itemTuffSlab() {
+    default @Nullable Resource<Model> itemTuffSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemTuffStairs() {
+    default @Nullable Resource<Model> itemTuffStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemTuffWall() {
+    default @Nullable Resource<Model> itemTuffWall() {
         return null;
     }
 
-    default @Nullable ModelResource itemTurtleEgg() {
+    default @Nullable Resource<Model> itemTurtleEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemTurtleHelmet() {
+    default @Nullable Resource<Model> itemTurtleHelmet() {
         return null;
     }
 
-    default @Nullable ModelResource itemTurtleHelmetAmethystTrim() {
+    default @Nullable Resource<Model> itemTurtleHelmetAmethystTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemTurtleHelmetCopperTrim() {
+    default @Nullable Resource<Model> itemTurtleHelmetCopperTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemTurtleHelmetDiamondTrim() {
+    default @Nullable Resource<Model> itemTurtleHelmetDiamondTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemTurtleHelmetEmeraldTrim() {
+    default @Nullable Resource<Model> itemTurtleHelmetEmeraldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemTurtleHelmetGoldTrim() {
+    default @Nullable Resource<Model> itemTurtleHelmetGoldTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemTurtleHelmetIronTrim() {
+    default @Nullable Resource<Model> itemTurtleHelmetIronTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemTurtleHelmetLapisTrim() {
+    default @Nullable Resource<Model> itemTurtleHelmetLapisTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemTurtleHelmetNetheriteTrim() {
+    default @Nullable Resource<Model> itemTurtleHelmetNetheriteTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemTurtleHelmetQuartzTrim() {
+    default @Nullable Resource<Model> itemTurtleHelmetQuartzTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemTurtleHelmetRedstoneTrim() {
+    default @Nullable Resource<Model> itemTurtleHelmetRedstoneTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemTurtleHelmetResinTrim() {
+    default @Nullable Resource<Model> itemTurtleHelmetResinTrim() {
         return null;
     }
 
-    default @Nullable ModelResource itemTurtleScute() {
+    default @Nullable Resource<Model> itemTurtleScute() {
         return null;
     }
 
-    default @Nullable ModelResource itemTurtleSpawnEgg() {
+    default @Nullable Resource<Model> itemTurtleSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemTwistingVines() {
+    default @Nullable Resource<Model> itemTwistingVines() {
         return null;
     }
 
-    default @Nullable ModelResource itemVault() {
+    default @Nullable Resource<Model> itemVault() {
         return null;
     }
 
-    default @Nullable ModelResource itemVerdantFroglight() {
+    default @Nullable Resource<Model> itemVerdantFroglight() {
         return null;
     }
 
-    default @Nullable ModelResource itemVexArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Model> itemVexArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemVexSpawnEgg() {
+    default @Nullable Resource<Model> itemVexSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemVillagerSpawnEgg() {
+    default @Nullable Resource<Model> itemVillagerSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemVindicatorSpawnEgg() {
+    default @Nullable Resource<Model> itemVindicatorSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemVine() {
+    default @Nullable Resource<Model> itemVine() {
         return null;
     }
 
-    default @Nullable ModelResource itemWanderingTraderSpawnEgg() {
+    default @Nullable Resource<Model> itemWanderingTraderSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemWardArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Model> itemWardArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemWardenSpawnEgg() {
+    default @Nullable Resource<Model> itemWardenSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemWarmOceanRuinsMap() {
+    default @Nullable Resource<Model> itemWarmOceanRuinsMap() {
         return null;
     }
 
-    default @Nullable ModelResource itemWarpedButton() {
+    default @Nullable Resource<Model> itemWarpedButton() {
         return null;
     }
 
-    default @Nullable ModelResource itemWarpedDoor() {
+    default @Nullable Resource<Model> itemWarpedDoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemWarpedFence() {
+    default @Nullable Resource<Model> itemWarpedFence() {
         return null;
     }
 
-    default @Nullable ModelResource itemWarpedFenceGate() {
+    default @Nullable Resource<Model> itemWarpedFenceGate() {
         return null;
     }
 
-    default @Nullable ModelResource itemWarpedFungus() {
+    default @Nullable Resource<Model> itemWarpedFungus() {
         return null;
     }
 
-    default @Nullable ModelResource itemWarpedFungusOnAStick() {
+    default @Nullable Resource<Model> itemWarpedFungusOnAStick() {
         return null;
     }
 
-    default @Nullable ModelResource itemWarpedHangingSign() {
+    default @Nullable Resource<Model> itemWarpedHangingSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemWarpedHyphae() {
+    default @Nullable Resource<Model> itemWarpedHyphae() {
         return null;
     }
 
-    default @Nullable ModelResource itemWarpedNylium() {
+    default @Nullable Resource<Model> itemWarpedNylium() {
         return null;
     }
 
-    default @Nullable ModelResource itemWarpedPlanks() {
+    default @Nullable Resource<Model> itemWarpedPlanks() {
         return null;
     }
 
-    default @Nullable ModelResource itemWarpedPressurePlate() {
+    default @Nullable Resource<Model> itemWarpedPressurePlate() {
         return null;
     }
 
-    default @Nullable ModelResource itemWarpedRoots() {
+    default @Nullable Resource<Model> itemWarpedRoots() {
         return null;
     }
 
-    default @Nullable ModelResource itemWarpedSign() {
+    default @Nullable Resource<Model> itemWarpedSign() {
         return null;
     }
 
-    default @Nullable ModelResource itemWarpedSlab() {
+    default @Nullable Resource<Model> itemWarpedSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemWarpedStairs() {
+    default @Nullable Resource<Model> itemWarpedStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemWarpedStem() {
+    default @Nullable Resource<Model> itemWarpedStem() {
         return null;
     }
 
-    default @Nullable ModelResource itemWarpedTrapdoor() {
+    default @Nullable Resource<Model> itemWarpedTrapdoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemWarpedWartBlock() {
+    default @Nullable Resource<Model> itemWarpedWartBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaterBucket() {
+    default @Nullable Resource<Model> itemWaterBucket() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedChiseledCopper() {
+    default @Nullable Resource<Model> itemWaxedChiseledCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedCopperBlock() {
+    default @Nullable Resource<Model> itemWaxedCopperBlock() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedCopperBulb() {
+    default @Nullable Resource<Model> itemWaxedCopperBulb() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedCopperDoor() {
+    default @Nullable Resource<Model> itemWaxedCopperDoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedCopperGrate() {
+    default @Nullable Resource<Model> itemWaxedCopperGrate() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedCopperTrapdoor() {
+    default @Nullable Resource<Model> itemWaxedCopperTrapdoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedCutCopper() {
+    default @Nullable Resource<Model> itemWaxedCutCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedCutCopperSlab() {
+    default @Nullable Resource<Model> itemWaxedCutCopperSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedCutCopperStairs() {
+    default @Nullable Resource<Model> itemWaxedCutCopperStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedExposedChiseledCopper() {
+    default @Nullable Resource<Model> itemWaxedExposedChiseledCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedExposedCopper() {
+    default @Nullable Resource<Model> itemWaxedExposedCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedExposedCopperBulb() {
+    default @Nullable Resource<Model> itemWaxedExposedCopperBulb() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedExposedCopperDoor() {
+    default @Nullable Resource<Model> itemWaxedExposedCopperDoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedExposedCopperGrate() {
+    default @Nullable Resource<Model> itemWaxedExposedCopperGrate() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedExposedCopperTrapdoor() {
+    default @Nullable Resource<Model> itemWaxedExposedCopperTrapdoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedExposedCutCopper() {
+    default @Nullable Resource<Model> itemWaxedExposedCutCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedExposedCutCopperSlab() {
+    default @Nullable Resource<Model> itemWaxedExposedCutCopperSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedExposedCutCopperStairs() {
+    default @Nullable Resource<Model> itemWaxedExposedCutCopperStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedOxidizedChiseledCopper() {
+    default @Nullable Resource<Model> itemWaxedOxidizedChiseledCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedOxidizedCopper() {
+    default @Nullable Resource<Model> itemWaxedOxidizedCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedOxidizedCopperBulb() {
+    default @Nullable Resource<Model> itemWaxedOxidizedCopperBulb() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedOxidizedCopperDoor() {
+    default @Nullable Resource<Model> itemWaxedOxidizedCopperDoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedOxidizedCopperGrate() {
+    default @Nullable Resource<Model> itemWaxedOxidizedCopperGrate() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedOxidizedCopperTrapdoor() {
+    default @Nullable Resource<Model> itemWaxedOxidizedCopperTrapdoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedOxidizedCutCopper() {
+    default @Nullable Resource<Model> itemWaxedOxidizedCutCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedOxidizedCutCopperSlab() {
+    default @Nullable Resource<Model> itemWaxedOxidizedCutCopperSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedOxidizedCutCopperStairs() {
+    default @Nullable Resource<Model> itemWaxedOxidizedCutCopperStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedWeatheredChiseledCopper() {
+    default @Nullable Resource<Model> itemWaxedWeatheredChiseledCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedWeatheredCopper() {
+    default @Nullable Resource<Model> itemWaxedWeatheredCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedWeatheredCopperBulb() {
+    default @Nullable Resource<Model> itemWaxedWeatheredCopperBulb() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedWeatheredCopperDoor() {
+    default @Nullable Resource<Model> itemWaxedWeatheredCopperDoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedWeatheredCopperGrate() {
+    default @Nullable Resource<Model> itemWaxedWeatheredCopperGrate() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedWeatheredCopperTrapdoor() {
+    default @Nullable Resource<Model> itemWaxedWeatheredCopperTrapdoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedWeatheredCutCopper() {
+    default @Nullable Resource<Model> itemWaxedWeatheredCutCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedWeatheredCutCopperSlab() {
+    default @Nullable Resource<Model> itemWaxedWeatheredCutCopperSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemWaxedWeatheredCutCopperStairs() {
+    default @Nullable Resource<Model> itemWaxedWeatheredCutCopperStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemWayfinderArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Model> itemWayfinderArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemWeatheredChiseledCopper() {
+    default @Nullable Resource<Model> itemWeatheredChiseledCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemWeatheredCopper() {
+    default @Nullable Resource<Model> itemWeatheredCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemWeatheredCopperBars() {
+    default @Nullable Resource<Model> itemWeatheredCopperBars() {
         return null;
     }
 
-    default @Nullable ModelResource itemWeatheredCopperBulb() {
+    default @Nullable Resource<Model> itemWeatheredCopperBulb() {
         return null;
     }
 
-    default @Nullable ModelResource itemWeatheredCopperChain() {
+    default @Nullable Resource<Model> itemWeatheredCopperChain() {
         return null;
     }
 
-    default @Nullable ModelResource itemWeatheredCopperChest() {
+    default @Nullable Resource<Model> itemWeatheredCopperChest() {
         return null;
     }
 
-    default @Nullable ModelResource itemWeatheredCopperDoor() {
+    default @Nullable Resource<Model> itemWeatheredCopperDoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemWeatheredCopperGrate() {
+    default @Nullable Resource<Model> itemWeatheredCopperGrate() {
         return null;
     }
 
-    default @Nullable ModelResource itemWeatheredCopperLantern() {
+    default @Nullable Resource<Model> itemWeatheredCopperLantern() {
         return null;
     }
 
-    default @Nullable ModelResource itemWeatheredCopperTrapdoor() {
+    default @Nullable Resource<Model> itemWeatheredCopperTrapdoor() {
         return null;
     }
 
-    default @Nullable ModelResource itemWeatheredCutCopper() {
+    default @Nullable Resource<Model> itemWeatheredCutCopper() {
         return null;
     }
 
-    default @Nullable ModelResource itemWeatheredCutCopperSlab() {
+    default @Nullable Resource<Model> itemWeatheredCutCopperSlab() {
         return null;
     }
 
-    default @Nullable ModelResource itemWeatheredCutCopperStairs() {
+    default @Nullable Resource<Model> itemWeatheredCutCopperStairs() {
         return null;
     }
 
-    default @Nullable ModelResource itemWeepingVines() {
+    default @Nullable Resource<Model> itemWeepingVines() {
         return null;
     }
 
-    default @Nullable ModelResource itemWetSponge() {
+    default @Nullable Resource<Model> itemWetSponge() {
         return null;
     }
 
-    default @Nullable ModelResource itemWheat() {
+    default @Nullable Resource<Model> itemWheat() {
         return null;
     }
 
-    default @Nullable ModelResource itemWheatSeeds() {
+    default @Nullable Resource<Model> itemWheatSeeds() {
         return null;
     }
 
-    default @Nullable ModelResource itemWhiteBanner() {
+    default @Nullable Resource<Model> itemWhiteBanner() {
         return null;
     }
 
-    default @Nullable ModelResource itemWhiteBed() {
+    default @Nullable Resource<Model> itemWhiteBed() {
         return null;
     }
 
-    default @Nullable ModelResource itemWhiteBundle() {
+    default @Nullable Resource<Model> itemWhiteBundle() {
         return null;
     }
 
-    default @Nullable ModelResource itemWhiteBundleOpenBack() {
+    default @Nullable Resource<Model> itemWhiteBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ModelResource itemWhiteBundleOpenFront() {
+    default @Nullable Resource<Model> itemWhiteBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ModelResource itemWhiteCandle() {
+    default @Nullable Resource<Model> itemWhiteCandle() {
         return null;
     }
 
-    default @Nullable ModelResource itemWhiteCarpet() {
+    default @Nullable Resource<Model> itemWhiteCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource itemWhiteConcrete() {
+    default @Nullable Resource<Model> itemWhiteConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource itemWhiteConcretePowder() {
+    default @Nullable Resource<Model> itemWhiteConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource itemWhiteCushion() {
+    default @Nullable Resource<Model> itemWhiteCushion() {
         return null;
     }
 
-    default @Nullable ModelResource itemWhiteDye() {
+    default @Nullable Resource<Model> itemWhiteDye() {
         return null;
     }
 
-    default @Nullable ModelResource itemWhiteGlazedTerracotta() {
+    default @Nullable Resource<Model> itemWhiteGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemWhiteHarness() {
+    default @Nullable Resource<Model> itemWhiteHarness() {
         return null;
     }
 
-    default @Nullable ModelResource itemWhiteShulkerBox() {
+    default @Nullable Resource<Model> itemWhiteShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource itemWhiteStainedGlass() {
+    default @Nullable Resource<Model> itemWhiteStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource itemWhiteStainedGlassPane() {
+    default @Nullable Resource<Model> itemWhiteStainedGlassPane() {
         return null;
     }
 
-    default @Nullable ModelResource itemWhiteTerracotta() {
+    default @Nullable Resource<Model> itemWhiteTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemWhiteTulip() {
+    default @Nullable Resource<Model> itemWhiteTulip() {
         return null;
     }
 
-    default @Nullable ModelResource itemWhiteWool() {
+    default @Nullable Resource<Model> itemWhiteWool() {
         return null;
     }
 
-    default @Nullable ModelResource itemWildArmorTrimSmithingTemplate() {
+    default @Nullable Resource<Model> itemWildArmorTrimSmithingTemplate() {
         return null;
     }
 
-    default @Nullable ModelResource itemWildflowers() {
+    default @Nullable Resource<Model> itemWildflowers() {
         return null;
     }
 
-    default @Nullable ModelResource itemWindCharge() {
+    default @Nullable Resource<Model> itemWindCharge() {
         return null;
     }
 
-    default @Nullable ModelResource itemWitchSpawnEgg() {
+    default @Nullable Resource<Model> itemWitchSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemWitherRose() {
+    default @Nullable Resource<Model> itemWitherRose() {
         return null;
     }
 
-    default @Nullable ModelResource itemWitherSkeletonSkull() {
+    default @Nullable Resource<Model> itemWitherSkeletonSkull() {
         return null;
     }
 
-    default @Nullable ModelResource itemWitherSkeletonSpawnEgg() {
+    default @Nullable Resource<Model> itemWitherSkeletonSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemWitherSpawnEgg() {
+    default @Nullable Resource<Model> itemWitherSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemWolfArmor() {
+    default @Nullable Resource<Model> itemWolfArmor() {
         return null;
     }
 
-    default @Nullable ModelResource itemWolfArmorDyed() {
+    default @Nullable Resource<Model> itemWolfArmorDyed() {
         return null;
     }
 
-    default @Nullable ModelResource itemWolfSpawnEgg() {
+    default @Nullable Resource<Model> itemWolfSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemWoodenAxe() {
+    default @Nullable Resource<Model> itemWoodenAxe() {
         return null;
     }
 
-    default @Nullable ModelResource itemWoodenHoe() {
+    default @Nullable Resource<Model> itemWoodenHoe() {
         return null;
     }
 
-    default @Nullable ModelResource itemWoodenPickaxe() {
+    default @Nullable Resource<Model> itemWoodenPickaxe() {
         return null;
     }
 
-    default @Nullable ModelResource itemWoodenShovel() {
+    default @Nullable Resource<Model> itemWoodenShovel() {
         return null;
     }
 
-    default @Nullable ModelResource itemWoodenSpear() {
+    default @Nullable Resource<Model> itemWoodenSpear() {
         return null;
     }
 
-    default @Nullable ModelResource itemWoodenSpearInHand() {
+    default @Nullable Resource<Model> itemWoodenSpearInHand() {
         return null;
     }
 
-    default @Nullable ModelResource itemWoodenSword() {
+    default @Nullable Resource<Model> itemWoodenSword() {
         return null;
     }
 
-    default @Nullable ModelResource itemWoodlandMansionMap() {
+    default @Nullable Resource<Model> itemWoodlandMansionMap() {
         return null;
     }
 
-    default @Nullable ModelResource itemWritableBook() {
+    default @Nullable Resource<Model> itemWritableBook() {
         return null;
     }
 
-    default @Nullable ModelResource itemWrittenBook() {
+    default @Nullable Resource<Model> itemWrittenBook() {
         return null;
     }
 
-    default @Nullable ModelResource itemYellowBanner() {
+    default @Nullable Resource<Model> itemYellowBanner() {
         return null;
     }
 
-    default @Nullable ModelResource itemYellowBed() {
+    default @Nullable Resource<Model> itemYellowBed() {
         return null;
     }
 
-    default @Nullable ModelResource itemYellowBundle() {
+    default @Nullable Resource<Model> itemYellowBundle() {
         return null;
     }
 
-    default @Nullable ModelResource itemYellowBundleOpenBack() {
+    default @Nullable Resource<Model> itemYellowBundleOpenBack() {
         return null;
     }
 
-    default @Nullable ModelResource itemYellowBundleOpenFront() {
+    default @Nullable Resource<Model> itemYellowBundleOpenFront() {
         return null;
     }
 
-    default @Nullable ModelResource itemYellowCandle() {
+    default @Nullable Resource<Model> itemYellowCandle() {
         return null;
     }
 
-    default @Nullable ModelResource itemYellowCarpet() {
+    default @Nullable Resource<Model> itemYellowCarpet() {
         return null;
     }
 
-    default @Nullable ModelResource itemYellowConcrete() {
+    default @Nullable Resource<Model> itemYellowConcrete() {
         return null;
     }
 
-    default @Nullable ModelResource itemYellowConcretePowder() {
+    default @Nullable Resource<Model> itemYellowConcretePowder() {
         return null;
     }
 
-    default @Nullable ModelResource itemYellowCushion() {
+    default @Nullable Resource<Model> itemYellowCushion() {
         return null;
     }
 
-    default @Nullable ModelResource itemYellowDye() {
+    default @Nullable Resource<Model> itemYellowDye() {
         return null;
     }
 
-    default @Nullable ModelResource itemYellowGlazedTerracotta() {
+    default @Nullable Resource<Model> itemYellowGlazedTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemYellowHarness() {
+    default @Nullable Resource<Model> itemYellowHarness() {
         return null;
     }
 
-    default @Nullable ModelResource itemYellowShulkerBox() {
+    default @Nullable Resource<Model> itemYellowShulkerBox() {
         return null;
     }
 
-    default @Nullable ModelResource itemYellowStainedGlass() {
+    default @Nullable Resource<Model> itemYellowStainedGlass() {
         return null;
     }
 
-    default @Nullable ModelResource itemYellowStainedGlassPane() {
+    default @Nullable Resource<Model> itemYellowStainedGlassPane() {
         return null;
     }
 
-    default @Nullable ModelResource itemYellowTerracotta() {
+    default @Nullable Resource<Model> itemYellowTerracotta() {
         return null;
     }
 
-    default @Nullable ModelResource itemYellowWool() {
+    default @Nullable Resource<Model> itemYellowWool() {
         return null;
     }
 
-    default @Nullable ModelResource itemZoglinSpawnEgg() {
+    default @Nullable Resource<Model> itemZoglinSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemZombieHead() {
+    default @Nullable Resource<Model> itemZombieHead() {
         return null;
     }
 
-    default @Nullable ModelResource itemZombieHorseSpawnEgg() {
+    default @Nullable Resource<Model> itemZombieHorseSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemZombieNautilusSpawnEgg() {
+    default @Nullable Resource<Model> itemZombieNautilusSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemZombieSpawnEgg() {
+    default @Nullable Resource<Model> itemZombieSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemZombieVillagerSpawnEgg() {
+    default @Nullable Resource<Model> itemZombieVillagerSpawnEgg() {
         return null;
     }
 
-    default @Nullable ModelResource itemZombifiedPiglinSpawnEgg() {
+    default @Nullable Resource<Model> itemZombifiedPiglinSpawnEgg() {
         return null;
     }
 

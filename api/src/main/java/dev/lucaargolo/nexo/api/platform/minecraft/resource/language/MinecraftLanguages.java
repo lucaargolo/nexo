@@ -1,589 +1,590 @@
 package dev.lucaargolo.nexo.api.platform.minecraft.resource.language;
 
-import dev.lucaargolo.nexo.api.resource.language.LanguageResource;
+import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.language.Language;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
 @ApiStatus.NonExtendable
 public interface MinecraftLanguages {
 
-    default @Nullable LanguageResource afZa() {
+    default @Nullable Resource<Language> afZa() {
         return null;
     }
 
-    default @Nullable LanguageResource arSa() {
+    default @Nullable Resource<Language> arSa() {
         return null;
     }
 
-    default @Nullable LanguageResource astEs() {
+    default @Nullable Resource<Language> astEs() {
         return null;
     }
 
-    default @Nullable LanguageResource azAz() {
+    default @Nullable Resource<Language> azAz() {
         return null;
     }
 
-    default @Nullable LanguageResource baRu() {
+    default @Nullable Resource<Language> baRu() {
         return null;
     }
 
-    default @Nullable LanguageResource bar() {
+    default @Nullable Resource<Language> bar() {
         return null;
     }
 
-    default @Nullable LanguageResource beBy() {
+    default @Nullable Resource<Language> beBy() {
         return null;
     }
 
-    default @Nullable LanguageResource beLatn() {
+    default @Nullable Resource<Language> beLatn() {
         return null;
     }
 
-    default @Nullable LanguageResource bgBg() {
+    default @Nullable Resource<Language> bgBg() {
         return null;
     }
 
-    default @Nullable LanguageResource brFr() {
+    default @Nullable Resource<Language> brFr() {
         return null;
     }
 
-    default @Nullable LanguageResource brb() {
+    default @Nullable Resource<Language> brb() {
         return null;
     }
 
-    default @Nullable LanguageResource bsBa() {
+    default @Nullable Resource<Language> bsBa() {
         return null;
     }
 
-    default @Nullable LanguageResource caEs() {
+    default @Nullable Resource<Language> caEs() {
         return null;
     }
 
-    default @Nullable LanguageResource cbkZam() {
+    default @Nullable Resource<Language> cbkZam() {
         return null;
     }
 
-    default @Nullable LanguageResource csCz() {
+    default @Nullable Resource<Language> csCz() {
         return null;
     }
 
-    default @Nullable LanguageResource cvCu() {
+    default @Nullable Resource<Language> cvCu() {
         return null;
     }
 
-    default @Nullable LanguageResource cyGb() {
+    default @Nullable Resource<Language> cyGb() {
         return null;
     }
 
-    default @Nullable LanguageResource daDk() {
+    default @Nullable Resource<Language> daDk() {
         return null;
     }
 
-    default @Nullable LanguageResource deAt() {
+    default @Nullable Resource<Language> deAt() {
         return null;
     }
 
-    default @Nullable LanguageResource deCh() {
+    default @Nullable Resource<Language> deCh() {
         return null;
     }
 
-    default @Nullable LanguageResource deDe() {
+    default @Nullable Resource<Language> deDe() {
         return null;
     }
 
-    default @Nullable LanguageResource elGr() {
+    default @Nullable Resource<Language> elGr() {
         return null;
     }
 
-    default @Nullable LanguageResource enAu() {
+    default @Nullable Resource<Language> enAu() {
         return null;
     }
 
-    default @Nullable LanguageResource enCa() {
+    default @Nullable Resource<Language> enCa() {
         return null;
     }
 
-    default @Nullable LanguageResource enGb() {
+    default @Nullable Resource<Language> enGb() {
         return null;
     }
 
-    default @Nullable LanguageResource enNz() {
+    default @Nullable Resource<Language> enNz() {
         return null;
     }
 
-    default @Nullable LanguageResource enPt() {
+    default @Nullable Resource<Language> enPt() {
         return null;
     }
 
-    default @Nullable LanguageResource enUd() {
+    default @Nullable Resource<Language> enUd() {
         return null;
     }
 
-    default @Nullable LanguageResource enUs() {
+    default @Nullable Resource<Language> enUs() {
         return null;
     }
 
-    default @Nullable LanguageResource enp() {
+    default @Nullable Resource<Language> enp() {
         return null;
     }
 
-    default @Nullable LanguageResource enws() {
+    default @Nullable Resource<Language> enws() {
         return null;
     }
 
-    default @Nullable LanguageResource eoUy() {
+    default @Nullable Resource<Language> eoUy() {
         return null;
     }
 
-    default @Nullable LanguageResource esAr() {
+    default @Nullable Resource<Language> esAr() {
         return null;
     }
 
-    default @Nullable LanguageResource esCl() {
+    default @Nullable Resource<Language> esCl() {
         return null;
     }
 
-    default @Nullable LanguageResource esEc() {
+    default @Nullable Resource<Language> esEc() {
         return null;
     }
 
-    default @Nullable LanguageResource esEs() {
+    default @Nullable Resource<Language> esEs() {
         return null;
     }
 
-    default @Nullable LanguageResource esMx() {
+    default @Nullable Resource<Language> esMx() {
         return null;
     }
 
-    default @Nullable LanguageResource esUy() {
+    default @Nullable Resource<Language> esUy() {
         return null;
     }
 
-    default @Nullable LanguageResource esVe() {
+    default @Nullable Resource<Language> esVe() {
         return null;
     }
 
-    default @Nullable LanguageResource esan() {
+    default @Nullable Resource<Language> esan() {
         return null;
     }
 
-    default @Nullable LanguageResource etEe() {
+    default @Nullable Resource<Language> etEe() {
         return null;
     }
 
-    default @Nullable LanguageResource euEs() {
+    default @Nullable Resource<Language> euEs() {
         return null;
     }
 
-    default @Nullable LanguageResource faIr() {
+    default @Nullable Resource<Language> faIr() {
         return null;
     }
 
-    default @Nullable LanguageResource fiFi() {
+    default @Nullable Resource<Language> fiFi() {
         return null;
     }
 
-    default @Nullable LanguageResource filPh() {
+    default @Nullable Resource<Language> filPh() {
         return null;
     }
 
-    default @Nullable LanguageResource foFo() {
+    default @Nullable Resource<Language> foFo() {
         return null;
     }
 
-    default @Nullable LanguageResource frCa() {
+    default @Nullable Resource<Language> frCa() {
         return null;
     }
 
-    default @Nullable LanguageResource frCh() {
+    default @Nullable Resource<Language> frCh() {
         return null;
     }
 
-    default @Nullable LanguageResource frFr() {
+    default @Nullable Resource<Language> frFr() {
         return null;
     }
 
-    default @Nullable LanguageResource fraDe() {
+    default @Nullable Resource<Language> fraDe() {
         return null;
     }
 
-    default @Nullable LanguageResource furIt() {
+    default @Nullable Resource<Language> furIt() {
         return null;
     }
 
-    default @Nullable LanguageResource fyNl() {
+    default @Nullable Resource<Language> fyNl() {
         return null;
     }
 
-    default @Nullable LanguageResource gaIe() {
+    default @Nullable Resource<Language> gaIe() {
         return null;
     }
 
-    default @Nullable LanguageResource gdGb() {
+    default @Nullable Resource<Language> gdGb() {
         return null;
     }
 
-    default @Nullable LanguageResource glEs() {
+    default @Nullable Resource<Language> glEs() {
         return null;
     }
 
-    default @Nullable LanguageResource goFr() {
+    default @Nullable Resource<Language> goFr() {
         return null;
     }
 
-    default @Nullable LanguageResource gotDe() {
+    default @Nullable Resource<Language> gotDe() {
         return null;
     }
 
-    default @Nullable LanguageResource halUa() {
+    default @Nullable Resource<Language> halUa() {
         return null;
     }
 
-    default @Nullable LanguageResource hawUs() {
+    default @Nullable Resource<Language> hawUs() {
         return null;
     }
 
-    default @Nullable LanguageResource heIl() {
+    default @Nullable Resource<Language> heIl() {
         return null;
     }
 
-    default @Nullable LanguageResource hiIn() {
+    default @Nullable Resource<Language> hiIn() {
         return null;
     }
 
-    default @Nullable LanguageResource hnNo() {
+    default @Nullable Resource<Language> hnNo() {
         return null;
     }
 
-    default @Nullable LanguageResource hrHr() {
+    default @Nullable Resource<Language> hrHr() {
         return null;
     }
 
-    default @Nullable LanguageResource huHu() {
+    default @Nullable Resource<Language> huHu() {
         return null;
     }
 
-    default @Nullable LanguageResource hyAm() {
+    default @Nullable Resource<Language> hyAm() {
         return null;
     }
 
-    default @Nullable LanguageResource idId() {
+    default @Nullable Resource<Language> idId() {
         return null;
     }
 
-    default @Nullable LanguageResource igNg() {
+    default @Nullable Resource<Language> igNg() {
         return null;
     }
 
-    default @Nullable LanguageResource ioEn() {
+    default @Nullable Resource<Language> ioEn() {
         return null;
     }
 
-    default @Nullable LanguageResource isIs() {
+    default @Nullable Resource<Language> isIs() {
         return null;
     }
 
-    default @Nullable LanguageResource isv() {
+    default @Nullable Resource<Language> isv() {
         return null;
     }
 
-    default @Nullable LanguageResource itIt() {
+    default @Nullable Resource<Language> itIt() {
         return null;
     }
 
-    default @Nullable LanguageResource jaJp() {
+    default @Nullable Resource<Language> jaJp() {
         return null;
     }
 
-    default @Nullable LanguageResource jboEn() {
+    default @Nullable Resource<Language> jboEn() {
         return null;
     }
 
-    default @Nullable LanguageResource jvId() {
+    default @Nullable Resource<Language> jvId() {
         return null;
     }
 
-    default @Nullable LanguageResource kaGe() {
+    default @Nullable Resource<Language> kaGe() {
         return null;
     }
 
-    default @Nullable LanguageResource kkKz() {
+    default @Nullable Resource<Language> kkKz() {
         return null;
     }
 
-    default @Nullable LanguageResource knIn() {
+    default @Nullable Resource<Language> knIn() {
         return null;
     }
 
-    default @Nullable LanguageResource koKr() {
+    default @Nullable Resource<Language> koKr() {
         return null;
     }
 
-    default @Nullable LanguageResource ksh() {
+    default @Nullable Resource<Language> ksh() {
         return null;
     }
 
-    default @Nullable LanguageResource kwGb() {
+    default @Nullable Resource<Language> kwGb() {
         return null;
     }
 
-    default @Nullable LanguageResource kyKg() {
+    default @Nullable Resource<Language> kyKg() {
         return null;
     }
 
-    default @Nullable LanguageResource laLa() {
+    default @Nullable Resource<Language> laLa() {
         return null;
     }
 
-    default @Nullable LanguageResource lbLu() {
+    default @Nullable Resource<Language> lbLu() {
         return null;
     }
 
-    default @Nullable LanguageResource liLi() {
+    default @Nullable Resource<Language> liLi() {
         return null;
     }
 
-    default @Nullable LanguageResource lmo() {
+    default @Nullable Resource<Language> lmo() {
         return null;
     }
 
-    default @Nullable LanguageResource loLa() {
+    default @Nullable Resource<Language> loLa() {
         return null;
     }
 
-    default @Nullable LanguageResource lolUs() {
+    default @Nullable Resource<Language> lolUs() {
         return null;
     }
 
-    default @Nullable LanguageResource ltLt() {
+    default @Nullable Resource<Language> ltLt() {
         return null;
     }
 
-    default @Nullable LanguageResource lvLv() {
+    default @Nullable Resource<Language> lvLv() {
         return null;
     }
 
-    default @Nullable LanguageResource lzh() {
+    default @Nullable Resource<Language> lzh() {
         return null;
     }
 
-    default @Nullable LanguageResource mkMk() {
+    default @Nullable Resource<Language> mkMk() {
         return null;
     }
 
-    default @Nullable LanguageResource mnMn() {
+    default @Nullable Resource<Language> mnMn() {
         return null;
     }
 
-    default @Nullable LanguageResource msMy() {
+    default @Nullable Resource<Language> msMy() {
         return null;
     }
 
-    default @Nullable LanguageResource mtMt() {
+    default @Nullable Resource<Language> mtMt() {
         return null;
     }
 
-    default @Nullable LanguageResource nah() {
+    default @Nullable Resource<Language> nah() {
         return null;
     }
 
-    default @Nullable LanguageResource ndsDe() {
+    default @Nullable Resource<Language> ndsDe() {
         return null;
     }
 
-    default @Nullable LanguageResource nlBe() {
+    default @Nullable Resource<Language> nlBe() {
         return null;
     }
 
-    default @Nullable LanguageResource nlNl() {
+    default @Nullable Resource<Language> nlNl() {
         return null;
     }
 
-    default @Nullable LanguageResource nnNo() {
+    default @Nullable Resource<Language> nnNo() {
         return null;
     }
 
-    default @Nullable LanguageResource noNo() {
+    default @Nullable Resource<Language> noNo() {
         return null;
     }
 
-    default @Nullable LanguageResource ocFr() {
+    default @Nullable Resource<Language> ocFr() {
         return null;
     }
 
-    default @Nullable LanguageResource ovd() {
+    default @Nullable Resource<Language> ovd() {
         return null;
     }
 
-    default @Nullable LanguageResource plPl() {
+    default @Nullable Resource<Language> plPl() {
         return null;
     }
 
-    default @Nullable LanguageResource pls() {
+    default @Nullable Resource<Language> pls() {
         return null;
     }
 
-    default @Nullable LanguageResource ptBr() {
+    default @Nullable Resource<Language> ptBr() {
         return null;
     }
 
-    default @Nullable LanguageResource ptPt() {
+    default @Nullable Resource<Language> ptPt() {
         return null;
     }
 
-    default @Nullable LanguageResource qcbEs() {
+    default @Nullable Resource<Language> qcbEs() {
         return null;
     }
 
-    default @Nullable LanguageResource qid() {
+    default @Nullable Resource<Language> qid() {
         return null;
     }
 
-    default @Nullable LanguageResource qyaAa() {
+    default @Nullable Resource<Language> qyaAa() {
         return null;
     }
 
-    default @Nullable LanguageResource roRo() {
+    default @Nullable Resource<Language> roRo() {
         return null;
     }
 
-    default @Nullable LanguageResource rpr() {
+    default @Nullable Resource<Language> rpr() {
         return null;
     }
 
-    default @Nullable LanguageResource ruRu() {
+    default @Nullable Resource<Language> ruRu() {
         return null;
     }
 
-    default @Nullable LanguageResource ryUa() {
+    default @Nullable Resource<Language> ryUa() {
         return null;
     }
 
-    default @Nullable LanguageResource sahSah() {
+    default @Nullable Resource<Language> sahSah() {
         return null;
     }
 
-    default @Nullable LanguageResource seNo() {
+    default @Nullable Resource<Language> seNo() {
         return null;
     }
 
-    default @Nullable LanguageResource skSk() {
+    default @Nullable Resource<Language> skSk() {
         return null;
     }
 
-    default @Nullable LanguageResource slSi() {
+    default @Nullable Resource<Language> slSi() {
         return null;
     }
 
-    default @Nullable LanguageResource soSo() {
+    default @Nullable Resource<Language> soSo() {
         return null;
     }
 
-    default @Nullable LanguageResource sqAl() {
+    default @Nullable Resource<Language> sqAl() {
         return null;
     }
 
-    default @Nullable LanguageResource srCs() {
+    default @Nullable Resource<Language> srCs() {
         return null;
     }
 
-    default @Nullable LanguageResource srSp() {
+    default @Nullable Resource<Language> srSp() {
         return null;
     }
 
-    default @Nullable LanguageResource svSe() {
+    default @Nullable Resource<Language> svSe() {
         return null;
     }
 
-    default @Nullable LanguageResource sxu() {
+    default @Nullable Resource<Language> sxu() {
         return null;
     }
 
-    default @Nullable LanguageResource szl() {
+    default @Nullable Resource<Language> szl() {
         return null;
     }
 
-    default @Nullable LanguageResource taIn() {
+    default @Nullable Resource<Language> taIn() {
         return null;
     }
 
-    default @Nullable LanguageResource thTh() {
+    default @Nullable Resource<Language> thTh() {
         return null;
     }
 
-    default @Nullable LanguageResource tlPh() {
+    default @Nullable Resource<Language> tlPh() {
         return null;
     }
 
-    default @Nullable LanguageResource tlhAa() {
+    default @Nullable Resource<Language> tlhAa() {
         return null;
     }
 
-    default @Nullable LanguageResource tok() {
+    default @Nullable Resource<Language> tok() {
         return null;
     }
 
-    default @Nullable LanguageResource trTr() {
+    default @Nullable Resource<Language> trTr() {
         return null;
     }
 
-    default @Nullable LanguageResource ttRu() {
+    default @Nullable Resource<Language> ttRu() {
         return null;
     }
 
-    default @Nullable LanguageResource tzoMx() {
+    default @Nullable Resource<Language> tzoMx() {
         return null;
     }
 
-    default @Nullable LanguageResource ukUa() {
+    default @Nullable Resource<Language> ukUa() {
         return null;
     }
 
-    default @Nullable LanguageResource uzUz() {
+    default @Nullable Resource<Language> uzUz() {
         return null;
     }
 
-    default @Nullable LanguageResource valEs() {
+    default @Nullable Resource<Language> valEs() {
         return null;
     }
 
-    default @Nullable LanguageResource vecIt() {
+    default @Nullable Resource<Language> vecIt() {
         return null;
     }
 
-    default @Nullable LanguageResource viVn() {
+    default @Nullable Resource<Language> viVn() {
         return null;
     }
 
-    default @Nullable LanguageResource vpVl() {
+    default @Nullable Resource<Language> vpVl() {
         return null;
     }
 
-    default @Nullable LanguageResource vro() {
+    default @Nullable Resource<Language> vro() {
         return null;
     }
 
-    default @Nullable LanguageResource yiDe() {
+    default @Nullable Resource<Language> yiDe() {
         return null;
     }
 
-    default @Nullable LanguageResource yoNg() {
+    default @Nullable Resource<Language> yoNg() {
         return null;
     }
 
-    default @Nullable LanguageResource zhCn() {
+    default @Nullable Resource<Language> zhCn() {
         return null;
     }
 
-    default @Nullable LanguageResource zhHk() {
+    default @Nullable Resource<Language> zhHk() {
         return null;
     }
 
-    default @Nullable LanguageResource zhTw() {
+    default @Nullable Resource<Language> zhTw() {
         return null;
     }
 
-    default @Nullable LanguageResource zlmArab() {
+    default @Nullable Resource<Language> zlmArab() {
         return null;
     }
 

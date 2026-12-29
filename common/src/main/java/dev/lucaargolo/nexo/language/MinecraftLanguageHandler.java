@@ -1,8 +1,8 @@
 package dev.lucaargolo.nexo.language;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.language.Language;
-import dev.lucaargolo.nexo.api.resource.language.LanguageResource;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -18,7 +18,7 @@ public final class MinecraftLanguageHandler {
     private static final @NotNull String DEFAULT_LOCALE = "en_us";
 
     private final @NotNull NexoMinecraft nexo;
-    private final @NotNull Map<Location, LanguageResource> registered = new LinkedHashMap<>();
+    private final @NotNull Map<Location, Resource<Language>> registered = new LinkedHashMap<>();
     private volatile @NotNull String locale = DEFAULT_LOCALE;
     private volatile @NotNull Language language = new Language(DEFAULT_LOCALE, Map.of(), MinecraftLanguageHandler::minecraftTranslation);
 
@@ -34,7 +34,7 @@ public final class MinecraftLanguageHandler {
         return this.language.entries().get(key);
     }
 
-    public void register(@NotNull LanguageResource resource) {
+    public void register(@NotNull Resource<Language> resource) {
         this.registered.put(resource.location(), resource);
         this.rebuildEntries();
     }
@@ -51,8 +51,8 @@ public final class MinecraftLanguageHandler {
         Map<String, String> merged = new LinkedHashMap<>();
         for (int index = fallbacks.size() - 1; index >= 0; index--) {
             String fallback = fallbacks.get(index);
-            for (LanguageResource resource : this.registered.values()) {
-                Language loaded = resource.language();
+            for (Resource<Language> resource : this.registered.values()) {
+                Language loaded = resource.value();
                 if (loaded.locale().equals(fallback)) {
                     merged.putAll(loaded.entries());
                 }

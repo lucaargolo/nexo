@@ -115,15 +115,15 @@ public interface Nexo {
 
     @NotNull <T extends Feature<T, U>, U extends Unit<T>, F extends T> F registerFeature(@NotNull F feature, @NotNull Location location);
 
-    @Nullable <T extends Resource<V>, V> T getResource(@NotNull Resource.Type<T, V> type, @NotNull Location location);
+    @Nullable <V> Resource<V> getResource(@NotNull Resource.Type<V> type, @NotNull Location location);
 
-    @NotNull <T extends Resource<V>, V> T registerResource(@NotNull Resource.Type<T, V> type, @NotNull Location location);
+    @NotNull <V> Resource<V> registerResource(@NotNull Resource.Type<V> type, @NotNull Location location);
 
-    @NotNull <T extends Resource<V>, V> T registerResource(@NotNull Resource.Type<T, V> type, @NotNull Location location, byte @NotNull [] data);
+    @NotNull <V> Resource<V> registerResource(@NotNull Resource.Type<V> type, @NotNull Location location, byte @NotNull [] data);
 
-    <T extends Resource<V>, V> void registerLoader(@NotNull Resource.Type<T, V> type, @NotNull ResourceLoader<V> loader);
+    <V> void registerLoader(@NotNull Resource.Type<V> type, @NotNull ResourceLoader<V> loader);
 
-    <T extends Resource<V>, V> @NotNull List<@NotNull ResourceLoader<V>> getLoaders(@NotNull Resource.Type<T, V> type);
+    <V> @NotNull List<@NotNull ResourceLoader<V>> getLoaders(@NotNull Resource.Type<V> type);
 
     <E extends Event<T>, T> void on(@NotNull Class<E> eventType, @NotNull Event.Priority priority, @NotNull Predicate<E> listener);
 

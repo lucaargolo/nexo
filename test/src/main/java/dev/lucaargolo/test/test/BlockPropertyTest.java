@@ -9,7 +9,8 @@ import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.item.SimpleItem;
 import dev.lucaargolo.nexo.api.feature.test.SimpleTest;
 import dev.lucaargolo.nexo.api.platform.minecraft.tool.MinecraftTools;
-import dev.lucaargolo.nexo.api.resource.model.ModelResource;
+import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
@@ -57,7 +58,7 @@ public final class BlockPropertyTest {
                 return nexo.minecraft().tools().pickaxe().extractability(item, MinecraftTools.Tier.IRON);
             }
         }, NexoTestMod.id("custom_property_block"));
-        ItemBase superPickaxe = nexo.registerFeature(new SimpleItem((ModelResource) null, category) {
+        ItemBase superPickaxe = nexo.registerFeature(new SimpleItem((Resource<Model>) null, category) {
             @Override
             public float extractability(@NotNull ItemUnit item, @Nullable EntityUnit entity, @NotNull BlockUnit block) {
                 if (block.feature().equals(obsidian) || block.feature().equals(stone)) {

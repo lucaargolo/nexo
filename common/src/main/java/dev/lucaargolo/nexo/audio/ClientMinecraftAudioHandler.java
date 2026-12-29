@@ -6,7 +6,6 @@ import dev.lucaargolo.nexo.api.resource.audio.Audio;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.resource.Resource;
-import dev.lucaargolo.nexo.api.resource.audio.AudioResource;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -127,7 +126,7 @@ public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
     public void injectSounds(@NotNull Map<ResourceLocation, WeighedSoundEvents> registry, @NotNull SoundEngine soundEngine) {
         virtualPathToResource.clear();
 
-        for (AudioResource resource : this.nexo.getResources(Resource.Type.AUDIO).values()) {
+        for (Resource<Audio> resource : this.nexo.getResources(Resource.Type.AUDIO).values()) {
             ResourceLocation id = NexoMinecraft.rl(resource.location());
             virtualPathToResource.put(Sound.SOUND_LISTER.idToFile(id), resource.location());
             virtualPathToResource.put(id, resource.location());
@@ -168,12 +167,12 @@ public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
     }
 
     public @Nullable CompletableFuture<SoundBuffer> resolveCompleteBuffer(@NotNull ResourceLocation path) {
-        AudioResource resource = resolveAudioResource(path);
+        Resource<Audio> resource = resolveAudioResource(path);
         if (resource == null) {
             return null;
         }
         return CompletableFuture.supplyAsync(() -> {
-            Audio audio = resource.audio();
+            Audio audio = resource.value();
             byte[] pcm = audio.pcm();
             ByteBuffer direct = ByteBuffer.allocateDirect(pcm.length);
             direct.put(pcm);
@@ -183,21 +182,21 @@ public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
     }
 
     public @Nullable CompletableFuture<AudioStream> resolveAudioStream(@NotNull ResourceLocation path, boolean loop) {
-        AudioResource resource = resolveAudioResource(path);
+        Resource<Audio> resource = resolveAudioResource(path);
         if (resource == null) {
             return null;
         }
         return CompletableFuture.supplyAsync(() -> {
-            Audio audio = resource.audio();
+            Audio audio = resource.value();
             return new MinecraftAudioStream(audio, loop);
         });
     }
 
-    private @Nullable AudioResource resolveAudioResource(@NotNull ResourceLocation path) {
-        Map<Location, AudioResource> resources = this.nexo.getResources(Resource.Type.AUDIO);
+    private @Nullable Resource<Audio> resolveAudioResource(@NotNull ResourceLocation path) {
+        Map<Location, Resource<Audio>> resources = this.nexo.getResources(Resource.Type.AUDIO);
         Location mapped = virtualPathToResource.get(path);
         if (mapped != null) {
-            AudioResource registered = resources.get(mapped);
+            Resource<Audio> registered = resources.get(mapped);
             if (registered != null) {
                 return registered;
             }

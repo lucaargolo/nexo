@@ -9,7 +9,6 @@ import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.render.MinecraftRenderLayer;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.image.Image;
-import dev.lucaargolo.nexo.api.resource.image.ImageResource;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -118,8 +117,8 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
         }
     }
 
-    public void register(ImageResource resource) {
-        imagesToRegister.put(resource.location(), resource.image().data());
+    public void register(Resource<Image> resource) {
+        imagesToRegister.put(resource.location(), resource.value().data());
     }
 
     public @Nullable Location findAtlas(@NotNull Location texture) {
@@ -158,7 +157,7 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
             ResourceLocation id = NexoMinecraft.rl(location.withoutExtension());
             NativeImage image = null;
             try {
-                ImageResource resource = nexo.getResource(Resource.Type.IMAGE, location);
+                Resource<Image> resource = nexo.getResource(Resource.Type.IMAGE, location);
                 byte[] data = resource != null ? resource.data() : null;
                 if (data != null) {
                     image = NativeImage.read(data);
