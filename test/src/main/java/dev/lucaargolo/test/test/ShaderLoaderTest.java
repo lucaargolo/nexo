@@ -7,12 +7,10 @@ import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.feature.test.SimpleTest;
 import dev.lucaargolo.nexo.api.render.Graphics2D;
 import dev.lucaargolo.nexo.api.render.Material;
-import dev.lucaargolo.nexo.api.resource.shader.Shader;
-import dev.lucaargolo.nexo.api.resource.shader.ShaderBuiltins;
-import dev.lucaargolo.nexo.api.resource.shader.ShaderSource;
+import dev.lucaargolo.nexo.api.render.Program;
+import dev.lucaargolo.nexo.api.resource.shader.*;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.image.ImageResource;
-import dev.lucaargolo.nexo.api.resource.shader.ShaderResource;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
 import dev.lucaargolo.test.NexoTestMod;
@@ -71,12 +69,12 @@ public final class ShaderLoaderTest {
                     TestAssertions.assertTrue(mcFormat5.resolved(), "Expected mc_format5 shader to resolve");
                     TestAssertions.assertTrue(vanillaPortal.resolved(), "Expected vanilla end portal shader to resolve");
 
-                    try (Shader nexoShader = graphics.createShader(nexoResource);
-                         Shader format1Shader = graphics.createShader(mcFormat1);
-                         Shader format2Shader = graphics.createShader(mcFormat2);
-                         Shader format4Shader = graphics.createShader(mcFormat4);
-                         Shader format5Shader = graphics.createShader(mcFormat5);
-                         Shader portalShader = graphics.createShader(vanillaPortal)) {
+                    try (Program nexoShader = graphics.createProgram(nexoResource);
+                         Program format1Shader = graphics.createProgram(mcFormat1);
+                         Program format2Shader = graphics.createProgram(mcFormat2);
+                         Program format4Shader = graphics.createProgram(mcFormat4);
+                         Program format5Shader = graphics.createProgram(mcFormat5);
+                         Program portalShader = graphics.createProgram(vanillaPortal)) {
                         nexoShader.uniform("uTint", 1.0F, 0.5F, 0.25F, 1.0F);
                         format1Shader.uniform(ShaderBuiltins.CHANNEL_0, endSky.location());
                         portalShader.uniform(ShaderBuiltins.CHANNEL_0, endSky.location());
@@ -136,7 +134,7 @@ public final class ShaderLoaderTest {
                 "Expected nexo_tint shader resource"
         );
         TestAssertions.assertTrue(resource.resolved(), "NexoShaderLoader should resolve .vsh/.fsh pair");
-        ShaderSource source = resource.source();
+        Shader source = resource.source();
         TestAssertions.assertTrue(source.vertexSource().contains(ShaderBuiltins.POSITION), "Nexo vertex shader should preserve aPosition");
         TestAssertions.assertTrue(source.fragmentSource().contains("uniform vec4 uTint;"), "Nexo fragment shader should preserve custom uniforms");
         TestAssertions.assertTrue(source.data().length > 0, "ShaderSource.data() should be non-empty");
@@ -148,15 +146,15 @@ public final class ShaderLoaderTest {
                 "Expected mc_format1 shader resource"
         );
         TestAssertions.assertTrue(resource.resolved(), "MinecraftShaderLoader should resolve Format 1 .json shader");
-        ShaderSource source = resource.source();
+        Shader source = resource.source();
         TestAssertions.assertTrue(source.vertexSource().contains("projection_from_position"), "Format 1 should inline #moj_import <projection.glsl>");
         TestAssertions.assertTrue(source.vertexSource().contains(ShaderBuiltins.POSITION), "Format 1 should rewrite Position -> aPosition");
         TestAssertions.assertTrue(source.vertexSource().contains(ShaderBuiltins.MODEL_VIEW), "Format 1 should rewrite ModelViewMat -> iModelView");
         TestAssertions.assertTrue(source.vertexSource().contains(ShaderBuiltins.PROJECTION), "Format 1 should rewrite ProjMat -> iProjection");
         TestAssertions.assertTrue(source.fragmentSource().contains(ShaderBuiltins.CHANNEL_0), "Format 1 should rewrite Sampler0 -> iChannel0");
         TestAssertions.assertTrue(source.fragmentSource().contains("(" + ShaderBuiltins.TIME + " / 1200.0)"), "Format 1 should rewrite GameTime -> (iTime / 1200.0)");
-        ShaderSource.UniformDefault layersDefault = source.defaults().get("CustomLayers");
-        TestAssertions.assertTrue(layersDefault instanceof ShaderSource.Ints ints && ints.values().length == 1 && ints.values()[0] == 7,
+        Shader.UniformDefault layersDefault = source.defaults().get("CustomLayers");
+        TestAssertions.assertTrue(layersDefault instanceof Shader.Ints ints && ints.values().length == 1 && ints.values()[0] == 7,
                 "Format 1 should parse CustomLayers default = 7");
         TestAssertions.assertTrue(source.samplers().contains(ShaderBuiltins.CHANNEL_0), "Format 1 should record iChannel0 sampler");
     }
@@ -167,7 +165,7 @@ public final class ShaderLoaderTest {
                 "Expected mc_format2 shader resource"
         );
         TestAssertions.assertTrue(resource.resolved(), "MinecraftShaderLoader should resolve Format 2 .json shader");
-        ShaderSource source = resource.source();
+        Shader source = resource.source();
         TestAssertions.assertTrue(source.fragmentSource().contains("#define USE_TINT"), "Format 2 should inject flag defines");
         TestAssertions.assertTrue(source.fragmentSource().contains("#define TINT_SCALE 0.5"), "Format 2 should inject value defines");
         TestAssertions.assertTrue(source.vertexSource().contains(ShaderBuiltins.MODEL_OFFSET), "Format 2 should rewrite ModelOffset -> iModelOffset");
@@ -180,7 +178,7 @@ public final class ShaderLoaderTest {
                 "Expected mc_format3 shader resource"
         );
         TestAssertions.assertTrue(resource.resolved(), "MinecraftShaderLoader should resolve Format 3 .vsh/.fsh pair");
-        ShaderSource source = resource.source();
+        Shader source = resource.source();
         TestAssertions.assertTrue(source.vertexSource().contains("projection_from_position"), "Format 3 should inline #moj_import");
         TestAssertions.assertTrue(source.vertexSource().contains(ShaderBuiltins.MODEL_OFFSET), "Format 3 should rewrite ModelOffset -> iModelOffset");
     }
@@ -191,7 +189,7 @@ public final class ShaderLoaderTest {
                 "Expected mc_format4 shader resource"
         );
         TestAssertions.assertTrue(resource.resolved(), "MinecraftShaderLoader should resolve Format 4 UBO shader");
-        ShaderSource source = resource.source();
+        Shader source = resource.source();
         TestAssertions.assertTrue(!source.vertexSource().contains("std140"), "Format 4 should flatten std140 UBOs in vertex shader");
         TestAssertions.assertTrue(!source.fragmentSource().contains("std140"), "Format 4 should flatten std140 UBOs in fragment shader");
         TestAssertions.assertEquals(1, countOccurrences(source.vertexSource(), "#version"), "Format 4 should strip #version from included files");
@@ -209,7 +207,7 @@ public final class ShaderLoaderTest {
                 "Expected mc_format5 shader resource"
         );
         TestAssertions.assertTrue(resource.resolved(), "MinecraftShaderLoader should resolve Format 5 #include + layout shader");
-        ShaderSource source = resource.source();
+        Shader source = resource.source();
         TestAssertions.assertTrue(!source.vertexSource().contains("GL_ARB_separate_shader_objects"), "Format 5 should strip separate_shader_objects extension");
         TestAssertions.assertTrue(!source.vertexSource().contains("layout(location"), "Format 5 should strip layout(location) from vertex shader");
         TestAssertions.assertTrue(!source.fragmentSource().contains("layout(location"), "Format 5 should strip layout(location) from fragment shader");
@@ -223,12 +221,12 @@ public final class ShaderLoaderTest {
                 "Expected vanilla rendertype_end_portal shader resource"
         );
         TestAssertions.assertTrue(resource.resolved(), "Expected vanilla rendertype_end_portal shader to resolve");
-        ShaderSource source = resource.source();
+        Shader source = resource.source();
         TestAssertions.assertTrue(source.vertexSource().contains(ShaderBuiltins.MODEL_VIEW), "Vanilla end portal should normalize ModelViewMat");
         TestAssertions.assertTrue(source.fragmentSource().contains(ShaderBuiltins.CHANNEL_0), "Vanilla end portal should normalize Sampler0");
         TestAssertions.assertTrue(source.fragmentSource().contains(ShaderBuiltins.CHANNEL_1), "Vanilla end portal should normalize Sampler1");
-        ShaderSource.UniformDefault layers = source.defaults().get("EndPortalLayers");
-        TestAssertions.assertTrue(layers instanceof ShaderSource.Ints ints && ints.values().length == 1 && ints.values()[0] == 15,
+        Shader.UniformDefault layers = source.defaults().get("EndPortalLayers");
+        TestAssertions.assertTrue(layers instanceof Shader.Ints ints && ints.values().length == 1 && ints.values()[0] == 15,
                 "Vanilla end portal should preserve EndPortalLayers default = 15");
     }
 

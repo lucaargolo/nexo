@@ -9,7 +9,7 @@ import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.blaze3d.vertex.VertexSorting;
-import dev.lucaargolo.nexo.api.resource.shader.Shader;
+import dev.lucaargolo.nexo.api.render.Program;
 import dev.lucaargolo.nexo.api.resource.shader.ShaderResource;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
@@ -134,15 +134,15 @@ public final class MinecraftShaderHandler {
         }
     }
 
-    public @NotNull Shader createShader(@NotNull ShaderResource resource) {
+    public @NotNull Program createShader(@NotNull ShaderResource resource) {
         Objects.requireNonNull(resource, "resource");
         if (resource instanceof MinecraftShaderResource mcResource && mcResource.builtinVanilla()) {
             Supplier<@Nullable ShaderInstance> builtin = builtinSupplier(coreShaderName(resource.location().path()));
             if (builtin != null) {
-                return new MinecraftBuiltinShader(builtin, this);
+                return new MinecraftBuiltinProgram(builtin, this);
             }
         }
-        return new MinecraftShader(resource.source(), this);
+        return new MinecraftProgram(resource.source(), this);
     }
 
     private @NotNull TextureTarget prepareSceneTexture(@NotNull RenderTarget main) {

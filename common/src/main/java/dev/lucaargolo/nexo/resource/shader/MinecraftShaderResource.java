@@ -1,7 +1,7 @@
 package dev.lucaargolo.nexo.resource.shader;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.resource.shader.ShaderSource;
+import dev.lucaargolo.nexo.api.resource.shader.Shader;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.shader.ShaderResource;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -27,7 +27,7 @@ public final class MinecraftShaderResource extends ShaderResource {
             @NotNull Location location,
             boolean resolved,
             boolean registered,
-            @NotNull Supplier<@Nullable ShaderSource> supplier
+            @NotNull Supplier<@Nullable Shader> supplier
     ) {
         super(location, supplier);
         this.nexo = nexo;
@@ -71,25 +71,25 @@ public final class MinecraftShaderResource extends ShaderResource {
             return existing;
         }
 
-        ShaderSource loaded = ShaderSource.load(nexo, location);
+        Shader loaded = Shader.load(nexo, location);
         return resources.computeIfAbsent(location, key -> new MinecraftShaderResource(
                 nexo,
                 location,
                 loaded != null,
                 false,
-                loaded != null ? () -> loaded : () -> ShaderSource.load(nexo, location)
+                loaded != null ? () -> loaded : () -> Shader.load(nexo, location)
         ));
     }
 
     public static @NotNull ShaderResource register(@NotNull NexoMinecraft nexo, @NotNull Location location) {
-        return register(nexo, location, ShaderSource.load(nexo, location));
+        return register(nexo, location, Shader.load(nexo, location));
     }
 
     public static @NotNull ShaderResource register(@NotNull NexoMinecraft nexo, @NotNull Location location, byte @NotNull [] data) {
-        return register(nexo, location, ShaderSource.load(nexo, location, data));
+        return register(nexo, location, Shader.load(nexo, location, data));
     }
 
-    private static @NotNull ShaderResource register(@NotNull NexoMinecraft nexo, @NotNull Location location, @Nullable ShaderSource loaded) {
+    private static @NotNull ShaderResource register(@NotNull NexoMinecraft nexo, @NotNull Location location, @Nullable Shader loaded) {
         if (loaded == null) {
             throw new IllegalArgumentException("Could not load shader " + location);
         }

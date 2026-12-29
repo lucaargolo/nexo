@@ -1,7 +1,7 @@
 package dev.lucaargolo.nexo.api.resource.shader.loader;
 
 import dev.lucaargolo.nexo.api.Nexo;
-import dev.lucaargolo.nexo.api.resource.shader.ShaderSource;
+import dev.lucaargolo.nexo.api.resource.shader.Shader;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -27,7 +27,7 @@ public final class NexoShaderLoader implements ShaderLoader {
     }
 
     @Override
-    public @Nullable ShaderSource load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
+    public @Nullable Shader load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
         String lower = path.path().toLowerCase(Locale.ROOT);
         boolean isVertex = lower.endsWith(".vsh");
         boolean isFragment = lower.endsWith(".fsh");
@@ -46,7 +46,7 @@ public final class NexoShaderLoader implements ShaderLoader {
         String sibling = new String(siblingData, StandardCharsets.UTF_8);
         String vertexSource = isVertex ? primary : sibling;
         String fragmentSource = isVertex ? sibling : primary;
-        return new ShaderSource(data, vertexSource, fragmentSource, Map.of(), List.of());
+        return new Shader(data, vertexSource, fragmentSource, Map.of(), List.of());
     }
 
 }

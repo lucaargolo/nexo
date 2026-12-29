@@ -13,7 +13,7 @@ import com.mojang.blaze3d.vertex.VertexFormatElement;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Text;
-import dev.lucaargolo.nexo.api.resource.shader.Shader;
+import dev.lucaargolo.nexo.api.render.Program;
 import dev.lucaargolo.nexo.api.render.util.*;
 import dev.lucaargolo.nexo.api.resource.shader.ShaderResource;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -138,7 +138,7 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
     }
 
     @Override
-    public @NotNull Shader createShader(@NotNull ShaderResource resource) {
+    public @NotNull Program createProgram(@NotNull ShaderResource resource) {
         return nexo.getRenderingHandler().shaderHandler().createShader(resource);
     }
 

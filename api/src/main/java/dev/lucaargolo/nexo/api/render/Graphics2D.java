@@ -1,6 +1,5 @@
 package dev.lucaargolo.nexo.api.render;
 
-import dev.lucaargolo.nexo.api.resource.shader.Shader;
 import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
 import dev.lucaargolo.nexo.api.render.util.VertexLayout;
 import dev.lucaargolo.nexo.api.resource.shader.ShaderResource;
@@ -22,7 +21,7 @@ public interface Graphics2D {
 
     void popState();
 
-    @NotNull Shader createShader(@NotNull ShaderResource resource);
+    @NotNull Program createProgram(@NotNull ShaderResource resource);
 
     void translate(float x, float y);
 

@@ -8,7 +8,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.lucaargolo.nexo.api.NexoException;
 import dev.lucaargolo.nexo.api.resource.shader.ShaderBuiltins;
-import dev.lucaargolo.nexo.api.resource.shader.ShaderSource;
+import dev.lucaargolo.nexo.api.resource.shader.Shader;
 import dev.lucaargolo.nexo.api.render.util.VertexLayout;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
@@ -43,7 +43,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 @SideExclusive(Side.CLIENT)
-public final class MinecraftShader implements MinecraftShaderProgram {
+public final class MinecraftProgram implements MinecraftShaderProgram {
 
     private static final AtomicLong NEXT_ID = new AtomicLong();
     private static final Pattern BLOCK_COMMENT = Pattern.compile("/\\*.*?\\*/", Pattern.DOTALL);
@@ -71,14 +71,14 @@ public final class MinecraftShader implements MinecraftShaderProgram {
     private final byte @NotNull [] vertexSource;
     private final byte @NotNull [] fragmentSource;
     private final @NotNull Map<String, String> uniformTypes;
-    private final @NotNull Map<String, ShaderSource.UniformDefault> defaults;
+    private final @NotNull Map<String, Shader.UniformDefault> defaults;
     private final boolean usesOverlayOrLightmap;
     private final @NotNull MinecraftShaderHandler handler;
     private final @NotNull ConcurrentHashMap<VertexFormat, ShaderInstance> variants = new ConcurrentHashMap<>();
     private final @NotNull ConcurrentHashMap<String, UniformValue> values = new ConcurrentHashMap<>();
     private boolean closed;
 
-    public MinecraftShader(@NotNull ShaderSource source, @NotNull MinecraftShaderHandler handler) {
+    public MinecraftProgram(@NotNull Shader source, @NotNull MinecraftShaderHandler handler) {
         Objects.requireNonNull(source, "source");
         this.handler = handler;
         this.uniformTypes = discoverUniforms(source);
@@ -339,12 +339,12 @@ public final class MinecraftShader implements MinecraftShaderProgram {
             entry.addProperty("type", minecraftType(type));
             entry.addProperty("count", count);
             JsonArray defaultArray = new JsonArray();
-            ShaderSource.UniformDefault configured = defaults.get(uniformName);
-            if (configured instanceof ShaderSource.Ints ints) {
+            Shader.UniformDefault configured = defaults.get(uniformName);
+            if (configured instanceof Shader.Ints ints) {
                 for (int value : ints.values()) {
                     defaultArray.add(value);
                 }
-            } else if (configured instanceof ShaderSource.Floats floats) {
+            } else if (configured instanceof Shader.Floats floats) {
                 for (float value : floats.values()) {
                     defaultArray.add(value);
                 }
@@ -418,7 +418,7 @@ public final class MinecraftShader implements MinecraftShaderProgram {
         }
     }
 
-    private static @NotNull Map<String, String> discoverUniforms(@NotNull ShaderSource source) {
+    private static @NotNull Map<String, String> discoverUniforms(@NotNull Shader source) {
         Map<String, String> result = new LinkedHashMap<>();
         discoverUniforms(source.vertexSource(), result);
         discoverUniforms(source.fragmentSource(), result);

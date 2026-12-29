@@ -6,7 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.resource.shader.ShaderBuiltins;
-import dev.lucaargolo.nexo.api.resource.shader.ShaderSource;
+import dev.lucaargolo.nexo.api.resource.shader.Shader;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -80,7 +80,7 @@ public final class MinecraftShaderLoader implements ShaderLoader {
     }
 
     @Override
-    public @Nullable ShaderSource load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
+    public @Nullable Shader load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
         String lower = path.path().toLowerCase(Locale.ROOT);
         if (lower.endsWith(".json")) {
             return loadJson(nexo, path, data);
@@ -91,7 +91,7 @@ public final class MinecraftShaderLoader implements ShaderLoader {
         return null;
     }
 
-    private static @Nullable ShaderSource loadJson(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
+    private static @Nullable Shader loadJson(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
         JsonElement parsed = JsonParser.parseString(new String(data, StandardCharsets.UTF_8));
         if (!parsed.isJsonObject()) {
             return null;
@@ -115,16 +115,16 @@ public final class MinecraftShaderLoader implements ShaderLoader {
 
         List<String> defines = parseDefines(root);
         List<String> samplers = parseSamplers(root);
-        Map<String, ShaderSource.UniformDefault> defaults = parseDefaults(root);
+        Map<String, Shader.UniformDefault> defaults = parseDefaults(root);
 
         String vertexRaw = new String(vertexData, StandardCharsets.UTF_8);
         String fragmentRaw = new String(fragmentData, StandardCharsets.UTF_8);
         TranslatedPair translated = translatePair(nexo, vertexPath, vertexRaw, fragmentPath, fragmentRaw, defines);
         List<String> allSamplers = mergeSamplers(samplers, translated.vertex(), translated.fragment());
-        return new ShaderSource(data, translated.vertex(), translated.fragment(), defaults, allSamplers);
+        return new Shader(data, translated.vertex(), translated.fragment(), defaults, allSamplers);
     }
 
-    private static @Nullable ShaderSource loadStagePair(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data, boolean isVertex) {
+    private static @Nullable Shader loadStagePair(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data, boolean isVertex) {
         Location base = path.withoutExtension();
         Location siblingPath = base.withPathSuffix(isVertex ? ".fsh" : ".vsh");
         byte[] siblingData = nexo.loadResource(siblingPath);
@@ -145,7 +145,7 @@ public final class MinecraftShaderLoader implements ShaderLoader {
 
         TranslatedPair translated = translatePair(nexo, vertexPath, vertexRaw, fragmentPath, fragmentRaw, List.of());
         List<String> samplers = mergeSamplers(List.of(), translated.vertex(), translated.fragment());
-        return new ShaderSource(data, translated.vertex(), translated.fragment(), Map.of(), samplers);
+        return new Shader(data, translated.vertex(), translated.fragment(), Map.of(), samplers);
     }
 
     private static boolean isMinecraftShader(@NotNull String vertexSource, @NotNull String fragmentSource) {
@@ -491,11 +491,11 @@ public final class MinecraftShaderLoader implements ShaderLoader {
         return samplers;
     }
 
-    private static @NotNull Map<@NotNull String, ShaderSource.@NotNull UniformDefault> parseDefaults(@NotNull JsonObject root) {
+    private static @NotNull Map<@NotNull String, Shader.@NotNull UniformDefault> parseDefaults(@NotNull JsonObject root) {
         if (!root.has("uniforms") || !root.get("uniforms").isJsonArray()) {
             return Map.of();
         }
-        Map<String, ShaderSource.UniformDefault> defaults = new LinkedHashMap<>();
+        Map<String, Shader.UniformDefault> defaults = new LinkedHashMap<>();
         for (JsonElement element : root.getAsJsonArray("uniforms")) {
             if (!element.isJsonObject()) {
                 continue;
@@ -519,13 +519,13 @@ public final class MinecraftShaderLoader implements ShaderLoader {
                 for (int i = 0; i < values.size(); i++) {
                     ints[i] = values.get(i).getAsInt();
                 }
-                defaults.put(mappedName, new ShaderSource.Ints(ints));
+                defaults.put(mappedName, new Shader.Ints(ints));
             } else {
                 float[] floats = new float[values.size()];
                 for (int i = 0; i < values.size(); i++) {
                     floats[i] = values.get(i).getAsFloat();
                 }
-                defaults.put(mappedName, new ShaderSource.Floats(floats));
+                defaults.put(mappedName, new Shader.Floats(floats));
             }
         }
         return defaults;

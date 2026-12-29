@@ -1,10 +1,10 @@
 package dev.lucaargolo.nexo.render;
 
+import dev.lucaargolo.nexo.api.render.Program;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
 import dev.lucaargolo.nexo.api.render.Graphics2D;
 import dev.lucaargolo.nexo.api.render.Material;
-import dev.lucaargolo.nexo.api.resource.shader.Shader;
 import dev.lucaargolo.nexo.api.render.util.*;
 import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -118,7 +118,7 @@ public interface MinecraftGraphics2D extends Graphics2D {
         return material != null ? material.location() : null;
     }
 
-    default @Nullable Shader shader() {
+    default @Nullable Program shader() {
         Material<?> material = state().material;
         return material != null ? material.shader() : null;
     }

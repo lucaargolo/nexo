@@ -7,7 +7,7 @@ import dev.lucaargolo.nexo.api.render.Graphics3D;
 import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.StaticRenderer;
 import dev.lucaargolo.nexo.api.render.Text;
-import dev.lucaargolo.nexo.api.resource.shader.Shader;
+import dev.lucaargolo.nexo.api.render.Program;
 import dev.lucaargolo.nexo.api.render.util.*;
 import dev.lucaargolo.nexo.api.resource.shader.ShaderResource;
 import dev.lucaargolo.nexo.api.util.Key;
@@ -107,7 +107,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
     }
 
     @Override
-    public @NotNull Shader createShader(@NotNull ShaderResource resource) {
+    public @NotNull Program createProgram(@NotNull ShaderResource resource) {
         throw unsupported("shaders while baking a model");
     }
 

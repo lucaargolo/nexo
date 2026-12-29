@@ -1,6 +1,5 @@
 package dev.lucaargolo.nexo.api.render;
 
-import dev.lucaargolo.nexo.api.resource.shader.Shader;
 import dev.lucaargolo.nexo.api.render.util.*;
 import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
@@ -18,7 +17,7 @@ public final class Material<T> {
     private @NotNull CullMode cullMode;
     private @NotNull BlendMode blendMode;
     private @Nullable Key<Key.RenderLayer> layer;
-    private @Nullable Shader shader;
+    private @Nullable Program program;
     private @NotNull TextureFilter minFilter;
     private @NotNull TextureFilter magFilter;
     private @NotNull TextureWrap wrapS;
@@ -30,7 +29,7 @@ public final class Material<T> {
             @NotNull CullMode cullMode,
             @NotNull BlendMode blendMode,
             @Nullable Key<Key.RenderLayer> layer,
-            @Nullable Shader shader,
+            @Nullable Program program,
             @NotNull TextureFilter minFilter,
             @NotNull TextureFilter magFilter,
             @NotNull TextureWrap wrapS,
@@ -41,7 +40,7 @@ public final class Material<T> {
         this.cullMode = Objects.requireNonNull(cullMode, "cullMode");
         this.blendMode = Objects.requireNonNull(blendMode, "blendMode");
         this.layer = layer;
-        this.shader = shader;
+        this.program = program;
         this.minFilter = Objects.requireNonNull(minFilter, "minFilter");
         this.magFilter = Objects.requireNonNull(magFilter, "magFilter");
         this.wrapS = Objects.requireNonNull(wrapS, "wrapS");
@@ -97,8 +96,8 @@ public final class Material<T> {
         return layer;
     }
 
-    public @Nullable Shader shader() {
-        return shader;
+    public @Nullable Program shader() {
+        return program;
     }
 
     public @NotNull TextureFilter minFilter() {
@@ -131,7 +130,7 @@ public final class Material<T> {
                 Objects.equals(this.cullMode, that.cullMode) &&
                 Objects.equals(this.blendMode, that.blendMode) &&
                 Objects.equals(this.layer, that.layer) &&
-                Objects.equals(this.shader, that.shader) &&
+                Objects.equals(this.program, that.program) &&
                 Objects.equals(this.minFilter, that.minFilter) &&
                 Objects.equals(this.magFilter, that.magFilter) &&
                 Objects.equals(this.wrapS, that.wrapS) &&
@@ -140,7 +139,7 @@ public final class Material<T> {
 
     @Override
     public int hashCode() {
-        return Objects.hash(texture, color, cullMode, blendMode, layer, shader, minFilter, magFilter, wrapS, wrapT);
+        return Objects.hash(texture, color, cullMode, blendMode, layer, program, minFilter, magFilter, wrapS, wrapT);
     }
 
     @Override
@@ -151,7 +150,7 @@ public final class Material<T> {
                 "cullMode=" + cullMode + ", " +
                 "blendMode=" + blendMode +
                 ", layer=" + layer +
-                ", shader=" + shader +
+                ", shader=" + program +
                 ", minFilter=" + minFilter +
                 ", magFilter=" + magFilter +
                 ", wrapS=" + wrapS +
@@ -173,8 +172,8 @@ public final class Material<T> {
         return this;
     }
 
-    public @NotNull Material<T> withShader(@Nullable Shader shader) {
-        this.shader = shader;
+    public @NotNull Material<T> withShader(@Nullable Program program) {
+        this.program = program;
         return this;
     }
 

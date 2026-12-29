@@ -5,7 +5,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.resource.shader.Shader;
+import dev.lucaargolo.nexo.api.render.Program;
 import dev.lucaargolo.nexo.api.resource.shader.ShaderBuiltins;
 import dev.lucaargolo.nexo.api.render.util.VertexLayout;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -30,13 +30,13 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
 @SideExclusive(Side.CLIENT)
-public final class MinecraftBuiltinShader implements MinecraftShaderProgram {
+public final class MinecraftBuiltinProgram implements MinecraftShaderProgram {
 
     private final @NotNull Supplier<@Nullable ShaderInstance> supplier;
     private final @NotNull MinecraftShaderHandler handler;
     private final @NotNull ConcurrentHashMap<String, UniformValue> values = new ConcurrentHashMap<>();
 
-    public MinecraftBuiltinShader(@NotNull Supplier<@Nullable ShaderInstance> supplier, @NotNull MinecraftShaderHandler handler) {
+    public MinecraftBuiltinProgram(@NotNull Supplier<@Nullable ShaderInstance> supplier, @NotNull MinecraftShaderHandler handler) {
         this.supplier = Objects.requireNonNull(supplier, "supplier");
         this.handler = Objects.requireNonNull(handler, "handler");
     }
@@ -174,7 +174,7 @@ public final class MinecraftBuiltinShader implements MinecraftShaderProgram {
         String samplerName = mapSamplerName(name);
         int samplerUnit = samplerUnit(samplerName);
         this.values.put(samplerName, (shader, uniformName) -> {
-            if (Shader.SCENE_TEXTURE.equals(texture)) {
+            if (Program.SCENE_TEXTURE.equals(texture)) {
                 int textureId = this.handler.sceneTexture().getColorTextureId();
                 if (samplerUnit >= 0) {
                     RenderSystem.setShaderTexture(samplerUnit, textureId);

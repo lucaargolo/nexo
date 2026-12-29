@@ -1,48 +1,180 @@
 package dev.lucaargolo.nexo.api.resource.shader;
 
+import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.shader.loader.MinecraftShaderLoader;
+import dev.lucaargolo.nexo.api.resource.shader.loader.NexoShaderLoader;
+import dev.lucaargolo.nexo.api.resource.shader.loader.ShaderLoader;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Matrix2fc;
-import org.joml.Matrix3fc;
-import org.joml.Matrix4fc;
+import org.jetbrains.annotations.Nullable;
 
-public interface Shader extends AutoCloseable {
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-    @NotNull Location SCENE_TEXTURE = Location.of("nexo", "scene");
+public record Shader(
+        byte @NotNull [] data,
+        @NotNull String vertexSource,
+        @NotNull String fragmentSource,
+        @NotNull Map<@NotNull String, @NotNull UniformDefault> defaults,
+        @NotNull List<@NotNull String> samplers
+) {
+
+    private static final @NotNull List<ShaderLoader> LOADERS = new CopyOnWriteArrayList<>();
+
+    static {
+        registerLoader(new MinecraftShaderLoader());
+        registerLoader(new NexoShaderLoader());
+    }
+
+    public Shader(@NotNull String vertexSource, @NotNull String fragmentSource) {
+        this(new byte[0], vertexSource, fragmentSource, Map.of(), List.of());
+    }
+
+    public Shader(
+            byte @NotNull [] data,
+            @NotNull String vertexSource,
+            @NotNull String fragmentSource,
+            @NotNull Map<@NotNull String, @NotNull UniformDefault> defaults,
+            @NotNull List<@NotNull String> samplers
+    ) {
+        this.data = Objects.requireNonNull(data, "data").clone();
+        this.vertexSource = Objects.requireNonNull(vertexSource, "vertexSource");
+        this.fragmentSource = Objects.requireNonNull(fragmentSource, "fragmentSource");
+        Map<String, UniformDefault> defaultsCopy = new LinkedHashMap<>();
+        for (Map.Entry<String, UniformDefault> entry : Objects.requireNonNull(defaults, "defaults").entrySet()) {
+            defaultsCopy.put(Objects.requireNonNull(entry.getKey(), "default key"), Objects.requireNonNull(entry.getValue(), "default value"));
+        }
+        this.defaults = Collections.unmodifiableMap(defaultsCopy);
+        this.samplers = List.copyOf(Objects.requireNonNull(samplers, "samplers"));
+    }
 
     @Override
-    void close();
+    public byte @NotNull [] data() {
+        return data.clone();
+    }
 
-    void uniform(@NotNull String name, boolean value);
+    public static @Nullable Shader load(@NotNull Nexo nexo, @NotNull Location path) {
+        Shader source = loadResource(nexo, path);
+        if (source != null) {
+            return source;
+        }
 
-    void uniform(@NotNull String name, boolean x, boolean y);
+        if (!path.path().contains("shaders/")) {
+            source = loadResource(nexo, path.withPathPrefix("shaders/"));
+            if (source != null) {
+                return source;
+            }
+        }
 
-    void uniform(@NotNull String name, boolean x, boolean y, boolean z);
+        nexo.getLogger().debug("Could not find shader for location {}", path);
+        return null;
+    }
 
-    void uniform(@NotNull String name, boolean x, boolean y, boolean z, boolean w);
+    public static @Nullable Shader load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
+        for (ShaderLoader loader : LOADERS) {
+            if (!loader.supports(path)) {
+                continue;
+            }
+            Shader source = load(loader, nexo, path, data);
+            if (source != null) {
+                return source;
+            }
+        }
+        return null;
+    }
 
-    void uniform(@NotNull String name, int value);
+    public static void registerLoader(@NotNull ShaderLoader loader) {
+        LOADERS.add(Objects.requireNonNull(loader, "loader"));
+    }
 
-    void uniform(@NotNull String name, int x, int y);
+    private static @Nullable Shader loadResource(@NotNull Nexo nexo, @NotNull Location path) {
+        for (ShaderLoader loader : LOADERS) {
+            for (Location resolvedPath : loader.resolve(path)) {
+                byte[] data = nexo.loadResource(resolvedPath);
+                if (data == null) {
+                    continue;
+                }
+                Shader source = load(loader, nexo, resolvedPath, data);
+                if (source != null) {
+                    return source;
+                }
+            }
+        }
+        return null;
+    }
 
-    void uniform(@NotNull String name, int x, int y, int z);
+    private static @Nullable Shader load(@NotNull ShaderLoader loader, @NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
+        try {
+            return loader.load(nexo, path, data);
+        } catch (Exception e) {
+            nexo.getLogger().error("Failed to parse shader {} with {}", path, loader.getClass().getSimpleName(), e);
+            return null;
+        }
+    }
 
-    void uniform(@NotNull String name, int x, int y, int z, int w);
+    public sealed interface UniformDefault permits Ints, Floats {}
 
-    void uniform(@NotNull String name, float value);
+    public static final class Ints implements UniformDefault {
 
-    void uniform(@NotNull String name, float x, float y);
+        private final int @NotNull [] values;
 
-    void uniform(@NotNull String name, float x, float y, float z);
+        public Ints(int @NotNull ... values) {
+            this.values = Objects.requireNonNull(values, "values").clone();
+        }
 
-    void uniform(@NotNull String name, float x, float y, float z, float w);
+        public int @NotNull [] values() {
+            return values.clone();
+        }
 
-    void uniform(@NotNull String name, @NotNull Matrix2fc value);
+        @Override
+        public boolean equals(@Nullable Object o) {
+            return this == o || (o instanceof Ints other && Arrays.equals(values, other.values));
+        }
 
-    void uniform(@NotNull String name, @NotNull Matrix3fc value);
+        @Override
+        public int hashCode() {
+            return Arrays.hashCode(values);
+        }
 
-    void uniform(@NotNull String name, @NotNull Matrix4fc value);
+        @Override
+        public @NotNull String toString() {
+            return "Ints" + Arrays.toString(values);
+        }
 
-    void uniform(@NotNull String name, @NotNull Location texture);
+    }
+
+    public static final class Floats implements UniformDefault {
+
+        private final float @NotNull [] values;
+
+        public Floats(float @NotNull ... values) {
+            this.values = Objects.requireNonNull(values, "values").clone();
+        }
+
+        public float @NotNull [] values() {
+            return values.clone();
+        }
+
+        @Override
+        public boolean equals(@Nullable Object o) {
+            return this == o || (o instanceof Floats other && Arrays.equals(values, other.values));
+        }
+
+        @Override
+        public int hashCode() {
+            return Arrays.hashCode(values);
+        }
+
+        @Override
+        public @NotNull String toString() {
+            return "Floats" + Arrays.toString(values);
+        }
+
+    }
 
 }

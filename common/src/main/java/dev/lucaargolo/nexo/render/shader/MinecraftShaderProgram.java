@@ -1,7 +1,7 @@
 package dev.lucaargolo.nexo.render.shader;
 
 import com.mojang.blaze3d.vertex.VertexFormat;
-import dev.lucaargolo.nexo.api.resource.shader.Shader;
+import dev.lucaargolo.nexo.api.render.Program;
 import dev.lucaargolo.nexo.api.render.util.VertexLayout;
 import dev.lucaargolo.nexo.api.util.Side;
 import dev.lucaargolo.nexo.api.util.SideExclusive;
@@ -11,7 +11,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Map;
 
 @SideExclusive(Side.CLIENT)
-public interface MinecraftShaderProgram extends Shader {
+public interface MinecraftShaderProgram extends Program {
 
     boolean closed();
 

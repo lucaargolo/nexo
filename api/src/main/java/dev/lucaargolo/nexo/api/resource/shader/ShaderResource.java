@@ -12,17 +12,17 @@ import java.util.function.Supplier;
 @ApiStatus.NonExtendable
 public abstract class ShaderResource extends Resource<ShaderResource> {
 
-    protected @Nullable ShaderSource source;
+    protected @Nullable Shader source;
 
-    private final @NotNull Supplier<ShaderSource> supplier;
+    private final @NotNull Supplier<Shader> supplier;
 
     @ApiStatus.Internal
-    public ShaderResource(@NotNull Location location, @NotNull Supplier<ShaderSource> supplier) {
+    public ShaderResource(@NotNull Location location, @NotNull Supplier<Shader> supplier) {
         super(location);
         this.supplier = Objects.requireNonNull(supplier, "supplier");
     }
 
-    public final @NotNull ShaderSource source() {
+    public final @NotNull Shader source() {
         if (source == null) {
             source = Objects.requireNonNull(supplier.get());
         }
@@ -39,7 +39,7 @@ public abstract class ShaderResource extends Resource<ShaderResource> {
         return this.source().data();
     }
 
-    public static @NotNull ShaderResource of(@NotNull Location location, @NotNull ShaderSource source) {
+    public static @NotNull ShaderResource of(@NotNull Location location, @NotNull Shader source) {
         Objects.requireNonNull(location, "location");
         Objects.requireNonNull(source, "source");
         return new ShaderResource(location, () -> source) {
