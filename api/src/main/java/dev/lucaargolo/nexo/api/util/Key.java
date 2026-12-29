@@ -41,6 +41,10 @@ public final class Key<T> extends Location {
 
     public interface BlockSound { }
 
+    public interface BlockColor { }
+
+    public interface BlockMobility { }
+
     public interface FluidSound { }
 
     public interface SoundChannel { }

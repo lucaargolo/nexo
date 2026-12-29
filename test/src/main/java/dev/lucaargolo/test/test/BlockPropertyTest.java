@@ -1,0 +1,119 @@
+package dev.lucaargolo.test.test;
+
+import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.feature.block.BlockBase;
+import dev.lucaargolo.nexo.api.feature.block.SimpleBlock;
+import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
+import dev.lucaargolo.nexo.api.feature.test.SimpleTest;
+import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
+import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
+import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
+import dev.lucaargolo.nexo.api.util.Color;
+import dev.lucaargolo.nexo.api.util.Key;
+import dev.lucaargolo.test.NexoTestMod;
+import dev.lucaargolo.test.util.TestAssertions;
+import org.jetbrains.annotations.NotNull;
+import org.joml.Vector3i;
+
+import java.util.Objects;
+
+public final class BlockPropertyTest {
+
+    private static final float EPSILON = 0.001F;
+
+    private BlockPropertyTest() {}
+
+    public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
+        Key<Key.BlockMobility> blockMobility = Objects.requireNonNull(nexo.minecraft().blockMobilities().block());
+        BlockBase obsidian = Objects.requireNonNull(nexo.minecraft().blocks().obsidian());
+        BlockBase copiedBlock = nexo.registerFeature(new SimpleBlock(null, obsidian), NexoTestMod.id("copied_obsidian_block"));
+        BlockBase customBlock = nexo.registerFeature(new SimpleBlock(null, obsidian) {
+            @Override
+            public float hardness() {
+                return 220.0F;
+            }
+
+            @Override
+            public float resistance() {
+                return 6.0F;
+            }
+
+            @Override
+            public @NotNull Key<Key.BlockMobility> mobility() {
+                return blockMobility;
+            }
+        }, NexoTestMod.id("custom_property_block"));
+
+        nexo.registerFeature(SimpleTest.server()
+                .onServer(test -> {
+                    WorldUnit world = TestAssertions.assertNotNull(test.world(), "overworld");
+                    var blocks = nexo.minecraft().blocks();
+                    Key<Key.BlockColor> mapColor = Objects.requireNonNull(nexo.minecraft().blockColors().map());
+                    Key<Key.BlockSound> breakSound = Objects.requireNonNull(nexo.minecraft().blockSounds().breakSound());
+                    Key<Key.BlockMobility> normalMobility = Objects.requireNonNull(nexo.minecraft().blockMobilities().normal());
+                    Key<Key.BlockMobility> destroyMobility = Objects.requireNonNull(nexo.minecraft().blockMobilities().destroy());
+                    Key<Key.BlockMobility> pushOnlyMobility = Objects.requireNonNull(nexo.minecraft().blockMobilities().pushOnly());
+
+                    BlockBase bedrock = Objects.requireNonNull(blocks.bedrock());
+                    BlockBase ice = Objects.requireNonNull(blocks.ice());
+                    BlockBase soulSand = Objects.requireNonNull(blocks.soulSand());
+                    BlockBase honey = Objects.requireNonNull(blocks.honeyBlock());
+                    BlockBase planks = Objects.requireNonNull(blocks.oakPlanks());
+                    BlockBase shortGrass = Objects.requireNonNull(blocks.shortGrass());
+                    BlockBase torch = Objects.requireNonNull(blocks.torch());
+                    BlockBase glazedTerracotta = Objects.requireNonNull(blocks.whiteGlazedTerracotta());
+
+                    // 1. Vanilla physical property conversions
+                    assertNear(500.0F, obsidian.hardness(), "obsidian hardness (MPa)");
+                    assertNear(12.0F, obsidian.resistance(), "obsidian resistance (MPa)");
+                    assertNear(0.4F, obsidian.friction(), "obsidian friction");
+                    assertNear(1.0F, obsidian.traversability(), "obsidian traversability");
+                    assertNear(0.0F, obsidian.stickiness(), "obsidian stickiness");
+                    TestAssertions.assertTrue(!obsidian.replaceable(), "obsidian should not be replaceable");
+                    TestAssertions.assertTrue(!obsidian.flammable(), "obsidian should not be flammable");
+                    TestAssertions.assertEquals(normalMobility, obsidian.mobility(), "obsidian mobility");
+                    TestAssertions.assertEquals(destroyMobility, torch.mobility(), "torch mobility");
+                    TestAssertions.assertEquals(pushOnlyMobility, glazedTerracotta.mobility(), "glazed terracotta mobility");
+
+                    TestAssertions.assertTrue(Float.isInfinite(bedrock.hardness()), "bedrock hardness should be infinite");
+                    TestAssertions.assertTrue(Float.isInfinite(bedrock.resistance()), "bedrock resistance should be infinite");
+                    assertNear(0.02F, ice.friction(), "ice friction");
+                    assertNear(0.4F, soulSand.traversability(), "soul sand traversability");
+                    assertNear(0.5F, honey.stickiness(), "honey stickiness");
+                    TestAssertions.assertTrue(planks.flammable(), "oak planks should be flammable");
+                    TestAssertions.assertTrue(shortGrass.replaceable(), "short grass should be replaceable");
+
+                    // 2. SimpleBlock template copying + custom overrides
+                    BlockUnit obsidianUnit = nexo.unit(obsidian);
+                    Color obsidianColor = TestAssertions.assertNotNull(obsidian.color(mapColor, obsidianUnit), "obsidian map color");
+                    SoundUnit obsidianSound = TestAssertions.assertNotNull(obsidian.sound(breakSound, obsidianUnit), "obsidian break sound");
+
+                    Vector3i copiedPos = new Vector3i(0, 70, 0);
+                    Vector3i customPos = new Vector3i(2, 70, 0);
+                    world.setBlock(copiedPos, nexo.unit(copiedBlock));
+                    world.setBlock(customPos, nexo.unit(customBlock));
+                    BlockUnit copiedUnit = TestAssertions.assertNotNull(world.getBlock(copiedPos), "copied block unit");
+                    BlockUnit customUnit = TestAssertions.assertNotNull(world.getBlock(customPos), "custom block unit");
+
+                    assertNear(500.0F, copiedBlock.hardness(), "copied hardness");
+                    assertNear(12.0F, copiedBlock.resistance(), "copied resistance");
+                    TestAssertions.assertEquals(normalMobility, copiedBlock.mobility(), "copied mobility");
+                    TestAssertions.assertEquals(obsidianColor, copiedBlock.color(mapColor, copiedUnit), "copied map color");
+                    SoundUnit copiedSound = TestAssertions.assertNotNull(copiedBlock.sound(breakSound, copiedUnit), "copied break sound");
+                    TestAssertions.assertEquals(obsidianSound.feature(), copiedSound.feature(), "copied break sound feature");
+
+                    assertNear(220.0F, customBlock.hardness(), "custom hardness");
+                    assertNear(6.0F, customBlock.resistance(), "custom resistance");
+                    TestAssertions.assertEquals(blockMobility, customBlock.mobility(), "custom mobility");
+                    TestAssertions.assertEquals(obsidianColor, customBlock.color(mapColor, customUnit), "custom inherited map color");
+                })
+                .build(), NexoTestMod.id("block_property"));
+    }
+
+    private static void assertNear(float expected, float actual, @NotNull String label) {
+        if (Math.abs(expected - actual) > EPSILON) {
+            throw new AssertionError(label + ": expected " + expected + " but got " + actual);
+        }
+    }
+
+}

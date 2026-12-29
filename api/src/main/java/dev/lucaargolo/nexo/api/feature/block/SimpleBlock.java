@@ -22,6 +22,11 @@ public class SimpleBlock extends BlockBase {
     private @Nullable LootBase loot = null;
 
     public SimpleBlock(@Nullable ModelResource resource) {
+        this(resource, null);
+    }
+
+    public SimpleBlock(@Nullable ModelResource resource, @Nullable BlockBase template) {
+        super(template);
         this.renderer = resource != null ? new ModelRenderer<>(resource) : null;
     }
 

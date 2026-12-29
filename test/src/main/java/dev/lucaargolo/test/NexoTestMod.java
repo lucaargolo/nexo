@@ -7,6 +7,7 @@ import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.test.test.AttributeModifierTest;
 import dev.lucaargolo.test.test.BlockLightTest;
+import dev.lucaargolo.test.test.BlockPropertyTest;
 import dev.lucaargolo.test.test.BlockShapeTest;
 import dev.lucaargolo.test.test.BlockSignalTest;
 import dev.lucaargolo.test.test.GltfModelTest;
@@ -53,6 +54,7 @@ public class NexoTestMod {
         BlockShapeTest.register(nexo, category);
         BlockLightTest.register(nexo, category);
         BlockSignalTest.register(nexo, category);
+        BlockPropertyTest.register(nexo, category);
     }
 
     public static @NotNull Location id(@NotNull String path) {

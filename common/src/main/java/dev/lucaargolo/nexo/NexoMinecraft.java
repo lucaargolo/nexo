@@ -696,6 +696,10 @@ public abstract class NexoMinecraft implements Nexo {
         return createBlockUnit(null, null, state, null, null);
     }
 
+    public @NotNull BlockUnit stateToUnit(@NotNull BlockBase block, @NotNull BlockState state) {
+        return Utils.loadPlatformClass(this, MinecraftBlockUnit.class, this, block, block.role(), null, null, state, null, null);
+    }
+
     public @NotNull FluidUnit stateToUnit(@NotNull FluidState state) {
         return fluidToUnit(null, null, state);
     }

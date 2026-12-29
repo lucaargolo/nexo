@@ -16,6 +16,8 @@ import dev.lucaargolo.nexo.api.platform.minecraft.feature.world.MinecraftWorlds;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.world.biome.MinecraftBiomes;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.world.decoration.MinecraftDecorations;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.world.structure.MinecraftStructures;
+import dev.lucaargolo.nexo.api.platform.minecraft.key.block.MinecraftBlockColors;
+import dev.lucaargolo.nexo.api.platform.minecraft.key.block.MinecraftBlockMobilities;
 import dev.lucaargolo.nexo.api.platform.minecraft.key.block.MinecraftBlockShapes;
 import dev.lucaargolo.nexo.api.platform.minecraft.key.block.MinecraftBlockSounds;
 import dev.lucaargolo.nexo.api.platform.minecraft.key.fluid.MinecraftFluidSounds;
@@ -80,6 +82,10 @@ public interface MinecraftPlatform {
     @NotNull MinecraftBlockShapes blockShapes();
 
     @NotNull MinecraftBlockSounds blockSounds();
+
+    @NotNull MinecraftBlockColors blockColors();
+
+    @NotNull MinecraftBlockMobilities blockMobilities();
 
     @NotNull MinecraftFluidSounds fluidSounds();
 

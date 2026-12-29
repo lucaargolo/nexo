@@ -18,6 +18,8 @@ import dev.lucaargolo.nexo.api.platform.minecraft.feature.world.MinecraftWorlds;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.world.biome.MinecraftBiomes;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.world.decoration.MinecraftDecorations;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.world.structure.MinecraftStructures;
+import dev.lucaargolo.nexo.api.platform.minecraft.key.block.MinecraftBlockColors;
+import dev.lucaargolo.nexo.api.platform.minecraft.key.block.MinecraftBlockMobilities;
 import dev.lucaargolo.nexo.api.platform.minecraft.key.block.MinecraftBlockShapes;
 import dev.lucaargolo.nexo.api.platform.minecraft.key.block.MinecraftBlockSounds;
 import dev.lucaargolo.nexo.api.platform.minecraft.key.fluid.MinecraftFluidSounds;
@@ -94,6 +96,8 @@ public final class MinecraftPlatformImpl implements MinecraftPlatform {
 
     private final @NotNull MinecraftBlockShapes blockShapes;
     private final @NotNull MinecraftBlockSounds blockSounds;
+    private final @NotNull MinecraftBlockColors blockColors;
+    private final @NotNull MinecraftBlockMobilities blockMobilities;
     private final @NotNull MinecraftFluidSounds fluidSounds;
     private final @NotNull MinecraftSoundChannels soundChannels;
     private final @NotNull MinecraftBiomeColors biomeColors;
@@ -140,6 +144,8 @@ public final class MinecraftPlatformImpl implements MinecraftPlatform {
         this.worlds = new MinecraftWorldsImpl(nexo);
         this.blockShapes = new BlockShapes(nexo);
         this.blockSounds = new BlockSounds(nexo);
+        this.blockColors = new BlockColors(nexo);
+        this.blockMobilities = new BlockMobilities(nexo);
         this.fluidSounds = new FluidSounds(nexo);
         this.soundChannels = new SoundChannels(nexo);
         this.biomeColors = new BiomeColors(nexo);
@@ -249,6 +255,16 @@ public final class MinecraftPlatformImpl implements MinecraftPlatform {
     @Override
     public @NotNull MinecraftBlockSounds blockSounds() {
         return this.blockSounds;
+    }
+
+    @Override
+    public @NotNull MinecraftBlockColors blockColors() {
+        return this.blockColors;
+    }
+
+    @Override
+    public @NotNull MinecraftBlockMobilities blockMobilities() {
+        return this.blockMobilities;
     }
 
     @Override
@@ -460,6 +476,64 @@ public final class MinecraftPlatformImpl implements MinecraftPlatform {
         @Override
         public @NotNull Key<Key.BlockSound> fall() {
             return this.fall;
+        }
+
+    }
+
+    private static final class BlockColors implements MinecraftBlockColors {
+
+        private final @NotNull Key<Key.BlockColor> map;
+
+        private BlockColors(@NotNull NexoMinecraft nexo) {
+            this.map = nexo.createKey("minecraft", "map");
+        }
+
+        @Override
+        public @NotNull Key<Key.BlockColor> map() {
+            return this.map;
+        }
+
+    }
+
+    private static final class BlockMobilities implements MinecraftBlockMobilities {
+
+        private final @NotNull Key<Key.BlockMobility> normal;
+        private final @NotNull Key<Key.BlockMobility> destroy;
+        private final @NotNull Key<Key.BlockMobility> block;
+        private final @NotNull Key<Key.BlockMobility> ignore;
+        private final @NotNull Key<Key.BlockMobility> pushOnly;
+
+        private BlockMobilities(@NotNull NexoMinecraft nexo) {
+            this.normal = nexo.createKey("minecraft", "normal");
+            this.destroy = nexo.createKey("minecraft", "destroy");
+            this.block = nexo.createKey("minecraft", "block");
+            this.ignore = nexo.createKey("minecraft", "ignore");
+            this.pushOnly = nexo.createKey("minecraft", "push_only");
+        }
+
+        @Override
+        public @NotNull Key<Key.BlockMobility> normal() {
+            return this.normal;
+        }
+
+        @Override
+        public @NotNull Key<Key.BlockMobility> destroy() {
+            return this.destroy;
+        }
+
+        @Override
+        public @NotNull Key<Key.BlockMobility> block() {
+            return this.block;
+        }
+
+        @Override
+        public @NotNull Key<Key.BlockMobility> ignore() {
+            return this.ignore;
+        }
+
+        @Override
+        public @NotNull Key<Key.BlockMobility> pushOnly() {
+            return this.pushOnly;
         }
 
     }

@@ -16,6 +16,7 @@ import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Interaction;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Light;
@@ -69,6 +70,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -202,7 +205,8 @@ public class MinecraftBlock extends BlockBase {
 
     @Override
     public @Nullable SoundUnit sound(@NotNull Key<Key.BlockSound> type, @NotNull BlockUnit block) {
-        SoundType soundType = ((MinecraftBlockUnit) block).get().getSoundType();
+        BlockState state = block.feature() == this ? ((MinecraftBlockUnit) block).get() : identity(this).value().defaultBlockState();
+        SoundType soundType = state.getSoundType();
         var blockSounds = this.nexo.minecraft().blockSounds();
         SoundEvent event;
         if (type.equals(blockSounds.breakSound())) {
@@ -220,6 +224,16 @@ public class MinecraftBlock extends BlockBase {
         }
         SoundBase sound = MinecraftFeature.SOUND.convert(this.nexo, event);
         return this.nexo.unit(sound, soundType.getVolume(), soundType.getPitch());
+    }
+
+    @Override
+    public @Nullable Color color(@NotNull Key<Key.BlockColor> type, @NotNull BlockUnit block) {
+        if (type.equals(this.nexo.minecraft().blockColors().map())) {
+            BlockState state = block.feature() == this ? ((MinecraftBlockUnit) block).get() : identity(this).value().defaultBlockState();
+            MapColor mapColor = state.getMapColor(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+            return mapColor == MapColor.NONE ? null : Color.ofRgb(mapColor.col);
+        }
+        return null;
     }
 
     @Override
@@ -263,6 +277,56 @@ public class MinecraftBlock extends BlockBase {
             return MinecraftSignal.fromRedstone(max);
         }
         return 0.0F;
+    }
+
+    @Override
+    public float hardness() {
+        float destroyTime = identity(this).value().defaultDestroyTime();
+        return destroyTime < 0.0F ? Float.POSITIVE_INFINITY : destroyTime * 10.0F;
+    }
+
+    @Override
+    public float resistance() {
+        float resistance = identity(this).value().getExplosionResistance();
+        return resistance >= 3_600_000.0F ? Float.POSITIVE_INFINITY : resistance * 0.01F;
+    }
+
+    @Override
+    public float friction() {
+        return 1.0F - identity(this).value().getFriction();
+    }
+
+    @Override
+    public float traversability() {
+        return identity(this).value().getSpeedFactor();
+    }
+
+    @Override
+    public float stickiness() {
+        return 1.0F - identity(this).value().getJumpFactor();
+    }
+
+    @Override
+    public boolean replaceable() {
+        return identity(this).value().defaultBlockState().canBeReplaced();
+    }
+
+    @Override
+    public boolean flammable() {
+        return identity(this).value().defaultBlockState().ignitedByLava();
+    }
+
+    @Override
+    public @Nullable Key<Key.BlockMobility> mobility() {
+        PushReaction reaction = identity(this).value().defaultBlockState().getPistonPushReaction();
+        var mobilities = this.nexo.minecraft().blockMobilities();
+        return switch (reaction) {
+            case NORMAL -> mobilities.normal();
+            case DESTROY -> mobilities.destroy();
+            case BLOCK -> mobilities.block();
+            case IGNORE -> mobilities.ignore();
+            case PUSH_ONLY -> mobilities.pushOnly();
+        };
     }
 
     public static BlockBase register(NexoMinecraft nexo, BlockBase block) {
@@ -392,12 +456,7 @@ public class MinecraftBlock extends BlockBase {
             }
             return MinecraftLoot.generateBlockDrops(nexo, loot, state, builder);
         });
-        boolean overridesSound;
-        try {
-            overridesSound = block.getClass().getMethod("sound", Key.class, BlockUnit.class).getDeclaringClass() != BlockBase.class;
-        } catch (NoSuchMethodException e) {
-            overridesSound = false;
-        }
+        boolean overridesSound = hasTemplateOverride(block, "sound", Key.class, BlockUnit.class);
         if (overridesSound) {
             extender.override("getSoundType", SoundType.class, BlockState.class, (@NotNull var feature, @NotNull var superCall, @NotNull var state) -> {
                 SoundType base = Objects.requireNonNull(superCall.apply(feature, state));
@@ -621,10 +680,38 @@ public class MinecraftBlock extends BlockBase {
             });
         }
         BlockBehaviour.Properties properties = BlockBehaviour.Properties.of();
+        float hardness = block.hardness();
+        float destroyTime = Float.isInfinite(hardness) || hardness < 0.0F ? -1.0F : hardness / 10.0F;
+        float resistance = block.resistance();
+        float explosionResistance = Float.isInfinite(resistance) ? 3_600_000.0F : Math.max(0.0F, resistance * 100.0F);
+        properties.strength(destroyTime, explosionResistance);
+        properties.friction(Math.clamp(1.0F - block.friction(), 0.0F, 1.0F));
+        properties.speedFactor(Math.max(0.0F, block.traversability()));
+        properties.jumpFactor(Math.max(0.0F, 1.0F - block.stickiness()));
+        if (block.replaceable()) {
+            properties.replaceable();
+        }
+        if (block.flammable()) {
+            properties.ignitedByLava();
+        }
+        Key<Key.BlockMobility> mobility = block.mobility();
+        if (mobility != null) {
+            properties.pushReaction(toPushReaction(nexo, mobility));
+        }
+        if (hasTemplateOverride(block, "color", Key.class, BlockUnit.class)) {
+            Key<Key.BlockColor> mapColorKey = Objects.requireNonNull(nexo.minecraft().blockColors().map());
+            properties.mapColor(state -> {
+                Color color = block.color(mapColorKey, nexo.stateToUnit(block, state));
+                return color != null ? nearestMapColor(color) : MapColor.NONE;
+            });
+        }
+        if (overridesShape) {
+            properties.noOcclusion();
+        }
         if (dynamicLight) {
             properties.lightLevel(state -> state.getValue(LIGHT_EMISSION));
         } else if (overridesLight) {
-            properties.lightLevel(state -> MinecraftLight.toBlockEmission(block.light(nexo.stateToUnit(state))));
+            properties.lightLevel(state -> MinecraftLight.toBlockEmission(block.light(nexo.stateToUnit(block, state))));
         }
         if (factory != null) {
             return factory.apply(properties);
@@ -634,6 +721,58 @@ public class MinecraftBlock extends BlockBase {
 
     public static @NotNull BlockEntityType<?> blockEntityType(@NotNull BlockBase block) {
         return identity(block).entityHolder().value();
+    }
+
+    private static @NotNull PushReaction toPushReaction(@NotNull NexoMinecraft nexo, @NotNull Key<Key.BlockMobility> mobility) {
+        var mobilities = nexo.minecraft().blockMobilities();
+        if (mobility.equals(mobilities.destroy())) {
+            return PushReaction.DESTROY;
+        }
+        if (mobility.equals(mobilities.block())) {
+            return PushReaction.BLOCK;
+        }
+        if (mobility.equals(mobilities.ignore())) {
+            return PushReaction.IGNORE;
+        }
+        if (mobility.equals(mobilities.pushOnly())) {
+            return PushReaction.PUSH_ONLY;
+        }
+        return PushReaction.NORMAL;
+    }
+
+    private static @NotNull MapColor nearestMapColor(@NotNull Color color) {
+        int r = color.red();
+        int g = color.green();
+        int b = color.blue();
+        MapColor best = MapColor.NONE;
+        int bestDist = Integer.MAX_VALUE;
+        for (int i = 1; i < 64; i++) {
+            MapColor candidate = MapColor.byId(i);
+            if (candidate == MapColor.NONE) {
+                continue;
+            }
+            int col = candidate.col;
+            int dr = r - ((col >> 16) & 0xFF);
+            int dg = g - ((col >> 8) & 0xFF);
+            int db = b - (col & 0xFF);
+            int dist = dr * dr + dg * dg + db * db;
+            if (dist < bestDist) {
+                bestDist = dist;
+                best = candidate;
+            }
+        }
+        return best;
+    }
+
+    private static boolean hasTemplateOverride(@NotNull BlockBase block, @NotNull String methodName, @NotNull Class<?>... paramTypes) {
+        for (BlockBase current = block; current != null; current = current.template()) {
+            try {
+                if (current.getClass().getMethod(methodName, paramTypes).getDeclaringClass() != BlockBase.class) {
+                    return true;
+                }
+            } catch (NoSuchMethodException ignored) {}
+        }
+        return false;
     }
 
     private static @NotNull Direction toDirection(@NotNull Orientation orientation) {
