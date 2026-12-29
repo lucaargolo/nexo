@@ -1,6 +1,10 @@
 package dev.lucaargolo.nexo.api.resource.audio;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.audio.loader.AudioLoader;
+import dev.lucaargolo.nexo.api.resource.audio.loader.Mp3AudioLoader;
+import dev.lucaargolo.nexo.api.resource.audio.loader.OggAudioLoader;
+import dev.lucaargolo.nexo.api.resource.audio.loader.WavAudioLoader;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;

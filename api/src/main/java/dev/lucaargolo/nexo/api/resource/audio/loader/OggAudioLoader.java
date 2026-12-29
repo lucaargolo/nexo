@@ -1,4 +1,4 @@
-package dev.lucaargolo.nexo.api.resource.audio;
+package dev.lucaargolo.nexo.api.resource.audio.loader;
 
 import com.jcraft.jogg.Packet;
 import com.jcraft.jogg.Page;
@@ -9,6 +9,7 @@ import com.jcraft.jorbis.Comment;
 import com.jcraft.jorbis.DspState;
 import com.jcraft.jorbis.Info;
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.audio.Audio;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 

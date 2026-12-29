@@ -2,6 +2,8 @@ package dev.lucaargolo.nexo.api.resource.language;
 
 import com.google.gson.Gson;
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.language.loader.JsonLanguageLoader;
+import dev.lucaargolo.nexo.api.resource.language.loader.LanguageLoader;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;

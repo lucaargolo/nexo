@@ -1,12 +1,13 @@
-package dev.lucaargolo.nexo.api.resource.language;
+package dev.lucaargolo.nexo.api.resource.audio.loader;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.audio.Audio;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
-public interface LanguageLoader {
+public interface AudioLoader {
 
     boolean supports(@NotNull Location path);
 
@@ -26,6 +27,6 @@ public interface LanguageLoader {
         return extensions().stream().map(path::withPathSuffix).toList();
     }
 
-    @NotNull Language load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) throws Exception;
+    @NotNull Audio load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) throws Exception;
 
 }

@@ -1,9 +1,10 @@
-package dev.lucaargolo.nexo.api.resource.language;
+package dev.lucaargolo.nexo.api.resource.language.loader;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 
