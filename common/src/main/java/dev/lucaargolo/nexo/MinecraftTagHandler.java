@@ -3,18 +3,26 @@ package dev.lucaargolo.nexo;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.event.TagLoadEvent;
 import dev.lucaargolo.nexo.api.feature.Feature;
+import dev.lucaargolo.nexo.api.feature.block.BlockBase;
+import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.unit.Unit;
+import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
+import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
+import dev.lucaargolo.nexo.feature.block.MinecraftBlock;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagEntry;
 import net.minecraft.tags.TagKey;
 import net.minecraft.tags.TagLoader;
+import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -45,6 +53,7 @@ public final class MinecraftTagHandler {
     private final @NotNull Map<Feature.Type<?, ?>, Map<Feature.Tag, List<Consumer<Feature.Tag.Builder<?>>>>> mutations = new ConcurrentHashMap<>();
     private final @NotNull Set<Feature.Type<?, ?>> loadedRegistryTypes = ConcurrentHashMap.newKeySet();
     private final @NotNull Map<Feature.Type<?, ?>, Map<Feature.Tag, LocalBucket<?>>> localCache = new ConcurrentHashMap<>();
+    private @Nullable Map<ResourceLocation, Collection<?>> buildingBlockTags;
 
     public MinecraftTagHandler(@NotNull NexoMinecraft nexo) {
         this.nexo = Objects.requireNonNull(nexo, "nexo");
@@ -55,6 +64,10 @@ public final class MinecraftTagHandler {
             }
         }
         this.directoryToType = Map.copyOf(dirs);
+    }
+
+    public boolean isBuildingBlockTags() {
+        return this.buildingBlockTags != null;
     }
 
     public void recordInitialTags(@NotNull Feature<?, ?> feature) {
@@ -174,6 +187,15 @@ public final class MinecraftTagHandler {
         return buckets.isEmpty() ? null : buckets;
     }
 
+    public boolean isInBuildingBlockTag(@NotNull ResourceLocation tagId, @NotNull Holder<Block> holder) {
+        Map<ResourceLocation, Collection<?>> tags = this.buildingBlockTags;
+        if (tags == null) {
+            return false;
+        }
+        Collection<?> members = tags.get(tagId);
+        return members != null && members.contains(holder);
+    }
+
     public <T> @NotNull Map<ResourceLocation, Collection<T>> afterTagLoaderBuild(
             @NotNull String directory,
             @NotNull Map<ResourceLocation, Collection<T>> built,
@@ -183,42 +205,116 @@ public final class MinecraftTagHandler {
         if (mcType != null) {
             this.loadedRegistryTypes.add(mcType.featureType());
         }
-        if (!(pending instanceof Map<?, ?> raw) || raw.isEmpty()) {
-            return built;
-        }
-
         Map<ResourceLocation, Collection<T>> updated = new HashMap<>(built);
-        for (Map.Entry<?, ?> entry : raw.entrySet()) {
-            if (!(entry.getKey() instanceof ResourceLocation tagKey) || !(entry.getValue() instanceof LoaderBucket<?> bucket)) {
-                continue;
-            }
-            Collection<T> members = updated.get(tagKey);
-            if (members == null || members.isEmpty()) {
-                continue;
-            }
-            Set<T> blocked = new HashSet<>();
-            for (ResourceLocation removedTag : bucket.removedTags) {
-                Collection<T> removedMembers = built.get(removedTag);
-                if (removedMembers != null) {
-                    blocked.addAll(removedMembers);
-                }
-            }
-            Set<T> filtered = new LinkedHashSet<>();
-            for (T member : members) {
-                if (blocked.contains(member)) {
+        boolean modified = false;
+        if (pending instanceof Map<?, ?> raw && !raw.isEmpty()) {
+            for (Map.Entry<?, ?> entry : raw.entrySet()) {
+                if (!(entry.getKey() instanceof ResourceLocation tagKey) || !(entry.getValue() instanceof LoaderBucket<?> bucket)) {
                     continue;
                 }
-                ResourceLocation rl = member instanceof Holder<?> h ? h.unwrapKey().map(ResourceKey::location).orElse(null) : null;
-                if (rl != null && bucket.removedElements.contains(rl)) {
+                Collection<T> members = updated.get(tagKey);
+                if (members == null || members.isEmpty()) {
                     continue;
                 }
-                filtered.add(member);
-            }
-            if (filtered.size() != members.size()) {
-                updated.put(tagKey, Collections.unmodifiableSet(filtered));
+                Set<T> blocked = new HashSet<>();
+                for (ResourceLocation removedTag : bucket.removedTags) {
+                    Collection<T> removedMembers = built.get(removedTag);
+                    if (removedMembers != null) {
+                        blocked.addAll(removedMembers);
+                    }
+                }
+                Set<T> filtered = new LinkedHashSet<>();
+                for (T member : members) {
+                    if (blocked.contains(member)) {
+                        continue;
+                    }
+                    ResourceLocation rl = member instanceof Holder<?> h ? h.unwrapKey().map(ResourceKey::location).orElse(null) : null;
+                    if (rl != null && bucket.removedElements.contains(rl)) {
+                        continue;
+                    }
+                    filtered.add(member);
+                }
+                if (filtered.size() != members.size()) {
+                    updated.put(tagKey, Collections.unmodifiableSet(filtered));
+                    modified = true;
+                }
             }
         }
-        return Collections.unmodifiableMap(updated);
+        if (mcType != null && mcType.featureType() == Feature.Type.BLOCK) {
+            Map<ResourceLocation, Collection<?>> snapshot = new HashMap<>(updated);
+            this.buildingBlockTags = snapshot;
+            try {
+                if (this.injectExtractabilityTags(updated)) {
+                    modified = true;
+                }
+            } finally {
+                this.buildingBlockTags = null;
+            }
+        }
+        return modified ? Collections.unmodifiableMap(updated) : built;
+    }
+
+    private <T> boolean injectExtractabilityTags(@NotNull Map<ResourceLocation, Collection<T>> updated) {
+        var items = this.nexo.minecraft().items();
+        ToolProbe[] probes = {
+            new ToolProbe(
+                    BlockTags.MINEABLE_WITH_PICKAXE.location(),
+                    items.woodenPickaxe(),
+                    items.stonePickaxe(),
+                    items.ironPickaxe(),
+                    items.diamondPickaxe(),
+                    items.netheritePickaxe()
+            ),
+            new ToolProbe(BlockTags.MINEABLE_WITH_AXE.location(), items.woodenAxe(), items.stoneAxe(), items.ironAxe(), items.diamondAxe(), items.netheriteAxe()),
+            new ToolProbe(
+                    BlockTags.MINEABLE_WITH_SHOVEL.location(),
+                    items.woodenShovel(),
+                    items.stoneShovel(),
+                    items.ironShovel(),
+                    items.diamondShovel(),
+                    items.netheriteShovel()
+            ),
+            new ToolProbe(BlockTags.MINEABLE_WITH_HOE.location(), items.woodenHoe(), items.stoneHoe(), items.ironHoe(), items.diamondHoe(), items.netheriteHoe())
+        };
+        Class<T> elementType = Nexo.type(Object.class);
+        boolean modified = false;
+        for (BlockBase block : MinecraftFeature.BLOCK.values()) {
+            if (block instanceof MinecraftBlock || !MinecraftBlock.hasExtractability(block)) {
+                continue;
+            }
+            Block mcBlock = MinecraftFeature.BLOCK.convert(block);
+            Holder<Block> holder = BuiltInRegistries.BLOCK.wrapAsHolder(mcBlock);
+            T entry = elementType.cast(holder);
+            BlockUnit unit = this.nexo.unit(block);
+            float bare = block.extractability(unit, null, null);
+            float effectiveThreshold = bare <= 0.0F ? 0.0F : Math.max(bare, 1.0F);
+            int minRequiredTier = Integer.MAX_VALUE;
+            for (ToolProbe probe : probes) {
+                ItemUnit netherite = probe.netherite != null ? this.nexo.unit(probe.netherite) : null;
+                if (netherite == null || block.extractability(unit, null, netherite) <= effectiveThreshold) {
+                    continue;
+                }
+                if (addTagMember(updated, probe.mineableTag, entry)) {
+                    modified = true;
+                }
+                if (bare <= 0.0F) {
+                    int tier = probeMinimumTier(this.nexo, block, unit, probe);
+                    minRequiredTier = Math.min(minRequiredTier, tier);
+                }
+            }
+            if (bare <= 0.0F) {
+                ResourceLocation needsTag = switch (minRequiredTier) {
+                    case 1 -> BlockTags.NEEDS_STONE_TOOL.location();
+                    case 2 -> BlockTags.NEEDS_IRON_TOOL.location();
+                    case 3 -> BlockTags.NEEDS_DIAMOND_TOOL.location();
+                    default -> null;
+                };
+                if (needsTag != null && addTagMember(updated, needsTag, entry)) {
+                    modified = true;
+                }
+            }
+        }
+        return modified;
     }
 
     private void addMutation(@NotNull Feature.Type<?, ?> type, @NotNull Feature.Tag tag, @NotNull Consumer<Feature.Tag.Builder<?>> consumer) {
@@ -317,9 +413,45 @@ public final class MinecraftTagHandler {
         return false;
     }
 
+    private static <T> boolean addTagMember(@NotNull Map<ResourceLocation, Collection<T>> updated, @NotNull ResourceLocation tagId, @NotNull T member) {
+        Collection<T> existing = updated.get(tagId);
+        if (existing != null && existing.contains(member)) {
+            return false;
+        }
+        Set<T> next = existing != null ? new LinkedHashSet<>(existing) : new LinkedHashSet<>();
+        next.add(member);
+        updated.put(tagId, Collections.unmodifiableSet(next));
+        return true;
+    }
+
+    private static int probeMinimumTier(@NotNull NexoMinecraft nexo, @NotNull BlockBase block, @NotNull BlockUnit unit, @NotNull ToolProbe probe) {
+        if (probe.wooden != null && block.extractability(unit, null, nexo.unit(probe.wooden)) > 0.0F) {
+            return 0;
+        }
+        if (probe.stone != null && block.extractability(unit, null, nexo.unit(probe.stone)) > 0.0F) {
+            return 1;
+        }
+        if (probe.iron != null && block.extractability(unit, null, nexo.unit(probe.iron)) > 0.0F) {
+            return 2;
+        }
+        if (probe.diamond != null && block.extractability(unit, null, nexo.unit(probe.diamond)) > 0.0F) {
+            return 3;
+        }
+        return Integer.MAX_VALUE;
+    }
+
     private static <T extends Feature<?, ?>, M> @Nullable Holder<M> holderOf(@NotNull MinecraftFeature.Type<T, M> mcType, @NotNull Feature<?, ?> feature) {
         return mcType.holderOrNull(Nexo.<T>type(Feature.class).cast(feature));
     }
+
+    private record ToolProbe(
+            @NotNull ResourceLocation mineableTag,
+            @Nullable ItemBase wooden,
+            @Nullable ItemBase stone,
+            @Nullable ItemBase iron,
+            @Nullable ItemBase diamond,
+            @Nullable ItemBase netherite
+    ) {}
 
     private static final class LoaderBucket<T extends Feature<T, ?>> implements Feature.Tag.Builder<T> {
         final List<TagLoader.EntryWithSource> entries;

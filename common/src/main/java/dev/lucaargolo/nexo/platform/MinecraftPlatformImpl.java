@@ -45,8 +45,10 @@ import dev.lucaargolo.nexo.api.platform.minecraft.tag.item.MinecraftItemTags;
 import dev.lucaargolo.nexo.api.platform.minecraft.tag.recipe.MinecraftRecipeTags;
 import dev.lucaargolo.nexo.api.platform.minecraft.tag.world.biome.MinecraftBiomeTags;
 import dev.lucaargolo.nexo.api.platform.minecraft.tag.world.structure.MinecraftStructureTags;
+import dev.lucaargolo.nexo.api.platform.minecraft.tool.MinecraftTools;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.platform.minecraft.color.MinecraftColorsImpl;
+import dev.lucaargolo.nexo.platform.minecraft.tool.MinecraftToolsImpl;
 import dev.lucaargolo.nexo.platform.minecraft.feature.block.MinecraftBlocksImpl;
 import dev.lucaargolo.nexo.platform.minecraft.feature.data.MinecraftAttributesImpl;
 import dev.lucaargolo.nexo.platform.minecraft.feature.data.MinecraftDataImpl;
@@ -125,6 +127,7 @@ public final class MinecraftPlatformImpl implements MinecraftPlatform {
     private final @NotNull MinecraftStructureTags structureTags;
 
     private final @NotNull MinecraftColors colors;
+    private final @NotNull MinecraftTools tools;
 
     public MinecraftPlatformImpl(@NotNull NexoMinecraft nexo) {
         this.blocks = new MinecraftBlocksImpl(nexo);
@@ -170,6 +173,7 @@ public final class MinecraftPlatformImpl implements MinecraftPlatform {
         this.biomeTags = new MinecraftBiomeTagsImpl();
         this.structureTags = new MinecraftStructureTagsImpl();
         this.colors = new MinecraftColorsImpl(nexo);
+        this.tools = new MinecraftToolsImpl(nexo);
     }
 
     @Override
@@ -385,6 +389,11 @@ public final class MinecraftPlatformImpl implements MinecraftPlatform {
     @Override
     public @NotNull MinecraftColors colors() {
         return this.colors;
+    }
+
+    @Override
+    public @NotNull MinecraftTools tools() {
+        return this.tools;
     }
 
     private static final class BlockShapes implements MinecraftBlockShapes {

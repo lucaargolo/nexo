@@ -43,6 +43,7 @@ import dev.lucaargolo.nexo.api.platform.minecraft.tag.item.MinecraftItemTags;
 import dev.lucaargolo.nexo.api.platform.minecraft.tag.recipe.MinecraftRecipeTags;
 import dev.lucaargolo.nexo.api.platform.minecraft.tag.world.biome.MinecraftBiomeTags;
 import dev.lucaargolo.nexo.api.platform.minecraft.tag.world.structure.MinecraftStructureTags;
+import dev.lucaargolo.nexo.api.platform.minecraft.tool.MinecraftTools;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 
@@ -134,5 +135,7 @@ public interface MinecraftPlatform {
     @NotNull MinecraftStructureTags structureTags();
 
     @NotNull MinecraftColors colors();
+
+    @NotNull MinecraftTools tools();
 
 }

@@ -29,6 +29,7 @@ import dev.lucaargolo.nexo.feature.data.MinecraftPropertyData;
 import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
 import dev.lucaargolo.nexo.feature.sound.MinecraftSound;
 import dev.lucaargolo.nexo.mixed.ExtendedLightMixed;
+import dev.lucaargolo.nexo.mixed.ExtractableBlockMixed;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
 import dev.lucaargolo.nexo.unit.block.MinecraftBlockUnit;
 import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
@@ -41,21 +42,29 @@ import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffectUtil;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.Level;
@@ -327,6 +336,13 @@ public class MinecraftBlock extends BlockBase {
             case IGNORE -> mobilities.ignore();
             case PUSH_ONLY -> mobilities.pushOnly();
         };
+    }
+
+    @Override
+    public float extractability(@NotNull BlockUnit block, @Nullable EntityUnit entity, @Nullable ItemUnit item) {
+        BlockState state = block.feature() == this ? ((MinecraftBlockUnit) block).get() : identity(this).value().defaultBlockState();
+        ItemStack stack = item != null ? ((MinecraftItemUnit) item).get() : ItemStack.EMPTY;
+        return evaluateVanillaExtractability(this.nexo, state, stack);
     }
 
     public static BlockBase register(NexoMinecraft nexo, BlockBase block) {
@@ -679,6 +695,36 @@ public class MinecraftBlock extends BlockBase {
                 }
             });
         }
+        boolean overridesExtractability = hasExtractability(block);
+        if (overridesExtractability) {
+            extender.implement(ExtractableBlockMixed.class, feature -> (state, player) -> {
+                BlockUnit unit = nexo.stateToUnit(block, state);
+                if (player == null) {
+                    return block.extractability(unit, null, null) > 0.0F;
+                }
+                EntityUnit entity = nexo.entityToUnit(player);
+                ItemStack held = player.getMainHandItem();
+                ItemUnit item = held.isEmpty() ? null : nexo.stackToUnit(held);
+                return block.extractability(unit, entity, item) > 0.0F;
+            });
+            extender.override("getDestroyProgress", float.class, BlockState.class, Player.class, BlockGetter.class, BlockPos.class, (@NotNull var feature, @NotNull var superCall, @NotNull var state, @NotNull var player, @NotNull var level, @NotNull var pos) -> {
+                float destroyTime = state.getDestroySpeed(level, pos);
+                if (destroyTime == -1.0F) {
+                    return 0.0F;
+                }
+                BlockUnit unit = blockUnitForShape(nexo, level, pos, state);
+                EntityUnit entity = nexo.entityToUnit(player);
+                ItemStack held = player.getMainHandItem();
+                ItemUnit item = held.isEmpty() ? null : nexo.stackToUnit(held);
+                float extractability = block.extractability(unit, entity, item);
+                if (extractability <= 0.0F) {
+                    float speed = applyPlayerDestroyModifiers(player, 1.0F);
+                    return speed / destroyTime / 100.0F;
+                }
+                float speed = applyPlayerDestroyModifiers(player, extractability);
+                return speed / destroyTime / 30.0F;
+            });
+        }
         BlockBehaviour.Properties properties = BlockBehaviour.Properties.of();
         float hardness = block.hardness();
         float destroyTime = Float.isInfinite(hardness) || hardness < 0.0F ? -1.0F : hardness / 10.0F;
@@ -721,6 +767,79 @@ public class MinecraftBlock extends BlockBase {
 
     public static @NotNull BlockEntityType<?> blockEntityType(@NotNull BlockBase block) {
         return identity(block).entityHolder().value();
+    }
+
+    public static boolean hasExtractability(@NotNull BlockBase block) {
+        return hasTemplateOverride(block, "extractability", BlockUnit.class, EntityUnit.class, ItemUnit.class);
+    }
+
+    public static float evaluateVanillaExtractability(@NotNull NexoMinecraft nexo, @NotNull BlockState state, @NotNull ItemStack stack) {
+        if (nexo.getTagHandler().isBuildingBlockTags()) {
+            return evaluateExtractabilityDuringTagBuild(nexo, state, stack);
+        }
+        boolean canHarvest = !state.requiresCorrectToolForDrops() || stack.isCorrectToolForDrops(state);
+        return canHarvest ? stack.getDestroySpeed(state) : 0.0F;
+    }
+
+    private static float evaluateExtractabilityDuringTagBuild(@NotNull NexoMinecraft nexo, @NotNull BlockState state, @NotNull ItemStack stack) {
+        Tool tool = stack.get(DataComponents.TOOL);
+        if (tool == null) {
+            return state.requiresCorrectToolForDrops() ? 0.0F : 1.0F;
+        }
+        Holder<Block> holder = state.getBlockHolder();
+        boolean canHarvest = !state.requiresCorrectToolForDrops();
+        if (!canHarvest) {
+            for (Tool.Rule rule : tool.rules()) {
+                if (rule.correctForDrops().isPresent() && matchesDuringTagBuild(nexo, rule.blocks(), holder)) {
+                    canHarvest = rule.correctForDrops().get();
+                    break;
+                }
+            }
+        }
+        if (!canHarvest) {
+            return 0.0F;
+        }
+        for (Tool.Rule rule : tool.rules()) {
+            if (rule.speed().isPresent() && matchesDuringTagBuild(nexo, rule.blocks(), holder)) {
+                return rule.speed().get();
+            }
+        }
+        return tool.defaultMiningSpeed();
+    }
+
+    private static boolean matchesDuringTagBuild(@NotNull NexoMinecraft nexo, @NotNull HolderSet<Block> blocks, @NotNull Holder<Block> holder) {
+        if (blocks instanceof HolderSet.Named<Block> named) {
+            return nexo.getTagHandler().isInBuildingBlockTag(named.key().location(), holder);
+        }
+        return blocks.contains(holder);
+    }
+
+    private static float applyPlayerDestroyModifiers(@NotNull Player player, float baseSpeed) {
+        float speed = baseSpeed;
+        if (speed > 1.0F) {
+            speed += (float) player.getAttributeValue(Attributes.MINING_EFFICIENCY);
+        }
+        if (MobEffectUtil.hasDigSpeed(player)) {
+            speed *= 1.0F + (float) (MobEffectUtil.getDigSpeedAmplification(player) + 1) * 0.2F;
+        }
+        MobEffectInstance fatigue = player.getEffect(MobEffects.DIG_SLOWDOWN);
+        if (fatigue != null) {
+            float penalty = switch (fatigue.getAmplifier()) {
+                case 0 -> 0.3F;
+                case 1 -> 0.09F;
+                case 2 -> 0.0027F;
+                default -> 8.1E-4F;
+            };
+            speed *= penalty;
+        }
+        speed *= (float) player.getAttributeValue(Attributes.BLOCK_BREAK_SPEED);
+        if (player.isEyeInFluid(FluidTags.WATER)) {
+            speed *= (float) player.getAttributeValue(Attributes.SUBMERGED_MINING_SPEED);
+        }
+        if (!player.onGround()) {
+            speed /= 5.0F;
+        }
+        return speed;
     }
 
     private static @NotNull PushReaction toPushReaction(@NotNull NexoMinecraft nexo, @NotNull Key<Key.BlockMobility> mobility) {

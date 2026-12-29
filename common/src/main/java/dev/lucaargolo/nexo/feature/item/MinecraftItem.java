@@ -10,14 +10,17 @@ import dev.lucaargolo.nexo.api.render.Graphics3D;
 import dev.lucaargolo.nexo.api.render.StaticRenderer;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
+import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.util.Interaction;
 
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
-
+import dev.lucaargolo.nexo.feature.block.MinecraftBlock;
 import dev.lucaargolo.nexo.feature.data.MinecraftData;
 import dev.lucaargolo.nexo.render.font.MinecraftText;
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
+import dev.lucaargolo.nexo.unit.block.MinecraftBlockUnit;
+import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
 import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -39,6 +42,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -96,6 +100,13 @@ public class MinecraftItem extends ItemBase {
     public @Nullable StaticRenderer<Graphics3D, ItemUnit> renderer() {
         // Minecraft-backed features are created from vanilla holders and carry no user-supplied renderer.
         return null;
+    }
+
+    @Override
+    public float extractability(@NotNull ItemUnit item, @Nullable EntityUnit entity, @NotNull BlockUnit block) {
+        ItemStack stack = item.feature() == this ? ((MinecraftItemUnit) item).get() : identity(this).value().getDefaultInstance();
+        BlockState state = ((MinecraftBlockUnit) block).get();
+        return MinecraftBlock.evaluateVanillaExtractability(this.nexo, state, stack);
     }
 
     private <D> @Nullable DataBase<?> componentData(@NotNull TypedDataComponent<D> component) {
@@ -177,6 +188,22 @@ public class MinecraftItem extends ItemBase {
             }
             return null;
         });
+
+        boolean overridesExtractability;
+        try {
+            overridesExtractability = item.getClass().getMethod("extractability", ItemUnit.class, EntityUnit.class, BlockUnit.class).getDeclaringClass() != ItemBase.class;
+        } catch (NoSuchMethodException e) {
+            overridesExtractability = false;
+        }
+        if (overridesExtractability) {
+            extender.override("isCorrectToolForDrops", boolean.class, ItemStack.class, BlockState.class, (@NotNull var feature, @NotNull var superCall, @NotNull var stack, @NotNull var state) -> {
+                return item.extractability(nexo.stackToUnit(stack), null, nexo.stateToUnit(state)) > 0.0F;
+            });
+            extender.override("getDestroySpeed", float.class, ItemStack.class, BlockState.class, (@NotNull var feature, @NotNull var superCall, @NotNull var stack, @NotNull var state) -> {
+                float extractability = item.extractability(nexo.stackToUnit(stack), null, nexo.stateToUnit(state));
+                return extractability > 0.0F ? extractability : 1.0F;
+            });
+        }
 
         Item.Properties properties = new Item.Properties();
         for (DataBase<?> data : item.initialData()) {

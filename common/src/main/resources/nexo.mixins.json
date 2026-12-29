@@ -6,6 +6,8 @@
   "refmap": "${mod_id}.refmap.json",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "block.BlockStateBaseMixin",
+    "block.PlayerMixin",
     "light.LevelChunkMixin",
     "light.ServerLevelMixin",
     "recipe.RecipeManagerMixin",

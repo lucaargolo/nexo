@@ -121,4 +121,11 @@ public abstract class BlockBase extends Feature<BlockBase, BlockUnit> implements
         return this.template != null ? this.template.mobility() : null;
     }
 
+    public float extractability(@NotNull BlockUnit block, @Nullable EntityUnit entity, @Nullable ItemUnit item) {
+        if (this.template != null) {
+            return this.template.extractability(block, entity, item);
+        }
+        return item != null ? item.feature().extractability(item, entity, block) : 1.0F;
+    }
+
 }

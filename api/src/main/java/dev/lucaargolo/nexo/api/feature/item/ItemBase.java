@@ -48,4 +48,8 @@ public abstract class ItemBase extends Feature<ItemBase, ItemUnit> implements It
 
     public void appendTooltip(@NotNull ItemUnit item, @NotNull List<@NotNull Text> tooltip) {}
 
+    public float extractability(@NotNull ItemUnit item, @Nullable EntityUnit entity, @NotNull BlockUnit block) {
+        return 1.0F;
+    }
+
 }
