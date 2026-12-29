@@ -116,7 +116,6 @@ public final class MinecraftEntity extends EntityBase {
         return identityType.cast(identity);
     }
 
-    public record Parameters(@NotNull EntityType<?> type, @NotNull Level level) {
-    }
+    public record Parameters(@NotNull EntityType<?> type, @NotNull Level level) {}
 
 }

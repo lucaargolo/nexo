@@ -121,12 +121,7 @@ public record Color(float r, float g, float b, float a) {
     }
 
     public @NotNull Color clamp() {
-        return new Color(
-                Math.clamp(this.r, 0.0F, 1.0F),
-                Math.clamp(this.g, 0.0F, 1.0F),
-                Math.clamp(this.b, 0.0F, 1.0F),
-                this.a
-        );
+        return new Color(Math.clamp(this.r, 0.0F, 1.0F), Math.clamp(this.g, 0.0F, 1.0F), Math.clamp(this.b, 0.0F, 1.0F), this.a);
     }
 
     public @NotNull Color scale(float factor) {
@@ -147,12 +142,7 @@ public record Color(float r, float g, float b, float a) {
 
     public @NotNull Color lerp(@NotNull Color other, float t) {
         float f = Math.clamp(t, 0.0F, 1.0F);
-        return new Color(
-                this.r + (other.r - this.r) * f,
-                this.g + (other.g - this.g) * f,
-                this.b + (other.b - this.b) * f,
-                this.a + (other.a - this.a) * f
-        );
+        return new Color(this.r + (other.r - this.r) * f, this.g + (other.g - this.g) * f, this.b + (other.b - this.b) * f, this.a + (other.a - this.a) * f);
     }
 
     public @NotNull Color lerpOklab(@NotNull Color other, float t) {
@@ -193,57 +183,27 @@ public record Color(float r, float g, float b, float a) {
     }
 
     public static @NotNull Color of(int r, int g, int b, int a) {
-        return new Color(
-                Math.clamp(r, 0, 255) / 255.0F,
-                Math.clamp(g, 0, 255) / 255.0F,
-                Math.clamp(b, 0, 255) / 255.0F,
-                Math.clamp(a, 0, 255) / 255.0F
-        );
+        return new Color(Math.clamp(r, 0, 255) / 255.0F, Math.clamp(g, 0, 255) / 255.0F, Math.clamp(b, 0, 255) / 255.0F, Math.clamp(a, 0, 255) / 255.0F);
     }
 
     public static @NotNull Color ofRgb(int rgb) {
-        return new Color(
-                ((rgb >>> 16) & 0xFF) / 255.0F,
-                ((rgb >>> 8) & 0xFF) / 255.0F,
-                (rgb & 0xFF) / 255.0F,
-                1.0F
-        );
+        return new Color(((rgb >>> 16) & 0xFF) / 255.0F, ((rgb >>> 8) & 0xFF) / 255.0F, (rgb & 0xFF) / 255.0F, 1.0F);
     }
 
     public static @NotNull Color ofArgb(int argb) {
-        return new Color(
-                ((argb >>> 16) & 0xFF) / 255.0F,
-                ((argb >>> 8) & 0xFF) / 255.0F,
-                (argb & 0xFF) / 255.0F,
-                ((argb >>> 24) & 0xFF) / 255.0F
-        );
+        return new Color(((argb >>> 16) & 0xFF) / 255.0F, ((argb >>> 8) & 0xFF) / 255.0F, (argb & 0xFF) / 255.0F, ((argb >>> 24) & 0xFF) / 255.0F);
     }
 
     public static @NotNull Color ofRgba(int rgba) {
-        return new Color(
-                ((rgba >>> 24) & 0xFF) / 255.0F,
-                ((rgba >>> 16) & 0xFF) / 255.0F,
-                ((rgba >>> 8) & 0xFF) / 255.0F,
-                (rgba & 0xFF) / 255.0F
-        );
+        return new Color(((rgba >>> 24) & 0xFF) / 255.0F, ((rgba >>> 16) & 0xFF) / 255.0F, ((rgba >>> 8) & 0xFF) / 255.0F, (rgba & 0xFF) / 255.0F);
     }
 
     public static @NotNull Color ofBgr(int bgr) {
-        return new Color(
-                (bgr & 0xFF) / 255.0F,
-                ((bgr >>> 8) & 0xFF) / 255.0F,
-                ((bgr >>> 16) & 0xFF) / 255.0F,
-                1.0F
-        );
+        return new Color((bgr & 0xFF) / 255.0F, ((bgr >>> 8) & 0xFF) / 255.0F, ((bgr >>> 16) & 0xFF) / 255.0F, 1.0F);
     }
 
     public static @NotNull Color ofAbgr(int abgr) {
-        return new Color(
-                (abgr & 0xFF) / 255.0F,
-                ((abgr >>> 8) & 0xFF) / 255.0F,
-                ((abgr >>> 16) & 0xFF) / 255.0F,
-                ((abgr >>> 24) & 0xFF) / 255.0F
-        );
+        return new Color((abgr & 0xFF) / 255.0F, ((abgr >>> 8) & 0xFF) / 255.0F, ((abgr >>> 16) & 0xFF) / 255.0F, ((abgr >>> 24) & 0xFF) / 255.0F);
     }
 
     public static @NotNull Color ofHsv(float h, float s, float v) {

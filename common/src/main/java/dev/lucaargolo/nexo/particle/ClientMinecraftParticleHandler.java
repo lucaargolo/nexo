@@ -435,21 +435,11 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
             int packedLight,
             float partialTick
     ) {
-        DynamicMinecraftGraphics3D graphics = new DynamicMinecraftGraphics3D(
-                (NexoMinecraft) unit.nexo(),
-                poses,
-                buffers,
-                packedLight,
-                OverlayTexture.NO_OVERLAY
-        );
+        DynamicMinecraftGraphics3D graphics = new DynamicMinecraftGraphics3D((NexoMinecraft) unit.nexo(), poses, buffers, packedLight, OverlayTexture.NO_OVERLAY);
         try {
             graphics.depthMode(DepthMode.ENABLED);
             graphics.pushMatrix();
-            graphics.translate(
-                    (float) (worldPos.x - camPos.x),
-                    (float) (worldPos.y - camPos.y),
-                    (float) (worldPos.z - camPos.z)
-            );
+            graphics.translate((float) (worldPos.x - camPos.x), (float) (worldPos.y - camPos.y), (float) (worldPos.z - camPos.z));
             Vector3f rot = unit.renderRotation(partialTick);
             if (rot.x != 0.0F) {
                 graphics.rotate((float) Math.toDegrees(rot.x), 1.0F, 0.0F, 0.0F);
@@ -533,13 +523,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
         float b = color.b();
         float a = color.a();
 
-        DynamicMinecraftGraphics3D graphics = new DynamicMinecraftGraphics3D(
-                (NexoMinecraft) unit.nexo(),
-                poses,
-                buffers,
-                packedLight,
-                OverlayTexture.NO_OVERLAY
-        );
+        DynamicMinecraftGraphics3D graphics = new DynamicMinecraftGraphics3D((NexoMinecraft) unit.nexo(), poses, buffers, packedLight, OverlayTexture.NO_OVERLAY);
         try {
             graphics.depthMode(translucent ? DepthMode.READ_ONLY : DepthMode.ENABLED);
             if (material != null) {
@@ -665,13 +649,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
         Material<?> material = trail.material() != null ? trail.material() : unit.feature().material();
         boolean textured = material != null && material.location() != null;
 
-        DynamicMinecraftGraphics3D graphics = new DynamicMinecraftGraphics3D(
-                (NexoMinecraft) unit.nexo(),
-                poses,
-                buffers,
-                packedLight,
-                OverlayTexture.NO_OVERLAY
-        );
+        DynamicMinecraftGraphics3D graphics = new DynamicMinecraftGraphics3D((NexoMinecraft) unit.nexo(), poses, buffers, packedLight, OverlayTexture.NO_OVERLAY);
         try {
             graphics.depthMode(DepthMode.READ_ONLY);
             if (material != null) {
@@ -856,11 +834,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
         int steps = 16;
         for (int i = 0; i <= steps; i++) {
             double u = i / (double) steps;
-            Vector3d sample = new Vector3d(
-                    a.x + (b.x - a.x) * u,
-                    a.y + (b.y - a.y) * u,
-                    a.z + (b.z - a.z) * u
-            );
+            Vector3d sample = new Vector3d(a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u, a.z + (b.z - a.z) * u);
             Vector3d hit = intersectSphere(sample, radius, start, end);
             if (hit != null) {
                 double distSq = start.distanceSquared(hit);
@@ -974,15 +948,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
             double speed = feature.speed().sample(0.0F, random.nextFloat());
             Vector3d pos = new Vector3d(position).add(shapeOffset);
             Vector3d vel = new Vector3d(shapeDir).mul(speed);
-            MinecraftParticleUnit unit = new MinecraftParticleUnit(
-                    nexo,
-                    feature,
-                    feature.role(),
-                    nexo.levelToUnit(level),
-                    pos,
-                    vel,
-                    random.nextLong()
-            );
+            MinecraftParticleUnit unit = new MinecraftParticleUnit(nexo, feature, feature.role(), nexo.levelToUnit(level), pos, vel, random.nextLong());
             unit.setEmitterOrigin(position);
             if (!config.forceFields().isEmpty()) {
                 unit.addForceFields(config.forceFields());

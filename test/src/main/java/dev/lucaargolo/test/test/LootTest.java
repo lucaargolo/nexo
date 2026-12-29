@@ -46,8 +46,7 @@ public final class LootTest {
     public static final Location LOOT_BONUS = NexoTestMod.id("loot_test_bonus");
     public static final Feature.Tag CUSTOM_LOOT_TAG = new Feature.Tag(NexoTestMod.id("custom_loot"));
 
-    private LootTest() {
-    }
+    private LootTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
         ModelResource itemModel = ModelTestHelper.model(nexo, NexoTestMod.id("models/item_custom.json"));
@@ -198,14 +197,8 @@ public final class LootTest {
                         WorldUnit world = ctx.world();
 
                         // Vanilla block loot via BlockBase.loot()
-                        BlockBase dirtBlock = TestAssertions.assertNotNull(
-                                nexo.minecraft().blocks().dirt(),
-                                "Missing minecraft:dirt block"
-                        );
-                        ItemBase dirtItem = TestAssertions.assertNotNull(
-                                nexo.minecraft().items().dirt(),
-                                "Missing minecraft:dirt item"
-                        );
+                        BlockBase dirtBlock = TestAssertions.assertNotNull(nexo.minecraft().blocks().dirt(), "Missing minecraft:dirt block");
+                        ItemBase dirtItem = TestAssertions.assertNotNull(nexo.minecraft().items().dirt(), "Missing minecraft:dirt item");
                         LootBase dirtLoot = TestAssertions.assertNotNull(dirtBlock.loot(), "minecraft:dirt must expose a LootBase");
                         TestAssertions.assertTrue(dirtLoot.has(BlockLootRole.class), "Vanilla block loot must carry BlockLootRole");
 

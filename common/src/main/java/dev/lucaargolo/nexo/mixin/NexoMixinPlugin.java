@@ -14,8 +14,7 @@ public final class NexoMixinPlugin implements IMixinConfigPlugin {
     private static final String TEST_MIXIN_PACKAGE = "dev.lucaargolo.nexo.mixin.test.";
 
     @Override
-    public void onLoad(@NotNull String mixinPackage) {
-    }
+    public void onLoad(@NotNull String mixinPackage) {}
 
     @Override
     public @Nullable String getRefMapperConfig() {
@@ -32,8 +31,7 @@ public final class NexoMixinPlugin implements IMixinConfigPlugin {
     }
 
     @Override
-    public void acceptTargets(@NotNull Set<String> myTargets, @NotNull Set<String> otherTargets) {
-    }
+    public void acceptTargets(@NotNull Set<String> myTargets, @NotNull Set<String> otherTargets) {}
 
     @Override
     public @Nullable List<String> getMixins() {
@@ -41,11 +39,9 @@ public final class NexoMixinPlugin implements IMixinConfigPlugin {
     }
 
     @Override
-    public void preApply(@NotNull String targetClassName, @NotNull ClassNode targetClass, @NotNull String mixinClassName, @NotNull IMixinInfo mixinInfo) {
-    }
+    public void preApply(@NotNull String targetClassName, @NotNull ClassNode targetClass, @NotNull String mixinClassName, @NotNull IMixinInfo mixinInfo) {}
 
     @Override
-    public void postApply(@NotNull String targetClassName, @NotNull ClassNode targetClass, @NotNull String mixinClassName, @NotNull IMixinInfo mixinInfo) {
-    }
+    public void postApply(@NotNull String targetClassName, @NotNull ClassNode targetClass, @NotNull String mixinClassName, @NotNull IMixinInfo mixinInfo) {}
 
 }

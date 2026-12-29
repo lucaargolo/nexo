@@ -342,12 +342,7 @@ public class MinecraftBlock extends BlockBase {
         extender.override("useItemOn", ItemInteractionResult.class, ItemStack.class, BlockState.class, Level.class, BlockPos.class, Player.class, InteractionHand.class, BlockHitResult.class, (feature, superCall, stack, state, level, pos, player, hand, hitResult) -> {
             BlockUnit unit = nexo.blockToUnit(level, pos, state);
             Vec3 hit = hitResult.getLocation();
-            Interaction interaction = block.onInteract(
-                    unit,
-                    nexo.entityToUnit(player),
-                    new Vector3d(hit.x, hit.y, hit.z),
-                    nexo.stackToUnit(stack)
-            );
+            Interaction interaction = block.onInteract(unit, nexo.entityToUnit(player), new Vector3d(hit.x, hit.y, hit.z), nexo.stackToUnit(stack));
             return switch (interaction) {
                 case PASS -> superCall.apply(feature, stack, state, level, pos, player, hand, hitResult);
                 case FAIL -> ItemInteractionResult.FAIL;
@@ -385,13 +380,7 @@ public class MinecraftBlock extends BlockBase {
                 superCall.apply(feature, state, level, pos, oldState, movedByPiston);
                 if (level instanceof ServerLevel serverLevel) {
                     Light current = block.light(nexo.blockToUnit(serverLevel, pos, state));
-                    ((ExtendedLightMixed) serverLevel).nexo$lightTracker().updateSource(
-                            serverLevel,
-                            pos,
-                            feature,
-                            nexo.getBuiltinHandler().lightBlock(),
-                            current
-                    );
+                    ((ExtendedLightMixed) serverLevel).nexo$lightTracker().updateSource(serverLevel, pos, feature, nexo.getBuiltinHandler().lightBlock(), current);
                 }
                 return null;
             });

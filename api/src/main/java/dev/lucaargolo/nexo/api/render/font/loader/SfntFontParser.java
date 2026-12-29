@@ -15,8 +15,7 @@ public final class SfntFontParser {
     private static final int CFF_SIGNATURE = 0x4F54544F;
     private static final int CMAP_TAG = 0x636D6170;
 
-    private SfntFontParser() {
-    }
+    private SfntFontParser() {}
 
     public static @NotNull Font parse(byte @NotNull [] data, boolean trueTypeOnly) throws IOException {
         if (data.length < DIRECTORY_HEADER_SIZE) {

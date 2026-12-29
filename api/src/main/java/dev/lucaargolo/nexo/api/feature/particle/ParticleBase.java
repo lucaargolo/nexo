@@ -31,9 +31,7 @@ public abstract class ParticleBase extends Feature<ParticleBase, ParticleUnit> i
     private static final @NotNull FloatRange DEFAULT_ZERO = FloatRange.constant(0.0F);
     private static final @NotNull Gradient DEFAULT_COLOR = Gradient.constant(Color.WHITE);
 
-    public ParticleBase() {
-
-    }
+    public ParticleBase() {}
 
     public ParticleBase(@NotNull Supplier<Role> role) {
         super(role);
@@ -361,16 +359,7 @@ public abstract class ParticleBase extends Feature<ParticleBase, ParticleUnit> i
             }
 
             public @NotNull Trail build() {
-                return new Trail(
-                        maxPoints,
-                        minVertexDistance,
-                        widthMultiplier,
-                        widthOverTrail,
-                        colorOverTrail,
-                        material,
-                        inheritParticleColor,
-                        dieWithParticle
-                );
+                return new Trail(maxPoints, minVertexDistance, widthMultiplier, widthOverTrail, colorOverTrail, material, inheritParticleColor, dieWithParticle);
             }
 
         }

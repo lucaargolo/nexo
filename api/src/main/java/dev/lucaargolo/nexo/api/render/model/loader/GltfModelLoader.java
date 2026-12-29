@@ -420,8 +420,7 @@ public final class GltfModelLoader implements ModelLoader {
         }
     }
 
-    private record MorphTarget(float weight, @Nullable FloatAccessor positions, @Nullable FloatAccessor normals) {
-    }
+    private record MorphTarget(float weight, @Nullable FloatAccessor positions, @Nullable FloatAccessor normals) {}
 
     private static final class FloatAccessor {
         private final @NotNull AccessorModel accessor;
@@ -439,14 +438,10 @@ public final class GltfModelLoader implements ModelLoader {
 
         float get(int element, int component) {
             if (element < 0 || element >= accessor.getCount()) {
-                throw new IndexOutOfBoundsException(
-                        "glTF accessor element " + element + " is outside [0, " + accessor.getCount() + ")"
-                );
+                throw new IndexOutOfBoundsException("glTF accessor element " + element + " is outside [0, " + accessor.getCount() + ")");
             }
             if (component < 0 || component >= components) {
-                throw new IndexOutOfBoundsException(
-                        "glTF accessor component " + component + " is outside [0, " + components + ")"
-                );
+                throw new IndexOutOfBoundsException("glTF accessor component " + component + " is outside [0, " + components + ")");
             }
             int offset = (element * components + component) * componentSize;
             int type = accessor.getComponentType();

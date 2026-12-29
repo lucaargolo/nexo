@@ -61,9 +61,7 @@ import java.util.function.Predicate;
 
 public final class MinecraftRaycast {
 
-    private MinecraftRaycast() {
-
-    }
+    private MinecraftRaycast() {}
 
     public static @Nullable Raycast.Hit raycast(
             @NotNull NexoMinecraft nexo,
@@ -452,15 +450,7 @@ public final class MinecraftRaycast {
             return null;
         }
         StructureBase structureFeature = MinecraftStructure.wrapById(nexo, entry.id());
-        StructureUnit unit = new MinecraftStructureUnit(
-                nexo,
-                structureFeature,
-                structureFeature.role(),
-                world,
-                entry.min(),
-                entry.max(),
-                entry.pieces()
-        );
+        StructureUnit unit = new MinecraftStructureUnit(nexo, structureFeature, structureFeature.role(), world, entry.min(), entry.max(), entry.pieces());
         if (!filter.test(unit)) {
             return null;
         }
@@ -515,22 +505,11 @@ public final class MinecraftRaycast {
             }
             DecorationBase feature = MinecraftDecoration.wrapById(nexo, cache.store.featureId(palIdx), cache.store.stage(palIdx));
             Vector3i vecPos = new Vector3i(pos.getX(), pos.getY(), pos.getZ());
-            DecorationUnit unit = new MinecraftDecorationUnit(
-                    nexo,
-                    feature,
-                    feature.role(),
-                    world,
-                    vecPos
-            );
+            DecorationUnit unit = new MinecraftDecorationUnit(nexo, feature, feature.role(), world, vecPos);
             if (!filter.test(unit)) {
                 return null;
             }
-            return new Raycast.DecorationHit(
-                    world,
-                    unit,
-                    new Vector3d(loc.x, loc.y, loc.z),
-                    toOrientation(clip.getDirection())
-            );
+            return new Raycast.DecorationHit(world, unit, new Vector3d(loc.x, loc.y, loc.z), toOrientation(clip.getDirection()));
         }, ctx -> null);
     }
 
@@ -579,9 +558,7 @@ public final class MinecraftRaycast {
         private @Nullable LevelChunk chunk;
         private @Nullable ChunkWorldGenStore store;
 
-        private DecorationChunkCache() {
-
-        }
+        private DecorationChunkCache() {}
 
     }
 

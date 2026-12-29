@@ -24,8 +24,7 @@ import static java.util.Objects.requireNonNull;
 
 public final class ModelTestHelper {
 
-    private ModelTestHelper() {
-    }
+    private ModelTestHelper() {}
 
     public static @NotNull ModelResource model(@NotNull Nexo nexo, @NotNull Location location) {
         return requireNonNull(nexo.getResource(Resource.Type.MODEL, location), "Missing model resource: " + location);

@@ -195,10 +195,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
         if (primitive != null) {
             throw new IllegalStateException("Cannot begin a primitive before ending " + primitive);
         }
-        if (type != PrimitiveType.QUADS
-                && type != PrimitiveType.TRIANGLES
-                && type != PrimitiveType.TRIANGLE_STRIP
-                && type != PrimitiveType.TRIANGLE_FAN) {
+        if (type != PrimitiveType.QUADS && type != PrimitiveType.TRIANGLES && type != PrimitiveType.TRIANGLE_STRIP && type != PrimitiveType.TRIANGLE_FAN) {
             throw unsupported(type.name().toLowerCase());
         }
         primitive = type;
@@ -219,8 +216,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
         int textureOffset = -1;
         int normalOffset = -1;
         switch (format) {
-            case POSITION -> {
-            }
+            case POSITION -> {}
             case POSITION_COLOR -> colorOffset = 3;
             case POSITION_TEX -> textureOffset = 3;
             case POSITION_COLOR_TEX -> {
@@ -546,10 +542,7 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
         return new UnsupportedOperationException("Minecraft baked rendering does not support " + operation);
     }
 
-    private record Vertex(@NotNull Vector3f position, float @NotNull [] color, float u, float v, @NotNull Vector3f normal) {
-    }
+    private record Vertex(@NotNull Vector3f position, float @NotNull [] color, float u, float v, @NotNull Vector3f normal) {}
 
-    private record Quad(@NotNull BakedQuad quad, @NotNull Key<Key.RenderLayer> layer, @Nullable Direction direction) {
-
-    }
+    private record Quad(@NotNull BakedQuad quad, @NotNull Key<Key.RenderLayer> layer, @Nullable Direction direction) {}
 }

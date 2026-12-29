@@ -51,9 +51,7 @@ public final class ChunkWorldGenStore {
     private final @NotNull Int2ObjectOpenHashMap<Section> sections = new Int2ObjectOpenHashMap<>();
     private @NotNull List<@NotNull StructureEntry> structures = List.of();
 
-    public ChunkWorldGenStore() {
-
-    }
+    public ChunkWorldGenStore() {}
 
     public @NotNull List<@NotNull StructureEntry> structures() {
         return this.structures;
@@ -619,10 +617,7 @@ public final class ChunkWorldGenStore {
             List<StructureUnit.Piece> pieces = new ArrayList<>(mcPieces.size());
             for (StructurePiece piece : mcPieces) {
                 BoundingBox box = piece.getBoundingBox();
-                pieces.add(new StructureUnit.Piece(
-                        new Vector3i(box.minX(), box.minY(), box.minZ()),
-                        new Vector3i(box.maxX(), box.maxY(), box.maxZ())
-                ));
+                pieces.add(new StructureUnit.Piece(new Vector3i(box.minX(), box.minY(), box.minZ()), new Vector3i(box.maxX(), box.maxY(), box.maxZ())));
             }
             return fromPieces(id, pieces);
         }
@@ -671,9 +666,7 @@ public final class ChunkWorldGenStore {
 
     }
 
-    private record FeatureEntry(boolean structure, @NotNull ResourceLocation id, @NotNull DecorationBase.Stage stage) {
-
-    }
+    private record FeatureEntry(boolean structure, @NotNull ResourceLocation id, @NotNull DecorationBase.Stage stage) {}
 
     private static final class Section {
 

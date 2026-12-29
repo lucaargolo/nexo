@@ -14,9 +14,7 @@ import java.util.random.RandomGenerator;
 
 public abstract class LootBase extends Feature<LootBase, LootUnit> implements VaultFactory<LootUnit>, DataInitializer {
 
-    public LootBase() {
-
-    }
+    public LootBase() {}
 
     public LootBase(@NotNull Supplier<Role> role) {
         super(role);

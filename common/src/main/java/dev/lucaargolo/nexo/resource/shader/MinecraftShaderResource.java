@@ -56,9 +56,7 @@ public final class MinecraftShaderResource extends ShaderResource {
         List<String> candidates = candidatePaths(path);
         boolean foundAny = false;
         for (String candidate : candidates) {
-            var resource = manager.getResource(
-                    ResourceLocation.fromNamespaceAndPath("minecraft", candidate)
-            );
+            var resource = manager.getResource(ResourceLocation.fromNamespaceAndPath("minecraft", candidate));
             if (resource.isPresent()) {
                 foundAny = true;
                 if (!"vanilla".equals(resource.get().sourcePackId())) {

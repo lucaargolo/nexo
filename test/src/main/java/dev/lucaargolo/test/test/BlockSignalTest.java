@@ -27,18 +27,13 @@ import java.util.concurrent.atomic.AtomicReference;
 
 public final class BlockSignalTest {
 
-    private BlockSignalTest() {
-
-    }
+    private BlockSignalTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
         Key<Key.Signal> REDSTONE_WEAK = Objects.requireNonNull(nexo.minecraft().signals().redstoneWeak());
         Key<Key.Signal> REDSTONE_STRONG = Objects.requireNonNull(nexo.minecraft().signals().redstoneStrong());
         Key<Key.Signal> ANALOG = Objects.requireNonNull(nexo.minecraft().signals().analog());
-        DataBase<Integer> analogLevel = nexo.registerFeature(
-                new IntegerData(0),
-                NexoTestMod.id("analog_emitter_level")
-        );
+        DataBase<Integer> analogLevel = nexo.registerFeature(new IntegerData(0), NexoTestMod.id("analog_emitter_level"));
 
         BlockBase analogEmitter = nexo.registerFeature(new SimpleBlock(null) {
             @Override

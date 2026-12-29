@@ -43,10 +43,7 @@ public final class MinecraftDataModifiers {
 
     public static final @NotNull Location LOCATION = Location.of(NexoMinecraft.MOD_ID, "data_modifiers");
 
-    public static final @NotNull Codec<Store> CODEC = ExtraCodecs.JSON.xmap(
-            MinecraftDataModifiers::deserializeStore,
-            MinecraftDataModifiers::serializeStore
-    );
+    public static final @NotNull Codec<Store> CODEC = ExtraCodecs.JSON.xmap(MinecraftDataModifiers::deserializeStore, MinecraftDataModifiers::serializeStore);
 
     public static final @NotNull StreamCodec<RegistryFriendlyByteBuf, Store> STREAM_CODEC = new StreamCodec<>() {
         @Override
@@ -73,8 +70,7 @@ public final class MinecraftDataModifiers {
         }
     };
 
-    private MinecraftDataModifiers() {
-    }
+    private MinecraftDataModifiers() {}
 
     public static @Nullable Double applyAttribute(@NotNull LivingEntity owner, @NotNull Holder<Attribute> attribute, double value) {
         Location dataId = MinecraftAttributeData.location(attribute);

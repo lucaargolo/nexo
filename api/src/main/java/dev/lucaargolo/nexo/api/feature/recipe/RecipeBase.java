@@ -15,9 +15,7 @@ import java.util.function.Supplier;
 public abstract class RecipeBase extends Feature<RecipeBase, RecipeUnit>
         implements VaultFactory<RecipeUnit>, TickerProvider<RecipeUnit>, DataInitializer {
 
-    public RecipeBase() {
-
-    }
+    public RecipeBase() {}
 
     public RecipeBase(@NotNull Supplier<Role> role) {
         super(role);

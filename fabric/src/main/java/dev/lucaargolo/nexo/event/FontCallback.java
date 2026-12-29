@@ -26,8 +26,7 @@ public final class FontCallback {
         return current;
     });
 
-    private FontCallback() {
-    }
+    private FontCallback() {}
 
     public interface Reload {
 

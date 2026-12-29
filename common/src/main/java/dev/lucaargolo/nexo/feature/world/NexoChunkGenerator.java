@@ -82,19 +82,13 @@ public final class NexoChunkGenerator extends ChunkGenerator {
             StructureManager structures,
             ChunkAccess chunk,
             GenerationStep.Carving step
-    ) {
-
-    }
+    ) {}
 
     @Override
-    public void buildSurface(WorldGenRegion level, StructureManager structures, RandomState random, ChunkAccess chunk) {
-
-    }
+    public void buildSurface(WorldGenRegion level, StructureManager structures, RandomState random, ChunkAccess chunk) {}
 
     @Override
-    public void spawnOriginalMobs(WorldGenRegion level) {
-
-    }
+    public void spawnOriginalMobs(WorldGenRegion level) {}
 
     @Override
     public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState random, StructureManager structures, ChunkAccess chunk) {

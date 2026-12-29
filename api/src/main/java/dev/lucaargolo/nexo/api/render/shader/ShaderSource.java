@@ -47,10 +47,7 @@ public record ShaderSource(
         this.fragmentSource = Objects.requireNonNull(fragmentSource, "fragmentSource");
         Map<String, UniformDefault> defaultsCopy = new LinkedHashMap<>();
         for (Map.Entry<String, UniformDefault> entry : Objects.requireNonNull(defaults, "defaults").entrySet()) {
-            defaultsCopy.put(
-                    Objects.requireNonNull(entry.getKey(), "default key"),
-                    Objects.requireNonNull(entry.getValue(), "default value")
-            );
+            defaultsCopy.put(Objects.requireNonNull(entry.getKey(), "default key"), Objects.requireNonNull(entry.getValue(), "default value"));
         }
         this.defaults = Collections.unmodifiableMap(defaultsCopy);
         this.samplers = List.copyOf(Objects.requireNonNull(samplers, "samplers"));
@@ -120,9 +117,7 @@ public record ShaderSource(
         }
     }
 
-    public sealed interface UniformDefault permits Ints, Floats {
-
-    }
+    public sealed interface UniformDefault permits Ints, Floats {}
 
     public static final class Ints implements UniformDefault {
 

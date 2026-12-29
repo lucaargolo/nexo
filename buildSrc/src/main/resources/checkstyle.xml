@@ -57,6 +57,13 @@
         <module name="dev.lucaargolo.nexo.checkstyle.ParameterWrappingCheck">
             <property name="maxSingleLineLength" value="165"/>
         </module>
+        <module name="dev.lucaargolo.nexo.checkstyle.ArgumentWrappingCheck">
+            <property name="maxSingleLineLength" value="165"/>
+        </module>
+        <module name="dev.lucaargolo.nexo.checkstyle.ConditionWrappingCheck">
+            <property name="maxSingleLineLength" value="165"/>
+        </module>
+        <module name="dev.lucaargolo.nexo.checkstyle.EmptyBlockSingleLineCheck"/>
         <module name="NeedBraces">
             <property name="allowSingleLineStatement" value="false"/>
         </module>
@@ -115,11 +122,11 @@
         </module>
         <module name="SuppressionXpathSingleFilter">
             <property name="checks" value="LeftCurly|RightCurly"/>
-            <property name="query" value="//(METHOD_DEF|CTOR_DEF|COMPACT_CTOR_DEF)/SLIST[count(*) = 1]"/>
+            <property name="query" value="//SLIST[count(*) = 1]"/>
         </module>
         <module name="SuppressionXpathSingleFilter">
             <property name="checks" value="RightCurly"/>
-            <property name="query" value="//(METHOD_DEF|CTOR_DEF|COMPACT_CTOR_DEF)/SLIST[count(*) = 1]/RCURLY"/>
+            <property name="query" value="//SLIST[count(*) = 1]/RCURLY"/>
         </module>
     </module>
 </module>

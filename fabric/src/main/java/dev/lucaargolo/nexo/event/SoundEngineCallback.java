@@ -44,8 +44,7 @@ public final class SoundEngineCallback {
         }
     });
 
-    private SoundEngineCallback() {
-    }
+    private SoundEngineCallback() {}
 
     public interface CompleteBuffer {
 

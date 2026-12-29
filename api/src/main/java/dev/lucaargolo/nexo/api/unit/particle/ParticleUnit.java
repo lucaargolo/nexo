@@ -34,11 +34,7 @@ public abstract class ParticleUnit extends Unit<ParticleBase> implements DataPro
     public @NotNull Vector3d renderPosition(float partialTick) {
         Vector3d prev = prevPosition();
         Vector3d curr = position();
-        return new Vector3d(
-                prev.x + (curr.x - prev.x) * partialTick,
-                prev.y + (curr.y - prev.y) * partialTick,
-                prev.z + (curr.z - prev.z) * partialTick
-        );
+        return new Vector3d(prev.x + (curr.x - prev.x) * partialTick, prev.y + (curr.y - prev.y) * partialTick, prev.z + (curr.z - prev.z) * partialTick);
     }
 
     public abstract @NotNull Vector3d velocity();
@@ -95,8 +91,6 @@ public abstract class ParticleUnit extends Unit<ParticleBase> implements DataPro
 
     public abstract @NotNull List<@NotNull TrailPoint> trail();
 
-    public record TrailPoint(@NotNull Vector3d position, float width, @NotNull Color color, int age) {
-
-    }
+    public record TrailPoint(@NotNull Vector3d position, float width, @NotNull Color color, int age) {}
 
 }

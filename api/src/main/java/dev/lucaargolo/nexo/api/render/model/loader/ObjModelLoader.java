@@ -96,9 +96,7 @@ public final class ObjModelLoader implements ModelLoader {
         }
 
         List<Mesh> meshes = new ArrayList<>(geometry.size());
-        geometry.forEach((material, vertices) -> meshes.add(
-                new Mesh(PrimitiveType.TRIANGLES, material, vertices.toArray())
-        ));
+        geometry.forEach((material, vertices) -> meshes.add(new Mesh(PrimitiveType.TRIANGLES, material, vertices.toArray())));
         if (meshes.isEmpty()) {
             throw new IllegalArgumentException("OBJ contains no faces");
         }

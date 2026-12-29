@@ -67,8 +67,7 @@ public class MinecraftParticleHandler {
         return Collections.unmodifiableCollection(registeredEmitters.values());
     }
 
-    public void init() {
-    }
+    public void init() {}
 
     public void registerParticle(@NotNull ParticleBase particle) {
         registeredParticles.put(particle.location(), particle);
@@ -97,15 +96,7 @@ public class MinecraftParticleHandler {
     }
 
     public @NotNull ParticleUnit createUnit(@NotNull ParticleBase particle) {
-        return new MinecraftParticleUnit(
-                nexo,
-                particle,
-                particle.role(),
-                null,
-                new Vector3d(),
-                new Vector3d(),
-                ThreadLocalRandom.current().nextLong()
-        );
+        return new MinecraftParticleUnit(nexo, particle, particle.role(), null, new Vector3d(), new Vector3d(), ThreadLocalRandom.current().nextLong());
     }
 
     public @Nullable ParticleUnit spawnLocal(
@@ -389,13 +380,7 @@ public class MinecraftParticleHandler {
             nexo.getLogger().warn("Received unknown particle emitter {}", payload.emitter());
             return;
         }
-        addClientEmitter(
-                payload.id(),
-                emitter,
-                payload.pos(),
-                payload.attachedEntityId(),
-                payload.force()
-        );
+        addClientEmitter(payload.id(), emitter, payload.pos(), payload.attachedEntityId(), payload.force());
     }
 
     public void handleClientStopEmitter(@NotNull UUID id) {
@@ -405,29 +390,19 @@ public class MinecraftParticleHandler {
         stopClientEmitter(id);
     }
 
-    protected void addClientParticle(@NotNull MinecraftParticleUnit unit, boolean force) {
+    protected void addClientParticle(@NotNull MinecraftParticleUnit unit, boolean force) {}
 
-    }
+    protected void spawnClientVanillaParticle(@Nullable Level level, @NotNull ParticleBase particle, @NotNull MinecraftParticleUnit unit, boolean force) {}
 
-    protected void spawnClientVanillaParticle(@Nullable Level level, @NotNull ParticleBase particle, @NotNull MinecraftParticleUnit unit, boolean force) {
+    protected void addClientEmitter(@NotNull UUID id, @NotNull EmitterBase emitter, @NotNull Vector3d pos, int attachedEntityId, boolean force) {}
 
-    }
-
-    protected void addClientEmitter(@NotNull UUID id, @NotNull EmitterBase emitter, @NotNull Vector3d pos, int attachedEntityId, boolean force) {
-
-    }
-
-    protected void stopClientEmitter(@NotNull UUID id) {
-
-    }
+    protected void stopClientEmitter(@NotNull UUID id) {}
 
     protected boolean isClientEmitterActive(@NotNull UUID id) {
         return false;
     }
 
-    protected void clearClientParticles() {
-
-    }
+    protected void clearClientParticles() {}
 
     protected @NotNull EmitterUnit clientEmitterUnit(@NotNull EmitterBase feature, @NotNull UUID id) {
         return new ClientEmitterUnit(feature, id);
@@ -441,15 +416,7 @@ public class MinecraftParticleHandler {
             long seed,
             @Nullable Consumer<ParticleUnit> configurator
     ) {
-        MinecraftParticleUnit unit = new MinecraftParticleUnit(
-                nexo,
-                particle,
-                particle.role(),
-                level != null ? nexo.levelToUnit(level) : null,
-                pos,
-                velocity,
-                seed
-        );
+        MinecraftParticleUnit unit = new MinecraftParticleUnit(nexo, particle, particle.role(), level != null ? nexo.levelToUnit(level) : null, pos, velocity, seed);
         if (configurator != null) {
             configurator.accept(unit);
         }

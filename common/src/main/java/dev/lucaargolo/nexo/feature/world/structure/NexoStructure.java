@@ -39,7 +39,9 @@ public final class NexoStructure extends Structure {
         StructureBase feature = MinecraftStructure.resolve(id);
         if (!feature.worlds().isEmpty()) {
             var worlds = context.registryAccess().registryOrThrow(Registries.LEVEL_STEM);
-            if (feature.worlds().stream().noneMatch(world -> worlds.getOptional(NexoMinecraft.rl(world)).filter(stem -> stem.generator() == context.chunkGenerator()).isPresent())) {
+            boolean matchesWorld = feature.worlds().stream()
+                    .anyMatch(world -> worlds.getOptional(NexoMinecraft.rl(world)).filter(stem -> stem.generator() == context.chunkGenerator()).isPresent());
+            if (!matchesWorld) {
                 return Optional.empty();
             }
         }

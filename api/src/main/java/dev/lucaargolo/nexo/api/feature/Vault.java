@@ -28,9 +28,7 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
 
     int maxStackAmount();
 
-    default void changed() {
-
-    }
+    default void changed() {}
 
     default boolean interact(@NotNull EntityUnit entity) {
         return false;

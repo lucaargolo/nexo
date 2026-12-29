@@ -15,9 +15,7 @@ import java.util.random.RandomGenerator;
 
 public abstract class EmitterBase extends Feature<EmitterBase, EmitterUnit> {
 
-    public EmitterBase() {
-
-    }
+    public EmitterBase() {}
 
     public EmitterBase(@NotNull Supplier<Role> role) {
         super(role);
@@ -296,11 +294,7 @@ public abstract class EmitterBase extends Feature<EmitterBase, EmitterUnit> {
             @Override
             public void sample(@NotNull RandomGenerator random, @NotNull Vector3d outOffset, @NotNull Vector3d outDirection) {
                 double t = random.nextDouble();
-                outOffset.set(
-                        start.x + (end.x - start.x) * t,
-                        start.y + (end.y - start.y) * t,
-                        start.z + (end.z - start.z) * t
-                );
+                outOffset.set(start.x + (end.x - start.x) * t, start.y + (end.y - start.y) * t, start.z + (end.z - start.z) * t);
                 outDirection.set(0.0, 1.0, 0.0);
             }
 

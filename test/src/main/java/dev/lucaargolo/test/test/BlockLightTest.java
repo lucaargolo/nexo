@@ -28,16 +28,11 @@ import java.util.Objects;
 
 public final class BlockLightTest {
 
-    private BlockLightTest() {
-
-    }
+    private BlockLightTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
         Key<Key.LightLayer> blockLight = Objects.requireNonNull(nexo.minecraft().lightLayers().block());
-        DataBase<Integer> dynamicLevel = nexo.registerFeature(
-                new IntegerData(0),
-                NexoTestMod.id("dynamic_lamp_level")
-        );
+        DataBase<Integer> dynamicLevel = nexo.registerFeature(new IntegerData(0), NexoTestMod.id("dynamic_lamp_level"));
 
         BlockBase staticLamp = nexo.registerFeature(new SimpleBlock(null) {
             @Override

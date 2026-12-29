@@ -11,8 +11,7 @@ import org.jetbrains.annotations.NotNull;
 @SideExclusive(Side.CLIENT)
 public final class FontEvent {
 
-    private FontEvent() {
-    }
+    private FontEvent() {}
 
     public static final class Reload extends Event {
 

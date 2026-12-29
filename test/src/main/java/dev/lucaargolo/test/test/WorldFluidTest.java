@@ -19,9 +19,7 @@ import java.util.Objects;
 
 public final class WorldFluidTest {
 
-    private WorldFluidTest() {
-
-    }
+    private WorldFluidTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
         nexo.registerFeature(SimpleTest.server()

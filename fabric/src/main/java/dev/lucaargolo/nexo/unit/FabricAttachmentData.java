@@ -32,8 +32,7 @@ public final class FabricAttachmentData {
             }
     );
 
-    private FabricAttachmentData() {
-    }
+    private FabricAttachmentData() {}
 
     public static @NotNull List<@NotNull DataBase<?>> data(
             @NotNull NexoMinecraft nexo,

@@ -17,9 +17,7 @@ import java.util.function.Supplier;
 
 public abstract class BiomeBase extends Feature<BiomeBase, BiomeUnit> {
 
-    public BiomeBase() {
-
-    }
+    public BiomeBase() {}
 
     public BiomeBase(@NotNull Supplier<Role> role) {
         super(role);

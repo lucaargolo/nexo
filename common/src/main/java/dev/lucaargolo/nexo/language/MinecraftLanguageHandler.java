@@ -16,12 +16,7 @@ public final class MinecraftLanguageHandler implements Language {
     private static final @NotNull String DEFAULT_LOCALE = "en_us";
     private static final ThreadLocal<Boolean> MINECRAFT_LOOKUP = ThreadLocal.withInitial(() -> false);
 
-    private static final @NotNull List<String> PATHS = List.of(
-            "%s.json",
-            "lang/%s.json",
-            "language/%s.json",
-            "languages/%s.json"
-    );
+    private static final @NotNull List<String> PATHS = List.of("%s.json", "lang/%s.json", "language/%s.json", "languages/%s.json");
 
     private final @NotNull NexoMinecraft nexo;
     private final @NotNull Map<Location, LanguageResource> registered = new LinkedHashMap<>();

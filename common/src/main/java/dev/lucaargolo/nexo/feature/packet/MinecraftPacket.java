@@ -13,12 +13,9 @@ import org.jetbrains.annotations.NotNull;
 
 public final class MinecraftPacket {
 
-    public static final ResourceKey<Registry<PacketBase<?, ?>>> REGISTRY = ResourceKey.createRegistryKey(
-            NexoMinecraft.rl(Location.of(Nexo.MOD_ID, "packet"))
-    );
+    public static final ResourceKey<Registry<PacketBase<?, ?>>> REGISTRY = ResourceKey.createRegistryKey(NexoMinecraft.rl(Location.of(Nexo.MOD_ID, "packet")));
 
-    private MinecraftPacket() {
-    }
+    private MinecraftPacket() {}
 
     public static @NotNull PacketBase<?, ?> register(@NotNull NexoMinecraft nexo, @NotNull PacketBase<?, ?> packet) {
         Holder<PacketBase<?, ?>> holder = nexo.getRegistryHandler().registerBuiltinFeature(REGISTRY, NexoMinecraft.rl(packet.location()), () -> packet);

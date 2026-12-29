@@ -326,9 +326,7 @@ public abstract class MinecraftRenderingHandler {
 
     @FunctionalInterface
     protected interface ItemRenderer {
-        ItemRenderer EMPTY = (stack, mode, matrices, vertexConsumers, light, overlay) -> {
-
-        };
+        ItemRenderer EMPTY = (stack, mode, matrices, vertexConsumers, light, overlay) -> {};
 
         void render(ItemStack stack, ItemDisplayContext mode, PoseStack matrices, MultiBufferSource vertexConsumers, int light, int overlay);
     }

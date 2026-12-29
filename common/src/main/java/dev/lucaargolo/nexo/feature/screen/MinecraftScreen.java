@@ -265,13 +265,9 @@ public final class MinecraftScreen extends ScreenBase<Text> {
             @NotNull Component title,
             @NotNull D data,
             @Nullable Unit<?> owner
-    ) {
+    ) {}
 
-    }
-
-    public record MenuParameters<D>(@NotNull MenuType<?> type, int id, @NotNull Inventory inventory, @NotNull D data, @Nullable Unit<?> owner) {
-
-    }
+    public record MenuParameters<D>(@NotNull MenuType<?> type, int id, @NotNull Inventory inventory, @NotNull D data, @Nullable Unit<?> owner) {}
 
     public static final class Identity extends MinecraftFeature.Identity<ScreenCrafter<?>> {
 

@@ -53,9 +53,7 @@ public final class ParticleTest {
     public static final Location PARTICLE_CHARGE_DATA = NexoTestMod.id("particle_charge");
     public static final Feature.Tag VFX_TAG = Feature.Tag.of(NexoTestMod.id("vfx_particle"));
 
-    private ParticleTest() {
-
-    }
+    private ParticleTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
         IntegerData chargeData = nexo.registerFeature(new IntegerData(1), PARTICLE_CHARGE_DATA);

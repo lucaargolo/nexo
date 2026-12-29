@@ -428,11 +428,7 @@ public final class MinecraftParticleUnit extends ParticleUnit {
             double rx = this.position.x - this.emitterOrigin.x;
             double ry = this.position.y - this.emitterOrigin.y;
             double rz = this.position.z - this.emitterOrigin.z;
-            step.add(
-                    orbital.y * rz - orbital.z * ry,
-                    orbital.z * rx - orbital.x * rz,
-                    orbital.x * ry - orbital.y * rx
-            );
+            step.add(orbital.y * rz - orbital.z * ry, orbital.z * rx - orbital.x * rz, orbital.x * ry - orbital.y * rx);
         }
 
         float radial = feature.radialVelocity();

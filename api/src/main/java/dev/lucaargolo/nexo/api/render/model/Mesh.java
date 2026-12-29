@@ -20,9 +20,7 @@ public final class Mesh {
         this.material = Objects.requireNonNull(material, "material");
         Objects.requireNonNull(vertices, "vertices");
         if (vertices.length == 0 || vertices.length % VERTEX_STRIDE != 0) {
-            throw new IllegalArgumentException(
-                    "Mesh data must contain a non-empty multiple of " + VERTEX_STRIDE + " floats"
-            );
+            throw new IllegalArgumentException("Mesh data must contain a non-empty multiple of " + VERTEX_STRIDE + " floats");
         }
         int count = vertices.length / VERTEX_STRIDE;
         switch (primitiveType) {

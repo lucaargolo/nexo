@@ -86,8 +86,7 @@ public final class LootPool {
         private @NotNull BiPredicate<@NotNull LootUnit, @Nullable WorldUnit> condition = (loot, world) -> true;
         private final @NotNull List<@NotNull LootEntry> entries = new ArrayList<>();
 
-        private Builder() {
-        }
+        private Builder() {}
 
         public @NotNull Builder rolls(int rolls) {
             return this.rolls(rolls, rolls);

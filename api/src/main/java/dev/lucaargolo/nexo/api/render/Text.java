@@ -292,9 +292,7 @@ public final class Text {
 
     }
 
-    private record Frame(@NotNull String name, @NotNull Style style) {
-    }
+    private record Frame(@NotNull String name, @NotNull Style style) {}
 
-    private record Tag(@NotNull String name, boolean closing, @Nullable String value) {
-    }
+    private record Tag(@NotNull String name, boolean closing, @Nullable String value) {}
 }

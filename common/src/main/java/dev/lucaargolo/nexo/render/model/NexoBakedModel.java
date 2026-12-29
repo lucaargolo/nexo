@@ -119,13 +119,6 @@ public abstract class NexoBakedModel<M, U> implements BakedModel {
     private @NotNull BakedMinecraftGraphics3D bakeUncached(@NotNull M value) {
         Key<Key.ModelLight> blockKey = model.nexo.minecraft().modelLights().block();
         Vector3f blockLight = model.type == BlockState.class && blockKey != null ? model.renderer.light(blockKey) : null;
-        return BakedMinecraftGraphics3D.bake(
-                model.nexo,
-                model.renderer,
-                model.factory.apply(value),
-                textureGetter,
-                modelTransform,
-                blockLight
-        );
+        return BakedMinecraftGraphics3D.bake(model.nexo, model.renderer, model.factory.apply(value), textureGetter, modelTransform, blockLight);
     }
 }

@@ -272,11 +272,7 @@ public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
         private final @Nullable Entity entity;
 
         private NexoSoundInstance(@NotNull MinecraftSoundUnit unit) {
-            super(
-                    MinecraftSound.event(unit.feature()),
-                    MinecraftSound.toMinecraftSource(unit.channel()),
-                    RandomSource.create(unit.seed())
-            );
+            super(MinecraftSound.event(unit.feature()), MinecraftSound.toMinecraftSource(unit.channel()), RandomSource.create(unit.seed()));
             this.unit = unit;
             this.entity = unit.entity() instanceof MinecraftEntityUnit<?> entityUnit ? entityUnit.get() : null;
             this.looping = unit.looping();

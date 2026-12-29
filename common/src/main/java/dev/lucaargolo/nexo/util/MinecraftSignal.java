@@ -6,9 +6,7 @@ import org.jetbrains.annotations.NotNull;
 
 public final class MinecraftSignal {
 
-    private MinecraftSignal() {
-
-    }
+    private MinecraftSignal() {}
 
     public static int toRedstone(float value) {
         if (Float.isNaN(value) || value <= 0.0F) {

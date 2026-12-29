@@ -153,9 +153,7 @@ public class FabricMinecraftRegistryHandler extends MinecraftRegistryHandler {
     }
 
     @Override
-    public void registerFluidType(@NotNull MinecraftFluid.Entry entry) {
-
-    }
+    public void registerFluidType(@NotNull MinecraftFluid.Entry entry) {}
 
     @Override
     public @NotNull CreativeModeTab craftCreativeTab(@NotNull ItemCategoryBase category) {

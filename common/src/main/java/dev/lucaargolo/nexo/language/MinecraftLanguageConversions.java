@@ -8,8 +8,7 @@ import java.util.Locale;
 
 public final class MinecraftLanguageConversions {
 
-    private MinecraftLanguageConversions() {
-    }
+    private MinecraftLanguageConversions() {}
 
     public static @NotNull String minecraftToNexo(@NotNull String value) {
         return minecraftParametersToNexo(minecraftFormattingToNexo(value));
@@ -50,9 +49,7 @@ public final class MinecraftLanguageConversions {
                 for (int part = 0; part < 6; part++) {
                     int marker = index + 2 + part * 2;
                     char digit = value.charAt(marker + 1);
-                    if (value.charAt(marker) != '§' || !(digit >= '0' && digit <= '9'
-                            || digit >= 'a' && digit <= 'f'
-                            || digit >= 'A' && digit <= 'F')) {
+                    if (value.charAt(marker) != '§' || !(digit >= '0' && digit <= '9' || digit >= 'a' && digit <= 'f' || digit >= 'A' && digit <= 'F')) {
                         valid = false;
                         break;
                     }

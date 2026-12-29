@@ -39,8 +39,7 @@ public final class TagTest {
     public static final Feature.Tag EVENT_ITEMS = Feature.Tag.of(NexoTestMod.id("event_items"));
     public static final Feature.Tag ALL_COOKING = Feature.Tag.of(NexoTestMod.id("all_cooking"));
 
-    private TagTest() {
-    }
+    private TagTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
         Feature.Tag mineablePickaxe = Objects.requireNonNull(nexo.minecraft().blockTags().mineablePickaxe());

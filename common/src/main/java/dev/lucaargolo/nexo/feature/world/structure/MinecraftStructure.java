@@ -26,9 +26,7 @@ import java.util.random.RandomGenerator;
 
 public final class MinecraftStructure {
 
-    private MinecraftStructure() {
-
-    }
+    private MinecraftStructure() {}
 
     public static @NotNull StructureBase register(@NotNull NexoMinecraft nexo, @NotNull StructureBase structure) {
         MinecraftRegistryHandler handler = nexo.getRegistryHandler();

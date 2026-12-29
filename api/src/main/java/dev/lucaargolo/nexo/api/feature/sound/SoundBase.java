@@ -15,8 +15,7 @@ import java.util.function.Supplier;
 
 public abstract class SoundBase extends Feature<SoundBase, SoundUnit> {
 
-    public SoundBase() {
-    }
+    public SoundBase() {}
 
     public SoundBase(@NotNull Supplier<Role> role) {
         super(role);

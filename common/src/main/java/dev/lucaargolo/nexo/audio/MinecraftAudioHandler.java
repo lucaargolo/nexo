@@ -53,8 +53,7 @@ public class MinecraftAudioHandler {
         return Collections.unmodifiableCollection(registeredSounds.values());
     }
 
-    public void init() {
-    }
+    public void init() {}
 
     public void registerSound(@NotNull SoundBase sound) {
         registeredSounds.put(sound.location(), sound);
@@ -423,17 +422,11 @@ public class MinecraftAudioHandler {
         }
     }
 
-    protected void playClient(@NotNull MinecraftSoundUnit unit) {
+    protected void playClient(@NotNull MinecraftSoundUnit unit) {}
 
-    }
+    protected void stopClient(@NotNull UUID playbackId) {}
 
-    protected void stopClient(@NotNull UUID playbackId) {
-
-    }
-
-    protected void stopClient(@Nullable Location soundLocation, @Nullable Key<Key.SoundChannel> channel) {
-
-    }
+    protected void stopClient(@Nullable Location soundLocation, @Nullable Key<Key.SoundChannel> channel) {}
 
     protected @Nullable EntityUnit resolveClientEntity(int entityId) {
         return null;

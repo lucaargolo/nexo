@@ -213,13 +213,7 @@ public final class MinecraftFeature {
             Map.of()
     );
 
-    public static final Type<LootBase, LootBase> LOOT = MinecraftFeature.direct(
-            LootBase.class,
-            Feature.Type.LOOT,
-            Identity::new,
-            MinecraftLoot::register,
-            Map.of()
-    );
+    public static final Type<LootBase, LootBase> LOOT = MinecraftFeature.direct(LootBase.class, Feature.Type.LOOT, Identity::new, MinecraftLoot::register, Map.of());
 
     public static final Type<SoundBase, SoundEvent> SOUND = MinecraftFeature.base(
             SoundEvent.class,
@@ -249,8 +243,7 @@ public final class MinecraftFeature {
             Map.of()
     );
 
-    private MinecraftFeature() {
-    }
+    private MinecraftFeature() {}
 
     public static @NotNull Collection<@NotNull Type<?, ?>> values() {
         return List.of(

@@ -18,9 +18,7 @@ import java.util.function.Supplier;
 
 public abstract class ItemBase extends Feature<ItemBase, ItemUnit> implements ItemProvider, VaultFactory<ItemUnit>, RendererProvider<Graphics3D, ItemUnit>, TickerProvider<ItemUnit>, DataInitializer {
 
-    public ItemBase() {
-
-    }
+    public ItemBase() {}
 
     public ItemBase(@NotNull Supplier<Role> role) {
         super(role);
@@ -48,7 +46,6 @@ public abstract class ItemBase extends Feature<ItemBase, ItemUnit> implements It
         return Interaction.PASS;
     }
 
-    public void appendTooltip(@NotNull ItemUnit item, @NotNull List<@NotNull Text> tooltip) {
-    }
+    public void appendTooltip(@NotNull ItemUnit item, @NotNull List<@NotNull Text> tooltip) {}
 
 }

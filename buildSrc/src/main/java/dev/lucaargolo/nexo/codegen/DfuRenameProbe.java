@@ -13,9 +13,7 @@ import java.util.Optional;
 
 public final class DfuRenameProbe {
 
-    private DfuRenameProbe() {
-
-    }
+    private DfuRenameProbe() {}
 
     public static void main(String[] args) throws Exception {
         Class.forName("net.minecraft.SharedConstants")

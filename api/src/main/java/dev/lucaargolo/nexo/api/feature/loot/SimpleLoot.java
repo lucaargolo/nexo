@@ -149,14 +149,7 @@ public class SimpleLoot extends LootBase {
             }
             Map<Class<? extends Unit<?>>, Map<String, Function<LootUnit, Vault.Slotted<?>>>> frozenVaults = new LinkedHashMap<>();
             this.vaults.forEach((type, map) -> frozenVaults.put(type, Collections.unmodifiableMap(new LinkedHashMap<>(map))));
-            return new SimpleLoot(
-                    this.role,
-                    Collections.unmodifiableMap(frozenVaults),
-                    this.tags,
-                    this.initialData,
-                    this.pools,
-                    this.generator
-            );
+            return new SimpleLoot(this.role, Collections.unmodifiableMap(frozenVaults), this.tags, this.initialData, this.pools, this.generator);
         }
 
     }

@@ -12,9 +12,7 @@ import java.util.List;
 
 public final class MinecraftShape {
 
-    private MinecraftShape() {
-
-    }
+    private MinecraftShape() {}
 
     public static @NotNull VoxelShape toVoxelShape(@NotNull Shape shape) {
         if (shape.isEmpty()) {

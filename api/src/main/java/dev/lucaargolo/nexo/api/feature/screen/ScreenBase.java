@@ -40,26 +40,18 @@ public abstract class ScreenBase<D> extends Feature<ScreenBase<D>, ScreenUnit<D>
     }
 
     @Override
-    public void render(@NotNull ScreenUnit<D> unit, @NotNull Graphics2D graphics2D) {
-
-    }
+    public void render(@NotNull ScreenUnit<D> unit, @NotNull Graphics2D graphics2D) {}
 
     @Override
     public @NotNull Transform transform(@NotNull Key<Key.ModelTransform> key) {
         return new Transform(new Vector3f(), new Vector3f(), new Vector3f(1.0F, 1.0F, 1.0F));
     }
 
-    public void build(@NotNull ScreenUnit<D> unit) {
+    public void build(@NotNull ScreenUnit<D> unit) {}
 
-    }
+    public void onOpen(@NotNull EntityUnit entity, @NotNull D data, @Nullable Unit<?> owner) {}
 
-    public void onOpen(@NotNull EntityUnit entity, @NotNull D data, @Nullable Unit<?> owner) {
-
-    }
-
-    public void onClose(@NotNull EntityUnit entity, @NotNull D data, @Nullable Unit<?> owner) {
-
-    }
+    public void onClose(@NotNull EntityUnit entity, @NotNull D data, @Nullable Unit<?> owner) {}
 
     public boolean inputPressed(@NotNull ScreenUnit<D> unit, @NotNull Input input) {
         return false;

@@ -6,8 +6,7 @@ import org.jetbrains.annotations.NotNull;
 
 public final class MinecraftEmitter {
 
-    private MinecraftEmitter() {
-    }
+    private MinecraftEmitter() {}
 
     public static @NotNull EmitterBase register(@NotNull NexoMinecraft nexo, @NotNull EmitterBase emitter) {
         nexo.getParticleHandler().registerEmitter(emitter);

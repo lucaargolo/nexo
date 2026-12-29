@@ -13,8 +13,7 @@ import java.util.List;
 
 public final class MinecraftText {
 
-    private MinecraftText() {
-    }
+    private MinecraftText() {}
 
     public static @NotNull MutableComponent component(@NotNull String text, @NotNull Text.Style style) {
         Style s = minecraftStyle(style);

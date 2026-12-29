@@ -17,9 +17,7 @@ import java.util.function.Supplier;
 
 public abstract class FluidBase extends Feature<FluidBase, FluidUnit> implements DataInitializer {
 
-    public FluidBase() {
-
-    }
+    public FluidBase() {}
 
     public FluidBase(@NotNull Supplier<Role> role) {
         super(role);

@@ -44,12 +44,7 @@ public class FaceBakeryMixin {
             rescaleVec = new Vector3f(1.0F, 1.0F, 1.0F);
         }
 
-        Vector4f v = matrix.transform(new Vector4f(
-                vertex.x() - origin.x(),
-                vertex.y() - origin.y(),
-                vertex.z() - origin.z(),
-                1.0F
-        ));
+        Vector4f v = matrix.transform(new Vector4f(vertex.x() - origin.x(), vertex.y() - origin.y(), vertex.z() - origin.z(), 1.0F));
         v.mul(new Vector4f(rescaleVec, 1.0F));
         vertex.set(v.x() + origin.x(), v.y() + origin.y(), v.z() + origin.z());
         ci.cancel();

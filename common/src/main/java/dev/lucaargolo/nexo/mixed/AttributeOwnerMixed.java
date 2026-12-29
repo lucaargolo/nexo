@@ -11,7 +11,6 @@ public interface AttributeOwnerMixed {
 
     void nexo$setOwner(@Nullable LivingEntity owner);
 
-    default void nexo$copyPermanentModifiersTo(@NotNull AttributeMap target) {
-    }
+    default void nexo$copyPermanentModifiersTo(@NotNull AttributeMap target) {}
 
 }

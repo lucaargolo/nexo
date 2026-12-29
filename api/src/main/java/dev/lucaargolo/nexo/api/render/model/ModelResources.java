@@ -11,8 +11,7 @@ import java.util.StringTokenizer;
 
 public final class ModelResources {
 
-    private ModelResources() {
-    }
+    private ModelResources() {}
 
     public static @NotNull Location resolve(@NotNull Location base, @NotNull String reference) {
         String value = reference.replace('\\', '/');

@@ -16,9 +16,7 @@ import java.util.Objects;
 @SideExclusive(Side.CLIENT)
 public final class MinecraftRenderLayer {
 
-    private MinecraftRenderLayer() {
-
-    }
+    private MinecraftRenderLayer() {}
 
     public static @NotNull Key<Key.RenderLayer> resolve(@NotNull Nexo nexo, @Nullable Material<?> material) {
         MinecraftRenderLayers layers = nexo.minecraft().renderLayers();

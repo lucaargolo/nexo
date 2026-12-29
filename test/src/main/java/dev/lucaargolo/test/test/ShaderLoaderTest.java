@@ -25,9 +25,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 public final class ShaderLoaderTest {
 
-    private ShaderLoaderTest() {
-
-    }
+    private ShaderLoaderTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
         AtomicBoolean rendered = new AtomicBoolean();

@@ -106,12 +106,7 @@ public final class Gradient {
 
     public static @NotNull Gradient fadeInOut(@NotNull Color color) {
         Color transparent = color.withAlpha(0.0F);
-        return new Gradient(List.of(
-                new Stop(0.0F, transparent),
-                new Stop(0.2F, color),
-                new Stop(0.8F, color),
-                new Stop(1.0F, transparent)
-        ));
+        return new Gradient(List.of(new Stop(0.0F, transparent), new Stop(0.2F, color), new Stop(0.8F, color), new Stop(1.0F, transparent)));
     }
 
     public static @NotNull Builder builder() {

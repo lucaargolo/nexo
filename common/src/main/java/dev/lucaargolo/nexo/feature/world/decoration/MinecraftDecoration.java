@@ -70,9 +70,7 @@ import java.util.random.RandomGenerator;
 
 public final class MinecraftDecoration {
 
-    private MinecraftDecoration() {
-
-    }
+    private MinecraftDecoration() {}
 
     public static @NotNull DecorationBase register(@NotNull NexoMinecraft nexo, @NotNull DecorationBase decoration) {
         ResourceLocation id = NexoMinecraft.rl(decoration.location());

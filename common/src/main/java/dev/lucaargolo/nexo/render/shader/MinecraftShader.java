@@ -400,9 +400,7 @@ public final class MinecraftShader implements MinecraftShaderProgram {
             throw new IllegalArgumentException("Shader has no uniform named " + uniformName);
         }
         if (!declaredType.equals(suppliedType)) {
-            throw new IllegalArgumentException(
-                    "Uniform " + uniformName + " is " + declaredType + ", not " + suppliedType
-            );
+            throw new IllegalArgumentException("Uniform " + uniformName + " is " + declaredType + ", not " + suppliedType);
         }
         values.put(uniformName, value);
     }

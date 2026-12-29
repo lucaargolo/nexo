@@ -9,8 +9,7 @@ import org.jetbrains.annotations.NotNull;
 @SideExclusive(Side.CLIENT)
 public final class ParticleEngineEvent {
 
-    private ParticleEngineEvent() {
-    }
+    private ParticleEngineEvent() {}
 
     public static final class Create extends Event {
 
@@ -64,15 +63,13 @@ public final class ParticleEngineEvent {
 
     public static final class Tick extends Event {
 
-        public Tick() {
-        }
+        public Tick() {}
 
     }
 
     public static final class Clear extends Event {
 
-        public Clear() {
-        }
+        public Clear() {}
 
     }
 

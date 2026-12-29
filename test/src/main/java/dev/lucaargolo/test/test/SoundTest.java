@@ -48,8 +48,7 @@ public final class SoundTest {
 
     public static final Feature.Tag CUSTOM_SOUND_TAG = new Feature.Tag(NexoTestMod.id("custom_sound"));
 
-    private SoundTest() {
-    }
+    private SoundTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
         Key<Key.SoundChannel> BLOCKS_CHANNEL = TestAssertions.assertNotNull(nexo.minecraft().soundChannels().blocks(), "Missing blocks channel");

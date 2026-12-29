@@ -96,8 +96,7 @@ public final class RecipeTest {
 
     public static final Feature.Tag MIXING_TAG = new Feature.Tag(NexoTestMod.id("mixing"));
 
-    private RecipeTest() {
-    }
+    private RecipeTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
         Feature.Tag smeltingTag = Objects.requireNonNull(nexo.minecraft().recipeTags().smelting());
@@ -433,11 +432,7 @@ public final class RecipeTest {
             public <U extends Unit<?>> @NotNull Map<String, Function<BlockUnit, Vault.Slotted<U>>> vaults(@NotNull Class<U> type) {
                 Map<String, Function<BlockUnit, Vault.Slotted<ItemUnit>>> map = new LinkedHashMap<>();
                 map.put("grid", unit -> new TestVaults.DataItemGridVault(nexo, unit, stationGridData, 3, 3));
-                map.put("output", unit -> new TestVaults.CraftingResultVault(
-                        nexo,
-                        unit,
-                        new TestVaults.DataItemGridVault(nexo, unit, stationGridData, 3, 3)
-                ));
+                map.put("output", unit -> new TestVaults.CraftingResultVault(nexo, unit, new TestVaults.DataItemGridVault(nexo, unit, stationGridData, 3, 3)));
                 return VaultFactory.of(type, ItemUnit.class, Collections.unmodifiableMap(map));
             }
         }, CRAFTING_STATION);

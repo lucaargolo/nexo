@@ -31,9 +31,7 @@ public final class ExtendedLightTracker {
     private final @NotNull Set<BlockPos> dirtySources = new LinkedHashSet<>();
     private boolean updating;
 
-    public ExtendedLightTracker() {
-
-    }
+    public ExtendedLightTracker() {}
 
     public boolean isUpdating() {
         return this.updating;
@@ -268,14 +266,7 @@ public final class ExtendedLightTracker {
         hx = Math.min(hx, MAX_RADIUS);
         hy = Math.min(hy, MAX_RADIUS);
         hz = Math.min(hz, MAX_RADIUS);
-        return new BoundingBox(
-                origin.getX() - hx,
-                origin.getY() - hy,
-                origin.getZ() - hz,
-                origin.getX() + hx,
-                origin.getY() + hy,
-                origin.getZ() + hz
-        );
+        return new BoundingBox(origin.getX() - hx, origin.getY() - hy, origin.getZ() - hz, origin.getX() + hx, origin.getY() + hy, origin.getZ() + hz);
     }
 
     private static @NotNull Map<BlockPos, Integer> computeNodes(@NotNull ServerLevel level, @NotNull BlockPos origin, @NotNull Light light) {
@@ -473,8 +464,7 @@ public final class ExtendedLightTracker {
             int x = (int) Math.floor(sx + stepX * i);
             int y = (int) Math.floor(sy + stepY * i);
             int z = (int) Math.floor(sz + stepZ * i);
-            if ((x == origin.getX() && y == origin.getY() && z == origin.getZ())
-                    || (x == target.getX() && y == target.getY() && z == target.getZ())) {
+            if ((x == origin.getX() && y == origin.getY() && z == origin.getZ()) || (x == target.getX() && y == target.getY() && z == target.getZ())) {
                 continue;
             }
             cursor.set(x, y, z);

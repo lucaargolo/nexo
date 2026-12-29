@@ -62,8 +62,6 @@ public final class ShaderBuiltins {
     public static final @NotNull String CHANNEL_2 = "iChannel2";
     public static final @NotNull String CHANNEL_3 = "iChannel3";
 
-    private ShaderBuiltins() {
-
-    }
+    private ShaderBuiltins() {}
 
 }

@@ -52,19 +52,9 @@ public final class MinecraftModelTest {
     public static final Location ITEM_MINECRAFT_BUILTIN = NexoTestMod.id("item_minecraft_builtin");
     public static final Location ITEM_MINECRAFT_BUILTIN_CHAIN = NexoTestMod.id("item_minecraft_builtin_chain");
 
-    public static final List<Location> PORTABLE_BLOCKS = List.of(
-            BLOCK_CUSTOM,
-            BLOCK_CUSTOM_ROTATED,
-            BLOCK_CUSTOM_PARENT_CUSTOM,
-            BLOCK_CUSTOM_PARENT_CHAIN
-    );
+    public static final List<Location> PORTABLE_BLOCKS = List.of(BLOCK_CUSTOM, BLOCK_CUSTOM_ROTATED, BLOCK_CUSTOM_PARENT_CUSTOM, BLOCK_CUSTOM_PARENT_CHAIN);
 
-    public static final List<Location> PORTABLE_ITEMS = List.of(
-            ITEM_CUSTOM,
-            ITEM_CUSTOM_ROTATED,
-            ITEM_CUSTOM_PARENT_CUSTOM,
-            ITEM_CUSTOM_PARENT_CHAIN
-    );
+    public static final List<Location> PORTABLE_ITEMS = List.of(ITEM_CUSTOM, ITEM_CUSTOM_ROTATED, ITEM_CUSTOM_PARENT_CUSTOM, ITEM_CUSTOM_PARENT_CHAIN);
 
     public static final List<Location> MINECRAFT_BLOCKS = List.of(
             BLOCK_MINECRAFT_PARENT,
@@ -80,8 +70,7 @@ public final class MinecraftModelTest {
             ITEM_MINECRAFT_BUILTIN_CHAIN
     );
 
-    private MinecraftModelTest() {
-    }
+    private MinecraftModelTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
         // Portable blocks & items

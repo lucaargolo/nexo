@@ -134,9 +134,7 @@ public record Light(@NotNull Color color, float intensity, float radius, @NotNul
             dirZ = normalizeZero(dirZ / length);
             if (!Float.isFinite(innerAngle) || !Float.isFinite(outerAngle)
                     || innerAngle < 0.0F || outerAngle < innerAngle || outerAngle > (float) Math.PI + 1.0e-5F) {
-                throw new IllegalArgumentException(
-                        "Invalid light cone angles: inner=" + innerAngle + ", outer=" + outerAngle
-                );
+                throw new IllegalArgumentException("Invalid light cone angles: inner=" + innerAngle + ", outer=" + outerAngle);
             }
             innerAngle = normalizeZero(innerAngle);
             outerAngle = normalizeZero(Math.min(outerAngle, (float) Math.PI));
@@ -151,11 +149,8 @@ public record Light(@NotNull Color color, float intensity, float radius, @NotNul
     public record Area(float width, float height, float depth) {
 
         public Area {
-            if (!Float.isFinite(width) || !Float.isFinite(height) || !Float.isFinite(depth)
-                    || width < 0.0F || height < 0.0F || depth < 0.0F) {
-                throw new IllegalArgumentException(
-                        "Light area dimensions must be finite and non-negative: (" + width + ", " + height + ", " + depth + ")"
-                );
+            if (!Float.isFinite(width) || !Float.isFinite(height) || !Float.isFinite(depth) || width < 0.0F || height < 0.0F || depth < 0.0F) {
+                throw new IllegalArgumentException("Light area dimensions must be finite and non-negative: (" + width + ", " + height + ", " + depth + ")");
             }
             width = normalizeZero(width);
             height = normalizeZero(height);

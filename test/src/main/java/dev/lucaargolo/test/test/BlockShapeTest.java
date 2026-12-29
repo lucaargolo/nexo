@@ -31,9 +31,7 @@ public final class BlockShapeTest {
     private static final @NotNull Shape EXPANDED_SHAPE = BASE_SHAPE.union(RUNE_CAP);
     private static final @NotNull Shape SUPPORT_SHAPE = Shape.box(0.0, 0.0, 0.0, 16.0, 8.0, 16.0, 16.0);
 
-    private BlockShapeTest() {
-
-    }
+    private BlockShapeTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
         Key<Key.BlockShape> OUTLINE = Objects.requireNonNull(nexo.minecraft().blockShapes().outline());

@@ -31,27 +31,19 @@ public final class MinecraftShaderLoader implements ShaderLoader {
 
     private static final @NotNull Pattern VERSION_LINE = Pattern.compile("(?m)^\\s*#version\\b[^\\r\\n]*(?:\\R|$)");
     private static final @NotNull Pattern EXTENSION_LINE = Pattern.compile("(?m)^\\s*#extension\\b[^\\r\\n]*(?:\\R|$)");
-    private static final @NotNull Pattern SEPARATE_SHADER_EXTENSION = Pattern.compile(
-            "(?m)^\\s*#extension\\s+GL_ARB_separate_shader_objects\\b[^\\r\\n]*(?:\\R|$)"
-    );
-    private static final @NotNull Pattern INCLUDE_DIRECTIVE = Pattern.compile(
-            "(?m)^\\s*#(?:moj_import|include)\\s+(?:<([^>]+)>|\"([^\"]+)\")\\s*$"
-    );
+    private static final @NotNull Pattern SEPARATE_SHADER_EXTENSION = Pattern.compile("(?m)^\\s*#extension\\s+GL_ARB_separate_shader_objects\\b[^\\r\\n]*(?:\\R|$)");
+    private static final @NotNull Pattern INCLUDE_DIRECTIVE = Pattern.compile("(?m)^\\s*#(?:moj_import|include)\\s+(?:<([^>]+)>|\"([^\"]+)\")\\s*$");
     private static final @NotNull Pattern STD140_UBO = Pattern.compile(
             "layout\\s*\\([^)]*\\bstd140\\b[^)]*\\)\\s*uniform\\s+[A-Za-z_]\\w*\\s*\\{([^}]*)}\\s*;",
             Pattern.DOTALL
     );
-    private static final @NotNull Pattern UBO_FIELD = Pattern.compile(
-            "([A-Za-z_]\\w*)\\s+([A-Za-z_]\\w*(?:\\s*\\[[^]]*])?)\\s*;"
-    );
+    private static final @NotNull Pattern UBO_FIELD = Pattern.compile("([A-Za-z_]\\w*)\\s+([A-Za-z_]\\w*(?:\\s*\\[[^]]*])?)\\s*;");
     private static final @NotNull Pattern LAYOUT_LOCATION_IO = Pattern.compile(
             "(?m)^([ \\t]*)layout\\s*\\(\\s*location\\s*=\\s*(\\d+)\\s*\\)\\s*" +
                     "((?:(?:flat|smooth|noperspective|centroid|sample|invariant)\\s+)*)" +
                     "(in|out)\\s+([A-Za-z_]\\w*)\\s+([A-Za-z_]\\w*)\\s*;"
     );
-    private static final @NotNull Pattern LAYOUT_LOCATION_ANY = Pattern.compile(
-            "layout\\s*\\(\\s*location\\s*=\\s*\\d+\\s*\\)\\s*"
-    );
+    private static final @NotNull Pattern LAYOUT_LOCATION_ANY = Pattern.compile("layout\\s*\\(\\s*location\\s*=\\s*\\d+\\s*\\)\\s*");
     private static final @NotNull Pattern VERTEX_INPUT_DECL = Pattern.compile(
             "(?m)^\\s*(?:(?:flat|smooth|noperspective|centroid)\\s+)*in\\s+[A-Za-z_]\\w*\\s+([A-Za-z_]\\w*)\\s*;"
     );
@@ -105,9 +97,7 @@ public final class MinecraftShaderLoader implements ShaderLoader {
             return null;
         }
         JsonObject root = parsed.getAsJsonObject();
-        if (!root.has("vertex") || !root.has("fragment")
-                || !root.get("vertex").isJsonPrimitive()
-                || !root.get("fragment").isJsonPrimitive()) {
+        if (!root.has("vertex") || !root.has("fragment") || !root.get("vertex").isJsonPrimitive() || !root.get("fragment").isJsonPrimitive()) {
             return null;
         }
 
@@ -361,10 +351,7 @@ public final class MinecraftShaderLoader implements ShaderLoader {
 
         String normalized = LAYOUT_LOCATION_ANY.matcher(out.toString()).replaceAll("");
         for (Map.Entry<String, String> rename : renames.entrySet()) {
-            normalized = normalized.replaceAll(
-                    "\\b" + Pattern.quote(rename.getKey()) + "\\b",
-                    Matcher.quoteReplacement(rename.getValue())
-            );
+            normalized = normalized.replaceAll("\\b" + Pattern.quote(rename.getKey()) + "\\b", Matcher.quoteReplacement(rename.getValue()));
         }
         return normalized;
     }
@@ -380,10 +367,7 @@ public final class MinecraftShaderLoader implements ShaderLoader {
         }
         String result = vertexSource;
         for (String name : declared) {
-            result = result.replaceAll(
-                    "\\b" + Pattern.quote(name) + "\\b",
-                    Matcher.quoteReplacement(VERTEX_ATTRIBUTES.get(name))
-            );
+            result = result.replaceAll("\\b" + Pattern.quote(name) + "\\b", Matcher.quoteReplacement(VERTEX_ATTRIBUTES.get(name)));
         }
         return result;
     }
@@ -428,10 +412,7 @@ public final class MinecraftShaderLoader implements ShaderLoader {
         String rewritten = out.toString();
         for (Map.Entry<String, String> entry : UNIFORM_REWRITES.entrySet()) {
             if (rewritten.contains(entry.getKey())) {
-                rewritten = rewritten.replaceAll(
-                        "\\b" + Pattern.quote(entry.getKey()) + "\\b",
-                        Matcher.quoteReplacement(entry.getValue())
-                );
+                rewritten = rewritten.replaceAll("\\b" + Pattern.quote(entry.getKey()) + "\\b", Matcher.quoteReplacement(entry.getValue()));
             }
         }
         if (hasGameTime || rewritten.contains("GameTime")) {
@@ -601,8 +582,6 @@ public final class MinecraftShaderLoader implements ShaderLoader {
         return Map.copyOf(map);
     }
 
-    private record TranslatedPair(@NotNull String vertex, @NotNull String fragment) {
-
-    }
+    private record TranslatedPair(@NotNull String vertex, @NotNull String fragment) {}
 
 }

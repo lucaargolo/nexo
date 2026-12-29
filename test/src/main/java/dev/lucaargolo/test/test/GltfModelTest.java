@@ -30,20 +30,11 @@ public final class GltfModelTest {
     public static final Location BLOCK_GLTF_MINECRAFT_TEXTURE = NexoTestMod.id("block_gltf_minecraft_texture");
     public static final Location BLOCK_GLTF_MINECRAFT_MIXED = NexoTestMod.id("block_gltf_minecraft_mixed");
 
-    public static final List<Location> PORTABLE_BLOCKS = List.of(
-            BLOCK_GLTF_EMBEDDED,
-            BLOCK_GLTF_EXTERNAL,
-            BLOCK_GLTF_VERTEX_COLORS,
-            BLOCK_GLTF_BINARY
-    );
+    public static final List<Location> PORTABLE_BLOCKS = List.of(BLOCK_GLTF_EMBEDDED, BLOCK_GLTF_EXTERNAL, BLOCK_GLTF_VERTEX_COLORS, BLOCK_GLTF_BINARY);
 
-    public static final List<Location> MINECRAFT_BLOCKS = List.of(
-            BLOCK_GLTF_MINECRAFT_TEXTURE,
-            BLOCK_GLTF_MINECRAFT_MIXED
-    );
+    public static final List<Location> MINECRAFT_BLOCKS = List.of(BLOCK_GLTF_MINECRAFT_TEXTURE, BLOCK_GLTF_MINECRAFT_MIXED);
 
-    private GltfModelTest() {
-    }
+    private GltfModelTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
         // Portable glTF/GLB blocks (BlockItem reuses the block model)

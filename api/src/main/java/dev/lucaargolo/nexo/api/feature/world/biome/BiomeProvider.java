@@ -69,8 +69,6 @@ public final class BiomeProvider {
 
     }
 
-    private record Field(long seed, @NotNull Noise noise) {
-
-    }
+    private record Field(long seed, @NotNull Noise noise) {}
 
 }

@@ -47,9 +47,7 @@ public final class MinecraftBuiltinShader implements MinecraftShaderProgram {
     }
 
     @Override
-    public void close() {
-
-    }
+    public void close() {}
 
     @Override
     public @NotNull VertexFormat vertexFormat(@NotNull VertexLayout layout) {
@@ -205,8 +203,7 @@ public final class MinecraftBuiltinShader implements MinecraftShaderProgram {
                 case 2 -> uniform.set(copy[0], copy[1]);
                 case 3 -> uniform.set(copy[0], copy[1], copy[2]);
                 case 4 -> uniform.set(copy[0], copy[1], copy[2], copy[3]);
-                default -> {
-                }
+                default -> {}
             }
         });
     }

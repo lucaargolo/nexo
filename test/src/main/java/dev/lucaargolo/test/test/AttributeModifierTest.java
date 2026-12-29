@@ -26,8 +26,7 @@ public final class AttributeModifierTest {
     public static final Location LABEL_DATA_ID = NexoTestMod.id("test_label");
     public static final Location FLAG_DATA_ID = NexoTestMod.id("test_flag");
 
-    private AttributeModifierTest() {
-    }
+    private AttributeModifierTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
         DataBase<Integer> powerData = nexo.registerFeature(new IntegerData(10), POWER_DATA_ID);

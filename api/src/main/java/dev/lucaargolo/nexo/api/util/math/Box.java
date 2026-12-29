@@ -9,9 +9,7 @@ public record Box(double minX, double minY, double minZ, double maxX, double max
 
     public Box {
         if (minX > maxX || minY > maxY || minZ > maxZ) {
-            throw new IllegalArgumentException(
-                    "Invalid box bounds: (" + minX + ", " + minY + ", " + minZ + ") -> (" + maxX + ", " + maxY + ", " + maxZ + ")"
-            );
+            throw new IllegalArgumentException("Invalid box bounds: (" + minX + ", " + minY + ", " + minZ + ") -> (" + maxX + ", " + maxY + ", " + maxZ + ")");
         }
     }
 
@@ -33,14 +31,7 @@ public record Box(double minX, double minY, double minZ, double maxX, double max
         if (x == 0.0 && y == 0.0 && z == 0.0) {
             return this;
         }
-        return new Box(
-                this.minX + x,
-                this.minY + y,
-                this.minZ + z,
-                this.maxX + x,
-                this.maxY + y,
-                this.maxZ + z
-        );
+        return new Box(this.minX + x, this.minY + y, this.minZ + z, this.maxX + x, this.maxY + y, this.maxZ + z);
     }
 
 }

@@ -19,8 +19,7 @@ import java.util.List;
 
 public final class NeoForgeAttachmentData {
 
-    private NeoForgeAttachmentData() {
-    }
+    private NeoForgeAttachmentData() {}
 
     public static @NotNull List<@NotNull DataBase<?>> data(
             @NotNull NexoMinecraft nexo,

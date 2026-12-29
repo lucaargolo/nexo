@@ -169,10 +169,7 @@ public final class MinecraftTagHandler {
         this.localCache.clear();
 
         Map<ResourceLocation, LoaderBucket<?>> buckets = new HashMap<>();
-        replay(mcType.featureType(), tag -> buckets.computeIfAbsent(
-                NexoMinecraft.rl(tag.location()),
-                rl -> new LoaderBucket<>(mutableEntries(builders, rl))
-        ));
+        replay(mcType.featureType(), tag -> buckets.computeIfAbsent(NexoMinecraft.rl(tag.location()), rl -> new LoaderBucket<>(mutableEntries(builders, rl))));
         buckets.values().removeIf(b -> b.removedElements.isEmpty() && b.removedTags.isEmpty());
         return buckets.isEmpty() ? null : buckets;
     }

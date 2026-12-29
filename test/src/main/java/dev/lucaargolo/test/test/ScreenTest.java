@@ -32,9 +32,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 public final class ScreenTest {
 
-    private ScreenTest() {
-
-    }
+    private ScreenTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
         DataBase<String> tagData = nexo.registerFeature(new StringData(""), NexoTestMod.id("screen_item_tag"));

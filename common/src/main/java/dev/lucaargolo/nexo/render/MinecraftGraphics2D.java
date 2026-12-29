@@ -83,8 +83,7 @@ public interface MinecraftGraphics2D extends Graphics2D {
     }
 
     @Override
-    default void disableClip() {
-    }
+    default void disableClip() {}
 
     @Override
     default void scissor(int x, int y, int width, int height) {
@@ -92,8 +91,7 @@ public interface MinecraftGraphics2D extends Graphics2D {
     }
 
     @Override
-    default void disableScissor() {
-    }
+    default void disableScissor() {}
 
     State state();
 
@@ -156,8 +154,7 @@ public interface MinecraftGraphics2D extends Graphics2D {
 
         Vector3f normal = new Vector3f(0.0F, 1.0F, 0.0F);
 
-        State() {
-        }
+        State() {}
 
         State(@NotNull State other) {
             material = other.material;

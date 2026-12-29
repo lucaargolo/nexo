@@ -32,8 +32,7 @@ public final class TagBuildCallback {
         return current;
     });
 
-    private TagBuildCallback() {
-    }
+    private TagBuildCallback() {}
 
     public interface Before {
 

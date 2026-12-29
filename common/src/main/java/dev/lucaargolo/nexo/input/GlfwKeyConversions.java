@@ -23,8 +23,7 @@ public final class GlfwKeyConversions {
         }
     }
 
-    private GlfwKeyConversions() {
-    }
+    private GlfwKeyConversions() {}
 
     public static int code(@NotNull Input.Key key) {
         return REVERSE.getOrDefault(key, GLFW.GLFW_KEY_UNKNOWN);

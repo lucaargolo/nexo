@@ -50,8 +50,7 @@ public final class Utils {
         }
     };
 
-    private Utils() {
-    }
+    private Utils() {}
 
     public static <T> Extender<T> extend(@NotNull NexoMinecraft nexo, @NotNull Class<? extends T> type) {
         return new Extender<>(nexo, type);
@@ -1090,11 +1089,7 @@ public final class Utils {
         }
     }
 
-    private record PlatformClassKey(@NotNull Class<?> base, @NotNull String loader, @Nullable String mod, boolean modLoaded, boolean client) {
+    private record PlatformClassKey(@NotNull Class<?> base, @NotNull String loader, @Nullable String mod, boolean modLoaded, boolean client) {}
 
-    }
-
-    private record SidedClassKey(@NotNull Class<?> base, boolean client) {
-
-    }
+    private record SidedClassKey(@NotNull Class<?> base, boolean client) {}
 }

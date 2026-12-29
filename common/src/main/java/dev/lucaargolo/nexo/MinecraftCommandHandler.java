@@ -174,8 +174,7 @@ public abstract class MinecraftCommandHandler {
                             String name = argumentNode.getName();
                             try {
                                 arguments.put(name, current.getArgument(name, Object.class));
-                            } catch (IllegalArgumentException ignored) {
-                            }
+                            } catch (IllegalArgumentException ignored) {}
                         }
                     }
                     current = current.getChild();

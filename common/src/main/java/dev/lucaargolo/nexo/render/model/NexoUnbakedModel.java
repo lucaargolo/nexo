@@ -59,8 +59,7 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
     }
 
     @Override
-    public void resolveParents(@NotNull Function<ResourceLocation, UnbakedModel> resolver) {
-    }
+    public void resolveParents(@NotNull Function<ResourceLocation, UnbakedModel> resolver) {}
 
     @Override
     public @NotNull BakedModel bake(@NotNull ModelBaker baker, @NotNull Function<Material, TextureAtlasSprite> textureGetter, @NotNull ModelState modelState) {
@@ -86,9 +85,7 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
             }
 
             @Override
-            public void resolveParents(@NotNull Function<ResourceLocation, UnbakedModel> pResolver) {
-
-            }
+            public void resolveParents(@NotNull Function<ResourceLocation, UnbakedModel> pResolver) {}
 
             @Override
             public BakedModel bake(@NotNull ModelBaker pBaker, @NotNull Function<Material, TextureAtlasSprite> pSpriteGetter, @NotNull ModelState pState) {
@@ -114,16 +111,7 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
             firstPersonLeft = firstPersonRight;
         }
 
-        return new ItemTransforms(
-                thirdPersonLeft,
-                thirdPersonRight,
-                firstPersonLeft,
-                firstPersonRight,
-                head,
-                gui,
-                ground,
-                fixed
-        );
+        return new ItemTransforms(thirdPersonLeft, thirdPersonRight, firstPersonLeft, firstPersonRight, head, gui, ground, fixed);
     }
 
     private static @NotNull TextureAtlasSprite getParticleSprite(@NotNull Renderer<?, ?> renderer, @NotNull Function<Material, TextureAtlasSprite> textureGetter) {
@@ -151,11 +139,7 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
             case FIXED -> transforms.fixed();
         });
         Transform transform = function.apply(key);
-        return new ItemTransform(
-                new Vector3f(transform.rotation()),
-                new Vector3f(transform.translation()).mul(0.0625F),
-                new Vector3f(transform.scale())
-        );
+        return new ItemTransform(new Vector3f(transform.rotation()), new Vector3f(transform.translation()).mul(0.0625F), new Vector3f(transform.scale()));
     }
 
     public static final class NexoBuiltInModel extends BuiltInModel {

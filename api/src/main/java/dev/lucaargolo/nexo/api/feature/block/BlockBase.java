@@ -21,9 +21,7 @@ import java.util.function.Supplier;
 
 public abstract class BlockBase extends Feature<BlockBase, BlockUnit> implements ItemProvider, LootProvider, VaultFactory<BlockUnit>, RendererProvider<Graphics3D, BlockUnit>, TickerProvider<BlockUnit>, DataInitializer {
 
-    public BlockBase() {
-
-    }
+    public BlockBase() {}
 
     public BlockBase(@NotNull Supplier<Role> role) {
         super(role);
@@ -38,14 +36,11 @@ public abstract class BlockBase extends Feature<BlockBase, BlockUnit> implements
         return Interaction.PASS;
     }
 
-    public void onPlace(@NotNull BlockUnit block, @Nullable EntityUnit entity, @NotNull ItemUnit item) {
-    }
+    public void onPlace(@NotNull BlockUnit block, @Nullable EntityUnit entity, @NotNull ItemUnit item) {}
 
-    public void onBreak(@NotNull BlockUnit block) {
-    }
+    public void onBreak(@NotNull BlockUnit block) {}
 
-    public void onNeighborChange(@NotNull BlockUnit block, @NotNull Vector3i neighborPos) {
-    }
+    public void onNeighborChange(@NotNull BlockUnit block, @NotNull Vector3i neighborPos) {}
 
     public @NotNull Shape shape(@NotNull Key<Key.BlockShape> type, @NotNull BlockUnit block, @Nullable EntityUnit entity) {
         return Shape.FULL;

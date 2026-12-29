@@ -9,9 +9,7 @@ import java.util.function.Supplier;
 
 public abstract class ItemCategoryBase extends Feature<ItemCategoryBase, ItemCategoryUnit> {
 
-    public ItemCategoryBase() {
-
-    }
+    public ItemCategoryBase() {}
 
     public ItemCategoryBase(@NotNull Supplier<Role> role) {
         super(role);

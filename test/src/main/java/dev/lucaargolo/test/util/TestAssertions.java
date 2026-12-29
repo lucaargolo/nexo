@@ -7,8 +7,7 @@ import java.util.Objects;
 
 public final class TestAssertions {
 
-    private TestAssertions() {
-    }
+    private TestAssertions() {}
 
     public static void fail(@NotNull String message) {
         throw new AssertionError(Objects.requireNonNull(message, "message"));

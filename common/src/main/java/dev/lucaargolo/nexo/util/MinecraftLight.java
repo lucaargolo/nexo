@@ -13,9 +13,7 @@ public final class MinecraftLight {
 
     private static final @NotNull FloatCurve LINEAR_FALLOFF = FloatCurve.linear(1.0F, 0.0F);
 
-    private MinecraftLight() {
-
-    }
+    private MinecraftLight() {}
 
     public static int toIntensityEmission(@NotNull Light light) {
         if (light.isEmpty()) {

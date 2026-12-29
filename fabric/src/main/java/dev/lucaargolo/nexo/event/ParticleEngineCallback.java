@@ -35,8 +35,7 @@ public final class ParticleEngineCallback {
         }
     });
 
-    private ParticleEngineCallback() {
-    }
+    private ParticleEngineCallback() {}
 
     public interface Create {
 

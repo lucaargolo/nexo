@@ -51,11 +51,7 @@ public class SimpleData<T> extends DataBase<T> {
             l -> new String[]{l.namespace(), l.path()}
     );
 
-    public static final @NotNull DataBase<Vector2i> VECTOR2I = ArrayData.INT.map(
-            Vector2i::new,
-            a -> new Vector2i(a[0], a[1]),
-            v -> new Integer[]{v.x, v.y}
-    );
+    public static final @NotNull DataBase<Vector2i> VECTOR2I = ArrayData.INT.map(Vector2i::new, a -> new Vector2i(a[0], a[1]), v -> new Integer[]{v.x, v.y});
 
     public static final @NotNull DataBase<Vector3i> VECTOR3I = ArrayData.INT.map(
             Vector3i::new,
@@ -69,11 +65,7 @@ public class SimpleData<T> extends DataBase<T> {
             v -> new Integer[]{v.x, v.y, v.z, v.w}
     );
 
-    public static final @NotNull DataBase<Vector2f> VECTOR2F = ArrayData.FLOAT.map(
-            Vector2f::new,
-            a -> new Vector2f(a[0], a[1]),
-            v -> new Float[]{v.x, v.y}
-    );
+    public static final @NotNull DataBase<Vector2f> VECTOR2F = ArrayData.FLOAT.map(Vector2f::new, a -> new Vector2f(a[0], a[1]), v -> new Float[]{v.x, v.y});
 
     public static final @NotNull DataBase<Vector3f> VECTOR3F = ArrayData.FLOAT.map(
             Vector3f::new,
@@ -87,11 +79,7 @@ public class SimpleData<T> extends DataBase<T> {
             v -> new Float[]{v.x, v.y, v.z, v.w}
     );
 
-    public static final @NotNull DataBase<Vector2d> VECTOR2D = ArrayData.DOUBLE.map(
-            Vector2d::new,
-            a -> new Vector2d(a[0], a[1]),
-            v -> new Double[]{v.x, v.y}
-    );
+    public static final @NotNull DataBase<Vector2d> VECTOR2D = ArrayData.DOUBLE.map(Vector2d::new, a -> new Vector2d(a[0], a[1]), v -> new Double[]{v.x, v.y});
 
     public static final @NotNull DataBase<Vector3d> VECTOR3D = ArrayData.DOUBLE.map(
             Vector3d::new,

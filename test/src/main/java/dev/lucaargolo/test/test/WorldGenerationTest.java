@@ -61,8 +61,7 @@ public final class WorldGenerationTest {
     private static final Location FLAT = id("flat_generation_world");
     private static final Location CAVERNS = id("cavern_generation_world");
 
-    private WorldGenerationTest() {
-    }
+    private WorldGenerationTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
         nexo.registerResource(Resource.Type.IMAGE, id("ruby_gem"));
@@ -189,10 +188,7 @@ public final class WorldGenerationTest {
 
         StructureTemplate shrineTemplate = StructureTemplate.fromLayers(
                 Map.of('B', bricks, 'C', chest),
-                List.of(
-                        List.of("BBB", "BBB", "BBB"),
-                        List.of("B.B", ".C.", "B.B")
-                )
+                List.of(List.of("BBB", "BBB", "BBB"), List.of("B.B", ".C.", "B.B"))
         );
         StructureBase shrine = nexo.registerFeature(SimpleStructure.builder(shrineTemplate, (world, pos, block, marker, random) -> {
             if ("C".equals(marker)) {

@@ -299,13 +299,16 @@ public final class MinecraftLoot extends LootBase {
             return sl;
         }
         Role role = loot.role();
-        if (role instanceof BlockLootRole blockRole && blockRole.block() != null && blockRole.block().world() instanceof MinecraftWorldUnit mcWorld && mcWorld.get() instanceof ServerLevel sl) {
+        if (role instanceof BlockLootRole blockRole && blockRole.block() != null
+                && blockRole.block().world() instanceof MinecraftWorldUnit mcWorld && mcWorld.get() instanceof ServerLevel sl) {
             return sl;
         }
-        if (role instanceof EntityLootRole entityRole && entityRole.target() != null && entityRole.target().world() instanceof MinecraftWorldUnit mcWorld && mcWorld.get() instanceof ServerLevel sl) {
+        if (role instanceof EntityLootRole entityRole && entityRole.target() != null
+                && entityRole.target().world() instanceof MinecraftWorldUnit mcWorld && mcWorld.get() instanceof ServerLevel sl) {
             return sl;
         }
-        if (role instanceof ContainerLootRole containerRole && containerRole.opener() != null && containerRole.opener().world() instanceof MinecraftWorldUnit mcWorld && mcWorld.get() instanceof ServerLevel sl) {
+        if (role instanceof ContainerLootRole containerRole && containerRole.opener() != null
+                && containerRole.opener().world() instanceof MinecraftWorldUnit mcWorld && mcWorld.get() instanceof ServerLevel sl) {
             return sl;
         }
         MinecraftServer server = nexo.getServer();

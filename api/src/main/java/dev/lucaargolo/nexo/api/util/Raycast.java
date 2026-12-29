@@ -18,9 +18,7 @@ import java.util.Objects;
 
 public final class Raycast {
 
-    private Raycast() {
-
-    }
+    private Raycast() {}
 
     public sealed interface Hit permits WorldHit {
 

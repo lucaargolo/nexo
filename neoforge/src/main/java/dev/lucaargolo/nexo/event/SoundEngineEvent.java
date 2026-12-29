@@ -17,8 +17,7 @@ import java.util.concurrent.CompletableFuture;
 @SideExclusive(Side.CLIENT)
 public final class SoundEngineEvent {
 
-    private SoundEngineEvent() {
-    }
+    private SoundEngineEvent() {}
 
     public static final class CompleteBuffer extends Event {
 

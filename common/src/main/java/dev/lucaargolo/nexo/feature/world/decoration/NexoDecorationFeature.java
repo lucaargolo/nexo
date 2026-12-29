@@ -29,11 +29,7 @@ public final class NexoDecorationFeature extends Feature<NexoDecorationFeature.C
             throw new IllegalStateException("Missing Nexo decoration " + id);
         }
         BlockPos pos = context.origin();
-        return decoration.generate(
-                this.nexo.generationToUnit(context.level(), null),
-                new Vector3i(pos.getX(), pos.getY(), pos.getZ()),
-                context.random()::nextLong
-        );
+        return decoration.generate(this.nexo.generationToUnit(context.level(), null), new Vector3i(pos.getX(), pos.getY(), pos.getZ()), context.random()::nextLong);
     }
 
     public record Config(ResourceLocation id) implements FeatureConfiguration {

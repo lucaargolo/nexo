@@ -46,9 +46,7 @@ import java.util.Set;
 
 public final class RaycastTest {
 
-    private RaycastTest() {
-
-    }
+    private RaycastTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
         registerCommands(nexo);
@@ -91,11 +89,7 @@ public final class RaycastTest {
                     // 1. Nexo custom ParticleHit on client
                     Vector3d nexoPartPos = new Vector3d(10.5, -60.5, 10.5);
                     clientWorld.spawnParticle(nexoParticle, nexoPartPos, new Vector3d(), 1, new Vector3d(), true);
-                    Raycast.Hit nexoPartHit = clientWorld.raycast(
-                            new Vector3d(10.5, -60.5, 7.5),
-                            new Vector3d(10.5, -60.5, 13.5),
-                            Feature.Type.PARTICLE
-                    );
+                    Raycast.Hit nexoPartHit = clientWorld.raycast(new Vector3d(10.5, -60.5, 7.5), new Vector3d(10.5, -60.5, 13.5), Feature.Type.PARTICLE);
                     TestAssertions.assertTrue(nexoPartHit instanceof Raycast.ParticleHit, "Expected ParticleHit for Nexo particle");
                     Raycast.ParticleHit pHit = (Raycast.ParticleHit) nexoPartHit;
                     TestAssertions.assertEquals(nexoParticle, pHit.particle().feature(), "ParticleHit should wrap the Nexo particle feature");
@@ -106,11 +100,7 @@ public final class RaycastTest {
                     Vector3d vanillaPartPos = new Vector3d(14.5, -60.5, 10.5);
                     clientWorld.spawnParticle(flame, vanillaPartPos, new Vector3d(), 1, new Vector3d(), true);
                     test.waitTicks(1);
-                    Raycast.Hit vanillaPartHit = clientWorld.raycast(
-                            new Vector3d(14.5, -60.5, 7.5),
-                            new Vector3d(14.5, -60.5, 13.5),
-                            Feature.Type.PARTICLE
-                    );
+                    Raycast.Hit vanillaPartHit = clientWorld.raycast(new Vector3d(14.5, -60.5, 7.5), new Vector3d(14.5, -60.5, 13.5), Feature.Type.PARTICLE);
                     TestAssertions.assertTrue(vanillaPartHit instanceof Raycast.ParticleHit, "Expected ParticleHit for vanilla flame particle");
                     Raycast.ParticleHit vpHit = (Raycast.ParticleHit) vanillaPartHit;
                     TestAssertions.assertEquals(flame, vpHit.particle().feature(), "Vanilla ParticleHit should resolve minecraft:flame ParticleBase");
@@ -119,27 +109,15 @@ public final class RaycastTest {
                     Vector3d emitterPos = new Vector3d(18.5, -60.5, 10.5);
                     EmitterUnit spawnedEmitter = clientWorld.spawnEmitter(sphereEmitter, emitterPos);
                     TestAssertions.assertNotNull(spawnedEmitter, "Expected emitter to spawn on client");
-                    Raycast.Hit emitterHit = clientWorld.raycast(
-                            new Vector3d(18.5, -60.5, 6.5),
-                            new Vector3d(18.5, -60.5, 14.5),
-                            Feature.Type.EMITTER
-                    );
+                    Raycast.Hit emitterHit = clientWorld.raycast(new Vector3d(18.5, -60.5, 6.5), new Vector3d(18.5, -60.5, 14.5), Feature.Type.EMITTER);
                     TestAssertions.assertTrue(emitterHit instanceof Raycast.EmitterHit, "Expected EmitterHit for sphere emitter");
                     Raycast.EmitterHit eHit = (Raycast.EmitterHit) emitterHit;
                     TestAssertions.assertEquals(sphereEmitter, eHit.emitter().feature(), "EmitterHit should wrap the sphere emitter feature");
                     spawnedEmitter.stop();
 
                     // 4. Client-side structure & decoration raycasts and region queries execute cleanly
-                    clientWorld.raycast(
-                            new Vector3d(0.5, -60.5, 0.5),
-                            new Vector3d(0.5, -60.5, 5.5),
-                            Feature.Type.STRUCTURE
-                    );
-                    clientWorld.raycast(
-                            new Vector3d(0.5, -60.5, 0.5),
-                            new Vector3d(0.5, -60.5, 5.5),
-                            Feature.Type.DECORATION
-                    );
+                    clientWorld.raycast(new Vector3d(0.5, -60.5, 0.5), new Vector3d(0.5, -60.5, 5.5), Feature.Type.STRUCTURE);
+                    clientWorld.raycast(new Vector3d(0.5, -60.5, 0.5), new Vector3d(0.5, -60.5, 5.5), Feature.Type.DECORATION);
                     TestAssertions.assertNotNull(clientWorld.structures(new Vector3i(-16, -64, -16), new Vector3i(16, 64, 16)), "Client structures() should return a collection");
                     TestAssertions.assertNotNull(clientWorld.decorations(new Vector3i(-16, -64, -16), new Vector3i(16, 64, 16)), "Client decorations() should return a collection");
 
@@ -222,11 +200,7 @@ public final class RaycastTest {
                     // 7. BiomeHit: ray crossing the x = 0 biome boundary (biomeA -> biomeB) in nexo_test:raycast_biome_world
                     WorldUnit biomeWorld = test.world(biomeWorldId);
                     TestAssertions.assertNotNull(biomeWorld, "Expected raycast_biome_world for BiomeHit test");
-                    Raycast.Hit biomeHit = biomeWorld.raycast(
-                            new Vector3d(-8.5, 10.5, 0.5),
-                            new Vector3d(8.5, 10.5, 0.5),
-                            Feature.Type.BIOME
-                    );
+                    Raycast.Hit biomeHit = biomeWorld.raycast(new Vector3d(-8.5, 10.5, 0.5), new Vector3d(8.5, 10.5, 0.5), Feature.Type.BIOME);
                     TestAssertions.assertTrue(biomeHit instanceof Raycast.BiomeHit, "BIOME raycast across biome boundary should return BiomeHit");
                     Raycast.BiomeHit bmHit = (Raycast.BiomeHit) biomeHit;
                     TestAssertions.assertEquals(biomeB, bmHit.biome().feature(), "BiomeHit should cross from biomeA into biomeB");
@@ -239,11 +213,7 @@ public final class RaycastTest {
                     TestAssertions.assertNotNull(crossChunk, "Expected test_cross_chunk structure");
                     // Ensure chunk (0, 0) is loaded and generated
                     flatWorld.getBlock(new Vector3i(8, 0, 8));
-                    Raycast.Hit structHit = flatWorld.raycast(
-                            new Vector3d(8.5, 5.0, 8.5),
-                            new Vector3d(8.5, -2.0, 8.5),
-                            Feature.Type.STRUCTURE
-                    );
+                    Raycast.Hit structHit = flatWorld.raycast(new Vector3d(8.5, 5.0, 8.5), new Vector3d(8.5, -2.0, 8.5), Feature.Type.STRUCTURE);
                     TestAssertions.assertTrue(structHit instanceof Raycast.StructureHit, "STRUCTURE raycast should hit test_cross_chunk");
                     Raycast.StructureHit sHit = (Raycast.StructureHit) structHit;
                     TestAssertions.assertEquals(crossChunk, sHit.structure().feature(), "StructureHit should wrap test_cross_chunk");

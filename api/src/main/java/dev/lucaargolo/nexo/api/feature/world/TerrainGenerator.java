@@ -29,8 +29,7 @@ public interface TerrainGenerator {
     }
 
     static @NotNull TerrainGenerator voidWorld() {
-        return (x, z, column, biome, seed) -> {
-        };
+        return (x, z, column, biome, seed) -> {};
     }
 
     static @NotNull TerrainGenerator flat(@NotNull List<@NotNull Layer> layers) {

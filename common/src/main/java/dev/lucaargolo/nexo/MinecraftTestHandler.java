@@ -263,8 +263,7 @@ public abstract class MinecraftTestHandler {
                         handleWorkerMessage(JsonParser.parseString(line).getAsJsonObject());
                     }
                 }
-            } catch (IOException ignored) {
-            }
+            } catch (IOException ignored) {}
         }, "nexo-test-ipc-in");
         thread.setDaemon(true);
         thread.start();
@@ -298,8 +297,7 @@ public abstract class MinecraftTestHandler {
                 workerExecutor.submit(() -> executeWorkerTest(testId, serverPort));
             }
             case "shutdown" -> Runtime.getRuntime().halt(0);
-            default -> {
-            }
+            default -> {}
         }
     }
 
@@ -621,8 +619,7 @@ public abstract class MinecraftTestHandler {
                         NexoMinecraft.LOGGER.info("[test:{}] {}", label, line);
                     }
                 }
-            } catch (IOException ignored) {
-            }
+            } catch (IOException ignored) {}
         }, "nexo-test-log-" + label);
         logThread.setDaemon(true);
         logThread.start();
@@ -1054,11 +1051,9 @@ public abstract class MinecraftTestHandler {
             walk.sorted(Comparator.reverseOrder()).forEach(entry -> {
                 try {
                     Files.deleteIfExists(entry);
-                } catch (IOException ignored) {
-                }
+                } catch (IOException ignored) {}
             });
-        } catch (IOException ignored) {
-        }
+        } catch (IOException ignored) {}
     }
 
     @SideExclusive(Side.CLIENT)
@@ -1204,11 +1199,9 @@ public abstract class MinecraftTestHandler {
 
     }
 
-    private record WorkerResult(boolean passed, @Nullable String error, long durationMs) {
-    }
+    private record WorkerResult(boolean passed, @Nullable String error, long durationMs) {}
 
-    private record TestOutcome(@NotNull Location location, boolean passed, @Nullable String error, long durationMs) {
-    }
+    private record TestOutcome(@NotNull Location location, boolean passed, @Nullable String error, long durationMs) {}
 
     @SideExclusive(Side.CLIENT)
     private static final class ClientState {
@@ -1318,8 +1311,7 @@ public abstract class MinecraftTestHandler {
                         }
                     }
                 }
-                default -> {
-                }
+                default -> {}
             }
         }
 

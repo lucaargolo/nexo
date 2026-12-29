@@ -57,8 +57,7 @@ public final class MinecraftFont {
     private final Map<Location, GlyphProvider> registeredProviders = new ConcurrentHashMap<>();
     private @Nullable FontManager activeFontManager;
 
-    public MinecraftFont() {
-    }
+    public MinecraftFont() {}
 
     public void register(Location location, Font font) {
         this.registeredFonts.put(location, font);
@@ -176,8 +175,7 @@ public final class MinecraftFont {
                     GlStateManager._texParameter(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
                 },
                 delegate::clearRenderState
-        ) {
-        };
+        ) {};
     }
 
     private static GlyphProvider createProvider(ResourceLocation fontId, Font font) {
@@ -200,30 +198,11 @@ public final class MinecraftFont {
             synchronized (FreeTypeUtil.LIBRARY_LOCK) {
                 try (MemoryStack stack = MemoryStack.stackPush()) {
                     PointerBuffer facePointer = stack.mallocPointer(1);
-                    FreeTypeUtil.assertError(
-                            FreeType.FT_New_Memory_Face(
-                                    FreeTypeUtil.getLibrary(),
-                                    nativeData,
-                                    0,
-                                    facePointer
-                            ),
-                            "Initializing font face"
-                    );
+                    FreeTypeUtil.assertError(FreeType.FT_New_Memory_Face(FreeTypeUtil.getLibrary(), nativeData, 0, facePointer), "Initializing font face");
                     face = FT_Face.create(facePointer.get(0));
-                    FreeTypeUtil.assertError(
-                            FreeType.FT_Select_Charmap(face, FreeType.FT_ENCODING_UNICODE),
-                            "Finding Unicode charmap"
-                    );
+                    FreeTypeUtil.assertError(FreeType.FT_Select_Charmap(face, FreeType.FT_ENCODING_UNICODE), "Finding Unicode charmap");
                     float fontSize = normalizedFreeTypeFontSize(face);
-                    return new TrueTypeGlyphProvider(
-                            nativeData,
-                            face,
-                            fontSize,
-                            OVERSAMPLE,
-                            0.0F,
-                            0.0F,
-                            ""
-                    );
+                    return new TrueTypeGlyphProvider(nativeData, face, fontSize, OVERSAMPLE, 0.0F, 0.0F, "");
                 }
             }
         } catch (RuntimeException e) {
@@ -285,10 +264,7 @@ public final class MinecraftFont {
         }
 
         try {
-            FreeTypeUtil.assertError(
-                    FreeType.FT_Load_Glyph(face, (int) glyphIndex, FreeType.FT_LOAD_NO_SCALE),
-                    "Reading unscaled glyph metrics"
-            );
+            FreeTypeUtil.assertError(FreeType.FT_Load_Glyph(face, (int) glyphIndex, FreeType.FT_LOAD_NO_SCALE), "Reading unscaled glyph metrics");
             return face.glyph().metrics().horiBearingY();
         } catch (RuntimeException e) {
             return 0.0F;
@@ -419,16 +395,7 @@ public final class MinecraftFont {
                 IntBuffer y0Buffer = stack.mallocInt(1);
                 IntBuffer x1Buffer = stack.mallocInt(1);
                 IntBuffer y1Buffer = stack.mallocInt(1);
-                STBTruetype.stbtt_GetCodepointBitmapBox(
-                        info,
-                        character,
-                        scale,
-                        scale,
-                        x0Buffer,
-                        y0Buffer,
-                        x1Buffer,
-                        y1Buffer
-                );
+                STBTruetype.stbtt_GetCodepointBitmapBox(info, character, scale, scale, x0Buffer, y0Buffer, x1Buffer, y1Buffer);
 
                 int width = x1Buffer.get(0) - x0Buffer.get(0);
                 int height = y1Buffer.get(0) - y0Buffer.get(0);
@@ -436,15 +403,7 @@ public final class MinecraftFont {
                 if (width <= 0 || height <= 0) {
                     return (GlyphInfo.SpaceGlyphInfo) () -> advance;
                 }
-                return new StbGlyphInfo(
-                        this,
-                        character,
-                        width,
-                        height,
-                        advance,
-                        x0Buffer.get(0) / OVERSAMPLE,
-                        -y0Buffer.get(0) / OVERSAMPLE
-                );
+                return new StbGlyphInfo(this, character, width, height, advance, x0Buffer.get(0) / OVERSAMPLE, -y0Buffer.get(0) / OVERSAMPLE);
             }
         }
 
@@ -475,20 +434,9 @@ public final class MinecraftFont {
             try (MemoryStack stack = MemoryStack.stackPush()) {
                 IntBuffer bitmapWidth = stack.mallocInt(1);
                 IntBuffer bitmapHeight = stack.mallocInt(1);
-                ByteBuffer bitmap = STBTruetype.stbtt_GetCodepointBitmap(
-                        info,
-                        scale,
-                        scale,
-                        codePoint,
-                        bitmapWidth,
-                        bitmapHeight,
-                        null,
-                        null
-                );
+                ByteBuffer bitmap = STBTruetype.stbtt_GetCodepointBitmap(info, scale, scale, codePoint, bitmapWidth, bitmapHeight, null, null);
                 if (bitmap == null) {
-                    throw new IllegalStateException(
-                            "STB returned no bitmap for code point U+" + Integer.toHexString(codePoint)
-                    );
+                    throw new IllegalStateException("STB returned no bitmap for code point U+" + Integer.toHexString(codePoint));
                 }
                 try {
                     if (bitmapWidth.get(0) != width || bitmapHeight.get(0) != height) {

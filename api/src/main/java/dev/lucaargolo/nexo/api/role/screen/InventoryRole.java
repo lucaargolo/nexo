@@ -111,10 +111,7 @@ public record InventoryRole(@NotNull List<@NotNull Inventory> inventories) imple
             return (index, slotCount, slotWidth, slotHeight) -> {
                 int column = index % columns;
                 int row = index / columns;
-                return new Vector2i(
-                        column * (slotWidth + horizontalPadding),
-                        row * (slotHeight + verticalPadding)
-                );
+                return new Vector2i(column * (slotWidth + horizontalPadding), row * (slotHeight + verticalPadding));
             };
         }
 

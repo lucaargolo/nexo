@@ -9,8 +9,7 @@ import java.util.Objects;
 public interface AudioStream extends AutoCloseable {
 
     @Override
-    default void close() throws IOException {
-    }
+    default void close() throws IOException {}
 
     @NotNull Audio.Format format();
 

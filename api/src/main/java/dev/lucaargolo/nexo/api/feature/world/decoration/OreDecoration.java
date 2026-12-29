@@ -29,13 +29,7 @@ public final class OreDecoration extends DecorationBase {
     }
 
     private OreDecoration(@NotNull Builder builder) {
-        this(
-                builder.placement,
-                new OreRole(builder.targets, builder.veinSize, builder.airExposureDiscard),
-                builder.biomes,
-                builder.worlds,
-                builder.biomeTags
-        );
+        this(builder.placement, new OreRole(builder.targets, builder.veinSize, builder.airExposureDiscard), builder.biomes, builder.worlds, builder.biomeTags);
     }
 
     @Override

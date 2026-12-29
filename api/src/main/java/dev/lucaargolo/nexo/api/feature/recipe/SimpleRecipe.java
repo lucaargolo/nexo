@@ -157,15 +157,7 @@ public class SimpleRecipe extends RecipeBase {
             }
             Map<Class<? extends Unit<?>>, Map<String, Function<RecipeUnit, Vault.Slotted<?>>>> frozenVaults = new LinkedHashMap<>();
             this.vaults.forEach((type, map) -> frozenVaults.put(type, Collections.unmodifiableMap(new LinkedHashMap<>(map))));
-            return new SimpleRecipe(
-                    this.role,
-                    Collections.unmodifiableMap(frozenVaults),
-                    this.tags,
-                    this.initialData,
-                    this.ticker,
-                    this.matcher,
-                    this.crafter
-            );
+            return new SimpleRecipe(this.role, Collections.unmodifiableMap(frozenVaults), this.tags, this.initialData, this.ticker, this.matcher, this.crafter);
         }
 
     }

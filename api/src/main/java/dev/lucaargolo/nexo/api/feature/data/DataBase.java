@@ -20,9 +20,7 @@ import java.util.stream.Stream;
 
 public abstract class DataBase<T> extends Feature<DataBase<?>, Unit<DataBase<?>>> {
 
-    public DataBase() {
-
-    }
+    public DataBase() {}
 
     public DataBase(@NotNull Supplier<Role> role) {
         super(role);

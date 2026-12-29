@@ -83,20 +83,11 @@ public final class MinecraftAttributeData extends DataBase<Double> {
     }
 
     public static @NotNull AttributeModifier toMinecraft(@NotNull DataModifier.Numeric<?> modifier) {
-        return new AttributeModifier(
-                NexoMinecraft.rl(modifier.id()),
-                modifier.amount(),
-                toMinecraftOperation(modifier.operation())
-        );
+        return new AttributeModifier(NexoMinecraft.rl(modifier.id()), modifier.amount(), toMinecraftOperation(modifier.operation()));
     }
 
     public static @NotNull DataModifier.Numeric<Double> fromMinecraft(@NotNull AttributeModifier modifier, boolean persistent) {
-        return new DataModifier.Numeric<>(
-                NexoMinecraft.id(modifier.id()),
-                modifier.amount(),
-                fromMinecraftOperation(modifier.operation()),
-                persistent
-        );
+        return new DataModifier.Numeric<>(NexoMinecraft.id(modifier.id()), modifier.amount(), fromMinecraftOperation(modifier.operation()), persistent);
     }
 
     public static @NotNull AttributeModifier.Operation toMinecraftOperation(@NotNull DataModifier.Operation operation) {

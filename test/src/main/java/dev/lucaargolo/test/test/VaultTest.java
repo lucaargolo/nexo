@@ -38,9 +38,7 @@ import java.util.function.Function;
 
 public final class VaultTest {
 
-    private VaultTest() {
-
-    }
+    private VaultTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
         DataBase<String> storedFluidId = nexo.registerFeature(new StringData(""), NexoTestMod.id("vault_test_fluid_id"));

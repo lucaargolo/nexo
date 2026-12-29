@@ -316,8 +316,7 @@ public class ClassMemberOrderCheck extends AbstractCheck {
         return ident != null ? ident.getText() : "<unknown>";
     }
 
-    private record AccessorMatch(String fieldName, int fieldIndex, boolean isSetter) {
-    }
+    private record AccessorMatch(String fieldName, int fieldIndex, boolean isSetter) {}
 
     private record MemberRank(int section, int subSection, int subOrder, int tieBreaker, String description) implements Comparable<MemberRank> {
 

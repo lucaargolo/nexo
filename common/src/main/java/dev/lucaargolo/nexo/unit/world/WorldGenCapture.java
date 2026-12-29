@@ -27,9 +27,7 @@ public final class WorldGenCapture {
     private @Nullable BlockState lastPrevState;
     private int lastPrevStateIdx = -1;
 
-    public WorldGenCapture() {
-
-    }
+    public WorldGenCapture() {}
 
     public boolean isActive() {
         return this.active;

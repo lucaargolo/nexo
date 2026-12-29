@@ -27,13 +27,7 @@ public final class SpringDecoration extends DecorationBase {
     }
 
     private SpringDecoration(@NotNull Builder builder) {
-        this(
-                builder.placement,
-                new SpringRole(builder.fluid, builder.validBlocks, builder.requiresBlockBelow),
-                builder.biomes,
-                builder.worlds,
-                builder.biomeTags
-        );
+        this(builder.placement, new SpringRole(builder.fluid, builder.validBlocks, builder.requiresBlockBelow), builder.biomes, builder.worlds, builder.biomeTags);
     }
 
     @Override

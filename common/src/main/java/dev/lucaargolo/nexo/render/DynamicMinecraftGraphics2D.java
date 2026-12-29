@@ -244,18 +244,7 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
                     MutableComponent component = MinecraftText.component(line, style);
                     Matrix4f matrix = matrix();
                     matrix.scale(scale);
-                    minecraftFont.drawInBatch(
-                            component,
-                            cursorX / scale,
-                            cursorY / scale,
-                            color,
-                            false,
-                            matrix,
-                            buffers,
-                            Font.DisplayMode.NORMAL,
-                            0,
-                            light
-                    );
+                    minecraftFont.drawInBatch(component, cursorX / scale, cursorY / scale, color, false, matrix, buffers, Font.DisplayMode.NORMAL, 0, light);
                     cursorX += minecraftFont.width(component) * scale;
                 }
                 if (i < lines.length - 1) {
@@ -367,8 +356,7 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         int textureOffset = -1;
         int normalOffset = -1;
         switch (format) {
-            case POSITION -> {
-            }
+            case POSITION -> {}
             case POSITION_COLOR -> colorOffset = 3;
             case POSITION_TEX -> textureOffset = 3;
             case POSITION_COLOR_TEX -> {
@@ -462,16 +450,7 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         CullMode cull = cullMode();
         float width = lineWidth();
         if (shader() != null) {
-            return NexoRenderType.create(
-                    mcMode,
-                    textured,
-                    textureLocation,
-                    state.material,
-                    state.depth,
-                    cull,
-                    layout,
-                    width
-            );
+            return NexoRenderType.create(mcMode, textured, textureLocation, state.material, state.depth, cull, layout, width);
         }
         BlendMode blend = state.material == null ? BlendMode.DISABLED : state.material.blendMode();
         TextureFilter minFilter = state.material == null ? TextureFilter.NEAREST : state.material.minFilter();
@@ -560,8 +539,6 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
             @NotNull CullMode cullMode,
             @NotNull VertexLayout layout,
             float lineWidth
-    ) {
-
-    }
+    ) {}
 
 }

@@ -96,24 +96,13 @@ final class NexoRenderType extends RenderType {
             states.add(new LineStateShard(OptionalDouble.of(lineWidth)));
         }
         if (textured) {
-            states.add(new TextureStateShard(
-                    NexoMinecraft.rl(Objects.requireNonNull(texture)),
-                    blurred(minFilter, magFilter),
-                    mipmapped(minFilter)
-            ));
+            states.add(new TextureStateShard(NexoMinecraft.rl(Objects.requireNonNull(texture)), blurred(minFilter, magFilter), mipmapped(minFilter)));
             states.add(LIGHTMAP);
             if (lit) {
                 states.add(OVERLAY);
             }
         }
-        return new NexoRenderType(
-                mode,
-                textured,
-                blendMode,
-                shader,
-                layout,
-                List.copyOf(states)
-        );
+        return new NexoRenderType(mode, textured, blendMode, shader, layout, List.copyOf(states));
     }
 
     static @NotNull VertexFormat customVertexFormat(@NotNull VertexLayout layout) {
@@ -204,8 +193,7 @@ final class NexoRenderType extends RenderType {
                         GL11.glCullFace(GL11.GL_BACK);
                         RenderSystem.disableCull();
                     }
-            ) {
-            };
+            ) {};
         };
     }
 

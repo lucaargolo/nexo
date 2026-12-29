@@ -39,8 +39,7 @@ public abstract class Widget {
         return px >= x && px < x + width && py >= y && py < y + height;
     }
 
-    public void render(@NotNull ScreenUnit<?> unit, @NotNull Graphics2D graphics) {
-    }
+    public void render(@NotNull ScreenUnit<?> unit, @NotNull Graphics2D graphics) {}
 
     public boolean inputPressed(@NotNull ScreenUnit<?> unit, @NotNull Input input) {
         return false;

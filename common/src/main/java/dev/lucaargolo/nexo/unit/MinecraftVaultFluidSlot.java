@@ -104,20 +104,16 @@ public abstract class MinecraftVaultFluidSlot extends Slot implements MinecraftV
     }
 
     @Override
-    public void set(@NotNull ItemStack stack) {
-    }
+    public void set(@NotNull ItemStack stack) {}
 
     @Override
-    public void setByPlayer(@NotNull ItemStack newStack) {
-    }
+    public void setByPlayer(@NotNull ItemStack newStack) {}
 
     @Override
-    public void setByPlayer(@NotNull ItemStack newStack, @NotNull ItemStack oldStack) {
-    }
+    public void setByPlayer(@NotNull ItemStack newStack, @NotNull ItemStack oldStack) {}
 
     @Override
-    public void setChanged() {
-    }
+    public void setChanged() {}
 
     @Override
     public @NotNull ItemStack remove(int amount) {

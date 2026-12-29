@@ -148,9 +148,7 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
             collectAssetIndexLanguages(cache, currentVersion, currentMeta, currentResources.get("languages"));
         }
 
-        String latestVersion = getLatestMinecraftVersion().getOrElse(
-                manifest.getAsJsonObject("latest").get("release").getAsString()
-        );
+        String latestVersion = getLatestMinecraftVersion().getOrElse(manifest.getAsJsonObject("latest").get("release").getAsString());
         Map<String, Set<String>> latestRegs;
         Map<String, Set<String>> latestResources;
         Map<String, Set<String>> latestTags;
@@ -210,16 +208,7 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
             collectAssetIndexLanguages(cache, latestVersion, latestMeta, latestResources.get("languages"));
 
             if (currentDataVersion < latestDataVersion) {
-                dfuRenames = resolveDfuRenames(
-                        cache,
-                        latestRunDir,
-                        unpackedLatestJar,
-                        latestJava,
-                        currentDataVersion,
-                        latestDataVersion,
-                        currentRegs,
-                        latestRegs
-                );
+                dfuRenames = resolveDfuRenames(cache, latestRunDir, unpackedLatestJar, latestJava, currentDataVersion, latestDataVersion, currentRegs, latestRegs);
             }
         }
 
@@ -264,21 +253,10 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
                     spec.type(),
                     idToMethod
             );
-            generateCommonFeatureImpl(
-                    new File(commonSubDir, spec.impl() + ".java"),
-                    spec,
-                    idToMethod,
-                    canonicalToCurrent
-            );
+            generateCommonFeatureImpl(new File(commonSubDir, spec.impl() + ".java"), spec, idToMethod, canonicalToCurrent);
         }
 
-        generateData(
-                new File(apiFeatureDir, "data"),
-                new File(commonFeatureDir, "data"),
-                currentData,
-                latestData,
-                dfuRenames.getOrDefault("BLOCK_NAME", Map.of())
-        );
+        generateData(new File(apiFeatureDir, "data"), new File(commonFeatureDir, "data"), currentData, latestData, dfuRenames.getOrDefault("BLOCK_NAME", Map.of()));
 
         File apiResourceDir = new File(getApiOutputDir().get().getAsFile(), "dev/lucaargolo/nexo/api/platform/minecraft/resource");
         File commonResourceDir = new File(getCommonOutputDir().get().getAsFile(), "dev/lucaargolo/nexo/platform/minecraft/resource");
@@ -303,12 +281,7 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
                     spec.type(),
                     idToMethod
             );
-            generateCommonResourceImpl(
-                    new File(commonSubDir, spec.impl() + ".java"),
-                    spec,
-                    idToMethod,
-                    curSet
-            );
+            generateCommonResourceImpl(new File(commonSubDir, spec.impl() + ".java"), spec, idToMethod, curSet);
         }
 
         File apiTagDir = new File(getApiOutputDir().get().getAsFile(), "dev/lucaargolo/nexo/api/platform/minecraft/tag");
@@ -334,12 +307,7 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
                     "Feature.Tag",
                     idToMethod
             );
-            generateCommonTagImpl(
-                    new File(commonSubDir, spec.impl() + ".java"),
-                    spec,
-                    idToMethod,
-                    curSet
-            );
+            generateCommonTagImpl(new File(commonSubDir, spec.impl() + ".java"), spec, idToMethod, curSet);
         }
 
         getLogger().lifecycle("Generated Minecraft platform ({} + {}) into api/ and common/ src/main/java", currentVersion, latestVersion);
@@ -744,16 +712,7 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
         for (String id : currentData.components()) {
             canonicalCompToCurrent.put(id, id);
         }
-        generateDataDomain(
-                apiSubDir,
-                commonSubDir,
-                "MinecraftData",
-                "MinecraftDataImpl",
-                "DataBase<?>",
-                "get",
-                allComponents,
-                canonicalCompToCurrent
-        );
+        generateDataDomain(apiSubDir, commonSubDir, "MinecraftData", "MinecraftDataImpl", "DataBase<?>", "get", allComponents, canonicalCompToCurrent);
 
         // 2. Attributes -> MinecraftAttributes (map 1.21.1 category-prefixed names like generic.max_health -> max_health)
         Map<String, String> canonicalAttrToCurrent = new TreeMap<>();
@@ -943,9 +902,7 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
         Files.writeString(file.toPath(), sb.toString(), StandardCharsets.UTF_8);
     }
 
-    private record FeatureSpec(String key, String pkg, String iface, String impl, String imp, String type, String ftype, String reg, String jarPrefix, String dfu) {
-
-    }
+    private record FeatureSpec(String key, String pkg, String iface, String impl, String imp, String type, String ftype, String reg, String jarPrefix, String dfu) {}
 
     private record ResourceSpec(
             String key,
@@ -959,16 +916,10 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
             Pattern extPattern,
             String locPrefix,
             String locSuffix
-    ) {
+    ) {}
 
-    }
+    private record TagSpec(String key, String pkg, String iface, String impl, String reg, String jarPrefix) {}
 
-    private record TagSpec(String key, String pkg, String iface, String impl, String reg, String jarPrefix) {
-
-    }
-
-    private record DataEntries(Set<String> components, Set<String> attributes, Set<String> properties) {
-
-    }
+    private record DataEntries(Set<String> components, Set<String> attributes, Set<String> properties) {}
 
 }

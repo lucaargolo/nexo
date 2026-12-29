@@ -11,8 +11,7 @@ import java.io.IOException;
 
 final class ImageIoDecoder {
 
-    private ImageIoDecoder() {
-    }
+    private ImageIoDecoder() {}
 
     static @NotNull BufferedImage read(byte @NotNull [] data) throws IOException {
         BufferedImage image = ImageIO.read(new ByteArrayInputStream(data));

@@ -205,8 +205,7 @@ public abstract class MinecraftRegistryHandler {
         this.getOrCreateRegistry(registryKey);
     }
 
-    public interface ResourceLoadingFunction extends RegistryDataLoader.LoadingFunction {
-    }
+    public interface ResourceLoadingFunction extends RegistryDataLoader.LoadingFunction {}
 
     public record DynamicContext(@NotNull RegistryAccess layer, @NotNull RegistryAccess parent) {
 

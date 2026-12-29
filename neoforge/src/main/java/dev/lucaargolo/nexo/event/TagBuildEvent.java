@@ -12,8 +12,7 @@ import java.util.Map;
 
 public final class TagBuildEvent {
 
-    private TagBuildEvent() {
-    }
+    private TagBuildEvent() {}
 
     public static final class Before extends Event {
 

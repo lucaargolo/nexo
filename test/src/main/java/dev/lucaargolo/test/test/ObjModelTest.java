@@ -30,20 +30,11 @@ public final class ObjModelTest {
     public static final Location BLOCK_OBJ_MINECRAFT_TEXTURES = NexoTestMod.id("block_obj_minecraft_textures");
     public static final Location BLOCK_OBJ_MINECRAFT_MIXED = NexoTestMod.id("block_obj_minecraft_mixed");
 
-    public static final List<Location> PORTABLE_BLOCKS = List.of(
-            BLOCK_OBJ_TEXTURED,
-            BLOCK_OBJ_VERTEX_COLORS,
-            BLOCK_OBJ_UNTEXTURED_MTL,
-            BLOCK_OBJ_CUSTOM_JPEG
-    );
+    public static final List<Location> PORTABLE_BLOCKS = List.of(BLOCK_OBJ_TEXTURED, BLOCK_OBJ_VERTEX_COLORS, BLOCK_OBJ_UNTEXTURED_MTL, BLOCK_OBJ_CUSTOM_JPEG);
 
-    public static final List<Location> MINECRAFT_BLOCKS = List.of(
-            BLOCK_OBJ_MINECRAFT_TEXTURES,
-            BLOCK_OBJ_MINECRAFT_MIXED
-    );
+    public static final List<Location> MINECRAFT_BLOCKS = List.of(BLOCK_OBJ_MINECRAFT_TEXTURES, BLOCK_OBJ_MINECRAFT_MIXED);
 
-    private ObjModelTest() {
-    }
+    private ObjModelTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
         // Portable OBJ blocks (BlockItem reuses the block model)

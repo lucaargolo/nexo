@@ -493,13 +493,7 @@ public class SimpleParticle extends ParticleBase {
         }
 
         public @NotNull Builder texture(@NotNull Location texture) {
-            this.material = new Material<>(
-                    Objects.requireNonNull(texture, "texture"),
-                    texture,
-                    Color.WHITE,
-                    CullMode.DISABLED,
-                    BlendMode.ALPHA
-            );
+            this.material = new Material<>(Objects.requireNonNull(texture, "texture"), texture, Color.WHITE, CullMode.DISABLED, BlendMode.ALPHA);
             return this;
         }
 

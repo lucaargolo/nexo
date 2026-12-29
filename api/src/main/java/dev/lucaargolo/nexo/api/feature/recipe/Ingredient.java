@@ -188,13 +188,7 @@ public interface Ingredient<U extends Unit<?>> extends Predicate<U> {
 
     static <U extends Unit<?>> @NotNull Ingredient<U> empty(@NotNull Class<U> unitType) {
         Objects.requireNonNull(unitType, "unitType");
-        return custom(
-                unitType,
-                0,
-                false,
-                candidate -> candidate instanceof Stackable<?> stack && stack.amount() == 0,
-                List::of
-        );
+        return custom(unitType, 0, false, candidate -> candidate instanceof Stackable<?> stack && stack.amount() == 0, List::of);
     }
 
     static <U extends Unit<?>> @NotNull Ingredient<U> custom(

@@ -20,8 +20,7 @@ public final class ImageAssertions {
 
     private static final Path CAPTURE_DIR = resolveCaptureDir();
 
-    private ImageAssertions() {
-    }
+    private ImageAssertions() {}
 
     public static void assertMatchesGolden(@NotNull Nexo nexo, @NotNull String relativePath, @NotNull Image actual) {
         byte[] expectedBytes = nexo.loadResource(NexoTestMod.id("tests/" + relativePath + ".png"));
@@ -30,8 +29,7 @@ public final class ImageAssertions {
                 Path missingDir = CAPTURE_DIR.resolve("missing");
                 Files.createDirectories(missingDir);
                 Files.write(missingDir.resolve(relativePath.replace('/', '_') + "_actual.png"), actual.data());
-            } catch (IOException ignored) {
-            }
+            } catch (IOException ignored) {}
             throw new AssertionError("Missing golden screenshot tests/" + relativePath + ".png");
         }
         Image expected = new Image(expectedBytes);
@@ -147,8 +145,13 @@ public final class ImageAssertions {
         }
     }
 
-    public record Diff(int width, int height, int expectedWidth, int expectedHeight, int totalPixels, int differentPixels, double ratio, @Nullable Image diffImage) {
-    }
+    public record Diff(
+            int width, int height,
+            int expectedWidth, int expectedHeight,
+            int totalPixels, int differentPixels,
+            double ratio,
+            @Nullable Image diffImage
+    ) {}
 
     public static final class Decoded {
 

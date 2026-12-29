@@ -59,10 +59,7 @@ public record Model(
         this.meshes = List.copyOf(Objects.requireNonNull(meshes, "meshes"));
         Map<String, Material<?>> materialCopy = new LinkedHashMap<>();
         for (Map.Entry<String, Material<?>> entry : Objects.requireNonNull(materials, "materials").entrySet()) {
-            materialCopy.put(
-                    Objects.requireNonNull(entry.getKey(), "material key"),
-                    Objects.requireNonNull(entry.getValue(), "material value")
-            );
+            materialCopy.put(Objects.requireNonNull(entry.getKey(), "material key"), Objects.requireNonNull(entry.getValue(), "material value"));
         }
         this.materials = Collections.unmodifiableMap(materialCopy);
         for (Mesh mesh : this.meshes) {
@@ -72,19 +69,13 @@ public record Model(
         }
         Map<Key<Key.ModelTransform>, Transform> transformCopy = new LinkedHashMap<>();
         for (Map.Entry<Key<Key.ModelTransform>, Transform> entry : Objects.requireNonNull(transforms, "transforms").entrySet()) {
-            transformCopy.put(
-                    Objects.requireNonNull(entry.getKey(), "transform key"),
-                    Objects.requireNonNull(entry.getValue(), "transform value")
-            );
+            transformCopy.put(Objects.requireNonNull(entry.getKey(), "transform key"), Objects.requireNonNull(entry.getValue(), "transform value"));
         }
         this.transforms = Collections.unmodifiableMap(transformCopy);
         this.shade = shade;
         Map<Key<Key.ModelLight>, Vector3f> lightCopy = new LinkedHashMap<>();
         for (Map.Entry<Key<Key.ModelLight>, Vector3f> entry : Objects.requireNonNull(lights, "lights").entrySet()) {
-            lightCopy.put(
-                    Objects.requireNonNull(entry.getKey(), "light key"),
-                    new Vector3f(Objects.requireNonNull(entry.getValue(), "light value"))
-            );
+            lightCopy.put(Objects.requireNonNull(entry.getKey(), "light key"), new Vector3f(Objects.requireNonNull(entry.getValue(), "light value")));
         }
         this.lights = Collections.unmodifiableMap(lightCopy);
     }

@@ -29,8 +29,7 @@ import java.util.Set;
 
 public final class TestVaults {
 
-    private TestVaults() {
-    }
+    private TestVaults() {}
 
     public static @NotNull ItemUnit emptyItem(@NotNull Nexo nexo) {
         ItemBase air = Objects.requireNonNull(nexo.minecraft().items().air(), "Missing air item");

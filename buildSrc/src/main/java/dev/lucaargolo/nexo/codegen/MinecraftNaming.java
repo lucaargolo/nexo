@@ -51,9 +51,7 @@ final class MinecraftNaming {
             "volatile", "while", "true", "false", "null"
     );
 
-    private MinecraftNaming() {
-
-    }
+    private MinecraftNaming() {}
 
     static String toMethodName(String id) {
         String[] parts = id.split("[^a-zA-Z0-9]+");
