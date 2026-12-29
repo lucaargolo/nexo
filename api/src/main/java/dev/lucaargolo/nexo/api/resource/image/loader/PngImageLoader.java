@@ -3,6 +3,7 @@ package dev.lucaargolo.nexo.api.resource.image.loader;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.resource.image.Image;
+import dev.lucaargolo.nexo.api.util.ImageIoDecoder;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 
