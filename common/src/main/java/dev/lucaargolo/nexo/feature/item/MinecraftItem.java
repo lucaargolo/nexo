@@ -13,6 +13,7 @@ import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.util.Interaction;
+import dev.lucaargolo.nexo.api.util.Key;
 
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.block.MinecraftBlock;
@@ -25,6 +26,7 @@ import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.component.TypedDataComponent;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -39,6 +41,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
@@ -100,6 +103,39 @@ public class MinecraftItem extends ItemBase {
     public @Nullable StaticRenderer<Graphics3D, ItemUnit> renderer() {
         // Minecraft-backed features are created from vanilla holders and carry no user-supplied renderer.
         return null;
+    }
+
+    @Override
+    public int maxAmount() {
+        return identity(this).value().getDefaultMaxStackSize();
+    }
+
+    @Override
+    public int durability() {
+        return identity(this).value().components().getOrDefault(DataComponents.MAX_DAMAGE, 0);
+    }
+
+    @Override
+    public @Nullable Key<Key.ItemRarity> rarity() {
+        Rarity rarity = identity(this).value().components().getOrDefault(DataComponents.RARITY, Rarity.COMMON);
+        var rarities = this.nexo.minecraft().itemRarities();
+        return switch (rarity) {
+            case COMMON -> rarities.common();
+            case UNCOMMON -> rarities.uncommon();
+            case RARE -> rarities.rare();
+            case EPIC -> rarities.epic();
+        };
+    }
+
+    @Override
+    public boolean fireproof() {
+        return identity(this).value().components().has(DataComponents.FIRE_RESISTANT);
+    }
+
+    @Override
+    public @Nullable ItemBase remainder() {
+        Item remainder = identity(this).value().getCraftingRemainingItem();
+        return remainder != null ? MinecraftFeature.ITEM.convert(this.nexo, remainder) : null;
     }
 
     @Override
@@ -189,13 +225,7 @@ public class MinecraftItem extends ItemBase {
             return null;
         });
 
-        boolean overridesExtractability;
-        try {
-            overridesExtractability = item.getClass().getMethod("extractability", ItemUnit.class, EntityUnit.class, BlockUnit.class).getDeclaringClass() != ItemBase.class;
-        } catch (NoSuchMethodException e) {
-            overridesExtractability = false;
-        }
-        if (overridesExtractability) {
+        if (hasTemplateOverride(item, "extractability", ItemUnit.class, EntityUnit.class, BlockUnit.class)) {
             extender.override("isCorrectToolForDrops", boolean.class, ItemStack.class, BlockState.class, (@NotNull var feature, @NotNull var superCall, @NotNull var stack, @NotNull var state) -> {
                 return item.extractability(nexo.stackToUnit(stack), null, nexo.stateToUnit(state)) > 0.0F;
             });
@@ -206,6 +236,26 @@ public class MinecraftItem extends ItemBase {
         }
 
         Item.Properties properties = new Item.Properties();
+        int durability = item.durability();
+        if (durability > 0) {
+            properties.durability(durability);
+        } else {
+            int maxAmount = item.maxAmount();
+            if (maxAmount != 64) {
+                properties.stacksTo(Math.clamp(maxAmount, 1, 99));
+            }
+        }
+        Key<Key.ItemRarity> rarity = item.rarity();
+        if (rarity != null) {
+            properties.rarity(toRarity(nexo, rarity));
+        }
+        if (item.fireproof()) {
+            properties.fireResistant();
+        }
+        ItemBase remainder = item.remainder();
+        if (remainder != null) {
+            properties.craftRemainder(MinecraftFeature.ITEM.convert(remainder));
+        }
         for (DataBase<?> data : item.initialData()) {
             properties = setInitialComponent(properties, data);
         }
@@ -213,6 +263,31 @@ public class MinecraftItem extends ItemBase {
             return factory.apply(properties);
         }
         return extender.instantiate(properties);
+    }
+
+    private static @NotNull Rarity toRarity(@NotNull NexoMinecraft nexo, @NotNull Key<Key.ItemRarity> rarity) {
+        var rarities = nexo.minecraft().itemRarities();
+        if (rarity.equals(rarities.uncommon())) {
+            return Rarity.UNCOMMON;
+        }
+        if (rarity.equals(rarities.rare())) {
+            return Rarity.RARE;
+        }
+        if (rarity.equals(rarities.epic())) {
+            return Rarity.EPIC;
+        }
+        return Rarity.COMMON;
+    }
+
+    private static boolean hasTemplateOverride(@NotNull ItemBase item, @NotNull String methodName, @NotNull Class<?>... paramTypes) {
+        for (ItemBase current = item; current != null; current = current.template()) {
+            try {
+                if (current.getClass().getMethod(methodName, paramTypes).getDeclaringClass() != ItemBase.class) {
+                    return true;
+                }
+            } catch (NoSuchMethodException ignored) {}
+        }
+        return false;
     }
 
     private static @NotNull <D> Item.Properties setInitialComponent(Item.Properties properties, DataBase<D> data) {

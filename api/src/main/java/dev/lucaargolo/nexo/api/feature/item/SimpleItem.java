@@ -17,11 +17,21 @@ public class SimpleItem extends ItemBase {
     private final @Nullable ItemCategoryBase category;
 
     public SimpleItem(@Nullable ModelResource resource, @Nullable ItemCategoryBase category) {
+        this(resource, category, null);
+    }
+
+    public SimpleItem(@Nullable ModelResource resource, @Nullable ItemCategoryBase category, @Nullable ItemBase template) {
+        super(template);
         this.renderer = resource != null ? new ModelRenderer<>(resource) : null;
         this.category = category;
     }
 
     public SimpleItem(@NotNull Renderer<Graphics3D, ItemUnit> renderer, @Nullable ItemCategoryBase category) {
+        this(renderer, category, null);
+    }
+
+    public SimpleItem(@NotNull Renderer<Graphics3D, ItemUnit> renderer, @Nullable ItemCategoryBase category, @Nullable ItemBase template) {
+        super(template);
         this.renderer = renderer;
         this.category = category;
     }

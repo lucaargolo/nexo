@@ -11,6 +11,7 @@ import dev.lucaargolo.test.test.BlockPropertyTest;
 import dev.lucaargolo.test.test.BlockShapeTest;
 import dev.lucaargolo.test.test.BlockSignalTest;
 import dev.lucaargolo.test.test.GltfModelTest;
+import dev.lucaargolo.test.test.ItemPropertyTest;
 import dev.lucaargolo.test.test.LootTest;
 import dev.lucaargolo.test.test.MinecraftModelTest;
 import dev.lucaargolo.test.test.ObjModelTest;
@@ -55,6 +56,7 @@ public class NexoTestMod {
         BlockLightTest.register(nexo, category);
         BlockSignalTest.register(nexo, category);
         BlockPropertyTest.register(nexo, category);
+        ItemPropertyTest.register(nexo, category);
     }
 
     public static @NotNull Location id(@NotNull String path) {

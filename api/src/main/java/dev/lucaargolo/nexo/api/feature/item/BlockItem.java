@@ -20,7 +20,11 @@ public class BlockItem extends ItemBase {
     private final @Nullable Renderer<Graphics3D, ItemUnit> renderer;
 
     public BlockItem(@NotNull BlockBase block, @Nullable ItemCategoryBase category) {
-        super(() -> new BlockItemRole(block));
+        this(block, category, null);
+    }
+
+    public BlockItem(@NotNull BlockBase block, @Nullable ItemCategoryBase category, @Nullable ItemBase template) {
+        super(() -> new BlockItemRole(block), template);
         this.renderer = renderer(block.renderer());
         this.category = category;
     }

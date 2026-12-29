@@ -21,6 +21,7 @@ import dev.lucaargolo.nexo.api.platform.minecraft.key.block.MinecraftBlockMobili
 import dev.lucaargolo.nexo.api.platform.minecraft.key.block.MinecraftBlockShapes;
 import dev.lucaargolo.nexo.api.platform.minecraft.key.block.MinecraftBlockSounds;
 import dev.lucaargolo.nexo.api.platform.minecraft.key.fluid.MinecraftFluidSounds;
+import dev.lucaargolo.nexo.api.platform.minecraft.key.item.MinecraftItemRarities;
 import dev.lucaargolo.nexo.api.platform.minecraft.key.render.MinecraftModelLights;
 import dev.lucaargolo.nexo.api.platform.minecraft.key.render.MinecraftModelTransforms;
 import dev.lucaargolo.nexo.api.platform.minecraft.key.render.MinecraftRenderLayers;
@@ -87,6 +88,8 @@ public interface MinecraftPlatform {
     @NotNull MinecraftBlockColors blockColors();
 
     @NotNull MinecraftBlockMobilities blockMobilities();
+
+    @NotNull MinecraftItemRarities itemRarities();
 
     @NotNull MinecraftFluidSounds fluidSounds();
 

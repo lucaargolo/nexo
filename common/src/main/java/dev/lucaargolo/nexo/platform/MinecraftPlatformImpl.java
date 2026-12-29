@@ -23,6 +23,7 @@ import dev.lucaargolo.nexo.api.platform.minecraft.key.block.MinecraftBlockMobili
 import dev.lucaargolo.nexo.api.platform.minecraft.key.block.MinecraftBlockShapes;
 import dev.lucaargolo.nexo.api.platform.minecraft.key.block.MinecraftBlockSounds;
 import dev.lucaargolo.nexo.api.platform.minecraft.key.fluid.MinecraftFluidSounds;
+import dev.lucaargolo.nexo.api.platform.minecraft.key.item.MinecraftItemRarities;
 import dev.lucaargolo.nexo.api.platform.minecraft.key.render.MinecraftModelLights;
 import dev.lucaargolo.nexo.api.platform.minecraft.key.render.MinecraftModelTransforms;
 import dev.lucaargolo.nexo.api.platform.minecraft.key.render.MinecraftRenderLayers;
@@ -46,9 +47,7 @@ import dev.lucaargolo.nexo.api.platform.minecraft.tag.recipe.MinecraftRecipeTags
 import dev.lucaargolo.nexo.api.platform.minecraft.tag.world.biome.MinecraftBiomeTags;
 import dev.lucaargolo.nexo.api.platform.minecraft.tag.world.structure.MinecraftStructureTags;
 import dev.lucaargolo.nexo.api.platform.minecraft.tool.MinecraftTools;
-import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.platform.minecraft.color.MinecraftColorsImpl;
-import dev.lucaargolo.nexo.platform.minecraft.tool.MinecraftToolsImpl;
 import dev.lucaargolo.nexo.platform.minecraft.feature.block.MinecraftBlocksImpl;
 import dev.lucaargolo.nexo.platform.minecraft.feature.data.MinecraftAttributesImpl;
 import dev.lucaargolo.nexo.platform.minecraft.feature.data.MinecraftDataImpl;
@@ -64,6 +63,22 @@ import dev.lucaargolo.nexo.platform.minecraft.feature.world.MinecraftWorldsImpl;
 import dev.lucaargolo.nexo.platform.minecraft.feature.world.biome.MinecraftBiomesImpl;
 import dev.lucaargolo.nexo.platform.minecraft.feature.world.decoration.MinecraftDecorationsImpl;
 import dev.lucaargolo.nexo.platform.minecraft.feature.world.structure.MinecraftStructuresImpl;
+import dev.lucaargolo.nexo.platform.minecraft.key.block.MinecraftBlockColorsImpl;
+import dev.lucaargolo.nexo.platform.minecraft.key.block.MinecraftBlockMobilitiesImpl;
+import dev.lucaargolo.nexo.platform.minecraft.key.block.MinecraftBlockShapesImpl;
+import dev.lucaargolo.nexo.platform.minecraft.key.block.MinecraftBlockSoundsImpl;
+import dev.lucaargolo.nexo.platform.minecraft.key.fluid.MinecraftFluidSoundsImpl;
+import dev.lucaargolo.nexo.platform.minecraft.key.item.MinecraftItemRaritiesImpl;
+import dev.lucaargolo.nexo.platform.minecraft.key.render.MinecraftModelLightsImpl;
+import dev.lucaargolo.nexo.platform.minecraft.key.render.MinecraftModelTransformsImpl;
+import dev.lucaargolo.nexo.platform.minecraft.key.render.MinecraftRenderLayersImpl;
+import dev.lucaargolo.nexo.platform.minecraft.key.sound.MinecraftSoundChannelsImpl;
+import dev.lucaargolo.nexo.platform.minecraft.key.world.MinecraftLightLayersImpl;
+import dev.lucaargolo.nexo.platform.minecraft.key.world.MinecraftSignalsImpl;
+import dev.lucaargolo.nexo.platform.minecraft.key.world.biome.MinecraftBiomeColorsImpl;
+import dev.lucaargolo.nexo.platform.minecraft.key.world.biome.MinecraftBiomePrecipitationsImpl;
+import dev.lucaargolo.nexo.platform.minecraft.key.world.biome.MinecraftBiomeSoundsImpl;
+import dev.lucaargolo.nexo.platform.minecraft.key.world.biome.MinecraftSpawnCategoriesImpl;
 import dev.lucaargolo.nexo.platform.minecraft.resource.font.MinecraftFontsImpl;
 import dev.lucaargolo.nexo.platform.minecraft.resource.image.MinecraftImagesImpl;
 import dev.lucaargolo.nexo.platform.minecraft.resource.language.MinecraftLanguagesImpl;
@@ -76,6 +91,7 @@ import dev.lucaargolo.nexo.platform.minecraft.tag.item.MinecraftItemTagsImpl;
 import dev.lucaargolo.nexo.platform.minecraft.tag.recipe.MinecraftRecipeTagsImpl;
 import dev.lucaargolo.nexo.platform.minecraft.tag.world.biome.MinecraftBiomeTagsImpl;
 import dev.lucaargolo.nexo.platform.minecraft.tag.world.structure.MinecraftStructureTagsImpl;
+import dev.lucaargolo.nexo.platform.minecraft.tool.MinecraftToolsImpl;
 import org.jetbrains.annotations.NotNull;
 
 public final class MinecraftPlatformImpl implements MinecraftPlatform {
@@ -100,6 +116,7 @@ public final class MinecraftPlatformImpl implements MinecraftPlatform {
     private final @NotNull MinecraftBlockSounds blockSounds;
     private final @NotNull MinecraftBlockColors blockColors;
     private final @NotNull MinecraftBlockMobilities blockMobilities;
+    private final @NotNull MinecraftItemRarities itemRarities;
     private final @NotNull MinecraftFluidSounds fluidSounds;
     private final @NotNull MinecraftSoundChannels soundChannels;
     private final @NotNull MinecraftBiomeColors biomeColors;
@@ -145,21 +162,22 @@ public final class MinecraftPlatformImpl implements MinecraftPlatform {
         this.decorations = new MinecraftDecorationsImpl(nexo);
         this.structures = new MinecraftStructuresImpl(nexo);
         this.worlds = new MinecraftWorldsImpl(nexo);
-        this.blockShapes = new BlockShapes(nexo);
-        this.blockSounds = new BlockSounds(nexo);
-        this.blockColors = new BlockColors(nexo);
-        this.blockMobilities = new BlockMobilities(nexo);
-        this.fluidSounds = new FluidSounds(nexo);
-        this.soundChannels = new SoundChannels(nexo);
-        this.biomeColors = new BiomeColors(nexo);
-        this.biomeSounds = new BiomeSounds(nexo);
-        this.biomePrecipitations = new BiomePrecipitations(nexo);
-        this.spawnCategories = new SpawnCategories(nexo);
-        this.renderLayers = new RenderLayers(nexo);
-        this.modelTransforms = new ModelTransforms(nexo);
-        this.modelLights = new ModelLights(nexo);
-        this.lightLayers = new LightLayers(nexo);
-        this.signals = new Signals(nexo);
+        this.blockShapes = new MinecraftBlockShapesImpl(nexo);
+        this.blockSounds = new MinecraftBlockSoundsImpl(nexo);
+        this.blockColors = new MinecraftBlockColorsImpl(nexo);
+        this.blockMobilities = new MinecraftBlockMobilitiesImpl(nexo);
+        this.itemRarities = new MinecraftItemRaritiesImpl(nexo);
+        this.fluidSounds = new MinecraftFluidSoundsImpl(nexo);
+        this.soundChannels = new MinecraftSoundChannelsImpl(nexo);
+        this.biomeColors = new MinecraftBiomeColorsImpl(nexo);
+        this.biomeSounds = new MinecraftBiomeSoundsImpl(nexo);
+        this.biomePrecipitations = new MinecraftBiomePrecipitationsImpl(nexo);
+        this.spawnCategories = new MinecraftSpawnCategoriesImpl(nexo);
+        this.renderLayers = new MinecraftRenderLayersImpl(nexo);
+        this.modelTransforms = new MinecraftModelTransformsImpl(nexo);
+        this.modelLights = new MinecraftModelLightsImpl(nexo);
+        this.lightLayers = new MinecraftLightLayersImpl(nexo);
+        this.signals = new MinecraftSignalsImpl(nexo);
         this.shaders = new MinecraftShadersImpl(nexo);
         this.images = new MinecraftImagesImpl(nexo);
         this.models = new MinecraftModelsImpl(nexo);
@@ -269,6 +287,11 @@ public final class MinecraftPlatformImpl implements MinecraftPlatform {
     @Override
     public @NotNull MinecraftBlockMobilities blockMobilities() {
         return this.blockMobilities;
+    }
+
+    @Override
+    public @NotNull MinecraftItemRarities itemRarities() {
+        return this.itemRarities;
     }
 
     @Override
@@ -394,630 +417,6 @@ public final class MinecraftPlatformImpl implements MinecraftPlatform {
     @Override
     public @NotNull MinecraftTools tools() {
         return this.tools;
-    }
-
-    private static final class BlockShapes implements MinecraftBlockShapes {
-
-        private final @NotNull Key<Key.BlockShape> outline;
-        private final @NotNull Key<Key.BlockShape> collision;
-        private final @NotNull Key<Key.BlockShape> occlusion;
-        private final @NotNull Key<Key.BlockShape> support;
-        private final @NotNull Key<Key.BlockShape> visual;
-        private final @NotNull Key<Key.BlockShape> interaction;
-
-        private BlockShapes(@NotNull NexoMinecraft nexo) {
-            this.outline = nexo.createKey("minecraft", "outline");
-            this.collision = nexo.createKey("minecraft", "collision");
-            this.occlusion = nexo.createKey("minecraft", "occlusion");
-            this.support = nexo.createKey("minecraft", "support");
-            this.visual = nexo.createKey("minecraft", "visual");
-            this.interaction = nexo.createKey("minecraft", "interaction");
-        }
-
-        @Override
-        public @NotNull Key<Key.BlockShape> outline() {
-            return this.outline;
-        }
-
-        @Override
-        public @NotNull Key<Key.BlockShape> collision() {
-            return this.collision;
-        }
-
-        @Override
-        public @NotNull Key<Key.BlockShape> occlusion() {
-            return this.occlusion;
-        }
-
-        @Override
-        public @NotNull Key<Key.BlockShape> support() {
-            return this.support;
-        }
-
-        @Override
-        public @NotNull Key<Key.BlockShape> visual() {
-            return this.visual;
-        }
-
-        @Override
-        public @NotNull Key<Key.BlockShape> interaction() {
-            return this.interaction;
-        }
-
-    }
-
-    private static final class BlockSounds implements MinecraftBlockSounds {
-
-        private final @NotNull Key<Key.BlockSound> breakSound;
-        private final @NotNull Key<Key.BlockSound> step;
-        private final @NotNull Key<Key.BlockSound> place;
-        private final @NotNull Key<Key.BlockSound> hit;
-        private final @NotNull Key<Key.BlockSound> fall;
-
-        private BlockSounds(@NotNull NexoMinecraft nexo) {
-            this.breakSound = nexo.createKey("minecraft", "break");
-            this.step = nexo.createKey("minecraft", "step");
-            this.place = nexo.createKey("minecraft", "place");
-            this.hit = nexo.createKey("minecraft", "hit");
-            this.fall = nexo.createKey("minecraft", "fall");
-        }
-
-        @Override
-        public @NotNull Key<Key.BlockSound> breakSound() {
-            return this.breakSound;
-        }
-
-        @Override
-        public @NotNull Key<Key.BlockSound> step() {
-            return this.step;
-        }
-
-        @Override
-        public @NotNull Key<Key.BlockSound> place() {
-            return this.place;
-        }
-
-        @Override
-        public @NotNull Key<Key.BlockSound> hit() {
-            return this.hit;
-        }
-
-        @Override
-        public @NotNull Key<Key.BlockSound> fall() {
-            return this.fall;
-        }
-
-    }
-
-    private static final class BlockColors implements MinecraftBlockColors {
-
-        private final @NotNull Key<Key.BlockColor> map;
-
-        private BlockColors(@NotNull NexoMinecraft nexo) {
-            this.map = nexo.createKey("minecraft", "map");
-        }
-
-        @Override
-        public @NotNull Key<Key.BlockColor> map() {
-            return this.map;
-        }
-
-    }
-
-    private static final class BlockMobilities implements MinecraftBlockMobilities {
-
-        private final @NotNull Key<Key.BlockMobility> normal;
-        private final @NotNull Key<Key.BlockMobility> destroy;
-        private final @NotNull Key<Key.BlockMobility> block;
-        private final @NotNull Key<Key.BlockMobility> ignore;
-        private final @NotNull Key<Key.BlockMobility> pushOnly;
-
-        private BlockMobilities(@NotNull NexoMinecraft nexo) {
-            this.normal = nexo.createKey("minecraft", "normal");
-            this.destroy = nexo.createKey("minecraft", "destroy");
-            this.block = nexo.createKey("minecraft", "block");
-            this.ignore = nexo.createKey("minecraft", "ignore");
-            this.pushOnly = nexo.createKey("minecraft", "push_only");
-        }
-
-        @Override
-        public @NotNull Key<Key.BlockMobility> normal() {
-            return this.normal;
-        }
-
-        @Override
-        public @NotNull Key<Key.BlockMobility> destroy() {
-            return this.destroy;
-        }
-
-        @Override
-        public @NotNull Key<Key.BlockMobility> block() {
-            return this.block;
-        }
-
-        @Override
-        public @NotNull Key<Key.BlockMobility> ignore() {
-            return this.ignore;
-        }
-
-        @Override
-        public @NotNull Key<Key.BlockMobility> pushOnly() {
-            return this.pushOnly;
-        }
-
-    }
-
-    private static final class FluidSounds implements MinecraftFluidSounds {
-
-        private final @NotNull Key<Key.FluidSound> fill;
-        private final @NotNull Key<Key.FluidSound> empty;
-        private final @NotNull Key<Key.FluidSound> vaporize;
-
-        private FluidSounds(@NotNull NexoMinecraft nexo) {
-            this.fill = nexo.createKey("minecraft", "fill");
-            this.empty = nexo.createKey("minecraft", "empty");
-            this.vaporize = nexo.createKey("minecraft", "vaporize");
-        }
-
-        @Override
-        public @NotNull Key<Key.FluidSound> fill() {
-            return this.fill;
-        }
-
-        @Override
-        public @NotNull Key<Key.FluidSound> empty() {
-            return this.empty;
-        }
-
-        @Override
-        public @NotNull Key<Key.FluidSound> vaporize() {
-            return this.vaporize;
-        }
-
-    }
-
-    private static final class SoundChannels implements MinecraftSoundChannels {
-
-        private final @NotNull Key<Key.SoundChannel> master;
-        private final @NotNull Key<Key.SoundChannel> music;
-        private final @NotNull Key<Key.SoundChannel> records;
-        private final @NotNull Key<Key.SoundChannel> weather;
-        private final @NotNull Key<Key.SoundChannel> blocks;
-        private final @NotNull Key<Key.SoundChannel> hostile;
-        private final @NotNull Key<Key.SoundChannel> neutral;
-        private final @NotNull Key<Key.SoundChannel> players;
-        private final @NotNull Key<Key.SoundChannel> ambient;
-        private final @NotNull Key<Key.SoundChannel> voice;
-
-        private SoundChannels(@NotNull NexoMinecraft nexo) {
-            this.master = nexo.createKey("minecraft", "master");
-            this.music = nexo.createKey("minecraft", "music");
-            this.records = nexo.createKey("minecraft", "records");
-            this.weather = nexo.createKey("minecraft", "weather");
-            this.blocks = nexo.createKey("minecraft", "blocks");
-            this.hostile = nexo.createKey("minecraft", "hostile");
-            this.neutral = nexo.createKey("minecraft", "neutral");
-            this.players = nexo.createKey("minecraft", "players");
-            this.ambient = nexo.createKey("minecraft", "ambient");
-            this.voice = nexo.createKey("minecraft", "voice");
-        }
-
-        @Override
-        public @NotNull Key<Key.SoundChannel> master() {
-            return this.master;
-        }
-
-        @Override
-        public @NotNull Key<Key.SoundChannel> music() {
-            return this.music;
-        }
-
-        @Override
-        public @NotNull Key<Key.SoundChannel> records() {
-            return this.records;
-        }
-
-        @Override
-        public @NotNull Key<Key.SoundChannel> weather() {
-            return this.weather;
-        }
-
-        @Override
-        public @NotNull Key<Key.SoundChannel> blocks() {
-            return this.blocks;
-        }
-
-        @Override
-        public @NotNull Key<Key.SoundChannel> hostile() {
-            return this.hostile;
-        }
-
-        @Override
-        public @NotNull Key<Key.SoundChannel> neutral() {
-            return this.neutral;
-        }
-
-        @Override
-        public @NotNull Key<Key.SoundChannel> players() {
-            return this.players;
-        }
-
-        @Override
-        public @NotNull Key<Key.SoundChannel> ambient() {
-            return this.ambient;
-        }
-
-        @Override
-        public @NotNull Key<Key.SoundChannel> voice() {
-            return this.voice;
-        }
-
-    }
-
-    private static final class BiomeColors implements MinecraftBiomeColors {
-
-        private final @NotNull Key<Key.BiomeColor> fog;
-        private final @NotNull Key<Key.BiomeColor> water;
-        private final @NotNull Key<Key.BiomeColor> waterFog;
-        private final @NotNull Key<Key.BiomeColor> sky;
-        private final @NotNull Key<Key.BiomeColor> foliage;
-        private final @NotNull Key<Key.BiomeColor> grass;
-
-        private BiomeColors(@NotNull NexoMinecraft nexo) {
-            this.fog = nexo.createKey("minecraft", "fog");
-            this.water = nexo.createKey("minecraft", "water");
-            this.waterFog = nexo.createKey("minecraft", "water_fog");
-            this.sky = nexo.createKey("minecraft", "sky");
-            this.foliage = nexo.createKey("minecraft", "foliage");
-            this.grass = nexo.createKey("minecraft", "grass");
-        }
-
-        @Override
-        public @NotNull Key<Key.BiomeColor> fog() {
-            return this.fog;
-        }
-
-        @Override
-        public @NotNull Key<Key.BiomeColor> water() {
-            return this.water;
-        }
-
-        @Override
-        public @NotNull Key<Key.BiomeColor> waterFog() {
-            return this.waterFog;
-        }
-
-        @Override
-        public @NotNull Key<Key.BiomeColor> sky() {
-            return this.sky;
-        }
-
-        @Override
-        public @NotNull Key<Key.BiomeColor> foliage() {
-            return this.foliage;
-        }
-
-        @Override
-        public @NotNull Key<Key.BiomeColor> grass() {
-            return this.grass;
-        }
-
-    }
-
-    private static final class BiomeSounds implements MinecraftBiomeSounds {
-
-        private final @NotNull Key<Key.BiomeSound> ambient;
-        private final @NotNull Key<Key.BiomeSound> mood;
-        private final @NotNull Key<Key.BiomeSound> additions;
-        private final @NotNull Key<Key.BiomeSound> music;
-
-        private BiomeSounds(@NotNull NexoMinecraft nexo) {
-            this.ambient = nexo.createKey("minecraft", "ambient");
-            this.mood = nexo.createKey("minecraft", "mood");
-            this.additions = nexo.createKey("minecraft", "additions");
-            this.music = nexo.createKey("minecraft", "music");
-        }
-
-        @Override
-        public @NotNull Key<Key.BiomeSound> ambient() {
-            return this.ambient;
-        }
-
-        @Override
-        public @NotNull Key<Key.BiomeSound> mood() {
-            return this.mood;
-        }
-
-        @Override
-        public @NotNull Key<Key.BiomeSound> additions() {
-            return this.additions;
-        }
-
-        @Override
-        public @NotNull Key<Key.BiomeSound> music() {
-            return this.music;
-        }
-
-    }
-
-    private static final class BiomePrecipitations implements MinecraftBiomePrecipitations {
-
-        private final @NotNull Key<Key.BiomePrecipitation> none;
-        private final @NotNull Key<Key.BiomePrecipitation> rain;
-        private final @NotNull Key<Key.BiomePrecipitation> snow;
-
-        private BiomePrecipitations(@NotNull NexoMinecraft nexo) {
-            this.none = nexo.createKey("minecraft", "none");
-            this.rain = nexo.createKey("minecraft", "rain");
-            this.snow = nexo.createKey("minecraft", "snow");
-        }
-
-        @Override
-        public @NotNull Key<Key.BiomePrecipitation> none() {
-            return this.none;
-        }
-
-        @Override
-        public @NotNull Key<Key.BiomePrecipitation> rain() {
-            return this.rain;
-        }
-
-        @Override
-        public @NotNull Key<Key.BiomePrecipitation> snow() {
-            return this.snow;
-        }
-
-    }
-
-    private static final class SpawnCategories implements MinecraftSpawnCategories {
-
-        private final @NotNull Key<Key.SpawnCategory> monster;
-        private final @NotNull Key<Key.SpawnCategory> creature;
-        private final @NotNull Key<Key.SpawnCategory> ambient;
-        private final @NotNull Key<Key.SpawnCategory> axolotls;
-        private final @NotNull Key<Key.SpawnCategory> undergroundWaterCreature;
-        private final @NotNull Key<Key.SpawnCategory> waterCreature;
-        private final @NotNull Key<Key.SpawnCategory> waterAmbient;
-        private final @NotNull Key<Key.SpawnCategory> misc;
-
-        private SpawnCategories(@NotNull NexoMinecraft nexo) {
-            this.monster = nexo.createKey("minecraft", "monster");
-            this.creature = nexo.createKey("minecraft", "creature");
-            this.ambient = nexo.createKey("minecraft", "ambient");
-            this.axolotls = nexo.createKey("minecraft", "axolotls");
-            this.undergroundWaterCreature = nexo.createKey("minecraft", "underground_water_creature");
-            this.waterCreature = nexo.createKey("minecraft", "water_creature");
-            this.waterAmbient = nexo.createKey("minecraft", "water_ambient");
-            this.misc = nexo.createKey("minecraft", "misc");
-        }
-
-        @Override
-        public @NotNull Key<Key.SpawnCategory> monster() {
-            return this.monster;
-        }
-
-        @Override
-        public @NotNull Key<Key.SpawnCategory> creature() {
-            return this.creature;
-        }
-
-        @Override
-        public @NotNull Key<Key.SpawnCategory> ambient() {
-            return this.ambient;
-        }
-
-        @Override
-        public @NotNull Key<Key.SpawnCategory> axolotls() {
-            return this.axolotls;
-        }
-
-        @Override
-        public @NotNull Key<Key.SpawnCategory> undergroundWaterCreature() {
-            return this.undergroundWaterCreature;
-        }
-
-        @Override
-        public @NotNull Key<Key.SpawnCategory> waterCreature() {
-            return this.waterCreature;
-        }
-
-        @Override
-        public @NotNull Key<Key.SpawnCategory> waterAmbient() {
-            return this.waterAmbient;
-        }
-
-        @Override
-        public @NotNull Key<Key.SpawnCategory> misc() {
-            return this.misc;
-        }
-
-    }
-
-    private static final class RenderLayers implements MinecraftRenderLayers {
-
-        private final @NotNull Key<Key.RenderLayer> solid;
-        private final @NotNull Key<Key.RenderLayer> cutout;
-        private final @NotNull Key<Key.RenderLayer> cutoutMipped;
-        private final @NotNull Key<Key.RenderLayer> translucent;
-        private final @NotNull Key<Key.RenderLayer> tripwire;
-
-        private RenderLayers(@NotNull NexoMinecraft nexo) {
-            this.solid = nexo.createKey("minecraft", "solid");
-            this.cutout = nexo.createKey("minecraft", "cutout");
-            this.cutoutMipped = nexo.createKey("minecraft", "cutout_mipped");
-            this.translucent = nexo.createKey("minecraft", "translucent");
-            this.tripwire = nexo.createKey("minecraft", "tripwire");
-        }
-
-        @Override
-        public @NotNull Key<Key.RenderLayer> solid() {
-            return this.solid;
-        }
-
-        @Override
-        public @NotNull Key<Key.RenderLayer> cutout() {
-            return this.cutout;
-        }
-
-        @Override
-        public @NotNull Key<Key.RenderLayer> cutoutMipped() {
-            return this.cutoutMipped;
-        }
-
-        @Override
-        public @NotNull Key<Key.RenderLayer> translucent() {
-            return this.translucent;
-        }
-
-        @Override
-        public @NotNull Key<Key.RenderLayer> tripwire() {
-            return this.tripwire;
-        }
-
-    }
-
-    private static final class ModelTransforms implements MinecraftModelTransforms {
-
-        private final @NotNull Key<Key.ModelTransform> none;
-        private final @NotNull Key<Key.ModelTransform> thirdpersonLefthand;
-        private final @NotNull Key<Key.ModelTransform> thirdpersonRighthand;
-        private final @NotNull Key<Key.ModelTransform> firstpersonLefthand;
-        private final @NotNull Key<Key.ModelTransform> firstpersonRighthand;
-        private final @NotNull Key<Key.ModelTransform> head;
-        private final @NotNull Key<Key.ModelTransform> gui;
-        private final @NotNull Key<Key.ModelTransform> ground;
-        private final @NotNull Key<Key.ModelTransform> fixed;
-
-        private ModelTransforms(@NotNull NexoMinecraft nexo) {
-            this.none = nexo.createKey("minecraft", "none");
-            this.thirdpersonLefthand = nexo.createKey("minecraft", "thirdperson_lefthand");
-            this.thirdpersonRighthand = nexo.createKey("minecraft", "thirdperson_righthand");
-            this.firstpersonLefthand = nexo.createKey("minecraft", "firstperson_lefthand");
-            this.firstpersonRighthand = nexo.createKey("minecraft", "firstperson_righthand");
-            this.head = nexo.createKey("minecraft", "head");
-            this.gui = nexo.createKey("minecraft", "gui");
-            this.ground = nexo.createKey("minecraft", "ground");
-            this.fixed = nexo.createKey("minecraft", "fixed");
-        }
-
-        @Override
-        public @NotNull Key<Key.ModelTransform> none() {
-            return this.none;
-        }
-
-        @Override
-        public @NotNull Key<Key.ModelTransform> thirdpersonLefthand() {
-            return this.thirdpersonLefthand;
-        }
-
-        @Override
-        public @NotNull Key<Key.ModelTransform> thirdpersonRighthand() {
-            return this.thirdpersonRighthand;
-        }
-
-        @Override
-        public @NotNull Key<Key.ModelTransform> firstpersonLefthand() {
-            return this.firstpersonLefthand;
-        }
-
-        @Override
-        public @NotNull Key<Key.ModelTransform> firstpersonRighthand() {
-            return this.firstpersonRighthand;
-        }
-
-        @Override
-        public @NotNull Key<Key.ModelTransform> head() {
-            return this.head;
-        }
-
-        @Override
-        public @NotNull Key<Key.ModelTransform> gui() {
-            return this.gui;
-        }
-
-        @Override
-        public @NotNull Key<Key.ModelTransform> ground() {
-            return this.ground;
-        }
-
-        @Override
-        public @NotNull Key<Key.ModelTransform> fixed() {
-            return this.fixed;
-        }
-
-    }
-
-    private static final class ModelLights implements MinecraftModelLights {
-
-        private final @NotNull Key<Key.ModelLight> gui;
-        private final @NotNull Key<Key.ModelLight> block;
-
-        private ModelLights(@NotNull NexoMinecraft nexo) {
-            this.gui = nexo.createKey("minecraft", "gui");
-            this.block = nexo.createKey("minecraft", "block");
-        }
-
-        @Override
-        public @NotNull Key<Key.ModelLight> gui() {
-            return this.gui;
-        }
-
-        @Override
-        public @NotNull Key<Key.ModelLight> block() {
-            return this.block;
-        }
-
-    }
-
-    private static final class LightLayers implements MinecraftLightLayers {
-
-        private final @NotNull Key<Key.LightLayer> block;
-        private final @NotNull Key<Key.LightLayer> sky;
-
-        private LightLayers(@NotNull NexoMinecraft nexo) {
-            this.block = nexo.createKey("minecraft", "block");
-            this.sky = nexo.createKey("minecraft", "sky");
-        }
-
-        @Override
-        public @NotNull Key<Key.LightLayer> block() {
-            return this.block;
-        }
-
-        @Override
-        public @NotNull Key<Key.LightLayer> sky() {
-            return this.sky;
-        }
-
-    }
-
-    private static final class Signals implements MinecraftSignals {
-
-        private final @NotNull Key<Key.Signal> redstoneWeak;
-        private final @NotNull Key<Key.Signal> redstoneStrong;
-        private final @NotNull Key<Key.Signal> analog;
-
-        private Signals(@NotNull NexoMinecraft nexo) {
-            this.redstoneWeak = nexo.createKey("minecraft", "redstone_weak");
-            this.redstoneStrong = nexo.createKey("minecraft", "redstone_strong");
-            this.analog = nexo.createKey("minecraft", "analog");
-        }
-
-        @Override
-        public @NotNull Key<Key.Signal> redstoneWeak() {
-            return this.redstoneWeak;
-        }
-
-        @Override
-        public @NotNull Key<Key.Signal> redstoneStrong() {
-            return this.redstoneStrong;
-        }
-
-        @Override
-        public @NotNull Key<Key.Signal> analog() {
-            return this.analog;
-        }
-
     }
 
 }
