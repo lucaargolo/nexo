@@ -207,9 +207,13 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
     @Override
     public @NotNull CreativeModeTab craftCreativeTab(@NotNull ItemCategoryBase category) {
         Component title = Component.translatable(category.languageKey());
-        return CreativeModeTab.builder().title(title).displayItems((parameters, output) ->
-                MinecraftItemCategory.items(category).forEach(item -> output.accept(MinecraftFeature.ITEM.convert(item)))
-        ).build();
+        return CreativeModeTab.builder()
+                .title(title)
+                .icon(() -> MinecraftItemCategory.icon(category))
+                .displayItems((parameters, output) ->
+                        MinecraftItemCategory.items(category).forEach(item -> output.accept(MinecraftFeature.ITEM.convert(item)))
+                )
+                .build();
     }
 
     @Override

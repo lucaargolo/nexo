@@ -3,24 +3,37 @@ package dev.lucaargolo.nexo.feature.item;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
+import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 
 import dev.lucaargolo.nexo.role.MinecraftRoleType;
+import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 public class MinecraftItemCategory extends ItemCategoryBase {
 
+    private final @NotNull NexoMinecraft nexo;
+
     private MinecraftItemCategory(@NotNull NexoMinecraft nexo, @NotNull Holder<CreativeModeTab> holder) {
         super(MinecraftRoleType.uncraft(nexo, Type.ITEM_CATEGORY, holder));
         MinecraftFeature.ITEM_CATEGORY.identifyMinecraft(nexo, this, holder);
+        this.nexo = nexo;
+    }
+
+    @Override
+    public @Nullable ItemUnit icon() {
+        ItemStack stack = identity(this).value().getIconItem();
+        return stack.isEmpty() ? null : this.nexo.stackToUnit(stack);
     }
 
     public static ItemCategoryBase register(NexoMinecraft nexo, ItemCategoryBase category) {
@@ -44,6 +57,17 @@ public class MinecraftItemCategory extends ItemCategoryBase {
 
     public static @NotNull Iterable<@NotNull ItemBase> items(@NotNull ItemCategoryBase category) {
         return identity(category).items;
+    }
+
+    public static @NotNull ItemStack icon(@NotNull ItemCategoryBase category) {
+        ItemUnit icon = category.icon();
+        if (icon != null) {
+            return ((MinecraftItemUnit) icon).get().copy();
+        }
+        for (ItemBase item : items(category)) {
+            return MinecraftFeature.ITEM.convert(item).getDefaultInstance();
+        }
+        return ItemStack.EMPTY;
     }
 
     private static @NotNull Identity identity(@NotNull ItemCategoryBase category) {
