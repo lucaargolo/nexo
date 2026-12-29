@@ -14,6 +14,7 @@ import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Raycast;
+import dev.lucaargolo.nexo.api.util.math.Box;
 import dev.lucaargolo.nexo.api.util.math.Shape;
 import dev.lucaargolo.test.NexoTestMod;
 import dev.lucaargolo.test.util.TestAssertions;
@@ -125,6 +126,15 @@ public final class BlockShapeTest {
                         TestAssertions.assertTrue(!slabOutline.isEmpty() && !slabOutline.isFull(), "Oak slab outline should be non-empty and non-full");
                         TestAssertions.assertEquals(1, slabOutline.boxes().size(), "Oak slab should have 1 box");
                         TestAssertions.assertEquals(0.5, slabOutline.boxes().getFirst().maxY(), "Bottom oak slab maxY should be 0.5");
+
+                        // 5. WorldUnit.collides(Box) against full block, partial slab, and empty air
+                        Box fullBox = new Box(0.1, 0.1, 0.1, 0.9, 0.9, 0.9);
+                        Box bottomQuarter = new Box(0.1, 0.01, 0.1, 0.9, 0.25, 0.9);
+                        Box topQuarter = new Box(0.1, 0.6, 0.1, 0.9, 0.9, 0.9);
+                        TestAssertions.assertTrue(overworld.collides(fullBox.offset(stonePos.x, stonePos.y, stonePos.z)), "Stone should collide");
+                        TestAssertions.assertTrue(overworld.collides(bottomQuarter.offset(slabPos.x, slabPos.y, slabPos.z)), "Bottom oak slab should collide in bottom quarter");
+                        TestAssertions.assertTrue(!overworld.collides(topQuarter.offset(slabPos.x, slabPos.y, slabPos.z)), "Bottom oak slab should not collide in top quarter");
+                        TestAssertions.assertTrue(!overworld.collides(fullBox.offset(stonePos.x, stonePos.y + 2, stonePos.z)), "Air should not collide");
                     } finally {
                         overworld.setBlock(shapedPos, nexo.unit(air));
                         overworld.setBlock(stonePos, nexo.unit(air));

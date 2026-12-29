@@ -33,6 +33,8 @@ import dev.lucaargolo.nexo.api.util.Light;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Orientation;
 import dev.lucaargolo.nexo.api.util.Raycast;
+import dev.lucaargolo.nexo.api.util.math.Box;
+import dev.lucaargolo.nexo.api.util.math.Shape;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -100,6 +102,25 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
 
     public float signal(@NotNull Key<Key.Signal> type, @NotNull Vector3i pos) {
         return this.signal(type, pos, null);
+    }
+
+    public abstract boolean collides(@NotNull Box box, @Nullable EntityUnit ignored);
+
+    public boolean collides(@NotNull Box box) {
+        return this.collides(box, null);
+    }
+
+    public boolean collides(@NotNull Shape shape, @Nullable EntityUnit ignored) {
+        for (Box box : shape.boxes()) {
+            if (this.collides(box, ignored)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean collides(@NotNull Shape shape) {
+        return this.collides(shape, null);
     }
 
     public abstract @Nullable Raycast.Hit raycast(

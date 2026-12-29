@@ -11,6 +11,7 @@ import dev.lucaargolo.nexo.api.render.StaticRenderer;
 import dev.lucaargolo.nexo.api.render.Transform;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
+import dev.lucaargolo.nexo.render.atlas.MinecraftAtlasHandler;
 import dev.lucaargolo.nexo.util.Utils;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.block.model.ItemTransform;
@@ -127,14 +128,35 @@ public final class NexoUnbakedModel<M, U> implements UnbakedModel {
             @NotNull Renderer<?, ?> renderer,
             @NotNull Function<net.minecraft.client.resources.model.Material, TextureAtlasSprite> textureGetter
     ) {
-        Material<?> particle = renderer.material("particle");
-        Location location = particle == null ? null : particle.location();
-        return textureGetter.apply(
-                new net.minecraft.client.resources.model.Material(
-                        InventoryMenu.BLOCK_ATLAS,
-                        location == null ? MissingTextureAtlasSprite.getLocation() : NexoMinecraft.rl(location)
-                )
-        );
+        Material<?> chosen = renderer.material("particle");
+        if (chosen == null) {
+            for (Material<?> candidate : renderer.materials().values()) {
+                if (candidate.location() != null) {
+                    chosen = candidate;
+                    break;
+                }
+            }
+        }
+        if (chosen == null) {
+            for (Material<?> candidate : renderer.materials().values()) {
+                chosen = candidate;
+                break;
+            }
+        }
+        if (chosen == null) {
+            return textureGetter.apply(new net.minecraft.client.resources.model.Material(InventoryMenu.BLOCK_ATLAS, MissingTextureAtlasSprite.getLocation()));
+        }
+        Location location = chosen.location();
+        Location spriteLocation;
+        if (location != null) {
+            spriteLocation = location.withoutExtension();
+            if ("minecraft".equals(spriteLocation.namespace()) && spriteLocation.path().startsWith("textures/")) {
+                spriteLocation = Location.of(spriteLocation.namespace(), spriteLocation.path().substring("textures/".length()));
+            }
+        } else {
+            spriteLocation = MinecraftAtlasHandler.colorSpriteLocation(chosen.color());
+        }
+        return textureGetter.apply(new net.minecraft.client.resources.model.Material(InventoryMenu.BLOCK_ATLAS, NexoMinecraft.rl(spriteLocation)));
     }
 
     private static @NotNull ItemTransform transform(

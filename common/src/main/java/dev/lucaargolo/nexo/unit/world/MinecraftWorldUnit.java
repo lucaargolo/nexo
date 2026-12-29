@@ -32,6 +32,7 @@ import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Orientation;
 import dev.lucaargolo.nexo.api.util.Raycast;
 import dev.lucaargolo.nexo.api.util.Side;
+import dev.lucaargolo.nexo.api.util.math.Box;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.block.NexoLightBlock;
 import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
@@ -41,6 +42,7 @@ import dev.lucaargolo.nexo.feature.world.structure.MinecraftStructure;
 import dev.lucaargolo.nexo.mixed.ChunkWorldGenMixed;
 import dev.lucaargolo.nexo.unit.MinecraftUnit;
 import dev.lucaargolo.nexo.unit.block.MinecraftBlockUnit;
+import dev.lucaargolo.nexo.unit.entity.MinecraftEntityUnit;
 import dev.lucaargolo.nexo.unit.fluid.MinecraftFluidUnit;
 import dev.lucaargolo.nexo.unit.loot.MinecraftLootUnit;
 import dev.lucaargolo.nexo.unit.recipe.MinecraftRecipeUnit;
@@ -61,6 +63,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
@@ -87,6 +90,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
@@ -479,6 +483,16 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
             return serverLevel.getServer().submit(() -> signalOnThread(type, mcPos, side)).join();
         }
         return signalOnThread(type, mcPos, side);
+    }
+
+    @Override
+    public boolean collides(@NotNull Box box, @Nullable EntityUnit ignored) {
+        if (box.isEmpty()) {
+            return false;
+        }
+        AABB aabb = new AABB(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ());
+        Entity entity = ignored != null ? ((MinecraftEntityUnit<?>) ignored).get() : null;
+        return !this.accessor.noCollision(entity, aabb);
     }
 
     @Override

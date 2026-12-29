@@ -10,6 +10,7 @@ import dev.lucaargolo.nexo.render.MinecraftRenderLayer;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.image.ImageResource;
 import dev.lucaargolo.nexo.api.util.Key;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Pair;
 import net.minecraft.client.Minecraft;
@@ -45,6 +46,7 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
 
     private final Map<Location, List<Material<?>>> atlasRegistry = new ConcurrentHashMap<>();
     private final Map<Location, List<Material<?>>> atlasEmbeddedRegistry = new ConcurrentHashMap<>();
+    private final Map<Integer, Location> colorSprites = new ConcurrentHashMap<>();
     private final Map<Location, Location> atlasLookup = new LinkedHashMap<>();
 
     /* Encoded data is retained for future reloads; NativeImages belong to their DynamicTexture. */
@@ -97,6 +99,10 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
     public void register(Location atlas, Material<?> material) {
         Pair<Location, ?> textureData = material.texture();
         if (textureData == null) {
+            if (BLOCK_ATLAS.equals(atlas)) {
+                int abgr = material.color().abgr();
+                this.colorSprites.putIfAbsent(abgr, colorSpriteLocation(abgr));
+            }
             return;
         }
         Object data = textureData.right();
@@ -127,6 +133,16 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
                 }
             }
             list.add(new SpriteContents(NexoMinecraft.rl(Location.of("nexo", "white")), new FrameSize(16, 16), white, ResourceMetadata.EMPTY));
+            for (Map.Entry<Integer, Location> entry : this.colorSprites.entrySet()) {
+                int abgr = entry.getKey();
+                NativeImage swatch = new NativeImage(16, 16, false);
+                for (int y = 0; y < 16; y++) {
+                    for (int x = 0; x < 16; x++) {
+                        swatch.setPixelRGBA(x, y, abgr);
+                    }
+                }
+                list.add(new SpriteContents(NexoMinecraft.rl(entry.getValue()), new FrameSize(16, 16), swatch, ResourceMetadata.EMPTY));
+            }
         }
 
         for (Material<?> material : atlasRegistry.getOrDefault(atlas, List.of())) {
@@ -190,6 +206,14 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
         for (ResourceLocation texture : preparations.regions().keySet()) {
             atlasLookup.putIfAbsent(Location.of(texture.getNamespace(), texture.getPath()), atlasLocation);
         }
+    }
+
+    public static @NotNull Location colorSpriteLocation(@NotNull Color color) {
+        return colorSpriteLocation(color.abgr());
+    }
+
+    public static @NotNull Location colorSpriteLocation(int abgr) {
+        return Location.of("nexo", String.format("particle_color/%08x", abgr));
     }
 
     private static void registerTexture(@NotNull TextureManager manager, @NotNull Location location, byte @NotNull [] data) {
