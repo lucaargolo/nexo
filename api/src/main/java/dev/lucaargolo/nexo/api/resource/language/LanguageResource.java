@@ -1,41 +1,33 @@
 package dev.lucaargolo.nexo.api.resource.language;
 
-import com.google.gson.Gson;
+import dev.lucaargolo.nexo.api.language.Language;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.nio.charset.StandardCharsets;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
 import java.util.Objects;
+import java.util.function.Supplier;
 
 @ApiStatus.NonExtendable
 public abstract class LanguageResource extends Resource<LanguageResource> {
 
-    private final @NotNull String locale;
-    private final @NotNull Map<String, String> entries;
+    protected @Nullable Language language;
+
+    private final @NotNull Supplier<Language> supplier;
 
     @ApiStatus.Internal
-    protected LanguageResource(@NotNull Location location, @NotNull String locale, @NotNull Map<String, String> entries) {
+    public LanguageResource(@NotNull Location location, @NotNull Supplier<Language> supplier) {
         super(location);
-        this.locale = Objects.requireNonNull(locale, "locale");
-        this.entries = new LinkedHashMap<>(Objects.requireNonNull(entries, "entries"));
-        for (Map.Entry<String, String> entry : this.entries.entrySet()) {
-            validateKey(entry.getKey(), location);
-            Objects.requireNonNull(entry.getValue(), "value");
+        this.supplier = Objects.requireNonNull(supplier, "supplier");
+    }
+
+    public @NotNull Language language() {
+        if (this.language == null) {
+            this.language = Objects.requireNonNull(this.supplier.get());
         }
-    }
-
-    public final @NotNull String locale() {
-        return locale;
-    }
-
-    public final @NotNull Map<String, String> entries() {
-        return Collections.unmodifiableMap(entries);
+        return this.language;
     }
 
     @Override
@@ -44,42 +36,16 @@ public abstract class LanguageResource extends Resource<LanguageResource> {
     }
 
     @Override
-    public byte @NotNull [] data() {
-        return new Gson().toJson(entries).getBytes(StandardCharsets.UTF_8);
+    public byte @Nullable [] data() {
+        if (!this.resolved()) {
+            return null;
+        }
+        return this.language().sourceData();
     }
 
     @Override
     public boolean resolved() {
-        return true;
-    }
-
-    public final @Nullable String entry(@NotNull String key) {
-        Objects.requireNonNull(key, "key");
-        return entries.get(key);
-    }
-
-    public final void entry(@NotNull String key, @NotNull String value) {
-        Objects.requireNonNull(key, "key");
-        validateKey(key, location());
-        entries.put(key, Objects.requireNonNull(value, "value"));
-    }
-
-    public final void removeEntry(@NotNull String key) {
-        Objects.requireNonNull(key, "key");
-        entries.remove(key);
-    }
-
-    private static void validateKey(@NotNull String key, @NotNull Location location) {
-        Objects.requireNonNull(key, "key");
-        String[] parts = key.split("\\.", -1);
-        if (parts.length < 3 || !parts[1].equals(location.namespace())) {
-            throw new IllegalArgumentException("Invalid Nexo translation key: " + key);
-        }
-        for (String part : parts) {
-            if (!part.matches("[a-z0-9_-]+")) {
-                throw new IllegalArgumentException("Invalid Nexo translation key: " + key);
-            }
-        }
+        return this.language != null;
     }
 
 }

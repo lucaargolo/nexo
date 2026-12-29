@@ -1,137 +1,70 @@
 package dev.lucaargolo.nexo.language;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.language.Language;
 import dev.lucaargolo.nexo.api.resource.language.LanguageResource;
 import dev.lucaargolo.nexo.api.util.Location;
-import dev.lucaargolo.nexo.resource.language.MinecraftLanguageResource;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
-public final class MinecraftLanguageHandler implements Language {
+public final class MinecraftLanguageHandler {
 
     private static final @NotNull String DEFAULT_LOCALE = "en_us";
-    private static final ThreadLocal<Boolean> MINECRAFT_LOOKUP = ThreadLocal.withInitial(() -> false);
-
-    private static final @NotNull List<String> PATHS = List.of("%s.json", "lang/%s.json", "language/%s.json", "languages/%s.json");
 
     private final @NotNull NexoMinecraft nexo;
     private final @NotNull Map<Location, LanguageResource> registered = new LinkedHashMap<>();
-    private final @NotNull Map<String, String> packagedEntries = new LinkedHashMap<>();
     private volatile @NotNull String locale = DEFAULT_LOCALE;
-    private volatile @NotNull Map<String, String> entries = Map.of();
+    private volatile @NotNull Language language = new Language(DEFAULT_LOCALE, Map.of(), MinecraftLanguageHandler::minecraftTranslation);
 
     public MinecraftLanguageHandler(@NotNull NexoMinecraft nexo) {
         this.nexo = nexo;
     }
 
-    public @NotNull Map<String, String> entries() {
-        return entries;
-    }
-
-    @Override
-    public @NotNull String locale() {
-        return locale;
-    }
-
-    @Override
-    public @Nullable String translate(@NotNull String key) {
-        String value = translateNexo(key);
-        if (value != null) {
-            return value;
-        }
-        value = minecraftTranslation(key);
-        return value == null ? null : MinecraftLanguageConversions.minecraftToNexo(value);
-    }
-
-    @Override
-    public boolean contains(@NotNull String key) {
-        return translate(key) != null;
+    public @NotNull Language language() {
+        return this.language;
     }
 
     public @Nullable String translateNexo(@NotNull String key) {
-        return entries.get(key);
+        return this.language.entries().get(key);
     }
 
     public void register(@NotNull LanguageResource resource) {
-        registered.put(resource.location(), resource);
-        rebuildEntries();
-    }
-
-    public void load(@NotNull Nexo.Mod mod) {
-        if (Nexo.MOD_ID.equals(mod.value())) {
-            return;
-        }
-        loadPackagedLocale(mod, DEFAULT_LOCALE, packagedEntries);
-        rebuildEntries();
+        this.registered.put(resource.location(), resource);
+        this.rebuildEntries();
     }
 
     public void select(@NotNull String selectedLocale) {
         String selected = normalize(selectedLocale);
-        List<String> fallbacks = fallbackLocales(selected);
-        packagedEntries.clear();
-        for (int index = fallbacks.size() - 1; index >= 0; index--) {
-            String fallback = fallbacks.get(index);
-            for (Nexo.Mod mod : nexo.getDiscoveryHandler().getMods()) {
-                loadPackagedLocale(mod, fallback, packagedEntries);
-            }
-        }
-        locale = selected;
-        rebuildEntries();
-        nexo.getLogger().debug("Selected Nexo language {} with {} translations", selected, entries.size());
-    }
-
-    private @Nullable String minecraftTranslation(@NotNull String key) {
-        boolean previous = MINECRAFT_LOOKUP.get();
-        MINECRAFT_LOOKUP.set(true);
-        try {
-            net.minecraft.locale.Language language = net.minecraft.locale.Language.getInstance();
-            return language.has(key) ? language.getOrDefault(key) : null;
-        } finally {
-            MINECRAFT_LOOKUP.set(previous);
-        }
+        this.locale = selected;
+        this.rebuildEntries();
+        this.nexo.getLogger().debug("Selected Nexo language {} with {} translations", selected, this.language.entries().size());
     }
 
     private void rebuildEntries() {
-        List<String> fallbacks = fallbackLocales(locale);
-        Map<String, String> merged = new LinkedHashMap<>(packagedEntries);
+        List<String> fallbacks = fallbackLocales(this.locale);
+        Map<String, String> merged = new LinkedHashMap<>();
         for (int index = fallbacks.size() - 1; index >= 0; index--) {
             String fallback = fallbacks.get(index);
-            for (LanguageResource resource : registered.values()) {
-                if (resource.locale().equals(fallback)) {
-                    merged.putAll(resource.entries());
+            for (LanguageResource resource : this.registered.values()) {
+                Language loaded = resource.language();
+                if (loaded.locale().equals(fallback)) {
+                    merged.putAll(loaded.entries());
                 }
             }
         }
-        entries = Map.copyOf(merged);
+        this.language = new Language(this.locale, merged, MinecraftLanguageHandler::minecraftTranslation);
     }
 
-    private void loadPackagedLocale(@NotNull Nexo.Mod mod, @NotNull String locale, @NotNull Map<String, String> loaded) {
-        if (Nexo.MOD_ID.equals(mod.value())) {
-            return;
-        }
-        for (String template : PATHS) {
-            Location location = Location.of(mod.value(), String.format(Locale.ROOT, template, locale));
-            byte[] data = nexo.loadResource(location);
-            if (data == null) {
-                continue;
-            }
-            try {
-                LanguageResource language = MinecraftLanguageResource.parse(location, data);
-                loaded.putAll(language.entries());
-                nexo.getLogger().debug("Loaded Nexo language resource {}", location);
-            } catch (RuntimeException exception) {
-                nexo.getLogger().warn("Could not load Nexo language resource {}", location, exception);
-            }
-            break;
-        }
-    }
-
-    public static boolean isMinecraftLookup() {
-        return MINECRAFT_LOOKUP.get();
+    private static @Nullable String minecraftTranslation(@NotNull String key) {
+        net.minecraft.locale.Language language = net.minecraft.locale.Language.getInstance();
+        String value = language.has(key) ? language.getOrDefault(key, key) : null;
+        return value == null ? null : MinecraftLanguageConversions.minecraftToNexo(value);
     }
 
     private static @NotNull List<String> fallbackLocales(@NotNull String locale) {

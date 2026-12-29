@@ -65,6 +65,8 @@ public interface Nexo {
 
     @Nullable Mod getMod(@NotNull String id);
 
+    @NotNull Collection<@NotNull Mod> mods();
+
     byte @Nullable [] loadResource(@NotNull Location location);
 
     boolean validate(@NotNull Identity identity);

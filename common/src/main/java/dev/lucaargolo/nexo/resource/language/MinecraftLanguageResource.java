@@ -1,94 +1,62 @@
 package dev.lucaargolo.nexo.resource.language;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.language.Language;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.language.LanguageResource;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.nio.charset.StandardCharsets;
-import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.function.Supplier;
 
 public final class MinecraftLanguageResource extends LanguageResource {
 
-    private MinecraftLanguageResource(@NotNull Location location, @NotNull String locale, @NotNull Map<String, String> entries) {
-        super(location, locale, entries);
+    private final boolean resolved;
+
+    private MinecraftLanguageResource(@NotNull Location location, boolean resolved, @NotNull Supplier<@Nullable Language> supplier) {
+        super(location, supplier);
+        this.resolved = resolved;
     }
 
-    public static @Nullable LanguageResource lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
+    @Override
+    public boolean resolved() {
+        return this.language != null || this.resolved;
+    }
+
+    public static @NotNull LanguageResource lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
         Map<Location, LanguageResource> resources = nexo.getResources(Resource.Type.LANGUAGE);
         LanguageResource registered = resources.get(location);
         if (registered != null) {
             return registered;
         }
-        byte[] data = nexo.loadResource(location);
-        if (data == null) {
-            return null;
-        }
-        try {
-            LanguageResource parsed = parse(location, data);
-            LanguageResource cached = resources.putIfAbsent(location, parsed);
-            return cached == null ? parsed : cached;
-        } catch (RuntimeException exception) {
-            NexoMinecraft.LOGGER.warn("Could not parse language resource {}", location, exception);
-            return null;
-        }
+
+        Language loaded = Language.load(nexo, location);
+        return resources.computeIfAbsent(location, key -> new MinecraftLanguageResource(
+                location,
+                loaded != null,
+                loaded != null ? () -> loaded : () -> Language.load(nexo, location)
+        ));
     }
 
     public static @NotNull LanguageResource register(@NotNull NexoMinecraft nexo, @NotNull Location location) {
-        LanguageResource resource = lookup(nexo, location);
-        if (resource == null) {
-            throw new IllegalArgumentException("Could not load language resource " + location);
-        }
-        return register(nexo, resource);
+        return register(nexo, location, Language.load(nexo, location));
     }
 
     public static @NotNull LanguageResource register(@NotNull NexoMinecraft nexo, @NotNull Location location, byte @NotNull [] data) {
-        return register(nexo, parse(location, data));
+        return register(nexo, location, Language.load(nexo, location, data));
     }
 
-    public static @NotNull LanguageResource parse(@NotNull Location location, byte @NotNull [] data) {
-        String locale = locale(location);
-        JsonObject object;
-        try {
-            object = JsonParser.parseString(new String(data, StandardCharsets.UTF_8)).getAsJsonObject();
-        } catch (RuntimeException exception) {
-            throw new IllegalArgumentException("Invalid language resource " + location, exception);
+    private static @NotNull LanguageResource register(@NotNull NexoMinecraft nexo, @NotNull Location location, @Nullable Language loaded) {
+        if (loaded == null) {
+            throw new IllegalArgumentException("Could not load language " + location);
         }
 
-        Map<String, String> entries = new LinkedHashMap<>();
-        for (Map.Entry<String, JsonElement> entry : object.entrySet()) {
-            if (!entry.getValue().isJsonPrimitive() || !entry.getValue().getAsJsonPrimitive().isString()) {
-                throw new IllegalArgumentException("Language entry must be a string: " + entry.getKey());
-            }
-            entries.put(entry.getKey(), entry.getValue().getAsString());
-        }
-        return new MinecraftLanguageResource(location, locale, entries);
-    }
-
-    private static @NotNull LanguageResource register(@NotNull NexoMinecraft nexo, @NotNull LanguageResource resource) {
-        nexo.getResources(Resource.Type.LANGUAGE).put(resource.location(), resource);
+        LanguageResource resource = new MinecraftLanguageResource(location, true, () -> loaded);
+        nexo.getResources(Resource.Type.LANGUAGE).put(location, resource);
         nexo.getLanguageHandler().register(resource);
         return resource;
-    }
-
-    private static @NotNull String locale(@NotNull Location location) {
-        String path = location.path();
-        int slash = path.lastIndexOf('/');
-        String file = slash < 0 ? path : path.substring(slash + 1);
-        if (!file.endsWith(".json")) {
-            throw new IllegalArgumentException("Language resource must be a JSON file: " + location);
-        }
-        String locale = file.substring(0, file.length() - ".json".length());
-        if (!locale.matches("[a-z]{2,3}(?:_[a-z]{2})?")) {
-            throw new IllegalArgumentException("Invalid language locale in " + location);
-        }
-        return locale;
     }
 
 }

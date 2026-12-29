@@ -233,7 +233,12 @@ public abstract class NexoMinecraft implements Nexo {
 
     @Override
     public @NotNull Language language() {
-        return languageHandler;
+        return this.languageHandler.language();
+    }
+
+    @Override
+    public @NotNull Collection<@NotNull Mod> mods() {
+        return this.discoveryHandler.getMods();
     }
 
     @Override
@@ -895,7 +900,6 @@ public abstract class NexoMinecraft implements Nexo {
                 this.audioHandler.init();
                 this.particleHandler.init();
                 this.discoveryHandler.initializeMods();
-                this.discoveryHandler.getMods().forEach(this.languageHandler::load);
             } finally {
                 this.registryHandler.finish();
             }
