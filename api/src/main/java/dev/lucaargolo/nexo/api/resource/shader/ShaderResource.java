@@ -42,15 +42,4 @@ public abstract class ShaderResource extends Resource<ShaderResource> {
         return shader().data();
     }
 
-    public static @NotNull ShaderResource of(@NotNull Location location, @NotNull Shader shader) {
-        Objects.requireNonNull(location, "location");
-        Objects.requireNonNull(shader, "shader");
-        return new ShaderResource(location, () -> shader) {
-            @Override
-            public boolean resolved() {
-                return true;
-            }
-        };
-    }
-
 }

@@ -285,9 +285,9 @@ public abstract class NexoMinecraft implements Nexo {
             }
         }
 
-        // 3. Try the client resource manager, vanilla pack, or classpath assets (any namespace, any resource type)
+        // 3. Try Minecraft client assets (client resource manager, vanilla pack, or classpath /assets/)
+        ResourceLocation rl = NexoMinecraft.rl(location);
         if (this.getSide().isClient()) {
-            ResourceLocation rl = NexoMinecraft.rl(location);
             try {
                 Minecraft minecraft = Minecraft.getInstance();
                 var optResource = minecraft.getResourceManager().getResource(rl);
@@ -304,7 +304,7 @@ public abstract class NexoMinecraft implements Nexo {
                     }
                 }
             } catch (Exception e) {
-                LOGGER.debug("Failed to read resource {} from Minecraft resource manager", location);
+                LOGGER.debug("Failed to read resource {} from Minecraft client resource manager", location);
             }
             try (InputStream is = NexoMinecraft.class.getResourceAsStream("/assets/" + rl.getNamespace() + "/" + rl.getPath())) {
                 if (is != null) {
@@ -313,6 +313,28 @@ public abstract class NexoMinecraft implements Nexo {
             } catch (Exception e) {
                 LOGGER.debug("Failed to read asset {} from classpath", location);
             }
+        }
+
+        // 4. Try Minecraft server data (server resource manager or classpath /data/)
+        MinecraftServer currentServer = this.getServer();
+        if (currentServer != null) {
+            try {
+                var optResource = currentServer.getResourceManager().getResource(rl);
+                if (optResource.isPresent()) {
+                    try (InputStream is = optResource.get().open()) {
+                        return is.readAllBytes();
+                    }
+                }
+            } catch (Exception e) {
+                LOGGER.debug("Failed to read resource {} from Minecraft server resource manager", location);
+            }
+        }
+        try (InputStream is = NexoMinecraft.class.getResourceAsStream("/data/" + rl.getNamespace() + "/" + rl.getPath())) {
+            if (is != null) {
+                return is.readAllBytes();
+            }
+        } catch (Exception e) {
+            LOGGER.debug("Failed to read data {} from classpath", location);
         }
 
         return null;
