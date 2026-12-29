@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.api.resource.shader.loader;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.resource.shader.Shader;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
@@ -11,7 +12,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-public final class NexoShaderLoader implements ShaderLoader {
+public final class NexoShaderLoader implements ResourceLoader<Shader> {
 
     private static final @NotNull List<@NotNull String> EXTENSIONS = List.of(".vsh");
 

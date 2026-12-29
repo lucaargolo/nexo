@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.api.resource.font.loader;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.resource.font.Font;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
@@ -8,7 +9,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 import java.util.Locale;
 
-public final class OtfFontLoader implements FontLoader {
+public final class OtfFontLoader implements ResourceLoader<Font> {
 
     @Override
     public boolean supports(@NotNull Location path) {

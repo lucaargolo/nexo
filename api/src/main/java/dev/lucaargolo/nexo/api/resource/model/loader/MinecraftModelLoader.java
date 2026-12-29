@@ -2,6 +2,7 @@ package dev.lucaargolo.nexo.api.resource.model.loader;
 
 import com.google.gson.*;
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Transform;
 import dev.lucaargolo.nexo.api.resource.image.Image;
@@ -25,7 +26,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
-public final class MinecraftModelLoader implements ModelLoader {
+public final class MinecraftModelLoader implements ResourceLoader<Model> {
 
     @Override
     public boolean supports(@NotNull Location path) {

@@ -9,6 +9,7 @@ import com.jcraft.jorbis.Comment;
 import com.jcraft.jorbis.DspState;
 import com.jcraft.jorbis.Info;
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.resource.audio.Audio;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
@@ -19,7 +20,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
 
-public final class OggAudioLoader implements AudioLoader {
+public final class OggAudioLoader implements ResourceLoader<Audio> {
 
     private static final int READ_BUFFER_SIZE = 4096;
 

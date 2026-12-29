@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.api.resource.audio.loader;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.resource.audio.Audio;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
@@ -11,7 +12,7 @@ import java.nio.ByteOrder;
 import java.util.List;
 import java.util.Locale;
 
-public final class WavAudioLoader implements AudioLoader {
+public final class WavAudioLoader implements ResourceLoader<Audio> {
 
     private static final int FORMAT_PCM = 1;
     private static final int FORMAT_IEEE_FLOAT = 3;

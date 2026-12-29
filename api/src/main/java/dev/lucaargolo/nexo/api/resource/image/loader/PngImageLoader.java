@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.api.resource.image.loader;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.resource.image.Image;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
@@ -8,7 +9,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 import java.util.Locale;
 
-public final class PngImageLoader implements ImageLoader {
+public final class PngImageLoader implements ResourceLoader<Image> {
 
     @Override
     public boolean supports(@NotNull Location path) {

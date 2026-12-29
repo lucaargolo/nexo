@@ -2,6 +2,7 @@ package dev.lucaargolo.nexo.api.resource.model.loader;
 
 import de.javagl.obj.*;
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Mesh;
 import dev.lucaargolo.nexo.api.resource.model.Model;
@@ -15,7 +16,7 @@ import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
-public final class ObjModelLoader implements ModelLoader {
+public final class ObjModelLoader implements ResourceLoader<Model> {
 
     @Override
     public boolean supports(@NotNull Location path) {

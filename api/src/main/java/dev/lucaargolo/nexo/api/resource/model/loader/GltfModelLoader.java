@@ -7,6 +7,7 @@ import de.javagl.jgltf.model.io.GltfReference;
 import de.javagl.jgltf.model.io.v2.GltfAssetV2;
 import de.javagl.jgltf.model.v2.MaterialModelV2;
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Mesh;
 import dev.lucaargolo.nexo.api.resource.model.Model;
@@ -27,7 +28,7 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.*;
 
-public final class GltfModelLoader implements ModelLoader {
+public final class GltfModelLoader implements ResourceLoader<Model> {
 
     private static final @NotNull String DEFAULT_MATERIAL = "default";
 

@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.api.resource.audio.loader;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.resource.audio.Audio;
 import dev.lucaargolo.nexo.api.util.Location;
 import javazoom.jl.decoder.Bitstream;
@@ -15,7 +16,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
 
-public final class Mp3AudioLoader implements AudioLoader {
+public final class Mp3AudioLoader implements ResourceLoader<Audio> {
 
     @Override
     public boolean supports(@NotNull Location path) {
