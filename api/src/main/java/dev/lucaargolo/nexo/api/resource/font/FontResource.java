@@ -6,31 +6,23 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Objects;
 import java.util.function.Supplier;
 
 @ApiStatus.NonExtendable
-public abstract class FontResource extends Resource<FontResource> {
+public abstract class FontResource extends Resource<Font> {
 
-    protected @Nullable Font font;
-
-    private final @NotNull Supplier<@Nullable Font> supplier;
+    @ApiStatus.Internal
+    public FontResource(@NotNull Location location, @NotNull Font font) {
+        super(location, font);
+    }
 
     @ApiStatus.Internal
     public FontResource(@NotNull Location location, @NotNull Supplier<@Nullable Font> supplier) {
-        super(location);
-        this.supplier = Objects.requireNonNull(supplier, "supplier");
-    }
-
-    public final @NotNull Font font() {
-        if (font == null) {
-            font = Objects.requireNonNull(supplier.get());
-        }
-        return font;
+        super(location, supplier);
     }
 
     @Override
-    public final @NotNull Type<FontResource> type() {
+    public final @NotNull Type<FontResource, Font> type() {
         return Type.FONT;
     }
 
@@ -40,6 +32,10 @@ public abstract class FontResource extends Resource<FontResource> {
             return null;
         }
         return font().data();
+    }
+
+    public final @NotNull Font font() {
+        return value();
     }
 
 }

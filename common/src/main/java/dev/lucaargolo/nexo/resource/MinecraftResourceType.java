@@ -24,9 +24,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.BiFunction;
 
-public class MinecraftResourceType<T extends Resource<T>> {
+public class MinecraftResourceType<T extends Resource<?>> {
 
-    private static final @NotNull Map<Resource.Type<?>, @NotNull MinecraftResourceType<?>> TYPES = new HashMap<>();
+    private static final @NotNull Map<Resource.Type<?, ?>, @NotNull MinecraftResourceType<?>> TYPES = new HashMap<>();
 
     public static final @NotNull MinecraftResourceType<ModelResource> MODEL = new MinecraftResourceType<>(
             Resource.Type.MODEL,
@@ -75,7 +75,7 @@ public class MinecraftResourceType<T extends Resource<T>> {
     private final @NotNull TriFunction<@NotNull NexoMinecraft, @NotNull Location, byte @NotNull [], @NotNull T> dataRegistrar;
 
     private MinecraftResourceType(
-            @NotNull Resource.Type<T> type,
+            @NotNull Resource.Type<T, ?> type,
             @NotNull BiFunction<@NotNull NexoMinecraft, @NotNull Location, @Nullable T> lookup,
             @NotNull BiFunction<@NotNull NexoMinecraft, @NotNull Location, @NotNull T> registrar,
             @NotNull TriFunction<@NotNull NexoMinecraft, @NotNull Location, byte @NotNull [], @NotNull T> dataRegistrar
@@ -98,7 +98,7 @@ public class MinecraftResourceType<T extends Resource<T>> {
         return dataRegistrar.apply(nexo, location, data);
     }
 
-    public static <T extends Resource<T>> @NotNull MinecraftResourceType<T> of(@NotNull Resource.Type<T> type) {
+    public static <T extends Resource<V>, V> @NotNull MinecraftResourceType<T> of(@NotNull Resource.Type<T, V> type) {
         MinecraftResourceType<?> t = TYPES.get(type);
         if (t == null) {
             throw new UnsupportedOperationException("Unsupported resource type: " + type);

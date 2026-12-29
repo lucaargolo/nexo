@@ -28,6 +28,7 @@ import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
 import dev.lucaargolo.nexo.api.render.Graphics2D;
 import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
@@ -158,10 +159,15 @@ public abstract class NexoMinecraft implements Nexo {
     private @Nullable ClientMinecraftUniverse clientUniverse;
 
     private final Map<Class<?>, Map<Event.Priority, CopyOnWriteArrayList<Predicate<?>>>> listeners = new ConcurrentHashMap<>();
-    private final Map<ResourceKey<LootTable>, MinecraftLoot> wrappedLoots = new ConcurrentHashMap<>();
-    private final Map<Resource.Type<?>, Map<Location, Resource<?>>> resources = new ConcurrentHashMap<>();
-    private final Map<Resource.Type<?>, Map<Location, Resource<?>>> resourceCache = new ConcurrentHashMap<>();
+
     private final @NotNull Set<@NotNull Location> pendingKeys = ConcurrentHashMap.newKeySet();
+
+    private final Map<Resource.Type<?, ?>, Map<Location, Resource<?>>> resources = new ConcurrentHashMap<>();
+    private final Map<Resource.Type<?, ?>, Map<Location, Resource<?>>> resourceCache = new ConcurrentHashMap<>();
+    private final Map<Resource.Type<?, ?>, List<ResourceLoader<?>>> resourceLoaders = new ConcurrentHashMap<>();
+
+    private final Map<ResourceKey<LootTable>, MinecraftLoot> wrappedLoots = new ConcurrentHashMap<>();
+
     private final @NotNull MinecraftPlatform minecraftPlatform;
 
     public NexoMinecraft() {
@@ -431,8 +437,22 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     @Override
-    public @Nullable <T extends Resource<T>> T getResource(@NotNull Resource.Type<T> type, @NotNull Location location) {
+    public @Nullable <T extends Resource<V>, V> T getResource(@NotNull Resource.Type<T, V> type, @NotNull Location location) {
         return MinecraftResourceType.of(type).lookup(this, location);
+    }
+
+    @Override
+    public <T extends Resource<V>, V> void registerLoader(@NotNull Resource.Type<T, V> type, @NotNull ResourceLoader<V> loader) {
+        Objects.requireNonNull(type, "type");
+        Objects.requireNonNull(loader, "loader");
+        this.resourceLoaders.computeIfAbsent(type, k -> new CopyOnWriteArrayList<>(type.defaultLoaders())).add(loader);
+    }
+
+    @Override
+    public <T extends Resource<V>, V> @NotNull List<@NotNull ResourceLoader<V>> getLoaders(@NotNull Resource.Type<T, V> type) {
+        Objects.requireNonNull(type, "type");
+        List<ResourceLoader<?>> loaders = this.resourceLoaders.computeIfAbsent(type, k -> new CopyOnWriteArrayList<>(type.defaultLoaders()));
+        return Nexo.<List<ResourceLoader<V>>>type(List.class).cast(Collections.unmodifiableList(loaders));
     }
 
     @Override
@@ -662,11 +682,11 @@ public abstract class NexoMinecraft implements Nexo {
         return server != null ? this.serverToUniverse(server) : null;
     }
 
-    public <R extends Resource<R>> @NotNull Map<Location, R> getResources(@NotNull Resource.Type<R> type) {
+    public <R extends Resource<V>, V> @NotNull Map<Location, R> getResources(@NotNull Resource.Type<R, V> type) {
         return Nexo.<Map<Location, R>>type(Map.class).cast(this.resources.computeIfAbsent(type, k -> new ConcurrentHashMap<>()));
     }
 
-    public <R extends Resource<R>> @NotNull Map<Location, R> getResourceCache(@NotNull Resource.Type<R> type) {
+    public <R extends Resource<V>, V> @NotNull Map<Location, R> getResourceCache(@NotNull Resource.Type<R, V> type) {
         return Nexo.<Map<Location, R>>type(Map.class).cast(this.resourceCache.computeIfAbsent(type, k -> new ConcurrentHashMap<>()));
     }
 
@@ -729,11 +749,11 @@ public abstract class NexoMinecraft implements Nexo {
         this.dispatchPacket(payload.packet(), payload.data(), receiver);
     }
 
-    public @NotNull <T extends Resource<T>> T registerResource(@NotNull Resource.Type<T> type, @NotNull Location location) {
+    public @NotNull <T extends Resource<V>, V> T registerResource(@NotNull Resource.Type<T, V> type, @NotNull Location location) {
         return MinecraftResourceType.of(type).register(this, location);
     }
 
-    public @NotNull <T extends Resource<T>> T registerResource(@NotNull Resource.Type<T> type, @NotNull Location location, byte @NotNull [] data) {
+    public @NotNull <T extends Resource<V>, V> T registerResource(@NotNull Resource.Type<T, V> type, @NotNull Location location, byte @NotNull [] data) {
         return MinecraftResourceType.of(type).register(this, location, data);
     }
 

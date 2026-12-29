@@ -1,8 +1,8 @@
 package dev.lucaargolo.nexo.resource.shader;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.resource.shader.Shader;
 import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.shader.Shader;
 import dev.lucaargolo.nexo.api.resource.shader.ShaderResource;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
@@ -19,25 +19,18 @@ import java.util.function.Supplier;
 public final class MinecraftShaderResource extends ShaderResource {
 
     private final @NotNull NexoMinecraft nexo;
-    private final boolean resolved;
     private final boolean registered;
 
-    private MinecraftShaderResource(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Location location,
-            boolean resolved,
-            boolean registered,
-            @NotNull Supplier<@Nullable Shader> supplier
-    ) {
-        super(location, supplier);
+    private MinecraftShaderResource(@NotNull NexoMinecraft nexo, @NotNull Location location, boolean registered, @NotNull Shader shader) {
+        super(location, shader);
         this.nexo = nexo;
-        this.resolved = resolved;
         this.registered = registered;
     }
 
-    @Override
-    public boolean resolved() {
-        return shader != null || resolved;
+    private MinecraftShaderResource(@NotNull NexoMinecraft nexo, @NotNull Location location, boolean registered, @NotNull Supplier<@Nullable Shader> supplier) {
+        super(location, supplier);
+        this.nexo = nexo;
+        this.registered = registered;
     }
 
     public boolean builtinVanilla() {
@@ -76,13 +69,10 @@ public final class MinecraftShaderResource extends ShaderResource {
         }
 
         Shader loaded = Shader.load(nexo, location);
-        return cache.computeIfAbsent(location, key -> new MinecraftShaderResource(
-                nexo,
-                location,
-                loaded != null,
-                false,
-                loaded != null ? () -> loaded : () -> Shader.load(nexo, location)
-        ));
+        return cache.computeIfAbsent(location, key -> loaded != null
+                ? new MinecraftShaderResource(nexo, location, false, loaded)
+                : new MinecraftShaderResource(nexo, location, false, () -> Shader.load(nexo, location))
+        );
     }
 
     public static @NotNull ShaderResource register(@NotNull NexoMinecraft nexo, @NotNull Location location) {
@@ -98,7 +88,7 @@ public final class MinecraftShaderResource extends ShaderResource {
             throw new IllegalArgumentException("Could not load shader " + location);
         }
 
-        ShaderResource resource = new MinecraftShaderResource(nexo, location, true, true, () -> loaded);
+        ShaderResource resource = new MinecraftShaderResource(nexo, location, true, loaded);
         nexo.getResources(Resource.Type.SHADER).put(location, resource);
         nexo.getResourceCache(Resource.Type.SHADER).remove(location);
         return resource;

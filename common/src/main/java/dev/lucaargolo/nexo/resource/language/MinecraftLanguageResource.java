@@ -1,8 +1,8 @@
 package dev.lucaargolo.nexo.resource.language;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.resource.language.LanguageResource;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
@@ -13,16 +13,12 @@ import java.util.function.Supplier;
 
 public final class MinecraftLanguageResource extends LanguageResource {
 
-    private final boolean resolved;
-
-    private MinecraftLanguageResource(@NotNull Location location, boolean resolved, @NotNull Supplier<@Nullable Language> supplier) {
-        super(location, supplier);
-        this.resolved = resolved;
+    private MinecraftLanguageResource(@NotNull Location location, @NotNull Language language) {
+        super(location, language);
     }
 
-    @Override
-    public boolean resolved() {
-        return this.language != null || this.resolved;
+    private MinecraftLanguageResource(@NotNull Location location, @NotNull Supplier<@Nullable Language> supplier) {
+        super(location, supplier);
     }
 
     public static @NotNull LanguageResource lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
@@ -37,11 +33,10 @@ public final class MinecraftLanguageResource extends LanguageResource {
         }
 
         Language loaded = Language.load(nexo, location);
-        return cache.computeIfAbsent(location, key -> new MinecraftLanguageResource(
-                location,
-                loaded != null,
-                loaded != null ? () -> loaded : () -> Language.load(nexo, location)
-        ));
+        return cache.computeIfAbsent(location, key -> loaded != null
+                ? new MinecraftLanguageResource(location, loaded)
+                : new MinecraftLanguageResource(location, () -> Language.load(nexo, location))
+        );
     }
 
     public static @NotNull LanguageResource register(@NotNull NexoMinecraft nexo, @NotNull Location location) {
@@ -57,7 +52,7 @@ public final class MinecraftLanguageResource extends LanguageResource {
             throw new IllegalArgumentException("Could not load language " + location);
         }
 
-        LanguageResource resource = new MinecraftLanguageResource(location, true, () -> loaded);
+        LanguageResource resource = new MinecraftLanguageResource(location, loaded);
         nexo.getResources(Resource.Type.LANGUAGE).put(location, resource);
         nexo.getResourceCache(Resource.Type.LANGUAGE).remove(location);
         nexo.getLanguageHandler().register(resource);

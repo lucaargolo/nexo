@@ -6,31 +6,23 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Objects;
 import java.util.function.Supplier;
 
 @ApiStatus.NonExtendable
-public abstract class ModelResource extends Resource<ModelResource> {
+public abstract class ModelResource extends Resource<Model> {
 
-    protected @Nullable Model model;
-
-    private final @NotNull Supplier<@Nullable Model> supplier;
+    @ApiStatus.Internal
+    public ModelResource(@NotNull Location location, @NotNull Model model) {
+        super(location, model);
+    }
 
     @ApiStatus.Internal
     public ModelResource(@NotNull Location location, @NotNull Supplier<@Nullable Model> supplier) {
-        super(location);
-        this.supplier = Objects.requireNonNull(supplier, "supplier");
-    }
-
-    public final @NotNull Model model() {
-        if (model == null) {
-            model = Objects.requireNonNull(supplier.get());
-        }
-        return model;
+        super(location, supplier);
     }
 
     @Override
-    public final @NotNull Type<ModelResource> type() {
+    public final @NotNull Type<ModelResource, Model> type() {
         return Type.MODEL;
     }
 
@@ -40,6 +32,10 @@ public abstract class ModelResource extends Resource<ModelResource> {
             return null;
         }
         return model().data();
+    }
+
+    public final @NotNull Model model() {
+        return value();
     }
 
 }

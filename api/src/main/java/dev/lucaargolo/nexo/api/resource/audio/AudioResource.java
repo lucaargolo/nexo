@@ -6,31 +6,23 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Objects;
 import java.util.function.Supplier;
 
 @ApiStatus.NonExtendable
-public abstract class AudioResource extends Resource<AudioResource> {
+public abstract class AudioResource extends Resource<Audio> {
 
-    protected @Nullable Audio audio;
-
-    private final @NotNull Supplier<@Nullable Audio> supplier;
+    @ApiStatus.Internal
+    public AudioResource(@NotNull Location location, @NotNull Audio audio) {
+        super(location, audio);
+    }
 
     @ApiStatus.Internal
     public AudioResource(@NotNull Location location, @NotNull Supplier<@Nullable Audio> supplier) {
-        super(location);
-        this.supplier = Objects.requireNonNull(supplier, "supplier");
-    }
-
-    public final @NotNull Audio audio() {
-        if (audio == null) {
-            audio = Objects.requireNonNull(supplier.get());
-        }
-        return audio;
+        super(location, supplier);
     }
 
     @Override
-    public final @NotNull Type<AudioResource> type() {
+    public final @NotNull Type<AudioResource, Audio> type() {
         return Type.AUDIO;
     }
 
@@ -40,6 +32,10 @@ public abstract class AudioResource extends Resource<AudioResource> {
             return null;
         }
         return audio().data();
+    }
+
+    public final @NotNull Audio audio() {
+        return value();
     }
 
 }

@@ -6,31 +6,23 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Objects;
 import java.util.function.Supplier;
 
 @ApiStatus.NonExtendable
-public abstract class ShaderResource extends Resource<ShaderResource> {
+public abstract class ShaderResource extends Resource<Shader> {
 
-    protected @Nullable Shader shader;
-
-    private final @NotNull Supplier<@Nullable Shader> supplier;
+    @ApiStatus.Internal
+    public ShaderResource(@NotNull Location location, @NotNull Shader shader) {
+        super(location, shader);
+    }
 
     @ApiStatus.Internal
     public ShaderResource(@NotNull Location location, @NotNull Supplier<@Nullable Shader> supplier) {
-        super(location);
-        this.supplier = Objects.requireNonNull(supplier, "supplier");
-    }
-
-    public final @NotNull Shader shader() {
-        if (shader == null) {
-            shader = Objects.requireNonNull(supplier.get());
-        }
-        return shader;
+        super(location, supplier);
     }
 
     @Override
-    public final @NotNull Type<ShaderResource> type() {
+    public final @NotNull Type<ShaderResource, Shader> type() {
         return Type.SHADER;
     }
 
@@ -40,6 +32,10 @@ public abstract class ShaderResource extends Resource<ShaderResource> {
             return null;
         }
         return shader().data();
+    }
+
+    public final @NotNull Shader shader() {
+        return value();
     }
 
 }

@@ -1,10 +1,8 @@
 package dev.lucaargolo.nexo.api.resource.shader;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.ResourceLoader;
-import dev.lucaargolo.nexo.api.resource.shader.loader.MinecraftShaderLoader;
-import dev.lucaargolo.nexo.api.resource.shader.loader.NexoShaderLoader;
-import dev.lucaargolo.nexo.api.resource.shader.loader.ShaderLoader;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -15,11 +13,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.concurrent.CopyOnWriteArrayList;
 
 public final class Shader {
-
-    private static final @NotNull List<@NotNull ShaderLoader> LOADERS = new CopyOnWriteArrayList<>();
 
     public static final @NotNull String POSITION = "aPosition";
     public static final @NotNull String COLOR = "aColor";
@@ -73,11 +68,6 @@ public final class Shader {
     public static final @NotNull String CHANNEL_1 = "iChannel1";
     public static final @NotNull String CHANNEL_2 = "iChannel2";
     public static final @NotNull String CHANNEL_3 = "iChannel3";
-
-    static {
-        registerLoader(new MinecraftShaderLoader());
-        registerLoader(new NexoShaderLoader());
-    }
 
     private final byte @NotNull [] data;
     private final @NotNull String vertexSource;
@@ -154,15 +144,11 @@ public final class Shader {
     }
 
     public static @Nullable Shader load(@NotNull Nexo nexo, @NotNull Location path) {
-        return ResourceLoader.load(nexo, path, "shaders/", "shader", LOADERS);
+        return ResourceLoader.load(nexo, Resource.Type.SHADER, path);
     }
 
     public static @Nullable Shader load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
-        return ResourceLoader.load(nexo, path, data, "shader", LOADERS, false);
-    }
-
-    public static void registerLoader(@NotNull ShaderLoader loader) {
-        LOADERS.add(Objects.requireNonNull(loader, "loader"));
+        return ResourceLoader.load(nexo, Resource.Type.SHADER, path, data);
     }
 
     public sealed interface UniformDefault permits Ints, Floats {}

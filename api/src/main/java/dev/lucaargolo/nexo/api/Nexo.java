@@ -17,6 +17,7 @@ import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
 import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
@@ -114,11 +115,15 @@ public interface Nexo {
 
     @NotNull <T extends Feature<T, U>, U extends Unit<T>, F extends T> F registerFeature(@NotNull F feature, @NotNull Location location);
 
-    @Nullable <T extends Resource<T>> T getResource(@NotNull Resource.Type<T> type, @NotNull Location location);
+    @Nullable <T extends Resource<V>, V> T getResource(@NotNull Resource.Type<T, V> type, @NotNull Location location);
 
-    @NotNull <T extends Resource<T>> T registerResource(@NotNull Resource.Type<T> type, @NotNull Location location);
+    @NotNull <T extends Resource<V>, V> T registerResource(@NotNull Resource.Type<T, V> type, @NotNull Location location);
 
-    @NotNull <T extends Resource<T>> T registerResource(@NotNull Resource.Type<T> type, @NotNull Location location, byte @NotNull [] data);
+    @NotNull <T extends Resource<V>, V> T registerResource(@NotNull Resource.Type<T, V> type, @NotNull Location location, byte @NotNull [] data);
+
+    <T extends Resource<V>, V> void registerLoader(@NotNull Resource.Type<T, V> type, @NotNull ResourceLoader<V> loader);
+
+    <T extends Resource<V>, V> @NotNull List<@NotNull ResourceLoader<V>> getLoaders(@NotNull Resource.Type<T, V> type);
 
     <E extends Event<T>, T> void on(@NotNull Class<E> eventType, @NotNull Event.Priority priority, @NotNull Predicate<E> listener);
 

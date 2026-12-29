@@ -1,8 +1,8 @@
 package dev.lucaargolo.nexo.resource.audio;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.resource.audio.Audio;
 import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.audio.Audio;
 import dev.lucaargolo.nexo.api.resource.audio.AudioResource;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
@@ -13,16 +13,12 @@ import java.util.function.Supplier;
 
 public final class MinecraftAudioResource extends AudioResource {
 
-    private final boolean resolved;
-
-    private MinecraftAudioResource(@NotNull Location location, boolean resolved, @NotNull Supplier<@Nullable Audio> supplier) {
-        super(location, supplier);
-        this.resolved = resolved;
+    private MinecraftAudioResource(@NotNull Location location, @NotNull Audio audio) {
+        super(location, audio);
     }
 
-    @Override
-    public boolean resolved() {
-        return audio != null || resolved;
+    private MinecraftAudioResource(@NotNull Location location, @NotNull Supplier<@Nullable Audio> supplier) {
+        super(location, supplier);
     }
 
     public static @NotNull AudioResource lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
@@ -37,11 +33,10 @@ public final class MinecraftAudioResource extends AudioResource {
         }
 
         Audio loaded = Audio.load(nexo, location);
-        return cache.computeIfAbsent(location, key -> new MinecraftAudioResource(
-                location,
-                loaded != null,
-                loaded != null ? () -> loaded : () -> Audio.load(nexo, location)
-        ));
+        return cache.computeIfAbsent(location, key -> loaded != null
+                ? new MinecraftAudioResource(location, loaded)
+                : new MinecraftAudioResource(location, () -> Audio.load(nexo, location))
+        );
     }
 
     public static @NotNull AudioResource register(@NotNull NexoMinecraft nexo, @NotNull Location location) {
@@ -57,7 +52,7 @@ public final class MinecraftAudioResource extends AudioResource {
             throw new IllegalArgumentException("Could not load audio " + location);
         }
 
-        AudioResource resource = new MinecraftAudioResource(location, true, () -> loaded);
+        AudioResource resource = new MinecraftAudioResource(location, loaded);
         nexo.getResources(Resource.Type.AUDIO).put(location, resource);
         nexo.getResourceCache(Resource.Type.AUDIO).remove(location);
         nexo.getAudioHandler().registerResource(resource);

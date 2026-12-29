@@ -4,11 +4,8 @@ import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Mesh;
 import dev.lucaargolo.nexo.api.render.Transform;
+import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.ResourceLoader;
-import dev.lucaargolo.nexo.api.resource.model.loader.GltfModelLoader;
-import dev.lucaargolo.nexo.api.resource.model.loader.MinecraftModelLoader;
-import dev.lucaargolo.nexo.api.resource.model.loader.ModelLoader;
-import dev.lucaargolo.nexo.api.resource.model.loader.ObjModelLoader;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
@@ -21,17 +18,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.concurrent.CopyOnWriteArrayList;
 
 public final class Model {
-
-    private static final @NotNull List<@NotNull ModelLoader> LOADERS = new CopyOnWriteArrayList<>();
-
-    static {
-        registerLoader(new MinecraftModelLoader());
-        registerLoader(new ObjModelLoader());
-        registerLoader(new GltfModelLoader());
-    }
 
     private final byte @NotNull [] data;
     private final @NotNull List<@NotNull Mesh> meshes;
@@ -148,15 +136,11 @@ public final class Model {
     }
 
     public static @Nullable Model load(@NotNull Nexo nexo, @NotNull Location path) {
-        return ResourceLoader.load(nexo, path, "models/", "model", LOADERS);
+        return ResourceLoader.load(nexo, Resource.Type.MODEL, path);
     }
 
     public static @Nullable Model load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
-        return ResourceLoader.load(nexo, path, data, "model", LOADERS, false);
-    }
-
-    public static void registerLoader(@NotNull ModelLoader loader) {
-        LOADERS.add(Objects.requireNonNull(loader, "loader"));
+        return ResourceLoader.load(nexo, Resource.Type.MODEL, path, data);
     }
 
 }

@@ -29,10 +29,18 @@ public interface ResourceLoader<T> {
 
     @Nullable T load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) throws Exception;
 
+    static <T extends Resource<V>, V> @Nullable V load(@NotNull Nexo nexo, @NotNull Resource.Type<T, V> type, @NotNull Location path) {
+        return load(nexo, path, type.prefixes(), type.name(), nexo.getLoaders(type));
+    }
+
+    static <T extends Resource<V>, V> @Nullable V load(@NotNull Nexo nexo, @NotNull Resource.Type<T, V> type, @NotNull Location path, byte @NotNull [] data) {
+        return load(nexo, path, data, type.name(), nexo.getLoaders(type), type.fallbackAll());
+    }
+
     static <T> @Nullable T load(
             @NotNull Nexo nexo,
             @NotNull Location path,
-            @NotNull String prefix,
+            @NotNull List<@NotNull String> prefixes,
             @NotNull String kind,
             @NotNull List<? extends ResourceLoader<T>> loaders
     ) {
@@ -41,10 +49,12 @@ public interface ResourceLoader<T> {
             return resource;
         }
 
-        if (!path.path().startsWith(prefix)) {
-            resource = loadResource(nexo, path.withPathPrefix(prefix), kind, loaders);
-            if (resource != null) {
-                return resource;
+        for (String prefix : prefixes) {
+            if (!path.path().startsWith(prefix)) {
+                resource = loadResource(nexo, path.withPathPrefix(prefix), kind, loaders);
+                if (resource != null) {
+                    return resource;
+                }
             }
         }
 

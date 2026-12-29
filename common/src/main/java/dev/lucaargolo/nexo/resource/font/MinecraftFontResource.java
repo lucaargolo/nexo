@@ -1,8 +1,8 @@
 package dev.lucaargolo.nexo.resource.font;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
-import dev.lucaargolo.nexo.api.resource.font.Font;
 import dev.lucaargolo.nexo.api.resource.Resource;
+import dev.lucaargolo.nexo.api.resource.font.Font;
 import dev.lucaargolo.nexo.api.resource.font.FontResource;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
@@ -14,16 +14,12 @@ import java.util.function.Supplier;
 
 public final class MinecraftFontResource extends FontResource {
 
-    private final boolean resolved;
-
-    private MinecraftFontResource(@NotNull Location location, boolean resolved, @NotNull Supplier<@Nullable Font> supplier) {
-        super(location, supplier);
-        this.resolved = resolved;
+    private MinecraftFontResource(@NotNull Location location, @NotNull Font font) {
+        super(location, font);
     }
 
-    @Override
-    public boolean resolved() {
-        return font != null || resolved;
+    private MinecraftFontResource(@NotNull Location location, @NotNull Supplier<@Nullable Font> supplier) {
+        super(location, supplier);
     }
 
     public static @NotNull FontResource lookup(@NotNull NexoMinecraft nexo, @NotNull Location location) {
@@ -38,11 +34,10 @@ public final class MinecraftFontResource extends FontResource {
         }
 
         Font loaded = Font.load(nexo, location);
-        return cache.computeIfAbsent(location, key -> new MinecraftFontResource(
-                location,
-                loaded != null,
-                loaded != null ? () -> loaded : () -> Font.load(nexo, location)
-        ));
+        return cache.computeIfAbsent(location, key -> loaded != null
+                ? new MinecraftFontResource(location, loaded)
+                : new MinecraftFontResource(location, () -> Font.load(nexo, location))
+        );
     }
 
     public static @NotNull FontResource register(@NotNull NexoMinecraft nexo, @NotNull Location location) {
@@ -58,7 +53,7 @@ public final class MinecraftFontResource extends FontResource {
             throw new IllegalArgumentException("Could not load font " + location);
         }
 
-        FontResource resource = new MinecraftFontResource(location, true, () -> loaded);
+        FontResource resource = new MinecraftFontResource(location, loaded);
         nexo.getResources(Resource.Type.FONT).put(location, resource);
         nexo.getResourceCache(Resource.Type.FONT).remove(location);
         if (nexo.getSide() == Side.CLIENT) {

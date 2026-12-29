@@ -1,33 +1,20 @@
 package dev.lucaargolo.nexo.api.resource.audio;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.ResourceLoader;
-import dev.lucaargolo.nexo.api.resource.audio.loader.AudioLoader;
-import dev.lucaargolo.nexo.api.resource.audio.loader.Mp3AudioLoader;
-import dev.lucaargolo.nexo.api.resource.audio.loader.OggAudioLoader;
-import dev.lucaargolo.nexo.api.resource.audio.loader.WavAudioLoader;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
 import java.nio.ByteBuffer;
-import java.util.List;
 import java.util.Objects;
-import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * Decoded audio data normalized to signed 16-bit little-endian PCM.
  */
 public final class Audio {
-
-    private static final @NotNull List<@NotNull AudioLoader> LOADERS = new CopyOnWriteArrayList<>();
-
-    static {
-        registerLoader(new OggAudioLoader());
-        registerLoader(new WavAudioLoader());
-        registerLoader(new Mp3AudioLoader());
-    }
 
     private final @NotNull Format format;
     private final byte @NotNull [] pcm;
@@ -69,15 +56,11 @@ public final class Audio {
     }
 
     public static @Nullable Audio load(@NotNull Nexo nexo, @NotNull Location path) {
-        return ResourceLoader.load(nexo, path, "sounds/", "audio", LOADERS);
+        return ResourceLoader.load(nexo, Resource.Type.AUDIO, path);
     }
 
     public static @Nullable Audio load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
-        return ResourceLoader.load(nexo, path, data, "audio", LOADERS, true);
-    }
-
-    public static void registerLoader(@NotNull AudioLoader loader) {
-        LOADERS.add(Objects.requireNonNull(loader, "loader"));
+        return ResourceLoader.load(nexo, Resource.Type.AUDIO, path, data);
     }
 
     public interface Stream extends AutoCloseable {

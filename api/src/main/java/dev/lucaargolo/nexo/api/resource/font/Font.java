@@ -1,27 +1,16 @@
 package dev.lucaargolo.nexo.api.resource.font;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.ResourceLoader;
-import dev.lucaargolo.nexo.api.resource.font.loader.FontLoader;
-import dev.lucaargolo.nexo.api.resource.font.loader.OtfFontLoader;
-import dev.lucaargolo.nexo.api.resource.font.loader.TtfFontLoader;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
-import java.util.List;
 import java.util.Objects;
-import java.util.concurrent.CopyOnWriteArrayList;
 
 public final class Font {
-
-    private static final @NotNull List<@NotNull FontLoader> LOADERS = new CopyOnWriteArrayList<>();
-
-    static {
-        registerLoader(new TtfFontLoader());
-        registerLoader(new OtfFontLoader());
-    }
 
     private final byte @NotNull [] data;
     private final int @NotNull [] supportedGlyphs;
@@ -69,15 +58,11 @@ public final class Font {
     }
 
     public static @Nullable Font load(@NotNull Nexo nexo, @NotNull Location path) {
-        return ResourceLoader.load(nexo, path, "font/", "font", LOADERS);
+        return ResourceLoader.load(nexo, Resource.Type.FONT, path);
     }
 
     public static @Nullable Font load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
-        return ResourceLoader.load(nexo, path, data, "font", LOADERS, false);
-    }
-
-    public static void registerLoader(@NotNull FontLoader loader) {
-        LOADERS.add(Objects.requireNonNull(loader, "loader"));
+        return ResourceLoader.load(nexo, Resource.Type.FONT, path, data);
     }
 
 }
