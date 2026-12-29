@@ -143,16 +143,6 @@ public final class BakedMinecraftGraphics3D implements MinecraftGraphics3D {
     }
 
     @Override
-    public void fillRect(float x, float y, float width, float height) {
-        beginShape(PrimitiveType.QUADS);
-        shapeVertex(x, y + height, x, y, x + width, y + height);
-        shapeVertex(x + width, y + height, x, y, x + width, y + height);
-        shapeVertex(x + width, y, x, y, x + width, y + height);
-        shapeVertex(x, y, x, y, x + width, y + height);
-        end();
-    }
-
-    @Override
     public void drawEllipse(float x, float y, float width, float height) {
         throw unsupported("outlined ellipses");
     }

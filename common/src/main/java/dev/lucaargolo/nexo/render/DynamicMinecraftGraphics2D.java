@@ -40,8 +40,6 @@ import java.util.Objects;
 @SideExclusive(Side.CLIENT)
 public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoCloseable {
 
-    private static final int CURVE_SEGMENTS = 32;
-
     protected final @NotNull PoseStack poses;
 
     private final ArrayDeque<State> states = new ArrayDeque<>();
@@ -157,76 +155,6 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         }
         state().material = material;
         state().color = material.color();
-    }
-
-    @Override
-    public void drawRect(float x, float y, float width, float height) {
-        strokePolyline(new float[][]{{x, y}, {x + width, y}, {x + width, y + height}, {x, y + height}}, true);
-    }
-
-    @Override
-    public void fillRect(float x, float y, float width, float height) {
-        beginShape(PrimitiveType.QUADS);
-        shapeVertex(x, y + height, x, y, x + width, y + height);
-        shapeVertex(x + width, y + height, x, y, x + width, y + height);
-        shapeVertex(x + width, y, x, y, x + width, y + height);
-        shapeVertex(x, y, x, y, x + width, y + height);
-        end();
-    }
-
-    @Override
-    public void drawEllipse(float x, float y, float width, float height) {
-        strokePolyline(ellipsePoints(x, y, width, height), true);
-    }
-
-    @Override
-    public void fillEllipse(float x, float y, float width, float height) {
-        beginShape(PrimitiveType.TRIANGLE_FAN);
-        shapeVertex(x, y, x - width * 0.5F, y - height * 0.5F, x + width * 0.5F, y + height * 0.5F);
-        ellipseVertices(x, y, width, height);
-        end();
-    }
-
-    @Override
-    public void drawRoundedRect(float x, float y, float width, float height, float radius) {
-        float actualRadius = clampRadius(radius, width, height);
-        strokePolyline(roundedRectPoints(x, y, width, height, actualRadius), true);
-    }
-
-    @Override
-    public void fillRoundedRect(float x, float y, float width, float height, float radius) {
-        roundedRect(x, y, width, height, radius, PrimitiveType.TRIANGLE_FAN);
-    }
-
-    @Override
-    public void drawPolygon(float @NotNull [] x, float @NotNull [] y) {
-        if (x.length != y.length || x.length < 3) {
-            throw new IllegalArgumentException("A polygon needs matching x/y arrays with at least three points");
-        }
-        float @NotNull [] @NotNull [] points = new float[x.length][2];
-        for (int i = 0; i < x.length; i++) {
-            points[i][0] = x[i];
-            points[i][1] = y[i];
-        }
-        strokePolyline(points, true);
-    }
-
-    @Override
-    public void fillPolygon(float @NotNull [] x, float @NotNull [] y) {
-        polygon(x, y, PrimitiveType.TRIANGLE_FAN);
-    }
-
-    @Override
-    public void drawArc(float x, float y, float radius, float startAngle, float endAngle) {
-        strokePolyline(arcPoints(x, y, radius, startAngle, endAngle, CURVE_SEGMENTS), false);
-    }
-
-    @Override
-    public void fillArc(float x, float y, float radius, float startAngle, float endAngle) {
-        beginShape(PrimitiveType.TRIANGLE_FAN);
-        shapeVertex(x, y, x - radius, y - radius, x + radius, y + radius);
-        arcVertices(x, y, radius, startAngle, endAngle, CURVE_SEGMENTS, x - radius, y - radius, x + radius, y + radius);
-        end();
     }
 
     @Override
@@ -434,95 +362,6 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         return textureAtlas.getSprite(NexoMinecraft.rl(texture.withoutExtension()));
     }
 
-    private float @NotNull [] @NotNull [] ellipsePoints(float x, float y, float width, float height) {
-        float radiusX = width * 0.5F;
-        float radiusY = height * 0.5F;
-        float @NotNull [] @NotNull [] points = new float[CURVE_SEGMENTS][2];
-        for (int i = 0; i < CURVE_SEGMENTS; i++) {
-            double angle = Math.PI * 2.0 * i / CURVE_SEGMENTS;
-            points[i][0] = x + (float) Math.cos(angle) * radiusX;
-            points[i][1] = y + (float) Math.sin(angle) * radiusY;
-        }
-        return points;
-    }
-
-    private void ellipseVertices(float x, float y, float width, float height) {
-        float radiusX = width * 0.5F;
-        float radiusY = height * 0.5F;
-        float minX = x - radiusX;
-        float minY = y - radiusY;
-        float maxX = x + radiusX;
-        float maxY = y + radiusY;
-        for (int i = 0; i <= CURVE_SEGMENTS; i++) {
-            double angle = Math.PI * 2.0 * i / CURVE_SEGMENTS;
-            shapeVertex(x + (float) Math.cos(angle) * radiusX, y + (float) Math.sin(angle) * radiusY, minX, minY, maxX, maxY);
-        }
-    }
-
-    private void roundedRect(float x, float y, float width, float height, float radius, PrimitiveType type) {
-        float actualRadius = clampRadius(radius, width, height);
-        beginShape(type);
-        if (type == PrimitiveType.TRIANGLE_FAN) {
-            shapeVertex(x + width * 0.5F, y + height * 0.5F, x, y, x + width, y + height);
-        }
-        arcVertices(x + width - actualRadius, y + actualRadius, actualRadius, -90.0F, 0.0F, 8, x, y, x + width, y + height);
-        arcVertices(x + width - actualRadius, y + height - actualRadius, actualRadius, 0.0F, 90.0F, 8, x, y, x + width, y + height);
-        arcVertices(x + actualRadius, y + height - actualRadius, actualRadius, 90.0F, 180.0F, 8, x, y, x + width, y + height);
-        arcVertices(x + actualRadius, y + actualRadius, actualRadius, 180.0F, 270.0F, 8, x, y, x + width, y + height);
-        if (type == PrimitiveType.TRIANGLE_FAN) {
-            shapeVertex(x + width - actualRadius, y, x, y, x + width, y + height);
-        }
-        end();
-    }
-
-    private float @NotNull [] @NotNull [] roundedRectPoints(float x, float y, float width, float height, float radius) {
-        int cornerSegments = 8;
-        float @NotNull [] @NotNull [] points = new float[cornerSegments * 4 + 4][2];
-        int index = 0;
-        index = arcPoints(points, index, x + width - radius, y + radius, radius, -90.0F, 0.0F, cornerSegments);
-        index = arcPoints(points, index, x + width - radius, y + height - radius, radius, 0.0F, 90.0F, cornerSegments);
-        index = arcPoints(points, index, x + radius, y + height - radius, radius, 90.0F, 180.0F, cornerSegments);
-        index = arcPoints(points, index, x + radius, y + radius, radius, 180.0F, 270.0F, cornerSegments);
-        return points;
-    }
-
-    private void polygon(float @NotNull [] x, float @NotNull [] y, @NotNull PrimitiveType type) {
-        if (x.length != y.length || x.length < 3) {
-            throw new IllegalArgumentException("A polygon needs matching x/y arrays with at least three points");
-        }
-        float minX = Float.MAX_VALUE;
-        float minY = Float.MAX_VALUE;
-        float maxX = -Float.MAX_VALUE;
-        float maxY = -Float.MAX_VALUE;
-        for (int i = 0; i < x.length; i++) {
-            minX = Math.min(minX, x[i]);
-            minY = Math.min(minY, y[i]);
-            maxX = Math.max(maxX, x[i]);
-            maxY = Math.max(maxY, y[i]);
-        }
-        beginShape(type);
-        for (int i = 0; i < x.length; i++) {
-            shapeVertex(x[i], y[i], minX, minY, maxX, maxY);
-        }
-        if (type == PrimitiveType.TRIANGLE_FAN) {
-            shapeVertex(x[0], y[0], minX, minY, maxX, maxY);
-        }
-        end();
-    }
-
-    private float @NotNull [] @NotNull [] arcPoints(float x, float y, float radius, float startAngle, float endAngle, int segments) {
-        float @NotNull [] @NotNull [] points = new float[segments + 1][2];
-        arcPoints(points, 0, x, y, radius, startAngle, endAngle, segments);
-        return points;
-    }
-
-    private void arcVertices(float x, float y, float radius, float startAngle, float endAngle, int segments, float minX, float minY, float maxX, float maxY) {
-        for (int i = 0; i <= segments; i++) {
-            double angle = Math.toRadians(startAngle + (endAngle - startAngle) * i / segments);
-            shapeVertex(x + (float) Math.cos(angle) * radius, y + (float) Math.sin(angle) * radius, minX, minY, maxX, maxY);
-        }
-    }
-
     private void emit(float @NotNull [] data) {
         int colorOffset = -1;
         int textureOffset = -1;
@@ -673,20 +512,6 @@ public class DynamicMinecraftGraphics2D implements MinecraftGraphics2D, AutoClos
         this.lastLineWidth = width;
         this.lastRenderType = resolved;
         return resolved;
-    }
-
-    private static float clampRadius(float radius, float width, float height) {
-        return Math.max(0.0F, Math.min(radius, Math.min(Math.abs(width), Math.abs(height)) * 0.5F));
-    }
-
-    private static int arcPoints(float @NotNull [] @NotNull [] points, int index, float x, float y, float radius, float startAngle, float endAngle, int segments) {
-        for (int i = 0; i <= segments; i++) {
-            double angle = Math.toRadians(startAngle + (endAngle - startAngle) * i / segments);
-            points[index][0] = x + (float) Math.cos(angle) * radius;
-            points[index][1] = y + (float) Math.sin(angle) * radius;
-            index++;
-        }
-        return index;
     }
 
     private static void requireMultiple(@NotNull PrimitiveType type, int count, int multiple) {
