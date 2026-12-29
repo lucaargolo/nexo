@@ -10,7 +10,6 @@ import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Mesh;
 import dev.lucaargolo.nexo.api.resource.model.Model;
-import dev.lucaargolo.nexo.api.resource.model.ModelResources;
 import dev.lucaargolo.nexo.api.render.util.BlendMode;
 import dev.lucaargolo.nexo.api.render.util.CullMode;
 import dev.lucaargolo.nexo.api.render.util.PrimitiveType;
@@ -52,7 +51,7 @@ public final class GltfModelLoader implements ModelLoader {
         }
         Set<String> externalImageUris = new HashSet<>();
         for (GltfReference reference : asset.getReferences()) {
-            Location resource = ModelResources.resolve(path, reference.getUri());
+            Location resource = path.resolve(reference.getUri());
             byte[] referencedData = nexo.loadResource(resource);
             if (referencedData == null) {
                 if (reference.getName().startsWith("image")) {
@@ -175,7 +174,7 @@ public final class GltfModelLoader implements ModelLoader {
             if (uri == null || uri.isBlank()) {
                 throw new IllegalArgumentException("glTF texture has no image data");
             }
-            Location resolved = ModelResources.resolve(modelPath, uri).withoutExtension();
+            Location resolved = modelPath.resolve(uri).withoutExtension();
             if (resolved.path().startsWith("textures/")) {
                 resolved = Location.of(resolved.namespace(), resolved.path().substring("textures/".length()));
             }

@@ -7,7 +7,6 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.lucaargolo.nexo.api.NexoException;
-import dev.lucaargolo.nexo.api.resource.shader.ShaderBuiltins;
 import dev.lucaargolo.nexo.api.resource.shader.Shader;
 import dev.lucaargolo.nexo.api.render.util.VertexLayout;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -59,12 +58,12 @@ public final class MinecraftProgram implements MinecraftShaderProgram {
     );
 
     private static final Map<String, String> ATTRIBUTE_NAMES = Map.of(
-            ShaderBuiltins.POSITION, "Position",
-            ShaderBuiltins.COLOR, "Color",
-            ShaderBuiltins.TEX_COORD_0, "UV0",
-            ShaderBuiltins.TEX_COORD_1, "UV1",
-            ShaderBuiltins.TEX_COORD_2, "UV2",
-            ShaderBuiltins.NORMAL, "Normal"
+            Shader.POSITION, "Position",
+            Shader.COLOR, "Color",
+            Shader.TEX_COORD_0, "UV0",
+            Shader.TEX_COORD_1, "UV1",
+            Shader.TEX_COORD_2, "UV2",
+            Shader.NORMAL, "Normal"
     );
 
     private final @NotNull String name = "nexo/runtime_" + NEXT_ID.incrementAndGet();
@@ -83,27 +82,27 @@ public final class MinecraftProgram implements MinecraftShaderProgram {
         this.handler = handler;
         this.uniformTypes = discoverUniforms(source);
         this.defaults = source.defaults();
-        this.usesOverlayOrLightmap = source.vertexSource().contains(ShaderBuiltins.TEX_COORD_1)
-                || source.vertexSource().contains(ShaderBuiltins.TEX_COORD_2);
-        requireBuiltinType(ShaderBuiltins.MODEL_VIEW, "mat4");
-        requireBuiltinType(ShaderBuiltins.PROJECTION, "mat4");
-        requireBuiltinType(ShaderBuiltins.TEXTURE_MATRIX, "mat4");
-        requireBuiltinType(ShaderBuiltins.COLOR_MODULATOR, "vec4");
-        requireBuiltinType(ShaderBuiltins.MODEL_OFFSET, "vec3");
-        requireBuiltinType(ShaderBuiltins.RESOLUTION, "vec3");
-        requireBuiltinType(ShaderBuiltins.TIME, "float");
-        requireBuiltinType(ShaderBuiltins.TIME_DELTA, "float");
-        requireBuiltinType(ShaderBuiltins.FRAME, "int");
-        requireBuiltinType(ShaderBuiltins.FOG_COLOR, "vec4");
-        requireBuiltinType(ShaderBuiltins.FOG_START, "float");
-        requireBuiltinType(ShaderBuiltins.FOG_END, "float");
-        requireBuiltinType(ShaderBuiltins.FOG_SHAPE, "int");
-        requireBuiltinType(ShaderBuiltins.LIGHT_0_DIRECTION, "vec3");
-        requireBuiltinType(ShaderBuiltins.LIGHT_1_DIRECTION, "vec3");
-        requireBuiltinType(ShaderBuiltins.LINE_WIDTH, "float");
-        requireBuiltinType(ShaderBuiltins.EFFECT_ALPHA, "float");
-        requireBuiltinType(ShaderBuiltins.CAMERA_BLOCK_POS, "ivec3");
-        requireBuiltinType(ShaderBuiltins.CAMERA_OFFSET, "vec3");
+        this.usesOverlayOrLightmap = source.vertexSource().contains(Shader.TEX_COORD_1)
+                || source.vertexSource().contains(Shader.TEX_COORD_2);
+        requireBuiltinType(Shader.MODEL_VIEW, "mat4");
+        requireBuiltinType(Shader.PROJECTION, "mat4");
+        requireBuiltinType(Shader.TEXTURE_MATRIX, "mat4");
+        requireBuiltinType(Shader.COLOR_MODULATOR, "vec4");
+        requireBuiltinType(Shader.MODEL_OFFSET, "vec3");
+        requireBuiltinType(Shader.RESOLUTION, "vec3");
+        requireBuiltinType(Shader.TIME, "float");
+        requireBuiltinType(Shader.TIME_DELTA, "float");
+        requireBuiltinType(Shader.FRAME, "int");
+        requireBuiltinType(Shader.FOG_COLOR, "vec4");
+        requireBuiltinType(Shader.FOG_START, "float");
+        requireBuiltinType(Shader.FOG_END, "float");
+        requireBuiltinType(Shader.FOG_SHAPE, "int");
+        requireBuiltinType(Shader.LIGHT_0_DIRECTION, "vec3");
+        requireBuiltinType(Shader.LIGHT_1_DIRECTION, "vec3");
+        requireBuiltinType(Shader.LINE_WIDTH, "float");
+        requireBuiltinType(Shader.EFFECT_ALPHA, "float");
+        requireBuiltinType(Shader.CAMERA_BLOCK_POS, "ivec3");
+        requireBuiltinType(Shader.CAMERA_OFFSET, "vec3");
         this.vertexSource = minecraftSource(mapVertexAttributes(source.vertexSource()));
         this.fragmentSource = minecraftSource(source.fragmentSource());
     }
@@ -246,40 +245,40 @@ public final class MinecraftProgram implements MinecraftShaderProgram {
 
     @Override
     public void apply(@NotNull ShaderInstance instance, @NotNull Map<String, UniformValue> uniforms) {
-        set(instance, ShaderBuiltins.MODEL_VIEW, RenderSystem.getModelViewMatrix());
-        set(instance, ShaderBuiltins.PROJECTION, RenderSystem.getProjectionMatrix());
-        set(instance, ShaderBuiltins.TEXTURE_MATRIX, RenderSystem.getTextureMatrix());
-        set(instance, ShaderBuiltins.COLOR_MODULATOR, RenderSystem.getShaderColor());
-        set(instance, ShaderBuiltins.MODEL_OFFSET, 0.0F, 0.0F, 0.0F);
+        set(instance, Shader.MODEL_VIEW, RenderSystem.getModelViewMatrix());
+        set(instance, Shader.PROJECTION, RenderSystem.getProjectionMatrix());
+        set(instance, Shader.TEXTURE_MATRIX, RenderSystem.getTextureMatrix());
+        set(instance, Shader.COLOR_MODULATOR, RenderSystem.getShaderColor());
+        set(instance, Shader.MODEL_OFFSET, 0.0F, 0.0F, 0.0F);
 
-        Uniform resolution = instance.getUniform(ShaderBuiltins.RESOLUTION);
+        Uniform resolution = instance.getUniform(Shader.RESOLUTION);
         if (resolution != null) {
             var target = Minecraft.getInstance().getMainRenderTarget();
             resolution.set((float) target.viewWidth, (float) target.viewHeight, 1.0F);
         }
-        set(instance, ShaderBuiltins.TIME, handler.time());
-        set(instance, ShaderBuiltins.TIME_DELTA, handler.timeDelta());
-        set(instance, ShaderBuiltins.FRAME, handler.frame());
+        set(instance, Shader.TIME, handler.time());
+        set(instance, Shader.TIME_DELTA, handler.timeDelta());
+        set(instance, Shader.FRAME, handler.frame());
 
-        set(instance, ShaderBuiltins.FOG_COLOR, RenderSystem.getShaderFogColor());
-        set(instance, ShaderBuiltins.FOG_START, RenderSystem.getShaderFogStart());
-        set(instance, ShaderBuiltins.FOG_END, RenderSystem.getShaderFogEnd());
-        set(instance, ShaderBuiltins.FOG_SHAPE, RenderSystem.getShaderFogShape().getIndex());
+        set(instance, Shader.FOG_COLOR, RenderSystem.getShaderFogColor());
+        set(instance, Shader.FOG_START, RenderSystem.getShaderFogStart());
+        set(instance, Shader.FOG_END, RenderSystem.getShaderFogEnd());
+        set(instance, Shader.FOG_SHAPE, RenderSystem.getShaderFogShape().getIndex());
 
         Vector3f[] lights = RenderSystemAccessor.nexo$getShaderLightDirections();
         if (lights.length >= 2) {
             if (lights[0] != null) {
-                set(instance, ShaderBuiltins.LIGHT_0_DIRECTION, lights[0]);
+                set(instance, Shader.LIGHT_0_DIRECTION, lights[0]);
             }
             if (lights[1] != null) {
-                set(instance, ShaderBuiltins.LIGHT_1_DIRECTION, lights[1]);
+                set(instance, Shader.LIGHT_1_DIRECTION, lights[1]);
             }
         }
-        set(instance, ShaderBuiltins.LINE_WIDTH, RenderSystem.getShaderLineWidth());
-        set(instance, ShaderBuiltins.EFFECT_ALPHA, RenderSystem.getShaderGlintAlpha());
+        set(instance, Shader.LINE_WIDTH, RenderSystem.getShaderLineWidth());
+        set(instance, Shader.EFFECT_ALPHA, RenderSystem.getShaderGlintAlpha());
 
-        Uniform cameraBlock = instance.getUniform(ShaderBuiltins.CAMERA_BLOCK_POS);
-        Uniform cameraOffset = instance.getUniform(ShaderBuiltins.CAMERA_OFFSET);
+        Uniform cameraBlock = instance.getUniform(Shader.CAMERA_BLOCK_POS);
+        Uniform cameraOffset = instance.getUniform(Shader.CAMERA_OFFSET);
         if (cameraBlock != null || cameraOffset != null) {
             Vec3 pos = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
             int bx = (int) Math.floor(pos.x);

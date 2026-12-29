@@ -3,7 +3,6 @@ package dev.lucaargolo.nexo.audio;
 import com.mojang.blaze3d.audio.SoundBuffer;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.resource.audio.Audio;
-import dev.lucaargolo.nexo.api.resource.audio.AudioStream;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.resource.Resource;
@@ -21,6 +20,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.client.sounds.AudioStream;
 import net.minecraft.client.sounds.SoundEngine;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.client.sounds.WeighedSoundEvents;
@@ -182,7 +182,7 @@ public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
         });
     }
 
-    public @Nullable CompletableFuture<net.minecraft.client.sounds.AudioStream> resolveAudioStream(@NotNull ResourceLocation path, boolean loop) {
+    public @Nullable CompletableFuture<AudioStream> resolveAudioStream(@NotNull ResourceLocation path, boolean loop) {
         AudioResource resource = resolveAudioResource(path);
         if (resource == null) {
             return null;
@@ -210,12 +210,12 @@ public class ClientMinecraftAudioHandler extends MinecraftAudioHandler {
         return new AudioFormat(format.sampleRate(), format.bitsPerSample(), format.channels(), true, false);
     }
 
-    private static final class MinecraftAudioStream implements net.minecraft.client.sounds.AudioStream {
+    private static final class MinecraftAudioStream implements AudioStream {
 
         private final @NotNull Audio audio;
         private final boolean loop;
         private final @NotNull AudioFormat javaFormat;
-        private @NotNull AudioStream delegate;
+        private @NotNull Audio.Stream delegate;
 
         private MinecraftAudioStream(@NotNull Audio audio, boolean loop) {
             this.audio = audio;

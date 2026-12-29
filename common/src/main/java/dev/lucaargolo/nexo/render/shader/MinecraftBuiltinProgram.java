@@ -6,7 +6,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.render.Program;
-import dev.lucaargolo.nexo.api.resource.shader.ShaderBuiltins;
+import dev.lucaargolo.nexo.api.resource.shader.Shader;
 import dev.lucaargolo.nexo.api.render.util.VertexLayout;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Side;
@@ -220,10 +220,10 @@ public final class MinecraftBuiltinProgram implements MinecraftShaderProgram {
 
     private static @NotNull String mapSamplerName(@NotNull String name) {
         return switch (name) {
-            case ShaderBuiltins.CHANNEL_0 -> "Sampler0";
-            case ShaderBuiltins.CHANNEL_1 -> "Sampler1";
-            case ShaderBuiltins.CHANNEL_2 -> "Sampler2";
-            case ShaderBuiltins.CHANNEL_3 -> "Sampler3";
+            case Shader.CHANNEL_0 -> "Sampler0";
+            case Shader.CHANNEL_1 -> "Sampler1";
+            case Shader.CHANNEL_2 -> "Sampler2";
+            case Shader.CHANNEL_3 -> "Sampler3";
             default -> name;
         };
     }

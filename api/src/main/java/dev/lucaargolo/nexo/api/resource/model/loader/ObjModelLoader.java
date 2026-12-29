@@ -5,7 +5,6 @@ import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Mesh;
 import dev.lucaargolo.nexo.api.resource.model.Model;
-import dev.lucaargolo.nexo.api.resource.model.ModelResources;
 import dev.lucaargolo.nexo.api.render.util.*;
 import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -63,7 +62,7 @@ public final class ObjModelLoader implements ModelLoader {
 
         Map<String, Material<?>> materials = new LinkedHashMap<>();
         for (String library : source.getMtlFileNames()) {
-            Location mtlPath = ModelResources.resolve(path, library);
+            Location mtlPath = path.resolve(library);
             byte[] materialData = nexo.loadResource(mtlPath);
             if (materialData == null) {
                 throw new IllegalArgumentException("Missing OBJ material library: " + mtlPath);
@@ -76,7 +75,7 @@ public final class ObjModelLoader implements ModelLoader {
                         ? Color.of(1.0F, 1.0F, 1.0F, opacity)
                         : Color.of(diffuse.getX(), diffuse.getY(), diffuse.getZ(), opacity);
                 String mapKd = material.getMapKd();
-                Location texture = mapKd == null ? null : ModelResources.resolve(mtlPath, mapKd);
+                Location texture = mapKd == null ? null : mtlPath.resolve(mapKd);
                 BlendMode blend = opacity < 1.0F ? BlendMode.ALPHA : BlendMode.DISABLED;
                 if (texture != null) {
                     materials.put(material.getName(), new Material<>(texture, texture, color, CullMode.BACK, blend));

@@ -2,7 +2,6 @@ package dev.lucaargolo.test.test;
 
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.resource.audio.Audio;
-import dev.lucaargolo.nexo.api.resource.audio.AudioStream;
 import dev.lucaargolo.nexo.api.event.SoundPlayEvent;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
@@ -221,9 +220,9 @@ public final class SoundTest {
         TestAssertions.assertTrue(audio.pcmLength() > 4000, label + " decoded PCM must be non-empty");
         TestAssertions.assertTrue(audio.durationSeconds() > 0.1F, label + " duration must be > 0.1s");
 
-        // Verify AudioStream reads the full PCM cleanly
+        // Verify Audio.Stream reads the full PCM cleanly
         int totalRead = 0;
-        try (AudioStream stream = audio.openStream()) {
+        try (Audio.Stream stream = audio.openStream()) {
             while (true) {
                 ByteBuffer chunk = stream.read(4096);
                 if (!chunk.hasRemaining()) {

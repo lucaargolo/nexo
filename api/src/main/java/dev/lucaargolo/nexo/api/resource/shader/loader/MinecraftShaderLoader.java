@@ -5,7 +5,6 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.lucaargolo.nexo.api.Nexo;
-import dev.lucaargolo.nexo.api.resource.shader.ShaderBuiltins;
 import dev.lucaargolo.nexo.api.resource.shader.Shader;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
@@ -58,12 +57,12 @@ public final class MinecraftShaderLoader implements ShaderLoader {
     );
 
     private static final @NotNull Map<@NotNull String, @NotNull String> VERTEX_ATTRIBUTES = Map.of(
-            "Position", ShaderBuiltins.POSITION,
-            "Color", ShaderBuiltins.COLOR,
-            "UV0", ShaderBuiltins.TEX_COORD_0,
-            "UV1", ShaderBuiltins.TEX_COORD_1,
-            "UV2", ShaderBuiltins.TEX_COORD_2,
-            "Normal", ShaderBuiltins.NORMAL
+            "Position", Shader.POSITION,
+            "Color", Shader.COLOR,
+            "UV0", Shader.TEX_COORD_0,
+            "UV1", Shader.TEX_COORD_1,
+            "UV2", Shader.TEX_COORD_2,
+            "Normal", Shader.NORMAL
     );
 
     private static final @NotNull Map<@NotNull String, @NotNull String> UNIFORM_REWRITES = createUniformRewrites();
@@ -394,11 +393,11 @@ public final class MinecraftShaderLoader implements ShaderLoader {
             String mappedName = name;
             if (name.equals("GameTime")) {
                 hasGameTime = true;
-                mappedName = ShaderBuiltins.TIME;
+                mappedName = Shader.TIME;
             } else if (name.equals("ScreenSize")) {
                 hasScreenSize = true;
                 mappedType = "vec3";
-                mappedName = ShaderBuiltins.RESOLUTION;
+                mappedName = Shader.RESOLUTION;
             } else if (UNIFORM_REWRITES.containsKey(name)) {
                 mappedName = UNIFORM_REWRITES.get(name);
             }
@@ -416,10 +415,10 @@ public final class MinecraftShaderLoader implements ShaderLoader {
             }
         }
         if (hasGameTime || rewritten.contains("GameTime")) {
-            rewritten = rewritten.replaceAll("\\bGameTime\\b", "(" + ShaderBuiltins.TIME + " / 1200.0)");
+            rewritten = rewritten.replaceAll("\\bGameTime\\b", "(" + Shader.TIME + " / 1200.0)");
         }
         if (hasScreenSize || rewritten.contains("ScreenSize")) {
-            rewritten = rewritten.replaceAll("\\bScreenSize\\b", ShaderBuiltins.RESOLUTION + ".xy");
+            rewritten = rewritten.replaceAll("\\bScreenSize\\b", Shader.RESOLUTION + ".xy");
         }
         return rewritten;
     }
@@ -553,32 +552,32 @@ public final class MinecraftShaderLoader implements ShaderLoader {
 
     private static @NotNull Map<@NotNull String, @NotNull String> createUniformRewrites() {
         Map<String, String> map = new LinkedHashMap<>();
-        map.put("ModelViewMat", ShaderBuiltins.MODEL_VIEW);
-        map.put("ProjMat", ShaderBuiltins.PROJECTION);
-        map.put("TextureMat", ShaderBuiltins.TEXTURE_MATRIX);
-        map.put("ColorModulator", ShaderBuiltins.COLOR_MODULATOR);
-        map.put("ChunkOffset", ShaderBuiltins.MODEL_OFFSET);
-        map.put("ModelOffset", ShaderBuiltins.MODEL_OFFSET);
-        map.put("FogColor", ShaderBuiltins.FOG_COLOR);
-        map.put("FogStart", ShaderBuiltins.FOG_START);
-        map.put("FogEnvironmentalStart", ShaderBuiltins.FOG_START);
-        map.put("FogRenderDistanceStart", ShaderBuiltins.FOG_START);
-        map.put("FogEnd", ShaderBuiltins.FOG_END);
-        map.put("FogEnvironmentalEnd", ShaderBuiltins.FOG_END);
-        map.put("FogRenderDistanceEnd", ShaderBuiltins.FOG_END);
-        map.put("FogSkyEnd", ShaderBuiltins.FOG_END);
-        map.put("FogCloudsEnd", ShaderBuiltins.FOG_END);
-        map.put("FogShape", ShaderBuiltins.FOG_SHAPE);
-        map.put("Light0_Direction", ShaderBuiltins.LIGHT_0_DIRECTION);
-        map.put("Light1_Direction", ShaderBuiltins.LIGHT_1_DIRECTION);
-        map.put("LineWidth", ShaderBuiltins.LINE_WIDTH);
-        map.put("GlintAlpha", ShaderBuiltins.EFFECT_ALPHA);
-        map.put("CameraBlockPos", ShaderBuiltins.CAMERA_BLOCK_POS);
-        map.put("CameraOffset", ShaderBuiltins.CAMERA_OFFSET);
-        map.put("Sampler0", ShaderBuiltins.CHANNEL_0);
-        map.put("Sampler1", ShaderBuiltins.CHANNEL_1);
-        map.put("Sampler2", ShaderBuiltins.CHANNEL_2);
-        map.put("Sampler3", ShaderBuiltins.CHANNEL_3);
+        map.put("ModelViewMat", Shader.MODEL_VIEW);
+        map.put("ProjMat", Shader.PROJECTION);
+        map.put("TextureMat", Shader.TEXTURE_MATRIX);
+        map.put("ColorModulator", Shader.COLOR_MODULATOR);
+        map.put("ChunkOffset", Shader.MODEL_OFFSET);
+        map.put("ModelOffset", Shader.MODEL_OFFSET);
+        map.put("FogColor", Shader.FOG_COLOR);
+        map.put("FogStart", Shader.FOG_START);
+        map.put("FogEnvironmentalStart", Shader.FOG_START);
+        map.put("FogRenderDistanceStart", Shader.FOG_START);
+        map.put("FogEnd", Shader.FOG_END);
+        map.put("FogEnvironmentalEnd", Shader.FOG_END);
+        map.put("FogRenderDistanceEnd", Shader.FOG_END);
+        map.put("FogSkyEnd", Shader.FOG_END);
+        map.put("FogCloudsEnd", Shader.FOG_END);
+        map.put("FogShape", Shader.FOG_SHAPE);
+        map.put("Light0_Direction", Shader.LIGHT_0_DIRECTION);
+        map.put("Light1_Direction", Shader.LIGHT_1_DIRECTION);
+        map.put("LineWidth", Shader.LINE_WIDTH);
+        map.put("GlintAlpha", Shader.EFFECT_ALPHA);
+        map.put("CameraBlockPos", Shader.CAMERA_BLOCK_POS);
+        map.put("CameraOffset", Shader.CAMERA_OFFSET);
+        map.put("Sampler0", Shader.CHANNEL_0);
+        map.put("Sampler1", Shader.CHANNEL_1);
+        map.put("Sampler2", Shader.CHANNEL_2);
+        map.put("Sampler3", Shader.CHANNEL_3);
         return Map.copyOf(map);
     }
 
