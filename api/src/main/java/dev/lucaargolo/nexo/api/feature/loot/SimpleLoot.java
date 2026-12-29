@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.api.feature.loot;
 
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.role.Role;
@@ -48,15 +49,12 @@ public class SimpleLoot extends LootBase {
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public <U extends Unit<?>> @NotNull Map<String, Function<LootUnit, Vault.Slotted<U>>> vaults(@NotNull Class<U> type) {
         Map<String, Function<LootUnit, Vault.Slotted<?>>> typed = this.vaults.get(type);
         if (typed == null || typed.isEmpty()) {
             return Map.of();
         }
-        Map<String, Function<LootUnit, Vault.Slotted<U>>> result = new LinkedHashMap<>();
-        typed.forEach((key, factory) -> result.put(key, unit -> (Vault.Slotted<U>) factory.apply(unit)));
-        return Collections.unmodifiableMap(result);
+        return Nexo.<Map<String, Function<LootUnit, Vault.Slotted<U>>>>type(Map.class).cast(typed);
     }
 
     @Override

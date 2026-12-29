@@ -58,11 +58,10 @@ public class MinecraftLootUnit extends LootUnit {
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public @Nullable <D> D getBaseData(@NotNull DataBase<D> data) {
         Objects.requireNonNull(data, "data");
         if (this.dataValues.containsKey(data)) {
-            return (D) this.dataValues.get(data);
+            return Nexo.<D>type(Object.class).cast(this.dataValues.get(data));
         }
         if (this.feature.initialData().contains(data)) {
             D initial = data.initial();
@@ -89,14 +88,13 @@ public class MinecraftLootUnit extends LootUnit {
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull DataBase<D> data) {
         Objects.requireNonNull(data, "data");
         Map<Location, DataModifier<?>> mods = this.dataModifiers.get(data);
         if (mods == null || mods.isEmpty()) {
             return List.of();
         }
-        return (Collection<DataModifier<D>>) (Collection<?>) List.copyOf(mods.values());
+        return Nexo.<Collection<DataModifier<D>>>type(Collection.class).cast(List.copyOf(mods.values()));
     }
 
     @Override

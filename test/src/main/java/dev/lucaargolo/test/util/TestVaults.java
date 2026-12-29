@@ -403,10 +403,9 @@ public final class TestVaults {
         }
 
         @Override
-        @SuppressWarnings("unchecked")
         public @Nullable <U extends Unit<?>> Vault<U> vault(@NotNull Class<U> type, @NotNull String key) {
             Map<String, Vault<?>> typed = this.map.get(type);
-            return typed != null ? (Vault<U>) typed.get(key) : null;
+            return typed != null ? Nexo.<Vault<U>>type(Vault.class).cast(typed.get(key)) : null;
         }
 
         public <U extends Unit<?>> @NotNull MapVaultProvider put(@NotNull Class<U> type, @NotNull String key, @NotNull Vault<U> vault) {

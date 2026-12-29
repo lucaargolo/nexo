@@ -86,8 +86,7 @@ public final class BlockShapeTest {
                         TestAssertions.assertEquals(SUPPORT_SHAPE, shapedBlock.shape(SUPPORT, shapedUnit), "Support shape should be SUPPORT_SHAPE");
 
                         // 2. Context-sensitive outline shape when holding a diamond
-                        @SuppressWarnings("unchecked")
-                        Vault.Slotted<ItemUnit> inventory = (Vault.Slotted<ItemUnit>) Objects.requireNonNull(player.vault(ItemUnit.class, "inventory"));
+                        Vault.Slotted<ItemUnit> inventory = Objects.requireNonNull(player.slottedVault(ItemUnit.class, "inventory"));
                         inventory.clear();
                         TestAssertions.assertEquals(BASE_SHAPE, shapedBlock.shape(OUTLINE, shapedUnit, player), "Outline shape with empty hand should be BASE_SHAPE");
 

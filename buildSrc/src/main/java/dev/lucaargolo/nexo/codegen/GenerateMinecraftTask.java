@@ -840,6 +840,9 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
         StringBuilder implSb = new StringBuilder();
         implSb.append("package dev.lucaargolo.nexo.platform.minecraft.feature.data;\n\n");
         implSb.append("import dev.lucaargolo.nexo.NexoMinecraft;\n");
+        if (helperName.equals("getDouble")) {
+            implSb.append("import dev.lucaargolo.nexo.api.Nexo;\n");
+        }
         implSb.append("import dev.lucaargolo.nexo.api.feature.Feature;\n");
         implSb.append("import dev.lucaargolo.nexo.api.feature.data.DataBase;\n");
         implSb.append("import dev.lucaargolo.nexo.api.platform.minecraft.feature.data.").append(ifaceName).append(";\n");
@@ -867,9 +870,9 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
             implSb.append("        return this.nexo.getFeature(Feature.Type.data(), Location.of(\"minecraft\", id));\n");
             implSb.append("    }\n");
         } else if (helperName.equals("getDouble")) {
-            implSb.append("    @SuppressWarnings(\"unchecked\")\n");
             implSb.append("    private @Nullable DataBase<Double> getDouble(@NotNull String id) {\n");
-            implSb.append("        return (DataBase<Double>) this.nexo.getFeature(Feature.Type.data(), Location.of(\"minecraft\", id));\n");
+            implSb.append("        DataBase<?> data = this.nexo.getFeature(Feature.Type.data(), Location.of(\"minecraft\", id));\n");
+            implSb.append("        return data != null && data.initial() instanceof Double ? Nexo.<DataBase<Double>>type(DataBase.class).cast(data) : null;\n");
             implSb.append("    }\n");
         } else {
             implSb.append("    private @Nullable DataBase.Constrained<?> getConstrained(@NotNull String id) {\n");

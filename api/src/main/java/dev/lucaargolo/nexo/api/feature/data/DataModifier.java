@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.api.feature.data;
 
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -56,7 +57,6 @@ public sealed interface DataModifier<D> permits DataModifier.Numeric, DataModifi
         return new Custom<>(id, function);
     }
 
-    @SuppressWarnings("unchecked")
     static <D> @Nullable D apply(@Nullable D base, @NotNull Collection<@NotNull DataModifier<D>> modifiers) {
         Objects.requireNonNull(modifiers, "modifiers");
         if (modifiers.isEmpty()) {
@@ -86,7 +86,7 @@ public sealed interface DataModifier<D> permits DataModifier.Numeric, DataModifi
                 }
             }
             if (hasNumeric) {
-                current = (D) convertNumber(number, result);
+                current = Nexo.<D>type(number.getClass()).cast(convertNumber(number, result));
             }
         }
         for (DataModifier<D> modifier : modifiers) {

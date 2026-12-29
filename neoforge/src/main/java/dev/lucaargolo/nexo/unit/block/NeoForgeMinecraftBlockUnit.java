@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.unit.block;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
@@ -66,7 +67,7 @@ public class NeoForgeMinecraftBlockUnit extends MinecraftBlockUnit {
     @Override
     public <D> D getBaseData(@NotNull DataBase<D> data) {
         if (data instanceof DataBase.Constrained<?> constrained && this.feature.initialData().contains(constrained)) {
-            return data.cast(MinecraftUnit.getStateData(this.state, constrained));
+            return Nexo.<D>type(constrained.valueClass()).cast(MinecraftUnit.getStateData(this.state, constrained));
         } else if (this.entity != null) {
             return NeoForgeAttachmentData.getData(this.nexo, this.feature.initialData(), this.entity, data);
         } else if (data instanceof DataBase.Constrained<?>) {

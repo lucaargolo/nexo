@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.feature.recipe;
 
+import dev.lucaargolo.nexo.api.Nexo;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import com.mojang.serialization.DataResult;
@@ -651,12 +652,11 @@ public final class MinecraftRecipe extends RecipeBase {
         }
 
         @Override
-        @SuppressWarnings("unchecked")
         public @Nullable <U extends Unit<?>> Vault<U> vault(@NotNull Class<U> type, @NotNull String key) {
             if (type != ItemUnit.class) {
                 return null;
             }
-            return (Vault<U>) this.itemVaults.get(key);
+            return Nexo.<Vault<U>>type(Vault.class).cast(this.itemVaults.get(key));
         }
 
     }

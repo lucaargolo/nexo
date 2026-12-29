@@ -67,10 +67,6 @@ public abstract class DataBase<T> extends Feature<DataBase<?>, Unit<DataBase<?>>
         return true;
     }
 
-    public @NotNull T cast(@NotNull Object value) {
-        throw new UnsupportedOperationException("Can't cast value for non-constrained data");
-    }
-
     public <R> @NotNull DataBase<R> map(@NotNull Function<@NotNull T, @NotNull R> decode, @NotNull Function<@NotNull R, @NotNull T> encode) {
         Objects.requireNonNull(decode, "decode");
         return map(() -> decode.apply(this.initial()), decode, encode);
@@ -154,11 +150,6 @@ public abstract class DataBase<T> extends Feature<DataBase<?>, Unit<DataBase<?>>
 
         @Override
         public abstract @NotNull Optional<T> fromString(@NotNull String string);
-
-        @Override
-        public @NotNull T cast(@NotNull Object value) {
-            return valueClass().cast(value);
-        }
 
         public abstract @NotNull Class<T> valueClass();
 

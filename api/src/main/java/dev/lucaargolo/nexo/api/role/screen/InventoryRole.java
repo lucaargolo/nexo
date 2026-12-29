@@ -223,9 +223,7 @@ public record InventoryRole(@NotNull List<@NotNull Inventory> inventories) imple
                     int innerH = height - 2;
 
                     if (slot.get() instanceof FluidUnit unit && unit.amount() > 0) {
-                        @SuppressWarnings("unchecked")
-                        Vault.Slot<FluidUnit> fluidSlot = (Vault.Slot<FluidUnit>) slot;
-                        int capacity = fluidSlot.maxStackAmount(unit);
+                        int capacity = Math.min(slot.maxStackAmount(), unit.maxAmount());
                         if (capacity <= 0) {
                             capacity = unit.divisor();
                         }

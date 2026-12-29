@@ -57,12 +57,11 @@ public final class Utils {
         return new Extender<>(nexo, type);
     }
 
-    @SuppressWarnings("unchecked")
-    public static <T> T getField(@NotNull Class<?> clazz, @NotNull String name, @NotNull Object instance) {
+    public static <T> T getField(@NotNull Class<?> clazz, @NotNull String name, @NotNull Object instance, @NotNull Class<T> fieldType) {
         try {
             Field field = clazz.getDeclaredField(name);
             field.setAccessible(true);
-            return (T) field.get(instance);
+            return fieldType.cast(field.get(instance));
         } catch (Exception e) {
             throw new NexoException("Failed to read field " + clazz.getName() + "." + name, e);
         }
@@ -181,9 +180,7 @@ public final class Utils {
                 invocationParameters[i] = convertPrimitive(selectedTypes[i], parameters[i]);
             }
         }
-        @SuppressWarnings("unchecked")
-        T instance = (T) selected.newInstance(invocationParameters);
-        return instance;
+        return Nexo.<T>type(type).cast(selected.newInstance(invocationParameters));
     }
 
     private static int getParameterScore(Class<?> type, Object parameter) {

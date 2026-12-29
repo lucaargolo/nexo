@@ -26,11 +26,10 @@ public record UniverseSyncPayload(@NotNull Location location, byte @Nullable [] 
                 .build();
     }
 
-    @SuppressWarnings("unchecked")
     public static <D> @NotNull UniverseSyncPayload of(@NotNull DataBase<D> dataBase, @Nullable Object value) {
         byte[] encoded = null;
         if (value != null) {
-            ByteBuffer buffer = dataBase.write((D) value);
+            ByteBuffer buffer = dataBase.write(Nexo.<D>type(Object.class).cast(value));
             encoded = new byte[buffer.remaining()];
             buffer.get(encoded);
         }

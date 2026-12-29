@@ -67,8 +67,8 @@ public class FabricNexoModDiscoveryHandler extends NexoModDiscoveryHandler {
         try {
             FabricLoaderImpl impl = (FabricLoaderImpl) FabricLoader.getInstance();
 
-            List<Object> mods = Utils.getField(FabricLoaderImpl.class, "mods", impl);
-            Map<String, Object> modMap = Utils.getField(FabricLoaderImpl.class, "modMap", impl);
+            List<Object> mods = Utils.getField(FabricLoaderImpl.class, "mods", impl, Nexo.type(List.class));
+            Map<String, Object> modMap = Utils.getField(FabricLoaderImpl.class, "modMap", impl, Nexo.type(Map.class));
 
             for (Nexo.Mod mod : this.mods.values()) {
                 FabricNexoModContainer container = new FabricNexoModContainer(mod);

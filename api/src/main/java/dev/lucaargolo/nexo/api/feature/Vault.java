@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.api.feature;
 
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.unit.Stackable;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
@@ -141,7 +142,6 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
             return this.canInsert(slot) && this.canInsert(resource);
         }
 
-        @SuppressWarnings("unchecked")
         default int insert(int slot, @NotNull U value, int max, boolean simulate) {
             Objects.checkIndex(slot, this.slots());
             if (max < 0) {
@@ -166,7 +166,7 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
                         } else if (difference < 0) {
                             result = result.decrement(-difference, result.divisor());
                         }
-                        this.set(slot, (U) result);
+                        this.set(slot, Nexo.<U>type(value.getClass()).cast(result));
                     }
                     return amount;
                 }
@@ -187,7 +187,7 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
             if (!simulate) {
                 Stackable<?> result = stack.copy();
                 result = result.increment(amount, result.divisor());
-                this.set(slot, (U) result);
+                this.set(slot, Nexo.<U>type(current.getClass()).cast(result));
             }
             return amount;
         }
@@ -197,7 +197,6 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
             return this.canExtract();
         }
 
-        @SuppressWarnings("unchecked")
         default int extract(int slot, @NotNull U value, int max, boolean simulate) {
             Objects.checkIndex(slot, this.slots());
             if (max < 0) {
@@ -222,7 +221,7 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
                     } else {
                         Stackable<?> result = stack.copy();
                         result = result.decrement(amount, result.divisor());
-                        this.set(slot, (U) result);
+                        this.set(slot, Nexo.<U>type(current.getClass()).cast(result));
                     }
                 }
                 return amount;
@@ -238,7 +237,6 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
             return this.remove(slot, Integer.MAX_VALUE);
         }
 
-        @SuppressWarnings("unchecked")
         default @NotNull U remove(int slot, int amount) {
             Objects.checkIndex(slot, this.slots());
             if (amount < 0) {
@@ -264,7 +262,7 @@ public interface Vault<U extends Unit<?>> extends Iterable<U> {
                 } else if (difference < 0) {
                     removed = removed.increment(-difference, removed.divisor());
                 }
-                return (U) removed;
+                return Nexo.<U>type(unit.getClass()).cast(removed);
             }
             return this.extract(slot, unit, 1, false) == 1 ? unit : this.empty();
         }

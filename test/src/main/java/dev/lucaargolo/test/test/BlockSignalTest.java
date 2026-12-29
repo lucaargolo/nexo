@@ -108,8 +108,7 @@ public final class BlockSignalTest {
 
                         BlockUnit chestUnit = TestAssertions.assertNotNull(overworld.getBlock(chestPos), "Chest should exist");
                         TestAssertions.assertEquals(0.0F, overworld.signal(ANALOG, chestPos), "Empty chest analog signal should be 0.0");
-                        @SuppressWarnings("unchecked")
-                        Vault.Slotted<ItemUnit> chestInv = (Vault.Slotted<ItemUnit>) Objects.requireNonNull(chestUnit.vault(ItemUnit.class, "inventory"));
+                        Vault.Slotted<ItemUnit> chestInv = Objects.requireNonNull(chestUnit.slottedVault(ItemUnit.class, "inventory"));
                         chestInv.set(0, nexo.unit(diamond));
                         TestAssertions.assertTrue(overworld.signal(ANALOG, chestPos) > 0.0F, "Non-empty chest analog signal should be > 0.0");
 

@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.platform.minecraft.feature.data;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.data.MinecraftAttributes;
@@ -171,9 +172,9 @@ public final class MinecraftAttributesImpl implements MinecraftAttributes {
         return getDouble("generic/water_movement_efficiency");
     }
 
-    @SuppressWarnings("unchecked")
     private @Nullable DataBase<Double> getDouble(@NotNull String id) {
-        return (DataBase<Double>) this.nexo.getFeature(Feature.Type.data(), Location.of("minecraft", id));
+        DataBase<?> data = this.nexo.getFeature(Feature.Type.data(), Location.of("minecraft", id));
+        return data != null && data.initial() instanceof Double ? Nexo.<DataBase<Double>>type(DataBase.class).cast(data) : null;
     }
 
 }

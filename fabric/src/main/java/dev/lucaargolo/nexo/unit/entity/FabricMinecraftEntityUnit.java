@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.unit.entity;
 
+import dev.lucaargolo.nexo.api.Nexo;
 import com.google.common.collect.ImmutableSet;
 import dev.lucaargolo.nexo.FabricMinecraftRegistryHandler;
 import dev.lucaargolo.nexo.NexoMinecraft;
@@ -50,21 +51,19 @@ public class FabricMinecraftEntityUnit<E extends Entity> extends MinecraftEntity
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public @Nullable <D> D getBaseData(@NotNull DataBase<D> data) {
         if (data instanceof MinecraftAttributeData) {
             AttributeInstance instance = this.attributeInstance(data);
-            return instance != null ? (D) Double.valueOf(instance.getBaseValue()) : null;
+            return instance != null ? Nexo.<D>type(Double.class).cast(instance.getBaseValue()) : null;
         }
         return FabricAttachmentData.getData(this.nexo, this.feature.initialData(), this.entity, data);
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public @Nullable <D> D getData(@NotNull DataBase<D> data) {
         if (data instanceof MinecraftAttributeData) {
             AttributeInstance instance = this.attributeInstance(data);
-            return instance != null ? (D) Double.valueOf(instance.getValue()) : null;
+            return instance != null ? Nexo.<D>type(Double.class).cast(instance.getValue()) : null;
         }
         D base = this.getBaseData(data);
         return FabricAttachmentData.applyModifiers(this.nexo, this.entity, data, base);
@@ -84,7 +83,6 @@ public class FabricMinecraftEntityUnit<E extends Entity> extends MinecraftEntity
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull DataBase<D> data) {
         if (data instanceof MinecraftAttributeData attributeData) {
             AttributeInstance instance = this.attributeInstance(data);
@@ -92,7 +90,7 @@ public class FabricMinecraftEntityUnit<E extends Entity> extends MinecraftEntity
                 return List.of();
             }
             Collection<DataModifier<Double>> extra = FabricAttachmentData.getModifiers(this.nexo, this.entity, attributeData);
-            return (Collection<DataModifier<D>>) (Collection<?>) this.getAttributeModifiers(instance, extra);
+            return Nexo.<Collection<DataModifier<D>>>type(Collection.class).cast(this.getAttributeModifiers(instance, extra));
         }
         return FabricAttachmentData.getModifiers(this.nexo, this.entity, data);
     }

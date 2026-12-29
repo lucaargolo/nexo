@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.mixin;
 
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.event.TagBuildEvent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagLoader;
@@ -37,16 +38,15 @@ public abstract class TagLoaderMixin<T> {
         this.nexo$pendingRemovals = event.pendingRemovals();
     }
 
-    @SuppressWarnings("unchecked")
     @Inject(method = "build(Ljava/util/Map;)Ljava/util/Map;", at = @At("RETURN"), cancellable = true)
     private void nexo$afterBuild(Map<ResourceLocation, List<TagLoader.EntryWithSource>> builders, CallbackInfoReturnable<Map<ResourceLocation, Collection<T>>> cir) {
         Object removals = this.nexo$pendingRemovals;
         this.nexo$pendingRemovals = null;
-        Map<ResourceLocation, Collection<Object>> built = (Map<ResourceLocation, Collection<Object>>) (Map<?, ?>) cir.getReturnValue();
+        Map<ResourceLocation, Collection<Object>> built = Nexo.<Map<ResourceLocation, Collection<Object>>>type(Map.class).cast(cir.getReturnValue());
         TagBuildEvent.After event = new TagBuildEvent.After(this.directory, built, removals);
         NeoForge.EVENT_BUS.post(event);
         if (event.built() != built) {
-            cir.setReturnValue((Map<ResourceLocation, Collection<T>>) (Map<?, ?>) event.built());
+            cir.setReturnValue(Nexo.<Map<ResourceLocation, Collection<T>>>type(Map.class).cast(event.built()));
         }
     }
 

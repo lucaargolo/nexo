@@ -4,6 +4,7 @@ import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Ticker;
 import dev.lucaargolo.nexo.api.feature.Vault;
+import dev.lucaargolo.nexo.api.feature.VaultFactory;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.block.SimpleBlock;
 import dev.lucaargolo.nexo.api.feature.data.BooleanData;
@@ -429,19 +430,15 @@ public final class RecipeTest {
             }
 
             @Override
-            @SuppressWarnings("unchecked")
             public <U extends Unit<?>> @NotNull Map<String, Function<BlockUnit, Vault.Slotted<U>>> vaults(@NotNull Class<U> type) {
-                if (type == ItemUnit.class) {
-                    Map<String, Function<BlockUnit, Vault.Slotted<U>>> map = new LinkedHashMap<>();
-                    map.put("grid", unit -> (Vault.Slotted<U>) new TestVaults.DataItemGridVault(nexo, unit, stationGridData, 3, 3));
-                    map.put("output", unit -> (Vault.Slotted<U>) new TestVaults.CraftingResultVault(
-                            nexo,
-                            unit,
-                            new TestVaults.DataItemGridVault(nexo, unit, stationGridData, 3, 3)
-                    ));
-                    return Collections.unmodifiableMap(map);
-                }
-                return Map.of();
+                Map<String, Function<BlockUnit, Vault.Slotted<ItemUnit>>> map = new LinkedHashMap<>();
+                map.put("grid", unit -> new TestVaults.DataItemGridVault(nexo, unit, stationGridData, 3, 3));
+                map.put("output", unit -> new TestVaults.CraftingResultVault(
+                        nexo,
+                        unit,
+                        new TestVaults.DataItemGridVault(nexo, unit, stationGridData, 3, 3)
+                ));
+                return VaultFactory.of(type, ItemUnit.class, Collections.unmodifiableMap(map));
             }
         }, CRAFTING_STATION);
         nexo.registerFeature(new BlockItem(craftingStationBlock, category), CRAFTING_STATION);
@@ -555,15 +552,11 @@ public final class RecipeTest {
             }
 
             @Override
-            @SuppressWarnings("unchecked")
             public <U extends Unit<?>> @NotNull Map<String, Function<BlockUnit, Vault.Slotted<U>>> vaults(@NotNull Class<U> type) {
-                if (type == ItemUnit.class) {
-                    Map<String, Function<BlockUnit, Vault.Slotted<U>>> map = new LinkedHashMap<>();
-                    map.put("input", unit -> (Vault.Slotted<U>) new TestVaults.DataItemGridVault(nexo, unit, furnaceInputData, 1, 1));
-                    map.put("output", unit -> (Vault.Slotted<U>) new TestVaults.DataItemGridVault(nexo, unit, furnaceOutputData, 1, 1));
-                    return Collections.unmodifiableMap(map);
-                }
-                return Map.of();
+                Map<String, Function<BlockUnit, Vault.Slotted<ItemUnit>>> map = new LinkedHashMap<>();
+                map.put("input", unit -> new TestVaults.DataItemGridVault(nexo, unit, furnaceInputData, 1, 1));
+                map.put("output", unit -> new TestVaults.DataItemGridVault(nexo, unit, furnaceOutputData, 1, 1));
+                return VaultFactory.of(type, ItemUnit.class, Collections.unmodifiableMap(map));
             }
 
             @Override

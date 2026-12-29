@@ -4,6 +4,7 @@ import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.DataProvider;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Vault;
+import dev.lucaargolo.nexo.api.feature.VaultFactory;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.block.SimpleBlock;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
@@ -49,27 +50,19 @@ public final class VaultTest {
 
         ItemBase portableTank = nexo.registerFeature(new SimpleItem((ModelResource) null, category) {
             @Override
-            @SuppressWarnings("unchecked")
             public <U extends Unit<?>> @NotNull Map<String, Function<ItemUnit, Vault.Slotted<U>>> vaults(@NotNull Class<U> type) {
-                if (type == FluidUnit.class) {
-                    return Map.of("tank", unit -> {
-                        FluidBase water = Objects.requireNonNull(nexo.minecraft().fluids().water());
-                        int capacity = nexo.unit(water).divisor() * 4;
-                        return (Vault.Slotted<U>) new DataFluidVault(nexo, unit, storedFluidId, storedFluidAmount, capacity);
-                    });
-                }
-                return Map.of();
+                return VaultFactory.of(type, FluidUnit.class, "tank", unit -> {
+                    FluidBase water = Objects.requireNonNull(nexo.minecraft().fluids().water());
+                    int capacity = nexo.unit(water).divisor() * 4;
+                    return new DataFluidVault(nexo, unit, storedFluidId, storedFluidAmount, capacity);
+                });
             }
         }, NexoTestMod.id("portable_tank"));
 
         ItemBase itemPouch = nexo.registerFeature(new SimpleItem((ModelResource) null, category) {
             @Override
-            @SuppressWarnings("unchecked")
             public <U extends Unit<?>> @NotNull Map<String, Function<ItemUnit, Vault.Slotted<U>>> vaults(@NotNull Class<U> type) {
-                if (type == ItemUnit.class) {
-                    return Map.of("pouch", unit -> (Vault.Slotted<U>) new DataItemVault(nexo, unit, storedItemId, storedItemCount));
-                }
-                return Map.of();
+                return VaultFactory.of(type, ItemUnit.class, "pouch", unit -> new DataItemVault(nexo, unit, storedItemId, storedItemCount));
             }
         }, NexoTestMod.id("item_pouch"));
 
@@ -80,12 +73,8 @@ public final class VaultTest {
             }
 
             @Override
-            @SuppressWarnings("unchecked")
             public <U extends Unit<?>> @NotNull Map<String, Function<BlockUnit, Vault.Slotted<U>>> vaults(@NotNull Class<U> type) {
-                if (type == ItemUnit.class) {
-                    return Map.of("crate", unit -> (Vault.Slotted<U>) new DataItemVault(nexo, unit, storedItemId, storedItemCount));
-                }
-                return Map.of();
+                return VaultFactory.of(type, ItemUnit.class, "crate", unit -> new DataItemVault(nexo, unit, storedItemId, storedItemCount));
             }
         }, NexoTestMod.id("item_crate"));
 
@@ -96,16 +85,12 @@ public final class VaultTest {
             }
 
             @Override
-            @SuppressWarnings("unchecked")
             public <U extends Unit<?>> @NotNull Map<String, Function<BlockUnit, Vault.Slotted<U>>> vaults(@NotNull Class<U> type) {
-                if (type == FluidUnit.class) {
-                    return Map.of("tank", unit -> {
-                        FluidBase water = Objects.requireNonNull(nexo.minecraft().fluids().water());
-                        int capacity = nexo.unit(water).divisor() * 4;
-                        return (Vault.Slotted<U>) new DataFluidVault(nexo, unit, storedFluidId, storedFluidAmount, capacity);
-                    });
-                }
-                return Map.of();
+                return VaultFactory.of(type, FluidUnit.class, "tank", unit -> {
+                    FluidBase water = Objects.requireNonNull(nexo.minecraft().fluids().water());
+                    int capacity = nexo.unit(water).divisor() * 4;
+                    return new DataFluidVault(nexo, unit, storedFluidId, storedFluidAmount, capacity);
+                });
             }
         }, NexoTestMod.id("fluid_tank"));
 
@@ -131,8 +116,7 @@ public final class VaultTest {
                         ItemBase emptyBucket = Objects.requireNonNull(nexo.minecraft().items().bucket());
                         ItemBase waterBucket = Objects.requireNonNull(nexo.minecraft().items().waterBucket());
 
-                        @SuppressWarnings("unchecked")
-                        Vault.Slotted<ItemUnit> inventory = (Vault.Slotted<ItemUnit>) Objects.requireNonNull(player.vault(ItemUnit.class, "inventory"));
+                        Vault.Slotted<ItemUnit> inventory = Objects.requireNonNull(player.slottedVault(ItemUnit.class, "inventory"));
                         inventory.clear();
 
                         // 1. Creative mode: water bucket fills tank without consuming the bucket
@@ -263,8 +247,7 @@ public final class VaultTest {
                         TestAssertions.assertEquals(12, pouchUnit.getData(storedItemCount), "Pouch should hold 12 diamonds again");
 
                         // 3. Vault.interact(EntityUnit, Vault) with player inventory vault
-                        @SuppressWarnings("unchecked")
-                        Vault.Slotted<ItemUnit> inventory = (Vault.Slotted<ItemUnit>) Objects.requireNonNull(player.vault(ItemUnit.class, "inventory"));
+                        Vault.Slotted<ItemUnit> inventory = Objects.requireNonNull(player.slottedVault(ItemUnit.class, "inventory"));
                         inventory.clear();
                         inventory.set(0, nexo.unit(emerald, 5));
                         pouchVault.clear();
@@ -344,8 +327,7 @@ public final class VaultTest {
                     ItemBase emptyBucket = Objects.requireNonNull(nexo.minecraft().items().bucket());
                     ItemBase waterBucket = Objects.requireNonNull(nexo.minecraft().items().waterBucket());
 
-                    @SuppressWarnings("unchecked")
-                    Vault.Slotted<ItemUnit> inventory = (Vault.Slotted<ItemUnit>) Objects.requireNonNull(player.vault(ItemUnit.class, "inventory"));
+                    Vault.Slotted<ItemUnit> inventory = Objects.requireNonNull(player.slottedVault(ItemUnit.class, "inventory"));
 
                     Vector3i cauldronPos = new Vector3i(8, 65, 4);
                     Vector3i tankPos = new Vector3i(10, 65, 4);

@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.api.event;
 
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import org.jetbrains.annotations.NotNull;
@@ -31,7 +32,6 @@ public final class TagLoadEvent implements Event<Feature.Type<?, ?>> {
         return false;
     }
 
-    @SuppressWarnings("unchecked")
     public <T extends Feature<T, U>, U extends Unit<T>> void tag(
             @NotNull Feature.Type<T, U> type,
             @NotNull Feature.Tag tag,
@@ -43,7 +43,7 @@ public final class TagLoadEvent implements Event<Feature.Type<?, ?>> {
         if (!this.featureType.equals(type)) {
             return;
         }
-        this.mutator.tag(tag, (Consumer<Feature.Tag.Builder<?>>) (Consumer<?>) builder);
+        this.mutator.tag(tag, Nexo.<Consumer<Feature.Tag.Builder<?>>>type(Consumer.class).cast(builder));
     }
 
     public <T extends Feature<T, U>, U extends Unit<T>> void tag(@NotNull T feature, @NotNull Feature.Tag... tags) {

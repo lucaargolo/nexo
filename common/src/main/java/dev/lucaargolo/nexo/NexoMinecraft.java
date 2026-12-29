@@ -629,9 +629,8 @@ public abstract class NexoMinecraft implements Nexo {
         return server != null ? this.serverToUniverse(server) : null;
     }
 
-    @SuppressWarnings("unchecked")
     public <R extends Resource<R>> @NotNull Map<Location, R> getResources(@NotNull Resource.Type<R> type) {
-        return (Map<Location, R>) this.resources.computeIfAbsent(type, k -> new ConcurrentHashMap<>());
+        return Nexo.<Map<Location, R>>type(Map.class).cast(this.resources.computeIfAbsent(type, k -> new ConcurrentHashMap<>()));
     }
 
     public @NotNull MinecraftUniverse serverToUniverse(@NotNull MinecraftServer server) {

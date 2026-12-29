@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo;
 
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.event.TagLoadEvent;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.unit.Unit;
@@ -67,7 +68,6 @@ public final class MinecraftTagHandler {
         }
     }
 
-    @SuppressWarnings("unchecked")
     public <T extends Feature<T, U>, U extends Unit<T>> void tag(
             @NotNull Feature.Type<T, U> type,
             @NotNull Feature.Tag tag,
@@ -76,7 +76,7 @@ public final class MinecraftTagHandler {
         Objects.requireNonNull(type, "type");
         Objects.requireNonNull(tag, "tag");
         Objects.requireNonNull(consumer, "consumer");
-        addMutation(type, tag, (Consumer<Feature.Tag.Builder<?>>) (Consumer<?>) consumer);
+        addMutation(type, tag, Nexo.<Consumer<Feature.Tag.Builder<?>>>type(Consumer.class).cast(consumer));
     }
 
     public @NotNull Set<Feature.@NotNull Tag> getTags(@NotNull Feature<?, ?> feature) {
@@ -102,7 +102,6 @@ public final class MinecraftTagHandler {
         return Collections.unmodifiableSet(result);
     }
 
-    @SuppressWarnings("unchecked")
     public boolean isTagged(@NotNull Feature<?, ?> feature, @NotNull Feature.Tag tag) {
         Objects.requireNonNull(feature, "feature");
         Objects.requireNonNull(tag, "tag");
@@ -111,7 +110,9 @@ public final class MinecraftTagHandler {
             Holder<?> holder = holderOf(mcType, feature);
             ResourceKey<? extends Registry<?>> registryKey = mcType.registry();
             if (holder != null && registryKey != null) {
-                return ((Holder<Object>) holder).is(TagKey.create((ResourceKey<Registry<Object>>) registryKey, NexoMinecraft.rl(tag.location())));
+                Holder<Object> typedHolder = Nexo.<Holder<Object>>type(Holder.class).cast(holder);
+                ResourceKey<Registry<Object>> typedKey = Nexo.<ResourceKey<Registry<Object>>>type(ResourceKey.class).cast(registryKey);
+                return typedHolder.is(TagKey.create(typedKey, NexoMinecraft.rl(tag.location())));
             }
         }
         return matchesLocal(feature, tag, resolveLocal(feature.type()), new HashSet<>());
@@ -131,13 +132,12 @@ public final class MinecraftTagHandler {
         return Collections.unmodifiableSet(resolveLocal(type).keySet());
     }
 
-    @SuppressWarnings("unchecked")
     public <T extends Feature<T, U>, U extends Unit<T>> @NotNull Collection<@NotNull T> getFeatures(@NotNull Feature.Type<T, U> type, @NotNull Feature.Tag tag) {
         Objects.requireNonNull(type, "type");
         Objects.requireNonNull(tag, "tag");
-        MinecraftFeature.Type<T, Object> mcType = (MinecraftFeature.Type<T, Object>) MinecraftFeature.of(type);
+        MinecraftFeature.Type<T, Object> mcType = Nexo.<MinecraftFeature.Type<T, Object>>type(MinecraftFeature.Type.class).cast(MinecraftFeature.of(type));
         if (useRegistryTags(mcType)) {
-            Registry<Object> registry = (Registry<Object>) lookupRegistry(mcType.registry());
+            Registry<Object> registry = Nexo.<Registry<Object>>type(Registry.class).cast(lookupRegistry(mcType.registry()));
             if (registry != null) {
                 Optional<HolderSet.Named<Object>> named = registry.getTag(TagKey.create(mcType.registry(), NexoMinecraft.rl(tag.location())));
                 if (named.isEmpty()) {
@@ -177,7 +177,6 @@ public final class MinecraftTagHandler {
         return buckets.isEmpty() ? null : buckets;
     }
 
-    @SuppressWarnings("unchecked")
     public <T> @NotNull Map<ResourceLocation, Collection<T>> afterTagLoaderBuild(
             @NotNull String directory,
             @NotNull Map<ResourceLocation, Collection<T>> built,
@@ -191,14 +190,15 @@ public final class MinecraftTagHandler {
             return built;
         }
 
-        Map<ResourceLocation, LoaderBucket<?>> removals = (Map<ResourceLocation, LoaderBucket<?>>) raw;
         Map<ResourceLocation, Collection<T>> updated = new HashMap<>(built);
-        for (Map.Entry<ResourceLocation, LoaderBucket<?>> entry : removals.entrySet()) {
-            Collection<T> members = updated.get(entry.getKey());
+        for (Map.Entry<?, ?> entry : raw.entrySet()) {
+            if (!(entry.getKey() instanceof ResourceLocation tagKey) || !(entry.getValue() instanceof LoaderBucket<?> bucket)) {
+                continue;
+            }
+            Collection<T> members = updated.get(tagKey);
             if (members == null || members.isEmpty()) {
                 continue;
             }
-            LoaderBucket<?> bucket = entry.getValue();
             Set<T> blocked = new HashSet<>();
             for (ResourceLocation removedTag : bucket.removedTags) {
                 Collection<T> removedMembers = built.get(removedTag);
@@ -218,7 +218,7 @@ public final class MinecraftTagHandler {
                 filtered.add(member);
             }
             if (filtered.size() != members.size()) {
-                updated.put(entry.getKey(), Collections.unmodifiableSet(filtered));
+                updated.put(tagKey, Collections.unmodifiableSet(filtered));
             }
         }
         return Collections.unmodifiableMap(updated);
@@ -320,9 +320,8 @@ public final class MinecraftTagHandler {
         return false;
     }
 
-    @SuppressWarnings("unchecked")
     private static <T extends Feature<?, ?>, M> @Nullable Holder<M> holderOf(@NotNull MinecraftFeature.Type<T, M> mcType, @NotNull Feature<?, ?> feature) {
-        return mcType.holderOrNull((T) feature);
+        return mcType.holderOrNull(Nexo.<T>type(Feature.class).cast(feature));
     }
 
     private static final class LoaderBucket<T extends Feature<T, ?>> implements Feature.Tag.Builder<T> {

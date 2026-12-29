@@ -684,11 +684,10 @@ public class MinecraftBlock extends BlockBase {
         return block;
     }
 
-    @SuppressWarnings("unchecked")
     private static <D> void collectComponent(@NotNull BlockUnit unit, @NotNull DataComponentMap.Builder components, @NotNull DataBase<D> data) {
         D value = unit.getBaseData(data);
         if (value != null) {
-            DataComponentType<D> type = (DataComponentType<D>) MinecraftFeature.DATA.convert(data);
+            DataComponentType<D> type = Nexo.<DataComponentType<D>>type(DataComponentType.class).cast(MinecraftFeature.DATA.convert(data));
             components.set(type, value);
         }
     }

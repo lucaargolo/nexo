@@ -119,9 +119,8 @@ public final class MinecraftUniverse implements Universe {
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public <D> @Nullable D getBaseData(@NotNull DataBase<D> data) {
-        return (D) this.storage().values.get(data.location());
+        return Nexo.<D>type(Object.class).cast(this.storage().values.get(data.location()));
     }
 
     @Override
@@ -309,7 +308,6 @@ public final class MinecraftUniverse implements Universe {
                     .ifPresent(value -> storage.values.put(location, value));
         }
 
-        @SuppressWarnings("unchecked")
         private static <D> void encode(
                 @NotNull CompoundTag tag,
                 @NotNull Location location,
@@ -318,7 +316,7 @@ public final class MinecraftUniverse implements Universe {
                 @NotNull RegistryOps<Tag> ops
         ) {
             Codec<D> codec = NexoMinecraft.codec(data);
-            codec.encodeStart(ops, (D) value)
+            codec.encodeStart(ops, Nexo.<D>type(Object.class).cast(value))
                     .resultOrPartial(err -> NexoMinecraft.LOGGER.error("Failed to encode universe data {}: {}", location, err))
                     .ifPresent(encoded -> tag.put(location.toString(), encoded));
         }

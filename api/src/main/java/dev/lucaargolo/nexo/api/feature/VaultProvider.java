@@ -12,4 +12,8 @@ public interface VaultProvider {
 
     @Nullable <U extends Unit<?>> Vault<U> vault(@NotNull Class<U> type, @NotNull String key);
 
+    default @Nullable <U extends Unit<?>> Vault.Slotted<U> slottedVault(@NotNull Class<U> type, @NotNull String key) {
+        return vault(type, key) instanceof Vault.Slotted<U> slotted ? slotted : null;
+    }
+
 }

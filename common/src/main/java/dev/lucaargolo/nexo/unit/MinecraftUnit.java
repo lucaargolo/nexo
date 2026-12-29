@@ -23,7 +23,7 @@ public interface MinecraftUnit<T> extends Supplier<T> {
             throw new IllegalArgumentException("Constrained state data cannot be null: " + data);
         }
         Property<T> property = find(state, data);
-        return state.setValue(property, data.cast(value));
+        return state.setValue(property, data.valueClass().cast(value));
     }
 
     static @NotNull <S extends StateHolder<?, S>, T extends Comparable<T>> Property<T> find(@NotNull S state, @NotNull DataBase.Constrained<T> data) {

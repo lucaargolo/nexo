@@ -29,7 +29,6 @@ public final class AttributeModifierTest {
     private AttributeModifierTest() {
     }
 
-    @SuppressWarnings("unchecked")
     public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
         DataBase<Integer> powerData = nexo.registerFeature(new IntegerData(10), POWER_DATA_ID);
         DataBase<String> labelData = nexo.registerFeature(new StringData("base"), LABEL_DATA_ID);

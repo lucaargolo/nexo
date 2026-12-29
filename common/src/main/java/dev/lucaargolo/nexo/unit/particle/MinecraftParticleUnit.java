@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.unit.particle;
 
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Ticker;
@@ -242,7 +243,6 @@ public final class MinecraftParticleUnit extends ParticleUnit {
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public <D> @Nullable D getData(@NotNull DataBase<D> data) {
         D base = getBaseData(data);
         Collection<DataModifier<D>> modifiers = getModifiers(data);
@@ -254,10 +254,9 @@ public final class MinecraftParticleUnit extends ParticleUnit {
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public <D> @Nullable D getBaseData(@NotNull DataBase<D> data) {
         Objects.requireNonNull(data, "data");
-        return (D) dataValues.get(data);
+        return Nexo.<D>type(Object.class).cast(dataValues.get(data));
     }
 
     @Override
@@ -272,15 +271,15 @@ public final class MinecraftParticleUnit extends ParticleUnit {
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull DataBase<D> data) {
         Map<Location, DataModifier<?>> map = dataModifiers.get(data);
         if (map == null || map.isEmpty()) {
             return List.of();
         }
+        Class<DataModifier<D>> modType = Nexo.type(DataModifier.class);
         List<@NotNull DataModifier<D>> list = new ArrayList<>(map.size());
         for (DataModifier<?> mod : map.values()) {
-            list.add((DataModifier<D>) mod);
+            list.add(modType.cast(mod));
         }
         return List.copyOf(list);
     }

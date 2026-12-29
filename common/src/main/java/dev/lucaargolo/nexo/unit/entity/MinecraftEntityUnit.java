@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.unit.entity;
 
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Vault;
@@ -167,13 +168,13 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public <U extends Unit<?>> boolean interact(@NotNull Vault<U> vault, @NotNull Vault<U> other) {
         if (vault == other) {
             return false;
         }
         if (vault.empty() instanceof FluidUnit && this.entity instanceof Player player) {
-            Boolean handled = this.interactFluidVault((Vault<FluidUnit>) vault, player, (Vault<FluidUnit>) other);
+            Class<Vault<FluidUnit>> fluidVaultType = Nexo.type(Vault.class);
+            Boolean handled = this.interactFluidVault(fluidVaultType.cast(vault), player, fluidVaultType.cast(other));
             if (handled != null) {
                 return handled;
             }

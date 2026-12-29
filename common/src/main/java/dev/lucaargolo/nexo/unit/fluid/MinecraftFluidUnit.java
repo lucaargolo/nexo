@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.unit.fluid;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.data.DataModifier;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
@@ -70,7 +71,7 @@ public abstract class MinecraftFluidUnit extends FluidUnit implements DataModifi
     @Override
     public <D> @Nullable D getBaseData(@NotNull DataBase<D> data) {
         if (data instanceof DataBase.Constrained<?> constrained && this.feature.initialData().contains(constrained)) {
-            return data.cast(MinecraftUnit.getStateData(this.getState(), constrained));
+            return Nexo.<D>type(constrained.valueClass()).cast(MinecraftUnit.getStateData(this.getState(), constrained));
         } else if (data instanceof DataBase.Constrained<?>) {
             throw new IllegalArgumentException("Tried to get non-initial constrained data " + data + " from MinecraftFluidUnit");
         } else {

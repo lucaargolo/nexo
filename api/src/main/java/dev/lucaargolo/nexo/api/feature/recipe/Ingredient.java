@@ -39,11 +39,10 @@ public interface Ingredient<U extends Unit<?>> extends Predicate<U> {
         return of(unit, amount);
     }
 
-    @SuppressWarnings("unchecked")
     static <U extends Unit<?>> @NotNull Ingredient<U> of(@NotNull U unit, int amount) {
         Objects.requireNonNull(unit, "unit");
         validateAmount(amount);
-        Class<U> unitType = (Class<U>) unit.getClass();
+        Class<U> unitType = Nexo.type(unit.getClass());
         return custom(unitType, amount, true, candidate -> Objects.equals(candidate, unit) && hasEnough(candidate, amount), () -> List.of(unit));
     }
 

@@ -58,19 +58,19 @@ public class NeoForgeNexoModDiscoveryHandler extends NexoModDiscoveryHandler {
             ModList modList = ModList.get();
 
             // Replace immutable mods list with mutable copy
-            List<Object> modsList = new ArrayList<>(Utils.<List<Object>>getField(ModList.class, "mods", modList));
+            List<Object> modsList = new ArrayList<>(Utils.getField(ModList.class, "mods", modList, Nexo.<List<Object>>type(List.class)));
             Utils.setField(ModList.class, "mods", modList, modsList);
 
             // Replace immutable indexedMods with mutable copy
-            Map<String, Object> indexedMods = new HashMap<>(Utils.<Map<String, Object>>getField(ModList.class, "indexedMods", modList));
+            Map<String, Object> indexedMods = new HashMap<>(Utils.getField(ModList.class, "indexedMods", modList, Nexo.<Map<String, Object>>type(Map.class)));
             Utils.setField(ModList.class, "indexedMods", modList, indexedMods);
 
             // Replace immutable sortedContainers (what getSortedMods() returns — the mod list screen reads this)
-            List<Object> sortedContainers = new ArrayList<>(Utils.<List<Object>>getField(ModList.class, "sortedContainers", modList));
+            List<Object> sortedContainers = new ArrayList<>(Utils.getField(ModList.class, "sortedContainers", modList, Nexo.<List<Object>>type(List.class)));
             Utils.setField(ModList.class, "sortedContainers", modList, sortedContainers);
 
             // Also add to sortedList (getMods() for IModInfo access)
-            List<Object> sortedList = new ArrayList<>(Utils.<List<Object>>getField(ModList.class, "sortedList", modList));
+            List<Object> sortedList = new ArrayList<>(Utils.getField(ModList.class, "sortedList", modList, Nexo.<List<Object>>type(List.class)));
             Utils.setField(ModList.class, "sortedList", modList, sortedList);
 
             IModFileInfo owningFile = modList.getModContainerById(Nexo.MOD_ID).orElseThrow().getModInfo().getOwningFile();

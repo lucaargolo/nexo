@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.feature.loot;
 
+import dev.lucaargolo.nexo.api.Nexo;
 import com.mojang.serialization.JsonOps;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.event.LootGenerateEvent;
@@ -462,10 +463,9 @@ public final class MinecraftLoot extends LootBase {
             }
 
             @Override
-            @SuppressWarnings("unchecked")
             public @Nullable <T extends Unit<?>> Vault<T> vault(@NotNull Class<T> requested, @NotNull String requestedKey) {
                 if (requested == type && key.equals(requestedKey)) {
-                    return (Vault<T>) vault;
+                    return Nexo.<Vault<T>>type(Vault.class).cast(vault);
                 }
                 return null;
             }

@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.unit;
 
+import dev.lucaargolo.nexo.api.Nexo;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -211,18 +212,18 @@ public final class MinecraftDataModifiers {
         return CODEC.parse(NbtOps.INSTANCE, tag).result().orElse(Store.EMPTY);
     }
 
-    @SuppressWarnings("unchecked")
     private static <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiersById(
             @NotNull DataModifierTargetMixed target,
             @Nullable Store persistent,
             @NotNull Location dataId
     ) {
+        Class<DataModifier<D>> modType = Nexo.type(DataModifier.class);
         Map<Location, DataModifier<D>> combined = new LinkedHashMap<>();
         if (persistent != null) {
             Map<Location, StoredModifier> saved = persistent.entries().get(dataId);
             if (saved != null) {
                 for (Map.Entry<Location, StoredModifier> entry : saved.entrySet()) {
-                    combined.put(entry.getKey(), (DataModifier<D>) entry.getValue().toModifier());
+                    combined.put(entry.getKey(), modType.cast(entry.getValue().toModifier()));
                 }
             }
         }
@@ -231,7 +232,7 @@ public final class MinecraftDataModifiers {
             Map<Location, DataModifier<?>> mods = byData.get(dataId);
             if (mods != null) {
                 for (Map.Entry<Location, DataModifier<?>> entry : mods.entrySet()) {
-                    combined.put(entry.getKey(), (DataModifier<D>) entry.getValue());
+                    combined.put(entry.getKey(), modType.cast(entry.getValue()));
                 }
             }
         }
@@ -300,18 +301,16 @@ public final class MinecraftDataModifiers {
         return entries.isEmpty() ? Store.EMPTY : new Store(entries);
     }
 
-    @SuppressWarnings("unchecked")
     private static <D> byte @NotNull [] encodeValue(@NotNull DataBase<D> data, @Nullable Object value) {
-        ByteBuffer encoded = data.write((D) Objects.requireNonNull(value));
+        ByteBuffer encoded = data.write(Nexo.<D>type(Object.class).cast(Objects.requireNonNull(value)));
         ByteBuffer slice = encoded.slice();
         byte[] bytes = new byte[slice.remaining()];
         slice.get(bytes);
         return bytes;
     }
 
-    @SuppressWarnings("unchecked")
     private static <D> @NotNull JsonElement serializeValue(@NotNull DataBase<D> data, @Nullable Object value) {
-        return data.serialize((D) Objects.requireNonNull(value));
+        return data.serialize(Nexo.<D>type(Object.class).cast(Objects.requireNonNull(value)));
     }
 
     public record Store(@NotNull Map<@NotNull Location, @NotNull Map<@NotNull Location, @NotNull StoredModifier>> entries) {

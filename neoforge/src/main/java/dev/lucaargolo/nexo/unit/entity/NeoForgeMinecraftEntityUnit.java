@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.unit.entity;
 
+import dev.lucaargolo.nexo.api.Nexo;
 import com.google.common.collect.ImmutableSet;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.Vault;
@@ -49,21 +50,19 @@ public class NeoForgeMinecraftEntityUnit<E extends Entity> extends MinecraftEnti
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public @Nullable <D> D getBaseData(@NotNull DataBase<D> data) {
         if (data instanceof MinecraftAttributeData) {
             AttributeInstance instance = this.attributeInstance(data);
-            return instance != null ? (D) Double.valueOf(instance.getBaseValue()) : null;
+            return instance != null ? Nexo.<D>type(Double.class).cast(instance.getBaseValue()) : null;
         }
         return NeoForgeAttachmentData.getData(this.nexo, this.feature.initialData(), this.entity, data);
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public @Nullable <D> D getData(@NotNull DataBase<D> data) {
         if (data instanceof MinecraftAttributeData) {
             AttributeInstance instance = this.attributeInstance(data);
-            return instance != null ? (D) Double.valueOf(instance.getValue()) : null;
+            return instance != null ? Nexo.<D>type(Double.class).cast(instance.getValue()) : null;
         }
         D base = this.getBaseData(data);
         return NeoForgeAttachmentData.applyModifiers(this.nexo, this.entity, data, base);
@@ -83,7 +82,6 @@ public class NeoForgeMinecraftEntityUnit<E extends Entity> extends MinecraftEnti
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull DataBase<D> data) {
         if (data instanceof MinecraftAttributeData attributeData) {
             AttributeInstance instance = this.attributeInstance(data);
@@ -91,7 +89,7 @@ public class NeoForgeMinecraftEntityUnit<E extends Entity> extends MinecraftEnti
                 return List.of();
             }
             Collection<DataModifier<Double>> extra = NeoForgeAttachmentData.getModifiers(this.nexo, this.entity, attributeData);
-            return (Collection<DataModifier<D>>) (Collection<?>) this.getAttributeModifiers(instance, extra);
+            return Nexo.<Collection<DataModifier<D>>>type(Collection.class).cast(this.getAttributeModifiers(instance, extra));
         }
         return NeoForgeAttachmentData.getModifiers(this.nexo, this.entity, data);
     }

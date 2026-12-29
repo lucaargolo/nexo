@@ -111,9 +111,8 @@ public final class ClientMinecraftUniverse implements Universe, DataModifierTarg
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public <D> @Nullable D getBaseData(@NotNull DataBase<D> data) {
-        return (D) this.values.get(data.location());
+        return Nexo.<D>type(Object.class).cast(this.values.get(data.location()));
     }
 
     @Override

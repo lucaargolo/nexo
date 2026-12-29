@@ -54,13 +54,12 @@ public final class MinecraftEntity extends EntityBase {
     }
 
     @Override
-    @SuppressWarnings("unchecked")
     public @NotNull List<@NotNull DataBase<?>> initialData() {
         EntityType<?> entityType = identity(this).value();
         if (!DefaultAttributes.hasSupplier(entityType)) {
             return List.of();
         }
-        AttributeSupplier supplier = DefaultAttributes.getSupplier((EntityType<? extends LivingEntity>) entityType);
+        AttributeSupplier supplier = DefaultAttributes.getSupplier(Nexo.<EntityType<? extends LivingEntity>>type(EntityType.class).cast(entityType));
         List<@NotNull DataBase<?>> attributes = new ArrayList<>();
         BuiltInRegistries.ATTRIBUTE.holders().forEach(holder -> {
             if (supplier.hasAttribute(holder)) {
