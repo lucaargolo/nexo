@@ -1,0 +1,73 @@
+package dev.lucaargolo.nexo.api.resource.shader.loader;
+
+import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.resource.shader.Shader;
+import dev.lucaargolo.nexo.api.util.Location;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+/**
+ * Loads Minecraft 1.21.5 paired {@code .vsh}/{@code .fsh} core shaders (JSON descriptors removed;
+ * loose global uniforms and {@code #moj_import}, before {@code std140} UBOs).
+ */
+public final class Minecraft1215ShaderLoader extends MinecraftShaderLoader {
+
+    private static final @NotNull List<@NotNull String> EXTENSIONS = List.of(".vsh", ".fsh");
+
+    @Override
+    public boolean supports(@NotNull Location path) {
+        String lower = path.path().toLowerCase(Locale.ROOT);
+        return lower.endsWith(".vsh") || lower.endsWith(".fsh");
+    }
+
+    @Override
+    public @NotNull List<@NotNull String> extensions() {
+        return EXTENSIONS;
+    }
+
+    @Override
+    public @Nullable Shader load(@NotNull Nexo nexo, @NotNull Location path, byte @NotNull [] data) {
+        StagePair pair = loadStagePair(nexo, path, data, List.of("shaders/core/blit_screen.vsh"));
+        if (pair == null) {
+            return null;
+        }
+        String combined = pair.vertexRaw() + "\n" + pair.fragmentRaw();
+        if (isUnsupported(pair, combined)) {
+            return null;
+        }
+
+        String vertex = resolveIncludes(nexo, pair.vertexPath(), pair.vertexRaw(), false);
+        String fragment = resolveIncludes(nexo, pair.fragmentPath(), pair.fragmentRaw(), false);
+
+        if (isUnsupported(pair, vertex + "\n" + fragment)) {
+            return null;
+        }
+
+        vertex = stripSeparateShaderExtension(vertex);
+        fragment = stripSeparateShaderExtension(fragment);
+        vertex = replaceCodeTokens(vertex, VULKAN_BUILTIN_REWRITES);
+        fragment = replaceCodeTokens(fragment, VULKAN_BUILTIN_REWRITES);
+
+        vertex = rewriteVertexAttributes(vertex);
+        vertex = rewriteUniforms(vertex);
+        fragment = rewriteUniforms(fragment);
+
+        List<String> samplers = mergeSamplers(List.of(), vertex, fragment);
+        return new Shader(data, vertex, fragment, Map.of(), samplers);
+    }
+
+    private static boolean isUnsupported(@NotNull StagePair pair, @NotNull String combined) {
+        if (pair.vertexPath().path().contains("screentriangle") || pair.fragmentPath().path().contains("screentriangle")) {
+            return true;
+        }
+        return matchesCode(STD140_UBO, combined)
+                || matchesCode(LAYOUT_LOCATION_ANY, combined)
+                || matchesCode(HASH_INCLUDE_HINT, combined)
+                || matchesCode(FULLSCREEN_TRIANGLE_HINT, combined);
+    }
+
+}

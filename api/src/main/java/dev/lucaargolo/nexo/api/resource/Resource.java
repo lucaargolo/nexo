@@ -1,6 +1,24 @@
 package dev.lucaargolo.nexo.api.resource;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.feature.Feature;
+import dev.lucaargolo.nexo.api.feature.loot.LootBase;
+import dev.lucaargolo.nexo.api.feature.loot.loader.Minecraft114LootLoader;
+import dev.lucaargolo.nexo.api.feature.loot.loader.Minecraft117LootLoader;
+import dev.lucaargolo.nexo.api.feature.loot.loader.Minecraft1205LootLoader;
+import dev.lucaargolo.nexo.api.feature.loot.loader.Minecraft120LootLoader;
+import dev.lucaargolo.nexo.api.feature.loot.loader.Minecraft1212LootLoader;
+import dev.lucaargolo.nexo.api.feature.loot.loader.Minecraft19LootLoader;
+import dev.lucaargolo.nexo.api.feature.loot.loader.Minecraft263LootLoader;
+import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
+import dev.lucaargolo.nexo.api.feature.recipe.loader.Minecraft112RecipeLoader;
+import dev.lucaargolo.nexo.api.feature.recipe.loader.Minecraft113RecipeLoader;
+import dev.lucaargolo.nexo.api.feature.recipe.loader.Minecraft114RecipeLoader;
+import dev.lucaargolo.nexo.api.feature.recipe.loader.Minecraft116RecipeLoader;
+import dev.lucaargolo.nexo.api.feature.recipe.loader.Minecraft1205RecipeLoader;
+import dev.lucaargolo.nexo.api.feature.recipe.loader.Minecraft120RecipeLoader;
+import dev.lucaargolo.nexo.api.feature.recipe.loader.Minecraft1212RecipeLoader;
+import dev.lucaargolo.nexo.api.feature.recipe.loader.Minecraft264RecipeLoader;
 import dev.lucaargolo.nexo.api.resource.audio.Audio;
 import dev.lucaargolo.nexo.api.resource.audio.loader.Mp3AudioLoader;
 import dev.lucaargolo.nexo.api.resource.audio.loader.OggAudioLoader;
@@ -14,12 +32,28 @@ import dev.lucaargolo.nexo.api.resource.image.loader.PngImageLoader;
 import dev.lucaargolo.nexo.api.resource.image.loader.WebpImageLoader;
 import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.resource.language.loader.JsonLanguageLoader;
+import dev.lucaargolo.nexo.api.resource.language.loader.LangLanguageLoader;
 import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.resource.model.loader.GltfModelLoader;
-import dev.lucaargolo.nexo.api.resource.model.loader.MinecraftModelLoader;
+import dev.lucaargolo.nexo.api.resource.model.loader.Minecraft1152ModelLoader;
+import dev.lucaargolo.nexo.api.resource.model.loader.Minecraft12111ModelLoader;
+import dev.lucaargolo.nexo.api.resource.model.loader.Minecraft1212ModelLoader;
+import dev.lucaargolo.nexo.api.resource.model.loader.Minecraft1216ModelLoader;
+import dev.lucaargolo.nexo.api.resource.model.loader.Minecraft1219ModelLoader;
+import dev.lucaargolo.nexo.api.resource.model.loader.Minecraft18ModelLoader;
+import dev.lucaargolo.nexo.api.resource.model.loader.Minecraft19ModelLoader;
+import dev.lucaargolo.nexo.api.resource.model.loader.Minecraft261ModelLoader;
+import dev.lucaargolo.nexo.api.resource.model.loader.Minecraft263ModelLoader;
 import dev.lucaargolo.nexo.api.resource.model.loader.ObjModelLoader;
 import dev.lucaargolo.nexo.api.resource.shader.Shader;
-import dev.lucaargolo.nexo.api.resource.shader.loader.MinecraftShaderLoader;
+import dev.lucaargolo.nexo.api.resource.shader.loader.Minecraft115ShaderLoader;
+import dev.lucaargolo.nexo.api.resource.shader.loader.Minecraft117ShaderLoader;
+import dev.lucaargolo.nexo.api.resource.shader.loader.Minecraft12111ShaderLoader;
+import dev.lucaargolo.nexo.api.resource.shader.loader.Minecraft1212ShaderLoader;
+import dev.lucaargolo.nexo.api.resource.shader.loader.Minecraft1215ShaderLoader;
+import dev.lucaargolo.nexo.api.resource.shader.loader.Minecraft1216ShaderLoader;
+import dev.lucaargolo.nexo.api.resource.shader.loader.Minecraft17ShaderLoader;
+import dev.lucaargolo.nexo.api.resource.shader.loader.Minecraft264ShaderLoader;
 import dev.lucaargolo.nexo.api.resource.shader.loader.NexoShaderLoader;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.ApiStatus;
@@ -92,7 +126,19 @@ public final class Resource<V> {
                 List.of("models/", "model/"),
                 false,
                 Model::data,
-                List.of(new MinecraftModelLoader(), new ObjModelLoader(), new GltfModelLoader())
+                List.of(
+                        new Minecraft18ModelLoader(),
+                        new Minecraft19ModelLoader(),
+                        new Minecraft1152ModelLoader(),
+                        new Minecraft1212ModelLoader(),
+                        new Minecraft1216ModelLoader(),
+                        new Minecraft1219ModelLoader(),
+                        new Minecraft12111ModelLoader(),
+                        new Minecraft261ModelLoader(),
+                        new Minecraft263ModelLoader(),
+                        new ObjModelLoader(),
+                        new GltfModelLoader()
+                )
         );
 
         public static final @NotNull Type<Image> IMAGE = new Type<>(
@@ -110,7 +156,17 @@ public final class Resource<V> {
                 List.of("shaders/", "shader/"),
                 false,
                 Shader::data,
-                List.of(new MinecraftShaderLoader(), new NexoShaderLoader())
+                List.of(
+                        new Minecraft17ShaderLoader(),
+                        new Minecraft115ShaderLoader(),
+                        new Minecraft117ShaderLoader(),
+                        new Minecraft1212ShaderLoader(),
+                        new Minecraft1215ShaderLoader(),
+                        new Minecraft1216ShaderLoader(),
+                        new Minecraft12111ShaderLoader(),
+                        new Minecraft264ShaderLoader(),
+                        new NexoShaderLoader()
+                )
         );
 
         public static final @NotNull Type<Font> FONT = new Type<>(
@@ -128,7 +184,7 @@ public final class Resource<V> {
                 List.of("lang/", "language/", "languages/"),
                 false,
                 Language::data,
-                List.of(new JsonLanguageLoader())
+                List.of(new JsonLanguageLoader(), new LangLanguageLoader())
         );
 
         public static final @NotNull Type<Audio> AUDIO = new Type<>(
@@ -138,6 +194,41 @@ public final class Resource<V> {
                 true,
                 Audio::data,
                 List.of(new OggAudioLoader(), new WavAudioLoader(), new Mp3AudioLoader())
+        );
+
+        public static final @NotNull Type<Function<Feature.@NotNull Identity<?>, @Nullable RecipeBase>> RECIPE = new Type<>(
+                Nexo.type(Function.class),
+                "recipe",
+                List.of("recipes/", "recipe/"),
+                false,
+                value -> null,
+                List.of(
+                        new Minecraft112RecipeLoader(),
+                        new Minecraft113RecipeLoader(),
+                        new Minecraft114RecipeLoader(),
+                        new Minecraft116RecipeLoader(),
+                        new Minecraft120RecipeLoader(),
+                        new Minecraft1205RecipeLoader(),
+                        new Minecraft1212RecipeLoader(),
+                        new Minecraft264RecipeLoader()
+                )
+        );
+
+        public static final @NotNull Type<Function<Feature.@NotNull Identity<?>, @Nullable LootBase>> LOOT = new Type<>(
+                Nexo.type(Function.class),
+                "loot",
+                List.of("loot_tables/", "loot_table/", "loots/", "loot/"),
+                false,
+                value -> null,
+                List.of(
+                        new Minecraft19LootLoader(),
+                        new Minecraft114LootLoader(),
+                        new Minecraft117LootLoader(),
+                        new Minecraft120LootLoader(),
+                        new Minecraft1205LootLoader(),
+                        new Minecraft1212LootLoader(),
+                        new Minecraft263LootLoader()
+                )
         );
 
         private final @NotNull Class<V> type;

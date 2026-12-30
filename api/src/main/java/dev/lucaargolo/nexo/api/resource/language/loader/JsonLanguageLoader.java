@@ -14,10 +14,12 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 public final class JsonLanguageLoader implements ResourceLoader<Language> {
 
     private static final @NotNull List<@NotNull String> EXTENSIONS = List.of(".json");
+    private static final @NotNull Pattern FORMAT_SPECIFIER = Pattern.compile("%(\\d+\\$)?[\\d.]*[df]");
 
     @Override
     public boolean supports(@NotNull Location path) {
@@ -44,9 +46,13 @@ public final class JsonLanguageLoader implements ResourceLoader<Language> {
             if (!entry.getValue().isJsonPrimitive() || !entry.getValue().getAsJsonPrimitive().isString()) {
                 throw new IllegalArgumentException("Language entry must be a string: " + entry.getKey());
             }
-            entries.put(entry.getKey(), entry.getValue().getAsString());
+            entries.put(entry.getKey(), normalizeFormat(entry.getValue().getAsString()));
         }
         return new Language(locale, entries, data);
+    }
+
+    private static @NotNull String normalizeFormat(@NotNull String value) {
+        return FORMAT_SPECIFIER.matcher(value).replaceAll("%$1s");
     }
 
     private static @NotNull String parseLocale(@NotNull Location location) {
@@ -56,8 +62,8 @@ public final class JsonLanguageLoader implements ResourceLoader<Language> {
         if (!file.toLowerCase(Locale.ROOT).endsWith(".json")) {
             throw new IllegalArgumentException("Language resource must be a JSON file: " + location);
         }
-        String locale = file.substring(0, file.length() - ".json".length());
-        if (!locale.matches("[a-z]{2,3}(?:_[a-z]{2})?")) {
+        String locale = file.substring(0, file.length() - ".json".length()).toLowerCase(Locale.ROOT);
+        if (!locale.matches("[a-z]{2,4}(?:_[a-z0-9]{2,6})*")) {
             throw new IllegalArgumentException("Invalid language locale in " + location);
         }
         return locale;

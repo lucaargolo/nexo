@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AB",
+    "C "
+  ],
+  "key": {
+    "A": "minecraft:iron_chain",
+    "B": "minecraft:turtle_scute",
+    "C": "#minecraft:planks"
+  },
+  "result": {
+    "id": "minecraft:compass",
+    "count": 2
+  }
+}

@@ -151,7 +151,7 @@ public final class ShaderLoaderTest {
                 nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format1")),
                 "Expected mc_format1 shader resource"
         );
-        TestAssertions.assertTrue(resource.resolved(), "MinecraftShaderLoader should resolve Format 1 .json shader");
+        TestAssertions.assertTrue(resource.resolved(), "Minecraft1211ShaderLoader should resolve Format 1 .json shader");
         Shader source = resource.value();
         TestAssertions.assertTrue(source.vertexSource().contains("projection_from_position"), "Format 1 should inline #moj_import <projection.glsl>");
         TestAssertions.assertTrue(source.vertexSource().contains(Shader.POSITION), "Format 1 should rewrite Position -> aPosition");
@@ -170,7 +170,7 @@ public final class ShaderLoaderTest {
                 nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format2")),
                 "Expected mc_format2 shader resource"
         );
-        TestAssertions.assertTrue(resource.resolved(), "MinecraftShaderLoader should resolve Format 2 .json shader");
+        TestAssertions.assertTrue(resource.resolved(), "Minecraft1211ShaderLoader should resolve Format 2 .json shader");
         Shader source = resource.value();
         TestAssertions.assertTrue(source.fragmentSource().contains("#define USE_TINT"), "Format 2 should inject flag defines");
         TestAssertions.assertTrue(source.fragmentSource().contains("#define TINT_SCALE 0.5"), "Format 2 should inject value defines");
@@ -183,7 +183,7 @@ public final class ShaderLoaderTest {
                 nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format3")),
                 "Expected mc_format3 shader resource"
         );
-        TestAssertions.assertTrue(resource.resolved(), "MinecraftShaderLoader should resolve Format 3 .vsh/.fsh pair");
+        TestAssertions.assertTrue(resource.resolved(), "Minecraft1216ShaderLoader should resolve Format 3 .vsh/.fsh pair");
         Shader source = resource.value();
         TestAssertions.assertTrue(source.vertexSource().contains("projection_from_position"), "Format 3 should inline #moj_import");
         TestAssertions.assertTrue(source.vertexSource().contains(Shader.MODEL_OFFSET), "Format 3 should rewrite ModelOffset -> iModelOffset");
@@ -194,7 +194,7 @@ public final class ShaderLoaderTest {
                 nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format4")),
                 "Expected mc_format4 shader resource"
         );
-        TestAssertions.assertTrue(resource.resolved(), "MinecraftShaderLoader should resolve Format 4 UBO shader");
+        TestAssertions.assertTrue(resource.resolved(), "Minecraft1216ShaderLoader should resolve Format 4 UBO shader");
         Shader source = resource.value();
         TestAssertions.assertTrue(!source.vertexSource().contains("std140"), "Format 4 should flatten std140 UBOs in vertex shader");
         TestAssertions.assertTrue(!source.fragmentSource().contains("std140"), "Format 4 should flatten std140 UBOs in fragment shader");
@@ -212,7 +212,7 @@ public final class ShaderLoaderTest {
                 nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format5")),
                 "Expected mc_format5 shader resource"
         );
-        TestAssertions.assertTrue(resource.resolved(), "MinecraftShaderLoader should resolve Format 5 #include + layout shader");
+        TestAssertions.assertTrue(resource.resolved(), "Minecraft1216ShaderLoader should resolve Format 5 #include + layout shader");
         Shader source = resource.value();
         TestAssertions.assertTrue(!source.vertexSource().contains("GL_ARB_separate_shader_objects"), "Format 5 should strip separate_shader_objects extension");
         TestAssertions.assertTrue(!source.vertexSource().contains("layout(location"), "Format 5 should strip layout(location) from vertex shader");
