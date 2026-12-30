@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.feature.world;
 
 import com.mojang.serialization.MapCodec;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.world.TerrainGenerator;
@@ -235,10 +236,14 @@ public final class NexoChunkGenerator extends ChunkGenerator {
         }
 
         @Override
-        public void setBlock(int y, @NotNull BlockBase block) {
+        public void setBlock(int y, @NotNull Feature.Identity<? extends BlockBase> block) {
+            BlockBase resolved = block.orElse(null);
+            if (resolved == null) {
+                return;
+            }
             int index = y - minY();
             if (index >= 0 && index < states.length) {
-                states[index] = resolveBlock(block);
+                states[index] = resolveBlock(resolved);
                 if (index < minWritten) {
                     minWritten = index;
                 }
@@ -249,10 +254,14 @@ public final class NexoChunkGenerator extends ChunkGenerator {
         }
 
         @Override
-        public void setFluid(int y, @NotNull FluidBase fluid) {
+        public void setFluid(int y, @NotNull Feature.Identity<? extends FluidBase> fluid) {
+            FluidBase resolved = fluid.orElse(null);
+            if (resolved == null) {
+                return;
+            }
             int index = y - minY();
             if (index >= 0 && index < states.length) {
-                states[index] = resolveFluid(fluid);
+                states[index] = resolveFluid(resolved);
                 if (index < minWritten) {
                     minWritten = index;
                 }
@@ -263,11 +272,15 @@ public final class NexoChunkGenerator extends ChunkGenerator {
         }
 
         @Override
-        public void fill(int from, int to, @NotNull BlockBase block) {
+        public void fill(int from, int to, @NotNull Feature.Identity<? extends BlockBase> block) {
+            BlockBase resolved = block.orElse(null);
+            if (resolved == null) {
+                return;
+            }
             int start = Math.max(0, from - minY());
             int end = Math.min(states.length, to - minY());
             if (start < end) {
-                Arrays.fill(states, start, end, resolveBlock(block));
+                Arrays.fill(states, start, end, resolveBlock(resolved));
                 if (start < minWritten) {
                     minWritten = start;
                 }
@@ -278,11 +291,15 @@ public final class NexoChunkGenerator extends ChunkGenerator {
         }
 
         @Override
-        public void fillFluid(int from, int to, @NotNull FluidBase fluid) {
+        public void fillFluid(int from, int to, @NotNull Feature.Identity<? extends FluidBase> fluid) {
+            FluidBase resolved = fluid.orElse(null);
+            if (resolved == null) {
+                return;
+            }
             int start = Math.max(0, from - minY());
             int end = Math.min(states.length, to - minY());
             if (start < end) {
-                Arrays.fill(states, start, end, resolveFluid(fluid));
+                Arrays.fill(states, start, end, resolveFluid(resolved));
                 if (start < minWritten) {
                     minWritten = start;
                 }

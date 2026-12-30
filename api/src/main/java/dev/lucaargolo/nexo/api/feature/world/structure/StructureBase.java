@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.api.feature.world.structure;
 
 import dev.lucaargolo.nexo.api.feature.Feature;
+import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.world.structure.StructureUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -10,9 +11,18 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3i;
 
 import java.util.Set;
+import java.util.function.Supplier;
 import java.util.random.RandomGenerator;
 
 public abstract class StructureBase extends Feature<StructureBase, StructureUnit> {
+
+    public StructureBase(@NotNull Feature.Identity<?> identity) {
+        super(identity);
+    }
+
+    public StructureBase(@NotNull Feature.Identity<?> identity, @NotNull Supplier<Role> role) {
+        super(identity, role);
+    }
 
     @Override
     public final @NotNull Type<StructureBase, StructureUnit> type() {

@@ -77,7 +77,7 @@ public class MinecraftTestUnit extends TestUnit {
             int clientIndex,
             @NotNull MinecraftTestHandler handler
     ) {
-        super(nexo, feature);
+        super(nexo.minecraft(), feature);
         this.minecraftNexo = nexo;
         this.side = side;
         this.server = server;

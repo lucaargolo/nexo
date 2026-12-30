@@ -79,7 +79,10 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
         NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, event -> this.getCommandHandler().registerServer(event.getDispatcher()));
         NeoForge.EVENT_BUS.addListener(ServerStartedEvent.class, event -> this.getTestHandler().onServerStarted(event.getServer()));
         NeoForge.EVENT_BUS.addListener(AddReloadListenerEvent.class, event -> event.addListener((ResourceManagerReloadListener) manager -> this.clearResourceCache()));
-        NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, event -> this.clearResourceCache());
+        NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, event -> {
+            this.clearResourceCache();
+            this.unbindDynamicFeatures();
+        });
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedInEvent.class, event -> {
             if (event.getEntity() instanceof ServerPlayer player && player.getServer() != null) {
                 this.serverToUniverse(player.getServer()).sync(player);
@@ -120,13 +123,6 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
     @Override
     public @NotNull String getLoader() {
         return "NeoForge";
-    }
-
-    @Override
-    public @NotNull String getLoaderVersion() {
-        return ModList.get().getModContainerById("neoforge")
-                .map(container -> container.getModInfo().getVersion().toString())
-                .orElse("unknown");
     }
 
     @Override

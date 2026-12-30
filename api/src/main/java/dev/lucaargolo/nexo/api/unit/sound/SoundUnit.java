@@ -18,8 +18,8 @@ import java.util.UUID;
 public abstract class SoundUnit extends Unit<SoundBase> {
 
     @ApiStatus.Internal
-    protected SoundUnit(@NotNull Nexo nexo, @NotNull SoundBase feature, @Nullable Role role) {
-        super(nexo, feature, role);
+    protected SoundUnit(@NotNull Nexo.Platform platform, @NotNull SoundBase feature, @Nullable Role role) {
+        super(platform, feature, role);
     }
 
     public abstract @NotNull UUID playbackId();

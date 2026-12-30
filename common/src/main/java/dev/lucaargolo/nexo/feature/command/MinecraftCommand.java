@@ -16,9 +16,8 @@ public class MinecraftCommand extends CommandBase {
     private final @NotNull NexoMinecraft nexo;
 
     public MinecraftCommand(@NotNull NexoMinecraft nexo, @NotNull Location location, @NotNull CommandNode<?> commandNode, @NotNull Side side) {
-        super(new Node(commandNode.getName(), null, null, null, null, List.of()), side);
+        super(MinecraftFeature.COMMAND.createIdentity(nexo, location, true), new Node(commandNode.getName(), null, null, null, null, List.of()), side);
         this.nexo = nexo;
-        MinecraftFeature.COMMAND.identify(nexo, this, location, true);
     }
 
     @Override

@@ -13,10 +13,12 @@ import java.util.function.Supplier;
 
 public abstract class WorldBase extends Feature<WorldBase, WorldUnit> implements TickerProvider<WorldUnit>, DataInitializer {
 
-    public WorldBase() {}
+    public WorldBase(@NotNull Feature.Identity<?> identity) {
+        super(identity);
+    }
 
-    public WorldBase(@NotNull Supplier<Role> role) {
-        super(role);
+    public WorldBase(@NotNull Feature.Identity<?> identity, @NotNull Supplier<Role> role) {
+        super(identity, role);
     }
 
     @Override

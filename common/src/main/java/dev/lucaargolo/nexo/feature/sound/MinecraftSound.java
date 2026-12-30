@@ -20,8 +20,7 @@ import java.util.Objects;
 public final class MinecraftSound extends SoundBase {
 
     private MinecraftSound(@NotNull NexoMinecraft nexo, @NotNull Holder<SoundEvent> holder) {
-        super(MinecraftRoleType.uncraft(nexo, Type.SOUND, holder));
-        MinecraftFeature.SOUND.identifyMinecraft(nexo, this, holder);
+        super(MinecraftFeature.SOUND.createMinecraftIdentity(nexo, holder), MinecraftRoleType.uncraft(nexo, Type.SOUND, holder));
     }
 
     @Override
@@ -96,11 +95,11 @@ public final class MinecraftSound extends SoundBase {
         return null;
     }
 
-    private static @NotNull MinecraftFeature.Identity<SoundEvent> identity(@NotNull SoundBase sound) {
-        if (!(sound.identity() instanceof MinecraftFeature.Identity<?> identity)) {
+    private static @NotNull MinecraftFeature.Identity<SoundBase, SoundEvent> identity(@NotNull SoundBase sound) {
+        if (!(sound.identity() instanceof MinecraftFeature.Identity<?, ?> identity)) {
             throw new IllegalStateException("Sound " + sound.location() + " does not have a valid sound identity");
         }
-        Class<MinecraftFeature.Identity<SoundEvent>> identityType = Nexo.type(MinecraftFeature.Identity.class);
+        Class<MinecraftFeature.Identity<SoundBase, SoundEvent>> identityType = Nexo.type(MinecraftFeature.Identity.class);
         return identityType.cast(identity);
     }
 

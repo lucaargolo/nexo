@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.api.unit.screen;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.feature.screen.widget.Widget;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
@@ -24,8 +25,8 @@ public abstract class ScreenUnit<D> extends Unit<ScreenBase<D>> {
     private final @NotNull CopyOnWriteArrayList<@NotNull Widget> widgets = new CopyOnWriteArrayList<>();
 
     @ApiStatus.Internal
-    protected ScreenUnit(@NotNull Nexo nexo, @NotNull ScreenBase<D> feature, @Nullable Role role) {
-        super(nexo, feature, role);
+    protected ScreenUnit(@NotNull Nexo.Platform platform, @NotNull ScreenBase<D> feature, @Nullable Role role) {
+        super(platform, feature, role);
     }
 
     public @NotNull List<@NotNull Widget> widgets() {
@@ -103,11 +104,12 @@ public abstract class ScreenUnit<D> extends Unit<ScreenBase<D>> {
         widgets.remove(widget);
     }
 
-    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, float volume, float pitch) {
-        return nexo.playSound(sound, sound.channel(), volume, pitch, false);
+    public @Nullable SoundUnit playSound(@NotNull Feature.Identity<? extends SoundBase> sound, float volume, float pitch) {
+        SoundBase resolved = sound.orElse(null);
+        return resolved != null ? nexo.playSound(sound, resolved.channel(), volume, pitch, false) : null;
     }
 
-    public @Nullable SoundUnit playSound(@NotNull SoundBase sound) {
+    public @Nullable SoundUnit playSound(@NotNull Feature.Identity<? extends SoundBase> sound) {
         return playSound(sound, 1.0F, 1.0F);
     }
 

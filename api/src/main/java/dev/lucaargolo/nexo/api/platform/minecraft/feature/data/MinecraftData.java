@@ -2,517 +2,519 @@ package dev.lucaargolo.nexo.api.platform.minecraft.feature.data;
 
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.Nullable;
+import dev.lucaargolo.nexo.api.feature.Feature;
+import dev.lucaargolo.nexo.api.util.Location;
+import org.jetbrains.annotations.NotNull;
 
 @ApiStatus.NonExtendable
 public interface MinecraftData {
 
-    default @Nullable DataBase<?> additionalTradeCost() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> additionalTradeCost() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "additional_trade_cost"));
     }
 
-    default @Nullable DataBase<?> attackAnimation() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> attackAnimation() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "attack_animation"));
     }
 
-    default @Nullable DataBase<?> attackRange() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> attackRange() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "attack_range"));
     }
 
-    default @Nullable DataBase<?> attributeModifiers() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> attributeModifiers() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "attribute_modifiers"));
     }
 
-    default @Nullable DataBase<?> axolotlVariant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> axolotlVariant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "axolotl_variant"));
     }
 
-    default @Nullable DataBase<?> bannerPatterns() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> bannerPatterns() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "banner_patterns"));
     }
 
-    default @Nullable DataBase<?> baseColor() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> baseColor() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "base_color"));
     }
 
-    default @Nullable DataBase<?> bees() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> bees() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "bees"));
     }
 
-    default @Nullable DataBase<?> blockEntityData() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> blockEntityData() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "block_entity_data"));
     }
 
-    default @Nullable DataBase<?> blockState() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> blockState() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "block_state"));
     }
 
-    default @Nullable DataBase<?> blockTransformer() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> blockTransformer() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "block_transformer"));
     }
 
-    default @Nullable DataBase<?> blocksAttacks() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> blocksAttacks() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "blocks_attacks"));
     }
 
-    default @Nullable DataBase<?> breakSound() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> breakSound() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "break_sound"));
     }
 
-    default @Nullable DataBase<?> brewingFuel() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> brewingFuel() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "brewing_fuel"));
     }
 
-    default @Nullable DataBase<?> bucketEntityData() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> bucketEntityData() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "bucket_entity_data"));
     }
 
-    default @Nullable DataBase<?> bundleContents() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> bundleContents() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "bundle_contents"));
     }
 
-    default @Nullable DataBase<?> canBreak() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> canBreak() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "can_break"));
     }
 
-    default @Nullable DataBase<?> canPlaceOn() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> canPlaceOn() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "can_place_on"));
     }
 
-    default @Nullable DataBase<?> catCollar() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> catCollar() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "cat_collar"));
     }
 
-    default @Nullable DataBase<?> catSoundVariant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> catSoundVariant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "cat_sound_variant"));
     }
 
-    default @Nullable DataBase<?> catVariant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> catVariant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "cat_variant"));
     }
 
-    default @Nullable DataBase<?> chargedProjectiles() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> chargedProjectiles() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "charged_projectiles"));
     }
 
-    default @Nullable DataBase<?> chickenSoundVariant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> chickenSoundVariant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "chicken_sound_variant"));
     }
 
-    default @Nullable DataBase<?> chickenVariant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> chickenVariant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "chicken_variant"));
     }
 
-    default @Nullable DataBase<?> compostable() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> compostable() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "compostable"));
     }
 
-    default @Nullable DataBase<?> consumable() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> consumable() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "consumable"));
     }
 
-    default @Nullable DataBase<?> container() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> container() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "container"));
     }
 
-    default @Nullable DataBase<?> containerLoot() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> containerLoot() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "container_loot"));
     }
 
-    default @Nullable DataBase<?> cookingFuel() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> cookingFuel() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "cooking_fuel"));
     }
 
-    default @Nullable DataBase<?> cowSoundVariant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> cowSoundVariant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "cow_sound_variant"));
     }
 
-    default @Nullable DataBase<?> cowVariant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> cowVariant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "cow_variant"));
     }
 
-    default @Nullable DataBase<?> creativeSlotLock() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> creativeSlotLock() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "creative_slot_lock"));
     }
 
-    default @Nullable DataBase<?> cushionColor() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> cushionColor() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "cushion_color"));
     }
 
-    default @Nullable DataBase<?> customData() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> customData() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "custom_data"));
     }
 
-    default @Nullable DataBase<?> customModelData() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> customModelData() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "custom_model_data"));
     }
 
-    default @Nullable DataBase<?> customName() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> customName() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "custom_name"));
     }
 
-    default @Nullable DataBase<?> damage() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> damage() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "damage"));
     }
 
-    default @Nullable DataBase<?> damageResistant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> damageResistant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "damage_resistant"));
     }
 
-    default @Nullable DataBase<?> damageType() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> damageType() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "damage_type"));
     }
 
-    default @Nullable DataBase<?> deathProtection() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> deathProtection() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "death_protection"));
     }
 
-    default @Nullable DataBase<?> debugStickState() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> debugStickState() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "debug_stick_state"));
     }
 
-    default @Nullable DataBase<?> dispenseBehavior() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> dispenseBehavior() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "dispense_behavior"));
     }
 
-    default @Nullable DataBase<?> dye() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> dye() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "dye"));
     }
 
-    default @Nullable DataBase<?> dyedColor() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> dyedColor() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "dyed_color"));
     }
 
-    default @Nullable DataBase<?> enchantable() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> enchantable() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "enchantable"));
     }
 
-    default @Nullable DataBase<?> enchantmentGlintOverride() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> enchantmentGlintOverride() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "enchantment_glint_override"));
     }
 
-    default @Nullable DataBase<?> enchantments() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> enchantments() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "enchantments"));
     }
 
-    default @Nullable DataBase<?> entityData() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> entityData() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "entity_data"));
     }
 
-    default @Nullable DataBase<?> equippable() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> equippable() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "equippable"));
     }
 
-    default @Nullable DataBase<?> fireResistant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> fireResistant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "fire_resistant"));
     }
 
-    default @Nullable DataBase<?> fireworkExplosion() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> fireworkExplosion() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "firework_explosion"));
     }
 
-    default @Nullable DataBase<?> fireworks() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> fireworks() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "fireworks"));
     }
 
-    default @Nullable DataBase<?> food() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> food() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "food"));
     }
 
-    default @Nullable DataBase<?> foxVariant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> foxVariant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "fox_variant"));
     }
 
-    default @Nullable DataBase<?> frogVariant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> frogVariant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "frog_variant"));
     }
 
-    default @Nullable DataBase<?> glider() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> glider() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "glider"));
     }
 
-    default @Nullable DataBase<?> hideAdditionalTooltip() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> hideAdditionalTooltip() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "hide_additional_tooltip"));
     }
 
-    default @Nullable DataBase<?> hideTooltip() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> hideTooltip() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "hide_tooltip"));
     }
 
-    default @Nullable DataBase<?> horseVariant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> horseVariant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "horse_variant"));
     }
 
-    default @Nullable DataBase<?> instrument() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> instrument() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "instrument"));
     }
 
-    default @Nullable DataBase<?> intangibleProjectile() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> intangibleProjectile() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "intangible_projectile"));
     }
 
-    default @Nullable DataBase<?> interactAnimation() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> interactAnimation() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "interact_animation"));
     }
 
-    default @Nullable DataBase<?> itemModel() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> itemModel() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "item_model"));
     }
 
-    default @Nullable DataBase<?> itemName() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> itemName() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "item_name"));
     }
 
-    default @Nullable DataBase<?> jukeboxPlayable() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> jukeboxPlayable() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "jukebox_playable"));
     }
 
-    default @Nullable DataBase<?> kineticWeapon() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> kineticWeapon() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "kinetic_weapon"));
     }
 
-    default @Nullable DataBase<?> llamaVariant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> llamaVariant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "llama_variant"));
     }
 
-    default @Nullable DataBase<?> lock() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> lock() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "lock"));
     }
 
-    default @Nullable DataBase<?> lodestoneTracker() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> lodestoneTracker() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "lodestone_tracker"));
     }
 
-    default @Nullable DataBase<?> lore() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> lore() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "lore"));
     }
 
-    default @Nullable DataBase<?> mapColor() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> mapColor() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "map_color"));
     }
 
-    default @Nullable DataBase<?> mapDecorations() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> mapDecorations() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "map_decorations"));
     }
 
-    default @Nullable DataBase<?> mapId() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> mapId() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "map_id"));
     }
 
-    default @Nullable DataBase<?> mapPostProcessing() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> mapPostProcessing() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "map_post_processing"));
     }
 
-    default @Nullable DataBase<?> maxDamage() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> maxDamage() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "max_damage"));
     }
 
-    default @Nullable DataBase<?> maxStackSize() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> maxStackSize() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "max_stack_size"));
     }
 
-    default @Nullable DataBase<?> minimumAttackCharge() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> minimumAttackCharge() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "minimum_attack_charge"));
     }
 
-    default @Nullable DataBase<?> mobVisibility() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> mobVisibility() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "mob_visibility"));
     }
 
-    default @Nullable DataBase<?> mooshroomVariant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> mooshroomVariant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "mooshroom_variant"));
     }
 
-    default @Nullable DataBase<?> noteBlockSound() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> noteBlockSound() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "note_block_sound"));
     }
 
-    default @Nullable DataBase<?> ominousBottleAmplifier() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> ominousBottleAmplifier() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "ominous_bottle_amplifier"));
     }
 
-    default @Nullable DataBase<?> paintingVariant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> paintingVariant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "painting_variant"));
     }
 
-    default @Nullable DataBase<?> parrotVariant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> parrotVariant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "parrot_variant"));
     }
 
-    default @Nullable DataBase<?> piercingWeapon() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> piercingWeapon() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "piercing_weapon"));
     }
 
-    default @Nullable DataBase<?> pigSoundVariant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> pigSoundVariant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "pig_sound_variant"));
     }
 
-    default @Nullable DataBase<?> pigVariant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> pigVariant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "pig_variant"));
     }
 
-    default @Nullable DataBase<?> potDecorations() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> potDecorations() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "pot_decorations"));
     }
 
-    default @Nullable DataBase<?> potionContents() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> potionContents() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "potion_contents"));
     }
 
-    default @Nullable DataBase<?> potionDurationScale() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> potionDurationScale() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "potion_duration_scale"));
     }
 
-    default @Nullable DataBase<?> profile() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> profile() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "profile"));
     }
 
-    default @Nullable DataBase<?> providesBannerPatterns() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> providesBannerPatterns() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "provides_banner_patterns"));
     }
 
-    default @Nullable DataBase<?> providesPotteryPattern() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> providesPotteryPattern() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "provides_pottery_pattern"));
     }
 
-    default @Nullable DataBase<?> providesTrimMaterial() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> providesTrimMaterial() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "provides_trim_material"));
     }
 
-    default @Nullable DataBase<?> rabbitVariant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> rabbitVariant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "rabbit_variant"));
     }
 
-    default @Nullable DataBase<?> rarity() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> rarity() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "rarity"));
     }
 
-    default @Nullable DataBase<?> recipes() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> recipes() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "recipes"));
     }
 
-    default @Nullable DataBase<?> repairCost() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> repairCost() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "repair_cost"));
     }
 
-    default @Nullable DataBase<?> repairable() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> repairable() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "repairable"));
     }
 
-    default @Nullable DataBase<?> salmonSize() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> salmonSize() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "salmon_size"));
     }
 
-    default @Nullable DataBase<?> sheepColor() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> sheepColor() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "sheep_color"));
     }
 
-    default @Nullable DataBase<?> shulkerColor() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> shulkerColor() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "shulker_color"));
     }
 
-    default @Nullable DataBase<?> signTextBack() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> signTextBack() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "sign_text_back"));
     }
 
-    default @Nullable DataBase<?> signTextFront() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> signTextFront() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "sign_text_front"));
     }
 
-    default @Nullable DataBase<?> storedEnchantments() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> storedEnchantments() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "stored_enchantments"));
     }
 
-    default @Nullable DataBase<?> sulfurCubeContent() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> sulfurCubeContent() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "sulfur_cube_content"));
     }
 
-    default @Nullable DataBase<?> suspiciousStewEffects() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> suspiciousStewEffects() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "suspicious_stew_effects"));
     }
 
-    default @Nullable DataBase<?> tool() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> tool() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "tool"));
     }
 
-    default @Nullable DataBase<?> tooltipDisplay() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> tooltipDisplay() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "tooltip_display"));
     }
 
-    default @Nullable DataBase<?> tooltipStyle() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> tooltipStyle() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "tooltip_style"));
     }
 
-    default @Nullable DataBase<?> trim() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> trim() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "trim"));
     }
 
-    default @Nullable DataBase<?> tropicalFishBaseColor() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> tropicalFishBaseColor() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "tropical_fish_base_color"));
     }
 
-    default @Nullable DataBase<?> tropicalFishPattern() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> tropicalFishPattern() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "tropical_fish_pattern"));
     }
 
-    default @Nullable DataBase<?> tropicalFishPatternColor() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> tropicalFishPatternColor() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "tropical_fish_pattern_color"));
     }
 
-    default @Nullable DataBase<?> unbreakable() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> unbreakable() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "unbreakable"));
     }
 
-    default @Nullable DataBase<?> useCooldown() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> useCooldown() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "use_cooldown"));
     }
 
-    default @Nullable DataBase<?> useEffects() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> useEffects() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "use_effects"));
     }
 
-    default @Nullable DataBase<?> useRemainder() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> useRemainder() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "use_remainder"));
     }
 
-    default @Nullable DataBase<?> villagerVariant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> villagerVariant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "villager_variant"));
     }
 
-    default @Nullable DataBase<?> villagerFood() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> villagerFood() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "villager_food"));
     }
 
-    default @Nullable DataBase<?> waxed() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> waxed() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "waxed"));
     }
 
-    default @Nullable DataBase<?> weapon() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> weapon() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "weapon"));
     }
 
-    default @Nullable DataBase<?> wolfCollar() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> wolfCollar() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "wolf_collar"));
     }
 
-    default @Nullable DataBase<?> wolfSoundVariant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> wolfSoundVariant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "wolf_sound_variant"));
     }
 
-    default @Nullable DataBase<?> wolfVariant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> wolfVariant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "wolf_variant"));
     }
 
-    default @Nullable DataBase<?> writableBookContent() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> writableBookContent() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "writable_book_content"));
     }
 
-    default @Nullable DataBase<?> writtenBookContent() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> writtenBookContent() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "written_book_content"));
     }
 
-    default @Nullable DataBase<?> zombieNautilusVariant() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<?>> zombieNautilusVariant() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "zombie_nautilus_variant"));
     }
 
 }

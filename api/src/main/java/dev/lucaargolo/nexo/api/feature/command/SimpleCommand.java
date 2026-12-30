@@ -18,8 +18,8 @@ import java.util.function.Supplier;
 
 public final class SimpleCommand extends CommandBase {
 
-    private SimpleCommand(@NotNull Supplier<Role> role, @NotNull Node root, @NotNull Side side) {
-        super(role, root, side);
+    private SimpleCommand(@NotNull Identity<?> identity, @NotNull Supplier<Role> role, @NotNull Node root, @NotNull Side side) {
+        super(identity, role, root, side);
     }
 
     public static @NotNull Builder server(@NotNull String literal) {
@@ -38,7 +38,7 @@ public final class SimpleCommand extends CommandBase {
 
         private final @Nullable String literal;
         private final @Nullable String argumentName;
-        private final @Nullable DataBase<?> argument;
+        private final @Nullable Identity<? extends DataBase<?>> argument;
         private final @Nullable Side side;
         private @Nullable Builder parent;
         private final @NotNull List<@NotNull Builder> children = new ArrayList<>();
@@ -46,7 +46,7 @@ public final class SimpleCommand extends CommandBase {
         private @Nullable Function<@NotNull CommandUnit, @NotNull Integer> executor;
         private @NotNull Supplier<Role> role = () -> null;
 
-        private Builder(@Nullable String literal, @Nullable String argumentName, @Nullable DataBase<?> argument, @Nullable Side side) {
+        private Builder(@Nullable String literal, @Nullable String argumentName, @Nullable Identity<? extends DataBase<?>> argument, @Nullable Side side) {
             this.literal = literal;
             this.argumentName = argumentName;
             this.argument = argument;
@@ -71,11 +71,11 @@ public final class SimpleCommand extends CommandBase {
             return this;
         }
 
-        public <T> @NotNull Builder argument(@NotNull String name, @NotNull DataBase<T> data) {
+        public <T> @NotNull Builder argument(@NotNull String name, @NotNull Identity<? extends DataBase<T>> data) {
             return child(new Builder(null, Objects.requireNonNull(name, "name"), Objects.requireNonNull(data, "data"), null));
         }
 
-        public <T> @NotNull Builder argument(@NotNull String name, @NotNull DataBase<T> data, @NotNull Consumer<@NotNull Builder> branch) {
+        public <T> @NotNull Builder argument(@NotNull String name, @NotNull Identity<? extends DataBase<T>> data, @NotNull Consumer<@NotNull Builder> branch) {
             Objects.requireNonNull(branch, "branch").accept(argument(name, data));
             return this;
         }
@@ -98,12 +98,12 @@ public final class SimpleCommand extends CommandBase {
             return current;
         }
 
-        public @NotNull SimpleCommand build() {
+        public @NotNull SimpleCommand build(@NotNull Identity<?> identity) {
             Builder root = root();
             if (root.literal == null || root.side == null) {
                 throw new IllegalStateException("A command root must be created with SimpleCommand.server or SimpleCommand.client");
             }
-            return new SimpleCommand(root.role, root.buildNode(), root.side);
+            return new SimpleCommand(identity, root.role, root.buildNode(), root.side);
         }
 
         private @NotNull Builder child(@NotNull Builder child) {

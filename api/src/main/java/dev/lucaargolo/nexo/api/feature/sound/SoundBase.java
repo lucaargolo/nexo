@@ -15,10 +15,12 @@ import java.util.function.Supplier;
 
 public abstract class SoundBase extends Feature<SoundBase, SoundUnit> {
 
-    public SoundBase() {}
+    public SoundBase(@NotNull Feature.Identity<?> identity) {
+        super(identity);
+    }
 
-    public SoundBase(@NotNull Supplier<Role> role) {
-        super(role);
+    public SoundBase(@NotNull Feature.Identity<?> identity, @NotNull Supplier<Role> role) {
+        super(identity, role);
     }
 
     @Override

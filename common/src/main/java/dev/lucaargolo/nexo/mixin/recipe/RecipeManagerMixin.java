@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.mixin.recipe;
 
 import com.google.gson.JsonElement;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.feature.recipe.MinecraftRecipe;
 import dev.lucaargolo.nexo.mixed.RecipeManagerMixed;
 import net.minecraft.resources.ResourceLocation;
@@ -31,11 +32,17 @@ public abstract class RecipeManagerMixin implements RecipeManagerMixed {
 
     @Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V", at = @At("HEAD"))
     private void nexo$clearWrappedOnApply(Map<ResourceLocation, JsonElement> object, ResourceManager resourceManager, ProfilerFiller profiler, CallbackInfo ci) {
+        for (MinecraftRecipe recipe : this.nexo$wrapped.values()) {
+            MinecraftFeature.RECIPE.unindex(recipe.location(), recipe);
+        }
         this.nexo$wrapped.clear();
     }
 
     @Inject(method = "replaceRecipes", at = @At("TAIL"))
     private void nexo$clearWrappedOnSync(Iterable<RecipeHolder<?>> recipes, CallbackInfo ci) {
+        for (MinecraftRecipe recipe : this.nexo$wrapped.values()) {
+            MinecraftFeature.RECIPE.unindex(recipe.location(), recipe);
+        }
         this.nexo$wrapped.clear();
     }
 

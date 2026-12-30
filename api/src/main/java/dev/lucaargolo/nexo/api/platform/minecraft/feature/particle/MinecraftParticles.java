@@ -2,525 +2,527 @@ package dev.lucaargolo.nexo.api.platform.minecraft.feature.particle;
 
 import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.Nullable;
+import dev.lucaargolo.nexo.api.feature.Feature;
+import dev.lucaargolo.nexo.api.util.Location;
+import org.jetbrains.annotations.NotNull;
 
 @ApiStatus.NonExtendable
 public interface MinecraftParticles {
 
-    default @Nullable ParticleBase angryVillager() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> angryVillager() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "angry_villager"));
     }
 
-    default @Nullable ParticleBase ash() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> ash() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "ash"));
     }
 
-    default @Nullable ParticleBase block() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> block() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "block"));
     }
 
-    default @Nullable ParticleBase blockCrumble() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> blockCrumble() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "block_crumble"));
     }
 
-    default @Nullable ParticleBase blockMarker() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> blockMarker() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "block_marker"));
     }
 
-    default @Nullable ParticleBase bubble() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> bubble() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "bubble"));
     }
 
-    default @Nullable ParticleBase bubbleColumnUp() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> bubbleColumnUp() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "bubble_column_up"));
     }
 
-    default @Nullable ParticleBase bubblePop() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> bubblePop() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "bubble_pop"));
     }
 
-    default @Nullable ParticleBase campfireCosySmoke() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> campfireCosySmoke() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "campfire_cosy_smoke"));
     }
 
-    default @Nullable ParticleBase campfireSignalSmoke() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> campfireSignalSmoke() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "campfire_signal_smoke"));
     }
 
-    default @Nullable ParticleBase cherryLeaves() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> cherryLeaves() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "cherry_leaves"));
     }
 
-    default @Nullable ParticleBase cloud() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> cloud() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "cloud"));
     }
 
-    default @Nullable ParticleBase composter() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> composter() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "composter"));
     }
 
-    default @Nullable ParticleBase copperFireFlame() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> copperFireFlame() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "copper_fire_flame"));
     }
 
-    default @Nullable ParticleBase crimsonSpore() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> crimsonSpore() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "crimson_spore"));
     }
 
-    default @Nullable ParticleBase crit() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> crit() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "crit"));
     }
 
-    default @Nullable ParticleBase currentDown() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> currentDown() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "current_down"));
     }
 
-    default @Nullable ParticleBase damageIndicator() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> damageIndicator() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "damage_indicator"));
     }
 
-    default @Nullable ParticleBase dolphin() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> dolphin() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "dolphin"));
     }
 
-    default @Nullable ParticleBase dragonBreath() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> dragonBreath() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "dragon_breath"));
     }
 
-    default @Nullable ParticleBase drippingDripstoneLava() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> drippingDripstoneLava() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "dripping_dripstone_lava"));
     }
 
-    default @Nullable ParticleBase drippingDripstoneWater() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> drippingDripstoneWater() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "dripping_dripstone_water"));
     }
 
-    default @Nullable ParticleBase drippingHoney() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> drippingHoney() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "dripping_honey"));
     }
 
-    default @Nullable ParticleBase drippingLava() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> drippingLava() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "dripping_lava"));
     }
 
-    default @Nullable ParticleBase drippingObsidianTear() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> drippingObsidianTear() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "dripping_obsidian_tear"));
     }
 
-    default @Nullable ParticleBase drippingWater() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> drippingWater() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "dripping_water"));
     }
 
-    default @Nullable ParticleBase dust() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> dust() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "dust"));
     }
 
-    default @Nullable ParticleBase dustColorTransition() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> dustColorTransition() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "dust_color_transition"));
     }
 
-    default @Nullable ParticleBase dustPillar() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> dustPillar() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "dust_pillar"));
     }
 
-    default @Nullable ParticleBase dustPlume() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> dustPlume() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "dust_plume"));
     }
 
-    default @Nullable ParticleBase effect() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> effect() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "effect"));
     }
 
-    default @Nullable ParticleBase eggCrack() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> eggCrack() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "egg_crack"));
     }
 
-    default @Nullable ParticleBase elderGuardian() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> elderGuardian() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "elder_guardian"));
     }
 
-    default @Nullable ParticleBase electricSpark() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> electricSpark() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "electric_spark"));
     }
 
-    default @Nullable ParticleBase enchant() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> enchant() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "enchant"));
     }
 
-    default @Nullable ParticleBase enchantedHit() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> enchantedHit() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "enchanted_hit"));
     }
 
-    default @Nullable ParticleBase endRod() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> endRod() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "end_rod"));
     }
 
-    default @Nullable ParticleBase entityEffect() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> entityEffect() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "entity_effect"));
     }
 
-    default @Nullable ParticleBase explosion() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> explosion() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "explosion"));
     }
 
-    default @Nullable ParticleBase explosionEmitter() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> explosionEmitter() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "explosion_emitter"));
     }
 
-    default @Nullable ParticleBase fallingDripstoneLava() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> fallingDripstoneLava() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "falling_dripstone_lava"));
     }
 
-    default @Nullable ParticleBase fallingDripstoneWater() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> fallingDripstoneWater() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "falling_dripstone_water"));
     }
 
-    default @Nullable ParticleBase fallingDust() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> fallingDust() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "falling_dust"));
     }
 
-    default @Nullable ParticleBase fallingHoney() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> fallingHoney() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "falling_honey"));
     }
 
-    default @Nullable ParticleBase fallingLava() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> fallingLava() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "falling_lava"));
     }
 
-    default @Nullable ParticleBase fallingNectar() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> fallingNectar() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "falling_nectar"));
     }
 
-    default @Nullable ParticleBase fallingObsidianTear() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> fallingObsidianTear() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "falling_obsidian_tear"));
     }
 
-    default @Nullable ParticleBase fallingSporeBlossom() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> fallingSporeBlossom() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "falling_spore_blossom"));
     }
 
-    default @Nullable ParticleBase fallingWater() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> fallingWater() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "falling_water"));
     }
 
-    default @Nullable ParticleBase firefly() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> firefly() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "firefly"));
     }
 
-    default @Nullable ParticleBase firework() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> firework() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "firework"));
     }
 
-    default @Nullable ParticleBase fishing() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> fishing() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "fishing"));
     }
 
-    default @Nullable ParticleBase flame() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> flame() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "flame"));
     }
 
-    default @Nullable ParticleBase flash() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> flash() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "flash"));
     }
 
-    default @Nullable ParticleBase freezing() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> freezing() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "freezing"));
     }
 
-    default @Nullable ParticleBase geyser() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> geyser() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "geyser"));
     }
 
-    default @Nullable ParticleBase geyserBase() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> geyserBase() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "geyser_base"));
     }
 
-    default @Nullable ParticleBase geyserPlume() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> geyserPlume() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "geyser_plume"));
     }
 
-    default @Nullable ParticleBase geyserPoof() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> geyserPoof() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "geyser_poof"));
     }
 
-    default @Nullable ParticleBase glow() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> glow() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "glow"));
     }
 
-    default @Nullable ParticleBase glowSquidInk() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> glowSquidInk() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "glow_squid_ink"));
     }
 
-    default @Nullable ParticleBase gust() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> gust() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "gust"));
     }
 
-    default @Nullable ParticleBase gustEmitterLarge() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> gustEmitterLarge() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "gust_emitter_large"));
     }
 
-    default @Nullable ParticleBase gustEmitterSmall() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> gustEmitterSmall() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "gust_emitter_small"));
     }
 
-    default @Nullable ParticleBase happyVillager() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> happyVillager() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "happy_villager"));
     }
 
-    default @Nullable ParticleBase heart() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> heart() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "heart"));
     }
 
-    default @Nullable ParticleBase infested() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> infested() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "infested"));
     }
 
-    default @Nullable ParticleBase instantEffect() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> instantEffect() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "instant_effect"));
     }
 
-    default @Nullable ParticleBase item() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> item() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "item"));
     }
 
-    default @Nullable ParticleBase itemCobweb() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> itemCobweb() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "item_cobweb"));
     }
 
-    default @Nullable ParticleBase itemSlime() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> itemSlime() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "item_slime"));
     }
 
-    default @Nullable ParticleBase itemSnowball() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> itemSnowball() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "item_snowball"));
     }
 
-    default @Nullable ParticleBase landingHoney() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> landingHoney() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "landing_honey"));
     }
 
-    default @Nullable ParticleBase landingLava() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> landingLava() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "landing_lava"));
     }
 
-    default @Nullable ParticleBase landingObsidianTear() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> landingObsidianTear() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "landing_obsidian_tear"));
     }
 
-    default @Nullable ParticleBase largeSmoke() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> largeSmoke() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "large_smoke"));
     }
 
-    default @Nullable ParticleBase lava() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> lava() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "lava"));
     }
 
-    default @Nullable ParticleBase mycelium() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> mycelium() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "mycelium"));
     }
 
-    default @Nullable ParticleBase nautilus() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> nautilus() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "nautilus"));
     }
 
-    default @Nullable ParticleBase note() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> note() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "note"));
     }
 
-    default @Nullable ParticleBase noxiousGas() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> noxiousGas() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "noxious_gas"));
     }
 
-    default @Nullable ParticleBase noxiousGasCloud() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> noxiousGasCloud() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "noxious_gas_cloud"));
     }
 
-    default @Nullable ParticleBase ominousSpawning() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> ominousSpawning() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "ominous_spawning"));
     }
 
-    default @Nullable ParticleBase orangePoplarLeaves() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> orangePoplarLeaves() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "orange_poplar_leaves"));
     }
 
-    default @Nullable ParticleBase paleOakLeaves() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> paleOakLeaves() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "pale_oak_leaves"));
     }
 
-    default @Nullable ParticleBase pauseMobGrowth() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> pauseMobGrowth() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "pause_mob_growth"));
     }
 
-    default @Nullable ParticleBase poof() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> poof() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "poof"));
     }
 
-    default @Nullable ParticleBase portal() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> portal() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "portal"));
     }
 
-    default @Nullable ParticleBase raidOmen() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> raidOmen() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "raid_omen"));
     }
 
-    default @Nullable ParticleBase rain() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> rain() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "rain"));
     }
 
-    default @Nullable ParticleBase redPoplarLeaves() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> redPoplarLeaves() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "red_poplar_leaves"));
     }
 
-    default @Nullable ParticleBase resetMobGrowth() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> resetMobGrowth() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "reset_mob_growth"));
     }
 
-    default @Nullable ParticleBase reversePortal() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> reversePortal() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "reverse_portal"));
     }
 
-    default @Nullable ParticleBase scrape() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> scrape() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "scrape"));
     }
 
-    default @Nullable ParticleBase sculkCharge() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> sculkCharge() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "sculk_charge"));
     }
 
-    default @Nullable ParticleBase sculkChargePop() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> sculkChargePop() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "sculk_charge_pop"));
     }
 
-    default @Nullable ParticleBase sculkSoul() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> sculkSoul() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "sculk_soul"));
     }
 
-    default @Nullable ParticleBase shriek() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> shriek() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "shriek"));
     }
 
-    default @Nullable ParticleBase smallFlame() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> smallFlame() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "small_flame"));
     }
 
-    default @Nullable ParticleBase smallGust() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> smallGust() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "small_gust"));
     }
 
-    default @Nullable ParticleBase smoke() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> smoke() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "smoke"));
     }
 
-    default @Nullable ParticleBase sneeze() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> sneeze() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "sneeze"));
     }
 
-    default @Nullable ParticleBase snowflake() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> snowflake() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "snowflake"));
     }
 
-    default @Nullable ParticleBase sonicBoom() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> sonicBoom() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "sonic_boom"));
     }
 
-    default @Nullable ParticleBase soul() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> soul() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "soul"));
     }
 
-    default @Nullable ParticleBase soulFireFlame() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> soulFireFlame() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "soul_fire_flame"));
     }
 
-    default @Nullable ParticleBase spit() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> spit() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "spit"));
     }
 
-    default @Nullable ParticleBase splash() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> splash() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "splash"));
     }
 
-    default @Nullable ParticleBase sporeBlossomAir() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> sporeBlossomAir() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "spore_blossom_air"));
     }
 
-    default @Nullable ParticleBase squidInk() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> squidInk() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "squid_ink"));
     }
 
-    default @Nullable ParticleBase sulfurBubbles() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> sulfurBubbles() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "sulfur_bubbles"));
     }
 
-    default @Nullable ParticleBase sulfurCubeGoo() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> sulfurCubeGoo() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "sulfur_cube_goo"));
     }
 
-    default @Nullable ParticleBase sweepAttack() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> sweepAttack() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "sweep_attack"));
     }
 
-    default @Nullable ParticleBase tintedLeaves() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> tintedLeaves() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "tinted_leaves"));
     }
 
-    default @Nullable ParticleBase totemOfUndying() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> totemOfUndying() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "totem_of_undying"));
     }
 
-    default @Nullable ParticleBase trail() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> trail() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "trail"));
     }
 
-    default @Nullable ParticleBase trialOmen() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> trialOmen() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "trial_omen"));
     }
 
-    default @Nullable ParticleBase trialSpawnerDetection() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> trialSpawnerDetection() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "trial_spawner_detection"));
     }
 
-    default @Nullable ParticleBase trialSpawnerDetectionOminous() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> trialSpawnerDetectionOminous() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "trial_spawner_detection_ominous"));
     }
 
-    default @Nullable ParticleBase underwater() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> underwater() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "underwater"));
     }
 
-    default @Nullable ParticleBase vaultConnection() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> vaultConnection() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "vault_connection"));
     }
 
-    default @Nullable ParticleBase vibration() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> vibration() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "vibration"));
     }
 
-    default @Nullable ParticleBase warpedSpore() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> warpedSpore() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "warped_spore"));
     }
 
-    default @Nullable ParticleBase waxOff() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> waxOff() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "wax_off"));
     }
 
-    default @Nullable ParticleBase waxOn() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> waxOn() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "wax_on"));
     }
 
-    default @Nullable ParticleBase whiteAsh() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> whiteAsh() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "white_ash"));
     }
 
-    default @Nullable ParticleBase whiteSmoke() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> whiteSmoke() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "white_smoke"));
     }
 
-    default @Nullable ParticleBase witch() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> witch() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "witch"));
     }
 
-    default @Nullable ParticleBase yellowPoplarLeaves() {
-        return null;
+    default @NotNull Feature.Identity<ParticleBase> yellowPoplarLeaves() {
+        return Feature.Identity.unbound(Feature.Type.PARTICLE, Location.of("minecraft", "yellow_poplar_leaves"));
     }
 
 }

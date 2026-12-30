@@ -2,6 +2,7 @@ package dev.lucaargolo.nexo.unit;
 
 import dev.lucaargolo.nexo.NeoForgeMinecraftRegistryHandler;
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.data.DataModifier;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -52,12 +53,12 @@ public final class NeoForgeAttachmentData {
 
     public static @Nullable <D> D getData(
             @NotNull NexoMinecraft nexo,
-            @NotNull List<@NotNull DataBase<?>> initialData,
+            @NotNull List<Feature.@NotNull Identity<? extends DataBase<?>>> initialData,
             @NotNull IAttachmentHolder target,
             @NotNull DataBase<D> data
     ) {
         AttachmentType<D> type = ((NeoForgeMinecraftRegistryHandler) nexo.getRegistryHandler()).getDataAttachment(data);
-        return initialData.contains(data) ? target.getData(type) : target.getExistingDataOrNull(type);
+        return initialData.contains(data.identity()) ? target.getData(type) : target.getExistingDataOrNull(type);
     }
 
     public static <D> void setData(@NotNull NexoMinecraft nexo, @NotNull IAttachmentHolder target, @NotNull DataBase<D> data, @Nullable D value) {

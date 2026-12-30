@@ -2,11 +2,10 @@ package dev.lucaargolo.test.util;
 
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.DataProvider;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
-import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
-import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.role.recipe.ShapedCraftingRole;
 import dev.lucaargolo.nexo.api.role.recipe.ShapelessCraftingRole;
 import dev.lucaargolo.nexo.api.unit.Unit;
@@ -33,33 +32,37 @@ public final class TestVaults {
     private TestVaults() {}
 
     public static @NotNull ItemUnit emptyItem(@NotNull Nexo nexo) {
-        ItemBase air = Objects.requireNonNull(nexo.minecraft().items().air(), "Missing air item");
-        return nexo.unit(air, 0);
+        return Objects.requireNonNull(nexo.unit(nexo.minecraft().items().air(), 0));
     }
 
     public static @NotNull FluidUnit emptyFluid(@NotNull Nexo nexo) {
-        FluidBase empty = Objects.requireNonNull(nexo.minecraft().fluids().empty(), "Missing empty fluid");
-        return nexo.unit(empty);
+        return Objects.requireNonNull(nexo.unit(nexo.minecraft().fluids().empty()));
     }
 
     public static final class DataItemGridVault implements Vault.Grid<ItemUnit> {
 
         private final @NotNull DataProvider<?> provider;
-        private final @NotNull DataBase<List<ItemUnit>> data;
+        private final @NotNull Feature.Identity<? extends DataBase<List<ItemUnit>>> data;
         private final @NotNull ItemUnit empty;
         private final int width;
         private final int height;
         private final boolean allowInsert;
         private final boolean allowExtract;
 
-        public DataItemGridVault(@NotNull Nexo nexo, @NotNull DataProvider<?> provider, @NotNull DataBase<List<ItemUnit>> data, int width, int height) {
+        public DataItemGridVault(
+                @NotNull Nexo nexo,
+                @NotNull DataProvider<?> provider,
+                @NotNull Feature.Identity<? extends DataBase<List<ItemUnit>>> data,
+                int width,
+                int height
+        ) {
             this(nexo, provider, data, width, height, true, true);
         }
 
         public DataItemGridVault(
                 @NotNull Nexo nexo,
                 @NotNull DataProvider<?> provider,
-                @NotNull DataBase<List<ItemUnit>> data,
+                @NotNull Feature.Identity<? extends DataBase<List<ItemUnit>>> data,
                 int width,
                 int height,
                 boolean allowInsert,

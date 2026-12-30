@@ -26,17 +26,15 @@ import java.util.OptionalLong;
 public class MinecraftWorld extends WorldBase {
 
     private MinecraftWorld(@NotNull NexoMinecraft nexo, @NotNull Holder<LevelStem> holder) {
-        super(MinecraftRoleType.uncraft(nexo, Type.WORLD, holder));
-        MinecraftFeature.WORLD.identifyMinecraft(nexo, this, holder);
+        super(MinecraftFeature.WORLD.createMinecraftIdentity(nexo, holder), MinecraftRoleType.uncraft(nexo, Type.WORLD, holder));
     }
 
     private MinecraftWorld(@NotNull NexoMinecraft nexo, @NotNull Location location) {
-        super(() -> null);
-        MinecraftFeature.WORLD.identify(nexo, this, location, true);
+        super(MinecraftFeature.WORLD.createIdentity(nexo, location, true), () -> null);
     }
 
     @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
+    public @NotNull List<Identity<? extends DataBase<?>>> initialData() {
         return List.of();
     }
 

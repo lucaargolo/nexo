@@ -19,8 +19,8 @@ import java.util.List;
 public abstract class ParticleUnit extends Unit<ParticleBase> implements DataProvider<ParticleUnit> {
 
     @ApiStatus.Internal
-    protected ParticleUnit(@NotNull Nexo nexo, @NotNull ParticleBase feature, @Nullable Role role) {
-        super(nexo, feature, role);
+    protected ParticleUnit(@NotNull Nexo.Platform platform, @NotNull ParticleBase feature, @Nullable Role role) {
+        super(platform, feature, role);
     }
 
     public abstract @Nullable WorldUnit world();

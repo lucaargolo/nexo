@@ -2,17 +2,20 @@ package dev.lucaargolo.nexo.api.feature.data;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
+import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 
 import java.nio.ByteBuffer;
 
 public final class LongData extends DataBase<Long> {
 
-    public static final @NotNull LongData LONG = new LongData(0L);
+    public static final @NotNull Location LOCATION = Location.of(Nexo.MOD_ID, "long");
 
     private final @NotNull Long initial;
 
-    public LongData(@NotNull Long initial) {
+    public LongData(@NotNull Identity<?> identity, @NotNull Long initial) {
+        super(identity);
         this.initial = initial;
     }
 
@@ -42,6 +45,10 @@ public final class LongData extends DataBase<Long> {
     @Override
     public @NotNull Long deserialize(@NotNull JsonElement element) {
         return element.getAsLong();
+    }
+
+    public static @NotNull Identity<LongData> get(@NotNull Nexo nexo) {
+        return Nexo.<Identity<LongData>>type(Identity.class).cast(nexo.getFeature(Type.data(), LOCATION));
     }
 
 }

@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.api.platform;
 
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.platform.minecraft.color.MinecraftColors;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.block.MinecraftBlocks;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.data.MinecraftAttributes;
@@ -49,7 +50,15 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 
 @ApiStatus.NonExtendable
-public interface MinecraftPlatform {
+public interface MinecraftPlatform extends Nexo.Platform {
+
+    @NotNull String loader();
+
+    @NotNull String loaderVersion();
+
+    default boolean isLoader(@NotNull String loader) {
+        return loader().equalsIgnoreCase(loader);
+    }
 
     @NotNull MinecraftBlocks blocks();
 

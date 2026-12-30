@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.api.role.world.decoration;
 
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Feature.Tag;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.role.Role;
@@ -8,7 +9,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
 
-public record PatchRole(@NotNull BlockBase block, int tries, int spreadXZ, int spreadY, @Nullable Tag groundTag) implements Role {
+public record PatchRole(@NotNull Feature.Identity<? extends BlockBase> block, int tries, int spreadXZ, int spreadY, @Nullable Tag groundTag) implements Role {
 
     public PatchRole {
         Objects.requireNonNull(block, "block");

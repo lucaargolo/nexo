@@ -2,6 +2,7 @@ package dev.lucaargolo.nexo.unit.recipe;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
@@ -39,11 +40,14 @@ public class MinecraftRecipeUnit extends RecipeUnit {
             @Nullable WorldUnit world,
             @Nullable VaultProvider backingVaults
     ) {
-        super(nexo, feature, role);
+        super(nexo.minecraft(), feature, role);
         this.world = world;
         this.backingVaults = backingVaults;
-        for (DataBase<?> data : feature.initialData()) {
-            this.dataValues.put(data, data.initial());
+        for (Feature.Identity<? extends DataBase<?>> dataIdentity : feature.initialData()) {
+            DataBase<?> data = dataIdentity.orElse(null);
+            if (data != null) {
+                this.dataValues.put(data, data.initial());
+            }
         }
     }
 
@@ -58,39 +62,51 @@ public class MinecraftRecipeUnit extends RecipeUnit {
     }
 
     @Override
-    public @Nullable <D> D getBaseData(@NotNull DataBase<D> data) {
+    public @Nullable <D> D getBaseData(@NotNull Feature.Identity<? extends DataBase<D>> data) {
         Objects.requireNonNull(data, "data");
-        if (this.dataValues.containsKey(data)) {
-            return Nexo.<D>type(Object.class).cast(this.dataValues.get(data));
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return null;
+        }
+        if (this.dataValues.containsKey(resolved)) {
+            return Nexo.<D>type(Object.class).cast(this.dataValues.get(resolved));
         }
         if (this.feature.initialData().contains(data)) {
-            D initial = data.initial();
-            this.dataValues.put(data, initial);
+            D initial = resolved.initial();
+            this.dataValues.put(resolved, initial);
             return initial;
         }
         return null;
     }
 
     @Override
-    public @Nullable <D> D getData(@NotNull DataBase<D> data) {
+    public @Nullable <D> D getData(@NotNull Feature.Identity<? extends DataBase<D>> data) {
         return DataModifier.apply(this.getBaseData(data), this.getModifiers(data));
     }
 
     @Override
-    public @NotNull <D> RecipeUnit setData(@NotNull DataBase<D> data, @Nullable D value) {
+    public @NotNull <D> RecipeUnit setData(@NotNull Feature.Identity<? extends DataBase<D>> data, @Nullable D value) {
         Objects.requireNonNull(data, "data");
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return this;
+        }
         if (value == null) {
-            this.dataValues.remove(data);
+            this.dataValues.remove(resolved);
         } else {
-            this.dataValues.put(data, value);
+            this.dataValues.put(resolved, value);
         }
         return this;
     }
 
     @Override
-    public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull DataBase<D> data) {
+    public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull Feature.Identity<? extends DataBase<D>> data) {
         Objects.requireNonNull(data, "data");
-        Map<Location, DataModifier<?>> mods = this.dataModifiers.get(data);
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return List.of();
+        }
+        Map<Location, DataModifier<?>> mods = this.dataModifiers.get(resolved);
         if (mods == null || mods.isEmpty()) {
             return List.of();
         }
@@ -98,31 +114,40 @@ public class MinecraftRecipeUnit extends RecipeUnit {
     }
 
     @Override
-    public <D> @NotNull RecipeUnit addModifier(@NotNull DataBase<D> data, @NotNull DataModifier<D> modifier) {
+    public <D> @NotNull RecipeUnit addModifier(@NotNull Feature.Identity<? extends DataBase<D>> data, @NotNull DataModifier<D> modifier) {
         Objects.requireNonNull(data, "data");
         Objects.requireNonNull(modifier, "modifier");
-        this.dataModifiers.computeIfAbsent(data, ignored -> new LinkedHashMap<>()).put(modifier.id(), modifier);
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved != null) {
+            this.dataModifiers.computeIfAbsent(resolved, ignored -> new LinkedHashMap<>()).put(modifier.id(), modifier);
+        }
         return this;
     }
 
     @Override
-    public <D> @NotNull RecipeUnit removeModifier(@NotNull DataBase<D> data, @NotNull Location id) {
+    public <D> @NotNull RecipeUnit removeModifier(@NotNull Feature.Identity<? extends DataBase<D>> data, @NotNull Location id) {
         Objects.requireNonNull(data, "data");
         Objects.requireNonNull(id, "id");
-        Map<Location, DataModifier<?>> mods = this.dataModifiers.get(data);
-        if (mods != null) {
-            mods.remove(id);
-            if (mods.isEmpty()) {
-                this.dataModifiers.remove(data);
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved != null) {
+            Map<Location, DataModifier<?>> mods = this.dataModifiers.get(resolved);
+            if (mods != null) {
+                mods.remove(id);
+                if (mods.isEmpty()) {
+                    this.dataModifiers.remove(resolved);
+                }
             }
         }
         return this;
     }
 
     @Override
-    public <D> @NotNull RecipeUnit clearModifiers(@NotNull DataBase<D> data) {
+    public <D> @NotNull RecipeUnit clearModifiers(@NotNull Feature.Identity<? extends DataBase<D>> data) {
         Objects.requireNonNull(data, "data");
-        this.dataModifiers.remove(data);
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved != null) {
+            this.dataModifiers.remove(resolved);
+        }
         return this;
     }
 

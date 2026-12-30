@@ -15,24 +15,34 @@ import java.util.List;
 public class SimpleItem extends ItemBase {
 
     private final @Nullable Renderer<Graphics3D, ItemUnit> renderer;
-    private final @Nullable ItemCategoryBase category;
+    private final @Nullable Identity<? extends ItemCategoryBase> category;
 
-    public SimpleItem(@Nullable Resource<Model> resource, @Nullable ItemCategoryBase category) {
-        this(resource, category, null);
+    public SimpleItem(@NotNull Identity<?> identity, @Nullable Resource<Model> resource, @Nullable Identity<? extends ItemCategoryBase> category) {
+        this(identity, resource, category, null);
     }
 
-    public SimpleItem(@Nullable Resource<Model> resource, @Nullable ItemCategoryBase category, @Nullable ItemBase template) {
-        super(template);
+    public SimpleItem(
+            @NotNull Identity<?> identity,
+            @Nullable Resource<Model> resource,
+            @Nullable Identity<? extends ItemCategoryBase> category,
+            @Nullable Identity<? extends ItemBase> template
+    ) {
+        super(identity, template);
         this.renderer = resource != null ? new ModelRenderer<>(resource) : null;
         this.category = category;
     }
 
-    public SimpleItem(@NotNull Renderer<Graphics3D, ItemUnit> renderer, @Nullable ItemCategoryBase category) {
-        this(renderer, category, null);
+    public SimpleItem(@NotNull Identity<?> identity, @NotNull Renderer<Graphics3D, ItemUnit> renderer, @Nullable Identity<? extends ItemCategoryBase> category) {
+        this(identity, renderer, category, null);
     }
 
-    public SimpleItem(@NotNull Renderer<Graphics3D, ItemUnit> renderer, @Nullable ItemCategoryBase category, @Nullable ItemBase template) {
-        super(template);
+    public SimpleItem(
+            @NotNull Identity<?> identity,
+            @NotNull Renderer<Graphics3D, ItemUnit> renderer,
+            @Nullable Identity<? extends ItemCategoryBase> category,
+            @Nullable Identity<? extends ItemBase> template
+    ) {
+        super(identity, template);
         this.renderer = renderer;
         this.category = category;
     }
@@ -44,11 +54,11 @@ public class SimpleItem extends ItemBase {
 
     @Override
     public @Nullable ItemCategoryBase category() {
-        return category;
+        return category != null ? category.orElse(null) : null;
     }
 
     @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
+    public @NotNull List<@NotNull Identity<? extends DataBase<?>>> initialData() {
         return List.of();
     }
 

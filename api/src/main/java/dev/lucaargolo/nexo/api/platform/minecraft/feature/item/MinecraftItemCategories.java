@@ -2,65 +2,67 @@ package dev.lucaargolo.nexo.api.platform.minecraft.feature.item;
 
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.Nullable;
+import dev.lucaargolo.nexo.api.feature.Feature;
+import dev.lucaargolo.nexo.api.util.Location;
+import org.jetbrains.annotations.NotNull;
 
 @ApiStatus.NonExtendable
 public interface MinecraftItemCategories {
 
-    default @Nullable ItemCategoryBase buildingBlocks() {
-        return null;
+    default @NotNull Feature.Identity<ItemCategoryBase> buildingBlocks() {
+        return Feature.Identity.unbound(Feature.Type.ITEM_CATEGORY, Location.of("minecraft", "building_blocks"));
     }
 
-    default @Nullable ItemCategoryBase coloredBlocks() {
-        return null;
+    default @NotNull Feature.Identity<ItemCategoryBase> coloredBlocks() {
+        return Feature.Identity.unbound(Feature.Type.ITEM_CATEGORY, Location.of("minecraft", "colored_blocks"));
     }
 
-    default @Nullable ItemCategoryBase combat() {
-        return null;
+    default @NotNull Feature.Identity<ItemCategoryBase> combat() {
+        return Feature.Identity.unbound(Feature.Type.ITEM_CATEGORY, Location.of("minecraft", "combat"));
     }
 
-    default @Nullable ItemCategoryBase foodAndDrinks() {
-        return null;
+    default @NotNull Feature.Identity<ItemCategoryBase> foodAndDrinks() {
+        return Feature.Identity.unbound(Feature.Type.ITEM_CATEGORY, Location.of("minecraft", "food_and_drinks"));
     }
 
-    default @Nullable ItemCategoryBase functionalBlocks() {
-        return null;
+    default @NotNull Feature.Identity<ItemCategoryBase> functionalBlocks() {
+        return Feature.Identity.unbound(Feature.Type.ITEM_CATEGORY, Location.of("minecraft", "functional_blocks"));
     }
 
-    default @Nullable ItemCategoryBase hotbar() {
-        return null;
+    default @NotNull Feature.Identity<ItemCategoryBase> hotbar() {
+        return Feature.Identity.unbound(Feature.Type.ITEM_CATEGORY, Location.of("minecraft", "hotbar"));
     }
 
-    default @Nullable ItemCategoryBase ingredients() {
-        return null;
+    default @NotNull Feature.Identity<ItemCategoryBase> ingredients() {
+        return Feature.Identity.unbound(Feature.Type.ITEM_CATEGORY, Location.of("minecraft", "ingredients"));
     }
 
-    default @Nullable ItemCategoryBase inventory() {
-        return null;
+    default @NotNull Feature.Identity<ItemCategoryBase> inventory() {
+        return Feature.Identity.unbound(Feature.Type.ITEM_CATEGORY, Location.of("minecraft", "inventory"));
     }
 
-    default @Nullable ItemCategoryBase naturalBlocks() {
-        return null;
+    default @NotNull Feature.Identity<ItemCategoryBase> naturalBlocks() {
+        return Feature.Identity.unbound(Feature.Type.ITEM_CATEGORY, Location.of("minecraft", "natural_blocks"));
     }
 
-    default @Nullable ItemCategoryBase opBlocks() {
-        return null;
+    default @NotNull Feature.Identity<ItemCategoryBase> opBlocks() {
+        return Feature.Identity.unbound(Feature.Type.ITEM_CATEGORY, Location.of("minecraft", "op_blocks"));
     }
 
-    default @Nullable ItemCategoryBase redstoneBlocks() {
-        return null;
+    default @NotNull Feature.Identity<ItemCategoryBase> redstoneBlocks() {
+        return Feature.Identity.unbound(Feature.Type.ITEM_CATEGORY, Location.of("minecraft", "redstone_blocks"));
     }
 
-    default @Nullable ItemCategoryBase search() {
-        return null;
+    default @NotNull Feature.Identity<ItemCategoryBase> search() {
+        return Feature.Identity.unbound(Feature.Type.ITEM_CATEGORY, Location.of("minecraft", "search"));
     }
 
-    default @Nullable ItemCategoryBase spawnEggs() {
-        return null;
+    default @NotNull Feature.Identity<ItemCategoryBase> spawnEggs() {
+        return Feature.Identity.unbound(Feature.Type.ITEM_CATEGORY, Location.of("minecraft", "spawn_eggs"));
     }
 
-    default @Nullable ItemCategoryBase toolsAndUtilities() {
-        return null;
+    default @NotNull Feature.Identity<ItemCategoryBase> toolsAndUtilities() {
+        return Feature.Identity.unbound(Feature.Type.ITEM_CATEGORY, Location.of("minecraft", "tools_and_utilities"));
     }
 
 }

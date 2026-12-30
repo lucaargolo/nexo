@@ -55,11 +55,11 @@ public class SimpleParticle extends ParticleBase {
     private final @NotNull Space simulationSpace;
     private final @Nullable Renderer<Graphics3D, ParticleUnit> renderer;
     private final @Nullable Ticker<ParticleUnit> ticker;
-    private final @NotNull List<@NotNull DataBase<?>> initialData;
+    private final @NotNull List<@NotNull Identity<? extends DataBase<?>>> initialData;
     private final @NotNull List<Feature.@NotNull Tag> initialTags;
 
-    protected SimpleParticle(@NotNull Builder builder) {
-        super(builder.role);
+    protected SimpleParticle(@NotNull Feature.Identity<?> identity, @NotNull Builder builder) {
+        super(identity, builder.role);
         this.lifetime = builder.lifetime;
         this.speed = builder.speed;
         this.size = builder.size;
@@ -239,7 +239,7 @@ public class SimpleParticle extends ParticleBase {
     }
 
     @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
+    public @NotNull List<@NotNull Identity<? extends DataBase<?>>> initialData() {
         return initialData;
     }
 
@@ -252,12 +252,12 @@ public class SimpleParticle extends ParticleBase {
         return new Builder();
     }
 
-    public static @NotNull SimpleParticle of(@NotNull Location texture, int lifetimeTicks, float size) {
+    public static @NotNull SimpleParticle of(@NotNull Feature.Identity<?> identity, @NotNull Location texture, int lifetimeTicks, float size) {
         return builder()
                 .texture(texture)
                 .lifetime(lifetimeTicks)
                 .size(size)
-                .build();
+                .build(identity);
     }
 
     public static final class Builder {
@@ -292,7 +292,7 @@ public class SimpleParticle extends ParticleBase {
         private @NotNull Space simulationSpace = Space.WORLD;
         private @Nullable Renderer<Graphics3D, ParticleUnit> renderer;
         private @Nullable Ticker<ParticleUnit> ticker;
-        private final List<@NotNull DataBase<?>> initialData = new ArrayList<>();
+        private final List<@NotNull Identity<? extends DataBase<?>>> initialData = new ArrayList<>();
         private final List<Feature.@NotNull Tag> initialTags = new ArrayList<>();
 
         public @NotNull Builder role(@NotNull Supplier<Role> role) {
@@ -513,7 +513,7 @@ public class SimpleParticle extends ParticleBase {
             return this;
         }
 
-        public @NotNull Builder data(@NotNull DataBase<?> data) {
+        public @NotNull Builder data(@NotNull Identity<? extends DataBase<?>> data) {
             this.initialData.add(Objects.requireNonNull(data, "data"));
             return this;
         }
@@ -523,8 +523,8 @@ public class SimpleParticle extends ParticleBase {
             return this;
         }
 
-        public @NotNull SimpleParticle build() {
-            return new SimpleParticle(this);
+        public @NotNull SimpleParticle build(@NotNull Feature.Identity<?> identity) {
+            return new SimpleParticle(identity, this);
         }
 
     }

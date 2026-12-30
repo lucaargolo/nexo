@@ -32,7 +32,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 @ApiStatus.NonExtendable
-public class Resource<V> {
+public final class Resource<V> {
 
     private final @NotNull Type<V> type;
     private final @NotNull Location location;
@@ -47,33 +47,41 @@ public class Resource<V> {
         this.supplier = supplier;
     }
 
-    public final @NotNull Type<V> type() {
+    public @NotNull Type<V> type() {
         return this.type;
     }
 
-    public final @NotNull Location location() {
+    public @NotNull Location location() {
         return this.location;
     }
 
-    public final @NotNull V value() {
+    public @NotNull V value() {
+        V resolved = orNull();
+        if (resolved == null) {
+            throw new IllegalStateException("Resource " + this.location + " is not resolved");
+        }
+        return resolved;
+    }
+
+    public @Nullable V orNull() {
         if (this.value == null && this.supplier != null) {
             this.value = this.supplier.get();
-        }
-        if (this.value == null) {
-            throw new IllegalStateException("Resource " + this.location + " is not resolved");
         }
         return this.value;
     }
 
     public byte @Nullable [] data() {
-        if (!resolved()) {
-            return null;
-        }
-        return this.type.data(this.value());
+        V resolved = orNull();
+        return resolved != null ? this.type.data(resolved) : null;
     }
 
     public boolean resolved() {
         return this.value != null;
+    }
+
+    public enum Policy {
+        LENIENT,
+        STRICT
     }
 
     public static final class Type<V> {
@@ -183,12 +191,12 @@ public class Resource<V> {
             if (!(o instanceof Type<?> that)) {
                 return false;
             }
-            return this.type.equals(that.type);
+            return this.type.equals(that.type) && this.name.equals(that.name);
         }
 
         @Override
         public int hashCode() {
-            return this.type.hashCode();
+            return Objects.hash(this.type, this.name);
         }
 
         public byte @Nullable [] data(@NotNull V value) {
@@ -204,6 +212,40 @@ public class Resource<V> {
                 throw new ClassCastException("Resource " + resource.location() + " is not of type " + this.name);
             }
             return Nexo.<Resource<V>>type(Resource.class).cast(resource);
+        }
+
+        public static <V> @NotNull Type<V> of(
+                @NotNull Class<V> type,
+                @NotNull String name,
+                @NotNull List<@NotNull String> prefixes,
+                @NotNull List<@NotNull ResourceLoader<V>> defaultLoaders
+        ) {
+            return new Type<>(
+                    Objects.requireNonNull(type, "type"),
+                    Objects.requireNonNull(name, "name"),
+                    Objects.requireNonNull(prefixes, "prefixes"),
+                    false,
+                    value -> null,
+                    Objects.requireNonNull(defaultLoaders, "defaultLoaders")
+            );
+        }
+
+        public static <V> @NotNull Type<V> of(
+                @NotNull Class<V> type,
+                @NotNull String name,
+                @NotNull List<@NotNull String> prefixes,
+                boolean fallbackAll,
+                @NotNull Function<@NotNull V, byte @Nullable []> dataExtractor,
+                @NotNull List<@NotNull ResourceLoader<V>> defaultLoaders
+        ) {
+            return new Type<>(
+                    Objects.requireNonNull(type, "type"),
+                    Objects.requireNonNull(name, "name"),
+                    Objects.requireNonNull(prefixes, "prefixes"),
+                    fallbackAll,
+                    Objects.requireNonNull(dataExtractor, "dataExtractor"),
+                    Objects.requireNonNull(defaultLoaders, "defaultLoaders")
+            );
         }
 
     }

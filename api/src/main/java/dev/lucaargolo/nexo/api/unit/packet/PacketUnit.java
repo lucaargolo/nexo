@@ -13,8 +13,8 @@ import org.jetbrains.annotations.Nullable;
 public abstract class PacketUnit<D, R extends PacketReceiver> extends Unit<PacketBase<D, R>> {
 
     @ApiStatus.Internal
-    protected PacketUnit(@NotNull Nexo nexo, @NotNull PacketBase<D, R> feature, @Nullable Role role) {
-        super(nexo, feature, role);
+    protected PacketUnit(@NotNull Nexo.Platform platform, @NotNull PacketBase<D, R> feature, @Nullable Role role) {
+        super(platform, feature, role);
     }
 
     public abstract @NotNull D value();

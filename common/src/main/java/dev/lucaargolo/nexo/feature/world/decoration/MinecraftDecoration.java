@@ -1,8 +1,10 @@
 package dev.lucaargolo.nexo.feature.world.decoration;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.feature.Feature.Identity;
 import dev.lucaargolo.nexo.api.feature.Feature.Tag;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
+import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.world.decoration.DecorationBase;
 import dev.lucaargolo.nexo.api.role.world.decoration.OreRole;
 import dev.lucaargolo.nexo.api.role.world.decoration.PatchRole;
@@ -95,21 +97,31 @@ public final class MinecraftDecoration {
         if (existing != null) {
             return existing;
         }
-        DecorationBase wrapped = new VanillaDecoration(stage);
-        MinecraftFeature.DECORATION.identify(nexo, wrapped, id, true);
-        return wrapped;
+        return MinecraftFeature.DECORATION.index(new VanillaDecoration(MinecraftFeature.DECORATION.createIdentity(nexo, id, true), stage));
     }
 
     private static ConfiguredFeature<?, ?> configured(NexoMinecraft nexo, DecorationBase decoration) {
         if (decoration.role() instanceof OreRole(var roleTargets, int veinSize, float airExposureDiscard)) {
             List<OreConfiguration.TargetBlockState> targets = new ArrayList<>();
-            for (Map.Entry<Tag, BlockBase> entry : roleTargets.entrySet()) {
+            for (Map.Entry<Tag, Identity<? extends BlockBase>> entry : roleTargets.entrySet()) {
+                BlockBase targetBlock = entry.getValue().orElse(null);
+                if (targetBlock == null) {
+                    continue;
+                }
                 TagMatchTest test = new TagMatchTest(TagKey.create(Registries.BLOCK, NexoMinecraft.rl(entry.getKey().location())));
-                targets.add(OreConfiguration.target(test, MinecraftFeature.BLOCK.convert(entry.getValue()).defaultBlockState()));
+                targets.add(OreConfiguration.target(test, MinecraftFeature.BLOCK.convert(targetBlock).defaultBlockState()));
+            }
+            if (targets.isEmpty()) {
+                return new ConfiguredFeature<>(nexo.getBuiltinHandler().decorationFeature(), new NexoDecorationFeature.Config(NexoMinecraft.rl(decoration.location())));
             }
             return new ConfiguredFeature<>(Feature.ORE, new OreConfiguration(targets, veinSize, airExposureDiscard));
         }
         if (decoration.role() instanceof TreeRole(var trunkBlock, var foliageBlock, var shape, int minHeight, int maxHeight, var soil)) {
+            BlockBase resolvedTrunk = trunkBlock.orElse(null);
+            BlockBase resolvedFoliage = foliageBlock.orElse(null);
+            if (resolvedTrunk == null || resolvedFoliage == null) {
+                return new ConfiguredFeature<>(nexo.getBuiltinHandler().decorationFeature(), new NexoDecorationFeature.Config(NexoMinecraft.rl(decoration.location())));
+            }
             int variance = maxHeight - minHeight;
             TrunkPlacer trunk = switch (shape) {
                 case SPREADING -> new FancyTrunkPlacer(minHeight, variance, 0);
@@ -128,19 +140,24 @@ public final class MinecraftDecoration {
                 case GIANT -> new BlobFoliagePlacer(ConstantInt.of(4), zero, 5);
             };
             TreeConfiguration.TreeConfigurationBuilder builder = new TreeConfiguration.TreeConfigurationBuilder(
-                    BlockStateProvider.simple(MinecraftFeature.BLOCK.convert(trunkBlock)),
+                    BlockStateProvider.simple(MinecraftFeature.BLOCK.convert(resolvedTrunk)),
                     trunk,
-                    BlockStateProvider.simple(MinecraftFeature.BLOCK.convert(foliageBlock)),
+                    BlockStateProvider.simple(MinecraftFeature.BLOCK.convert(resolvedFoliage)),
                     foliage,
                     new TwoLayersFeatureSize(1, 0, 1)
             );
-            if (soil != null) {
-                builder.dirt(BlockStateProvider.simple(MinecraftFeature.BLOCK.convert(soil)));
+            BlockBase resolvedSoil = soil != null ? soil.orElse(null) : null;
+            if (resolvedSoil != null) {
+                builder.dirt(BlockStateProvider.simple(MinecraftFeature.BLOCK.convert(resolvedSoil)));
             }
             return new ConfiguredFeature<>(Feature.TREE, builder.build());
         }
         if (decoration.role() instanceof PatchRole(var roleBlock, int tries, int spreadXZ, int spreadY, var groundTag)) {
-            Block block = MinecraftFeature.BLOCK.convert(roleBlock);
+            BlockBase resolvedBlock = roleBlock.orElse(null);
+            if (resolvedBlock == null) {
+                return new ConfiguredFeature<>(nexo.getBuiltinHandler().decorationFeature(), new NexoDecorationFeature.Config(NexoMinecraft.rl(decoration.location())));
+            }
+            Block block = MinecraftFeature.BLOCK.convert(resolvedBlock);
             SimpleBlockConfiguration blockConfig = new SimpleBlockConfiguration(BlockStateProvider.simple(block));
             Holder<PlacedFeature> placed;
             if (groundTag != null) {
@@ -155,9 +172,13 @@ public final class MinecraftDecoration {
             return new ConfiguredFeature<>(Feature.RANDOM_PATCH, new RandomPatchConfiguration(tries, spreadXZ, spreadY, placed));
         }
         if (decoration.role() instanceof SpringRole(var fluid, var validBlocksTag, boolean requiresBlockBelow)) {
+            FluidBase resolvedFluid = fluid.orElse(null);
+            if (resolvedFluid == null) {
+                return new ConfiguredFeature<>(nexo.getBuiltinHandler().decorationFeature(), new NexoDecorationFeature.Config(NexoMinecraft.rl(decoration.location())));
+            }
             TagKey<Block> validTag = TagKey.create(Registries.BLOCK, NexoMinecraft.rl(validBlocksTag.location()));
             HolderSet<Block> validBlocks = BuiltInRegistries.BLOCK.getOrCreateTag(validTag);
-            SpringConfiguration config = new SpringConfiguration(MinecraftFeature.FLUID.convert(fluid).defaultFluidState(), requiresBlockBelow, 4, 1, validBlocks);
+            SpringConfiguration config = new SpringConfiguration(MinecraftFeature.FLUID.convert(resolvedFluid).defaultFluidState(), requiresBlockBelow, 4, 1, validBlocks);
             return new ConfiguredFeature<>(Feature.SPRING, config);
         }
         return new ConfiguredFeature<>(nexo.getBuiltinHandler().decorationFeature(), new NexoDecorationFeature.Config(NexoMinecraft.rl(decoration.location())));
@@ -190,8 +211,9 @@ public final class MinecraftDecoration {
         if (decoration.role() instanceof TreeRole tree) {
             var below = Direction.DOWN.getNormal();
             BlockPredicate ground = BlockPredicate.matchesTag(below, BlockTags.DIRT);
-            if (tree.soil() != null) {
-                ground = BlockPredicate.anyOf(ground, BlockPredicate.matchesBlocks(below, MinecraftFeature.BLOCK.convert(tree.soil())));
+            BlockBase resolvedSoil = tree.soil() != null ? tree.soil().orElse(null) : null;
+            if (resolvedSoil != null) {
+                ground = BlockPredicate.anyOf(ground, BlockPredicate.matchesBlocks(below, MinecraftFeature.BLOCK.convert(resolvedSoil)));
             }
             modifiers.add(BlockPredicateFilter.forPredicate(ground));
         }
@@ -201,8 +223,8 @@ public final class MinecraftDecoration {
 
     private static final class VanillaDecoration extends DecorationBase {
 
-        private VanillaDecoration(@NotNull Stage stage) {
-            super(null, stage, Placement.surface(1), Set.of(), Set.of(), Set.of());
+        private VanillaDecoration(@NotNull Identity<?> identity, @NotNull Stage stage) {
+            super(identity, null, stage, Placement.surface(1), Set.of(), Set.of(), Set.of());
         }
 
         @Override

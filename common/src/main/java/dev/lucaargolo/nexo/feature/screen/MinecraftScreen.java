@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.feature.screen;
 
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.data.TextData;
@@ -47,8 +48,7 @@ public final class MinecraftScreen extends ScreenBase<Text> {
 
     @SideExclusive(Side.CLIENT)
     public MinecraftScreen(@NotNull NexoMinecraft nexo, @NotNull Screen screen) {
-        super(MinecraftRoleType.uncraft(nexo, Type.SCREEN, screen), TextData.TEXT);
-        MinecraftFeature.SCREEN.identify(nexo, this, location(nexo, screen), true);
+        super(MinecraftFeature.SCREEN.createIdentity(nexo, location(nexo, screen), true), MinecraftRoleType.uncraft(nexo, Type.SCREEN, screen), TextData.get(nexo));
         this.screen = screen;
     }
 
@@ -269,13 +269,13 @@ public final class MinecraftScreen extends ScreenBase<Text> {
 
     public record MenuParameters<D>(@NotNull MenuType<?> type, int id, @NotNull Inventory inventory, @NotNull D data, @Nullable Unit<?> owner) {}
 
-    public static final class Identity extends MinecraftFeature.Identity<ScreenCrafter<?>> {
+    public static final class Identity extends MinecraftFeature.Identity<ScreenBase<?>, ScreenCrafter<?>> {
 
         private @Nullable ScreenCrafter<?> crafter;
         private @Nullable Holder<MenuType<?>> menuHolder;
 
-        public Identity(@NotNull NexoMinecraft nexo, @NotNull Location location) {
-            super(nexo, location);
+        public Identity(@NotNull NexoMinecraft nexo, @NotNull Feature.Type<ScreenBase<?>, ?> type, @NotNull Location location) {
+            super(nexo, type, location);
         }
 
         private @NotNull ScreenCrafter<?> crafter() {

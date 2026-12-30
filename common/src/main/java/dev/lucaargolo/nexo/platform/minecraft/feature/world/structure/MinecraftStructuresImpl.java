@@ -6,7 +6,6 @@ import dev.lucaargolo.nexo.api.feature.world.structure.StructureBase;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.world.structure.MinecraftStructures;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 public final class MinecraftStructuresImpl implements MinecraftStructures {
 
@@ -17,176 +16,176 @@ public final class MinecraftStructuresImpl implements MinecraftStructures {
     }
 
     @Override
-    public @Nullable StructureBase ancientCity() {
+    public @NotNull Feature.Identity<StructureBase> ancientCity() {
         return get("ancient_city");
     }
 
     @Override
-    public @Nullable StructureBase bastionRemnant() {
+    public @NotNull Feature.Identity<StructureBase> bastionRemnant() {
         return get("bastion_remnant");
     }
 
     @Override
-    public @Nullable StructureBase buriedTreasure() {
+    public @NotNull Feature.Identity<StructureBase> buriedTreasure() {
         return get("buried_treasure");
     }
 
     @Override
-    public @Nullable StructureBase desertPyramid() {
+    public @NotNull Feature.Identity<StructureBase> desertPyramid() {
         return get("desert_pyramid");
     }
 
     @Override
-    public @Nullable StructureBase endCity() {
+    public @NotNull Feature.Identity<StructureBase> endCity() {
         return get("end_city");
     }
 
     @Override
-    public @Nullable StructureBase fortress() {
+    public @NotNull Feature.Identity<StructureBase> fortress() {
         return get("fortress");
     }
 
     @Override
-    public @Nullable StructureBase igloo() {
+    public @NotNull Feature.Identity<StructureBase> igloo() {
         return get("igloo");
     }
 
     @Override
-    public @Nullable StructureBase junglePyramid() {
+    public @NotNull Feature.Identity<StructureBase> junglePyramid() {
         return get("jungle_pyramid");
     }
 
     @Override
-    public @Nullable StructureBase mansion() {
+    public @NotNull Feature.Identity<StructureBase> mansion() {
         return get("mansion");
     }
 
     @Override
-    public @Nullable StructureBase mineshaft() {
+    public @NotNull Feature.Identity<StructureBase> mineshaft() {
         return get("mineshaft");
     }
 
     @Override
-    public @Nullable StructureBase mineshaftMesa() {
+    public @NotNull Feature.Identity<StructureBase> mineshaftMesa() {
         return get("mineshaft_mesa");
     }
 
     @Override
-    public @Nullable StructureBase monument() {
+    public @NotNull Feature.Identity<StructureBase> monument() {
         return get("monument");
     }
 
     @Override
-    public @Nullable StructureBase netherFossil() {
+    public @NotNull Feature.Identity<StructureBase> netherFossil() {
         return get("nether_fossil");
     }
 
     @Override
-    public @Nullable StructureBase oceanRuinCold() {
+    public @NotNull Feature.Identity<StructureBase> oceanRuinCold() {
         return get("ocean_ruin_cold");
     }
 
     @Override
-    public @Nullable StructureBase oceanRuinWarm() {
+    public @NotNull Feature.Identity<StructureBase> oceanRuinWarm() {
         return get("ocean_ruin_warm");
     }
 
     @Override
-    public @Nullable StructureBase pillagerOutpost() {
+    public @NotNull Feature.Identity<StructureBase> pillagerOutpost() {
         return get("pillager_outpost");
     }
 
     @Override
-    public @Nullable StructureBase ruinedPortal() {
+    public @NotNull Feature.Identity<StructureBase> ruinedPortal() {
         return get("ruined_portal");
     }
 
     @Override
-    public @Nullable StructureBase ruinedPortalDesert() {
+    public @NotNull Feature.Identity<StructureBase> ruinedPortalDesert() {
         return get("ruined_portal_desert");
     }
 
     @Override
-    public @Nullable StructureBase ruinedPortalJungle() {
+    public @NotNull Feature.Identity<StructureBase> ruinedPortalJungle() {
         return get("ruined_portal_jungle");
     }
 
     @Override
-    public @Nullable StructureBase ruinedPortalMountain() {
+    public @NotNull Feature.Identity<StructureBase> ruinedPortalMountain() {
         return get("ruined_portal_mountain");
     }
 
     @Override
-    public @Nullable StructureBase ruinedPortalNether() {
+    public @NotNull Feature.Identity<StructureBase> ruinedPortalNether() {
         return get("ruined_portal_nether");
     }
 
     @Override
-    public @Nullable StructureBase ruinedPortalOcean() {
+    public @NotNull Feature.Identity<StructureBase> ruinedPortalOcean() {
         return get("ruined_portal_ocean");
     }
 
     @Override
-    public @Nullable StructureBase ruinedPortalSwamp() {
+    public @NotNull Feature.Identity<StructureBase> ruinedPortalSwamp() {
         return get("ruined_portal_swamp");
     }
 
     @Override
-    public @Nullable StructureBase shipwreck() {
+    public @NotNull Feature.Identity<StructureBase> shipwreck() {
         return get("shipwreck");
     }
 
     @Override
-    public @Nullable StructureBase shipwreckBeached() {
+    public @NotNull Feature.Identity<StructureBase> shipwreckBeached() {
         return get("shipwreck_beached");
     }
 
     @Override
-    public @Nullable StructureBase stronghold() {
+    public @NotNull Feature.Identity<StructureBase> stronghold() {
         return get("stronghold");
     }
 
     @Override
-    public @Nullable StructureBase swampHut() {
+    public @NotNull Feature.Identity<StructureBase> swampHut() {
         return get("swamp_hut");
     }
 
     @Override
-    public @Nullable StructureBase trailRuins() {
+    public @NotNull Feature.Identity<StructureBase> trailRuins() {
         return get("trail_ruins");
     }
 
     @Override
-    public @Nullable StructureBase trialChambers() {
+    public @NotNull Feature.Identity<StructureBase> trialChambers() {
         return get("trial_chambers");
     }
 
     @Override
-    public @Nullable StructureBase villageDesert() {
+    public @NotNull Feature.Identity<StructureBase> villageDesert() {
         return get("village_desert");
     }
 
     @Override
-    public @Nullable StructureBase villagePlains() {
+    public @NotNull Feature.Identity<StructureBase> villagePlains() {
         return get("village_plains");
     }
 
     @Override
-    public @Nullable StructureBase villageSavanna() {
+    public @NotNull Feature.Identity<StructureBase> villageSavanna() {
         return get("village_savanna");
     }
 
     @Override
-    public @Nullable StructureBase villageSnowy() {
+    public @NotNull Feature.Identity<StructureBase> villageSnowy() {
         return get("village_snowy");
     }
 
     @Override
-    public @Nullable StructureBase villageTaiga() {
+    public @NotNull Feature.Identity<StructureBase> villageTaiga() {
         return get("village_taiga");
     }
 
-    private @Nullable StructureBase get(@NotNull String id) {
+    private @NotNull Feature.Identity<StructureBase> get(@NotNull String id) {
         return this.nexo.getFeature(Feature.Type.STRUCTURE, Location.of("minecraft", id));
     }
 

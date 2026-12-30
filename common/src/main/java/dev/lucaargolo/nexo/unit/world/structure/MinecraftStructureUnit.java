@@ -43,7 +43,7 @@ public final class MinecraftStructureUnit extends StructureUnit {
             @NotNull Vector3i max,
             @NotNull List<@NotNull Piece> pieces
     ) {
-        super(nexo, feature, role);
+        super(nexo.minecraft(), feature, role);
         this.nexo = nexo;
         this.world = world;
         this.min = new Vector3i(min);

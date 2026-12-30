@@ -376,7 +376,7 @@ public class MinecraftAudioHandler {
         if (!nexo.getSide().isClient()) {
             return;
         }
-        SoundBase sound = nexo.getFeature(Feature.Type.SOUND, payload.sound());
+        SoundBase sound = nexo.getFeature(Feature.Type.SOUND, payload.sound()).orElse(null);
         if (sound == null) {
             nexo.getLogger().debug("Received play packet for unknown sound {}", payload.sound());
             return;
@@ -458,14 +458,20 @@ public class MinecraftAudioHandler {
     private void sendPlayPacket(@NotNull PacketReceiver receiver, @NotNull PlaySoundPayload payload) {
         PacketBase<PlaySoundPayload, EntityUnit> packet = nexo.getBuiltinHandler().playSound();
         if (packet != null) {
-            nexo.unit(packet, payload).send(receiver);
+            var unit = nexo.unit(packet.identity(), payload);
+            if (unit != null) {
+                unit.send(receiver);
+            }
         }
     }
 
     private void sendStopPacket(@NotNull PacketReceiver receiver, @NotNull StopSoundPayload payload) {
         PacketBase<StopSoundPayload, EntityUnit> packet = nexo.getBuiltinHandler().stopSound();
         if (packet != null) {
-            nexo.unit(packet, payload).send(receiver);
+            var unit = nexo.unit(packet.identity(), payload);
+            if (unit != null) {
+                unit.send(receiver);
+            }
         }
     }
 

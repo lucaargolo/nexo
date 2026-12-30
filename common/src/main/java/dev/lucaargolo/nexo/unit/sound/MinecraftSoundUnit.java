@@ -50,7 +50,7 @@ public final class MinecraftSoundUnit extends SoundUnit implements MinecraftUnit
             long seed,
             boolean serverOwned
     ) {
-        super(nexo, feature, role);
+        super(nexo.minecraft(), feature, role);
         this.nexo = nexo;
         this.playbackId = Objects.requireNonNull(playbackId, "playbackId");
         this.channel = channel;

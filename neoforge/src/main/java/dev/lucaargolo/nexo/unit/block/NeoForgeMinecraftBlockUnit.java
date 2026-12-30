@@ -2,6 +2,7 @@ package dev.lucaargolo.nexo.unit.block;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
@@ -65,82 +66,110 @@ public class NeoForgeMinecraftBlockUnit extends MinecraftBlockUnit {
     }
 
     @Override
-    public <D> D getBaseData(@NotNull DataBase<D> data) {
-        if (data instanceof DataBase.Constrained<?> constrained && this.feature.initialData().contains(constrained)) {
+    public <D> @Nullable D getBaseData(@NotNull Feature.Identity<? extends DataBase<D>> data) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return null;
+        }
+        if (resolved instanceof DataBase.Constrained<?> constrained && this.feature.initialData().contains(data)) {
             return Nexo.<D>type(constrained.valueClass()).cast(MinecraftUnit.getStateData(this.state, constrained));
         } else if (this.entity != null) {
-            return NeoForgeAttachmentData.getData(this.nexo, this.feature.initialData(), this.entity, data);
-        } else if (data instanceof DataBase.Constrained<?>) {
-            throw new IllegalArgumentException("Tried to get non-initial constrained data " + data + " from non-dynamic MinecraftBlockUnit");
+            return NeoForgeAttachmentData.getData(this.nexo, this.feature.initialData(), this.entity, resolved);
+        } else if (resolved instanceof DataBase.Constrained<?>) {
+            throw new IllegalArgumentException("Tried to get non-initial constrained data " + resolved + " from non-dynamic MinecraftBlockUnit");
         } else {
-            throw new IllegalArgumentException("Tried to get non-constrained data " + data + " from non-dynamic MinecraftBlockUnit");
+            throw new IllegalArgumentException("Tried to get non-constrained data " + resolved + " from non-dynamic MinecraftBlockUnit");
         }
     }
 
     @Override
-    public <D> D getData(@NotNull DataBase<D> data) {
+    public <D> @Nullable D getData(@NotNull Feature.Identity<? extends DataBase<D>> data) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return null;
+        }
         D base = this.getBaseData(data);
         if (this.entity != null) {
-            return NeoForgeAttachmentData.applyModifiers(this.nexo, this.entity, data, base);
+            return NeoForgeAttachmentData.applyModifiers(this.nexo, this.entity, resolved, base);
         }
-        return MinecraftDataModifiers.apply(this, null, data, base);
+        return MinecraftDataModifiers.apply(this, null, resolved, base);
     }
 
     @Override
-    public <D> @NotNull BlockUnit setData(@NotNull DataBase<D> data, @Nullable D d) {
-        if (data instanceof DataBase.Constrained<?> constrained && this.feature.initialData().contains(constrained)) {
+    public <D> @NotNull BlockUnit setData(@NotNull Feature.Identity<? extends DataBase<D>> data, @Nullable D d) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return this;
+        }
+        if (resolved instanceof DataBase.Constrained<?> constrained && this.feature.initialData().contains(data)) {
             if (d == null) {
                 throw new IllegalArgumentException("Constrained state data cannot be null: " + constrained);
             }
             BlockState state = MinecraftUnit.setStateData(this.state, constrained, d);
             return this.applyState(state);
         } else if (this.entity != null) {
-            NeoForgeAttachmentData.setData(this.nexo, this.entity, data, d);
+            NeoForgeAttachmentData.setData(this.nexo, this.entity, resolved, d);
             return this;
-        } else if (data instanceof DataBase.Constrained<?>) {
-            throw new IllegalArgumentException("Tried to set non-initial constrained data " + data + " to non-dynamic MinecraftBlockUnit");
+        } else if (resolved instanceof DataBase.Constrained<?>) {
+            throw new IllegalArgumentException("Tried to set non-initial constrained data " + resolved + " to non-dynamic MinecraftBlockUnit");
         } else {
-            throw new IllegalArgumentException("Tried to set non-constrained data " + data + " to non-dynamic MinecraftBlockUnit");
+            throw new IllegalArgumentException("Tried to set non-constrained data " + resolved + " to non-dynamic MinecraftBlockUnit");
         }
     }
 
     @Override
-    public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull DataBase<D> data) {
-        if (this.entity != null) {
-            return NeoForgeAttachmentData.getModifiers(this.nexo, this.entity, data);
+    public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull Feature.Identity<? extends DataBase<D>> data) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return List.of();
         }
-        return MinecraftDataModifiers.getModifiers(this, null, data);
+        if (this.entity != null) {
+            return NeoForgeAttachmentData.getModifiers(this.nexo, this.entity, resolved);
+        }
+        return MinecraftDataModifiers.getModifiers(this, null, resolved);
     }
 
     @Override
-    public <D> @NotNull BlockUnit addModifier(@NotNull DataBase<D> data, @NotNull DataModifier<D> modifier) {
+    public <D> @NotNull BlockUnit addModifier(@NotNull Feature.Identity<? extends DataBase<D>> data, @NotNull DataModifier<D> modifier) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return this;
+        }
         if (this.entity != null) {
-            NeoForgeAttachmentData.addModifier(this.nexo, this.entity, data, modifier);
+            NeoForgeAttachmentData.addModifier(this.nexo, this.entity, resolved, modifier);
             return this;
         }
         if (modifier.persistent()) {
             throw new IllegalArgumentException("Cannot add persistent modifier to non-dynamic MinecraftBlockUnit");
         }
-        MinecraftDataModifiers.addTransient(this, data, modifier);
+        MinecraftDataModifiers.addTransient(this, resolved, modifier);
         return this;
     }
 
     @Override
-    public <D> @NotNull BlockUnit removeModifier(@NotNull DataBase<D> data, @NotNull Location id) {
+    public <D> @NotNull BlockUnit removeModifier(@NotNull Feature.Identity<? extends DataBase<D>> data, @NotNull Location id) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return this;
+        }
         if (this.entity != null) {
-            NeoForgeAttachmentData.removeModifier(this.nexo, this.entity, data, id);
+            NeoForgeAttachmentData.removeModifier(this.nexo, this.entity, resolved, id);
         } else {
-            MinecraftDataModifiers.removeTransient(this, data, id);
+            MinecraftDataModifiers.removeTransient(this, resolved, id);
         }
         return this;
     }
 
     @Override
-    public <D> @NotNull BlockUnit clearModifiers(@NotNull DataBase<D> data) {
+    public <D> @NotNull BlockUnit clearModifiers(@NotNull Feature.Identity<? extends DataBase<D>> data) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return this;
+        }
         if (this.entity != null) {
-            NeoForgeAttachmentData.clearModifiers(this.nexo, this.entity, data);
+            NeoForgeAttachmentData.clearModifiers(this.nexo, this.entity, resolved);
         } else {
-            MinecraftDataModifiers.clearTransient(this, data);
+            MinecraftDataModifiers.clearTransient(this, resolved);
         }
         return this;
     }

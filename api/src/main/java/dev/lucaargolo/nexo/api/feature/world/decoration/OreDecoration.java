@@ -19,17 +19,18 @@ import java.util.random.RandomGenerator;
 public final class OreDecoration extends DecorationBase {
 
     public OreDecoration(
+            @NotNull Feature.Identity<?> identity,
             @NotNull Placement placement,
             @NotNull OreRole role,
             @NotNull Set<@NotNull Location> biomes,
             @NotNull Set<@NotNull Location> worlds,
             @NotNull Set<Feature.@NotNull Tag> biomeTags
     ) {
-        super(role, Stage.UNDERGROUND, placement, biomes, worlds, biomeTags);
+        super(identity, role, Stage.UNDERGROUND, placement, biomes, worlds, biomeTags);
     }
 
-    private OreDecoration(@NotNull Builder builder) {
-        this(builder.placement, new OreRole(builder.targets, builder.veinSize, builder.airExposureDiscard), builder.biomes, builder.worlds, builder.biomeTags);
+    private OreDecoration(@NotNull Feature.Identity<?> identity, @NotNull Builder builder) {
+        this(identity, builder.placement, new OreRole(builder.targets, builder.veinSize, builder.airExposureDiscard), builder.biomes, builder.worlds, builder.biomeTags);
     }
 
     @Override
@@ -40,12 +41,15 @@ public final class OreDecoration extends DecorationBase {
         for (int i = 0; i < ore.veinSize(); i++) {
             BlockUnit current = world.getBlock(pos);
             if (current != null) {
-                for (Map.Entry<Feature.Tag, BlockBase> entry : ore.targets().entrySet()) {
+                for (Map.Entry<Feature.Tag, Feature.Identity<? extends BlockBase>> entry : ore.targets().entrySet()) {
                     if (!current.feature().is(entry.getKey())) {
                         continue;
                     }
                     if (random.nextFloat() >= ore.airExposureDiscard() || !exposed(world, pos)) {
-                        placed |= world.setBlock(pos, world.nexo().unit(entry.getValue()));
+                        BlockUnit unit = world.nexo().unit(entry.getValue());
+                        if (unit != null) {
+                            placed |= world.setBlock(pos, unit);
+                        }
                     }
                     break;
                 }
@@ -73,7 +77,7 @@ public final class OreDecoration extends DecorationBase {
 
     public static final class Builder {
 
-        private final @NotNull Map<Feature.@NotNull Tag, @NotNull BlockBase> targets = new LinkedHashMap<>();
+        private final @NotNull Map<Feature.@NotNull Tag, Feature.@NotNull Identity<? extends BlockBase>> targets = new LinkedHashMap<>();
         private int veinSize = 8;
         private float airExposureDiscard = 0.0F;
         private @NotNull Placement placement = Placement.uniform(8);
@@ -81,7 +85,7 @@ public final class OreDecoration extends DecorationBase {
         private final @NotNull Set<@NotNull Location> worlds = new LinkedHashSet<>();
         private final @NotNull Set<Feature.@NotNull Tag> biomeTags = new LinkedHashSet<>();
 
-        public @NotNull Builder targets(@NotNull Map<Feature.@NotNull Tag, @NotNull BlockBase> targets) {
+        public @NotNull Builder targets(@NotNull Map<Feature.@NotNull Tag, Feature.@NotNull Identity<? extends BlockBase>> targets) {
             this.targets.putAll(Objects.requireNonNull(targets, "targets"));
             return this;
         }
@@ -116,7 +120,7 @@ public final class OreDecoration extends DecorationBase {
             return this;
         }
 
-        public @NotNull Builder target(@NotNull Feature.Tag replaceTag, @NotNull BlockBase ore) {
+        public @NotNull Builder target(@NotNull Feature.Tag replaceTag, @NotNull Feature.Identity<? extends BlockBase> ore) {
             this.targets.put(Objects.requireNonNull(replaceTag, "replaceTag"), Objects.requireNonNull(ore, "ore"));
             return this;
         }
@@ -136,8 +140,8 @@ public final class OreDecoration extends DecorationBase {
             return this;
         }
 
-        public @NotNull OreDecoration build() {
-            return new OreDecoration(this);
+        public @NotNull OreDecoration build(@NotNull Feature.Identity<?> identity) {
+            return new OreDecoration(identity, this);
         }
 
     }

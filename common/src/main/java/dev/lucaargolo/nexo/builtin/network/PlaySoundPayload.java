@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.builtin.network;
 
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.data.BooleanData;
@@ -40,22 +41,23 @@ public record PlaySoundPayload(
             0L
     );
 
-    public static @NotNull DataBase<PlaySoundPayload> data() {
+    public static @NotNull DataBase<PlaySoundPayload> data(@NotNull Feature.Identity<?> identity) {
+        Nexo nexo = identity.nexo();
         return SimpleData.builder(INITIAL)
-                .field("playbackId", SimpleData.UUID, PlaySoundPayload::playbackId)
-                .field("sound", SimpleData.LOCATION, PlaySoundPayload::sound)
-                .nullableField("channel", SimpleData.LOCATION, PlaySoundPayload::channel)
-                .field("volume", FloatData.FLOAT, PlaySoundPayload::volume)
-                .field("pitch", FloatData.FLOAT, PlaySoundPayload::pitch)
-                .field("looping", BooleanData.BOOLEAN, PlaySoundPayload::looping)
-                .field("hasPosition", BooleanData.BOOLEAN, PlaySoundPayload::hasPosition)
-                .field("x", DoubleData.DOUBLE, PlaySoundPayload::x)
-                .field("y", DoubleData.DOUBLE, PlaySoundPayload::y)
-                .field("z", DoubleData.DOUBLE, PlaySoundPayload::z)
-                .field("entityId", IntegerData.INT, PlaySoundPayload::entityId)
-                .field("seed", LongData.LONG, PlaySoundPayload::seed)
+                .field("playbackId", SimpleData.uuid(nexo), PlaySoundPayload::playbackId)
+                .field("sound", SimpleData.location(nexo), PlaySoundPayload::sound)
+                .nullableField("channel", SimpleData.location(nexo), PlaySoundPayload::channel)
+                .field("volume", FloatData.get(nexo), PlaySoundPayload::volume)
+                .field("pitch", FloatData.get(nexo), PlaySoundPayload::pitch)
+                .field("looping", BooleanData.get(nexo), PlaySoundPayload::looping)
+                .field("hasPosition", BooleanData.get(nexo), PlaySoundPayload::hasPosition)
+                .field("x", DoubleData.get(nexo), PlaySoundPayload::x)
+                .field("y", DoubleData.get(nexo), PlaySoundPayload::y)
+                .field("z", DoubleData.get(nexo), PlaySoundPayload::z)
+                .field("entityId", IntegerData.get(nexo), PlaySoundPayload::entityId)
+                .field("seed", LongData.get(nexo), PlaySoundPayload::seed)
                 .apply(PlaySoundPayload::new)
-                .build();
+                .build(identity);
     }
 
     public static @NotNull PlaySoundPayload global(

@@ -46,22 +46,25 @@ public interface Ingredient<U extends Unit<?>> extends Predicate<U> {
         return custom(unitType, amount, true, candidate -> Objects.equals(candidate, unit) && hasEnough(candidate, amount), () -> List.of(unit));
     }
 
-    static <U extends Unit<?>> @NotNull Ingredient<U> feature(@NotNull Class<U> unitType, @NotNull Feature<?, U> feature, int amount) {
+    static <U extends Unit<?>> @NotNull Ingredient<U> feature(@NotNull Class<U> unitType, @NotNull Feature.Identity<? extends Feature<?, U>> feature, int amount) {
         Objects.requireNonNull(unitType, "unitType");
         Objects.requireNonNull(feature, "feature");
         validateAmount(amount);
-        return custom(unitType, amount, true, candidate -> Objects.equals(candidate.feature(), feature) && hasEnough(candidate, amount), List::of);
+        return custom(unitType, amount, true, candidate -> {
+            Feature<?, U> resolved = feature.orElse(null);
+            return resolved != null && Objects.equals(candidate.feature(), resolved) && hasEnough(candidate, amount);
+        }, List::of);
     }
 
-    static @NotNull Ingredient<ItemUnit> of(@NotNull ItemBase item) {
-        return of(item, 1);
+    static @NotNull Ingredient<ItemUnit> item(@NotNull Feature.Identity<? extends ItemBase> item) {
+        return item(item, 1);
     }
 
-    static @NotNull Ingredient<ItemUnit> of(@NotNull ItemBase item, int amount) {
+    static @NotNull Ingredient<ItemUnit> item(@NotNull Feature.Identity<? extends ItemBase> item, int amount) {
         return feature(ItemUnit.class, item, amount);
     }
 
-    static @NotNull Ingredient<FluidUnit> of(@NotNull FluidBase fluid, int amount) {
+    static @NotNull Ingredient<FluidUnit> fluid(@NotNull Feature.Identity<? extends FluidBase> fluid, int amount) {
         return feature(FluidUnit.class, fluid, amount);
     }
 
@@ -94,7 +97,8 @@ public interface Ingredient<U extends Unit<?>> extends Predicate<U> {
                 true,
                 candidate -> candidate.feature().is(tag) && hasEnough(candidate, amount),
                 () -> nexo.getFeatures(Feature.Type.ITEM, tag).stream()
-                        .map(item -> nexo.unit(item, amount))
+                        .map(item -> nexo.unit(item.identity(), amount))
+                        .filter(Objects::nonNull)
                         .toList()
         );
     }
@@ -114,7 +118,10 @@ public interface Ingredient<U extends Unit<?>> extends Predicate<U> {
                 candidate -> candidate.feature().is(tag) && hasEnough(candidate, amount),
                 () -> nexo.getFeatures(Feature.Type.FLUID, tag).stream()
                         .map(fluid -> {
-                            FluidUnit unit = nexo.unit(fluid);
+                            FluidUnit unit = nexo.unit(fluid.identity());
+                            if (unit == null) {
+                                return null;
+                            }
                             int diff = amount - unit.amount();
                             if (diff > 0) {
                                 return unit.increment(diff, unit.divisor());
@@ -123,6 +130,7 @@ public interface Ingredient<U extends Unit<?>> extends Predicate<U> {
                             }
                             return unit;
                         })
+                        .filter(Objects::nonNull)
                         .toList()
         );
     }

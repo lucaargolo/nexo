@@ -64,7 +64,7 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
     protected final @NotNull E entity;
 
     public MinecraftEntityUnit(@NotNull NexoMinecraft nexo, @NotNull EntityBase feature, @Nullable Role role, @NotNull E entity) {
-        super(nexo, feature, role);
+        super(nexo.minecraft(), feature, role);
         this.nexo = nexo;
         this.entity = entity;
     }
@@ -204,13 +204,21 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
     }
 
     @Override
-    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch, boolean looping) {
-        return this.nexo.getAudioHandler().playEntity(this.entity, this, sound, channel, volume, pitch, looping);
+    public @Nullable SoundUnit playSound(
+            @NotNull Feature.Identity<? extends SoundBase> sound,
+            @Nullable Key<Key.SoundChannel> channel,
+            float volume,
+            float pitch,
+            boolean looping
+    ) {
+        SoundBase resolved = sound.orElse(null);
+        return resolved != null ? this.nexo.getAudioHandler().playEntity(this.entity, this, resolved, channel, volume, pitch, looping) : null;
     }
 
     @Override
-    public @Nullable EmitterUnit spawnEmitter(@NotNull EmitterBase emitter, boolean force) {
-        return this.nexo.getParticleHandler().spawnEmitterEntity(this.entity, emitter, force);
+    public @Nullable EmitterUnit spawnEmitter(@NotNull Feature.Identity<? extends EmitterBase> emitter, boolean force) {
+        EmitterBase resolved = emitter.orElse(null);
+        return resolved != null ? this.nexo.getParticleHandler().spawnEmitterEntity(this.entity, resolved, force) : null;
     }
 
     protected @NotNull List<@NotNull DataBase<?>> attributeData() {
@@ -287,7 +295,7 @@ public abstract class MinecraftEntityUnit<E extends Entity> extends EntityUnit i
         Key<Key.FluidSound> soundKey = emptying ? fluidSounds.empty() : fluidSounds.fill();
         SoundUnit sound = soundKey != null ? fluid.feature().sound(soundKey, fluid) : null;
         if (sound != null) {
-            this.playSound(sound.feature(), sound.channel(), sound.volume(), sound.pitch(), sound.looping());
+            this.playSound(sound.feature().identity(), sound.channel(), sound.volume(), sound.pitch(), sound.looping());
         }
     }
 

@@ -127,7 +127,7 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
             @Nullable WorldGenLevel region,
             @Nullable BoundingBox bounds
     ) {
-        super(nexo, feature, role);
+        super(nexo.minecraft(), feature, role);
         this.nexo = nexo;
         this.level = level;
         this.accessor = region != null ? region : level;
@@ -174,14 +174,15 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     }
 
     @Override
-    public @Nullable Vector3i findBiome(@NotNull BiomeBase biome, @NotNull Vector3i origin, int radius) {
-        if (generating || !(this.level instanceof ServerLevel server)) {
+    public @Nullable Vector3i findBiome(@NotNull Feature.Identity<? extends BiomeBase> biome, @NotNull Vector3i origin, int radius) {
+        BiomeBase resolved = biome.orElse(null);
+        if (resolved == null || generating || !(this.level instanceof ServerLevel server)) {
             return null;
         }
         if (!server.getServer().isSameThread()) {
             return server.getServer().submit(() -> findBiome(biome, origin, radius)).join();
         }
-        ResourceKey<Biome> key = ResourceKey.create(Registries.BIOME, NexoMinecraft.rl(biome.location()));
+        ResourceKey<Biome> key = ResourceKey.create(Registries.BIOME, NexoMinecraft.rl(resolved.location()));
         var found = server.findClosestBiome3d(holder -> holder.is(key), new BlockPos(origin.x, origin.y, origin.z), radius, 32, 64);
         if (found == null) {
             return null;
@@ -191,14 +192,15 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     }
 
     @Override
-    public @Nullable Vector3i findStructure(@NotNull StructureBase structure, @NotNull Vector3i origin, int radius) {
-        if (generating || !(this.level instanceof ServerLevel server)) {
+    public @Nullable Vector3i findStructure(@NotNull Feature.Identity<? extends StructureBase> structure, @NotNull Vector3i origin, int radius) {
+        StructureBase resolved = structure.orElse(null);
+        if (resolved == null || generating || !(this.level instanceof ServerLevel server)) {
             return null;
         }
         if (!server.getServer().isSameThread()) {
             return server.getServer().submit(() -> findStructure(structure, origin, radius)).join();
         }
-        ResourceKey<Structure> key = ResourceKey.create(Registries.STRUCTURE, NexoMinecraft.rl(structure.location()));
+        ResourceKey<Structure> key = ResourceKey.create(Registries.STRUCTURE, NexoMinecraft.rl(resolved.location()));
         Optional<Holder.Reference<Structure>> holder = server.registryAccess().registryOrThrow(Registries.STRUCTURE).getHolder(key);
         if (holder.isEmpty()) {
             return null;
@@ -363,18 +365,22 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     }
 
     @Override
-    public boolean place(@NotNull DecorationBase decoration, @NotNull Vector3i origin, @NotNull RandomGenerator random) {
+    public boolean place(@NotNull Feature.Identity<? extends DecorationBase> decoration, @NotNull Vector3i origin, @NotNull RandomGenerator random) {
+        DecorationBase resolved = decoration.orElse(null);
+        if (resolved == null) {
+            return false;
+        }
         if (!generating && this.level instanceof ServerLevel server) {
             if (!server.getServer().isSameThread()) {
                 return server.getServer().submit(() -> place(decoration, origin, random)).join();
             }
-            ResourceKey<ConfiguredFeature<?, ?>> key = ResourceKey.create(Registries.CONFIGURED_FEATURE, NexoMinecraft.rl(decoration.location()));
+            ResourceKey<ConfiguredFeature<?, ?>> key = ResourceKey.create(Registries.CONFIGURED_FEATURE, NexoMinecraft.rl(resolved.location()));
             Optional<Holder.Reference<ConfiguredFeature<?, ?>>> holder = server.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE).getHolder(key);
             if (holder.isPresent()) {
                 return holder.get().value().place(server, server.getChunkSource().getGenerator(), RandomSource.create(random.nextLong()), new BlockPos(origin.x, origin.y, origin.z));
             }
         }
-        return decoration.generate(this, origin, random);
+        return resolved.generate(this, origin, random);
     }
 
     @Override
@@ -667,16 +673,17 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
     }
 
     @Override
-    public @NotNull LootUnit loot(@NotNull LootBase loot, @NotNull VaultProvider vaults, @Nullable Role role) {
+    public @Nullable LootUnit loot(@NotNull Feature.Identity<? extends LootBase> loot, @NotNull VaultProvider vaults, @Nullable Role role) {
         Objects.requireNonNull(loot, "loot");
         Objects.requireNonNull(vaults, "vaults");
-        return new MinecraftLootUnit(this.nexo, loot, role, this, vaults);
+        LootBase resolved = loot.orElse(null);
+        return resolved != null ? new MinecraftLootUnit(this.nexo, resolved, role, this, vaults) : null;
     }
 
     @Override
     public @Nullable SoundUnit playSound(
             @Nullable EntityUnit except,
-            @NotNull SoundBase sound,
+            @NotNull Feature.Identity<? extends SoundBase> sound,
             @NotNull Vector3d pos,
             @Nullable Key<Key.SoundChannel> channel,
             float volume,
@@ -686,13 +693,14 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
         if (generating) {
             throw new UnsupportedOperationException("Cannot play sounds during generation");
         }
-        return this.nexo.getAudioHandler().playWorld(this.level, except, sound, pos, channel, volume, pitch, looping);
+        SoundBase resolved = sound.orElse(null);
+        return resolved != null ? this.nexo.getAudioHandler().playWorld(this.level, except, resolved, pos, channel, volume, pitch, looping) : null;
     }
 
     @Override
     public @Nullable ParticleUnit spawnParticle(
             @Nullable EntityUnit except,
-            @NotNull ParticleBase particle,
+            @NotNull Feature.Identity<? extends ParticleBase> particle,
             @NotNull Vector3d pos,
             @NotNull Vector3d velocity,
             int count,
@@ -703,15 +711,22 @@ public abstract class MinecraftWorldUnit extends WorldUnit implements MinecraftU
         if (generating) {
             throw new UnsupportedOperationException("Cannot spawn particles during generation");
         }
-        return this.nexo.getParticleHandler().spawnWorld(this.level, except, particle, pos, velocity, count, spread, force, configurator);
+        ParticleBase resolved = particle.orElse(null);
+        return resolved != null ? this.nexo.getParticleHandler().spawnWorld(this.level, except, resolved, pos, velocity, count, spread, force, configurator) : null;
     }
 
     @Override
-    public @Nullable EmitterUnit spawnEmitter(@Nullable EntityUnit except, @NotNull EmitterBase emitter, @NotNull Vector3d pos, boolean force) {
+    public @Nullable EmitterUnit spawnEmitter(
+            @Nullable EntityUnit except,
+            @NotNull Feature.Identity<? extends EmitterBase> emitter,
+            @NotNull Vector3d pos,
+            boolean force
+    ) {
         if (generating) {
             throw new UnsupportedOperationException("Cannot spawn particle emitters during generation");
         }
-        return this.nexo.getParticleHandler().spawnEmitterWorld(this.level, except, emitter, pos, force);
+        EmitterBase resolved = emitter.orElse(null);
+        return resolved != null ? this.nexo.getParticleHandler().spawnEmitterWorld(this.level, except, resolved, pos, force) : null;
     }
 
     public final @Nullable Level liveLevel() {

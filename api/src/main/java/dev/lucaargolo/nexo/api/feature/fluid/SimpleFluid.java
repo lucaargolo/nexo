@@ -13,7 +13,8 @@ public class SimpleFluid extends FluidBase {
     private final @NotNull Location sprite;
     private final @NotNull Color color;
 
-    public SimpleFluid(@NotNull Location sprite, @NotNull Color color) {
+    public SimpleFluid(@NotNull Identity<?> identity, @NotNull Location sprite, @NotNull Color color) {
+        super(identity);
         this.sprite = sprite;
         this.color = color;
     }
@@ -29,7 +30,7 @@ public class SimpleFluid extends FluidBase {
     }
 
     @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
+    public @NotNull List<@NotNull Identity<? extends DataBase<?>>> initialData() {
         return List.of();
     }
 }

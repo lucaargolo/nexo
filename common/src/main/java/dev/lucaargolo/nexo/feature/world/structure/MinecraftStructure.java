@@ -68,9 +68,7 @@ public final class MinecraftStructure {
         if (existing != null) {
             return existing;
         }
-        StructureBase wrapped = new VanillaStructure();
-        MinecraftFeature.STRUCTURE.identify(nexo, wrapped, id, true);
-        return wrapped;
+        return MinecraftFeature.STRUCTURE.index(new VanillaStructure(MinecraftFeature.STRUCTURE.createIdentity(nexo, id, true)));
     }
 
     static StructureBase resolve(ResourceLocation id) {
@@ -82,6 +80,10 @@ public final class MinecraftStructure {
     }
 
     private static final class VanillaStructure extends StructureBase {
+
+        private VanillaStructure(@NotNull Feature.Identity<?> identity) {
+            super(identity);
+        }
 
         @Override
         public boolean generate(@NotNull WorldUnit world, @NotNull Vector3i origin, @NotNull Orientation orientation, @NotNull RandomGenerator random) {

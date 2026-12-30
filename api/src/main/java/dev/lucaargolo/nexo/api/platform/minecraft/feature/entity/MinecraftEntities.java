@@ -2,673 +2,675 @@ package dev.lucaargolo.nexo.api.platform.minecraft.feature.entity;
 
 import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.Nullable;
+import dev.lucaargolo.nexo.api.feature.Feature;
+import dev.lucaargolo.nexo.api.util.Location;
+import org.jetbrains.annotations.NotNull;
 
 @ApiStatus.NonExtendable
 public interface MinecraftEntities {
 
-    default @Nullable EntityBase acaciaBoat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> acaciaBoat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "acacia_boat"));
     }
 
-    default @Nullable EntityBase acaciaChestBoat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> acaciaChestBoat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "acacia_chest_boat"));
     }
 
-    default @Nullable EntityBase allay() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> allay() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "allay"));
     }
 
-    default @Nullable EntityBase areaEffectCloud() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> areaEffectCloud() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "area_effect_cloud"));
     }
 
-    default @Nullable EntityBase armadillo() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> armadillo() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "armadillo"));
     }
 
-    default @Nullable EntityBase armorStand() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> armorStand() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "armor_stand"));
     }
 
-    default @Nullable EntityBase arrow() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> arrow() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "arrow"));
     }
 
-    default @Nullable EntityBase axolotl() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> axolotl() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "axolotl"));
     }
 
-    default @Nullable EntityBase bambooChestRaft() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> bambooChestRaft() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "bamboo_chest_raft"));
     }
 
-    default @Nullable EntityBase bambooRaft() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> bambooRaft() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "bamboo_raft"));
     }
 
-    default @Nullable EntityBase bat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> bat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "bat"));
     }
 
-    default @Nullable EntityBase bee() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> bee() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "bee"));
     }
 
-    default @Nullable EntityBase birchBoat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> birchBoat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "birch_boat"));
     }
 
-    default @Nullable EntityBase birchChestBoat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> birchChestBoat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "birch_chest_boat"));
     }
 
-    default @Nullable EntityBase blaze() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> blaze() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "blaze"));
     }
 
-    default @Nullable EntityBase blockDisplay() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> blockDisplay() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "block_display"));
     }
 
-    default @Nullable EntityBase boat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> boat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "boat"));
     }
 
-    default @Nullable EntityBase bogged() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> bogged() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "bogged"));
     }
 
-    default @Nullable EntityBase breeze() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> breeze() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "breeze"));
     }
 
-    default @Nullable EntityBase breezeWindCharge() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> breezeWindCharge() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "breeze_wind_charge"));
     }
 
-    default @Nullable EntityBase camel() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> camel() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "camel"));
     }
 
-    default @Nullable EntityBase camelHusk() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> camelHusk() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "camel_husk"));
     }
 
-    default @Nullable EntityBase cat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> cat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "cat"));
     }
 
-    default @Nullable EntityBase caveSpider() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> caveSpider() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "cave_spider"));
     }
 
-    default @Nullable EntityBase cherryBoat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> cherryBoat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "cherry_boat"));
     }
 
-    default @Nullable EntityBase cherryChestBoat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> cherryChestBoat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "cherry_chest_boat"));
     }
 
-    default @Nullable EntityBase chestBoat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> chestBoat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "chest_boat"));
     }
 
-    default @Nullable EntityBase chestMinecart() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> chestMinecart() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "chest_minecart"));
     }
 
-    default @Nullable EntityBase chicken() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> chicken() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "chicken"));
     }
 
-    default @Nullable EntityBase cod() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> cod() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "cod"));
     }
 
-    default @Nullable EntityBase commandBlockMinecart() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> commandBlockMinecart() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "command_block_minecart"));
     }
 
-    default @Nullable EntityBase copperGolem() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> copperGolem() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "copper_golem"));
     }
 
-    default @Nullable EntityBase cow() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> cow() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "cow"));
     }
 
-    default @Nullable EntityBase creaking() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> creaking() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "creaking"));
     }
 
-    default @Nullable EntityBase creeper() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> creeper() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "creeper"));
     }
 
-    default @Nullable EntityBase cushion() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> cushion() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "cushion"));
     }
 
-    default @Nullable EntityBase darkOakBoat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> darkOakBoat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "dark_oak_boat"));
     }
 
-    default @Nullable EntityBase darkOakChestBoat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> darkOakChestBoat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "dark_oak_chest_boat"));
     }
 
-    default @Nullable EntityBase dolphin() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> dolphin() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "dolphin"));
     }
 
-    default @Nullable EntityBase donkey() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> donkey() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "donkey"));
     }
 
-    default @Nullable EntityBase dragonFireball() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> dragonFireball() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "dragon_fireball"));
     }
 
-    default @Nullable EntityBase drowned() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> drowned() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "drowned"));
     }
 
-    default @Nullable EntityBase egg() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> egg() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "egg"));
     }
 
-    default @Nullable EntityBase elderGuardian() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> elderGuardian() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "elder_guardian"));
     }
 
-    default @Nullable EntityBase endCrystal() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> endCrystal() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "end_crystal"));
     }
 
-    default @Nullable EntityBase enderDragon() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> enderDragon() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "ender_dragon"));
     }
 
-    default @Nullable EntityBase enderPearl() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> enderPearl() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "ender_pearl"));
     }
 
-    default @Nullable EntityBase enderman() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> enderman() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "enderman"));
     }
 
-    default @Nullable EntityBase endermite() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> endermite() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "endermite"));
     }
 
-    default @Nullable EntityBase evoker() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> evoker() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "evoker"));
     }
 
-    default @Nullable EntityBase evokerFangs() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> evokerFangs() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "evoker_fangs"));
     }
 
-    default @Nullable EntityBase experienceBottle() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> experienceBottle() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "experience_bottle"));
     }
 
-    default @Nullable EntityBase experienceOrb() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> experienceOrb() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "experience_orb"));
     }
 
-    default @Nullable EntityBase eyeOfEnder() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> eyeOfEnder() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "eye_of_ender"));
     }
 
-    default @Nullable EntityBase fallingBlock() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> fallingBlock() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "falling_block"));
     }
 
-    default @Nullable EntityBase fireball() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> fireball() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "fireball"));
     }
 
-    default @Nullable EntityBase fireworkRocket() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> fireworkRocket() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "firework_rocket"));
     }
 
-    default @Nullable EntityBase fishingBobber() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> fishingBobber() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "fishing_bobber"));
     }
 
-    default @Nullable EntityBase fox() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> fox() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "fox"));
     }
 
-    default @Nullable EntityBase frog() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> frog() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "frog"));
     }
 
-    default @Nullable EntityBase frostbite() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> frostbite() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "frostbite"));
     }
 
-    default @Nullable EntityBase furnaceMinecart() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> furnaceMinecart() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "furnace_minecart"));
     }
 
-    default @Nullable EntityBase ghast() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> ghast() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "ghast"));
     }
 
-    default @Nullable EntityBase giant() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> giant() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "giant"));
     }
 
-    default @Nullable EntityBase glowItemFrame() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> glowItemFrame() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "glow_item_frame"));
     }
 
-    default @Nullable EntityBase glowSquid() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> glowSquid() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "glow_squid"));
     }
 
-    default @Nullable EntityBase goat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> goat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "goat"));
     }
 
-    default @Nullable EntityBase guardian() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> guardian() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "guardian"));
     }
 
-    default @Nullable EntityBase happyGhast() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> happyGhast() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "happy_ghast"));
     }
 
-    default @Nullable EntityBase hoglin() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> hoglin() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "hoglin"));
     }
 
-    default @Nullable EntityBase hopperMinecart() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> hopperMinecart() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "hopper_minecart"));
     }
 
-    default @Nullable EntityBase horse() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> horse() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "horse"));
     }
 
-    default @Nullable EntityBase husk() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> husk() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "husk"));
     }
 
-    default @Nullable EntityBase iceBall() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> iceBall() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "ice_ball"));
     }
 
-    default @Nullable EntityBase illusioner() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> illusioner() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "illusioner"));
     }
 
-    default @Nullable EntityBase interaction() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> interaction() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "interaction"));
     }
 
-    default @Nullable EntityBase ironGolem() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> ironGolem() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "iron_golem"));
     }
 
-    default @Nullable EntityBase item() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> item() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "item"));
     }
 
-    default @Nullable EntityBase itemDisplay() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> itemDisplay() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "item_display"));
     }
 
-    default @Nullable EntityBase itemFrame() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> itemFrame() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "item_frame"));
     }
 
-    default @Nullable EntityBase jungleBoat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> jungleBoat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "jungle_boat"));
     }
 
-    default @Nullable EntityBase jungleChestBoat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> jungleChestBoat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "jungle_chest_boat"));
     }
 
-    default @Nullable EntityBase leashKnot() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> leashKnot() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "leash_knot"));
     }
 
-    default @Nullable EntityBase lightningBolt() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> lightningBolt() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "lightning_bolt"));
     }
 
-    default @Nullable EntityBase lingeringPotion() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> lingeringPotion() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "lingering_potion"));
     }
 
-    default @Nullable EntityBase llama() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> llama() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "llama"));
     }
 
-    default @Nullable EntityBase llamaSpit() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> llamaSpit() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "llama_spit"));
     }
 
-    default @Nullable EntityBase magmaCube() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> magmaCube() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "magma_cube"));
     }
 
-    default @Nullable EntityBase mangroveBoat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> mangroveBoat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "mangrove_boat"));
     }
 
-    default @Nullable EntityBase mangroveChestBoat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> mangroveChestBoat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "mangrove_chest_boat"));
     }
 
-    default @Nullable EntityBase mannequin() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> mannequin() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "mannequin"));
     }
 
-    default @Nullable EntityBase marker() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> marker() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "marker"));
     }
 
-    default @Nullable EntityBase minecart() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> minecart() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "minecart"));
     }
 
-    default @Nullable EntityBase mooshroom() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> mooshroom() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "mooshroom"));
     }
 
-    default @Nullable EntityBase mule() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> mule() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "mule"));
     }
 
-    default @Nullable EntityBase nautilus() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> nautilus() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "nautilus"));
     }
 
-    default @Nullable EntityBase oakBoat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> oakBoat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "oak_boat"));
     }
 
-    default @Nullable EntityBase oakChestBoat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> oakChestBoat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "oak_chest_boat"));
     }
 
-    default @Nullable EntityBase ocelot() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> ocelot() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "ocelot"));
     }
 
-    default @Nullable EntityBase ominousItemSpawner() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> ominousItemSpawner() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "ominous_item_spawner"));
     }
 
-    default @Nullable EntityBase painting() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> painting() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "painting"));
     }
 
-    default @Nullable EntityBase paleOakBoat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> paleOakBoat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "pale_oak_boat"));
     }
 
-    default @Nullable EntityBase paleOakChestBoat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> paleOakChestBoat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "pale_oak_chest_boat"));
     }
 
-    default @Nullable EntityBase panda() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> panda() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "panda"));
     }
 
-    default @Nullable EntityBase parched() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> parched() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "parched"));
     }
 
-    default @Nullable EntityBase parrot() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> parrot() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "parrot"));
     }
 
-    default @Nullable EntityBase phantom() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> phantom() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "phantom"));
     }
 
-    default @Nullable EntityBase pig() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> pig() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "pig"));
     }
 
-    default @Nullable EntityBase piglin() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> piglin() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "piglin"));
     }
 
-    default @Nullable EntityBase piglinBrute() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> piglinBrute() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "piglin_brute"));
     }
 
-    default @Nullable EntityBase pillager() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> pillager() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "pillager"));
     }
 
-    default @Nullable EntityBase player() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> player() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "player"));
     }
 
-    default @Nullable EntityBase polarBear() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> polarBear() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "polar_bear"));
     }
 
-    default @Nullable EntityBase poplarBoat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> poplarBoat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "poplar_boat"));
     }
 
-    default @Nullable EntityBase poplarChestBoat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> poplarChestBoat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "poplar_chest_boat"));
     }
 
-    default @Nullable EntityBase potion() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> potion() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "potion"));
     }
 
-    default @Nullable EntityBase pufferfish() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> pufferfish() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "pufferfish"));
     }
 
-    default @Nullable EntityBase rabbit() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> rabbit() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "rabbit"));
     }
 
-    default @Nullable EntityBase ravager() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> ravager() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "ravager"));
     }
 
-    default @Nullable EntityBase salmon() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> salmon() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "salmon"));
     }
 
-    default @Nullable EntityBase sheep() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> sheep() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "sheep"));
     }
 
-    default @Nullable EntityBase shulker() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> shulker() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "shulker"));
     }
 
-    default @Nullable EntityBase shulkerBullet() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> shulkerBullet() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "shulker_bullet"));
     }
 
-    default @Nullable EntityBase silverfish() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> silverfish() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "silverfish"));
     }
 
-    default @Nullable EntityBase skeleton() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> skeleton() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "skeleton"));
     }
 
-    default @Nullable EntityBase skeletonHorse() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> skeletonHorse() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "skeleton_horse"));
     }
 
-    default @Nullable EntityBase slime() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> slime() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "slime"));
     }
 
-    default @Nullable EntityBase smallFireball() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> smallFireball() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "small_fireball"));
     }
 
-    default @Nullable EntityBase sniffer() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> sniffer() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "sniffer"));
     }
 
-    default @Nullable EntityBase snowGolem() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> snowGolem() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "snow_golem"));
     }
 
-    default @Nullable EntityBase snowball() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> snowball() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "snowball"));
     }
 
-    default @Nullable EntityBase spawnerMinecart() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> spawnerMinecart() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "spawner_minecart"));
     }
 
-    default @Nullable EntityBase spectralArrow() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> spectralArrow() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "spectral_arrow"));
     }
 
-    default @Nullable EntityBase spider() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> spider() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "spider"));
     }
 
-    default @Nullable EntityBase splashPotion() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> splashPotion() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "splash_potion"));
     }
 
-    default @Nullable EntityBase spruceBoat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> spruceBoat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "spruce_boat"));
     }
 
-    default @Nullable EntityBase spruceChestBoat() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> spruceChestBoat() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "spruce_chest_boat"));
     }
 
-    default @Nullable EntityBase squid() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> squid() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "squid"));
     }
 
-    default @Nullable EntityBase stray() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> stray() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "stray"));
     }
 
-    default @Nullable EntityBase strider() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> strider() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "strider"));
     }
 
-    default @Nullable EntityBase sulfurCube() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> sulfurCube() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "sulfur_cube"));
     }
 
-    default @Nullable EntityBase tadpole() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> tadpole() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "tadpole"));
     }
 
-    default @Nullable EntityBase textDisplay() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> textDisplay() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "text_display"));
     }
 
-    default @Nullable EntityBase tnt() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> tnt() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "tnt"));
     }
 
-    default @Nullable EntityBase tntMinecart() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> tntMinecart() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "tnt_minecart"));
     }
 
-    default @Nullable EntityBase traderLlama() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> traderLlama() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "trader_llama"));
     }
 
-    default @Nullable EntityBase trident() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> trident() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "trident"));
     }
 
-    default @Nullable EntityBase tropicalFish() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> tropicalFish() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "tropical_fish"));
     }
 
-    default @Nullable EntityBase turtle() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> turtle() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "turtle"));
     }
 
-    default @Nullable EntityBase vex() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> vex() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "vex"));
     }
 
-    default @Nullable EntityBase villager() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> villager() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "villager"));
     }
 
-    default @Nullable EntityBase vindicator() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> vindicator() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "vindicator"));
     }
 
-    default @Nullable EntityBase wanderingTrader() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> wanderingTrader() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "wandering_trader"));
     }
 
-    default @Nullable EntityBase warden() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> warden() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "warden"));
     }
 
-    default @Nullable EntityBase windCharge() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> windCharge() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "wind_charge"));
     }
 
-    default @Nullable EntityBase witch() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> witch() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "witch"));
     }
 
-    default @Nullable EntityBase wither() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> wither() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "wither"));
     }
 
-    default @Nullable EntityBase witherSkeleton() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> witherSkeleton() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "wither_skeleton"));
     }
 
-    default @Nullable EntityBase witherSkull() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> witherSkull() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "wither_skull"));
     }
 
-    default @Nullable EntityBase wolf() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> wolf() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "wolf"));
     }
 
-    default @Nullable EntityBase zoglin() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> zoglin() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "zoglin"));
     }
 
-    default @Nullable EntityBase zombie() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> zombie() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "zombie"));
     }
 
-    default @Nullable EntityBase zombieHorse() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> zombieHorse() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "zombie_horse"));
     }
 
-    default @Nullable EntityBase zombieNautilus() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> zombieNautilus() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "zombie_nautilus"));
     }
 
-    default @Nullable EntityBase zombieVillager() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> zombieVillager() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "zombie_villager"));
     }
 
-    default @Nullable EntityBase zombifiedPiglin() {
-        return null;
+    default @NotNull Feature.Identity<EntityBase> zombifiedPiglin() {
+        return Feature.Identity.unbound(Feature.Type.ENTITY, Location.of("minecraft", "zombified_piglin"));
     }
 
 }

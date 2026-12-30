@@ -22,13 +22,14 @@ public final class SimpleBiome extends BiomeBase {
     private final @Nullable Key<Key.BiomePrecipitation> precipitation;
     private final @NotNull Map<@NotNull Key<Key.BiomeColor>, @NotNull Color> colors;
     private final @NotNull Map<@NotNull Key<Key.BiomeSound>, @NotNull SoundUnit> sounds;
-    private final @Nullable BlockBase surface;
-    private final @Nullable BlockBase subsurface;
+    private final @Nullable Identity<? extends BlockBase> surface;
+    private final @Nullable Identity<? extends BlockBase> subsurface;
     private final int depth;
     private final @NotNull List<@NotNull Spawn> spawns;
     private final @NotNull List<@NotNull Placement> placements;
 
-    private SimpleBiome(@NotNull Builder builder) {
+    private SimpleBiome(@NotNull Identity<?> identity, @NotNull Builder builder) {
+        super(identity);
         this.temperature = builder.temperature;
         this.humidity = builder.humidity;
         this.precipitation = builder.precipitation;
@@ -58,12 +59,12 @@ public final class SimpleBiome extends BiomeBase {
 
     @Override
     public @Nullable BlockBase surface() {
-        return surface;
+        return surface != null ? surface.orElse(null) : null;
     }
 
     @Override
     public @Nullable BlockBase subsurface() {
-        return subsurface;
+        return subsurface != null ? subsurface.orElse(null) : null;
     }
 
     @Override
@@ -102,8 +103,8 @@ public final class SimpleBiome extends BiomeBase {
         private @Nullable Key<Key.BiomePrecipitation> precipitation;
         private final @NotNull Map<@NotNull Key<Key.BiomeColor>, @NotNull Color> colors = new LinkedHashMap<>();
         private final @NotNull Map<@NotNull Key<Key.BiomeSound>, @NotNull SoundUnit> sounds = new LinkedHashMap<>();
-        private @Nullable BlockBase surface;
-        private @Nullable BlockBase subsurface;
+        private @Nullable Identity<? extends BlockBase> surface;
+        private @Nullable Identity<? extends BlockBase> subsurface;
         private int depth = 3;
         private final @NotNull List<@NotNull Spawn> spawns = new ArrayList<>();
         private final @NotNull List<@NotNull Placement> placements = new ArrayList<>();
@@ -119,7 +120,7 @@ public final class SimpleBiome extends BiomeBase {
             return this;
         }
 
-        public @NotNull Builder surface(@NotNull BlockBase surface, @Nullable BlockBase subsurface, int depth) {
+        public @NotNull Builder surface(@NotNull Identity<? extends BlockBase> surface, @Nullable Identity<? extends BlockBase> subsurface, int depth) {
             if (depth < 0) {
                 throw new IllegalArgumentException("Negative subsurface depth");
             }
@@ -148,7 +149,13 @@ public final class SimpleBiome extends BiomeBase {
             return spawn(new Spawn(entity, category, weight, minCount, maxCount));
         }
 
-        public @NotNull Builder spawn(@NotNull EntityBase entity, @NotNull Key<Key.SpawnCategory> category, int weight, int minCount, int maxCount) {
+        public @NotNull Builder spawn(
+                @NotNull Identity<? extends EntityBase> entity,
+                @NotNull Key<Key.SpawnCategory> category,
+                int weight,
+                int minCount,
+                int maxCount
+        ) {
             return spawn(new Spawn(entity.location(), category, weight, minCount, maxCount));
         }
 
@@ -157,8 +164,8 @@ public final class SimpleBiome extends BiomeBase {
             return this;
         }
 
-        public @NotNull SimpleBiome build() {
-            return new SimpleBiome(this);
+        public @NotNull SimpleBiome build(@NotNull Identity<?> identity) {
+            return new SimpleBiome(identity, this);
         }
 
     }

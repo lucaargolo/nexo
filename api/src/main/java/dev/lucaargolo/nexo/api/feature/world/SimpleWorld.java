@@ -22,11 +22,12 @@ public class SimpleWorld extends WorldBase {
     private final @Nullable BiomeProvider biomes;
     private final @NotNull TerrainGenerator terrain;
 
-    public SimpleWorld() {
-        this(builder());
+    public SimpleWorld(@NotNull Identity<?> identity) {
+        this(identity, builder());
     }
 
-    private SimpleWorld(@NotNull Builder builder) {
+    private SimpleWorld(@NotNull Identity<?> identity, @NotNull Builder builder) {
+        super(identity);
         this.minY = builder.minY;
         this.maxY = builder.maxY;
         this.seaLevel = builder.seaLevel;
@@ -76,7 +77,7 @@ public class SimpleWorld extends WorldBase {
     }
 
     @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
+    public @NotNull List<@NotNull Identity<? extends DataBase<?>>> initialData() {
         return List.of();
     }
 
@@ -175,8 +176,8 @@ public class SimpleWorld extends WorldBase {
             return this;
         }
 
-        public @NotNull SimpleWorld build() {
-            return new SimpleWorld(this);
+        public @NotNull SimpleWorld build(@NotNull Identity<?> identity) {
+            return new SimpleWorld(identity, this);
         }
 
     }

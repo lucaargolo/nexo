@@ -1,6 +1,7 @@
 package dev.lucaargolo.test.test;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.feature.test.SimpleTest;
@@ -14,6 +15,7 @@ import dev.lucaargolo.test.util.ModelTestHelper;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.Objects;
 
 import static dev.lucaargolo.test.util.ModelTestHelper.model;
 import static dev.lucaargolo.test.util.ModelTestHelper.registerBlock;
@@ -36,7 +38,7 @@ public final class ObjModelTest {
 
     private ObjModelTest() {}
 
-    public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
+    public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
         // Portable OBJ blocks (BlockItem reuses the block model)
         registerBlock(nexo, category, BLOCK_OBJ_TEXTURED, model(nexo, NexoTestMod.id("models/obj/obj_textured.obj")));
         registerBlock(nexo, category, BLOCK_OBJ_VERTEX_COLORS, model(nexo, NexoTestMod.id("models/obj/obj_vertex_colors.obj")));
@@ -48,10 +50,11 @@ public final class ObjModelTest {
             registerBlock(nexo, category, BLOCK_OBJ_MINECRAFT_MIXED, model(nexo, NexoTestMod.id("models/obj/obj_minecraft_mixed.obj")));
         }
 
-        ScreenBase<Text> portableItemsScreen = ModelTestHelper.registerItemsScreen(nexo, NexoTestMod.id("obj_items_screen"), 4);
+        Feature.Identity<ScreenBase<Text>> portableItemsScreen = ModelTestHelper.registerItemsScreen(nexo, NexoTestMod.id("obj_items_screen"), 4);
 
         // Portable OBJ tests
-        nexo.registerFeature(SimpleTest.client()
+        Location blocksTestId = NexoTestMod.id("obj_model_blocks");
+        nexo.registerFeature(Feature.Type.TEST, blocksTestId, id -> SimpleTest.client()
                 .resolution(400, 160)
                 .onClient(ctx -> {
                     int[] xs = {-3, -1, 1, 3};
@@ -70,9 +73,10 @@ public final class ObjModelTest {
                     ImageAssertions.assertNotBlank(shot, "Portable OBJ block models screenshot must not be blank");
                     ImageAssertions.assertMatchesGolden(ctx.nexo(), "obj_model/blocks", shot);
                 })
-                .build(), NexoTestMod.id("obj_model_blocks"));
+                .build(id));
 
-        nexo.registerFeature(SimpleTest.client()
+        Location itemsUiTestId = NexoTestMod.id("obj_model_items_ui");
+        nexo.registerFeature(Feature.Type.TEST, itemsUiTestId, id -> SimpleTest.client()
                 .resolution(192, 64)
                 .onClient(ctx -> {
                     ctx.setFov(70.0F);
@@ -84,7 +88,7 @@ public final class ObjModelTest {
                         ctx.runCommand("item replace entity @p hotbar." + i + " with " + PORTABLE_BLOCKS.get(i));
                     }
                     ctx.waitTicks(10);
-                    ctx.openScreen(ctx.nexo().unit(portableItemsScreen));
+                    ctx.openScreen(Objects.requireNonNull(ctx.nexo().unit(portableItemsScreen)));
                     ctx.waitTicks(10);
                     ctx.waitFrames(8);
 
@@ -92,13 +96,14 @@ public final class ObjModelTest {
                     ImageAssertions.assertNotBlank(shot, "Portable OBJ item models GUI screenshot must not be blank");
                     ImageAssertions.assertMatchesGolden(ctx.nexo(), "obj_model/items_ui", shot);
                 })
-                .build(), NexoTestMod.id("obj_model_items_ui"));
+                .build(id));
 
         // Minecraft-specific OBJ tests
         if (nexo.getPlatform().is("minecraft")) {
-            ScreenBase<Text> minecraftItemsScreen = ModelTestHelper.registerItemsScreen(nexo, NexoTestMod.id("obj_minecraft_items_screen"), 2);
+            Feature.Identity<ScreenBase<Text>> minecraftItemsScreen = ModelTestHelper.registerItemsScreen(nexo, NexoTestMod.id("obj_minecraft_items_screen"), 2);
 
-            nexo.registerFeature(SimpleTest.client()
+            Location mcBlocksTestId = NexoTestMod.id("obj_model_minecraft_blocks");
+            nexo.registerFeature(Feature.Type.TEST, mcBlocksTestId, id -> SimpleTest.client()
                     .resolution(240, 160)
                     .onClient(ctx -> {
                         int[] xs = {-1, 1};
@@ -117,9 +122,10 @@ public final class ObjModelTest {
                         ImageAssertions.assertNotBlank(shot, "Minecraft OBJ block models screenshot must not be blank");
                         ImageAssertions.assertMatchesGolden(ctx.nexo(), "obj_model/minecraft_blocks", shot);
                     })
-                    .build(), NexoTestMod.id("obj_model_minecraft_blocks"));
+                    .build(id));
 
-            nexo.registerFeature(SimpleTest.client()
+            Location mcItemsUiTestId = NexoTestMod.id("obj_model_minecraft_items_ui");
+            nexo.registerFeature(Feature.Type.TEST, mcItemsUiTestId, id -> SimpleTest.client()
                     .resolution(128, 64)
                     .onClient(ctx -> {
                         ctx.setFov(70.0F);
@@ -131,7 +137,7 @@ public final class ObjModelTest {
                             ctx.runCommand("item replace entity @p hotbar." + i + " with " + MINECRAFT_BLOCKS.get(i));
                         }
                         ctx.waitTicks(10);
-                        ctx.openScreen(ctx.nexo().unit(minecraftItemsScreen));
+                        ctx.openScreen(Objects.requireNonNull(ctx.nexo().unit(minecraftItemsScreen)));
                         ctx.waitTicks(10);
                         ctx.waitFrames(8);
 
@@ -139,7 +145,7 @@ public final class ObjModelTest {
                         ImageAssertions.assertNotBlank(shot, "Minecraft OBJ item models GUI screenshot must not be blank");
                         ImageAssertions.assertMatchesGolden(ctx.nexo(), "obj_model/minecraft_items_ui", shot);
                     })
-                    .build(), NexoTestMod.id("obj_model_minecraft_items_ui"));
+                    .build(id));
         }
     }
 

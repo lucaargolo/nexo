@@ -17,6 +17,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Iterator;
+import java.util.Objects;
 import java.util.stream.IntStream;
 
 public class NeoForgeFluidHandlerVault implements Vault<FluidUnit> {
@@ -33,7 +34,7 @@ public class NeoForgeFluidHandlerVault implements Vault<FluidUnit> {
     public NeoForgeFluidHandlerVault(@NotNull NexoMinecraft nexo, @NotNull IFluidHandler handler, @Nullable ItemStack itemStack) {
         this.nexo = nexo;
         this.handler = handler;
-        FluidUnit water = nexo.unit(MinecraftFeature.FLUID.convert(nexo, Fluids.WATER));
+        FluidUnit water = Objects.requireNonNull(nexo.unit(MinecraftFeature.FLUID.convert(nexo, Fluids.WATER).identity()));
         this.empty = water.decrement(water.amount(), water.divisor());
         this.itemStack = itemStack;
     }

@@ -15,27 +15,31 @@ public interface DataProvider<P> {
 
     @NotNull List<@NotNull DataBase<?>> data();
 
-    <D> @Nullable D getData(@NotNull DataBase<D> data);
+    <D> @Nullable D getData(@NotNull Feature.Identity<? extends DataBase<D>> data);
 
-    default <D> @Nullable D getBaseData(@NotNull DataBase<D> data) {
+    default <D> @Nullable D getBaseData(@NotNull Feature.Identity<? extends DataBase<D>> data) {
         return this.getData(data);
     }
 
-    <D> @NotNull P setData(@NotNull DataBase<D> data, @Nullable D d);
+    <D> @NotNull P setData(@NotNull Feature.Identity<? extends DataBase<D>> data, @Nullable D d);
 
-    default @NotNull <D> P withData(@NotNull DataBase<D> data, @NotNull Function<D, D> function) {
+    default @NotNull <D> P withData(@NotNull Feature.Identity<? extends DataBase<D>> data, @NotNull Function<D, D> function) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return setData(data, null);
+        }
         D d = this.getBaseData(data);
         if (d == null) {
-            d = data.initial();
+            d = resolved.initial();
         }
         return this.setData(data, function.apply(d));
     }
 
-    default <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull DataBase<D> data) {
+    default <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull Feature.Identity<? extends DataBase<D>> data) {
         return List.of();
     }
 
-    default <D> @Nullable DataModifier<D> getModifier(@NotNull DataBase<D> data, @NotNull Location id) {
+    default <D> @Nullable DataModifier<D> getModifier(@NotNull Feature.Identity<? extends DataBase<D>> data, @NotNull Location id) {
         Objects.requireNonNull(id, "id");
         for (DataModifier<D> modifier : this.getModifiers(data)) {
             if (modifier.id().equals(id)) {
@@ -45,14 +49,14 @@ public interface DataProvider<P> {
         return null;
     }
 
-    default <D> boolean hasModifier(@NotNull DataBase<D> data, @NotNull Location id) {
+    default <D> boolean hasModifier(@NotNull Feature.Identity<? extends DataBase<D>> data, @NotNull Location id) {
         return this.getModifier(data, id) != null;
     }
 
-    <D> @NotNull P addModifier(@NotNull DataBase<D> data, @NotNull DataModifier<D> modifier);
+    <D> @NotNull P addModifier(@NotNull Feature.Identity<? extends DataBase<D>> data, @NotNull DataModifier<D> modifier);
 
-    <D> @NotNull P removeModifier(@NotNull DataBase<D> data, @NotNull Location id);
+    <D> @NotNull P removeModifier(@NotNull Feature.Identity<? extends DataBase<D>> data, @NotNull Location id);
 
-    <D> @NotNull P clearModifiers(@NotNull DataBase<D> data);
+    <D> @NotNull P clearModifiers(@NotNull Feature.Identity<? extends DataBase<D>> data);
 
 }

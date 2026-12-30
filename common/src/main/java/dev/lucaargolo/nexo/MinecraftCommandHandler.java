@@ -156,7 +156,8 @@ public abstract class MinecraftCommandHandler {
             builder = LiteralArgumentBuilder.literal(Objects.requireNonNull(node.literal()));
         } else {
             String name = Objects.requireNonNull(node.argumentName(), "Command argument has no name");
-            DataBase<?> argument = Objects.requireNonNull(node.argument(), "Command node is neither a literal nor an argument");
+            var argumentIdentity = Objects.requireNonNull(node.argument(), "Command node is neither a literal nor an argument");
+            DataBase<?> argument = argumentIdentity.orElse(null);
             RequiredArgumentBuilder<S, String> required = RequiredArgumentBuilder.argument(name, StringArgumentType.string());
             if (argument instanceof DataBase.Constrained<?> constrained) {
                 required.suggests((context, suggestions) -> {

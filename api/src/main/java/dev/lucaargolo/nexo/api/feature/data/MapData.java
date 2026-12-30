@@ -13,20 +13,25 @@ import java.util.Objects;
 
 public final class MapData<K, V> extends DataBase<@NotNull Map<@NotNull K, @NotNull V>> {
 
-    private final @NotNull DataBase<@NotNull K> keyData;
-    private final @NotNull DataBase<@NotNull V> valueData;
+    private final @NotNull Identity<? extends DataBase<@NotNull K>> keyData;
+    private final @NotNull Identity<? extends DataBase<@NotNull V>> valueData;
 
-    public MapData(@NotNull DataBase<@NotNull K> keyData, @NotNull DataBase<@NotNull V> valueData) {
+    public MapData(
+            @NotNull Identity<?> identity,
+            @NotNull Identity<? extends DataBase<@NotNull K>> keyData,
+            @NotNull Identity<? extends DataBase<@NotNull V>> valueData
+    ) {
+        super(identity);
         this.keyData = Objects.requireNonNull(keyData, "keyData");
         this.valueData = Objects.requireNonNull(valueData, "valueData");
     }
 
     public @NotNull DataBase<@NotNull K> keyData() {
-        return this.keyData;
+        return this.keyData.get();
     }
 
     public @NotNull DataBase<@NotNull V> valueData() {
-        return this.valueData;
+        return this.valueData.get();
     }
 
     @Override
@@ -40,8 +45,8 @@ public final class MapData<K, V> extends DataBase<@NotNull Map<@NotNull K, @NotN
         int bytes = Integer.BYTES;
         int index = 0;
         for (Map.Entry<K, V> entry : value.entrySet()) {
-            ByteBuffer keyBuffer = this.keyData.write(entry.getKey());
-            ByteBuffer valueBuffer = this.valueData.write(entry.getValue());
+            ByteBuffer keyBuffer = this.keyData().write(entry.getKey());
+            ByteBuffer valueBuffer = this.valueData().write(entry.getValue());
             buffers[index++] = keyBuffer;
             buffers[index++] = valueBuffer;
             bytes += keyBuffer.remaining() + valueBuffer.remaining();
@@ -60,8 +65,8 @@ public final class MapData<K, V> extends DataBase<@NotNull Map<@NotNull K, @NotN
         int size = buffer.getInt();
         Map<K, V> result = new LinkedHashMap<>(size);
         for (int index = 0; index < size; index++) {
-            K key = this.keyData.read(buffer);
-            V val = this.valueData.read(buffer);
+            K key = this.keyData().read(buffer);
+            V val = this.valueData().read(buffer);
             result.put(key, val);
         }
         return Collections.unmodifiableMap(result);
@@ -72,8 +77,8 @@ public final class MapData<K, V> extends DataBase<@NotNull Map<@NotNull K, @NotN
         JsonArray array = new JsonArray(value.size());
         for (Map.Entry<K, V> entry : value.entrySet()) {
             JsonObject pair = new JsonObject();
-            pair.add("key", this.keyData.serialize(entry.getKey()));
-            pair.add("value", this.valueData.serialize(entry.getValue()));
+            pair.add("key", this.keyData().serialize(entry.getKey()));
+            pair.add("value", this.valueData().serialize(entry.getValue()));
             array.add(pair);
         }
         return array;
@@ -85,7 +90,7 @@ public final class MapData<K, V> extends DataBase<@NotNull Map<@NotNull K, @NotN
         Map<K, V> result = new LinkedHashMap<>(array.size());
         for (JsonElement item : array) {
             JsonObject pair = item.getAsJsonObject();
-            result.put(this.keyData.deserialize(pair.get("key")), this.valueData.deserialize(pair.get("value")));
+            result.put(this.keyData().deserialize(pair.get("key")), this.valueData().deserialize(pair.get("value")));
         }
         return Collections.unmodifiableMap(result);
     }

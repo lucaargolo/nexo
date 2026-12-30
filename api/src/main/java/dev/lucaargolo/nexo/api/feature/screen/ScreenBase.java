@@ -16,19 +16,20 @@ import java.util.function.Supplier;
 
 public abstract class ScreenBase<D> extends Feature<ScreenBase<D>, ScreenUnit<D>> implements Renderer<Graphics2D, ScreenUnit<D>> {
 
-    private final @NotNull DataBase<D> data;
+    private final @NotNull Feature.Identity<? extends DataBase<D>> data;
 
-    public ScreenBase(@NotNull DataBase<D> data) {
+    public ScreenBase(@NotNull Feature.Identity<?> identity, @NotNull Feature.Identity<? extends DataBase<D>> data) {
+        super(identity);
         this.data = data;
     }
 
-    public ScreenBase(@NotNull Supplier<Role> role, @NotNull DataBase<D> data) {
-        super(role);
+    public ScreenBase(@NotNull Feature.Identity<?> identity, @NotNull Supplier<Role> role, @NotNull Feature.Identity<? extends DataBase<D>> data) {
+        super(identity, role);
         this.data = data;
     }
 
     public final @NotNull DataBase<D> data() {
-        return data;
+        return data.get();
     }
 
     @Override
@@ -38,6 +39,10 @@ public abstract class ScreenBase<D> extends Feature<ScreenBase<D>, ScreenUnit<D>
 
     @Override
     public void render(@NotNull ScreenUnit<D> unit, @NotNull Graphics2D graphics2D) {}
+
+    public final @NotNull Feature.Identity<? extends DataBase<D>> dataIdentity() {
+        return data;
+    }
 
     public void build(@NotNull ScreenUnit<D> unit) {}
 

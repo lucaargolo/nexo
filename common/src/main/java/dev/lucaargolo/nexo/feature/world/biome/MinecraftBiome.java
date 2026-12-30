@@ -49,13 +49,11 @@ public class MinecraftBiome extends BiomeBase {
     private static final @NotNull Color DEFAULT_SKY_COLOR = Color.ofRgb(0x78A7FF);
 
     private MinecraftBiome(@NotNull NexoMinecraft nexo, @NotNull Holder<Biome> holder) {
-        super(MinecraftRoleType.uncraft(nexo, Type.BIOME, holder));
-        MinecraftFeature.BIOME.identifyMinecraft(nexo, this, holder);
+        super(MinecraftFeature.BIOME.createMinecraftIdentity(nexo, holder), MinecraftRoleType.uncraft(nexo, Type.BIOME, holder));
     }
 
     private MinecraftBiome(@NotNull NexoMinecraft nexo, @NotNull Location location) {
-        super(() -> null);
-        MinecraftFeature.BIOME.identify(nexo, this, location, true);
+        super(MinecraftFeature.BIOME.createIdentity(nexo, location, true), () -> null);
     }
 
     @Override
@@ -121,7 +119,7 @@ public class MinecraftBiome extends BiomeBase {
             return null;
         }
         SoundBase sound = MinecraftFeature.SOUND.convert((NexoMinecraft) nexo(), holder.value());
-        return nexo().unit(sound);
+        return nexo().unit(sound.identity());
     }
 
     @Override

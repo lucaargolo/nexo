@@ -17,8 +17,8 @@ import org.joml.Vector3i;
 public abstract class BlockUnit extends Unit<BlockBase> implements DataProvider<BlockUnit>, VaultProvider {
 
     @ApiStatus.Internal
-    protected BlockUnit(@NotNull Nexo nexo, @NotNull BlockBase feature, @Nullable Role role) {
-        super(nexo, feature, role);
+    protected BlockUnit(@NotNull Nexo.Platform platform, @NotNull BlockBase feature, @Nullable Role role) {
+        super(platform, feature, role);
     }
 
     public abstract @Nullable WorldUnit world();

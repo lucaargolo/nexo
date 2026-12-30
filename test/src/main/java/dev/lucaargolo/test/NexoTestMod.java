@@ -1,6 +1,7 @@
 package dev.lucaargolo.test;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.item.SimpleItemCategory;
 import dev.lucaargolo.nexo.api.resource.Resource;
@@ -10,6 +11,7 @@ import dev.lucaargolo.test.test.BlockLightTest;
 import dev.lucaargolo.test.test.BlockPropertyTest;
 import dev.lucaargolo.test.test.BlockShapeTest;
 import dev.lucaargolo.test.test.BlockSignalTest;
+import dev.lucaargolo.test.test.FeatureDeferredTest;
 import dev.lucaargolo.test.test.GltfModelTest;
 import dev.lucaargolo.test.test.ItemPropertyTest;
 import dev.lucaargolo.test.test.LootTest;
@@ -36,7 +38,9 @@ public class NexoTestMod {
         nexo.registerResource(Resource.Type.IMAGE, id("custom_jpeg"));
         nexo.registerResource(Resource.Type.IMAGE, id("custom_webp"));
 
-        ItemCategoryBase category = nexo.registerFeature(new SimpleItemCategory(), id("test"));
+        Location categoryId = id("test");
+        Feature.Identity<ItemCategoryBase> category = nexo.registerFeature(Feature.Type.ITEM_CATEGORY, categoryId, id -> new SimpleItemCategory(id));
+        FeatureDeferredTest.register(nexo, category);
         MinecraftModelTest.register(nexo, category);
         ObjModelTest.register(nexo, category);
         GltfModelTest.register(nexo, category);

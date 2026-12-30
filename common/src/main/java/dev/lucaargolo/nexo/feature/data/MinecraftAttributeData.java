@@ -19,8 +19,8 @@ public final class MinecraftAttributeData extends DataBase<Double> {
     private final @NotNull Holder<Attribute> holder;
 
     private MinecraftAttributeData(@NotNull NexoMinecraft nexo, @NotNull Holder<Attribute> holder) {
+        super(MinecraftFeature.DATA.createIdentity(nexo, location(holder), true));
         this.holder = holder;
-        MinecraftFeature.DATA.identify(nexo, this, location(holder), true);
     }
 
     @Override

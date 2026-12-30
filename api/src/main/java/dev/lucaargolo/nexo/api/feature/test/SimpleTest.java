@@ -15,6 +15,7 @@ import java.util.function.Supplier;
 public final class SimpleTest extends TestBase {
 
     private SimpleTest(
+            @NotNull Identity<?> identity,
             @NotNull Supplier<Role> role,
             @NotNull Phase phase,
             boolean server,
@@ -27,7 +28,7 @@ public final class SimpleTest extends TestBase {
             @Nullable Consumer<@NotNull TestUnit> serverAction,
             @NotNull Map<@NotNull Integer, @NotNull Consumer<@NotNull TestUnit>> clientActions
     ) {
-        super(role, phase, server, clients, freshProcess, width, height, timeout, loadAction, serverAction, clientActions);
+        super(identity, role, phase, server, clients, freshProcess, width, height, timeout, loadAction, serverAction, clientActions);
     }
 
     public static @NotNull Builder loading() {
@@ -146,7 +147,7 @@ public final class SimpleTest extends TestBase {
             return this;
         }
 
-        public @NotNull SimpleTest build() {
+        public @NotNull SimpleTest build(@NotNull Identity<?> identity) {
             if (!server && clients == 0) {
                 throw new IllegalStateException("Test must require a server, at least one client, or both");
             }
@@ -159,7 +160,7 @@ public final class SimpleTest extends TestBase {
                     throw new IllegalStateException("Test must define at least one onServer or onClient action");
                 }
             }
-            return new SimpleTest(role, phase, server, clients, freshProcess, width, height, timeout, loadAction, serverAction, clientActions);
+            return new SimpleTest(identity, role, phase, server, clients, freshProcess, width, height, timeout, loadAction, serverAction, clientActions);
         }
 
     }

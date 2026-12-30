@@ -13,6 +13,7 @@ import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Key;
+import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.Raycast;
 import dev.lucaargolo.nexo.api.util.math.Box;
 import dev.lucaargolo.nexo.api.util.math.Shape;
@@ -34,13 +35,14 @@ public final class BlockShapeTest {
 
     private BlockShapeTest() {}
 
-    public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
+    public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
         Key<Key.BlockShape> OUTLINE = Objects.requireNonNull(nexo.minecraft().blockShapes().outline());
         Key<Key.BlockShape> COLLISION = Objects.requireNonNull(nexo.minecraft().blockShapes().collision());
         Key<Key.BlockShape> OCCLUSION = Objects.requireNonNull(nexo.minecraft().blockShapes().occlusion());
         Key<Key.BlockShape> SUPPORT = Objects.requireNonNull(nexo.minecraft().blockShapes().support());
         Key<Key.BlockShape> INTERACTION = Objects.requireNonNull(nexo.minecraft().blockShapes().interaction());
-        BlockBase shapedBlock = nexo.registerFeature(new SimpleBlock(null) {
+        Location shapedBlockId = NexoTestMod.id("shaped_block");
+        Feature.Identity<BlockBase> shapedBlockRef = nexo.registerFeature(Feature.Type.BLOCK, shapedBlockId, id -> new SimpleBlock(id, null) {
             @Override
             public @NotNull Shape shape(@NotNull Key<Key.BlockShape> layer, @NotNull BlockUnit block, @Nullable EntityUnit entity) {
                 if (layer.equals(OCCLUSION)) {
@@ -54,16 +56,21 @@ public final class BlockShapeTest {
                 }
                 return BASE_SHAPE;
             }
-        }, NexoTestMod.id("shaped_block"));
+        });
 
-        nexo.registerFeature(SimpleTest.multiplayer(1)
+        Location testId = NexoTestMod.id("block_shapes");
+        nexo.registerFeature(Feature.Type.TEST, testId, id -> SimpleTest.multiplayer(1)
                 .onClient(test -> test.await("done"))
                 .onServer(test -> {
                     WorldUnit overworld = Objects.requireNonNull(test.world());
-                    BlockBase air = Objects.requireNonNull(nexo.minecraft().blocks().air());
-                    BlockBase stone = Objects.requireNonNull(nexo.minecraft().blocks().stone());
-                    BlockBase oakSlab = Objects.requireNonNull(nexo.minecraft().blocks().oakSlab());
-                    ItemBase diamond = Objects.requireNonNull(nexo.minecraft().items().diamond());
+                    Feature.Identity<BlockBase> airRef = nexo.minecraft().blocks().air();
+                    Feature.Identity<BlockBase> stoneRef = nexo.minecraft().blocks().stone();
+                    Feature.Identity<BlockBase> oakSlabRef = nexo.minecraft().blocks().oakSlab();
+                    Feature.Identity<ItemBase> diamondRef = nexo.minecraft().items().diamond();
+                    BlockBase shapedBlock = shapedBlockRef.get();
+                    BlockBase air = airRef.get();
+                    BlockBase stone = stoneRef.get();
+                    BlockBase oakSlab = oakSlabRef.get();
                     EntityUnit player = test.player(0);
 
                     Vector3i shapedPos = new Vector3i(4, 65, 4);
@@ -72,10 +79,10 @@ public final class BlockShapeTest {
                     Vector3i airPos = new Vector3i(10, 65, 4);
 
                     try {
-                        overworld.setBlock(shapedPos, nexo.unit(shapedBlock));
-                        overworld.setBlock(stonePos, nexo.unit(stone));
-                        overworld.setBlock(slabPos, nexo.unit(oakSlab));
-                        overworld.setBlock(airPos, nexo.unit(air));
+                        overworld.setBlock(shapedPos, Objects.requireNonNull(nexo.unit(shapedBlockRef)));
+                        overworld.setBlock(stonePos, Objects.requireNonNull(nexo.unit(stoneRef)));
+                        overworld.setBlock(slabPos, Objects.requireNonNull(nexo.unit(oakSlabRef)));
+                        overworld.setBlock(airPos, Objects.requireNonNull(nexo.unit(airRef)));
 
                         // 1. Custom Nexo block layers without entity
                         BlockUnit shapedUnit = TestAssertions.assertNotNull(overworld.getBlock(shapedPos), "Shaped block should exist");
@@ -89,7 +96,7 @@ public final class BlockShapeTest {
                         inventory.clear();
                         TestAssertions.assertEquals(BASE_SHAPE, shapedBlock.shape(OUTLINE, shapedUnit, player), "Outline shape with empty hand should be BASE_SHAPE");
 
-                        inventory.set(0, nexo.unit(diamond));
+                        inventory.set(0, Objects.requireNonNull(nexo.unit(diamondRef)));
                         TestAssertions.assertEquals(EXPANDED_SHAPE, shapedBlock.shape(OUTLINE, shapedUnit, player), "Outline shape while holding diamond should be EXPANDED_SHAPE");
                         TestAssertions.assertEquals(BASE_SHAPE, shapedBlock.shape(COLLISION, shapedUnit, player), "Collision shape while holding diamond should remain BASE_SHAPE");
                         inventory.clear();
@@ -117,7 +124,7 @@ public final class BlockShapeTest {
                         TestAssertions.assertTrue(stone.shape(OCCLUSION, stoneUnit).isFull(), "Stone occlusion should be full");
                         TestAssertions.assertTrue(stone.shape(INTERACTION, stoneUnit).isEmpty(), "Stone interaction shape should be empty");
 
-                        BlockUnit airUnit = nexo.unit(air);
+                        BlockUnit airUnit = Objects.requireNonNull(nexo.unit(airRef));
                         TestAssertions.assertTrue(air.shape(OUTLINE, airUnit).isEmpty(), "Air outline should be empty");
                         TestAssertions.assertTrue(air.shape(COLLISION, airUnit).isEmpty(), "Air collision should be empty");
 
@@ -136,13 +143,13 @@ public final class BlockShapeTest {
                         TestAssertions.assertTrue(!overworld.collides(topQuarter.offset(slabPos.x, slabPos.y, slabPos.z)), "Bottom oak slab should not collide in top quarter");
                         TestAssertions.assertTrue(!overworld.collides(fullBox.offset(stonePos.x, stonePos.y + 2, stonePos.z)), "Air should not collide");
                     } finally {
-                        overworld.setBlock(shapedPos, nexo.unit(air));
-                        overworld.setBlock(stonePos, nexo.unit(air));
-                        overworld.setBlock(slabPos, nexo.unit(air));
+                        overworld.setBlock(shapedPos, Objects.requireNonNull(nexo.unit(airRef)));
+                        overworld.setBlock(stonePos, Objects.requireNonNull(nexo.unit(airRef)));
+                        overworld.setBlock(slabPos, Objects.requireNonNull(nexo.unit(airRef)));
                         test.signal("done");
                     }
                 })
-                .build(), NexoTestMod.id("block_shapes"));
+                .build(id));
     }
 
     private static boolean isHoldingDiamond(@NotNull Nexo nexo, @Nullable EntityUnit entity) {
@@ -153,7 +160,7 @@ public final class BlockShapeTest {
         if (!(vault instanceof Vault.Slotted<ItemUnit> inventory)) {
             return false;
         }
-        ItemBase diamond = nexo.minecraft().items().diamond();
+        ItemBase diamond = nexo.minecraft().items().diamond().orElse(null);
         if (diamond == null) {
             return false;
         }

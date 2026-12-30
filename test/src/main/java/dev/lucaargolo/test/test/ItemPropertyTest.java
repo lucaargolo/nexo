@@ -1,6 +1,7 @@
 package dev.lucaargolo.test.test;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.item.SimpleItem;
@@ -9,6 +10,7 @@ import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.model.Model;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.util.Key;
+import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.test.NexoTestMod;
 import dev.lucaargolo.test.util.TestAssertions;
 import org.jetbrains.annotations.NotNull;
@@ -19,13 +21,16 @@ public final class ItemPropertyTest {
 
     private ItemPropertyTest() {}
 
-    public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
-        ItemBase netheriteIngot = Objects.requireNonNull(nexo.minecraft().items().netheriteIngot());
-        ItemBase bucket = Objects.requireNonNull(nexo.minecraft().items().bucket());
+    public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
+        Feature.Identity<ItemBase> netheriteIngotRef = nexo.minecraft().items().netheriteIngot();
+        ItemBase netheriteIngot = netheriteIngotRef.get();
+        ItemBase bucket = nexo.minecraft().items().bucket().get();
         Key<Key.ItemRarity> rare = Objects.requireNonNull(nexo.minecraft().itemRarities().rare());
 
-        ItemBase copiedItem = nexo.registerFeature(new SimpleItem((Resource<Model>) null, category, netheriteIngot), NexoTestMod.id("copied_netherite_item"));
-        ItemBase customItem = nexo.registerFeature(new SimpleItem((Resource<Model>) null, category, netheriteIngot) {
+        Location copiedItemId = NexoTestMod.id("copied_netherite_item");
+        Feature.Identity<ItemBase> copiedItemRef = nexo.registerFeature(Feature.Type.ITEM, copiedItemId, id -> new SimpleItem(id, (Resource<Model>) null, category, netheriteIngotRef));
+        Location customItemId = NexoTestMod.id("custom_property_item");
+        Feature.Identity<ItemBase> customItemRef = nexo.registerFeature(Feature.Type.ITEM, customItemId, id -> new SimpleItem(id, (Resource<Model>) null, category, netheriteIngotRef) {
             @Override
             public int maxAmount() {
                 return 1;
@@ -40,15 +45,17 @@ public final class ItemPropertyTest {
             public @NotNull ItemBase remainder() {
                 return bucket;
             }
-        }, NexoTestMod.id("custom_property_item"));
-        ItemBase durableItem = nexo.registerFeature(new SimpleItem((Resource<Model>) null, category) {
+        });
+        Location durableItemId = NexoTestMod.id("durable_property_item");
+        Feature.Identity<ItemBase> durableItemRef = nexo.registerFeature(Feature.Type.ITEM, durableItemId, id -> new SimpleItem(id, (Resource<Model>) null, category) {
             @Override
             public int durability() {
                 return 250;
             }
-        }, NexoTestMod.id("durable_property_item"));
+        });
 
-        nexo.registerFeature(SimpleTest.server()
+        Location testId = NexoTestMod.id("item_property");
+        nexo.registerFeature(Feature.Type.TEST, testId, id -> SimpleTest.server()
                 .onServer(test -> {
                     var items = nexo.minecraft().items();
                     var rarities = nexo.minecraft().itemRarities();
@@ -56,11 +63,11 @@ public final class ItemPropertyTest {
                     Key<Key.ItemRarity> uncommon = Objects.requireNonNull(rarities.uncommon());
                     Key<Key.ItemRarity> epic = Objects.requireNonNull(rarities.epic());
 
-                    ItemBase enderPearl = Objects.requireNonNull(items.enderPearl());
-                    ItemBase diamondPickaxe = Objects.requireNonNull(items.diamondPickaxe());
-                    ItemBase netherStar = Objects.requireNonNull(items.netherStar());
-                    ItemBase dragonEgg = Objects.requireNonNull(items.dragonEgg());
-                    ItemBase waterBucket = Objects.requireNonNull(items.waterBucket());
+                    ItemBase enderPearl = items.enderPearl().get();
+                    ItemBase diamondPickaxe = items.diamondPickaxe().get();
+                    ItemBase netherStar = items.netherStar().get();
+                    ItemBase dragonEgg = items.dragonEgg().get();
+                    ItemBase waterBucket = items.waterBucket().get();
 
                     // 1. Vanilla item properties
                     TestAssertions.assertEquals(16, enderPearl.maxAmount(), "ender pearl maxAmount");
@@ -76,6 +83,9 @@ public final class ItemPropertyTest {
                     TestAssertions.assertEquals(bucket, waterBucket.remainder(), "water bucket remainder");
 
                     // 2. Template copying + overrides
+                    ItemBase copiedItem = copiedItemRef.get();
+                    ItemBase customItem = customItemRef.get();
+                    ItemBase durableItem = durableItemRef.get();
                     TestAssertions.assertTrue(copiedItem.fireproof(), "copied item should inherit fireproof");
                     TestAssertions.assertEquals(64, copiedItem.maxAmount(), "copied item maxAmount");
                     TestAssertions.assertEquals(common, copiedItem.rarity(), "copied item rarity");
@@ -84,14 +94,14 @@ public final class ItemPropertyTest {
                     TestAssertions.assertEquals(1, customItem.maxAmount(), "custom item maxAmount");
                     TestAssertions.assertEquals(rare, customItem.rarity(), "custom item rarity");
                     TestAssertions.assertEquals(bucket, customItem.remainder(), "custom item remainder");
-                    ItemUnit customUnit = nexo.unit(customItem);
+                    ItemUnit customUnit = Objects.requireNonNull(nexo.unit(customItemRef));
                     TestAssertions.assertEquals(1, customUnit.maxAmount(), "custom item unit maxAmount");
 
                     TestAssertions.assertEquals(250, durableItem.durability(), "durable item durability");
-                    ItemUnit durableUnit = nexo.unit(durableItem);
+                    ItemUnit durableUnit = Objects.requireNonNull(nexo.unit(durableItemRef));
                     TestAssertions.assertEquals(1, durableUnit.maxAmount(), "durable item unit maxAmount");
                 })
-                .build(), NexoTestMod.id("item_property"));
+                .build(id));
     }
 
 }

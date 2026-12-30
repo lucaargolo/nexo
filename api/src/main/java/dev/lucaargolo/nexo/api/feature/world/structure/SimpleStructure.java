@@ -28,6 +28,7 @@ public final class SimpleStructure extends StructureBase {
     private final @NotNull Generator generator;
 
     public SimpleStructure(
+            @NotNull Feature.Identity<?> identity,
             @NotNull Vector3i size,
             @NotNull Anchor anchor,
             @Nullable Integer minY,
@@ -39,6 +40,7 @@ public final class SimpleStructure extends StructureBase {
             @NotNull Set<Feature.@NotNull Tag> biomeTags,
             @NotNull Generator generator
     ) {
+        super(identity);
         if (size.x <= 0 || size.y <= 0 || size.z <= 0) {
             throw new IllegalArgumentException("Structure size must be positive");
         }
@@ -61,11 +63,12 @@ public final class SimpleStructure extends StructureBase {
         this.generator = Objects.requireNonNull(generator, "generator");
     }
 
-    public SimpleStructure(@NotNull Vector3i size, @NotNull Generator generator) {
-        this(size, Anchor.SURFACE, null, null, 384, 128, Set.of(), Set.of(), Set.of(), generator);
+    public SimpleStructure(@NotNull Feature.Identity<?> identity, @NotNull Vector3i size, @NotNull Generator generator) {
+        this(identity, size, Anchor.SURFACE, null, null, 384, 128, Set.of(), Set.of(), Set.of(), generator);
     }
 
-    private SimpleStructure(@NotNull Builder builder) {
+    private SimpleStructure(@NotNull Feature.Identity<?> identity, @NotNull Builder builder) {
+        super(identity);
         if (builder.size.x <= 0 || builder.size.y <= 0 || builder.size.z <= 0) {
             throw new IllegalArgumentException("Structure size must be positive");
         }
@@ -227,8 +230,8 @@ public final class SimpleStructure extends StructureBase {
             return this;
         }
 
-        public @NotNull SimpleStructure build() {
-            return new SimpleStructure(this);
+        public @NotNull SimpleStructure build(@NotNull Feature.Identity<?> identity) {
+            return new SimpleStructure(identity, this);
         }
 
     }

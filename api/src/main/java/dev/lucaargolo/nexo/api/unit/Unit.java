@@ -15,11 +15,11 @@ public abstract class Unit<F extends Feature<?, ?>> {
     protected final @Nullable Role role;
 
     @ApiStatus.Internal
-    protected Unit(@NotNull Nexo nexo, @NotNull F feature, @Nullable Role role) {
-        if (!nexo.validate(this)) {
+    protected Unit(@NotNull Nexo.Platform platform, @NotNull F feature, @Nullable Role role) {
+        if (!platform.nexo().validate(platform)) {
             throw new IllegalStateException("Unit " + getClass().getName() + " is not valid for current platform");
         }
-        this.nexo = nexo;
+        this.nexo = platform.nexo();
         this.feature = feature;
         this.role = role;
     }

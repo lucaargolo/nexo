@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.api.feature.loot;
 
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
@@ -52,22 +53,25 @@ public interface LootEntry {
         return custom(weight, (loot, world) -> true, (loot, world, random, simulate) -> false);
     }
 
-    static @NotNull LootEntry loot(@NotNull LootBase nested, int weight) {
+    static @NotNull LootEntry loot(@NotNull Feature.Identity<? extends LootBase> nested, int weight) {
         Objects.requireNonNull(nested, "nested");
         validateWeight(weight);
-        return custom(weight, (loot, world) -> true, nested::generate);
+        return custom(weight, (loot, world) -> nested.isPresent(), (loot, world, random, simulate) -> {
+            LootBase resolved = nested.orElse(null);
+            return resolved != null && resolved.generate(loot, world, random, simulate);
+        });
     }
 
-    static @NotNull LootEntry item(@NotNull String vaultKey, @NotNull ItemBase item, int weight) {
+    static @NotNull LootEntry item(@NotNull String vaultKey, @NotNull Feature.Identity<? extends ItemBase> item, int weight) {
         return item(vaultKey, item, weight, 1, 1);
     }
 
-    static @NotNull LootEntry item(@NotNull String vaultKey, @NotNull ItemBase item, int weight, int minCount, int maxCount) {
+    static @NotNull LootEntry item(@NotNull String vaultKey, @NotNull Feature.Identity<? extends ItemBase> item, int weight, int minCount, int maxCount) {
         Objects.requireNonNull(item, "item");
         return unit(vaultKey, ItemUnit.class, loot -> loot.nexo().unit(item, 1), weight, minCount, maxCount);
     }
 
-    static @NotNull LootEntry fluid(@NotNull String vaultKey, @NotNull FluidBase fluid, int weight, int minAmount, int maxAmount) {
+    static @NotNull LootEntry fluid(@NotNull String vaultKey, @NotNull Feature.Identity<? extends FluidBase> fluid, int weight, int minAmount, int maxAmount) {
         Objects.requireNonNull(fluid, "fluid");
         return unit(vaultKey, FluidUnit.class, loot -> loot.nexo().unit(fluid), weight, minAmount, maxAmount);
     }
@@ -75,7 +79,7 @@ public interface LootEntry {
     static <U extends Unit<?>> @NotNull LootEntry unit(
             @NotNull String vaultKey,
             @NotNull Class<U> unitType,
-            @NotNull Function<@NotNull LootUnit, @NotNull U> factory,
+            @NotNull Function<@NotNull LootUnit, @Nullable U> factory,
             int weight,
             int minAmount,
             int maxAmount
@@ -94,7 +98,10 @@ public interface LootEntry {
             if (amount <= 0) {
                 return false;
             }
-            U unit = Objects.requireNonNull(factory.apply(loot), "Loot unit factory returned null");
+            U unit = factory.apply(loot);
+            if (unit == null) {
+                return false;
+            }
             return vault.insert(unit, amount, simulate) > 0;
         });
     }

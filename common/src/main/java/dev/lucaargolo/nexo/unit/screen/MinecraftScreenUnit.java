@@ -33,7 +33,7 @@ public class MinecraftScreenUnit<D> extends ScreenUnit<D> implements MinecraftUn
     private double previousMouseY = Double.NaN;
 
     public MinecraftScreenUnit(@NotNull NexoMinecraft nexo, @NotNull ScreenBase<D> feature, @Nullable Role role) {
-        super(nexo, feature, role);
+        super(nexo.minecraft(), feature, role);
         this.data = feature.data().initial();
     }
 

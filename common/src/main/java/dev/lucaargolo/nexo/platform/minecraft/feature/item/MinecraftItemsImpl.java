@@ -6,7 +6,6 @@ import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.item.MinecraftItems;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 public final class MinecraftItemsImpl implements MinecraftItems {
 
@@ -17,6671 +16,6671 @@ public final class MinecraftItemsImpl implements MinecraftItems {
     }
 
     @Override
-    public @Nullable ItemBase acaciaBoat() {
+    public @NotNull Feature.Identity<ItemBase> acaciaBoat() {
         return get("acacia_boat");
     }
 
     @Override
-    public @Nullable ItemBase acaciaButton() {
+    public @NotNull Feature.Identity<ItemBase> acaciaButton() {
         return get("acacia_button");
     }
 
     @Override
-    public @Nullable ItemBase acaciaChestBoat() {
+    public @NotNull Feature.Identity<ItemBase> acaciaChestBoat() {
         return get("acacia_chest_boat");
     }
 
     @Override
-    public @Nullable ItemBase acaciaDoor() {
+    public @NotNull Feature.Identity<ItemBase> acaciaDoor() {
         return get("acacia_door");
     }
 
     @Override
-    public @Nullable ItemBase acaciaFence() {
+    public @NotNull Feature.Identity<ItemBase> acaciaFence() {
         return get("acacia_fence");
     }
 
     @Override
-    public @Nullable ItemBase acaciaFenceGate() {
+    public @NotNull Feature.Identity<ItemBase> acaciaFenceGate() {
         return get("acacia_fence_gate");
     }
 
     @Override
-    public @Nullable ItemBase acaciaHangingSign() {
+    public @NotNull Feature.Identity<ItemBase> acaciaHangingSign() {
         return get("acacia_hanging_sign");
     }
 
     @Override
-    public @Nullable ItemBase acaciaLeaves() {
+    public @NotNull Feature.Identity<ItemBase> acaciaLeaves() {
         return get("acacia_leaves");
     }
 
     @Override
-    public @Nullable ItemBase acaciaLog() {
+    public @NotNull Feature.Identity<ItemBase> acaciaLog() {
         return get("acacia_log");
     }
 
     @Override
-    public @Nullable ItemBase acaciaPlanks() {
+    public @NotNull Feature.Identity<ItemBase> acaciaPlanks() {
         return get("acacia_planks");
     }
 
     @Override
-    public @Nullable ItemBase acaciaPressurePlate() {
+    public @NotNull Feature.Identity<ItemBase> acaciaPressurePlate() {
         return get("acacia_pressure_plate");
     }
 
     @Override
-    public @Nullable ItemBase acaciaSapling() {
+    public @NotNull Feature.Identity<ItemBase> acaciaSapling() {
         return get("acacia_sapling");
     }
 
     @Override
-    public @Nullable ItemBase acaciaSign() {
+    public @NotNull Feature.Identity<ItemBase> acaciaSign() {
         return get("acacia_sign");
     }
 
     @Override
-    public @Nullable ItemBase acaciaSlab() {
+    public @NotNull Feature.Identity<ItemBase> acaciaSlab() {
         return get("acacia_slab");
     }
 
     @Override
-    public @Nullable ItemBase acaciaStairs() {
+    public @NotNull Feature.Identity<ItemBase> acaciaStairs() {
         return get("acacia_stairs");
     }
 
     @Override
-    public @Nullable ItemBase acaciaTrapdoor() {
+    public @NotNull Feature.Identity<ItemBase> acaciaTrapdoor() {
         return get("acacia_trapdoor");
     }
 
     @Override
-    public @Nullable ItemBase acaciaWood() {
+    public @NotNull Feature.Identity<ItemBase> acaciaWood() {
         return get("acacia_wood");
     }
 
     @Override
-    public @Nullable ItemBase activatorRail() {
+    public @NotNull Feature.Identity<ItemBase> activatorRail() {
         return get("activator_rail");
     }
 
     @Override
-    public @Nullable ItemBase air() {
+    public @NotNull Feature.Identity<ItemBase> air() {
         return get("air");
     }
 
     @Override
-    public @Nullable ItemBase allaySpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> allaySpawnEgg() {
         return get("allay_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase allium() {
+    public @NotNull Feature.Identity<ItemBase> allium() {
         return get("allium");
     }
 
     @Override
-    public @Nullable ItemBase amethystBlock() {
+    public @NotNull Feature.Identity<ItemBase> amethystBlock() {
         return get("amethyst_block");
     }
 
     @Override
-    public @Nullable ItemBase amethystCluster() {
+    public @NotNull Feature.Identity<ItemBase> amethystCluster() {
         return get("amethyst_cluster");
     }
 
     @Override
-    public @Nullable ItemBase amethystShard() {
+    public @NotNull Feature.Identity<ItemBase> amethystShard() {
         return get("amethyst_shard");
     }
 
     @Override
-    public @Nullable ItemBase ancientDebris() {
+    public @NotNull Feature.Identity<ItemBase> ancientDebris() {
         return get("ancient_debris");
     }
 
     @Override
-    public @Nullable ItemBase andesite() {
+    public @NotNull Feature.Identity<ItemBase> andesite() {
         return get("andesite");
     }
 
     @Override
-    public @Nullable ItemBase andesiteSlab() {
+    public @NotNull Feature.Identity<ItemBase> andesiteSlab() {
         return get("andesite_slab");
     }
 
     @Override
-    public @Nullable ItemBase andesiteStairs() {
+    public @NotNull Feature.Identity<ItemBase> andesiteStairs() {
         return get("andesite_stairs");
     }
 
     @Override
-    public @Nullable ItemBase andesiteWall() {
+    public @NotNull Feature.Identity<ItemBase> andesiteWall() {
         return get("andesite_wall");
     }
 
     @Override
-    public @Nullable ItemBase anglerPotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> anglerPotterySherd() {
         return get("angler_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase anvil() {
+    public @NotNull Feature.Identity<ItemBase> anvil() {
         return get("anvil");
     }
 
     @Override
-    public @Nullable ItemBase apple() {
+    public @NotNull Feature.Identity<ItemBase> apple() {
         return get("apple");
     }
 
     @Override
-    public @Nullable ItemBase archerPotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> archerPotterySherd() {
         return get("archer_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase armadilloScute() {
+    public @NotNull Feature.Identity<ItemBase> armadilloScute() {
         return get("armadillo_scute");
     }
 
     @Override
-    public @Nullable ItemBase armadilloSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> armadilloSpawnEgg() {
         return get("armadillo_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase armorStand() {
+    public @NotNull Feature.Identity<ItemBase> armorStand() {
         return get("armor_stand");
     }
 
     @Override
-    public @Nullable ItemBase armsUpPotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> armsUpPotterySherd() {
         return get("arms_up_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase arrow() {
+    public @NotNull Feature.Identity<ItemBase> arrow() {
         return get("arrow");
     }
 
     @Override
-    public @Nullable ItemBase axolotlBucket() {
+    public @NotNull Feature.Identity<ItemBase> axolotlBucket() {
         return get("axolotl_bucket");
     }
 
     @Override
-    public @Nullable ItemBase axolotlSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> axolotlSpawnEgg() {
         return get("axolotl_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase azalea() {
+    public @NotNull Feature.Identity<ItemBase> azalea() {
         return get("azalea");
     }
 
     @Override
-    public @Nullable ItemBase azaleaLeaves() {
+    public @NotNull Feature.Identity<ItemBase> azaleaLeaves() {
         return get("azalea_leaves");
     }
 
     @Override
-    public @Nullable ItemBase azureBluet() {
+    public @NotNull Feature.Identity<ItemBase> azureBluet() {
         return get("azure_bluet");
     }
 
     @Override
-    public @Nullable ItemBase bakedPotato() {
+    public @NotNull Feature.Identity<ItemBase> bakedPotato() {
         return get("baked_potato");
     }
 
     @Override
-    public @Nullable ItemBase bamboo() {
+    public @NotNull Feature.Identity<ItemBase> bamboo() {
         return get("bamboo");
     }
 
     @Override
-    public @Nullable ItemBase bambooBlock() {
+    public @NotNull Feature.Identity<ItemBase> bambooBlock() {
         return get("bamboo_block");
     }
 
     @Override
-    public @Nullable ItemBase bambooButton() {
+    public @NotNull Feature.Identity<ItemBase> bambooButton() {
         return get("bamboo_button");
     }
 
     @Override
-    public @Nullable ItemBase bambooChestRaft() {
+    public @NotNull Feature.Identity<ItemBase> bambooChestRaft() {
         return get("bamboo_chest_raft");
     }
 
     @Override
-    public @Nullable ItemBase bambooDoor() {
+    public @NotNull Feature.Identity<ItemBase> bambooDoor() {
         return get("bamboo_door");
     }
 
     @Override
-    public @Nullable ItemBase bambooFence() {
+    public @NotNull Feature.Identity<ItemBase> bambooFence() {
         return get("bamboo_fence");
     }
 
     @Override
-    public @Nullable ItemBase bambooFenceGate() {
+    public @NotNull Feature.Identity<ItemBase> bambooFenceGate() {
         return get("bamboo_fence_gate");
     }
 
     @Override
-    public @Nullable ItemBase bambooHangingSign() {
+    public @NotNull Feature.Identity<ItemBase> bambooHangingSign() {
         return get("bamboo_hanging_sign");
     }
 
     @Override
-    public @Nullable ItemBase bambooMosaic() {
+    public @NotNull Feature.Identity<ItemBase> bambooMosaic() {
         return get("bamboo_mosaic");
     }
 
     @Override
-    public @Nullable ItemBase bambooMosaicSlab() {
+    public @NotNull Feature.Identity<ItemBase> bambooMosaicSlab() {
         return get("bamboo_mosaic_slab");
     }
 
     @Override
-    public @Nullable ItemBase bambooMosaicStairs() {
+    public @NotNull Feature.Identity<ItemBase> bambooMosaicStairs() {
         return get("bamboo_mosaic_stairs");
     }
 
     @Override
-    public @Nullable ItemBase bambooPlanks() {
+    public @NotNull Feature.Identity<ItemBase> bambooPlanks() {
         return get("bamboo_planks");
     }
 
     @Override
-    public @Nullable ItemBase bambooPressurePlate() {
+    public @NotNull Feature.Identity<ItemBase> bambooPressurePlate() {
         return get("bamboo_pressure_plate");
     }
 
     @Override
-    public @Nullable ItemBase bambooRaft() {
+    public @NotNull Feature.Identity<ItemBase> bambooRaft() {
         return get("bamboo_raft");
     }
 
     @Override
-    public @Nullable ItemBase bambooSign() {
+    public @NotNull Feature.Identity<ItemBase> bambooSign() {
         return get("bamboo_sign");
     }
 
     @Override
-    public @Nullable ItemBase bambooSlab() {
+    public @NotNull Feature.Identity<ItemBase> bambooSlab() {
         return get("bamboo_slab");
     }
 
     @Override
-    public @Nullable ItemBase bambooStairs() {
+    public @NotNull Feature.Identity<ItemBase> bambooStairs() {
         return get("bamboo_stairs");
     }
 
     @Override
-    public @Nullable ItemBase bambooTrapdoor() {
+    public @NotNull Feature.Identity<ItemBase> bambooTrapdoor() {
         return get("bamboo_trapdoor");
     }
 
     @Override
-    public @Nullable ItemBase barrel() {
+    public @NotNull Feature.Identity<ItemBase> barrel() {
         return get("barrel");
     }
 
     @Override
-    public @Nullable ItemBase barrier() {
+    public @NotNull Feature.Identity<ItemBase> barrier() {
         return get("barrier");
     }
 
     @Override
-    public @Nullable ItemBase basalt() {
+    public @NotNull Feature.Identity<ItemBase> basalt() {
         return get("basalt");
     }
 
     @Override
-    public @Nullable ItemBase batSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> batSpawnEgg() {
         return get("bat_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase beacon() {
+    public @NotNull Feature.Identity<ItemBase> beacon() {
         return get("beacon");
     }
 
     @Override
-    public @Nullable ItemBase bedrock() {
+    public @NotNull Feature.Identity<ItemBase> bedrock() {
         return get("bedrock");
     }
 
     @Override
-    public @Nullable ItemBase beeNest() {
+    public @NotNull Feature.Identity<ItemBase> beeNest() {
         return get("bee_nest");
     }
 
     @Override
-    public @Nullable ItemBase beeSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> beeSpawnEgg() {
         return get("bee_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase beef() {
+    public @NotNull Feature.Identity<ItemBase> beef() {
         return get("beef");
     }
 
     @Override
-    public @Nullable ItemBase beehive() {
+    public @NotNull Feature.Identity<ItemBase> beehive() {
         return get("beehive");
     }
 
     @Override
-    public @Nullable ItemBase beetroot() {
+    public @NotNull Feature.Identity<ItemBase> beetroot() {
         return get("beetroot");
     }
 
     @Override
-    public @Nullable ItemBase beetrootSeeds() {
+    public @NotNull Feature.Identity<ItemBase> beetrootSeeds() {
         return get("beetroot_seeds");
     }
 
     @Override
-    public @Nullable ItemBase beetrootSoup() {
+    public @NotNull Feature.Identity<ItemBase> beetrootSoup() {
         return get("beetroot_soup");
     }
 
     @Override
-    public @Nullable ItemBase bell() {
+    public @NotNull Feature.Identity<ItemBase> bell() {
         return get("bell");
     }
 
     @Override
-    public @Nullable ItemBase bigDripleaf() {
+    public @NotNull Feature.Identity<ItemBase> bigDripleaf() {
         return get("big_dripleaf");
     }
 
     @Override
-    public @Nullable ItemBase birchBoat() {
+    public @NotNull Feature.Identity<ItemBase> birchBoat() {
         return get("birch_boat");
     }
 
     @Override
-    public @Nullable ItemBase birchButton() {
+    public @NotNull Feature.Identity<ItemBase> birchButton() {
         return get("birch_button");
     }
 
     @Override
-    public @Nullable ItemBase birchChestBoat() {
+    public @NotNull Feature.Identity<ItemBase> birchChestBoat() {
         return get("birch_chest_boat");
     }
 
     @Override
-    public @Nullable ItemBase birchDoor() {
+    public @NotNull Feature.Identity<ItemBase> birchDoor() {
         return get("birch_door");
     }
 
     @Override
-    public @Nullable ItemBase birchFence() {
+    public @NotNull Feature.Identity<ItemBase> birchFence() {
         return get("birch_fence");
     }
 
     @Override
-    public @Nullable ItemBase birchFenceGate() {
+    public @NotNull Feature.Identity<ItemBase> birchFenceGate() {
         return get("birch_fence_gate");
     }
 
     @Override
-    public @Nullable ItemBase birchHangingSign() {
+    public @NotNull Feature.Identity<ItemBase> birchHangingSign() {
         return get("birch_hanging_sign");
     }
 
     @Override
-    public @Nullable ItemBase birchLeaves() {
+    public @NotNull Feature.Identity<ItemBase> birchLeaves() {
         return get("birch_leaves");
     }
 
     @Override
-    public @Nullable ItemBase birchLog() {
+    public @NotNull Feature.Identity<ItemBase> birchLog() {
         return get("birch_log");
     }
 
     @Override
-    public @Nullable ItemBase birchPlanks() {
+    public @NotNull Feature.Identity<ItemBase> birchPlanks() {
         return get("birch_planks");
     }
 
     @Override
-    public @Nullable ItemBase birchPressurePlate() {
+    public @NotNull Feature.Identity<ItemBase> birchPressurePlate() {
         return get("birch_pressure_plate");
     }
 
     @Override
-    public @Nullable ItemBase birchSapling() {
+    public @NotNull Feature.Identity<ItemBase> birchSapling() {
         return get("birch_sapling");
     }
 
     @Override
-    public @Nullable ItemBase birchSign() {
+    public @NotNull Feature.Identity<ItemBase> birchSign() {
         return get("birch_sign");
     }
 
     @Override
-    public @Nullable ItemBase birchSlab() {
+    public @NotNull Feature.Identity<ItemBase> birchSlab() {
         return get("birch_slab");
     }
 
     @Override
-    public @Nullable ItemBase birchStairs() {
+    public @NotNull Feature.Identity<ItemBase> birchStairs() {
         return get("birch_stairs");
     }
 
     @Override
-    public @Nullable ItemBase birchTrapdoor() {
+    public @NotNull Feature.Identity<ItemBase> birchTrapdoor() {
         return get("birch_trapdoor");
     }
 
     @Override
-    public @Nullable ItemBase birchWood() {
+    public @NotNull Feature.Identity<ItemBase> birchWood() {
         return get("birch_wood");
     }
 
     @Override
-    public @Nullable ItemBase blackBanner() {
+    public @NotNull Feature.Identity<ItemBase> blackBanner() {
         return get("black_banner");
     }
 
     @Override
-    public @Nullable ItemBase blackBed() {
+    public @NotNull Feature.Identity<ItemBase> blackBed() {
         return get("black_bed");
     }
 
     @Override
-    public @Nullable ItemBase blackCandle() {
+    public @NotNull Feature.Identity<ItemBase> blackCandle() {
         return get("black_candle");
     }
 
     @Override
-    public @Nullable ItemBase blackCarpet() {
+    public @NotNull Feature.Identity<ItemBase> blackCarpet() {
         return get("black_carpet");
     }
 
     @Override
-    public @Nullable ItemBase blackConcrete() {
+    public @NotNull Feature.Identity<ItemBase> blackConcrete() {
         return get("black_concrete");
     }
 
     @Override
-    public @Nullable ItemBase blackConcretePowder() {
+    public @NotNull Feature.Identity<ItemBase> blackConcretePowder() {
         return get("black_concrete_powder");
     }
 
     @Override
-    public @Nullable ItemBase blackDye() {
+    public @NotNull Feature.Identity<ItemBase> blackDye() {
         return get("black_dye");
     }
 
     @Override
-    public @Nullable ItemBase blackGlazedTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> blackGlazedTerracotta() {
         return get("black_glazed_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase blackShulkerBox() {
+    public @NotNull Feature.Identity<ItemBase> blackShulkerBox() {
         return get("black_shulker_box");
     }
 
     @Override
-    public @Nullable ItemBase blackStainedGlass() {
+    public @NotNull Feature.Identity<ItemBase> blackStainedGlass() {
         return get("black_stained_glass");
     }
 
     @Override
-    public @Nullable ItemBase blackStainedGlassPane() {
+    public @NotNull Feature.Identity<ItemBase> blackStainedGlassPane() {
         return get("black_stained_glass_pane");
     }
 
     @Override
-    public @Nullable ItemBase blackTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> blackTerracotta() {
         return get("black_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase blackWool() {
+    public @NotNull Feature.Identity<ItemBase> blackWool() {
         return get("black_wool");
     }
 
     @Override
-    public @Nullable ItemBase blackstone() {
+    public @NotNull Feature.Identity<ItemBase> blackstone() {
         return get("blackstone");
     }
 
     @Override
-    public @Nullable ItemBase blackstoneSlab() {
+    public @NotNull Feature.Identity<ItemBase> blackstoneSlab() {
         return get("blackstone_slab");
     }
 
     @Override
-    public @Nullable ItemBase blackstoneStairs() {
+    public @NotNull Feature.Identity<ItemBase> blackstoneStairs() {
         return get("blackstone_stairs");
     }
 
     @Override
-    public @Nullable ItemBase blackstoneWall() {
+    public @NotNull Feature.Identity<ItemBase> blackstoneWall() {
         return get("blackstone_wall");
     }
 
     @Override
-    public @Nullable ItemBase bladePotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> bladePotterySherd() {
         return get("blade_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase blastFurnace() {
+    public @NotNull Feature.Identity<ItemBase> blastFurnace() {
         return get("blast_furnace");
     }
 
     @Override
-    public @Nullable ItemBase blazePowder() {
+    public @NotNull Feature.Identity<ItemBase> blazePowder() {
         return get("blaze_powder");
     }
 
     @Override
-    public @Nullable ItemBase blazeRod() {
+    public @NotNull Feature.Identity<ItemBase> blazeRod() {
         return get("blaze_rod");
     }
 
     @Override
-    public @Nullable ItemBase blazeSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> blazeSpawnEgg() {
         return get("blaze_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase blueBanner() {
+    public @NotNull Feature.Identity<ItemBase> blueBanner() {
         return get("blue_banner");
     }
 
     @Override
-    public @Nullable ItemBase blueBed() {
+    public @NotNull Feature.Identity<ItemBase> blueBed() {
         return get("blue_bed");
     }
 
     @Override
-    public @Nullable ItemBase blueCandle() {
+    public @NotNull Feature.Identity<ItemBase> blueCandle() {
         return get("blue_candle");
     }
 
     @Override
-    public @Nullable ItemBase blueCarpet() {
+    public @NotNull Feature.Identity<ItemBase> blueCarpet() {
         return get("blue_carpet");
     }
 
     @Override
-    public @Nullable ItemBase blueConcrete() {
+    public @NotNull Feature.Identity<ItemBase> blueConcrete() {
         return get("blue_concrete");
     }
 
     @Override
-    public @Nullable ItemBase blueConcretePowder() {
+    public @NotNull Feature.Identity<ItemBase> blueConcretePowder() {
         return get("blue_concrete_powder");
     }
 
     @Override
-    public @Nullable ItemBase blueDye() {
+    public @NotNull Feature.Identity<ItemBase> blueDye() {
         return get("blue_dye");
     }
 
     @Override
-    public @Nullable ItemBase blueGlazedTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> blueGlazedTerracotta() {
         return get("blue_glazed_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase blueIce() {
+    public @NotNull Feature.Identity<ItemBase> blueIce() {
         return get("blue_ice");
     }
 
     @Override
-    public @Nullable ItemBase blueOrchid() {
+    public @NotNull Feature.Identity<ItemBase> blueOrchid() {
         return get("blue_orchid");
     }
 
     @Override
-    public @Nullable ItemBase blueShulkerBox() {
+    public @NotNull Feature.Identity<ItemBase> blueShulkerBox() {
         return get("blue_shulker_box");
     }
 
     @Override
-    public @Nullable ItemBase blueStainedGlass() {
+    public @NotNull Feature.Identity<ItemBase> blueStainedGlass() {
         return get("blue_stained_glass");
     }
 
     @Override
-    public @Nullable ItemBase blueStainedGlassPane() {
+    public @NotNull Feature.Identity<ItemBase> blueStainedGlassPane() {
         return get("blue_stained_glass_pane");
     }
 
     @Override
-    public @Nullable ItemBase blueTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> blueTerracotta() {
         return get("blue_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase blueWool() {
+    public @NotNull Feature.Identity<ItemBase> blueWool() {
         return get("blue_wool");
     }
 
     @Override
-    public @Nullable ItemBase boggedSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> boggedSpawnEgg() {
         return get("bogged_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase boltArmorTrimSmithingTemplate() {
+    public @NotNull Feature.Identity<ItemBase> boltArmorTrimSmithingTemplate() {
         return get("bolt_armor_trim_smithing_template");
     }
 
     @Override
-    public @Nullable ItemBase bone() {
+    public @NotNull Feature.Identity<ItemBase> bone() {
         return get("bone");
     }
 
     @Override
-    public @Nullable ItemBase boneBlock() {
+    public @NotNull Feature.Identity<ItemBase> boneBlock() {
         return get("bone_block");
     }
 
     @Override
-    public @Nullable ItemBase boneMeal() {
+    public @NotNull Feature.Identity<ItemBase> boneMeal() {
         return get("bone_meal");
     }
 
     @Override
-    public @Nullable ItemBase book() {
+    public @NotNull Feature.Identity<ItemBase> book() {
         return get("book");
     }
 
     @Override
-    public @Nullable ItemBase bookshelf() {
+    public @NotNull Feature.Identity<ItemBase> bookshelf() {
         return get("bookshelf");
     }
 
     @Override
-    public @Nullable ItemBase bow() {
+    public @NotNull Feature.Identity<ItemBase> bow() {
         return get("bow");
     }
 
     @Override
-    public @Nullable ItemBase bowl() {
+    public @NotNull Feature.Identity<ItemBase> bowl() {
         return get("bowl");
     }
 
     @Override
-    public @Nullable ItemBase brainCoral() {
+    public @NotNull Feature.Identity<ItemBase> brainCoral() {
         return get("brain_coral");
     }
 
     @Override
-    public @Nullable ItemBase brainCoralBlock() {
+    public @NotNull Feature.Identity<ItemBase> brainCoralBlock() {
         return get("brain_coral_block");
     }
 
     @Override
-    public @Nullable ItemBase brainCoralFan() {
+    public @NotNull Feature.Identity<ItemBase> brainCoralFan() {
         return get("brain_coral_fan");
     }
 
     @Override
-    public @Nullable ItemBase bread() {
+    public @NotNull Feature.Identity<ItemBase> bread() {
         return get("bread");
     }
 
     @Override
-    public @Nullable ItemBase breezeRod() {
+    public @NotNull Feature.Identity<ItemBase> breezeRod() {
         return get("breeze_rod");
     }
 
     @Override
-    public @Nullable ItemBase breezeSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> breezeSpawnEgg() {
         return get("breeze_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase brewerPotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> brewerPotterySherd() {
         return get("brewer_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase brewingStand() {
+    public @NotNull Feature.Identity<ItemBase> brewingStand() {
         return get("brewing_stand");
     }
 
     @Override
-    public @Nullable ItemBase brick() {
+    public @NotNull Feature.Identity<ItemBase> brick() {
         return get("brick");
     }
 
     @Override
-    public @Nullable ItemBase brickSlab() {
+    public @NotNull Feature.Identity<ItemBase> brickSlab() {
         return get("brick_slab");
     }
 
     @Override
-    public @Nullable ItemBase brickStairs() {
+    public @NotNull Feature.Identity<ItemBase> brickStairs() {
         return get("brick_stairs");
     }
 
     @Override
-    public @Nullable ItemBase brickWall() {
+    public @NotNull Feature.Identity<ItemBase> brickWall() {
         return get("brick_wall");
     }
 
     @Override
-    public @Nullable ItemBase bricks() {
+    public @NotNull Feature.Identity<ItemBase> bricks() {
         return get("bricks");
     }
 
     @Override
-    public @Nullable ItemBase brownBanner() {
+    public @NotNull Feature.Identity<ItemBase> brownBanner() {
         return get("brown_banner");
     }
 
     @Override
-    public @Nullable ItemBase brownBed() {
+    public @NotNull Feature.Identity<ItemBase> brownBed() {
         return get("brown_bed");
     }
 
     @Override
-    public @Nullable ItemBase brownCandle() {
+    public @NotNull Feature.Identity<ItemBase> brownCandle() {
         return get("brown_candle");
     }
 
     @Override
-    public @Nullable ItemBase brownCarpet() {
+    public @NotNull Feature.Identity<ItemBase> brownCarpet() {
         return get("brown_carpet");
     }
 
     @Override
-    public @Nullable ItemBase brownConcrete() {
+    public @NotNull Feature.Identity<ItemBase> brownConcrete() {
         return get("brown_concrete");
     }
 
     @Override
-    public @Nullable ItemBase brownConcretePowder() {
+    public @NotNull Feature.Identity<ItemBase> brownConcretePowder() {
         return get("brown_concrete_powder");
     }
 
     @Override
-    public @Nullable ItemBase brownDye() {
+    public @NotNull Feature.Identity<ItemBase> brownDye() {
         return get("brown_dye");
     }
 
     @Override
-    public @Nullable ItemBase brownGlazedTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> brownGlazedTerracotta() {
         return get("brown_glazed_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase brownMushroom() {
+    public @NotNull Feature.Identity<ItemBase> brownMushroom() {
         return get("brown_mushroom");
     }
 
     @Override
-    public @Nullable ItemBase brownMushroomBlock() {
+    public @NotNull Feature.Identity<ItemBase> brownMushroomBlock() {
         return get("brown_mushroom_block");
     }
 
     @Override
-    public @Nullable ItemBase brownShulkerBox() {
+    public @NotNull Feature.Identity<ItemBase> brownShulkerBox() {
         return get("brown_shulker_box");
     }
 
     @Override
-    public @Nullable ItemBase brownStainedGlass() {
+    public @NotNull Feature.Identity<ItemBase> brownStainedGlass() {
         return get("brown_stained_glass");
     }
 
     @Override
-    public @Nullable ItemBase brownStainedGlassPane() {
+    public @NotNull Feature.Identity<ItemBase> brownStainedGlassPane() {
         return get("brown_stained_glass_pane");
     }
 
     @Override
-    public @Nullable ItemBase brownTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> brownTerracotta() {
         return get("brown_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase brownWool() {
+    public @NotNull Feature.Identity<ItemBase> brownWool() {
         return get("brown_wool");
     }
 
     @Override
-    public @Nullable ItemBase brush() {
+    public @NotNull Feature.Identity<ItemBase> brush() {
         return get("brush");
     }
 
     @Override
-    public @Nullable ItemBase bubbleCoral() {
+    public @NotNull Feature.Identity<ItemBase> bubbleCoral() {
         return get("bubble_coral");
     }
 
     @Override
-    public @Nullable ItemBase bubbleCoralBlock() {
+    public @NotNull Feature.Identity<ItemBase> bubbleCoralBlock() {
         return get("bubble_coral_block");
     }
 
     @Override
-    public @Nullable ItemBase bubbleCoralFan() {
+    public @NotNull Feature.Identity<ItemBase> bubbleCoralFan() {
         return get("bubble_coral_fan");
     }
 
     @Override
-    public @Nullable ItemBase bucket() {
+    public @NotNull Feature.Identity<ItemBase> bucket() {
         return get("bucket");
     }
 
     @Override
-    public @Nullable ItemBase buddingAmethyst() {
+    public @NotNull Feature.Identity<ItemBase> buddingAmethyst() {
         return get("budding_amethyst");
     }
 
     @Override
-    public @Nullable ItemBase bundle() {
+    public @NotNull Feature.Identity<ItemBase> bundle() {
         return get("bundle");
     }
 
     @Override
-    public @Nullable ItemBase burnPotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> burnPotterySherd() {
         return get("burn_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase cactus() {
+    public @NotNull Feature.Identity<ItemBase> cactus() {
         return get("cactus");
     }
 
     @Override
-    public @Nullable ItemBase cake() {
+    public @NotNull Feature.Identity<ItemBase> cake() {
         return get("cake");
     }
 
     @Override
-    public @Nullable ItemBase calcite() {
+    public @NotNull Feature.Identity<ItemBase> calcite() {
         return get("calcite");
     }
 
     @Override
-    public @Nullable ItemBase calibratedSculkSensor() {
+    public @NotNull Feature.Identity<ItemBase> calibratedSculkSensor() {
         return get("calibrated_sculk_sensor");
     }
 
     @Override
-    public @Nullable ItemBase camelSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> camelSpawnEgg() {
         return get("camel_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase campfire() {
+    public @NotNull Feature.Identity<ItemBase> campfire() {
         return get("campfire");
     }
 
     @Override
-    public @Nullable ItemBase candle() {
+    public @NotNull Feature.Identity<ItemBase> candle() {
         return get("candle");
     }
 
     @Override
-    public @Nullable ItemBase carrot() {
+    public @NotNull Feature.Identity<ItemBase> carrot() {
         return get("carrot");
     }
 
     @Override
-    public @Nullable ItemBase carrotOnAStick() {
+    public @NotNull Feature.Identity<ItemBase> carrotOnAStick() {
         return get("carrot_on_a_stick");
     }
 
     @Override
-    public @Nullable ItemBase cartographyTable() {
+    public @NotNull Feature.Identity<ItemBase> cartographyTable() {
         return get("cartography_table");
     }
 
     @Override
-    public @Nullable ItemBase carvedPumpkin() {
+    public @NotNull Feature.Identity<ItemBase> carvedPumpkin() {
         return get("carved_pumpkin");
     }
 
     @Override
-    public @Nullable ItemBase catSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> catSpawnEgg() {
         return get("cat_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase cauldron() {
+    public @NotNull Feature.Identity<ItemBase> cauldron() {
         return get("cauldron");
     }
 
     @Override
-    public @Nullable ItemBase caveSpiderSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> caveSpiderSpawnEgg() {
         return get("cave_spider_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase chainCommandBlock() {
+    public @NotNull Feature.Identity<ItemBase> chainCommandBlock() {
         return get("chain_command_block");
     }
 
     @Override
-    public @Nullable ItemBase chainmailBoots() {
+    public @NotNull Feature.Identity<ItemBase> chainmailBoots() {
         return get("chainmail_boots");
     }
 
     @Override
-    public @Nullable ItemBase chainmailChestplate() {
+    public @NotNull Feature.Identity<ItemBase> chainmailChestplate() {
         return get("chainmail_chestplate");
     }
 
     @Override
-    public @Nullable ItemBase chainmailHelmet() {
+    public @NotNull Feature.Identity<ItemBase> chainmailHelmet() {
         return get("chainmail_helmet");
     }
 
     @Override
-    public @Nullable ItemBase chainmailLeggings() {
+    public @NotNull Feature.Identity<ItemBase> chainmailLeggings() {
         return get("chainmail_leggings");
     }
 
     @Override
-    public @Nullable ItemBase charcoal() {
+    public @NotNull Feature.Identity<ItemBase> charcoal() {
         return get("charcoal");
     }
 
     @Override
-    public @Nullable ItemBase cherryBoat() {
+    public @NotNull Feature.Identity<ItemBase> cherryBoat() {
         return get("cherry_boat");
     }
 
     @Override
-    public @Nullable ItemBase cherryButton() {
+    public @NotNull Feature.Identity<ItemBase> cherryButton() {
         return get("cherry_button");
     }
 
     @Override
-    public @Nullable ItemBase cherryChestBoat() {
+    public @NotNull Feature.Identity<ItemBase> cherryChestBoat() {
         return get("cherry_chest_boat");
     }
 
     @Override
-    public @Nullable ItemBase cherryDoor() {
+    public @NotNull Feature.Identity<ItemBase> cherryDoor() {
         return get("cherry_door");
     }
 
     @Override
-    public @Nullable ItemBase cherryFence() {
+    public @NotNull Feature.Identity<ItemBase> cherryFence() {
         return get("cherry_fence");
     }
 
     @Override
-    public @Nullable ItemBase cherryFenceGate() {
+    public @NotNull Feature.Identity<ItemBase> cherryFenceGate() {
         return get("cherry_fence_gate");
     }
 
     @Override
-    public @Nullable ItemBase cherryHangingSign() {
+    public @NotNull Feature.Identity<ItemBase> cherryHangingSign() {
         return get("cherry_hanging_sign");
     }
 
     @Override
-    public @Nullable ItemBase cherryLeaves() {
+    public @NotNull Feature.Identity<ItemBase> cherryLeaves() {
         return get("cherry_leaves");
     }
 
     @Override
-    public @Nullable ItemBase cherryLog() {
+    public @NotNull Feature.Identity<ItemBase> cherryLog() {
         return get("cherry_log");
     }
 
     @Override
-    public @Nullable ItemBase cherryPlanks() {
+    public @NotNull Feature.Identity<ItemBase> cherryPlanks() {
         return get("cherry_planks");
     }
 
     @Override
-    public @Nullable ItemBase cherryPressurePlate() {
+    public @NotNull Feature.Identity<ItemBase> cherryPressurePlate() {
         return get("cherry_pressure_plate");
     }
 
     @Override
-    public @Nullable ItemBase cherrySapling() {
+    public @NotNull Feature.Identity<ItemBase> cherrySapling() {
         return get("cherry_sapling");
     }
 
     @Override
-    public @Nullable ItemBase cherrySign() {
+    public @NotNull Feature.Identity<ItemBase> cherrySign() {
         return get("cherry_sign");
     }
 
     @Override
-    public @Nullable ItemBase cherrySlab() {
+    public @NotNull Feature.Identity<ItemBase> cherrySlab() {
         return get("cherry_slab");
     }
 
     @Override
-    public @Nullable ItemBase cherryStairs() {
+    public @NotNull Feature.Identity<ItemBase> cherryStairs() {
         return get("cherry_stairs");
     }
 
     @Override
-    public @Nullable ItemBase cherryTrapdoor() {
+    public @NotNull Feature.Identity<ItemBase> cherryTrapdoor() {
         return get("cherry_trapdoor");
     }
 
     @Override
-    public @Nullable ItemBase cherryWood() {
+    public @NotNull Feature.Identity<ItemBase> cherryWood() {
         return get("cherry_wood");
     }
 
     @Override
-    public @Nullable ItemBase chest() {
+    public @NotNull Feature.Identity<ItemBase> chest() {
         return get("chest");
     }
 
     @Override
-    public @Nullable ItemBase chestMinecart() {
+    public @NotNull Feature.Identity<ItemBase> chestMinecart() {
         return get("chest_minecart");
     }
 
     @Override
-    public @Nullable ItemBase chicken() {
+    public @NotNull Feature.Identity<ItemBase> chicken() {
         return get("chicken");
     }
 
     @Override
-    public @Nullable ItemBase chickenSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> chickenSpawnEgg() {
         return get("chicken_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase chippedAnvil() {
+    public @NotNull Feature.Identity<ItemBase> chippedAnvil() {
         return get("chipped_anvil");
     }
 
     @Override
-    public @Nullable ItemBase chiseledBookshelf() {
+    public @NotNull Feature.Identity<ItemBase> chiseledBookshelf() {
         return get("chiseled_bookshelf");
     }
 
     @Override
-    public @Nullable ItemBase chiseledCopper() {
+    public @NotNull Feature.Identity<ItemBase> chiseledCopper() {
         return get("chiseled_copper");
     }
 
     @Override
-    public @Nullable ItemBase chiseledDeepslate() {
+    public @NotNull Feature.Identity<ItemBase> chiseledDeepslate() {
         return get("chiseled_deepslate");
     }
 
     @Override
-    public @Nullable ItemBase chiseledNetherBricks() {
+    public @NotNull Feature.Identity<ItemBase> chiseledNetherBricks() {
         return get("chiseled_nether_bricks");
     }
 
     @Override
-    public @Nullable ItemBase chiseledPolishedBlackstone() {
+    public @NotNull Feature.Identity<ItemBase> chiseledPolishedBlackstone() {
         return get("chiseled_polished_blackstone");
     }
 
     @Override
-    public @Nullable ItemBase chiseledQuartzBlock() {
+    public @NotNull Feature.Identity<ItemBase> chiseledQuartzBlock() {
         return get("chiseled_quartz_block");
     }
 
     @Override
-    public @Nullable ItemBase chiseledRedSandstone() {
+    public @NotNull Feature.Identity<ItemBase> chiseledRedSandstone() {
         return get("chiseled_red_sandstone");
     }
 
     @Override
-    public @Nullable ItemBase chiseledSandstone() {
+    public @NotNull Feature.Identity<ItemBase> chiseledSandstone() {
         return get("chiseled_sandstone");
     }
 
     @Override
-    public @Nullable ItemBase chiseledStoneBricks() {
+    public @NotNull Feature.Identity<ItemBase> chiseledStoneBricks() {
         return get("chiseled_stone_bricks");
     }
 
     @Override
-    public @Nullable ItemBase chiseledTuff() {
+    public @NotNull Feature.Identity<ItemBase> chiseledTuff() {
         return get("chiseled_tuff");
     }
 
     @Override
-    public @Nullable ItemBase chiseledTuffBricks() {
+    public @NotNull Feature.Identity<ItemBase> chiseledTuffBricks() {
         return get("chiseled_tuff_bricks");
     }
 
     @Override
-    public @Nullable ItemBase chorusFlower() {
+    public @NotNull Feature.Identity<ItemBase> chorusFlower() {
         return get("chorus_flower");
     }
 
     @Override
-    public @Nullable ItemBase chorusFruit() {
+    public @NotNull Feature.Identity<ItemBase> chorusFruit() {
         return get("chorus_fruit");
     }
 
     @Override
-    public @Nullable ItemBase chorusPlant() {
+    public @NotNull Feature.Identity<ItemBase> chorusPlant() {
         return get("chorus_plant");
     }
 
     @Override
-    public @Nullable ItemBase clay() {
+    public @NotNull Feature.Identity<ItemBase> clay() {
         return get("clay");
     }
 
     @Override
-    public @Nullable ItemBase clayBall() {
+    public @NotNull Feature.Identity<ItemBase> clayBall() {
         return get("clay_ball");
     }
 
     @Override
-    public @Nullable ItemBase clock() {
+    public @NotNull Feature.Identity<ItemBase> clock() {
         return get("clock");
     }
 
     @Override
-    public @Nullable ItemBase coal() {
+    public @NotNull Feature.Identity<ItemBase> coal() {
         return get("coal");
     }
 
     @Override
-    public @Nullable ItemBase coalBlock() {
+    public @NotNull Feature.Identity<ItemBase> coalBlock() {
         return get("coal_block");
     }
 
     @Override
-    public @Nullable ItemBase coalOre() {
+    public @NotNull Feature.Identity<ItemBase> coalOre() {
         return get("coal_ore");
     }
 
     @Override
-    public @Nullable ItemBase coarseDirt() {
+    public @NotNull Feature.Identity<ItemBase> coarseDirt() {
         return get("coarse_dirt");
     }
 
     @Override
-    public @Nullable ItemBase coastArmorTrimSmithingTemplate() {
+    public @NotNull Feature.Identity<ItemBase> coastArmorTrimSmithingTemplate() {
         return get("coast_armor_trim_smithing_template");
     }
 
     @Override
-    public @Nullable ItemBase cobbledDeepslate() {
+    public @NotNull Feature.Identity<ItemBase> cobbledDeepslate() {
         return get("cobbled_deepslate");
     }
 
     @Override
-    public @Nullable ItemBase cobbledDeepslateSlab() {
+    public @NotNull Feature.Identity<ItemBase> cobbledDeepslateSlab() {
         return get("cobbled_deepslate_slab");
     }
 
     @Override
-    public @Nullable ItemBase cobbledDeepslateStairs() {
+    public @NotNull Feature.Identity<ItemBase> cobbledDeepslateStairs() {
         return get("cobbled_deepslate_stairs");
     }
 
     @Override
-    public @Nullable ItemBase cobbledDeepslateWall() {
+    public @NotNull Feature.Identity<ItemBase> cobbledDeepslateWall() {
         return get("cobbled_deepslate_wall");
     }
 
     @Override
-    public @Nullable ItemBase cobblestone() {
+    public @NotNull Feature.Identity<ItemBase> cobblestone() {
         return get("cobblestone");
     }
 
     @Override
-    public @Nullable ItemBase cobblestoneSlab() {
+    public @NotNull Feature.Identity<ItemBase> cobblestoneSlab() {
         return get("cobblestone_slab");
     }
 
     @Override
-    public @Nullable ItemBase cobblestoneStairs() {
+    public @NotNull Feature.Identity<ItemBase> cobblestoneStairs() {
         return get("cobblestone_stairs");
     }
 
     @Override
-    public @Nullable ItemBase cobblestoneWall() {
+    public @NotNull Feature.Identity<ItemBase> cobblestoneWall() {
         return get("cobblestone_wall");
     }
 
     @Override
-    public @Nullable ItemBase cobweb() {
+    public @NotNull Feature.Identity<ItemBase> cobweb() {
         return get("cobweb");
     }
 
     @Override
-    public @Nullable ItemBase cocoaBeans() {
+    public @NotNull Feature.Identity<ItemBase> cocoaBeans() {
         return get("cocoa_beans");
     }
 
     @Override
-    public @Nullable ItemBase cod() {
+    public @NotNull Feature.Identity<ItemBase> cod() {
         return get("cod");
     }
 
     @Override
-    public @Nullable ItemBase codBucket() {
+    public @NotNull Feature.Identity<ItemBase> codBucket() {
         return get("cod_bucket");
     }
 
     @Override
-    public @Nullable ItemBase codSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> codSpawnEgg() {
         return get("cod_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase commandBlock() {
+    public @NotNull Feature.Identity<ItemBase> commandBlock() {
         return get("command_block");
     }
 
     @Override
-    public @Nullable ItemBase commandBlockMinecart() {
+    public @NotNull Feature.Identity<ItemBase> commandBlockMinecart() {
         return get("command_block_minecart");
     }
 
     @Override
-    public @Nullable ItemBase comparator() {
+    public @NotNull Feature.Identity<ItemBase> comparator() {
         return get("comparator");
     }
 
     @Override
-    public @Nullable ItemBase compass() {
+    public @NotNull Feature.Identity<ItemBase> compass() {
         return get("compass");
     }
 
     @Override
-    public @Nullable ItemBase composter() {
+    public @NotNull Feature.Identity<ItemBase> composter() {
         return get("composter");
     }
 
     @Override
-    public @Nullable ItemBase conduit() {
+    public @NotNull Feature.Identity<ItemBase> conduit() {
         return get("conduit");
     }
 
     @Override
-    public @Nullable ItemBase cookedBeef() {
+    public @NotNull Feature.Identity<ItemBase> cookedBeef() {
         return get("cooked_beef");
     }
 
     @Override
-    public @Nullable ItemBase cookedChicken() {
+    public @NotNull Feature.Identity<ItemBase> cookedChicken() {
         return get("cooked_chicken");
     }
 
     @Override
-    public @Nullable ItemBase cookedCod() {
+    public @NotNull Feature.Identity<ItemBase> cookedCod() {
         return get("cooked_cod");
     }
 
     @Override
-    public @Nullable ItemBase cookedMutton() {
+    public @NotNull Feature.Identity<ItemBase> cookedMutton() {
         return get("cooked_mutton");
     }
 
     @Override
-    public @Nullable ItemBase cookedPorkchop() {
+    public @NotNull Feature.Identity<ItemBase> cookedPorkchop() {
         return get("cooked_porkchop");
     }
 
     @Override
-    public @Nullable ItemBase cookedRabbit() {
+    public @NotNull Feature.Identity<ItemBase> cookedRabbit() {
         return get("cooked_rabbit");
     }
 
     @Override
-    public @Nullable ItemBase cookedSalmon() {
+    public @NotNull Feature.Identity<ItemBase> cookedSalmon() {
         return get("cooked_salmon");
     }
 
     @Override
-    public @Nullable ItemBase cookie() {
+    public @NotNull Feature.Identity<ItemBase> cookie() {
         return get("cookie");
     }
 
     @Override
-    public @Nullable ItemBase copperBlock() {
+    public @NotNull Feature.Identity<ItemBase> copperBlock() {
         return get("copper_block");
     }
 
     @Override
-    public @Nullable ItemBase copperBulb() {
+    public @NotNull Feature.Identity<ItemBase> copperBulb() {
         return get("copper_bulb");
     }
 
     @Override
-    public @Nullable ItemBase copperDoor() {
+    public @NotNull Feature.Identity<ItemBase> copperDoor() {
         return get("copper_door");
     }
 
     @Override
-    public @Nullable ItemBase copperGrate() {
+    public @NotNull Feature.Identity<ItemBase> copperGrate() {
         return get("copper_grate");
     }
 
     @Override
-    public @Nullable ItemBase copperIngot() {
+    public @NotNull Feature.Identity<ItemBase> copperIngot() {
         return get("copper_ingot");
     }
 
     @Override
-    public @Nullable ItemBase copperOre() {
+    public @NotNull Feature.Identity<ItemBase> copperOre() {
         return get("copper_ore");
     }
 
     @Override
-    public @Nullable ItemBase copperTrapdoor() {
+    public @NotNull Feature.Identity<ItemBase> copperTrapdoor() {
         return get("copper_trapdoor");
     }
 
     @Override
-    public @Nullable ItemBase cornflower() {
+    public @NotNull Feature.Identity<ItemBase> cornflower() {
         return get("cornflower");
     }
 
     @Override
-    public @Nullable ItemBase cowSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> cowSpawnEgg() {
         return get("cow_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase crackedDeepslateBricks() {
+    public @NotNull Feature.Identity<ItemBase> crackedDeepslateBricks() {
         return get("cracked_deepslate_bricks");
     }
 
     @Override
-    public @Nullable ItemBase crackedDeepslateTiles() {
+    public @NotNull Feature.Identity<ItemBase> crackedDeepslateTiles() {
         return get("cracked_deepslate_tiles");
     }
 
     @Override
-    public @Nullable ItemBase crackedNetherBricks() {
+    public @NotNull Feature.Identity<ItemBase> crackedNetherBricks() {
         return get("cracked_nether_bricks");
     }
 
     @Override
-    public @Nullable ItemBase crackedPolishedBlackstoneBricks() {
+    public @NotNull Feature.Identity<ItemBase> crackedPolishedBlackstoneBricks() {
         return get("cracked_polished_blackstone_bricks");
     }
 
     @Override
-    public @Nullable ItemBase crackedStoneBricks() {
+    public @NotNull Feature.Identity<ItemBase> crackedStoneBricks() {
         return get("cracked_stone_bricks");
     }
 
     @Override
-    public @Nullable ItemBase crafter() {
+    public @NotNull Feature.Identity<ItemBase> crafter() {
         return get("crafter");
     }
 
     @Override
-    public @Nullable ItemBase craftingTable() {
+    public @NotNull Feature.Identity<ItemBase> craftingTable() {
         return get("crafting_table");
     }
 
     @Override
-    public @Nullable ItemBase creeperBannerPattern() {
+    public @NotNull Feature.Identity<ItemBase> creeperBannerPattern() {
         return get("creeper_banner_pattern");
     }
 
     @Override
-    public @Nullable ItemBase creeperHead() {
+    public @NotNull Feature.Identity<ItemBase> creeperHead() {
         return get("creeper_head");
     }
 
     @Override
-    public @Nullable ItemBase creeperSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> creeperSpawnEgg() {
         return get("creeper_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase crimsonButton() {
+    public @NotNull Feature.Identity<ItemBase> crimsonButton() {
         return get("crimson_button");
     }
 
     @Override
-    public @Nullable ItemBase crimsonDoor() {
+    public @NotNull Feature.Identity<ItemBase> crimsonDoor() {
         return get("crimson_door");
     }
 
     @Override
-    public @Nullable ItemBase crimsonFence() {
+    public @NotNull Feature.Identity<ItemBase> crimsonFence() {
         return get("crimson_fence");
     }
 
     @Override
-    public @Nullable ItemBase crimsonFenceGate() {
+    public @NotNull Feature.Identity<ItemBase> crimsonFenceGate() {
         return get("crimson_fence_gate");
     }
 
     @Override
-    public @Nullable ItemBase crimsonFungus() {
+    public @NotNull Feature.Identity<ItemBase> crimsonFungus() {
         return get("crimson_fungus");
     }
 
     @Override
-    public @Nullable ItemBase crimsonHangingSign() {
+    public @NotNull Feature.Identity<ItemBase> crimsonHangingSign() {
         return get("crimson_hanging_sign");
     }
 
     @Override
-    public @Nullable ItemBase crimsonHyphae() {
+    public @NotNull Feature.Identity<ItemBase> crimsonHyphae() {
         return get("crimson_hyphae");
     }
 
     @Override
-    public @Nullable ItemBase crimsonNylium() {
+    public @NotNull Feature.Identity<ItemBase> crimsonNylium() {
         return get("crimson_nylium");
     }
 
     @Override
-    public @Nullable ItemBase crimsonPlanks() {
+    public @NotNull Feature.Identity<ItemBase> crimsonPlanks() {
         return get("crimson_planks");
     }
 
     @Override
-    public @Nullable ItemBase crimsonPressurePlate() {
+    public @NotNull Feature.Identity<ItemBase> crimsonPressurePlate() {
         return get("crimson_pressure_plate");
     }
 
     @Override
-    public @Nullable ItemBase crimsonRoots() {
+    public @NotNull Feature.Identity<ItemBase> crimsonRoots() {
         return get("crimson_roots");
     }
 
     @Override
-    public @Nullable ItemBase crimsonSign() {
+    public @NotNull Feature.Identity<ItemBase> crimsonSign() {
         return get("crimson_sign");
     }
 
     @Override
-    public @Nullable ItemBase crimsonSlab() {
+    public @NotNull Feature.Identity<ItemBase> crimsonSlab() {
         return get("crimson_slab");
     }
 
     @Override
-    public @Nullable ItemBase crimsonStairs() {
+    public @NotNull Feature.Identity<ItemBase> crimsonStairs() {
         return get("crimson_stairs");
     }
 
     @Override
-    public @Nullable ItemBase crimsonStem() {
+    public @NotNull Feature.Identity<ItemBase> crimsonStem() {
         return get("crimson_stem");
     }
 
     @Override
-    public @Nullable ItemBase crimsonTrapdoor() {
+    public @NotNull Feature.Identity<ItemBase> crimsonTrapdoor() {
         return get("crimson_trapdoor");
     }
 
     @Override
-    public @Nullable ItemBase crossbow() {
+    public @NotNull Feature.Identity<ItemBase> crossbow() {
         return get("crossbow");
     }
 
     @Override
-    public @Nullable ItemBase cryingObsidian() {
+    public @NotNull Feature.Identity<ItemBase> cryingObsidian() {
         return get("crying_obsidian");
     }
 
     @Override
-    public @Nullable ItemBase cutCopper() {
+    public @NotNull Feature.Identity<ItemBase> cutCopper() {
         return get("cut_copper");
     }
 
     @Override
-    public @Nullable ItemBase cutCopperSlab() {
+    public @NotNull Feature.Identity<ItemBase> cutCopperSlab() {
         return get("cut_copper_slab");
     }
 
     @Override
-    public @Nullable ItemBase cutCopperStairs() {
+    public @NotNull Feature.Identity<ItemBase> cutCopperStairs() {
         return get("cut_copper_stairs");
     }
 
     @Override
-    public @Nullable ItemBase cutRedSandstone() {
+    public @NotNull Feature.Identity<ItemBase> cutRedSandstone() {
         return get("cut_red_sandstone");
     }
 
     @Override
-    public @Nullable ItemBase cutRedSandstoneSlab() {
+    public @NotNull Feature.Identity<ItemBase> cutRedSandstoneSlab() {
         return get("cut_red_sandstone_slab");
     }
 
     @Override
-    public @Nullable ItemBase cutSandstone() {
+    public @NotNull Feature.Identity<ItemBase> cutSandstone() {
         return get("cut_sandstone");
     }
 
     @Override
-    public @Nullable ItemBase cutSandstoneSlab() {
+    public @NotNull Feature.Identity<ItemBase> cutSandstoneSlab() {
         return get("cut_sandstone_slab");
     }
 
     @Override
-    public @Nullable ItemBase cyanBanner() {
+    public @NotNull Feature.Identity<ItemBase> cyanBanner() {
         return get("cyan_banner");
     }
 
     @Override
-    public @Nullable ItemBase cyanBed() {
+    public @NotNull Feature.Identity<ItemBase> cyanBed() {
         return get("cyan_bed");
     }
 
     @Override
-    public @Nullable ItemBase cyanCandle() {
+    public @NotNull Feature.Identity<ItemBase> cyanCandle() {
         return get("cyan_candle");
     }
 
     @Override
-    public @Nullable ItemBase cyanCarpet() {
+    public @NotNull Feature.Identity<ItemBase> cyanCarpet() {
         return get("cyan_carpet");
     }
 
     @Override
-    public @Nullable ItemBase cyanConcrete() {
+    public @NotNull Feature.Identity<ItemBase> cyanConcrete() {
         return get("cyan_concrete");
     }
 
     @Override
-    public @Nullable ItemBase cyanConcretePowder() {
+    public @NotNull Feature.Identity<ItemBase> cyanConcretePowder() {
         return get("cyan_concrete_powder");
     }
 
     @Override
-    public @Nullable ItemBase cyanDye() {
+    public @NotNull Feature.Identity<ItemBase> cyanDye() {
         return get("cyan_dye");
     }
 
     @Override
-    public @Nullable ItemBase cyanGlazedTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> cyanGlazedTerracotta() {
         return get("cyan_glazed_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase cyanShulkerBox() {
+    public @NotNull Feature.Identity<ItemBase> cyanShulkerBox() {
         return get("cyan_shulker_box");
     }
 
     @Override
-    public @Nullable ItemBase cyanStainedGlass() {
+    public @NotNull Feature.Identity<ItemBase> cyanStainedGlass() {
         return get("cyan_stained_glass");
     }
 
     @Override
-    public @Nullable ItemBase cyanStainedGlassPane() {
+    public @NotNull Feature.Identity<ItemBase> cyanStainedGlassPane() {
         return get("cyan_stained_glass_pane");
     }
 
     @Override
-    public @Nullable ItemBase cyanTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> cyanTerracotta() {
         return get("cyan_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase cyanWool() {
+    public @NotNull Feature.Identity<ItemBase> cyanWool() {
         return get("cyan_wool");
     }
 
     @Override
-    public @Nullable ItemBase damagedAnvil() {
+    public @NotNull Feature.Identity<ItemBase> damagedAnvil() {
         return get("damaged_anvil");
     }
 
     @Override
-    public @Nullable ItemBase dandelion() {
+    public @NotNull Feature.Identity<ItemBase> dandelion() {
         return get("dandelion");
     }
 
     @Override
-    public @Nullable ItemBase dangerPotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> dangerPotterySherd() {
         return get("danger_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase darkOakBoat() {
+    public @NotNull Feature.Identity<ItemBase> darkOakBoat() {
         return get("dark_oak_boat");
     }
 
     @Override
-    public @Nullable ItemBase darkOakButton() {
+    public @NotNull Feature.Identity<ItemBase> darkOakButton() {
         return get("dark_oak_button");
     }
 
     @Override
-    public @Nullable ItemBase darkOakChestBoat() {
+    public @NotNull Feature.Identity<ItemBase> darkOakChestBoat() {
         return get("dark_oak_chest_boat");
     }
 
     @Override
-    public @Nullable ItemBase darkOakDoor() {
+    public @NotNull Feature.Identity<ItemBase> darkOakDoor() {
         return get("dark_oak_door");
     }
 
     @Override
-    public @Nullable ItemBase darkOakFence() {
+    public @NotNull Feature.Identity<ItemBase> darkOakFence() {
         return get("dark_oak_fence");
     }
 
     @Override
-    public @Nullable ItemBase darkOakFenceGate() {
+    public @NotNull Feature.Identity<ItemBase> darkOakFenceGate() {
         return get("dark_oak_fence_gate");
     }
 
     @Override
-    public @Nullable ItemBase darkOakHangingSign() {
+    public @NotNull Feature.Identity<ItemBase> darkOakHangingSign() {
         return get("dark_oak_hanging_sign");
     }
 
     @Override
-    public @Nullable ItemBase darkOakLeaves() {
+    public @NotNull Feature.Identity<ItemBase> darkOakLeaves() {
         return get("dark_oak_leaves");
     }
 
     @Override
-    public @Nullable ItemBase darkOakLog() {
+    public @NotNull Feature.Identity<ItemBase> darkOakLog() {
         return get("dark_oak_log");
     }
 
     @Override
-    public @Nullable ItemBase darkOakPlanks() {
+    public @NotNull Feature.Identity<ItemBase> darkOakPlanks() {
         return get("dark_oak_planks");
     }
 
     @Override
-    public @Nullable ItemBase darkOakPressurePlate() {
+    public @NotNull Feature.Identity<ItemBase> darkOakPressurePlate() {
         return get("dark_oak_pressure_plate");
     }
 
     @Override
-    public @Nullable ItemBase darkOakSapling() {
+    public @NotNull Feature.Identity<ItemBase> darkOakSapling() {
         return get("dark_oak_sapling");
     }
 
     @Override
-    public @Nullable ItemBase darkOakSign() {
+    public @NotNull Feature.Identity<ItemBase> darkOakSign() {
         return get("dark_oak_sign");
     }
 
     @Override
-    public @Nullable ItemBase darkOakSlab() {
+    public @NotNull Feature.Identity<ItemBase> darkOakSlab() {
         return get("dark_oak_slab");
     }
 
     @Override
-    public @Nullable ItemBase darkOakStairs() {
+    public @NotNull Feature.Identity<ItemBase> darkOakStairs() {
         return get("dark_oak_stairs");
     }
 
     @Override
-    public @Nullable ItemBase darkOakTrapdoor() {
+    public @NotNull Feature.Identity<ItemBase> darkOakTrapdoor() {
         return get("dark_oak_trapdoor");
     }
 
     @Override
-    public @Nullable ItemBase darkOakWood() {
+    public @NotNull Feature.Identity<ItemBase> darkOakWood() {
         return get("dark_oak_wood");
     }
 
     @Override
-    public @Nullable ItemBase darkPrismarine() {
+    public @NotNull Feature.Identity<ItemBase> darkPrismarine() {
         return get("dark_prismarine");
     }
 
     @Override
-    public @Nullable ItemBase darkPrismarineSlab() {
+    public @NotNull Feature.Identity<ItemBase> darkPrismarineSlab() {
         return get("dark_prismarine_slab");
     }
 
     @Override
-    public @Nullable ItemBase darkPrismarineStairs() {
+    public @NotNull Feature.Identity<ItemBase> darkPrismarineStairs() {
         return get("dark_prismarine_stairs");
     }
 
     @Override
-    public @Nullable ItemBase daylightDetector() {
+    public @NotNull Feature.Identity<ItemBase> daylightDetector() {
         return get("daylight_detector");
     }
 
     @Override
-    public @Nullable ItemBase deadBrainCoral() {
+    public @NotNull Feature.Identity<ItemBase> deadBrainCoral() {
         return get("dead_brain_coral");
     }
 
     @Override
-    public @Nullable ItemBase deadBrainCoralBlock() {
+    public @NotNull Feature.Identity<ItemBase> deadBrainCoralBlock() {
         return get("dead_brain_coral_block");
     }
 
     @Override
-    public @Nullable ItemBase deadBrainCoralFan() {
+    public @NotNull Feature.Identity<ItemBase> deadBrainCoralFan() {
         return get("dead_brain_coral_fan");
     }
 
     @Override
-    public @Nullable ItemBase deadBubbleCoral() {
+    public @NotNull Feature.Identity<ItemBase> deadBubbleCoral() {
         return get("dead_bubble_coral");
     }
 
     @Override
-    public @Nullable ItemBase deadBubbleCoralBlock() {
+    public @NotNull Feature.Identity<ItemBase> deadBubbleCoralBlock() {
         return get("dead_bubble_coral_block");
     }
 
     @Override
-    public @Nullable ItemBase deadBubbleCoralFan() {
+    public @NotNull Feature.Identity<ItemBase> deadBubbleCoralFan() {
         return get("dead_bubble_coral_fan");
     }
 
     @Override
-    public @Nullable ItemBase deadBush() {
+    public @NotNull Feature.Identity<ItemBase> deadBush() {
         return get("dead_bush");
     }
 
     @Override
-    public @Nullable ItemBase deadFireCoral() {
+    public @NotNull Feature.Identity<ItemBase> deadFireCoral() {
         return get("dead_fire_coral");
     }
 
     @Override
-    public @Nullable ItemBase deadFireCoralBlock() {
+    public @NotNull Feature.Identity<ItemBase> deadFireCoralBlock() {
         return get("dead_fire_coral_block");
     }
 
     @Override
-    public @Nullable ItemBase deadFireCoralFan() {
+    public @NotNull Feature.Identity<ItemBase> deadFireCoralFan() {
         return get("dead_fire_coral_fan");
     }
 
     @Override
-    public @Nullable ItemBase deadHornCoral() {
+    public @NotNull Feature.Identity<ItemBase> deadHornCoral() {
         return get("dead_horn_coral");
     }
 
     @Override
-    public @Nullable ItemBase deadHornCoralBlock() {
+    public @NotNull Feature.Identity<ItemBase> deadHornCoralBlock() {
         return get("dead_horn_coral_block");
     }
 
     @Override
-    public @Nullable ItemBase deadHornCoralFan() {
+    public @NotNull Feature.Identity<ItemBase> deadHornCoralFan() {
         return get("dead_horn_coral_fan");
     }
 
     @Override
-    public @Nullable ItemBase deadTubeCoral() {
+    public @NotNull Feature.Identity<ItemBase> deadTubeCoral() {
         return get("dead_tube_coral");
     }
 
     @Override
-    public @Nullable ItemBase deadTubeCoralBlock() {
+    public @NotNull Feature.Identity<ItemBase> deadTubeCoralBlock() {
         return get("dead_tube_coral_block");
     }
 
     @Override
-    public @Nullable ItemBase deadTubeCoralFan() {
+    public @NotNull Feature.Identity<ItemBase> deadTubeCoralFan() {
         return get("dead_tube_coral_fan");
     }
 
     @Override
-    public @Nullable ItemBase debugStick() {
+    public @NotNull Feature.Identity<ItemBase> debugStick() {
         return get("debug_stick");
     }
 
     @Override
-    public @Nullable ItemBase decoratedPot() {
+    public @NotNull Feature.Identity<ItemBase> decoratedPot() {
         return get("decorated_pot");
     }
 
     @Override
-    public @Nullable ItemBase deepslate() {
+    public @NotNull Feature.Identity<ItemBase> deepslate() {
         return get("deepslate");
     }
 
     @Override
-    public @Nullable ItemBase deepslateBrickSlab() {
+    public @NotNull Feature.Identity<ItemBase> deepslateBrickSlab() {
         return get("deepslate_brick_slab");
     }
 
     @Override
-    public @Nullable ItemBase deepslateBrickStairs() {
+    public @NotNull Feature.Identity<ItemBase> deepslateBrickStairs() {
         return get("deepslate_brick_stairs");
     }
 
     @Override
-    public @Nullable ItemBase deepslateBrickWall() {
+    public @NotNull Feature.Identity<ItemBase> deepslateBrickWall() {
         return get("deepslate_brick_wall");
     }
 
     @Override
-    public @Nullable ItemBase deepslateBricks() {
+    public @NotNull Feature.Identity<ItemBase> deepslateBricks() {
         return get("deepslate_bricks");
     }
 
     @Override
-    public @Nullable ItemBase deepslateCoalOre() {
+    public @NotNull Feature.Identity<ItemBase> deepslateCoalOre() {
         return get("deepslate_coal_ore");
     }
 
     @Override
-    public @Nullable ItemBase deepslateCopperOre() {
+    public @NotNull Feature.Identity<ItemBase> deepslateCopperOre() {
         return get("deepslate_copper_ore");
     }
 
     @Override
-    public @Nullable ItemBase deepslateDiamondOre() {
+    public @NotNull Feature.Identity<ItemBase> deepslateDiamondOre() {
         return get("deepslate_diamond_ore");
     }
 
     @Override
-    public @Nullable ItemBase deepslateEmeraldOre() {
+    public @NotNull Feature.Identity<ItemBase> deepslateEmeraldOre() {
         return get("deepslate_emerald_ore");
     }
 
     @Override
-    public @Nullable ItemBase deepslateGoldOre() {
+    public @NotNull Feature.Identity<ItemBase> deepslateGoldOre() {
         return get("deepslate_gold_ore");
     }
 
     @Override
-    public @Nullable ItemBase deepslateIronOre() {
+    public @NotNull Feature.Identity<ItemBase> deepslateIronOre() {
         return get("deepslate_iron_ore");
     }
 
     @Override
-    public @Nullable ItemBase deepslateLapisOre() {
+    public @NotNull Feature.Identity<ItemBase> deepslateLapisOre() {
         return get("deepslate_lapis_ore");
     }
 
     @Override
-    public @Nullable ItemBase deepslateRedstoneOre() {
+    public @NotNull Feature.Identity<ItemBase> deepslateRedstoneOre() {
         return get("deepslate_redstone_ore");
     }
 
     @Override
-    public @Nullable ItemBase deepslateTileSlab() {
+    public @NotNull Feature.Identity<ItemBase> deepslateTileSlab() {
         return get("deepslate_tile_slab");
     }
 
     @Override
-    public @Nullable ItemBase deepslateTileStairs() {
+    public @NotNull Feature.Identity<ItemBase> deepslateTileStairs() {
         return get("deepslate_tile_stairs");
     }
 
     @Override
-    public @Nullable ItemBase deepslateTileWall() {
+    public @NotNull Feature.Identity<ItemBase> deepslateTileWall() {
         return get("deepslate_tile_wall");
     }
 
     @Override
-    public @Nullable ItemBase deepslateTiles() {
+    public @NotNull Feature.Identity<ItemBase> deepslateTiles() {
         return get("deepslate_tiles");
     }
 
     @Override
-    public @Nullable ItemBase detectorRail() {
+    public @NotNull Feature.Identity<ItemBase> detectorRail() {
         return get("detector_rail");
     }
 
     @Override
-    public @Nullable ItemBase diamond() {
+    public @NotNull Feature.Identity<ItemBase> diamond() {
         return get("diamond");
     }
 
     @Override
-    public @Nullable ItemBase diamondAxe() {
+    public @NotNull Feature.Identity<ItemBase> diamondAxe() {
         return get("diamond_axe");
     }
 
     @Override
-    public @Nullable ItemBase diamondBlock() {
+    public @NotNull Feature.Identity<ItemBase> diamondBlock() {
         return get("diamond_block");
     }
 
     @Override
-    public @Nullable ItemBase diamondBoots() {
+    public @NotNull Feature.Identity<ItemBase> diamondBoots() {
         return get("diamond_boots");
     }
 
     @Override
-    public @Nullable ItemBase diamondChestplate() {
+    public @NotNull Feature.Identity<ItemBase> diamondChestplate() {
         return get("diamond_chestplate");
     }
 
     @Override
-    public @Nullable ItemBase diamondHelmet() {
+    public @NotNull Feature.Identity<ItemBase> diamondHelmet() {
         return get("diamond_helmet");
     }
 
     @Override
-    public @Nullable ItemBase diamondHoe() {
+    public @NotNull Feature.Identity<ItemBase> diamondHoe() {
         return get("diamond_hoe");
     }
 
     @Override
-    public @Nullable ItemBase diamondHorseArmor() {
+    public @NotNull Feature.Identity<ItemBase> diamondHorseArmor() {
         return get("diamond_horse_armor");
     }
 
     @Override
-    public @Nullable ItemBase diamondLeggings() {
+    public @NotNull Feature.Identity<ItemBase> diamondLeggings() {
         return get("diamond_leggings");
     }
 
     @Override
-    public @Nullable ItemBase diamondOre() {
+    public @NotNull Feature.Identity<ItemBase> diamondOre() {
         return get("diamond_ore");
     }
 
     @Override
-    public @Nullable ItemBase diamondPickaxe() {
+    public @NotNull Feature.Identity<ItemBase> diamondPickaxe() {
         return get("diamond_pickaxe");
     }
 
     @Override
-    public @Nullable ItemBase diamondShovel() {
+    public @NotNull Feature.Identity<ItemBase> diamondShovel() {
         return get("diamond_shovel");
     }
 
     @Override
-    public @Nullable ItemBase diamondSword() {
+    public @NotNull Feature.Identity<ItemBase> diamondSword() {
         return get("diamond_sword");
     }
 
     @Override
-    public @Nullable ItemBase diorite() {
+    public @NotNull Feature.Identity<ItemBase> diorite() {
         return get("diorite");
     }
 
     @Override
-    public @Nullable ItemBase dioriteSlab() {
+    public @NotNull Feature.Identity<ItemBase> dioriteSlab() {
         return get("diorite_slab");
     }
 
     @Override
-    public @Nullable ItemBase dioriteStairs() {
+    public @NotNull Feature.Identity<ItemBase> dioriteStairs() {
         return get("diorite_stairs");
     }
 
     @Override
-    public @Nullable ItemBase dioriteWall() {
+    public @NotNull Feature.Identity<ItemBase> dioriteWall() {
         return get("diorite_wall");
     }
 
     @Override
-    public @Nullable ItemBase dirt() {
+    public @NotNull Feature.Identity<ItemBase> dirt() {
         return get("dirt");
     }
 
     @Override
-    public @Nullable ItemBase dirtPath() {
+    public @NotNull Feature.Identity<ItemBase> dirtPath() {
         return get("dirt_path");
     }
 
     @Override
-    public @Nullable ItemBase discFragment5() {
+    public @NotNull Feature.Identity<ItemBase> discFragment5() {
         return get("disc_fragment_5");
     }
 
     @Override
-    public @Nullable ItemBase dispenser() {
+    public @NotNull Feature.Identity<ItemBase> dispenser() {
         return get("dispenser");
     }
 
     @Override
-    public @Nullable ItemBase dolphinSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> dolphinSpawnEgg() {
         return get("dolphin_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase donkeySpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> donkeySpawnEgg() {
         return get("donkey_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase dragonBreath() {
+    public @NotNull Feature.Identity<ItemBase> dragonBreath() {
         return get("dragon_breath");
     }
 
     @Override
-    public @Nullable ItemBase dragonEgg() {
+    public @NotNull Feature.Identity<ItemBase> dragonEgg() {
         return get("dragon_egg");
     }
 
     @Override
-    public @Nullable ItemBase dragonHead() {
+    public @NotNull Feature.Identity<ItemBase> dragonHead() {
         return get("dragon_head");
     }
 
     @Override
-    public @Nullable ItemBase driedKelp() {
+    public @NotNull Feature.Identity<ItemBase> driedKelp() {
         return get("dried_kelp");
     }
 
     @Override
-    public @Nullable ItemBase driedKelpBlock() {
+    public @NotNull Feature.Identity<ItemBase> driedKelpBlock() {
         return get("dried_kelp_block");
     }
 
     @Override
-    public @Nullable ItemBase dripstoneBlock() {
+    public @NotNull Feature.Identity<ItemBase> dripstoneBlock() {
         return get("dripstone_block");
     }
 
     @Override
-    public @Nullable ItemBase dropper() {
+    public @NotNull Feature.Identity<ItemBase> dropper() {
         return get("dropper");
     }
 
     @Override
-    public @Nullable ItemBase drownedSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> drownedSpawnEgg() {
         return get("drowned_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase duneArmorTrimSmithingTemplate() {
+    public @NotNull Feature.Identity<ItemBase> duneArmorTrimSmithingTemplate() {
         return get("dune_armor_trim_smithing_template");
     }
 
     @Override
-    public @Nullable ItemBase echoShard() {
+    public @NotNull Feature.Identity<ItemBase> echoShard() {
         return get("echo_shard");
     }
 
     @Override
-    public @Nullable ItemBase egg() {
+    public @NotNull Feature.Identity<ItemBase> egg() {
         return get("egg");
     }
 
     @Override
-    public @Nullable ItemBase elderGuardianSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> elderGuardianSpawnEgg() {
         return get("elder_guardian_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase elytra() {
+    public @NotNull Feature.Identity<ItemBase> elytra() {
         return get("elytra");
     }
 
     @Override
-    public @Nullable ItemBase emerald() {
+    public @NotNull Feature.Identity<ItemBase> emerald() {
         return get("emerald");
     }
 
     @Override
-    public @Nullable ItemBase emeraldBlock() {
+    public @NotNull Feature.Identity<ItemBase> emeraldBlock() {
         return get("emerald_block");
     }
 
     @Override
-    public @Nullable ItemBase emeraldOre() {
+    public @NotNull Feature.Identity<ItemBase> emeraldOre() {
         return get("emerald_ore");
     }
 
     @Override
-    public @Nullable ItemBase enchantedBook() {
+    public @NotNull Feature.Identity<ItemBase> enchantedBook() {
         return get("enchanted_book");
     }
 
     @Override
-    public @Nullable ItemBase enchantedGoldenApple() {
+    public @NotNull Feature.Identity<ItemBase> enchantedGoldenApple() {
         return get("enchanted_golden_apple");
     }
 
     @Override
-    public @Nullable ItemBase enchantingTable() {
+    public @NotNull Feature.Identity<ItemBase> enchantingTable() {
         return get("enchanting_table");
     }
 
     @Override
-    public @Nullable ItemBase endCrystal() {
+    public @NotNull Feature.Identity<ItemBase> endCrystal() {
         return get("end_crystal");
     }
 
     @Override
-    public @Nullable ItemBase endPortalFrame() {
+    public @NotNull Feature.Identity<ItemBase> endPortalFrame() {
         return get("end_portal_frame");
     }
 
     @Override
-    public @Nullable ItemBase endRod() {
+    public @NotNull Feature.Identity<ItemBase> endRod() {
         return get("end_rod");
     }
 
     @Override
-    public @Nullable ItemBase endStone() {
+    public @NotNull Feature.Identity<ItemBase> endStone() {
         return get("end_stone");
     }
 
     @Override
-    public @Nullable ItemBase endStoneBrickSlab() {
+    public @NotNull Feature.Identity<ItemBase> endStoneBrickSlab() {
         return get("end_stone_brick_slab");
     }
 
     @Override
-    public @Nullable ItemBase endStoneBrickStairs() {
+    public @NotNull Feature.Identity<ItemBase> endStoneBrickStairs() {
         return get("end_stone_brick_stairs");
     }
 
     @Override
-    public @Nullable ItemBase endStoneBrickWall() {
+    public @NotNull Feature.Identity<ItemBase> endStoneBrickWall() {
         return get("end_stone_brick_wall");
     }
 
     @Override
-    public @Nullable ItemBase endStoneBricks() {
+    public @NotNull Feature.Identity<ItemBase> endStoneBricks() {
         return get("end_stone_bricks");
     }
 
     @Override
-    public @Nullable ItemBase enderChest() {
+    public @NotNull Feature.Identity<ItemBase> enderChest() {
         return get("ender_chest");
     }
 
     @Override
-    public @Nullable ItemBase enderDragonSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> enderDragonSpawnEgg() {
         return get("ender_dragon_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase enderEye() {
+    public @NotNull Feature.Identity<ItemBase> enderEye() {
         return get("ender_eye");
     }
 
     @Override
-    public @Nullable ItemBase enderPearl() {
+    public @NotNull Feature.Identity<ItemBase> enderPearl() {
         return get("ender_pearl");
     }
 
     @Override
-    public @Nullable ItemBase endermanSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> endermanSpawnEgg() {
         return get("enderman_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase endermiteSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> endermiteSpawnEgg() {
         return get("endermite_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase evokerSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> evokerSpawnEgg() {
         return get("evoker_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase experienceBottle() {
+    public @NotNull Feature.Identity<ItemBase> experienceBottle() {
         return get("experience_bottle");
     }
 
     @Override
-    public @Nullable ItemBase explorerPotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> explorerPotterySherd() {
         return get("explorer_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase exposedChiseledCopper() {
+    public @NotNull Feature.Identity<ItemBase> exposedChiseledCopper() {
         return get("exposed_chiseled_copper");
     }
 
     @Override
-    public @Nullable ItemBase exposedCopper() {
+    public @NotNull Feature.Identity<ItemBase> exposedCopper() {
         return get("exposed_copper");
     }
 
     @Override
-    public @Nullable ItemBase exposedCopperBulb() {
+    public @NotNull Feature.Identity<ItemBase> exposedCopperBulb() {
         return get("exposed_copper_bulb");
     }
 
     @Override
-    public @Nullable ItemBase exposedCopperDoor() {
+    public @NotNull Feature.Identity<ItemBase> exposedCopperDoor() {
         return get("exposed_copper_door");
     }
 
     @Override
-    public @Nullable ItemBase exposedCopperGrate() {
+    public @NotNull Feature.Identity<ItemBase> exposedCopperGrate() {
         return get("exposed_copper_grate");
     }
 
     @Override
-    public @Nullable ItemBase exposedCopperTrapdoor() {
+    public @NotNull Feature.Identity<ItemBase> exposedCopperTrapdoor() {
         return get("exposed_copper_trapdoor");
     }
 
     @Override
-    public @Nullable ItemBase exposedCutCopper() {
+    public @NotNull Feature.Identity<ItemBase> exposedCutCopper() {
         return get("exposed_cut_copper");
     }
 
     @Override
-    public @Nullable ItemBase exposedCutCopperSlab() {
+    public @NotNull Feature.Identity<ItemBase> exposedCutCopperSlab() {
         return get("exposed_cut_copper_slab");
     }
 
     @Override
-    public @Nullable ItemBase exposedCutCopperStairs() {
+    public @NotNull Feature.Identity<ItemBase> exposedCutCopperStairs() {
         return get("exposed_cut_copper_stairs");
     }
 
     @Override
-    public @Nullable ItemBase eyeArmorTrimSmithingTemplate() {
+    public @NotNull Feature.Identity<ItemBase> eyeArmorTrimSmithingTemplate() {
         return get("eye_armor_trim_smithing_template");
     }
 
     @Override
-    public @Nullable ItemBase farmland() {
+    public @NotNull Feature.Identity<ItemBase> farmland() {
         return get("farmland");
     }
 
     @Override
-    public @Nullable ItemBase feather() {
+    public @NotNull Feature.Identity<ItemBase> feather() {
         return get("feather");
     }
 
     @Override
-    public @Nullable ItemBase fermentedSpiderEye() {
+    public @NotNull Feature.Identity<ItemBase> fermentedSpiderEye() {
         return get("fermented_spider_eye");
     }
 
     @Override
-    public @Nullable ItemBase fern() {
+    public @NotNull Feature.Identity<ItemBase> fern() {
         return get("fern");
     }
 
     @Override
-    public @Nullable ItemBase filledMap() {
+    public @NotNull Feature.Identity<ItemBase> filledMap() {
         return get("filled_map");
     }
 
     @Override
-    public @Nullable ItemBase fireCharge() {
+    public @NotNull Feature.Identity<ItemBase> fireCharge() {
         return get("fire_charge");
     }
 
     @Override
-    public @Nullable ItemBase fireCoral() {
+    public @NotNull Feature.Identity<ItemBase> fireCoral() {
         return get("fire_coral");
     }
 
     @Override
-    public @Nullable ItemBase fireCoralBlock() {
+    public @NotNull Feature.Identity<ItemBase> fireCoralBlock() {
         return get("fire_coral_block");
     }
 
     @Override
-    public @Nullable ItemBase fireCoralFan() {
+    public @NotNull Feature.Identity<ItemBase> fireCoralFan() {
         return get("fire_coral_fan");
     }
 
     @Override
-    public @Nullable ItemBase fireworkRocket() {
+    public @NotNull Feature.Identity<ItemBase> fireworkRocket() {
         return get("firework_rocket");
     }
 
     @Override
-    public @Nullable ItemBase fireworkStar() {
+    public @NotNull Feature.Identity<ItemBase> fireworkStar() {
         return get("firework_star");
     }
 
     @Override
-    public @Nullable ItemBase fishingRod() {
+    public @NotNull Feature.Identity<ItemBase> fishingRod() {
         return get("fishing_rod");
     }
 
     @Override
-    public @Nullable ItemBase fletchingTable() {
+    public @NotNull Feature.Identity<ItemBase> fletchingTable() {
         return get("fletching_table");
     }
 
     @Override
-    public @Nullable ItemBase flint() {
+    public @NotNull Feature.Identity<ItemBase> flint() {
         return get("flint");
     }
 
     @Override
-    public @Nullable ItemBase flintAndSteel() {
+    public @NotNull Feature.Identity<ItemBase> flintAndSteel() {
         return get("flint_and_steel");
     }
 
     @Override
-    public @Nullable ItemBase flowArmorTrimSmithingTemplate() {
+    public @NotNull Feature.Identity<ItemBase> flowArmorTrimSmithingTemplate() {
         return get("flow_armor_trim_smithing_template");
     }
 
     @Override
-    public @Nullable ItemBase flowBannerPattern() {
+    public @NotNull Feature.Identity<ItemBase> flowBannerPattern() {
         return get("flow_banner_pattern");
     }
 
     @Override
-    public @Nullable ItemBase flowPotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> flowPotterySherd() {
         return get("flow_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase flowerBannerPattern() {
+    public @NotNull Feature.Identity<ItemBase> flowerBannerPattern() {
         return get("flower_banner_pattern");
     }
 
     @Override
-    public @Nullable ItemBase flowerPot() {
+    public @NotNull Feature.Identity<ItemBase> flowerPot() {
         return get("flower_pot");
     }
 
     @Override
-    public @Nullable ItemBase floweringAzalea() {
+    public @NotNull Feature.Identity<ItemBase> floweringAzalea() {
         return get("flowering_azalea");
     }
 
     @Override
-    public @Nullable ItemBase floweringAzaleaLeaves() {
+    public @NotNull Feature.Identity<ItemBase> floweringAzaleaLeaves() {
         return get("flowering_azalea_leaves");
     }
 
     @Override
-    public @Nullable ItemBase foxSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> foxSpawnEgg() {
         return get("fox_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase friendPotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> friendPotterySherd() {
         return get("friend_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase frogSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> frogSpawnEgg() {
         return get("frog_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase frogspawn() {
+    public @NotNull Feature.Identity<ItemBase> frogspawn() {
         return get("frogspawn");
     }
 
     @Override
-    public @Nullable ItemBase furnace() {
+    public @NotNull Feature.Identity<ItemBase> furnace() {
         return get("furnace");
     }
 
     @Override
-    public @Nullable ItemBase furnaceMinecart() {
+    public @NotNull Feature.Identity<ItemBase> furnaceMinecart() {
         return get("furnace_minecart");
     }
 
     @Override
-    public @Nullable ItemBase ghastSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> ghastSpawnEgg() {
         return get("ghast_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase ghastTear() {
+    public @NotNull Feature.Identity<ItemBase> ghastTear() {
         return get("ghast_tear");
     }
 
     @Override
-    public @Nullable ItemBase gildedBlackstone() {
+    public @NotNull Feature.Identity<ItemBase> gildedBlackstone() {
         return get("gilded_blackstone");
     }
 
     @Override
-    public @Nullable ItemBase glass() {
+    public @NotNull Feature.Identity<ItemBase> glass() {
         return get("glass");
     }
 
     @Override
-    public @Nullable ItemBase glassBottle() {
+    public @NotNull Feature.Identity<ItemBase> glassBottle() {
         return get("glass_bottle");
     }
 
     @Override
-    public @Nullable ItemBase glassPane() {
+    public @NotNull Feature.Identity<ItemBase> glassPane() {
         return get("glass_pane");
     }
 
     @Override
-    public @Nullable ItemBase glisteringMelonSlice() {
+    public @NotNull Feature.Identity<ItemBase> glisteringMelonSlice() {
         return get("glistering_melon_slice");
     }
 
     @Override
-    public @Nullable ItemBase globeBannerPattern() {
+    public @NotNull Feature.Identity<ItemBase> globeBannerPattern() {
         return get("globe_banner_pattern");
     }
 
     @Override
-    public @Nullable ItemBase glowBerries() {
+    public @NotNull Feature.Identity<ItemBase> glowBerries() {
         return get("glow_berries");
     }
 
     @Override
-    public @Nullable ItemBase glowInkSac() {
+    public @NotNull Feature.Identity<ItemBase> glowInkSac() {
         return get("glow_ink_sac");
     }
 
     @Override
-    public @Nullable ItemBase glowItemFrame() {
+    public @NotNull Feature.Identity<ItemBase> glowItemFrame() {
         return get("glow_item_frame");
     }
 
     @Override
-    public @Nullable ItemBase glowLichen() {
+    public @NotNull Feature.Identity<ItemBase> glowLichen() {
         return get("glow_lichen");
     }
 
     @Override
-    public @Nullable ItemBase glowSquidSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> glowSquidSpawnEgg() {
         return get("glow_squid_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase glowstone() {
+    public @NotNull Feature.Identity<ItemBase> glowstone() {
         return get("glowstone");
     }
 
     @Override
-    public @Nullable ItemBase glowstoneDust() {
+    public @NotNull Feature.Identity<ItemBase> glowstoneDust() {
         return get("glowstone_dust");
     }
 
     @Override
-    public @Nullable ItemBase goatHorn() {
+    public @NotNull Feature.Identity<ItemBase> goatHorn() {
         return get("goat_horn");
     }
 
     @Override
-    public @Nullable ItemBase goatSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> goatSpawnEgg() {
         return get("goat_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase goldBlock() {
+    public @NotNull Feature.Identity<ItemBase> goldBlock() {
         return get("gold_block");
     }
 
     @Override
-    public @Nullable ItemBase goldIngot() {
+    public @NotNull Feature.Identity<ItemBase> goldIngot() {
         return get("gold_ingot");
     }
 
     @Override
-    public @Nullable ItemBase goldNugget() {
+    public @NotNull Feature.Identity<ItemBase> goldNugget() {
         return get("gold_nugget");
     }
 
     @Override
-    public @Nullable ItemBase goldOre() {
+    public @NotNull Feature.Identity<ItemBase> goldOre() {
         return get("gold_ore");
     }
 
     @Override
-    public @Nullable ItemBase goldenApple() {
+    public @NotNull Feature.Identity<ItemBase> goldenApple() {
         return get("golden_apple");
     }
 
     @Override
-    public @Nullable ItemBase goldenAxe() {
+    public @NotNull Feature.Identity<ItemBase> goldenAxe() {
         return get("golden_axe");
     }
 
     @Override
-    public @Nullable ItemBase goldenBoots() {
+    public @NotNull Feature.Identity<ItemBase> goldenBoots() {
         return get("golden_boots");
     }
 
     @Override
-    public @Nullable ItemBase goldenCarrot() {
+    public @NotNull Feature.Identity<ItemBase> goldenCarrot() {
         return get("golden_carrot");
     }
 
     @Override
-    public @Nullable ItemBase goldenChestplate() {
+    public @NotNull Feature.Identity<ItemBase> goldenChestplate() {
         return get("golden_chestplate");
     }
 
     @Override
-    public @Nullable ItemBase goldenHelmet() {
+    public @NotNull Feature.Identity<ItemBase> goldenHelmet() {
         return get("golden_helmet");
     }
 
     @Override
-    public @Nullable ItemBase goldenHoe() {
+    public @NotNull Feature.Identity<ItemBase> goldenHoe() {
         return get("golden_hoe");
     }
 
     @Override
-    public @Nullable ItemBase goldenHorseArmor() {
+    public @NotNull Feature.Identity<ItemBase> goldenHorseArmor() {
         return get("golden_horse_armor");
     }
 
     @Override
-    public @Nullable ItemBase goldenLeggings() {
+    public @NotNull Feature.Identity<ItemBase> goldenLeggings() {
         return get("golden_leggings");
     }
 
     @Override
-    public @Nullable ItemBase goldenPickaxe() {
+    public @NotNull Feature.Identity<ItemBase> goldenPickaxe() {
         return get("golden_pickaxe");
     }
 
     @Override
-    public @Nullable ItemBase goldenShovel() {
+    public @NotNull Feature.Identity<ItemBase> goldenShovel() {
         return get("golden_shovel");
     }
 
     @Override
-    public @Nullable ItemBase goldenSword() {
+    public @NotNull Feature.Identity<ItemBase> goldenSword() {
         return get("golden_sword");
     }
 
     @Override
-    public @Nullable ItemBase granite() {
+    public @NotNull Feature.Identity<ItemBase> granite() {
         return get("granite");
     }
 
     @Override
-    public @Nullable ItemBase graniteSlab() {
+    public @NotNull Feature.Identity<ItemBase> graniteSlab() {
         return get("granite_slab");
     }
 
     @Override
-    public @Nullable ItemBase graniteStairs() {
+    public @NotNull Feature.Identity<ItemBase> graniteStairs() {
         return get("granite_stairs");
     }
 
     @Override
-    public @Nullable ItemBase graniteWall() {
+    public @NotNull Feature.Identity<ItemBase> graniteWall() {
         return get("granite_wall");
     }
 
     @Override
-    public @Nullable ItemBase grassBlock() {
+    public @NotNull Feature.Identity<ItemBase> grassBlock() {
         return get("grass_block");
     }
 
     @Override
-    public @Nullable ItemBase gravel() {
+    public @NotNull Feature.Identity<ItemBase> gravel() {
         return get("gravel");
     }
 
     @Override
-    public @Nullable ItemBase grayBanner() {
+    public @NotNull Feature.Identity<ItemBase> grayBanner() {
         return get("gray_banner");
     }
 
     @Override
-    public @Nullable ItemBase grayBed() {
+    public @NotNull Feature.Identity<ItemBase> grayBed() {
         return get("gray_bed");
     }
 
     @Override
-    public @Nullable ItemBase grayCandle() {
+    public @NotNull Feature.Identity<ItemBase> grayCandle() {
         return get("gray_candle");
     }
 
     @Override
-    public @Nullable ItemBase grayCarpet() {
+    public @NotNull Feature.Identity<ItemBase> grayCarpet() {
         return get("gray_carpet");
     }
 
     @Override
-    public @Nullable ItemBase grayConcrete() {
+    public @NotNull Feature.Identity<ItemBase> grayConcrete() {
         return get("gray_concrete");
     }
 
     @Override
-    public @Nullable ItemBase grayConcretePowder() {
+    public @NotNull Feature.Identity<ItemBase> grayConcretePowder() {
         return get("gray_concrete_powder");
     }
 
     @Override
-    public @Nullable ItemBase grayDye() {
+    public @NotNull Feature.Identity<ItemBase> grayDye() {
         return get("gray_dye");
     }
 
     @Override
-    public @Nullable ItemBase grayGlazedTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> grayGlazedTerracotta() {
         return get("gray_glazed_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase grayShulkerBox() {
+    public @NotNull Feature.Identity<ItemBase> grayShulkerBox() {
         return get("gray_shulker_box");
     }
 
     @Override
-    public @Nullable ItemBase grayStainedGlass() {
+    public @NotNull Feature.Identity<ItemBase> grayStainedGlass() {
         return get("gray_stained_glass");
     }
 
     @Override
-    public @Nullable ItemBase grayStainedGlassPane() {
+    public @NotNull Feature.Identity<ItemBase> grayStainedGlassPane() {
         return get("gray_stained_glass_pane");
     }
 
     @Override
-    public @Nullable ItemBase grayTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> grayTerracotta() {
         return get("gray_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase grayWool() {
+    public @NotNull Feature.Identity<ItemBase> grayWool() {
         return get("gray_wool");
     }
 
     @Override
-    public @Nullable ItemBase greenBanner() {
+    public @NotNull Feature.Identity<ItemBase> greenBanner() {
         return get("green_banner");
     }
 
     @Override
-    public @Nullable ItemBase greenBed() {
+    public @NotNull Feature.Identity<ItemBase> greenBed() {
         return get("green_bed");
     }
 
     @Override
-    public @Nullable ItemBase greenCandle() {
+    public @NotNull Feature.Identity<ItemBase> greenCandle() {
         return get("green_candle");
     }
 
     @Override
-    public @Nullable ItemBase greenCarpet() {
+    public @NotNull Feature.Identity<ItemBase> greenCarpet() {
         return get("green_carpet");
     }
 
     @Override
-    public @Nullable ItemBase greenConcrete() {
+    public @NotNull Feature.Identity<ItemBase> greenConcrete() {
         return get("green_concrete");
     }
 
     @Override
-    public @Nullable ItemBase greenConcretePowder() {
+    public @NotNull Feature.Identity<ItemBase> greenConcretePowder() {
         return get("green_concrete_powder");
     }
 
     @Override
-    public @Nullable ItemBase greenDye() {
+    public @NotNull Feature.Identity<ItemBase> greenDye() {
         return get("green_dye");
     }
 
     @Override
-    public @Nullable ItemBase greenGlazedTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> greenGlazedTerracotta() {
         return get("green_glazed_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase greenShulkerBox() {
+    public @NotNull Feature.Identity<ItemBase> greenShulkerBox() {
         return get("green_shulker_box");
     }
 
     @Override
-    public @Nullable ItemBase greenStainedGlass() {
+    public @NotNull Feature.Identity<ItemBase> greenStainedGlass() {
         return get("green_stained_glass");
     }
 
     @Override
-    public @Nullable ItemBase greenStainedGlassPane() {
+    public @NotNull Feature.Identity<ItemBase> greenStainedGlassPane() {
         return get("green_stained_glass_pane");
     }
 
     @Override
-    public @Nullable ItemBase greenTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> greenTerracotta() {
         return get("green_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase greenWool() {
+    public @NotNull Feature.Identity<ItemBase> greenWool() {
         return get("green_wool");
     }
 
     @Override
-    public @Nullable ItemBase grindstone() {
+    public @NotNull Feature.Identity<ItemBase> grindstone() {
         return get("grindstone");
     }
 
     @Override
-    public @Nullable ItemBase guardianSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> guardianSpawnEgg() {
         return get("guardian_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase gunpowder() {
+    public @NotNull Feature.Identity<ItemBase> gunpowder() {
         return get("gunpowder");
     }
 
     @Override
-    public @Nullable ItemBase gusterBannerPattern() {
+    public @NotNull Feature.Identity<ItemBase> gusterBannerPattern() {
         return get("guster_banner_pattern");
     }
 
     @Override
-    public @Nullable ItemBase gusterPotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> gusterPotterySherd() {
         return get("guster_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase hangingRoots() {
+    public @NotNull Feature.Identity<ItemBase> hangingRoots() {
         return get("hanging_roots");
     }
 
     @Override
-    public @Nullable ItemBase hayBlock() {
+    public @NotNull Feature.Identity<ItemBase> hayBlock() {
         return get("hay_block");
     }
 
     @Override
-    public @Nullable ItemBase heartOfTheSea() {
+    public @NotNull Feature.Identity<ItemBase> heartOfTheSea() {
         return get("heart_of_the_sea");
     }
 
     @Override
-    public @Nullable ItemBase heartPotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> heartPotterySherd() {
         return get("heart_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase heartbreakPotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> heartbreakPotterySherd() {
         return get("heartbreak_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase heavyCore() {
+    public @NotNull Feature.Identity<ItemBase> heavyCore() {
         return get("heavy_core");
     }
 
     @Override
-    public @Nullable ItemBase heavyWeightedPressurePlate() {
+    public @NotNull Feature.Identity<ItemBase> heavyWeightedPressurePlate() {
         return get("heavy_weighted_pressure_plate");
     }
 
     @Override
-    public @Nullable ItemBase hoglinSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> hoglinSpawnEgg() {
         return get("hoglin_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase honeyBlock() {
+    public @NotNull Feature.Identity<ItemBase> honeyBlock() {
         return get("honey_block");
     }
 
     @Override
-    public @Nullable ItemBase honeyBottle() {
+    public @NotNull Feature.Identity<ItemBase> honeyBottle() {
         return get("honey_bottle");
     }
 
     @Override
-    public @Nullable ItemBase honeycomb() {
+    public @NotNull Feature.Identity<ItemBase> honeycomb() {
         return get("honeycomb");
     }
 
     @Override
-    public @Nullable ItemBase honeycombBlock() {
+    public @NotNull Feature.Identity<ItemBase> honeycombBlock() {
         return get("honeycomb_block");
     }
 
     @Override
-    public @Nullable ItemBase hopper() {
+    public @NotNull Feature.Identity<ItemBase> hopper() {
         return get("hopper");
     }
 
     @Override
-    public @Nullable ItemBase hopperMinecart() {
+    public @NotNull Feature.Identity<ItemBase> hopperMinecart() {
         return get("hopper_minecart");
     }
 
     @Override
-    public @Nullable ItemBase hornCoral() {
+    public @NotNull Feature.Identity<ItemBase> hornCoral() {
         return get("horn_coral");
     }
 
     @Override
-    public @Nullable ItemBase hornCoralBlock() {
+    public @NotNull Feature.Identity<ItemBase> hornCoralBlock() {
         return get("horn_coral_block");
     }
 
     @Override
-    public @Nullable ItemBase hornCoralFan() {
+    public @NotNull Feature.Identity<ItemBase> hornCoralFan() {
         return get("horn_coral_fan");
     }
 
     @Override
-    public @Nullable ItemBase horseSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> horseSpawnEgg() {
         return get("horse_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase hostArmorTrimSmithingTemplate() {
+    public @NotNull Feature.Identity<ItemBase> hostArmorTrimSmithingTemplate() {
         return get("host_armor_trim_smithing_template");
     }
 
     @Override
-    public @Nullable ItemBase howlPotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> howlPotterySherd() {
         return get("howl_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase huskSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> huskSpawnEgg() {
         return get("husk_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase ice() {
+    public @NotNull Feature.Identity<ItemBase> ice() {
         return get("ice");
     }
 
     @Override
-    public @Nullable ItemBase infestedChiseledStoneBricks() {
+    public @NotNull Feature.Identity<ItemBase> infestedChiseledStoneBricks() {
         return get("infested_chiseled_stone_bricks");
     }
 
     @Override
-    public @Nullable ItemBase infestedCobblestone() {
+    public @NotNull Feature.Identity<ItemBase> infestedCobblestone() {
         return get("infested_cobblestone");
     }
 
     @Override
-    public @Nullable ItemBase infestedCrackedStoneBricks() {
+    public @NotNull Feature.Identity<ItemBase> infestedCrackedStoneBricks() {
         return get("infested_cracked_stone_bricks");
     }
 
     @Override
-    public @Nullable ItemBase infestedDeepslate() {
+    public @NotNull Feature.Identity<ItemBase> infestedDeepslate() {
         return get("infested_deepslate");
     }
 
     @Override
-    public @Nullable ItemBase infestedMossyStoneBricks() {
+    public @NotNull Feature.Identity<ItemBase> infestedMossyStoneBricks() {
         return get("infested_mossy_stone_bricks");
     }
 
     @Override
-    public @Nullable ItemBase infestedStone() {
+    public @NotNull Feature.Identity<ItemBase> infestedStone() {
         return get("infested_stone");
     }
 
     @Override
-    public @Nullable ItemBase infestedStoneBricks() {
+    public @NotNull Feature.Identity<ItemBase> infestedStoneBricks() {
         return get("infested_stone_bricks");
     }
 
     @Override
-    public @Nullable ItemBase inkSac() {
+    public @NotNull Feature.Identity<ItemBase> inkSac() {
         return get("ink_sac");
     }
 
     @Override
-    public @Nullable ItemBase ironAxe() {
+    public @NotNull Feature.Identity<ItemBase> ironAxe() {
         return get("iron_axe");
     }
 
     @Override
-    public @Nullable ItemBase ironBars() {
+    public @NotNull Feature.Identity<ItemBase> ironBars() {
         return get("iron_bars");
     }
 
     @Override
-    public @Nullable ItemBase ironBlock() {
+    public @NotNull Feature.Identity<ItemBase> ironBlock() {
         return get("iron_block");
     }
 
     @Override
-    public @Nullable ItemBase ironBoots() {
+    public @NotNull Feature.Identity<ItemBase> ironBoots() {
         return get("iron_boots");
     }
 
     @Override
-    public @Nullable ItemBase ironChain() {
+    public @NotNull Feature.Identity<ItemBase> ironChain() {
         return get("chain");
     }
 
     @Override
-    public @Nullable ItemBase ironChestplate() {
+    public @NotNull Feature.Identity<ItemBase> ironChestplate() {
         return get("iron_chestplate");
     }
 
     @Override
-    public @Nullable ItemBase ironDoor() {
+    public @NotNull Feature.Identity<ItemBase> ironDoor() {
         return get("iron_door");
     }
 
     @Override
-    public @Nullable ItemBase ironGolemSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> ironGolemSpawnEgg() {
         return get("iron_golem_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase ironHelmet() {
+    public @NotNull Feature.Identity<ItemBase> ironHelmet() {
         return get("iron_helmet");
     }
 
     @Override
-    public @Nullable ItemBase ironHoe() {
+    public @NotNull Feature.Identity<ItemBase> ironHoe() {
         return get("iron_hoe");
     }
 
     @Override
-    public @Nullable ItemBase ironHorseArmor() {
+    public @NotNull Feature.Identity<ItemBase> ironHorseArmor() {
         return get("iron_horse_armor");
     }
 
     @Override
-    public @Nullable ItemBase ironIngot() {
+    public @NotNull Feature.Identity<ItemBase> ironIngot() {
         return get("iron_ingot");
     }
 
     @Override
-    public @Nullable ItemBase ironLeggings() {
+    public @NotNull Feature.Identity<ItemBase> ironLeggings() {
         return get("iron_leggings");
     }
 
     @Override
-    public @Nullable ItemBase ironNugget() {
+    public @NotNull Feature.Identity<ItemBase> ironNugget() {
         return get("iron_nugget");
     }
 
     @Override
-    public @Nullable ItemBase ironOre() {
+    public @NotNull Feature.Identity<ItemBase> ironOre() {
         return get("iron_ore");
     }
 
     @Override
-    public @Nullable ItemBase ironPickaxe() {
+    public @NotNull Feature.Identity<ItemBase> ironPickaxe() {
         return get("iron_pickaxe");
     }
 
     @Override
-    public @Nullable ItemBase ironShovel() {
+    public @NotNull Feature.Identity<ItemBase> ironShovel() {
         return get("iron_shovel");
     }
 
     @Override
-    public @Nullable ItemBase ironSword() {
+    public @NotNull Feature.Identity<ItemBase> ironSword() {
         return get("iron_sword");
     }
 
     @Override
-    public @Nullable ItemBase ironTrapdoor() {
+    public @NotNull Feature.Identity<ItemBase> ironTrapdoor() {
         return get("iron_trapdoor");
     }
 
     @Override
-    public @Nullable ItemBase itemFrame() {
+    public @NotNull Feature.Identity<ItemBase> itemFrame() {
         return get("item_frame");
     }
 
     @Override
-    public @Nullable ItemBase jackOLantern() {
+    public @NotNull Feature.Identity<ItemBase> jackOLantern() {
         return get("jack_o_lantern");
     }
 
     @Override
-    public @Nullable ItemBase jigsaw() {
+    public @NotNull Feature.Identity<ItemBase> jigsaw() {
         return get("jigsaw");
     }
 
     @Override
-    public @Nullable ItemBase jukebox() {
+    public @NotNull Feature.Identity<ItemBase> jukebox() {
         return get("jukebox");
     }
 
     @Override
-    public @Nullable ItemBase jungleBoat() {
+    public @NotNull Feature.Identity<ItemBase> jungleBoat() {
         return get("jungle_boat");
     }
 
     @Override
-    public @Nullable ItemBase jungleButton() {
+    public @NotNull Feature.Identity<ItemBase> jungleButton() {
         return get("jungle_button");
     }
 
     @Override
-    public @Nullable ItemBase jungleChestBoat() {
+    public @NotNull Feature.Identity<ItemBase> jungleChestBoat() {
         return get("jungle_chest_boat");
     }
 
     @Override
-    public @Nullable ItemBase jungleDoor() {
+    public @NotNull Feature.Identity<ItemBase> jungleDoor() {
         return get("jungle_door");
     }
 
     @Override
-    public @Nullable ItemBase jungleFence() {
+    public @NotNull Feature.Identity<ItemBase> jungleFence() {
         return get("jungle_fence");
     }
 
     @Override
-    public @Nullable ItemBase jungleFenceGate() {
+    public @NotNull Feature.Identity<ItemBase> jungleFenceGate() {
         return get("jungle_fence_gate");
     }
 
     @Override
-    public @Nullable ItemBase jungleHangingSign() {
+    public @NotNull Feature.Identity<ItemBase> jungleHangingSign() {
         return get("jungle_hanging_sign");
     }
 
     @Override
-    public @Nullable ItemBase jungleLeaves() {
+    public @NotNull Feature.Identity<ItemBase> jungleLeaves() {
         return get("jungle_leaves");
     }
 
     @Override
-    public @Nullable ItemBase jungleLog() {
+    public @NotNull Feature.Identity<ItemBase> jungleLog() {
         return get("jungle_log");
     }
 
     @Override
-    public @Nullable ItemBase junglePlanks() {
+    public @NotNull Feature.Identity<ItemBase> junglePlanks() {
         return get("jungle_planks");
     }
 
     @Override
-    public @Nullable ItemBase junglePressurePlate() {
+    public @NotNull Feature.Identity<ItemBase> junglePressurePlate() {
         return get("jungle_pressure_plate");
     }
 
     @Override
-    public @Nullable ItemBase jungleSapling() {
+    public @NotNull Feature.Identity<ItemBase> jungleSapling() {
         return get("jungle_sapling");
     }
 
     @Override
-    public @Nullable ItemBase jungleSign() {
+    public @NotNull Feature.Identity<ItemBase> jungleSign() {
         return get("jungle_sign");
     }
 
     @Override
-    public @Nullable ItemBase jungleSlab() {
+    public @NotNull Feature.Identity<ItemBase> jungleSlab() {
         return get("jungle_slab");
     }
 
     @Override
-    public @Nullable ItemBase jungleStairs() {
+    public @NotNull Feature.Identity<ItemBase> jungleStairs() {
         return get("jungle_stairs");
     }
 
     @Override
-    public @Nullable ItemBase jungleTrapdoor() {
+    public @NotNull Feature.Identity<ItemBase> jungleTrapdoor() {
         return get("jungle_trapdoor");
     }
 
     @Override
-    public @Nullable ItemBase jungleWood() {
+    public @NotNull Feature.Identity<ItemBase> jungleWood() {
         return get("jungle_wood");
     }
 
     @Override
-    public @Nullable ItemBase kelp() {
+    public @NotNull Feature.Identity<ItemBase> kelp() {
         return get("kelp");
     }
 
     @Override
-    public @Nullable ItemBase knowledgeBook() {
+    public @NotNull Feature.Identity<ItemBase> knowledgeBook() {
         return get("knowledge_book");
     }
 
     @Override
-    public @Nullable ItemBase ladder() {
+    public @NotNull Feature.Identity<ItemBase> ladder() {
         return get("ladder");
     }
 
     @Override
-    public @Nullable ItemBase lantern() {
+    public @NotNull Feature.Identity<ItemBase> lantern() {
         return get("lantern");
     }
 
     @Override
-    public @Nullable ItemBase lapisBlock() {
+    public @NotNull Feature.Identity<ItemBase> lapisBlock() {
         return get("lapis_block");
     }
 
     @Override
-    public @Nullable ItemBase lapisLazuli() {
+    public @NotNull Feature.Identity<ItemBase> lapisLazuli() {
         return get("lapis_lazuli");
     }
 
     @Override
-    public @Nullable ItemBase lapisOre() {
+    public @NotNull Feature.Identity<ItemBase> lapisOre() {
         return get("lapis_ore");
     }
 
     @Override
-    public @Nullable ItemBase largeAmethystBud() {
+    public @NotNull Feature.Identity<ItemBase> largeAmethystBud() {
         return get("large_amethyst_bud");
     }
 
     @Override
-    public @Nullable ItemBase largeFern() {
+    public @NotNull Feature.Identity<ItemBase> largeFern() {
         return get("large_fern");
     }
 
     @Override
-    public @Nullable ItemBase lavaBucket() {
+    public @NotNull Feature.Identity<ItemBase> lavaBucket() {
         return get("lava_bucket");
     }
 
     @Override
-    public @Nullable ItemBase lead() {
+    public @NotNull Feature.Identity<ItemBase> lead() {
         return get("lead");
     }
 
     @Override
-    public @Nullable ItemBase leather() {
+    public @NotNull Feature.Identity<ItemBase> leather() {
         return get("leather");
     }
 
     @Override
-    public @Nullable ItemBase leatherBoots() {
+    public @NotNull Feature.Identity<ItemBase> leatherBoots() {
         return get("leather_boots");
     }
 
     @Override
-    public @Nullable ItemBase leatherChestplate() {
+    public @NotNull Feature.Identity<ItemBase> leatherChestplate() {
         return get("leather_chestplate");
     }
 
     @Override
-    public @Nullable ItemBase leatherHelmet() {
+    public @NotNull Feature.Identity<ItemBase> leatherHelmet() {
         return get("leather_helmet");
     }
 
     @Override
-    public @Nullable ItemBase leatherHorseArmor() {
+    public @NotNull Feature.Identity<ItemBase> leatherHorseArmor() {
         return get("leather_horse_armor");
     }
 
     @Override
-    public @Nullable ItemBase leatherLeggings() {
+    public @NotNull Feature.Identity<ItemBase> leatherLeggings() {
         return get("leather_leggings");
     }
 
     @Override
-    public @Nullable ItemBase lectern() {
+    public @NotNull Feature.Identity<ItemBase> lectern() {
         return get("lectern");
     }
 
     @Override
-    public @Nullable ItemBase lever() {
+    public @NotNull Feature.Identity<ItemBase> lever() {
         return get("lever");
     }
 
     @Override
-    public @Nullable ItemBase light() {
+    public @NotNull Feature.Identity<ItemBase> light() {
         return get("light");
     }
 
     @Override
-    public @Nullable ItemBase lightBlueBanner() {
+    public @NotNull Feature.Identity<ItemBase> lightBlueBanner() {
         return get("light_blue_banner");
     }
 
     @Override
-    public @Nullable ItemBase lightBlueBed() {
+    public @NotNull Feature.Identity<ItemBase> lightBlueBed() {
         return get("light_blue_bed");
     }
 
     @Override
-    public @Nullable ItemBase lightBlueCandle() {
+    public @NotNull Feature.Identity<ItemBase> lightBlueCandle() {
         return get("light_blue_candle");
     }
 
     @Override
-    public @Nullable ItemBase lightBlueCarpet() {
+    public @NotNull Feature.Identity<ItemBase> lightBlueCarpet() {
         return get("light_blue_carpet");
     }
 
     @Override
-    public @Nullable ItemBase lightBlueConcrete() {
+    public @NotNull Feature.Identity<ItemBase> lightBlueConcrete() {
         return get("light_blue_concrete");
     }
 
     @Override
-    public @Nullable ItemBase lightBlueConcretePowder() {
+    public @NotNull Feature.Identity<ItemBase> lightBlueConcretePowder() {
         return get("light_blue_concrete_powder");
     }
 
     @Override
-    public @Nullable ItemBase lightBlueDye() {
+    public @NotNull Feature.Identity<ItemBase> lightBlueDye() {
         return get("light_blue_dye");
     }
 
     @Override
-    public @Nullable ItemBase lightBlueGlazedTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> lightBlueGlazedTerracotta() {
         return get("light_blue_glazed_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase lightBlueShulkerBox() {
+    public @NotNull Feature.Identity<ItemBase> lightBlueShulkerBox() {
         return get("light_blue_shulker_box");
     }
 
     @Override
-    public @Nullable ItemBase lightBlueStainedGlass() {
+    public @NotNull Feature.Identity<ItemBase> lightBlueStainedGlass() {
         return get("light_blue_stained_glass");
     }
 
     @Override
-    public @Nullable ItemBase lightBlueStainedGlassPane() {
+    public @NotNull Feature.Identity<ItemBase> lightBlueStainedGlassPane() {
         return get("light_blue_stained_glass_pane");
     }
 
     @Override
-    public @Nullable ItemBase lightBlueTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> lightBlueTerracotta() {
         return get("light_blue_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase lightBlueWool() {
+    public @NotNull Feature.Identity<ItemBase> lightBlueWool() {
         return get("light_blue_wool");
     }
 
     @Override
-    public @Nullable ItemBase lightGrayBanner() {
+    public @NotNull Feature.Identity<ItemBase> lightGrayBanner() {
         return get("light_gray_banner");
     }
 
     @Override
-    public @Nullable ItemBase lightGrayBed() {
+    public @NotNull Feature.Identity<ItemBase> lightGrayBed() {
         return get("light_gray_bed");
     }
 
     @Override
-    public @Nullable ItemBase lightGrayCandle() {
+    public @NotNull Feature.Identity<ItemBase> lightGrayCandle() {
         return get("light_gray_candle");
     }
 
     @Override
-    public @Nullable ItemBase lightGrayCarpet() {
+    public @NotNull Feature.Identity<ItemBase> lightGrayCarpet() {
         return get("light_gray_carpet");
     }
 
     @Override
-    public @Nullable ItemBase lightGrayConcrete() {
+    public @NotNull Feature.Identity<ItemBase> lightGrayConcrete() {
         return get("light_gray_concrete");
     }
 
     @Override
-    public @Nullable ItemBase lightGrayConcretePowder() {
+    public @NotNull Feature.Identity<ItemBase> lightGrayConcretePowder() {
         return get("light_gray_concrete_powder");
     }
 
     @Override
-    public @Nullable ItemBase lightGrayDye() {
+    public @NotNull Feature.Identity<ItemBase> lightGrayDye() {
         return get("light_gray_dye");
     }
 
     @Override
-    public @Nullable ItemBase lightGrayGlazedTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> lightGrayGlazedTerracotta() {
         return get("light_gray_glazed_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase lightGrayShulkerBox() {
+    public @NotNull Feature.Identity<ItemBase> lightGrayShulkerBox() {
         return get("light_gray_shulker_box");
     }
 
     @Override
-    public @Nullable ItemBase lightGrayStainedGlass() {
+    public @NotNull Feature.Identity<ItemBase> lightGrayStainedGlass() {
         return get("light_gray_stained_glass");
     }
 
     @Override
-    public @Nullable ItemBase lightGrayStainedGlassPane() {
+    public @NotNull Feature.Identity<ItemBase> lightGrayStainedGlassPane() {
         return get("light_gray_stained_glass_pane");
     }
 
     @Override
-    public @Nullable ItemBase lightGrayTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> lightGrayTerracotta() {
         return get("light_gray_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase lightGrayWool() {
+    public @NotNull Feature.Identity<ItemBase> lightGrayWool() {
         return get("light_gray_wool");
     }
 
     @Override
-    public @Nullable ItemBase lightWeightedPressurePlate() {
+    public @NotNull Feature.Identity<ItemBase> lightWeightedPressurePlate() {
         return get("light_weighted_pressure_plate");
     }
 
     @Override
-    public @Nullable ItemBase lightningRod() {
+    public @NotNull Feature.Identity<ItemBase> lightningRod() {
         return get("lightning_rod");
     }
 
     @Override
-    public @Nullable ItemBase lilac() {
+    public @NotNull Feature.Identity<ItemBase> lilac() {
         return get("lilac");
     }
 
     @Override
-    public @Nullable ItemBase lilyOfTheValley() {
+    public @NotNull Feature.Identity<ItemBase> lilyOfTheValley() {
         return get("lily_of_the_valley");
     }
 
     @Override
-    public @Nullable ItemBase lilyPad() {
+    public @NotNull Feature.Identity<ItemBase> lilyPad() {
         return get("lily_pad");
     }
 
     @Override
-    public @Nullable ItemBase limeBanner() {
+    public @NotNull Feature.Identity<ItemBase> limeBanner() {
         return get("lime_banner");
     }
 
     @Override
-    public @Nullable ItemBase limeBed() {
+    public @NotNull Feature.Identity<ItemBase> limeBed() {
         return get("lime_bed");
     }
 
     @Override
-    public @Nullable ItemBase limeCandle() {
+    public @NotNull Feature.Identity<ItemBase> limeCandle() {
         return get("lime_candle");
     }
 
     @Override
-    public @Nullable ItemBase limeCarpet() {
+    public @NotNull Feature.Identity<ItemBase> limeCarpet() {
         return get("lime_carpet");
     }
 
     @Override
-    public @Nullable ItemBase limeConcrete() {
+    public @NotNull Feature.Identity<ItemBase> limeConcrete() {
         return get("lime_concrete");
     }
 
     @Override
-    public @Nullable ItemBase limeConcretePowder() {
+    public @NotNull Feature.Identity<ItemBase> limeConcretePowder() {
         return get("lime_concrete_powder");
     }
 
     @Override
-    public @Nullable ItemBase limeDye() {
+    public @NotNull Feature.Identity<ItemBase> limeDye() {
         return get("lime_dye");
     }
 
     @Override
-    public @Nullable ItemBase limeGlazedTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> limeGlazedTerracotta() {
         return get("lime_glazed_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase limeShulkerBox() {
+    public @NotNull Feature.Identity<ItemBase> limeShulkerBox() {
         return get("lime_shulker_box");
     }
 
     @Override
-    public @Nullable ItemBase limeStainedGlass() {
+    public @NotNull Feature.Identity<ItemBase> limeStainedGlass() {
         return get("lime_stained_glass");
     }
 
     @Override
-    public @Nullable ItemBase limeStainedGlassPane() {
+    public @NotNull Feature.Identity<ItemBase> limeStainedGlassPane() {
         return get("lime_stained_glass_pane");
     }
 
     @Override
-    public @Nullable ItemBase limeTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> limeTerracotta() {
         return get("lime_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase limeWool() {
+    public @NotNull Feature.Identity<ItemBase> limeWool() {
         return get("lime_wool");
     }
 
     @Override
-    public @Nullable ItemBase lingeringPotion() {
+    public @NotNull Feature.Identity<ItemBase> lingeringPotion() {
         return get("lingering_potion");
     }
 
     @Override
-    public @Nullable ItemBase llamaSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> llamaSpawnEgg() {
         return get("llama_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase lodestone() {
+    public @NotNull Feature.Identity<ItemBase> lodestone() {
         return get("lodestone");
     }
 
     @Override
-    public @Nullable ItemBase loom() {
+    public @NotNull Feature.Identity<ItemBase> loom() {
         return get("loom");
     }
 
     @Override
-    public @Nullable ItemBase mace() {
+    public @NotNull Feature.Identity<ItemBase> mace() {
         return get("mace");
     }
 
     @Override
-    public @Nullable ItemBase magentaBanner() {
+    public @NotNull Feature.Identity<ItemBase> magentaBanner() {
         return get("magenta_banner");
     }
 
     @Override
-    public @Nullable ItemBase magentaBed() {
+    public @NotNull Feature.Identity<ItemBase> magentaBed() {
         return get("magenta_bed");
     }
 
     @Override
-    public @Nullable ItemBase magentaCandle() {
+    public @NotNull Feature.Identity<ItemBase> magentaCandle() {
         return get("magenta_candle");
     }
 
     @Override
-    public @Nullable ItemBase magentaCarpet() {
+    public @NotNull Feature.Identity<ItemBase> magentaCarpet() {
         return get("magenta_carpet");
     }
 
     @Override
-    public @Nullable ItemBase magentaConcrete() {
+    public @NotNull Feature.Identity<ItemBase> magentaConcrete() {
         return get("magenta_concrete");
     }
 
     @Override
-    public @Nullable ItemBase magentaConcretePowder() {
+    public @NotNull Feature.Identity<ItemBase> magentaConcretePowder() {
         return get("magenta_concrete_powder");
     }
 
     @Override
-    public @Nullable ItemBase magentaDye() {
+    public @NotNull Feature.Identity<ItemBase> magentaDye() {
         return get("magenta_dye");
     }
 
     @Override
-    public @Nullable ItemBase magentaGlazedTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> magentaGlazedTerracotta() {
         return get("magenta_glazed_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase magentaShulkerBox() {
+    public @NotNull Feature.Identity<ItemBase> magentaShulkerBox() {
         return get("magenta_shulker_box");
     }
 
     @Override
-    public @Nullable ItemBase magentaStainedGlass() {
+    public @NotNull Feature.Identity<ItemBase> magentaStainedGlass() {
         return get("magenta_stained_glass");
     }
 
     @Override
-    public @Nullable ItemBase magentaStainedGlassPane() {
+    public @NotNull Feature.Identity<ItemBase> magentaStainedGlassPane() {
         return get("magenta_stained_glass_pane");
     }
 
     @Override
-    public @Nullable ItemBase magentaTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> magentaTerracotta() {
         return get("magenta_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase magentaWool() {
+    public @NotNull Feature.Identity<ItemBase> magentaWool() {
         return get("magenta_wool");
     }
 
     @Override
-    public @Nullable ItemBase magmaBlock() {
+    public @NotNull Feature.Identity<ItemBase> magmaBlock() {
         return get("magma_block");
     }
 
     @Override
-    public @Nullable ItemBase magmaCream() {
+    public @NotNull Feature.Identity<ItemBase> magmaCream() {
         return get("magma_cream");
     }
 
     @Override
-    public @Nullable ItemBase magmaCubeSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> magmaCubeSpawnEgg() {
         return get("magma_cube_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase mangroveBoat() {
+    public @NotNull Feature.Identity<ItemBase> mangroveBoat() {
         return get("mangrove_boat");
     }
 
     @Override
-    public @Nullable ItemBase mangroveButton() {
+    public @NotNull Feature.Identity<ItemBase> mangroveButton() {
         return get("mangrove_button");
     }
 
     @Override
-    public @Nullable ItemBase mangroveChestBoat() {
+    public @NotNull Feature.Identity<ItemBase> mangroveChestBoat() {
         return get("mangrove_chest_boat");
     }
 
     @Override
-    public @Nullable ItemBase mangroveDoor() {
+    public @NotNull Feature.Identity<ItemBase> mangroveDoor() {
         return get("mangrove_door");
     }
 
     @Override
-    public @Nullable ItemBase mangroveFence() {
+    public @NotNull Feature.Identity<ItemBase> mangroveFence() {
         return get("mangrove_fence");
     }
 
     @Override
-    public @Nullable ItemBase mangroveFenceGate() {
+    public @NotNull Feature.Identity<ItemBase> mangroveFenceGate() {
         return get("mangrove_fence_gate");
     }
 
     @Override
-    public @Nullable ItemBase mangroveHangingSign() {
+    public @NotNull Feature.Identity<ItemBase> mangroveHangingSign() {
         return get("mangrove_hanging_sign");
     }
 
     @Override
-    public @Nullable ItemBase mangroveLeaves() {
+    public @NotNull Feature.Identity<ItemBase> mangroveLeaves() {
         return get("mangrove_leaves");
     }
 
     @Override
-    public @Nullable ItemBase mangroveLog() {
+    public @NotNull Feature.Identity<ItemBase> mangroveLog() {
         return get("mangrove_log");
     }
 
     @Override
-    public @Nullable ItemBase mangrovePlanks() {
+    public @NotNull Feature.Identity<ItemBase> mangrovePlanks() {
         return get("mangrove_planks");
     }
 
     @Override
-    public @Nullable ItemBase mangrovePressurePlate() {
+    public @NotNull Feature.Identity<ItemBase> mangrovePressurePlate() {
         return get("mangrove_pressure_plate");
     }
 
     @Override
-    public @Nullable ItemBase mangrovePropagule() {
+    public @NotNull Feature.Identity<ItemBase> mangrovePropagule() {
         return get("mangrove_propagule");
     }
 
     @Override
-    public @Nullable ItemBase mangroveRoots() {
+    public @NotNull Feature.Identity<ItemBase> mangroveRoots() {
         return get("mangrove_roots");
     }
 
     @Override
-    public @Nullable ItemBase mangroveSign() {
+    public @NotNull Feature.Identity<ItemBase> mangroveSign() {
         return get("mangrove_sign");
     }
 
     @Override
-    public @Nullable ItemBase mangroveSlab() {
+    public @NotNull Feature.Identity<ItemBase> mangroveSlab() {
         return get("mangrove_slab");
     }
 
     @Override
-    public @Nullable ItemBase mangroveStairs() {
+    public @NotNull Feature.Identity<ItemBase> mangroveStairs() {
         return get("mangrove_stairs");
     }
 
     @Override
-    public @Nullable ItemBase mangroveTrapdoor() {
+    public @NotNull Feature.Identity<ItemBase> mangroveTrapdoor() {
         return get("mangrove_trapdoor");
     }
 
     @Override
-    public @Nullable ItemBase mangroveWood() {
+    public @NotNull Feature.Identity<ItemBase> mangroveWood() {
         return get("mangrove_wood");
     }
 
     @Override
-    public @Nullable ItemBase map() {
+    public @NotNull Feature.Identity<ItemBase> map() {
         return get("map");
     }
 
     @Override
-    public @Nullable ItemBase mediumAmethystBud() {
+    public @NotNull Feature.Identity<ItemBase> mediumAmethystBud() {
         return get("medium_amethyst_bud");
     }
 
     @Override
-    public @Nullable ItemBase melon() {
+    public @NotNull Feature.Identity<ItemBase> melon() {
         return get("melon");
     }
 
     @Override
-    public @Nullable ItemBase melonSeeds() {
+    public @NotNull Feature.Identity<ItemBase> melonSeeds() {
         return get("melon_seeds");
     }
 
     @Override
-    public @Nullable ItemBase melonSlice() {
+    public @NotNull Feature.Identity<ItemBase> melonSlice() {
         return get("melon_slice");
     }
 
     @Override
-    public @Nullable ItemBase milkBucket() {
+    public @NotNull Feature.Identity<ItemBase> milkBucket() {
         return get("milk_bucket");
     }
 
     @Override
-    public @Nullable ItemBase minecart() {
+    public @NotNull Feature.Identity<ItemBase> minecart() {
         return get("minecart");
     }
 
     @Override
-    public @Nullable ItemBase minerPotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> minerPotterySherd() {
         return get("miner_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase mojangBannerPattern() {
+    public @NotNull Feature.Identity<ItemBase> mojangBannerPattern() {
         return get("mojang_banner_pattern");
     }
 
     @Override
-    public @Nullable ItemBase mooshroomSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> mooshroomSpawnEgg() {
         return get("mooshroom_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase mossBlock() {
+    public @NotNull Feature.Identity<ItemBase> mossBlock() {
         return get("moss_block");
     }
 
     @Override
-    public @Nullable ItemBase mossCarpet() {
+    public @NotNull Feature.Identity<ItemBase> mossCarpet() {
         return get("moss_carpet");
     }
 
     @Override
-    public @Nullable ItemBase mossyCobblestone() {
+    public @NotNull Feature.Identity<ItemBase> mossyCobblestone() {
         return get("mossy_cobblestone");
     }
 
     @Override
-    public @Nullable ItemBase mossyCobblestoneSlab() {
+    public @NotNull Feature.Identity<ItemBase> mossyCobblestoneSlab() {
         return get("mossy_cobblestone_slab");
     }
 
     @Override
-    public @Nullable ItemBase mossyCobblestoneStairs() {
+    public @NotNull Feature.Identity<ItemBase> mossyCobblestoneStairs() {
         return get("mossy_cobblestone_stairs");
     }
 
     @Override
-    public @Nullable ItemBase mossyCobblestoneWall() {
+    public @NotNull Feature.Identity<ItemBase> mossyCobblestoneWall() {
         return get("mossy_cobblestone_wall");
     }
 
     @Override
-    public @Nullable ItemBase mossyStoneBrickSlab() {
+    public @NotNull Feature.Identity<ItemBase> mossyStoneBrickSlab() {
         return get("mossy_stone_brick_slab");
     }
 
     @Override
-    public @Nullable ItemBase mossyStoneBrickStairs() {
+    public @NotNull Feature.Identity<ItemBase> mossyStoneBrickStairs() {
         return get("mossy_stone_brick_stairs");
     }
 
     @Override
-    public @Nullable ItemBase mossyStoneBrickWall() {
+    public @NotNull Feature.Identity<ItemBase> mossyStoneBrickWall() {
         return get("mossy_stone_brick_wall");
     }
 
     @Override
-    public @Nullable ItemBase mossyStoneBricks() {
+    public @NotNull Feature.Identity<ItemBase> mossyStoneBricks() {
         return get("mossy_stone_bricks");
     }
 
     @Override
-    public @Nullable ItemBase mournerPotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> mournerPotterySherd() {
         return get("mourner_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase mud() {
+    public @NotNull Feature.Identity<ItemBase> mud() {
         return get("mud");
     }
 
     @Override
-    public @Nullable ItemBase mudBrickSlab() {
+    public @NotNull Feature.Identity<ItemBase> mudBrickSlab() {
         return get("mud_brick_slab");
     }
 
     @Override
-    public @Nullable ItemBase mudBrickStairs() {
+    public @NotNull Feature.Identity<ItemBase> mudBrickStairs() {
         return get("mud_brick_stairs");
     }
 
     @Override
-    public @Nullable ItemBase mudBrickWall() {
+    public @NotNull Feature.Identity<ItemBase> mudBrickWall() {
         return get("mud_brick_wall");
     }
 
     @Override
-    public @Nullable ItemBase mudBricks() {
+    public @NotNull Feature.Identity<ItemBase> mudBricks() {
         return get("mud_bricks");
     }
 
     @Override
-    public @Nullable ItemBase muddyMangroveRoots() {
+    public @NotNull Feature.Identity<ItemBase> muddyMangroveRoots() {
         return get("muddy_mangrove_roots");
     }
 
     @Override
-    public @Nullable ItemBase muleSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> muleSpawnEgg() {
         return get("mule_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase mushroomStem() {
+    public @NotNull Feature.Identity<ItemBase> mushroomStem() {
         return get("mushroom_stem");
     }
 
     @Override
-    public @Nullable ItemBase mushroomStew() {
+    public @NotNull Feature.Identity<ItemBase> mushroomStew() {
         return get("mushroom_stew");
     }
 
     @Override
-    public @Nullable ItemBase musicDisc11() {
+    public @NotNull Feature.Identity<ItemBase> musicDisc11() {
         return get("music_disc_11");
     }
 
     @Override
-    public @Nullable ItemBase musicDisc13() {
+    public @NotNull Feature.Identity<ItemBase> musicDisc13() {
         return get("music_disc_13");
     }
 
     @Override
-    public @Nullable ItemBase musicDisc5() {
+    public @NotNull Feature.Identity<ItemBase> musicDisc5() {
         return get("music_disc_5");
     }
 
     @Override
-    public @Nullable ItemBase musicDiscBlocks() {
+    public @NotNull Feature.Identity<ItemBase> musicDiscBlocks() {
         return get("music_disc_blocks");
     }
 
     @Override
-    public @Nullable ItemBase musicDiscCat() {
+    public @NotNull Feature.Identity<ItemBase> musicDiscCat() {
         return get("music_disc_cat");
     }
 
     @Override
-    public @Nullable ItemBase musicDiscChirp() {
+    public @NotNull Feature.Identity<ItemBase> musicDiscChirp() {
         return get("music_disc_chirp");
     }
 
     @Override
-    public @Nullable ItemBase musicDiscCreator() {
+    public @NotNull Feature.Identity<ItemBase> musicDiscCreator() {
         return get("music_disc_creator");
     }
 
     @Override
-    public @Nullable ItemBase musicDiscCreatorMusicBox() {
+    public @NotNull Feature.Identity<ItemBase> musicDiscCreatorMusicBox() {
         return get("music_disc_creator_music_box");
     }
 
     @Override
-    public @Nullable ItemBase musicDiscFar() {
+    public @NotNull Feature.Identity<ItemBase> musicDiscFar() {
         return get("music_disc_far");
     }
 
     @Override
-    public @Nullable ItemBase musicDiscMall() {
+    public @NotNull Feature.Identity<ItemBase> musicDiscMall() {
         return get("music_disc_mall");
     }
 
     @Override
-    public @Nullable ItemBase musicDiscMellohi() {
+    public @NotNull Feature.Identity<ItemBase> musicDiscMellohi() {
         return get("music_disc_mellohi");
     }
 
     @Override
-    public @Nullable ItemBase musicDiscOtherside() {
+    public @NotNull Feature.Identity<ItemBase> musicDiscOtherside() {
         return get("music_disc_otherside");
     }
 
     @Override
-    public @Nullable ItemBase musicDiscPigstep() {
+    public @NotNull Feature.Identity<ItemBase> musicDiscPigstep() {
         return get("music_disc_pigstep");
     }
 
     @Override
-    public @Nullable ItemBase musicDiscPrecipice() {
+    public @NotNull Feature.Identity<ItemBase> musicDiscPrecipice() {
         return get("music_disc_precipice");
     }
 
     @Override
-    public @Nullable ItemBase musicDiscRelic() {
+    public @NotNull Feature.Identity<ItemBase> musicDiscRelic() {
         return get("music_disc_relic");
     }
 
     @Override
-    public @Nullable ItemBase musicDiscStal() {
+    public @NotNull Feature.Identity<ItemBase> musicDiscStal() {
         return get("music_disc_stal");
     }
 
     @Override
-    public @Nullable ItemBase musicDiscStrad() {
+    public @NotNull Feature.Identity<ItemBase> musicDiscStrad() {
         return get("music_disc_strad");
     }
 
     @Override
-    public @Nullable ItemBase musicDiscWait() {
+    public @NotNull Feature.Identity<ItemBase> musicDiscWait() {
         return get("music_disc_wait");
     }
 
     @Override
-    public @Nullable ItemBase musicDiscWard() {
+    public @NotNull Feature.Identity<ItemBase> musicDiscWard() {
         return get("music_disc_ward");
     }
 
     @Override
-    public @Nullable ItemBase mutton() {
+    public @NotNull Feature.Identity<ItemBase> mutton() {
         return get("mutton");
     }
 
     @Override
-    public @Nullable ItemBase mycelium() {
+    public @NotNull Feature.Identity<ItemBase> mycelium() {
         return get("mycelium");
     }
 
     @Override
-    public @Nullable ItemBase nameTag() {
+    public @NotNull Feature.Identity<ItemBase> nameTag() {
         return get("name_tag");
     }
 
     @Override
-    public @Nullable ItemBase nautilusShell() {
+    public @NotNull Feature.Identity<ItemBase> nautilusShell() {
         return get("nautilus_shell");
     }
 
     @Override
-    public @Nullable ItemBase netherBrick() {
+    public @NotNull Feature.Identity<ItemBase> netherBrick() {
         return get("nether_brick");
     }
 
     @Override
-    public @Nullable ItemBase netherBrickFence() {
+    public @NotNull Feature.Identity<ItemBase> netherBrickFence() {
         return get("nether_brick_fence");
     }
 
     @Override
-    public @Nullable ItemBase netherBrickSlab() {
+    public @NotNull Feature.Identity<ItemBase> netherBrickSlab() {
         return get("nether_brick_slab");
     }
 
     @Override
-    public @Nullable ItemBase netherBrickStairs() {
+    public @NotNull Feature.Identity<ItemBase> netherBrickStairs() {
         return get("nether_brick_stairs");
     }
 
     @Override
-    public @Nullable ItemBase netherBrickWall() {
+    public @NotNull Feature.Identity<ItemBase> netherBrickWall() {
         return get("nether_brick_wall");
     }
 
     @Override
-    public @Nullable ItemBase netherBricks() {
+    public @NotNull Feature.Identity<ItemBase> netherBricks() {
         return get("nether_bricks");
     }
 
     @Override
-    public @Nullable ItemBase netherGoldOre() {
+    public @NotNull Feature.Identity<ItemBase> netherGoldOre() {
         return get("nether_gold_ore");
     }
 
     @Override
-    public @Nullable ItemBase netherQuartzOre() {
+    public @NotNull Feature.Identity<ItemBase> netherQuartzOre() {
         return get("nether_quartz_ore");
     }
 
     @Override
-    public @Nullable ItemBase netherSprouts() {
+    public @NotNull Feature.Identity<ItemBase> netherSprouts() {
         return get("nether_sprouts");
     }
 
     @Override
-    public @Nullable ItemBase netherStar() {
+    public @NotNull Feature.Identity<ItemBase> netherStar() {
         return get("nether_star");
     }
 
     @Override
-    public @Nullable ItemBase netherWart() {
+    public @NotNull Feature.Identity<ItemBase> netherWart() {
         return get("nether_wart");
     }
 
     @Override
-    public @Nullable ItemBase netherWartBlock() {
+    public @NotNull Feature.Identity<ItemBase> netherWartBlock() {
         return get("nether_wart_block");
     }
 
     @Override
-    public @Nullable ItemBase netheriteAxe() {
+    public @NotNull Feature.Identity<ItemBase> netheriteAxe() {
         return get("netherite_axe");
     }
 
     @Override
-    public @Nullable ItemBase netheriteBlock() {
+    public @NotNull Feature.Identity<ItemBase> netheriteBlock() {
         return get("netherite_block");
     }
 
     @Override
-    public @Nullable ItemBase netheriteBoots() {
+    public @NotNull Feature.Identity<ItemBase> netheriteBoots() {
         return get("netherite_boots");
     }
 
     @Override
-    public @Nullable ItemBase netheriteChestplate() {
+    public @NotNull Feature.Identity<ItemBase> netheriteChestplate() {
         return get("netherite_chestplate");
     }
 
     @Override
-    public @Nullable ItemBase netheriteHelmet() {
+    public @NotNull Feature.Identity<ItemBase> netheriteHelmet() {
         return get("netherite_helmet");
     }
 
     @Override
-    public @Nullable ItemBase netheriteHoe() {
+    public @NotNull Feature.Identity<ItemBase> netheriteHoe() {
         return get("netherite_hoe");
     }
 
     @Override
-    public @Nullable ItemBase netheriteIngot() {
+    public @NotNull Feature.Identity<ItemBase> netheriteIngot() {
         return get("netherite_ingot");
     }
 
     @Override
-    public @Nullable ItemBase netheriteLeggings() {
+    public @NotNull Feature.Identity<ItemBase> netheriteLeggings() {
         return get("netherite_leggings");
     }
 
     @Override
-    public @Nullable ItemBase netheritePickaxe() {
+    public @NotNull Feature.Identity<ItemBase> netheritePickaxe() {
         return get("netherite_pickaxe");
     }
 
     @Override
-    public @Nullable ItemBase netheriteScrap() {
+    public @NotNull Feature.Identity<ItemBase> netheriteScrap() {
         return get("netherite_scrap");
     }
 
     @Override
-    public @Nullable ItemBase netheriteShovel() {
+    public @NotNull Feature.Identity<ItemBase> netheriteShovel() {
         return get("netherite_shovel");
     }
 
     @Override
-    public @Nullable ItemBase netheriteSword() {
+    public @NotNull Feature.Identity<ItemBase> netheriteSword() {
         return get("netherite_sword");
     }
 
     @Override
-    public @Nullable ItemBase netheriteUpgradeSmithingTemplate() {
+    public @NotNull Feature.Identity<ItemBase> netheriteUpgradeSmithingTemplate() {
         return get("netherite_upgrade_smithing_template");
     }
 
     @Override
-    public @Nullable ItemBase netherrack() {
+    public @NotNull Feature.Identity<ItemBase> netherrack() {
         return get("netherrack");
     }
 
     @Override
-    public @Nullable ItemBase noteBlock() {
+    public @NotNull Feature.Identity<ItemBase> noteBlock() {
         return get("note_block");
     }
 
     @Override
-    public @Nullable ItemBase oakBoat() {
+    public @NotNull Feature.Identity<ItemBase> oakBoat() {
         return get("oak_boat");
     }
 
     @Override
-    public @Nullable ItemBase oakButton() {
+    public @NotNull Feature.Identity<ItemBase> oakButton() {
         return get("oak_button");
     }
 
     @Override
-    public @Nullable ItemBase oakChestBoat() {
+    public @NotNull Feature.Identity<ItemBase> oakChestBoat() {
         return get("oak_chest_boat");
     }
 
     @Override
-    public @Nullable ItemBase oakDoor() {
+    public @NotNull Feature.Identity<ItemBase> oakDoor() {
         return get("oak_door");
     }
 
     @Override
-    public @Nullable ItemBase oakFence() {
+    public @NotNull Feature.Identity<ItemBase> oakFence() {
         return get("oak_fence");
     }
 
     @Override
-    public @Nullable ItemBase oakFenceGate() {
+    public @NotNull Feature.Identity<ItemBase> oakFenceGate() {
         return get("oak_fence_gate");
     }
 
     @Override
-    public @Nullable ItemBase oakHangingSign() {
+    public @NotNull Feature.Identity<ItemBase> oakHangingSign() {
         return get("oak_hanging_sign");
     }
 
     @Override
-    public @Nullable ItemBase oakLeaves() {
+    public @NotNull Feature.Identity<ItemBase> oakLeaves() {
         return get("oak_leaves");
     }
 
     @Override
-    public @Nullable ItemBase oakLog() {
+    public @NotNull Feature.Identity<ItemBase> oakLog() {
         return get("oak_log");
     }
 
     @Override
-    public @Nullable ItemBase oakPlanks() {
+    public @NotNull Feature.Identity<ItemBase> oakPlanks() {
         return get("oak_planks");
     }
 
     @Override
-    public @Nullable ItemBase oakPressurePlate() {
+    public @NotNull Feature.Identity<ItemBase> oakPressurePlate() {
         return get("oak_pressure_plate");
     }
 
     @Override
-    public @Nullable ItemBase oakSapling() {
+    public @NotNull Feature.Identity<ItemBase> oakSapling() {
         return get("oak_sapling");
     }
 
     @Override
-    public @Nullable ItemBase oakSign() {
+    public @NotNull Feature.Identity<ItemBase> oakSign() {
         return get("oak_sign");
     }
 
     @Override
-    public @Nullable ItemBase oakSlab() {
+    public @NotNull Feature.Identity<ItemBase> oakSlab() {
         return get("oak_slab");
     }
 
     @Override
-    public @Nullable ItemBase oakStairs() {
+    public @NotNull Feature.Identity<ItemBase> oakStairs() {
         return get("oak_stairs");
     }
 
     @Override
-    public @Nullable ItemBase oakTrapdoor() {
+    public @NotNull Feature.Identity<ItemBase> oakTrapdoor() {
         return get("oak_trapdoor");
     }
 
     @Override
-    public @Nullable ItemBase oakWood() {
+    public @NotNull Feature.Identity<ItemBase> oakWood() {
         return get("oak_wood");
     }
 
     @Override
-    public @Nullable ItemBase observer() {
+    public @NotNull Feature.Identity<ItemBase> observer() {
         return get("observer");
     }
 
     @Override
-    public @Nullable ItemBase obsidian() {
+    public @NotNull Feature.Identity<ItemBase> obsidian() {
         return get("obsidian");
     }
 
     @Override
-    public @Nullable ItemBase ocelotSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> ocelotSpawnEgg() {
         return get("ocelot_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase ochreFroglight() {
+    public @NotNull Feature.Identity<ItemBase> ochreFroglight() {
         return get("ochre_froglight");
     }
 
     @Override
-    public @Nullable ItemBase ominousBottle() {
+    public @NotNull Feature.Identity<ItemBase> ominousBottle() {
         return get("ominous_bottle");
     }
 
     @Override
-    public @Nullable ItemBase ominousTrialKey() {
+    public @NotNull Feature.Identity<ItemBase> ominousTrialKey() {
         return get("ominous_trial_key");
     }
 
     @Override
-    public @Nullable ItemBase orangeBanner() {
+    public @NotNull Feature.Identity<ItemBase> orangeBanner() {
         return get("orange_banner");
     }
 
     @Override
-    public @Nullable ItemBase orangeBed() {
+    public @NotNull Feature.Identity<ItemBase> orangeBed() {
         return get("orange_bed");
     }
 
     @Override
-    public @Nullable ItemBase orangeCandle() {
+    public @NotNull Feature.Identity<ItemBase> orangeCandle() {
         return get("orange_candle");
     }
 
     @Override
-    public @Nullable ItemBase orangeCarpet() {
+    public @NotNull Feature.Identity<ItemBase> orangeCarpet() {
         return get("orange_carpet");
     }
 
     @Override
-    public @Nullable ItemBase orangeConcrete() {
+    public @NotNull Feature.Identity<ItemBase> orangeConcrete() {
         return get("orange_concrete");
     }
 
     @Override
-    public @Nullable ItemBase orangeConcretePowder() {
+    public @NotNull Feature.Identity<ItemBase> orangeConcretePowder() {
         return get("orange_concrete_powder");
     }
 
     @Override
-    public @Nullable ItemBase orangeDye() {
+    public @NotNull Feature.Identity<ItemBase> orangeDye() {
         return get("orange_dye");
     }
 
     @Override
-    public @Nullable ItemBase orangeGlazedTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> orangeGlazedTerracotta() {
         return get("orange_glazed_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase orangeShulkerBox() {
+    public @NotNull Feature.Identity<ItemBase> orangeShulkerBox() {
         return get("orange_shulker_box");
     }
 
     @Override
-    public @Nullable ItemBase orangeStainedGlass() {
+    public @NotNull Feature.Identity<ItemBase> orangeStainedGlass() {
         return get("orange_stained_glass");
     }
 
     @Override
-    public @Nullable ItemBase orangeStainedGlassPane() {
+    public @NotNull Feature.Identity<ItemBase> orangeStainedGlassPane() {
         return get("orange_stained_glass_pane");
     }
 
     @Override
-    public @Nullable ItemBase orangeTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> orangeTerracotta() {
         return get("orange_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase orangeTulip() {
+    public @NotNull Feature.Identity<ItemBase> orangeTulip() {
         return get("orange_tulip");
     }
 
     @Override
-    public @Nullable ItemBase orangeWool() {
+    public @NotNull Feature.Identity<ItemBase> orangeWool() {
         return get("orange_wool");
     }
 
     @Override
-    public @Nullable ItemBase oxeyeDaisy() {
+    public @NotNull Feature.Identity<ItemBase> oxeyeDaisy() {
         return get("oxeye_daisy");
     }
 
     @Override
-    public @Nullable ItemBase oxidizedChiseledCopper() {
+    public @NotNull Feature.Identity<ItemBase> oxidizedChiseledCopper() {
         return get("oxidized_chiseled_copper");
     }
 
     @Override
-    public @Nullable ItemBase oxidizedCopper() {
+    public @NotNull Feature.Identity<ItemBase> oxidizedCopper() {
         return get("oxidized_copper");
     }
 
     @Override
-    public @Nullable ItemBase oxidizedCopperBulb() {
+    public @NotNull Feature.Identity<ItemBase> oxidizedCopperBulb() {
         return get("oxidized_copper_bulb");
     }
 
     @Override
-    public @Nullable ItemBase oxidizedCopperDoor() {
+    public @NotNull Feature.Identity<ItemBase> oxidizedCopperDoor() {
         return get("oxidized_copper_door");
     }
 
     @Override
-    public @Nullable ItemBase oxidizedCopperGrate() {
+    public @NotNull Feature.Identity<ItemBase> oxidizedCopperGrate() {
         return get("oxidized_copper_grate");
     }
 
     @Override
-    public @Nullable ItemBase oxidizedCopperTrapdoor() {
+    public @NotNull Feature.Identity<ItemBase> oxidizedCopperTrapdoor() {
         return get("oxidized_copper_trapdoor");
     }
 
     @Override
-    public @Nullable ItemBase oxidizedCutCopper() {
+    public @NotNull Feature.Identity<ItemBase> oxidizedCutCopper() {
         return get("oxidized_cut_copper");
     }
 
     @Override
-    public @Nullable ItemBase oxidizedCutCopperSlab() {
+    public @NotNull Feature.Identity<ItemBase> oxidizedCutCopperSlab() {
         return get("oxidized_cut_copper_slab");
     }
 
     @Override
-    public @Nullable ItemBase oxidizedCutCopperStairs() {
+    public @NotNull Feature.Identity<ItemBase> oxidizedCutCopperStairs() {
         return get("oxidized_cut_copper_stairs");
     }
 
     @Override
-    public @Nullable ItemBase packedIce() {
+    public @NotNull Feature.Identity<ItemBase> packedIce() {
         return get("packed_ice");
     }
 
     @Override
-    public @Nullable ItemBase packedMud() {
+    public @NotNull Feature.Identity<ItemBase> packedMud() {
         return get("packed_mud");
     }
 
     @Override
-    public @Nullable ItemBase painting() {
+    public @NotNull Feature.Identity<ItemBase> painting() {
         return get("painting");
     }
 
     @Override
-    public @Nullable ItemBase pandaSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> pandaSpawnEgg() {
         return get("panda_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase paper() {
+    public @NotNull Feature.Identity<ItemBase> paper() {
         return get("paper");
     }
 
     @Override
-    public @Nullable ItemBase parrotSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> parrotSpawnEgg() {
         return get("parrot_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase pearlescentFroglight() {
+    public @NotNull Feature.Identity<ItemBase> pearlescentFroglight() {
         return get("pearlescent_froglight");
     }
 
     @Override
-    public @Nullable ItemBase peony() {
+    public @NotNull Feature.Identity<ItemBase> peony() {
         return get("peony");
     }
 
     @Override
-    public @Nullable ItemBase petrifiedOakSlab() {
+    public @NotNull Feature.Identity<ItemBase> petrifiedOakSlab() {
         return get("petrified_oak_slab");
     }
 
     @Override
-    public @Nullable ItemBase phantomMembrane() {
+    public @NotNull Feature.Identity<ItemBase> phantomMembrane() {
         return get("phantom_membrane");
     }
 
     @Override
-    public @Nullable ItemBase phantomSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> phantomSpawnEgg() {
         return get("phantom_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase pigSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> pigSpawnEgg() {
         return get("pig_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase piglinBannerPattern() {
+    public @NotNull Feature.Identity<ItemBase> piglinBannerPattern() {
         return get("piglin_banner_pattern");
     }
 
     @Override
-    public @Nullable ItemBase piglinBruteSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> piglinBruteSpawnEgg() {
         return get("piglin_brute_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase piglinHead() {
+    public @NotNull Feature.Identity<ItemBase> piglinHead() {
         return get("piglin_head");
     }
 
     @Override
-    public @Nullable ItemBase piglinSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> piglinSpawnEgg() {
         return get("piglin_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase pillagerSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> pillagerSpawnEgg() {
         return get("pillager_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase pinkBanner() {
+    public @NotNull Feature.Identity<ItemBase> pinkBanner() {
         return get("pink_banner");
     }
 
     @Override
-    public @Nullable ItemBase pinkBed() {
+    public @NotNull Feature.Identity<ItemBase> pinkBed() {
         return get("pink_bed");
     }
 
     @Override
-    public @Nullable ItemBase pinkCandle() {
+    public @NotNull Feature.Identity<ItemBase> pinkCandle() {
         return get("pink_candle");
     }
 
     @Override
-    public @Nullable ItemBase pinkCarpet() {
+    public @NotNull Feature.Identity<ItemBase> pinkCarpet() {
         return get("pink_carpet");
     }
 
     @Override
-    public @Nullable ItemBase pinkConcrete() {
+    public @NotNull Feature.Identity<ItemBase> pinkConcrete() {
         return get("pink_concrete");
     }
 
     @Override
-    public @Nullable ItemBase pinkConcretePowder() {
+    public @NotNull Feature.Identity<ItemBase> pinkConcretePowder() {
         return get("pink_concrete_powder");
     }
 
     @Override
-    public @Nullable ItemBase pinkDye() {
+    public @NotNull Feature.Identity<ItemBase> pinkDye() {
         return get("pink_dye");
     }
 
     @Override
-    public @Nullable ItemBase pinkGlazedTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> pinkGlazedTerracotta() {
         return get("pink_glazed_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase pinkPetals() {
+    public @NotNull Feature.Identity<ItemBase> pinkPetals() {
         return get("pink_petals");
     }
 
     @Override
-    public @Nullable ItemBase pinkShulkerBox() {
+    public @NotNull Feature.Identity<ItemBase> pinkShulkerBox() {
         return get("pink_shulker_box");
     }
 
     @Override
-    public @Nullable ItemBase pinkStainedGlass() {
+    public @NotNull Feature.Identity<ItemBase> pinkStainedGlass() {
         return get("pink_stained_glass");
     }
 
     @Override
-    public @Nullable ItemBase pinkStainedGlassPane() {
+    public @NotNull Feature.Identity<ItemBase> pinkStainedGlassPane() {
         return get("pink_stained_glass_pane");
     }
 
     @Override
-    public @Nullable ItemBase pinkTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> pinkTerracotta() {
         return get("pink_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase pinkTulip() {
+    public @NotNull Feature.Identity<ItemBase> pinkTulip() {
         return get("pink_tulip");
     }
 
     @Override
-    public @Nullable ItemBase pinkWool() {
+    public @NotNull Feature.Identity<ItemBase> pinkWool() {
         return get("pink_wool");
     }
 
     @Override
-    public @Nullable ItemBase piston() {
+    public @NotNull Feature.Identity<ItemBase> piston() {
         return get("piston");
     }
 
     @Override
-    public @Nullable ItemBase pitcherPlant() {
+    public @NotNull Feature.Identity<ItemBase> pitcherPlant() {
         return get("pitcher_plant");
     }
 
     @Override
-    public @Nullable ItemBase pitcherPod() {
+    public @NotNull Feature.Identity<ItemBase> pitcherPod() {
         return get("pitcher_pod");
     }
 
     @Override
-    public @Nullable ItemBase playerHead() {
+    public @NotNull Feature.Identity<ItemBase> playerHead() {
         return get("player_head");
     }
 
     @Override
-    public @Nullable ItemBase plentyPotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> plentyPotterySherd() {
         return get("plenty_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase podzol() {
+    public @NotNull Feature.Identity<ItemBase> podzol() {
         return get("podzol");
     }
 
     @Override
-    public @Nullable ItemBase pointedDripstone() {
+    public @NotNull Feature.Identity<ItemBase> pointedDripstone() {
         return get("pointed_dripstone");
     }
 
     @Override
-    public @Nullable ItemBase poisonousPotato() {
+    public @NotNull Feature.Identity<ItemBase> poisonousPotato() {
         return get("poisonous_potato");
     }
 
     @Override
-    public @Nullable ItemBase polarBearSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> polarBearSpawnEgg() {
         return get("polar_bear_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase polishedAndesite() {
+    public @NotNull Feature.Identity<ItemBase> polishedAndesite() {
         return get("polished_andesite");
     }
 
     @Override
-    public @Nullable ItemBase polishedAndesiteSlab() {
+    public @NotNull Feature.Identity<ItemBase> polishedAndesiteSlab() {
         return get("polished_andesite_slab");
     }
 
     @Override
-    public @Nullable ItemBase polishedAndesiteStairs() {
+    public @NotNull Feature.Identity<ItemBase> polishedAndesiteStairs() {
         return get("polished_andesite_stairs");
     }
 
     @Override
-    public @Nullable ItemBase polishedBasalt() {
+    public @NotNull Feature.Identity<ItemBase> polishedBasalt() {
         return get("polished_basalt");
     }
 
     @Override
-    public @Nullable ItemBase polishedBlackstone() {
+    public @NotNull Feature.Identity<ItemBase> polishedBlackstone() {
         return get("polished_blackstone");
     }
 
     @Override
-    public @Nullable ItemBase polishedBlackstoneBrickSlab() {
+    public @NotNull Feature.Identity<ItemBase> polishedBlackstoneBrickSlab() {
         return get("polished_blackstone_brick_slab");
     }
 
     @Override
-    public @Nullable ItemBase polishedBlackstoneBrickStairs() {
+    public @NotNull Feature.Identity<ItemBase> polishedBlackstoneBrickStairs() {
         return get("polished_blackstone_brick_stairs");
     }
 
     @Override
-    public @Nullable ItemBase polishedBlackstoneBrickWall() {
+    public @NotNull Feature.Identity<ItemBase> polishedBlackstoneBrickWall() {
         return get("polished_blackstone_brick_wall");
     }
 
     @Override
-    public @Nullable ItemBase polishedBlackstoneBricks() {
+    public @NotNull Feature.Identity<ItemBase> polishedBlackstoneBricks() {
         return get("polished_blackstone_bricks");
     }
 
     @Override
-    public @Nullable ItemBase polishedBlackstoneButton() {
+    public @NotNull Feature.Identity<ItemBase> polishedBlackstoneButton() {
         return get("polished_blackstone_button");
     }
 
     @Override
-    public @Nullable ItemBase polishedBlackstonePressurePlate() {
+    public @NotNull Feature.Identity<ItemBase> polishedBlackstonePressurePlate() {
         return get("polished_blackstone_pressure_plate");
     }
 
     @Override
-    public @Nullable ItemBase polishedBlackstoneSlab() {
+    public @NotNull Feature.Identity<ItemBase> polishedBlackstoneSlab() {
         return get("polished_blackstone_slab");
     }
 
     @Override
-    public @Nullable ItemBase polishedBlackstoneStairs() {
+    public @NotNull Feature.Identity<ItemBase> polishedBlackstoneStairs() {
         return get("polished_blackstone_stairs");
     }
 
     @Override
-    public @Nullable ItemBase polishedBlackstoneWall() {
+    public @NotNull Feature.Identity<ItemBase> polishedBlackstoneWall() {
         return get("polished_blackstone_wall");
     }
 
     @Override
-    public @Nullable ItemBase polishedDeepslate() {
+    public @NotNull Feature.Identity<ItemBase> polishedDeepslate() {
         return get("polished_deepslate");
     }
 
     @Override
-    public @Nullable ItemBase polishedDeepslateSlab() {
+    public @NotNull Feature.Identity<ItemBase> polishedDeepslateSlab() {
         return get("polished_deepslate_slab");
     }
 
     @Override
-    public @Nullable ItemBase polishedDeepslateStairs() {
+    public @NotNull Feature.Identity<ItemBase> polishedDeepslateStairs() {
         return get("polished_deepslate_stairs");
     }
 
     @Override
-    public @Nullable ItemBase polishedDeepslateWall() {
+    public @NotNull Feature.Identity<ItemBase> polishedDeepslateWall() {
         return get("polished_deepslate_wall");
     }
 
     @Override
-    public @Nullable ItemBase polishedDiorite() {
+    public @NotNull Feature.Identity<ItemBase> polishedDiorite() {
         return get("polished_diorite");
     }
 
     @Override
-    public @Nullable ItemBase polishedDioriteSlab() {
+    public @NotNull Feature.Identity<ItemBase> polishedDioriteSlab() {
         return get("polished_diorite_slab");
     }
 
     @Override
-    public @Nullable ItemBase polishedDioriteStairs() {
+    public @NotNull Feature.Identity<ItemBase> polishedDioriteStairs() {
         return get("polished_diorite_stairs");
     }
 
     @Override
-    public @Nullable ItemBase polishedGranite() {
+    public @NotNull Feature.Identity<ItemBase> polishedGranite() {
         return get("polished_granite");
     }
 
     @Override
-    public @Nullable ItemBase polishedGraniteSlab() {
+    public @NotNull Feature.Identity<ItemBase> polishedGraniteSlab() {
         return get("polished_granite_slab");
     }
 
     @Override
-    public @Nullable ItemBase polishedGraniteStairs() {
+    public @NotNull Feature.Identity<ItemBase> polishedGraniteStairs() {
         return get("polished_granite_stairs");
     }
 
     @Override
-    public @Nullable ItemBase polishedTuff() {
+    public @NotNull Feature.Identity<ItemBase> polishedTuff() {
         return get("polished_tuff");
     }
 
     @Override
-    public @Nullable ItemBase polishedTuffSlab() {
+    public @NotNull Feature.Identity<ItemBase> polishedTuffSlab() {
         return get("polished_tuff_slab");
     }
 
     @Override
-    public @Nullable ItemBase polishedTuffStairs() {
+    public @NotNull Feature.Identity<ItemBase> polishedTuffStairs() {
         return get("polished_tuff_stairs");
     }
 
     @Override
-    public @Nullable ItemBase polishedTuffWall() {
+    public @NotNull Feature.Identity<ItemBase> polishedTuffWall() {
         return get("polished_tuff_wall");
     }
 
     @Override
-    public @Nullable ItemBase poppedChorusFruit() {
+    public @NotNull Feature.Identity<ItemBase> poppedChorusFruit() {
         return get("popped_chorus_fruit");
     }
 
     @Override
-    public @Nullable ItemBase poppy() {
+    public @NotNull Feature.Identity<ItemBase> poppy() {
         return get("poppy");
     }
 
     @Override
-    public @Nullable ItemBase porkchop() {
+    public @NotNull Feature.Identity<ItemBase> porkchop() {
         return get("porkchop");
     }
 
     @Override
-    public @Nullable ItemBase potato() {
+    public @NotNull Feature.Identity<ItemBase> potato() {
         return get("potato");
     }
 
     @Override
-    public @Nullable ItemBase potion() {
+    public @NotNull Feature.Identity<ItemBase> potion() {
         return get("potion");
     }
 
     @Override
-    public @Nullable ItemBase powderSnowBucket() {
+    public @NotNull Feature.Identity<ItemBase> powderSnowBucket() {
         return get("powder_snow_bucket");
     }
 
     @Override
-    public @Nullable ItemBase poweredRail() {
+    public @NotNull Feature.Identity<ItemBase> poweredRail() {
         return get("powered_rail");
     }
 
     @Override
-    public @Nullable ItemBase prismarine() {
+    public @NotNull Feature.Identity<ItemBase> prismarine() {
         return get("prismarine");
     }
 
     @Override
-    public @Nullable ItemBase prismarineBrickSlab() {
+    public @NotNull Feature.Identity<ItemBase> prismarineBrickSlab() {
         return get("prismarine_brick_slab");
     }
 
     @Override
-    public @Nullable ItemBase prismarineBrickStairs() {
+    public @NotNull Feature.Identity<ItemBase> prismarineBrickStairs() {
         return get("prismarine_brick_stairs");
     }
 
     @Override
-    public @Nullable ItemBase prismarineBricks() {
+    public @NotNull Feature.Identity<ItemBase> prismarineBricks() {
         return get("prismarine_bricks");
     }
 
     @Override
-    public @Nullable ItemBase prismarineCrystals() {
+    public @NotNull Feature.Identity<ItemBase> prismarineCrystals() {
         return get("prismarine_crystals");
     }
 
     @Override
-    public @Nullable ItemBase prismarineShard() {
+    public @NotNull Feature.Identity<ItemBase> prismarineShard() {
         return get("prismarine_shard");
     }
 
     @Override
-    public @Nullable ItemBase prismarineSlab() {
+    public @NotNull Feature.Identity<ItemBase> prismarineSlab() {
         return get("prismarine_slab");
     }
 
     @Override
-    public @Nullable ItemBase prismarineStairs() {
+    public @NotNull Feature.Identity<ItemBase> prismarineStairs() {
         return get("prismarine_stairs");
     }
 
     @Override
-    public @Nullable ItemBase prismarineWall() {
+    public @NotNull Feature.Identity<ItemBase> prismarineWall() {
         return get("prismarine_wall");
     }
 
     @Override
-    public @Nullable ItemBase prizePotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> prizePotterySherd() {
         return get("prize_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase pufferfish() {
+    public @NotNull Feature.Identity<ItemBase> pufferfish() {
         return get("pufferfish");
     }
 
     @Override
-    public @Nullable ItemBase pufferfishBucket() {
+    public @NotNull Feature.Identity<ItemBase> pufferfishBucket() {
         return get("pufferfish_bucket");
     }
 
     @Override
-    public @Nullable ItemBase pufferfishSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> pufferfishSpawnEgg() {
         return get("pufferfish_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase pumpkin() {
+    public @NotNull Feature.Identity<ItemBase> pumpkin() {
         return get("pumpkin");
     }
 
     @Override
-    public @Nullable ItemBase pumpkinPie() {
+    public @NotNull Feature.Identity<ItemBase> pumpkinPie() {
         return get("pumpkin_pie");
     }
 
     @Override
-    public @Nullable ItemBase pumpkinSeeds() {
+    public @NotNull Feature.Identity<ItemBase> pumpkinSeeds() {
         return get("pumpkin_seeds");
     }
 
     @Override
-    public @Nullable ItemBase purpleBanner() {
+    public @NotNull Feature.Identity<ItemBase> purpleBanner() {
         return get("purple_banner");
     }
 
     @Override
-    public @Nullable ItemBase purpleBed() {
+    public @NotNull Feature.Identity<ItemBase> purpleBed() {
         return get("purple_bed");
     }
 
     @Override
-    public @Nullable ItemBase purpleCandle() {
+    public @NotNull Feature.Identity<ItemBase> purpleCandle() {
         return get("purple_candle");
     }
 
     @Override
-    public @Nullable ItemBase purpleCarpet() {
+    public @NotNull Feature.Identity<ItemBase> purpleCarpet() {
         return get("purple_carpet");
     }
 
     @Override
-    public @Nullable ItemBase purpleConcrete() {
+    public @NotNull Feature.Identity<ItemBase> purpleConcrete() {
         return get("purple_concrete");
     }
 
     @Override
-    public @Nullable ItemBase purpleConcretePowder() {
+    public @NotNull Feature.Identity<ItemBase> purpleConcretePowder() {
         return get("purple_concrete_powder");
     }
 
     @Override
-    public @Nullable ItemBase purpleDye() {
+    public @NotNull Feature.Identity<ItemBase> purpleDye() {
         return get("purple_dye");
     }
 
     @Override
-    public @Nullable ItemBase purpleGlazedTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> purpleGlazedTerracotta() {
         return get("purple_glazed_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase purpleShulkerBox() {
+    public @NotNull Feature.Identity<ItemBase> purpleShulkerBox() {
         return get("purple_shulker_box");
     }
 
     @Override
-    public @Nullable ItemBase purpleStainedGlass() {
+    public @NotNull Feature.Identity<ItemBase> purpleStainedGlass() {
         return get("purple_stained_glass");
     }
 
     @Override
-    public @Nullable ItemBase purpleStainedGlassPane() {
+    public @NotNull Feature.Identity<ItemBase> purpleStainedGlassPane() {
         return get("purple_stained_glass_pane");
     }
 
     @Override
-    public @Nullable ItemBase purpleTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> purpleTerracotta() {
         return get("purple_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase purpleWool() {
+    public @NotNull Feature.Identity<ItemBase> purpleWool() {
         return get("purple_wool");
     }
 
     @Override
-    public @Nullable ItemBase purpurBlock() {
+    public @NotNull Feature.Identity<ItemBase> purpurBlock() {
         return get("purpur_block");
     }
 
     @Override
-    public @Nullable ItemBase purpurPillar() {
+    public @NotNull Feature.Identity<ItemBase> purpurPillar() {
         return get("purpur_pillar");
     }
 
     @Override
-    public @Nullable ItemBase purpurSlab() {
+    public @NotNull Feature.Identity<ItemBase> purpurSlab() {
         return get("purpur_slab");
     }
 
     @Override
-    public @Nullable ItemBase purpurStairs() {
+    public @NotNull Feature.Identity<ItemBase> purpurStairs() {
         return get("purpur_stairs");
     }
 
     @Override
-    public @Nullable ItemBase quartz() {
+    public @NotNull Feature.Identity<ItemBase> quartz() {
         return get("quartz");
     }
 
     @Override
-    public @Nullable ItemBase quartzBlock() {
+    public @NotNull Feature.Identity<ItemBase> quartzBlock() {
         return get("quartz_block");
     }
 
     @Override
-    public @Nullable ItemBase quartzBricks() {
+    public @NotNull Feature.Identity<ItemBase> quartzBricks() {
         return get("quartz_bricks");
     }
 
     @Override
-    public @Nullable ItemBase quartzPillar() {
+    public @NotNull Feature.Identity<ItemBase> quartzPillar() {
         return get("quartz_pillar");
     }
 
     @Override
-    public @Nullable ItemBase quartzSlab() {
+    public @NotNull Feature.Identity<ItemBase> quartzSlab() {
         return get("quartz_slab");
     }
 
     @Override
-    public @Nullable ItemBase quartzStairs() {
+    public @NotNull Feature.Identity<ItemBase> quartzStairs() {
         return get("quartz_stairs");
     }
 
     @Override
-    public @Nullable ItemBase rabbit() {
+    public @NotNull Feature.Identity<ItemBase> rabbit() {
         return get("rabbit");
     }
 
     @Override
-    public @Nullable ItemBase rabbitFoot() {
+    public @NotNull Feature.Identity<ItemBase> rabbitFoot() {
         return get("rabbit_foot");
     }
 
     @Override
-    public @Nullable ItemBase rabbitHide() {
+    public @NotNull Feature.Identity<ItemBase> rabbitHide() {
         return get("rabbit_hide");
     }
 
     @Override
-    public @Nullable ItemBase rabbitSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> rabbitSpawnEgg() {
         return get("rabbit_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase rabbitStew() {
+    public @NotNull Feature.Identity<ItemBase> rabbitStew() {
         return get("rabbit_stew");
     }
 
     @Override
-    public @Nullable ItemBase rail() {
+    public @NotNull Feature.Identity<ItemBase> rail() {
         return get("rail");
     }
 
     @Override
-    public @Nullable ItemBase raiserArmorTrimSmithingTemplate() {
+    public @NotNull Feature.Identity<ItemBase> raiserArmorTrimSmithingTemplate() {
         return get("raiser_armor_trim_smithing_template");
     }
 
     @Override
-    public @Nullable ItemBase ravagerSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> ravagerSpawnEgg() {
         return get("ravager_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase rawCopper() {
+    public @NotNull Feature.Identity<ItemBase> rawCopper() {
         return get("raw_copper");
     }
 
     @Override
-    public @Nullable ItemBase rawCopperBlock() {
+    public @NotNull Feature.Identity<ItemBase> rawCopperBlock() {
         return get("raw_copper_block");
     }
 
     @Override
-    public @Nullable ItemBase rawGold() {
+    public @NotNull Feature.Identity<ItemBase> rawGold() {
         return get("raw_gold");
     }
 
     @Override
-    public @Nullable ItemBase rawGoldBlock() {
+    public @NotNull Feature.Identity<ItemBase> rawGoldBlock() {
         return get("raw_gold_block");
     }
 
     @Override
-    public @Nullable ItemBase rawIron() {
+    public @NotNull Feature.Identity<ItemBase> rawIron() {
         return get("raw_iron");
     }
 
     @Override
-    public @Nullable ItemBase rawIronBlock() {
+    public @NotNull Feature.Identity<ItemBase> rawIronBlock() {
         return get("raw_iron_block");
     }
 
     @Override
-    public @Nullable ItemBase recoveryCompass() {
+    public @NotNull Feature.Identity<ItemBase> recoveryCompass() {
         return get("recovery_compass");
     }
 
     @Override
-    public @Nullable ItemBase redBanner() {
+    public @NotNull Feature.Identity<ItemBase> redBanner() {
         return get("red_banner");
     }
 
     @Override
-    public @Nullable ItemBase redBed() {
+    public @NotNull Feature.Identity<ItemBase> redBed() {
         return get("red_bed");
     }
 
     @Override
-    public @Nullable ItemBase redCandle() {
+    public @NotNull Feature.Identity<ItemBase> redCandle() {
         return get("red_candle");
     }
 
     @Override
-    public @Nullable ItemBase redCarpet() {
+    public @NotNull Feature.Identity<ItemBase> redCarpet() {
         return get("red_carpet");
     }
 
     @Override
-    public @Nullable ItemBase redConcrete() {
+    public @NotNull Feature.Identity<ItemBase> redConcrete() {
         return get("red_concrete");
     }
 
     @Override
-    public @Nullable ItemBase redConcretePowder() {
+    public @NotNull Feature.Identity<ItemBase> redConcretePowder() {
         return get("red_concrete_powder");
     }
 
     @Override
-    public @Nullable ItemBase redDye() {
+    public @NotNull Feature.Identity<ItemBase> redDye() {
         return get("red_dye");
     }
 
     @Override
-    public @Nullable ItemBase redGlazedTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> redGlazedTerracotta() {
         return get("red_glazed_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase redMushroom() {
+    public @NotNull Feature.Identity<ItemBase> redMushroom() {
         return get("red_mushroom");
     }
 
     @Override
-    public @Nullable ItemBase redMushroomBlock() {
+    public @NotNull Feature.Identity<ItemBase> redMushroomBlock() {
         return get("red_mushroom_block");
     }
 
     @Override
-    public @Nullable ItemBase redNetherBrickSlab() {
+    public @NotNull Feature.Identity<ItemBase> redNetherBrickSlab() {
         return get("red_nether_brick_slab");
     }
 
     @Override
-    public @Nullable ItemBase redNetherBrickStairs() {
+    public @NotNull Feature.Identity<ItemBase> redNetherBrickStairs() {
         return get("red_nether_brick_stairs");
     }
 
     @Override
-    public @Nullable ItemBase redNetherBrickWall() {
+    public @NotNull Feature.Identity<ItemBase> redNetherBrickWall() {
         return get("red_nether_brick_wall");
     }
 
     @Override
-    public @Nullable ItemBase redNetherBricks() {
+    public @NotNull Feature.Identity<ItemBase> redNetherBricks() {
         return get("red_nether_bricks");
     }
 
     @Override
-    public @Nullable ItemBase redSand() {
+    public @NotNull Feature.Identity<ItemBase> redSand() {
         return get("red_sand");
     }
 
     @Override
-    public @Nullable ItemBase redSandstone() {
+    public @NotNull Feature.Identity<ItemBase> redSandstone() {
         return get("red_sandstone");
     }
 
     @Override
-    public @Nullable ItemBase redSandstoneSlab() {
+    public @NotNull Feature.Identity<ItemBase> redSandstoneSlab() {
         return get("red_sandstone_slab");
     }
 
     @Override
-    public @Nullable ItemBase redSandstoneStairs() {
+    public @NotNull Feature.Identity<ItemBase> redSandstoneStairs() {
         return get("red_sandstone_stairs");
     }
 
     @Override
-    public @Nullable ItemBase redSandstoneWall() {
+    public @NotNull Feature.Identity<ItemBase> redSandstoneWall() {
         return get("red_sandstone_wall");
     }
 
     @Override
-    public @Nullable ItemBase redShulkerBox() {
+    public @NotNull Feature.Identity<ItemBase> redShulkerBox() {
         return get("red_shulker_box");
     }
 
     @Override
-    public @Nullable ItemBase redStainedGlass() {
+    public @NotNull Feature.Identity<ItemBase> redStainedGlass() {
         return get("red_stained_glass");
     }
 
     @Override
-    public @Nullable ItemBase redStainedGlassPane() {
+    public @NotNull Feature.Identity<ItemBase> redStainedGlassPane() {
         return get("red_stained_glass_pane");
     }
 
     @Override
-    public @Nullable ItemBase redTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> redTerracotta() {
         return get("red_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase redTulip() {
+    public @NotNull Feature.Identity<ItemBase> redTulip() {
         return get("red_tulip");
     }
 
     @Override
-    public @Nullable ItemBase redWool() {
+    public @NotNull Feature.Identity<ItemBase> redWool() {
         return get("red_wool");
     }
 
     @Override
-    public @Nullable ItemBase redstone() {
+    public @NotNull Feature.Identity<ItemBase> redstone() {
         return get("redstone");
     }
 
     @Override
-    public @Nullable ItemBase redstoneBlock() {
+    public @NotNull Feature.Identity<ItemBase> redstoneBlock() {
         return get("redstone_block");
     }
 
     @Override
-    public @Nullable ItemBase redstoneLamp() {
+    public @NotNull Feature.Identity<ItemBase> redstoneLamp() {
         return get("redstone_lamp");
     }
 
     @Override
-    public @Nullable ItemBase redstoneOre() {
+    public @NotNull Feature.Identity<ItemBase> redstoneOre() {
         return get("redstone_ore");
     }
 
     @Override
-    public @Nullable ItemBase redstoneTorch() {
+    public @NotNull Feature.Identity<ItemBase> redstoneTorch() {
         return get("redstone_torch");
     }
 
     @Override
-    public @Nullable ItemBase reinforcedDeepslate() {
+    public @NotNull Feature.Identity<ItemBase> reinforcedDeepslate() {
         return get("reinforced_deepslate");
     }
 
     @Override
-    public @Nullable ItemBase repeater() {
+    public @NotNull Feature.Identity<ItemBase> repeater() {
         return get("repeater");
     }
 
     @Override
-    public @Nullable ItemBase repeatingCommandBlock() {
+    public @NotNull Feature.Identity<ItemBase> repeatingCommandBlock() {
         return get("repeating_command_block");
     }
 
     @Override
-    public @Nullable ItemBase respawnAnchor() {
+    public @NotNull Feature.Identity<ItemBase> respawnAnchor() {
         return get("respawn_anchor");
     }
 
     @Override
-    public @Nullable ItemBase ribArmorTrimSmithingTemplate() {
+    public @NotNull Feature.Identity<ItemBase> ribArmorTrimSmithingTemplate() {
         return get("rib_armor_trim_smithing_template");
     }
 
     @Override
-    public @Nullable ItemBase rootedDirt() {
+    public @NotNull Feature.Identity<ItemBase> rootedDirt() {
         return get("rooted_dirt");
     }
 
     @Override
-    public @Nullable ItemBase roseBush() {
+    public @NotNull Feature.Identity<ItemBase> roseBush() {
         return get("rose_bush");
     }
 
     @Override
-    public @Nullable ItemBase rottenFlesh() {
+    public @NotNull Feature.Identity<ItemBase> rottenFlesh() {
         return get("rotten_flesh");
     }
 
     @Override
-    public @Nullable ItemBase saddle() {
+    public @NotNull Feature.Identity<ItemBase> saddle() {
         return get("saddle");
     }
 
     @Override
-    public @Nullable ItemBase salmon() {
+    public @NotNull Feature.Identity<ItemBase> salmon() {
         return get("salmon");
     }
 
     @Override
-    public @Nullable ItemBase salmonBucket() {
+    public @NotNull Feature.Identity<ItemBase> salmonBucket() {
         return get("salmon_bucket");
     }
 
     @Override
-    public @Nullable ItemBase salmonSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> salmonSpawnEgg() {
         return get("salmon_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase sand() {
+    public @NotNull Feature.Identity<ItemBase> sand() {
         return get("sand");
     }
 
     @Override
-    public @Nullable ItemBase sandstone() {
+    public @NotNull Feature.Identity<ItemBase> sandstone() {
         return get("sandstone");
     }
 
     @Override
-    public @Nullable ItemBase sandstoneSlab() {
+    public @NotNull Feature.Identity<ItemBase> sandstoneSlab() {
         return get("sandstone_slab");
     }
 
     @Override
-    public @Nullable ItemBase sandstoneStairs() {
+    public @NotNull Feature.Identity<ItemBase> sandstoneStairs() {
         return get("sandstone_stairs");
     }
 
     @Override
-    public @Nullable ItemBase sandstoneWall() {
+    public @NotNull Feature.Identity<ItemBase> sandstoneWall() {
         return get("sandstone_wall");
     }
 
     @Override
-    public @Nullable ItemBase scaffolding() {
+    public @NotNull Feature.Identity<ItemBase> scaffolding() {
         return get("scaffolding");
     }
 
     @Override
-    public @Nullable ItemBase scrapePotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> scrapePotterySherd() {
         return get("scrape_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase sculk() {
+    public @NotNull Feature.Identity<ItemBase> sculk() {
         return get("sculk");
     }
 
     @Override
-    public @Nullable ItemBase sculkCatalyst() {
+    public @NotNull Feature.Identity<ItemBase> sculkCatalyst() {
         return get("sculk_catalyst");
     }
 
     @Override
-    public @Nullable ItemBase sculkSensor() {
+    public @NotNull Feature.Identity<ItemBase> sculkSensor() {
         return get("sculk_sensor");
     }
 
     @Override
-    public @Nullable ItemBase sculkShrieker() {
+    public @NotNull Feature.Identity<ItemBase> sculkShrieker() {
         return get("sculk_shrieker");
     }
 
     @Override
-    public @Nullable ItemBase sculkVein() {
+    public @NotNull Feature.Identity<ItemBase> sculkVein() {
         return get("sculk_vein");
     }
 
     @Override
-    public @Nullable ItemBase seaLantern() {
+    public @NotNull Feature.Identity<ItemBase> seaLantern() {
         return get("sea_lantern");
     }
 
     @Override
-    public @Nullable ItemBase seaPickle() {
+    public @NotNull Feature.Identity<ItemBase> seaPickle() {
         return get("sea_pickle");
     }
 
     @Override
-    public @Nullable ItemBase seagrass() {
+    public @NotNull Feature.Identity<ItemBase> seagrass() {
         return get("seagrass");
     }
 
     @Override
-    public @Nullable ItemBase sentryArmorTrimSmithingTemplate() {
+    public @NotNull Feature.Identity<ItemBase> sentryArmorTrimSmithingTemplate() {
         return get("sentry_armor_trim_smithing_template");
     }
 
     @Override
-    public @Nullable ItemBase shaperArmorTrimSmithingTemplate() {
+    public @NotNull Feature.Identity<ItemBase> shaperArmorTrimSmithingTemplate() {
         return get("shaper_armor_trim_smithing_template");
     }
 
     @Override
-    public @Nullable ItemBase sheafPotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> sheafPotterySherd() {
         return get("sheaf_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase shears() {
+    public @NotNull Feature.Identity<ItemBase> shears() {
         return get("shears");
     }
 
     @Override
-    public @Nullable ItemBase sheepSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> sheepSpawnEgg() {
         return get("sheep_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase shelterPotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> shelterPotterySherd() {
         return get("shelter_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase shield() {
+    public @NotNull Feature.Identity<ItemBase> shield() {
         return get("shield");
     }
 
     @Override
-    public @Nullable ItemBase shortGrass() {
+    public @NotNull Feature.Identity<ItemBase> shortGrass() {
         return get("short_grass");
     }
 
     @Override
-    public @Nullable ItemBase shroomlight() {
+    public @NotNull Feature.Identity<ItemBase> shroomlight() {
         return get("shroomlight");
     }
 
     @Override
-    public @Nullable ItemBase shulkerBox() {
+    public @NotNull Feature.Identity<ItemBase> shulkerBox() {
         return get("shulker_box");
     }
 
     @Override
-    public @Nullable ItemBase shulkerShell() {
+    public @NotNull Feature.Identity<ItemBase> shulkerShell() {
         return get("shulker_shell");
     }
 
     @Override
-    public @Nullable ItemBase shulkerSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> shulkerSpawnEgg() {
         return get("shulker_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase silenceArmorTrimSmithingTemplate() {
+    public @NotNull Feature.Identity<ItemBase> silenceArmorTrimSmithingTemplate() {
         return get("silence_armor_trim_smithing_template");
     }
 
     @Override
-    public @Nullable ItemBase silverfishSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> silverfishSpawnEgg() {
         return get("silverfish_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase skeletonHorseSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> skeletonHorseSpawnEgg() {
         return get("skeleton_horse_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase skeletonSkull() {
+    public @NotNull Feature.Identity<ItemBase> skeletonSkull() {
         return get("skeleton_skull");
     }
 
     @Override
-    public @Nullable ItemBase skeletonSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> skeletonSpawnEgg() {
         return get("skeleton_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase skullBannerPattern() {
+    public @NotNull Feature.Identity<ItemBase> skullBannerPattern() {
         return get("skull_banner_pattern");
     }
 
     @Override
-    public @Nullable ItemBase skullPotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> skullPotterySherd() {
         return get("skull_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase slimeBall() {
+    public @NotNull Feature.Identity<ItemBase> slimeBall() {
         return get("slime_ball");
     }
 
     @Override
-    public @Nullable ItemBase slimeBlock() {
+    public @NotNull Feature.Identity<ItemBase> slimeBlock() {
         return get("slime_block");
     }
 
     @Override
-    public @Nullable ItemBase slimeSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> slimeSpawnEgg() {
         return get("slime_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase smallAmethystBud() {
+    public @NotNull Feature.Identity<ItemBase> smallAmethystBud() {
         return get("small_amethyst_bud");
     }
 
     @Override
-    public @Nullable ItemBase smallDripleaf() {
+    public @NotNull Feature.Identity<ItemBase> smallDripleaf() {
         return get("small_dripleaf");
     }
 
     @Override
-    public @Nullable ItemBase smithingTable() {
+    public @NotNull Feature.Identity<ItemBase> smithingTable() {
         return get("smithing_table");
     }
 
     @Override
-    public @Nullable ItemBase smoker() {
+    public @NotNull Feature.Identity<ItemBase> smoker() {
         return get("smoker");
     }
 
     @Override
-    public @Nullable ItemBase smoothBasalt() {
+    public @NotNull Feature.Identity<ItemBase> smoothBasalt() {
         return get("smooth_basalt");
     }
 
     @Override
-    public @Nullable ItemBase smoothQuartz() {
+    public @NotNull Feature.Identity<ItemBase> smoothQuartz() {
         return get("smooth_quartz");
     }
 
     @Override
-    public @Nullable ItemBase smoothQuartzSlab() {
+    public @NotNull Feature.Identity<ItemBase> smoothQuartzSlab() {
         return get("smooth_quartz_slab");
     }
 
     @Override
-    public @Nullable ItemBase smoothQuartzStairs() {
+    public @NotNull Feature.Identity<ItemBase> smoothQuartzStairs() {
         return get("smooth_quartz_stairs");
     }
 
     @Override
-    public @Nullable ItemBase smoothRedSandstone() {
+    public @NotNull Feature.Identity<ItemBase> smoothRedSandstone() {
         return get("smooth_red_sandstone");
     }
 
     @Override
-    public @Nullable ItemBase smoothRedSandstoneSlab() {
+    public @NotNull Feature.Identity<ItemBase> smoothRedSandstoneSlab() {
         return get("smooth_red_sandstone_slab");
     }
 
     @Override
-    public @Nullable ItemBase smoothRedSandstoneStairs() {
+    public @NotNull Feature.Identity<ItemBase> smoothRedSandstoneStairs() {
         return get("smooth_red_sandstone_stairs");
     }
 
     @Override
-    public @Nullable ItemBase smoothSandstone() {
+    public @NotNull Feature.Identity<ItemBase> smoothSandstone() {
         return get("smooth_sandstone");
     }
 
     @Override
-    public @Nullable ItemBase smoothSandstoneSlab() {
+    public @NotNull Feature.Identity<ItemBase> smoothSandstoneSlab() {
         return get("smooth_sandstone_slab");
     }
 
     @Override
-    public @Nullable ItemBase smoothSandstoneStairs() {
+    public @NotNull Feature.Identity<ItemBase> smoothSandstoneStairs() {
         return get("smooth_sandstone_stairs");
     }
 
     @Override
-    public @Nullable ItemBase smoothStone() {
+    public @NotNull Feature.Identity<ItemBase> smoothStone() {
         return get("smooth_stone");
     }
 
     @Override
-    public @Nullable ItemBase smoothStoneSlab() {
+    public @NotNull Feature.Identity<ItemBase> smoothStoneSlab() {
         return get("smooth_stone_slab");
     }
 
     @Override
-    public @Nullable ItemBase snifferEgg() {
+    public @NotNull Feature.Identity<ItemBase> snifferEgg() {
         return get("sniffer_egg");
     }
 
     @Override
-    public @Nullable ItemBase snifferSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> snifferSpawnEgg() {
         return get("sniffer_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase snortPotterySherd() {
+    public @NotNull Feature.Identity<ItemBase> snortPotterySherd() {
         return get("snort_pottery_sherd");
     }
 
     @Override
-    public @Nullable ItemBase snoutArmorTrimSmithingTemplate() {
+    public @NotNull Feature.Identity<ItemBase> snoutArmorTrimSmithingTemplate() {
         return get("snout_armor_trim_smithing_template");
     }
 
     @Override
-    public @Nullable ItemBase snow() {
+    public @NotNull Feature.Identity<ItemBase> snow() {
         return get("snow");
     }
 
     @Override
-    public @Nullable ItemBase snowBlock() {
+    public @NotNull Feature.Identity<ItemBase> snowBlock() {
         return get("snow_block");
     }
 
     @Override
-    public @Nullable ItemBase snowGolemSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> snowGolemSpawnEgg() {
         return get("snow_golem_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase snowball() {
+    public @NotNull Feature.Identity<ItemBase> snowball() {
         return get("snowball");
     }
 
     @Override
-    public @Nullable ItemBase soulCampfire() {
+    public @NotNull Feature.Identity<ItemBase> soulCampfire() {
         return get("soul_campfire");
     }
 
     @Override
-    public @Nullable ItemBase soulLantern() {
+    public @NotNull Feature.Identity<ItemBase> soulLantern() {
         return get("soul_lantern");
     }
 
     @Override
-    public @Nullable ItemBase soulSand() {
+    public @NotNull Feature.Identity<ItemBase> soulSand() {
         return get("soul_sand");
     }
 
     @Override
-    public @Nullable ItemBase soulSoil() {
+    public @NotNull Feature.Identity<ItemBase> soulSoil() {
         return get("soul_soil");
     }
 
     @Override
-    public @Nullable ItemBase soulTorch() {
+    public @NotNull Feature.Identity<ItemBase> soulTorch() {
         return get("soul_torch");
     }
 
     @Override
-    public @Nullable ItemBase spawner() {
+    public @NotNull Feature.Identity<ItemBase> spawner() {
         return get("spawner");
     }
 
     @Override
-    public @Nullable ItemBase spectralArrow() {
+    public @NotNull Feature.Identity<ItemBase> spectralArrow() {
         return get("spectral_arrow");
     }
 
     @Override
-    public @Nullable ItemBase spiderEye() {
+    public @NotNull Feature.Identity<ItemBase> spiderEye() {
         return get("spider_eye");
     }
 
     @Override
-    public @Nullable ItemBase spiderSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> spiderSpawnEgg() {
         return get("spider_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase spireArmorTrimSmithingTemplate() {
+    public @NotNull Feature.Identity<ItemBase> spireArmorTrimSmithingTemplate() {
         return get("spire_armor_trim_smithing_template");
     }
 
     @Override
-    public @Nullable ItemBase splashPotion() {
+    public @NotNull Feature.Identity<ItemBase> splashPotion() {
         return get("splash_potion");
     }
 
     @Override
-    public @Nullable ItemBase sponge() {
+    public @NotNull Feature.Identity<ItemBase> sponge() {
         return get("sponge");
     }
 
     @Override
-    public @Nullable ItemBase sporeBlossom() {
+    public @NotNull Feature.Identity<ItemBase> sporeBlossom() {
         return get("spore_blossom");
     }
 
     @Override
-    public @Nullable ItemBase spruceBoat() {
+    public @NotNull Feature.Identity<ItemBase> spruceBoat() {
         return get("spruce_boat");
     }
 
     @Override
-    public @Nullable ItemBase spruceButton() {
+    public @NotNull Feature.Identity<ItemBase> spruceButton() {
         return get("spruce_button");
     }
 
     @Override
-    public @Nullable ItemBase spruceChestBoat() {
+    public @NotNull Feature.Identity<ItemBase> spruceChestBoat() {
         return get("spruce_chest_boat");
     }
 
     @Override
-    public @Nullable ItemBase spruceDoor() {
+    public @NotNull Feature.Identity<ItemBase> spruceDoor() {
         return get("spruce_door");
     }
 
     @Override
-    public @Nullable ItemBase spruceFence() {
+    public @NotNull Feature.Identity<ItemBase> spruceFence() {
         return get("spruce_fence");
     }
 
     @Override
-    public @Nullable ItemBase spruceFenceGate() {
+    public @NotNull Feature.Identity<ItemBase> spruceFenceGate() {
         return get("spruce_fence_gate");
     }
 
     @Override
-    public @Nullable ItemBase spruceHangingSign() {
+    public @NotNull Feature.Identity<ItemBase> spruceHangingSign() {
         return get("spruce_hanging_sign");
     }
 
     @Override
-    public @Nullable ItemBase spruceLeaves() {
+    public @NotNull Feature.Identity<ItemBase> spruceLeaves() {
         return get("spruce_leaves");
     }
 
     @Override
-    public @Nullable ItemBase spruceLog() {
+    public @NotNull Feature.Identity<ItemBase> spruceLog() {
         return get("spruce_log");
     }
 
     @Override
-    public @Nullable ItemBase sprucePlanks() {
+    public @NotNull Feature.Identity<ItemBase> sprucePlanks() {
         return get("spruce_planks");
     }
 
     @Override
-    public @Nullable ItemBase sprucePressurePlate() {
+    public @NotNull Feature.Identity<ItemBase> sprucePressurePlate() {
         return get("spruce_pressure_plate");
     }
 
     @Override
-    public @Nullable ItemBase spruceSapling() {
+    public @NotNull Feature.Identity<ItemBase> spruceSapling() {
         return get("spruce_sapling");
     }
 
     @Override
-    public @Nullable ItemBase spruceSign() {
+    public @NotNull Feature.Identity<ItemBase> spruceSign() {
         return get("spruce_sign");
     }
 
     @Override
-    public @Nullable ItemBase spruceSlab() {
+    public @NotNull Feature.Identity<ItemBase> spruceSlab() {
         return get("spruce_slab");
     }
 
     @Override
-    public @Nullable ItemBase spruceStairs() {
+    public @NotNull Feature.Identity<ItemBase> spruceStairs() {
         return get("spruce_stairs");
     }
 
     @Override
-    public @Nullable ItemBase spruceTrapdoor() {
+    public @NotNull Feature.Identity<ItemBase> spruceTrapdoor() {
         return get("spruce_trapdoor");
     }
 
     @Override
-    public @Nullable ItemBase spruceWood() {
+    public @NotNull Feature.Identity<ItemBase> spruceWood() {
         return get("spruce_wood");
     }
 
     @Override
-    public @Nullable ItemBase spyglass() {
+    public @NotNull Feature.Identity<ItemBase> spyglass() {
         return get("spyglass");
     }
 
     @Override
-    public @Nullable ItemBase squidSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> squidSpawnEgg() {
         return get("squid_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase stick() {
+    public @NotNull Feature.Identity<ItemBase> stick() {
         return get("stick");
     }
 
     @Override
-    public @Nullable ItemBase stickyPiston() {
+    public @NotNull Feature.Identity<ItemBase> stickyPiston() {
         return get("sticky_piston");
     }
 
     @Override
-    public @Nullable ItemBase stone() {
+    public @NotNull Feature.Identity<ItemBase> stone() {
         return get("stone");
     }
 
     @Override
-    public @Nullable ItemBase stoneAxe() {
+    public @NotNull Feature.Identity<ItemBase> stoneAxe() {
         return get("stone_axe");
     }
 
     @Override
-    public @Nullable ItemBase stoneBrickSlab() {
+    public @NotNull Feature.Identity<ItemBase> stoneBrickSlab() {
         return get("stone_brick_slab");
     }
 
     @Override
-    public @Nullable ItemBase stoneBrickStairs() {
+    public @NotNull Feature.Identity<ItemBase> stoneBrickStairs() {
         return get("stone_brick_stairs");
     }
 
     @Override
-    public @Nullable ItemBase stoneBrickWall() {
+    public @NotNull Feature.Identity<ItemBase> stoneBrickWall() {
         return get("stone_brick_wall");
     }
 
     @Override
-    public @Nullable ItemBase stoneBricks() {
+    public @NotNull Feature.Identity<ItemBase> stoneBricks() {
         return get("stone_bricks");
     }
 
     @Override
-    public @Nullable ItemBase stoneButton() {
+    public @NotNull Feature.Identity<ItemBase> stoneButton() {
         return get("stone_button");
     }
 
     @Override
-    public @Nullable ItemBase stoneHoe() {
+    public @NotNull Feature.Identity<ItemBase> stoneHoe() {
         return get("stone_hoe");
     }
 
     @Override
-    public @Nullable ItemBase stonePickaxe() {
+    public @NotNull Feature.Identity<ItemBase> stonePickaxe() {
         return get("stone_pickaxe");
     }
 
     @Override
-    public @Nullable ItemBase stonePressurePlate() {
+    public @NotNull Feature.Identity<ItemBase> stonePressurePlate() {
         return get("stone_pressure_plate");
     }
 
     @Override
-    public @Nullable ItemBase stoneShovel() {
+    public @NotNull Feature.Identity<ItemBase> stoneShovel() {
         return get("stone_shovel");
     }
 
     @Override
-    public @Nullable ItemBase stoneSlab() {
+    public @NotNull Feature.Identity<ItemBase> stoneSlab() {
         return get("stone_slab");
     }
 
     @Override
-    public @Nullable ItemBase stoneStairs() {
+    public @NotNull Feature.Identity<ItemBase> stoneStairs() {
         return get("stone_stairs");
     }
 
     @Override
-    public @Nullable ItemBase stoneSword() {
+    public @NotNull Feature.Identity<ItemBase> stoneSword() {
         return get("stone_sword");
     }
 
     @Override
-    public @Nullable ItemBase stonecutter() {
+    public @NotNull Feature.Identity<ItemBase> stonecutter() {
         return get("stonecutter");
     }
 
     @Override
-    public @Nullable ItemBase straySpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> straySpawnEgg() {
         return get("stray_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase striderSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> striderSpawnEgg() {
         return get("strider_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase string() {
+    public @NotNull Feature.Identity<ItemBase> string() {
         return get("string");
     }
 
     @Override
-    public @Nullable ItemBase strippedAcaciaLog() {
+    public @NotNull Feature.Identity<ItemBase> strippedAcaciaLog() {
         return get("stripped_acacia_log");
     }
 
     @Override
-    public @Nullable ItemBase strippedAcaciaWood() {
+    public @NotNull Feature.Identity<ItemBase> strippedAcaciaWood() {
         return get("stripped_acacia_wood");
     }
 
     @Override
-    public @Nullable ItemBase strippedBambooBlock() {
+    public @NotNull Feature.Identity<ItemBase> strippedBambooBlock() {
         return get("stripped_bamboo_block");
     }
 
     @Override
-    public @Nullable ItemBase strippedBirchLog() {
+    public @NotNull Feature.Identity<ItemBase> strippedBirchLog() {
         return get("stripped_birch_log");
     }
 
     @Override
-    public @Nullable ItemBase strippedBirchWood() {
+    public @NotNull Feature.Identity<ItemBase> strippedBirchWood() {
         return get("stripped_birch_wood");
     }
 
     @Override
-    public @Nullable ItemBase strippedCherryLog() {
+    public @NotNull Feature.Identity<ItemBase> strippedCherryLog() {
         return get("stripped_cherry_log");
     }
 
     @Override
-    public @Nullable ItemBase strippedCherryWood() {
+    public @NotNull Feature.Identity<ItemBase> strippedCherryWood() {
         return get("stripped_cherry_wood");
     }
 
     @Override
-    public @Nullable ItemBase strippedCrimsonHyphae() {
+    public @NotNull Feature.Identity<ItemBase> strippedCrimsonHyphae() {
         return get("stripped_crimson_hyphae");
     }
 
     @Override
-    public @Nullable ItemBase strippedCrimsonStem() {
+    public @NotNull Feature.Identity<ItemBase> strippedCrimsonStem() {
         return get("stripped_crimson_stem");
     }
 
     @Override
-    public @Nullable ItemBase strippedDarkOakLog() {
+    public @NotNull Feature.Identity<ItemBase> strippedDarkOakLog() {
         return get("stripped_dark_oak_log");
     }
 
     @Override
-    public @Nullable ItemBase strippedDarkOakWood() {
+    public @NotNull Feature.Identity<ItemBase> strippedDarkOakWood() {
         return get("stripped_dark_oak_wood");
     }
 
     @Override
-    public @Nullable ItemBase strippedJungleLog() {
+    public @NotNull Feature.Identity<ItemBase> strippedJungleLog() {
         return get("stripped_jungle_log");
     }
 
     @Override
-    public @Nullable ItemBase strippedJungleWood() {
+    public @NotNull Feature.Identity<ItemBase> strippedJungleWood() {
         return get("stripped_jungle_wood");
     }
 
     @Override
-    public @Nullable ItemBase strippedMangroveLog() {
+    public @NotNull Feature.Identity<ItemBase> strippedMangroveLog() {
         return get("stripped_mangrove_log");
     }
 
     @Override
-    public @Nullable ItemBase strippedMangroveWood() {
+    public @NotNull Feature.Identity<ItemBase> strippedMangroveWood() {
         return get("stripped_mangrove_wood");
     }
 
     @Override
-    public @Nullable ItemBase strippedOakLog() {
+    public @NotNull Feature.Identity<ItemBase> strippedOakLog() {
         return get("stripped_oak_log");
     }
 
     @Override
-    public @Nullable ItemBase strippedOakWood() {
+    public @NotNull Feature.Identity<ItemBase> strippedOakWood() {
         return get("stripped_oak_wood");
     }
 
     @Override
-    public @Nullable ItemBase strippedSpruceLog() {
+    public @NotNull Feature.Identity<ItemBase> strippedSpruceLog() {
         return get("stripped_spruce_log");
     }
 
     @Override
-    public @Nullable ItemBase strippedSpruceWood() {
+    public @NotNull Feature.Identity<ItemBase> strippedSpruceWood() {
         return get("stripped_spruce_wood");
     }
 
     @Override
-    public @Nullable ItemBase strippedWarpedHyphae() {
+    public @NotNull Feature.Identity<ItemBase> strippedWarpedHyphae() {
         return get("stripped_warped_hyphae");
     }
 
     @Override
-    public @Nullable ItemBase strippedWarpedStem() {
+    public @NotNull Feature.Identity<ItemBase> strippedWarpedStem() {
         return get("stripped_warped_stem");
     }
 
     @Override
-    public @Nullable ItemBase structureBlock() {
+    public @NotNull Feature.Identity<ItemBase> structureBlock() {
         return get("structure_block");
     }
 
     @Override
-    public @Nullable ItemBase structureVoid() {
+    public @NotNull Feature.Identity<ItemBase> structureVoid() {
         return get("structure_void");
     }
 
     @Override
-    public @Nullable ItemBase sugar() {
+    public @NotNull Feature.Identity<ItemBase> sugar() {
         return get("sugar");
     }
 
     @Override
-    public @Nullable ItemBase sugarCane() {
+    public @NotNull Feature.Identity<ItemBase> sugarCane() {
         return get("sugar_cane");
     }
 
     @Override
-    public @Nullable ItemBase sunflower() {
+    public @NotNull Feature.Identity<ItemBase> sunflower() {
         return get("sunflower");
     }
 
     @Override
-    public @Nullable ItemBase suspiciousGravel() {
+    public @NotNull Feature.Identity<ItemBase> suspiciousGravel() {
         return get("suspicious_gravel");
     }
 
     @Override
-    public @Nullable ItemBase suspiciousSand() {
+    public @NotNull Feature.Identity<ItemBase> suspiciousSand() {
         return get("suspicious_sand");
     }
 
     @Override
-    public @Nullable ItemBase suspiciousStew() {
+    public @NotNull Feature.Identity<ItemBase> suspiciousStew() {
         return get("suspicious_stew");
     }
 
     @Override
-    public @Nullable ItemBase sweetBerries() {
+    public @NotNull Feature.Identity<ItemBase> sweetBerries() {
         return get("sweet_berries");
     }
 
     @Override
-    public @Nullable ItemBase tadpoleBucket() {
+    public @NotNull Feature.Identity<ItemBase> tadpoleBucket() {
         return get("tadpole_bucket");
     }
 
     @Override
-    public @Nullable ItemBase tadpoleSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> tadpoleSpawnEgg() {
         return get("tadpole_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase tallGrass() {
+    public @NotNull Feature.Identity<ItemBase> tallGrass() {
         return get("tall_grass");
     }
 
     @Override
-    public @Nullable ItemBase target() {
+    public @NotNull Feature.Identity<ItemBase> target() {
         return get("target");
     }
 
     @Override
-    public @Nullable ItemBase terracotta() {
+    public @NotNull Feature.Identity<ItemBase> terracotta() {
         return get("terracotta");
     }
 
     @Override
-    public @Nullable ItemBase tideArmorTrimSmithingTemplate() {
+    public @NotNull Feature.Identity<ItemBase> tideArmorTrimSmithingTemplate() {
         return get("tide_armor_trim_smithing_template");
     }
 
     @Override
-    public @Nullable ItemBase tintedGlass() {
+    public @NotNull Feature.Identity<ItemBase> tintedGlass() {
         return get("tinted_glass");
     }
 
     @Override
-    public @Nullable ItemBase tippedArrow() {
+    public @NotNull Feature.Identity<ItemBase> tippedArrow() {
         return get("tipped_arrow");
     }
 
     @Override
-    public @Nullable ItemBase tnt() {
+    public @NotNull Feature.Identity<ItemBase> tnt() {
         return get("tnt");
     }
 
     @Override
-    public @Nullable ItemBase tntMinecart() {
+    public @NotNull Feature.Identity<ItemBase> tntMinecart() {
         return get("tnt_minecart");
     }
 
     @Override
-    public @Nullable ItemBase torch() {
+    public @NotNull Feature.Identity<ItemBase> torch() {
         return get("torch");
     }
 
     @Override
-    public @Nullable ItemBase torchflower() {
+    public @NotNull Feature.Identity<ItemBase> torchflower() {
         return get("torchflower");
     }
 
     @Override
-    public @Nullable ItemBase torchflowerSeeds() {
+    public @NotNull Feature.Identity<ItemBase> torchflowerSeeds() {
         return get("torchflower_seeds");
     }
 
     @Override
-    public @Nullable ItemBase totemOfUndying() {
+    public @NotNull Feature.Identity<ItemBase> totemOfUndying() {
         return get("totem_of_undying");
     }
 
     @Override
-    public @Nullable ItemBase traderLlamaSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> traderLlamaSpawnEgg() {
         return get("trader_llama_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase trappedChest() {
+    public @NotNull Feature.Identity<ItemBase> trappedChest() {
         return get("trapped_chest");
     }
 
     @Override
-    public @Nullable ItemBase trialKey() {
+    public @NotNull Feature.Identity<ItemBase> trialKey() {
         return get("trial_key");
     }
 
     @Override
-    public @Nullable ItemBase trialSpawner() {
+    public @NotNull Feature.Identity<ItemBase> trialSpawner() {
         return get("trial_spawner");
     }
 
     @Override
-    public @Nullable ItemBase trident() {
+    public @NotNull Feature.Identity<ItemBase> trident() {
         return get("trident");
     }
 
     @Override
-    public @Nullable ItemBase tripwireHook() {
+    public @NotNull Feature.Identity<ItemBase> tripwireHook() {
         return get("tripwire_hook");
     }
 
     @Override
-    public @Nullable ItemBase tropicalFish() {
+    public @NotNull Feature.Identity<ItemBase> tropicalFish() {
         return get("tropical_fish");
     }
 
     @Override
-    public @Nullable ItemBase tropicalFishBucket() {
+    public @NotNull Feature.Identity<ItemBase> tropicalFishBucket() {
         return get("tropical_fish_bucket");
     }
 
     @Override
-    public @Nullable ItemBase tropicalFishSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> tropicalFishSpawnEgg() {
         return get("tropical_fish_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase tubeCoral() {
+    public @NotNull Feature.Identity<ItemBase> tubeCoral() {
         return get("tube_coral");
     }
 
     @Override
-    public @Nullable ItemBase tubeCoralBlock() {
+    public @NotNull Feature.Identity<ItemBase> tubeCoralBlock() {
         return get("tube_coral_block");
     }
 
     @Override
-    public @Nullable ItemBase tubeCoralFan() {
+    public @NotNull Feature.Identity<ItemBase> tubeCoralFan() {
         return get("tube_coral_fan");
     }
 
     @Override
-    public @Nullable ItemBase tuff() {
+    public @NotNull Feature.Identity<ItemBase> tuff() {
         return get("tuff");
     }
 
     @Override
-    public @Nullable ItemBase tuffBrickSlab() {
+    public @NotNull Feature.Identity<ItemBase> tuffBrickSlab() {
         return get("tuff_brick_slab");
     }
 
     @Override
-    public @Nullable ItemBase tuffBrickStairs() {
+    public @NotNull Feature.Identity<ItemBase> tuffBrickStairs() {
         return get("tuff_brick_stairs");
     }
 
     @Override
-    public @Nullable ItemBase tuffBrickWall() {
+    public @NotNull Feature.Identity<ItemBase> tuffBrickWall() {
         return get("tuff_brick_wall");
     }
 
     @Override
-    public @Nullable ItemBase tuffBricks() {
+    public @NotNull Feature.Identity<ItemBase> tuffBricks() {
         return get("tuff_bricks");
     }
 
     @Override
-    public @Nullable ItemBase tuffSlab() {
+    public @NotNull Feature.Identity<ItemBase> tuffSlab() {
         return get("tuff_slab");
     }
 
     @Override
-    public @Nullable ItemBase tuffStairs() {
+    public @NotNull Feature.Identity<ItemBase> tuffStairs() {
         return get("tuff_stairs");
     }
 
     @Override
-    public @Nullable ItemBase tuffWall() {
+    public @NotNull Feature.Identity<ItemBase> tuffWall() {
         return get("tuff_wall");
     }
 
     @Override
-    public @Nullable ItemBase turtleEgg() {
+    public @NotNull Feature.Identity<ItemBase> turtleEgg() {
         return get("turtle_egg");
     }
 
     @Override
-    public @Nullable ItemBase turtleHelmet() {
+    public @NotNull Feature.Identity<ItemBase> turtleHelmet() {
         return get("turtle_helmet");
     }
 
     @Override
-    public @Nullable ItemBase turtleScute() {
+    public @NotNull Feature.Identity<ItemBase> turtleScute() {
         return get("turtle_scute");
     }
 
     @Override
-    public @Nullable ItemBase turtleSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> turtleSpawnEgg() {
         return get("turtle_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase twistingVines() {
+    public @NotNull Feature.Identity<ItemBase> twistingVines() {
         return get("twisting_vines");
     }
 
     @Override
-    public @Nullable ItemBase vault() {
+    public @NotNull Feature.Identity<ItemBase> vault() {
         return get("vault");
     }
 
     @Override
-    public @Nullable ItemBase verdantFroglight() {
+    public @NotNull Feature.Identity<ItemBase> verdantFroglight() {
         return get("verdant_froglight");
     }
 
     @Override
-    public @Nullable ItemBase vexArmorTrimSmithingTemplate() {
+    public @NotNull Feature.Identity<ItemBase> vexArmorTrimSmithingTemplate() {
         return get("vex_armor_trim_smithing_template");
     }
 
     @Override
-    public @Nullable ItemBase vexSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> vexSpawnEgg() {
         return get("vex_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase villagerSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> villagerSpawnEgg() {
         return get("villager_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase vindicatorSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> vindicatorSpawnEgg() {
         return get("vindicator_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase vine() {
+    public @NotNull Feature.Identity<ItemBase> vine() {
         return get("vine");
     }
 
     @Override
-    public @Nullable ItemBase wanderingTraderSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> wanderingTraderSpawnEgg() {
         return get("wandering_trader_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase wardArmorTrimSmithingTemplate() {
+    public @NotNull Feature.Identity<ItemBase> wardArmorTrimSmithingTemplate() {
         return get("ward_armor_trim_smithing_template");
     }
 
     @Override
-    public @Nullable ItemBase wardenSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> wardenSpawnEgg() {
         return get("warden_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase warpedButton() {
+    public @NotNull Feature.Identity<ItemBase> warpedButton() {
         return get("warped_button");
     }
 
     @Override
-    public @Nullable ItemBase warpedDoor() {
+    public @NotNull Feature.Identity<ItemBase> warpedDoor() {
         return get("warped_door");
     }
 
     @Override
-    public @Nullable ItemBase warpedFence() {
+    public @NotNull Feature.Identity<ItemBase> warpedFence() {
         return get("warped_fence");
     }
 
     @Override
-    public @Nullable ItemBase warpedFenceGate() {
+    public @NotNull Feature.Identity<ItemBase> warpedFenceGate() {
         return get("warped_fence_gate");
     }
 
     @Override
-    public @Nullable ItemBase warpedFungus() {
+    public @NotNull Feature.Identity<ItemBase> warpedFungus() {
         return get("warped_fungus");
     }
 
     @Override
-    public @Nullable ItemBase warpedFungusOnAStick() {
+    public @NotNull Feature.Identity<ItemBase> warpedFungusOnAStick() {
         return get("warped_fungus_on_a_stick");
     }
 
     @Override
-    public @Nullable ItemBase warpedHangingSign() {
+    public @NotNull Feature.Identity<ItemBase> warpedHangingSign() {
         return get("warped_hanging_sign");
     }
 
     @Override
-    public @Nullable ItemBase warpedHyphae() {
+    public @NotNull Feature.Identity<ItemBase> warpedHyphae() {
         return get("warped_hyphae");
     }
 
     @Override
-    public @Nullable ItemBase warpedNylium() {
+    public @NotNull Feature.Identity<ItemBase> warpedNylium() {
         return get("warped_nylium");
     }
 
     @Override
-    public @Nullable ItemBase warpedPlanks() {
+    public @NotNull Feature.Identity<ItemBase> warpedPlanks() {
         return get("warped_planks");
     }
 
     @Override
-    public @Nullable ItemBase warpedPressurePlate() {
+    public @NotNull Feature.Identity<ItemBase> warpedPressurePlate() {
         return get("warped_pressure_plate");
     }
 
     @Override
-    public @Nullable ItemBase warpedRoots() {
+    public @NotNull Feature.Identity<ItemBase> warpedRoots() {
         return get("warped_roots");
     }
 
     @Override
-    public @Nullable ItemBase warpedSign() {
+    public @NotNull Feature.Identity<ItemBase> warpedSign() {
         return get("warped_sign");
     }
 
     @Override
-    public @Nullable ItemBase warpedSlab() {
+    public @NotNull Feature.Identity<ItemBase> warpedSlab() {
         return get("warped_slab");
     }
 
     @Override
-    public @Nullable ItemBase warpedStairs() {
+    public @NotNull Feature.Identity<ItemBase> warpedStairs() {
         return get("warped_stairs");
     }
 
     @Override
-    public @Nullable ItemBase warpedStem() {
+    public @NotNull Feature.Identity<ItemBase> warpedStem() {
         return get("warped_stem");
     }
 
     @Override
-    public @Nullable ItemBase warpedTrapdoor() {
+    public @NotNull Feature.Identity<ItemBase> warpedTrapdoor() {
         return get("warped_trapdoor");
     }
 
     @Override
-    public @Nullable ItemBase warpedWartBlock() {
+    public @NotNull Feature.Identity<ItemBase> warpedWartBlock() {
         return get("warped_wart_block");
     }
 
     @Override
-    public @Nullable ItemBase waterBucket() {
+    public @NotNull Feature.Identity<ItemBase> waterBucket() {
         return get("water_bucket");
     }
 
     @Override
-    public @Nullable ItemBase waxedChiseledCopper() {
+    public @NotNull Feature.Identity<ItemBase> waxedChiseledCopper() {
         return get("waxed_chiseled_copper");
     }
 
     @Override
-    public @Nullable ItemBase waxedCopperBlock() {
+    public @NotNull Feature.Identity<ItemBase> waxedCopperBlock() {
         return get("waxed_copper_block");
     }
 
     @Override
-    public @Nullable ItemBase waxedCopperBulb() {
+    public @NotNull Feature.Identity<ItemBase> waxedCopperBulb() {
         return get("waxed_copper_bulb");
     }
 
     @Override
-    public @Nullable ItemBase waxedCopperDoor() {
+    public @NotNull Feature.Identity<ItemBase> waxedCopperDoor() {
         return get("waxed_copper_door");
     }
 
     @Override
-    public @Nullable ItemBase waxedCopperGrate() {
+    public @NotNull Feature.Identity<ItemBase> waxedCopperGrate() {
         return get("waxed_copper_grate");
     }
 
     @Override
-    public @Nullable ItemBase waxedCopperTrapdoor() {
+    public @NotNull Feature.Identity<ItemBase> waxedCopperTrapdoor() {
         return get("waxed_copper_trapdoor");
     }
 
     @Override
-    public @Nullable ItemBase waxedCutCopper() {
+    public @NotNull Feature.Identity<ItemBase> waxedCutCopper() {
         return get("waxed_cut_copper");
     }
 
     @Override
-    public @Nullable ItemBase waxedCutCopperSlab() {
+    public @NotNull Feature.Identity<ItemBase> waxedCutCopperSlab() {
         return get("waxed_cut_copper_slab");
     }
 
     @Override
-    public @Nullable ItemBase waxedCutCopperStairs() {
+    public @NotNull Feature.Identity<ItemBase> waxedCutCopperStairs() {
         return get("waxed_cut_copper_stairs");
     }
 
     @Override
-    public @Nullable ItemBase waxedExposedChiseledCopper() {
+    public @NotNull Feature.Identity<ItemBase> waxedExposedChiseledCopper() {
         return get("waxed_exposed_chiseled_copper");
     }
 
     @Override
-    public @Nullable ItemBase waxedExposedCopper() {
+    public @NotNull Feature.Identity<ItemBase> waxedExposedCopper() {
         return get("waxed_exposed_copper");
     }
 
     @Override
-    public @Nullable ItemBase waxedExposedCopperBulb() {
+    public @NotNull Feature.Identity<ItemBase> waxedExposedCopperBulb() {
         return get("waxed_exposed_copper_bulb");
     }
 
     @Override
-    public @Nullable ItemBase waxedExposedCopperDoor() {
+    public @NotNull Feature.Identity<ItemBase> waxedExposedCopperDoor() {
         return get("waxed_exposed_copper_door");
     }
 
     @Override
-    public @Nullable ItemBase waxedExposedCopperGrate() {
+    public @NotNull Feature.Identity<ItemBase> waxedExposedCopperGrate() {
         return get("waxed_exposed_copper_grate");
     }
 
     @Override
-    public @Nullable ItemBase waxedExposedCopperTrapdoor() {
+    public @NotNull Feature.Identity<ItemBase> waxedExposedCopperTrapdoor() {
         return get("waxed_exposed_copper_trapdoor");
     }
 
     @Override
-    public @Nullable ItemBase waxedExposedCutCopper() {
+    public @NotNull Feature.Identity<ItemBase> waxedExposedCutCopper() {
         return get("waxed_exposed_cut_copper");
     }
 
     @Override
-    public @Nullable ItemBase waxedExposedCutCopperSlab() {
+    public @NotNull Feature.Identity<ItemBase> waxedExposedCutCopperSlab() {
         return get("waxed_exposed_cut_copper_slab");
     }
 
     @Override
-    public @Nullable ItemBase waxedExposedCutCopperStairs() {
+    public @NotNull Feature.Identity<ItemBase> waxedExposedCutCopperStairs() {
         return get("waxed_exposed_cut_copper_stairs");
     }
 
     @Override
-    public @Nullable ItemBase waxedOxidizedChiseledCopper() {
+    public @NotNull Feature.Identity<ItemBase> waxedOxidizedChiseledCopper() {
         return get("waxed_oxidized_chiseled_copper");
     }
 
     @Override
-    public @Nullable ItemBase waxedOxidizedCopper() {
+    public @NotNull Feature.Identity<ItemBase> waxedOxidizedCopper() {
         return get("waxed_oxidized_copper");
     }
 
     @Override
-    public @Nullable ItemBase waxedOxidizedCopperBulb() {
+    public @NotNull Feature.Identity<ItemBase> waxedOxidizedCopperBulb() {
         return get("waxed_oxidized_copper_bulb");
     }
 
     @Override
-    public @Nullable ItemBase waxedOxidizedCopperDoor() {
+    public @NotNull Feature.Identity<ItemBase> waxedOxidizedCopperDoor() {
         return get("waxed_oxidized_copper_door");
     }
 
     @Override
-    public @Nullable ItemBase waxedOxidizedCopperGrate() {
+    public @NotNull Feature.Identity<ItemBase> waxedOxidizedCopperGrate() {
         return get("waxed_oxidized_copper_grate");
     }
 
     @Override
-    public @Nullable ItemBase waxedOxidizedCopperTrapdoor() {
+    public @NotNull Feature.Identity<ItemBase> waxedOxidizedCopperTrapdoor() {
         return get("waxed_oxidized_copper_trapdoor");
     }
 
     @Override
-    public @Nullable ItemBase waxedOxidizedCutCopper() {
+    public @NotNull Feature.Identity<ItemBase> waxedOxidizedCutCopper() {
         return get("waxed_oxidized_cut_copper");
     }
 
     @Override
-    public @Nullable ItemBase waxedOxidizedCutCopperSlab() {
+    public @NotNull Feature.Identity<ItemBase> waxedOxidizedCutCopperSlab() {
         return get("waxed_oxidized_cut_copper_slab");
     }
 
     @Override
-    public @Nullable ItemBase waxedOxidizedCutCopperStairs() {
+    public @NotNull Feature.Identity<ItemBase> waxedOxidizedCutCopperStairs() {
         return get("waxed_oxidized_cut_copper_stairs");
     }
 
     @Override
-    public @Nullable ItemBase waxedWeatheredChiseledCopper() {
+    public @NotNull Feature.Identity<ItemBase> waxedWeatheredChiseledCopper() {
         return get("waxed_weathered_chiseled_copper");
     }
 
     @Override
-    public @Nullable ItemBase waxedWeatheredCopper() {
+    public @NotNull Feature.Identity<ItemBase> waxedWeatheredCopper() {
         return get("waxed_weathered_copper");
     }
 
     @Override
-    public @Nullable ItemBase waxedWeatheredCopperBulb() {
+    public @NotNull Feature.Identity<ItemBase> waxedWeatheredCopperBulb() {
         return get("waxed_weathered_copper_bulb");
     }
 
     @Override
-    public @Nullable ItemBase waxedWeatheredCopperDoor() {
+    public @NotNull Feature.Identity<ItemBase> waxedWeatheredCopperDoor() {
         return get("waxed_weathered_copper_door");
     }
 
     @Override
-    public @Nullable ItemBase waxedWeatheredCopperGrate() {
+    public @NotNull Feature.Identity<ItemBase> waxedWeatheredCopperGrate() {
         return get("waxed_weathered_copper_grate");
     }
 
     @Override
-    public @Nullable ItemBase waxedWeatheredCopperTrapdoor() {
+    public @NotNull Feature.Identity<ItemBase> waxedWeatheredCopperTrapdoor() {
         return get("waxed_weathered_copper_trapdoor");
     }
 
     @Override
-    public @Nullable ItemBase waxedWeatheredCutCopper() {
+    public @NotNull Feature.Identity<ItemBase> waxedWeatheredCutCopper() {
         return get("waxed_weathered_cut_copper");
     }
 
     @Override
-    public @Nullable ItemBase waxedWeatheredCutCopperSlab() {
+    public @NotNull Feature.Identity<ItemBase> waxedWeatheredCutCopperSlab() {
         return get("waxed_weathered_cut_copper_slab");
     }
 
     @Override
-    public @Nullable ItemBase waxedWeatheredCutCopperStairs() {
+    public @NotNull Feature.Identity<ItemBase> waxedWeatheredCutCopperStairs() {
         return get("waxed_weathered_cut_copper_stairs");
     }
 
     @Override
-    public @Nullable ItemBase wayfinderArmorTrimSmithingTemplate() {
+    public @NotNull Feature.Identity<ItemBase> wayfinderArmorTrimSmithingTemplate() {
         return get("wayfinder_armor_trim_smithing_template");
     }
 
     @Override
-    public @Nullable ItemBase weatheredChiseledCopper() {
+    public @NotNull Feature.Identity<ItemBase> weatheredChiseledCopper() {
         return get("weathered_chiseled_copper");
     }
 
     @Override
-    public @Nullable ItemBase weatheredCopper() {
+    public @NotNull Feature.Identity<ItemBase> weatheredCopper() {
         return get("weathered_copper");
     }
 
     @Override
-    public @Nullable ItemBase weatheredCopperBulb() {
+    public @NotNull Feature.Identity<ItemBase> weatheredCopperBulb() {
         return get("weathered_copper_bulb");
     }
 
     @Override
-    public @Nullable ItemBase weatheredCopperDoor() {
+    public @NotNull Feature.Identity<ItemBase> weatheredCopperDoor() {
         return get("weathered_copper_door");
     }
 
     @Override
-    public @Nullable ItemBase weatheredCopperGrate() {
+    public @NotNull Feature.Identity<ItemBase> weatheredCopperGrate() {
         return get("weathered_copper_grate");
     }
 
     @Override
-    public @Nullable ItemBase weatheredCopperTrapdoor() {
+    public @NotNull Feature.Identity<ItemBase> weatheredCopperTrapdoor() {
         return get("weathered_copper_trapdoor");
     }
 
     @Override
-    public @Nullable ItemBase weatheredCutCopper() {
+    public @NotNull Feature.Identity<ItemBase> weatheredCutCopper() {
         return get("weathered_cut_copper");
     }
 
     @Override
-    public @Nullable ItemBase weatheredCutCopperSlab() {
+    public @NotNull Feature.Identity<ItemBase> weatheredCutCopperSlab() {
         return get("weathered_cut_copper_slab");
     }
 
     @Override
-    public @Nullable ItemBase weatheredCutCopperStairs() {
+    public @NotNull Feature.Identity<ItemBase> weatheredCutCopperStairs() {
         return get("weathered_cut_copper_stairs");
     }
 
     @Override
-    public @Nullable ItemBase weepingVines() {
+    public @NotNull Feature.Identity<ItemBase> weepingVines() {
         return get("weeping_vines");
     }
 
     @Override
-    public @Nullable ItemBase wetSponge() {
+    public @NotNull Feature.Identity<ItemBase> wetSponge() {
         return get("wet_sponge");
     }
 
     @Override
-    public @Nullable ItemBase wheat() {
+    public @NotNull Feature.Identity<ItemBase> wheat() {
         return get("wheat");
     }
 
     @Override
-    public @Nullable ItemBase wheatSeeds() {
+    public @NotNull Feature.Identity<ItemBase> wheatSeeds() {
         return get("wheat_seeds");
     }
 
     @Override
-    public @Nullable ItemBase whiteBanner() {
+    public @NotNull Feature.Identity<ItemBase> whiteBanner() {
         return get("white_banner");
     }
 
     @Override
-    public @Nullable ItemBase whiteBed() {
+    public @NotNull Feature.Identity<ItemBase> whiteBed() {
         return get("white_bed");
     }
 
     @Override
-    public @Nullable ItemBase whiteCandle() {
+    public @NotNull Feature.Identity<ItemBase> whiteCandle() {
         return get("white_candle");
     }
 
     @Override
-    public @Nullable ItemBase whiteCarpet() {
+    public @NotNull Feature.Identity<ItemBase> whiteCarpet() {
         return get("white_carpet");
     }
 
     @Override
-    public @Nullable ItemBase whiteConcrete() {
+    public @NotNull Feature.Identity<ItemBase> whiteConcrete() {
         return get("white_concrete");
     }
 
     @Override
-    public @Nullable ItemBase whiteConcretePowder() {
+    public @NotNull Feature.Identity<ItemBase> whiteConcretePowder() {
         return get("white_concrete_powder");
     }
 
     @Override
-    public @Nullable ItemBase whiteDye() {
+    public @NotNull Feature.Identity<ItemBase> whiteDye() {
         return get("white_dye");
     }
 
     @Override
-    public @Nullable ItemBase whiteGlazedTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> whiteGlazedTerracotta() {
         return get("white_glazed_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase whiteShulkerBox() {
+    public @NotNull Feature.Identity<ItemBase> whiteShulkerBox() {
         return get("white_shulker_box");
     }
 
     @Override
-    public @Nullable ItemBase whiteStainedGlass() {
+    public @NotNull Feature.Identity<ItemBase> whiteStainedGlass() {
         return get("white_stained_glass");
     }
 
     @Override
-    public @Nullable ItemBase whiteStainedGlassPane() {
+    public @NotNull Feature.Identity<ItemBase> whiteStainedGlassPane() {
         return get("white_stained_glass_pane");
     }
 
     @Override
-    public @Nullable ItemBase whiteTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> whiteTerracotta() {
         return get("white_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase whiteTulip() {
+    public @NotNull Feature.Identity<ItemBase> whiteTulip() {
         return get("white_tulip");
     }
 
     @Override
-    public @Nullable ItemBase whiteWool() {
+    public @NotNull Feature.Identity<ItemBase> whiteWool() {
         return get("white_wool");
     }
 
     @Override
-    public @Nullable ItemBase wildArmorTrimSmithingTemplate() {
+    public @NotNull Feature.Identity<ItemBase> wildArmorTrimSmithingTemplate() {
         return get("wild_armor_trim_smithing_template");
     }
 
     @Override
-    public @Nullable ItemBase windCharge() {
+    public @NotNull Feature.Identity<ItemBase> windCharge() {
         return get("wind_charge");
     }
 
     @Override
-    public @Nullable ItemBase witchSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> witchSpawnEgg() {
         return get("witch_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase witherRose() {
+    public @NotNull Feature.Identity<ItemBase> witherRose() {
         return get("wither_rose");
     }
 
     @Override
-    public @Nullable ItemBase witherSkeletonSkull() {
+    public @NotNull Feature.Identity<ItemBase> witherSkeletonSkull() {
         return get("wither_skeleton_skull");
     }
 
     @Override
-    public @Nullable ItemBase witherSkeletonSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> witherSkeletonSpawnEgg() {
         return get("wither_skeleton_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase witherSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> witherSpawnEgg() {
         return get("wither_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase wolfArmor() {
+    public @NotNull Feature.Identity<ItemBase> wolfArmor() {
         return get("wolf_armor");
     }
 
     @Override
-    public @Nullable ItemBase wolfSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> wolfSpawnEgg() {
         return get("wolf_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase woodenAxe() {
+    public @NotNull Feature.Identity<ItemBase> woodenAxe() {
         return get("wooden_axe");
     }
 
     @Override
-    public @Nullable ItemBase woodenHoe() {
+    public @NotNull Feature.Identity<ItemBase> woodenHoe() {
         return get("wooden_hoe");
     }
 
     @Override
-    public @Nullable ItemBase woodenPickaxe() {
+    public @NotNull Feature.Identity<ItemBase> woodenPickaxe() {
         return get("wooden_pickaxe");
     }
 
     @Override
-    public @Nullable ItemBase woodenShovel() {
+    public @NotNull Feature.Identity<ItemBase> woodenShovel() {
         return get("wooden_shovel");
     }
 
     @Override
-    public @Nullable ItemBase woodenSword() {
+    public @NotNull Feature.Identity<ItemBase> woodenSword() {
         return get("wooden_sword");
     }
 
     @Override
-    public @Nullable ItemBase writableBook() {
+    public @NotNull Feature.Identity<ItemBase> writableBook() {
         return get("writable_book");
     }
 
     @Override
-    public @Nullable ItemBase writtenBook() {
+    public @NotNull Feature.Identity<ItemBase> writtenBook() {
         return get("written_book");
     }
 
     @Override
-    public @Nullable ItemBase yellowBanner() {
+    public @NotNull Feature.Identity<ItemBase> yellowBanner() {
         return get("yellow_banner");
     }
 
     @Override
-    public @Nullable ItemBase yellowBed() {
+    public @NotNull Feature.Identity<ItemBase> yellowBed() {
         return get("yellow_bed");
     }
 
     @Override
-    public @Nullable ItemBase yellowCandle() {
+    public @NotNull Feature.Identity<ItemBase> yellowCandle() {
         return get("yellow_candle");
     }
 
     @Override
-    public @Nullable ItemBase yellowCarpet() {
+    public @NotNull Feature.Identity<ItemBase> yellowCarpet() {
         return get("yellow_carpet");
     }
 
     @Override
-    public @Nullable ItemBase yellowConcrete() {
+    public @NotNull Feature.Identity<ItemBase> yellowConcrete() {
         return get("yellow_concrete");
     }
 
     @Override
-    public @Nullable ItemBase yellowConcretePowder() {
+    public @NotNull Feature.Identity<ItemBase> yellowConcretePowder() {
         return get("yellow_concrete_powder");
     }
 
     @Override
-    public @Nullable ItemBase yellowDye() {
+    public @NotNull Feature.Identity<ItemBase> yellowDye() {
         return get("yellow_dye");
     }
 
     @Override
-    public @Nullable ItemBase yellowGlazedTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> yellowGlazedTerracotta() {
         return get("yellow_glazed_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase yellowShulkerBox() {
+    public @NotNull Feature.Identity<ItemBase> yellowShulkerBox() {
         return get("yellow_shulker_box");
     }
 
     @Override
-    public @Nullable ItemBase yellowStainedGlass() {
+    public @NotNull Feature.Identity<ItemBase> yellowStainedGlass() {
         return get("yellow_stained_glass");
     }
 
     @Override
-    public @Nullable ItemBase yellowStainedGlassPane() {
+    public @NotNull Feature.Identity<ItemBase> yellowStainedGlassPane() {
         return get("yellow_stained_glass_pane");
     }
 
     @Override
-    public @Nullable ItemBase yellowTerracotta() {
+    public @NotNull Feature.Identity<ItemBase> yellowTerracotta() {
         return get("yellow_terracotta");
     }
 
     @Override
-    public @Nullable ItemBase yellowWool() {
+    public @NotNull Feature.Identity<ItemBase> yellowWool() {
         return get("yellow_wool");
     }
 
     @Override
-    public @Nullable ItemBase zoglinSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> zoglinSpawnEgg() {
         return get("zoglin_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase zombieHead() {
+    public @NotNull Feature.Identity<ItemBase> zombieHead() {
         return get("zombie_head");
     }
 
     @Override
-    public @Nullable ItemBase zombieHorseSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> zombieHorseSpawnEgg() {
         return get("zombie_horse_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase zombieSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> zombieSpawnEgg() {
         return get("zombie_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase zombieVillagerSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> zombieVillagerSpawnEgg() {
         return get("zombie_villager_spawn_egg");
     }
 
     @Override
-    public @Nullable ItemBase zombifiedPiglinSpawnEgg() {
+    public @NotNull Feature.Identity<ItemBase> zombifiedPiglinSpawnEgg() {
         return get("zombified_piglin_spawn_egg");
     }
 
-    private @Nullable ItemBase get(@NotNull String id) {
+    private @NotNull Feature.Identity<ItemBase> get(@NotNull String id) {
         return this.nexo.getFeature(Feature.Type.ITEM, Location.of("minecraft", id));
     }
 

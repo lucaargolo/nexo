@@ -245,12 +245,13 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
             Files.createDirectories(apiSubDir.toPath());
             Files.createDirectories(commonSubDir.toPath());
 
-            generateApiInterface(
+            generateFeatureApiInterface(
                     new File(apiSubDir, spec.iface() + ".java"),
                     "dev.lucaargolo.nexo.api.platform.minecraft.feature." + spec.pkg(),
                     spec.iface(),
                     spec.imp(),
                     spec.type(),
+                    spec.ftype(),
                     idToMethod
             );
             generateCommonFeatureImpl(new File(commonSubDir, spec.impl() + ".java"), spec, idToMethod, canonicalToCurrent);
@@ -574,6 +575,36 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
         return idToMethod;
     }
 
+    private static void generateFeatureApiInterface(
+            File file,
+            String pkg,
+            String className,
+            String returnImport,
+            String returnType,
+            String featureTypeExpr,
+            Map<String, String> idToMethod
+    ) throws IOException {
+        StringBuilder sb = new StringBuilder();
+        sb.append("package ").append(pkg).append(";\n\n");
+        sb.append("import dev.lucaargolo.nexo.api.feature.Feature;\n");
+        sb.append("import ").append(returnImport).append(";\n");
+        sb.append("import dev.lucaargolo.nexo.api.util.Location;\n");
+        sb.append("import org.jetbrains.annotations.ApiStatus;\n");
+        sb.append("import org.jetbrains.annotations.NotNull;\n\n");
+        sb.append("@ApiStatus.NonExtendable\n");
+        sb.append("public interface ").append(className).append(" {\n");
+
+        for (Map.Entry<String, String> entry : idToMethod.entrySet()) {
+            sb.append("\n");
+            sb.append("    default @NotNull Feature.Identity<").append(returnType).append("> ").append(entry.getValue()).append("() {\n");
+            sb.append("        return Feature.Identity.unbound(").append(featureTypeExpr).append(", Location.of(\"minecraft\", \"").append(entry.getKey()).append("\"));\n");
+            sb.append("    }\n");
+        }
+
+        sb.append("\n}\n");
+        Files.writeString(file.toPath(), sb.toString(), StandardCharsets.UTF_8);
+    }
+
     private static void generateApiInterface(
             File file,
             String pkg,
@@ -607,35 +638,22 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
             Map<String, String> idToMethod,
             Map<String, String> canonicalToCurrent
     ) throws IOException {
-        boolean nonNull = spec.key().equals("biomes") || spec.key().equals("worlds") || spec.key().equals("loots");
-        String nullability = nonNull ? "NotNull" : "Nullable";
         StringBuilder sb = new StringBuilder();
         sb.append("package dev.lucaargolo.nexo.platform.minecraft.feature.").append(spec.pkg()).append(";\n\n");
         sb.append("import dev.lucaargolo.nexo.NexoMinecraft;\n");
-        if (!spec.key().equals("biomes") && !spec.key().equals("worlds") && !spec.key().equals("loots")) {
-            sb.append("import dev.lucaargolo.nexo.api.feature.Feature;\n");
-        }
+        sb.append("import dev.lucaargolo.nexo.api.feature.Feature;\n");
         sb.append("import ").append(spec.imp()).append(";\n");
         sb.append("import dev.lucaargolo.nexo.api.platform.minecraft.feature.").append(spec.pkg()).append('.').append(spec.iface()).append(";\n");
         if (!spec.key().equals("loots")) {
             sb.append("import dev.lucaargolo.nexo.api.util.Location;\n");
         }
-        switch (spec.key()) {
-            case "biomes" -> sb.append("import dev.lucaargolo.nexo.feature.world.biome.MinecraftBiome;\n");
-            case "worlds" -> sb.append("import dev.lucaargolo.nexo.feature.world.MinecraftWorld;\n");
-            case "loots" -> {
-                sb.append("import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;\n");
-                sb.append("import net.minecraft.core.registries.Registries;\n");
-                sb.append("import net.minecraft.resources.ResourceKey;\n");
-                sb.append("import net.minecraft.resources.ResourceLocation;\n");
-            }
-            default -> {}
+        if (spec.key().equals("loots")) {
+            sb.append("import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;\n");
+            sb.append("import net.minecraft.core.registries.Registries;\n");
+            sb.append("import net.minecraft.resources.ResourceKey;\n");
+            sb.append("import net.minecraft.resources.ResourceLocation;\n");
         }
-        sb.append("import org.jetbrains.annotations.NotNull;\n");
-        if (!nonNull) {
-            sb.append("import org.jetbrains.annotations.Nullable;\n");
-        }
-        sb.append("\n");
+        sb.append("import org.jetbrains.annotations.NotNull;\n\n");
         sb.append("public final class ").append(spec.impl()).append(" implements ").append(spec.iface()).append(" {\n\n");
         sb.append("    private final @NotNull NexoMinecraft nexo;\n\n");
         sb.append("    public ").append(spec.impl()).append("(@NotNull NexoMinecraft nexo) {\n");
@@ -647,18 +665,17 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
             String resolvedId = entry.getValue();
             sb.append("\n");
             sb.append("    @Override\n");
-            sb.append("    public @").append(nullability).append(" ").append(spec.type()).append(" ").append(method).append("() {\n");
+            sb.append("    public @NotNull Feature.Identity<").append(spec.type()).append("> ").append(method).append("() {\n");
             sb.append("        return get(\"").append(resolvedId).append("\");\n");
             sb.append("    }\n");
         }
 
         sb.append("\n");
-        sb.append("    private @").append(nullability).append(" ").append(spec.type()).append(" get(@NotNull String id) {\n");
-        switch (spec.key()) {
-            case "biomes" -> sb.append("        return MinecraftBiome.reference(this.nexo, Location.of(\"minecraft\", id));\n");
-            case "worlds" -> sb.append("        return MinecraftWorld.reference(this.nexo, Location.of(\"minecraft\", id));\n");
-            case "loots" -> sb.append("        return MinecraftLoot.wrap(this.nexo, ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace(id)), null);\n");
-            default -> sb.append("        return this.nexo.getFeature(").append(spec.ftype()).append(", Location.of(\"minecraft\", id));\n");
+        sb.append("    private @NotNull Feature.Identity<").append(spec.type()).append("> get(@NotNull String id) {\n");
+        if (spec.key().equals("loots")) {
+            sb.append("        return MinecraftLoot.wrap(this.nexo, ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace(id)), null).identity();\n");
+        } else {
+            sb.append("        return this.nexo.getFeature(").append(spec.ftype()).append(", Location.of(\"minecraft\", id));\n");
         }
         sb.append("    }\n");
         sb.append("\n}\n");
@@ -790,12 +807,13 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
     ) throws IOException {
         Map<String, String> idToMethod = assignMethodNames(allCanonical);
 
-        generateApiInterface(
+        generateFeatureApiInterface(
                 new File(apiSubDir, ifaceName + ".java"),
                 "dev.lucaargolo.nexo.api.platform.minecraft.feature.data",
                 ifaceName,
                 "dev.lucaargolo.nexo.api.feature.data.DataBase",
                 returnType,
+                "Feature.Type.data()",
                 idToMethod
         );
 
@@ -806,11 +824,13 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
             implSb.append("import dev.lucaargolo.nexo.api.Nexo;\n");
         }
         implSb.append("import dev.lucaargolo.nexo.api.feature.Feature;\n");
+        if (!helperName.equals("get")) {
+            implSb.append("import dev.lucaargolo.nexo.feature.MinecraftFeature;\n");
+        }
         implSb.append("import dev.lucaargolo.nexo.api.feature.data.DataBase;\n");
         implSb.append("import dev.lucaargolo.nexo.api.platform.minecraft.feature.data.").append(ifaceName).append(";\n");
         implSb.append("import dev.lucaargolo.nexo.api.util.Location;\n");
-        implSb.append("import org.jetbrains.annotations.NotNull;\n");
-        implSb.append("import org.jetbrains.annotations.Nullable;\n\n");
+        implSb.append("import org.jetbrains.annotations.NotNull;\n\n");
         implSb.append("public final class ").append(implName).append(" implements ").append(ifaceName).append(" {\n\n");
         implSb.append("    private final @NotNull NexoMinecraft nexo;\n\n");
         implSb.append("    public ").append(implName).append("(@NotNull NexoMinecraft nexo) {\n");
@@ -821,25 +841,31 @@ public abstract class GenerateMinecraftTask extends DefaultTask {
             String method = idToMethod.get(entry.getKey());
             implSb.append("\n");
             implSb.append("    @Override\n");
-            implSb.append("    public @Nullable ").append(returnType).append(" ").append(method).append("() {\n");
+            implSb.append("    public @NotNull Feature.Identity<").append(returnType).append("> ").append(method).append("() {\n");
             implSb.append("        return ").append(helperName).append("(\"").append(entry.getValue()).append("\");\n");
             implSb.append("    }\n");
         }
 
         implSb.append("\n");
         if (helperName.equals("get")) {
-            implSb.append("    private @Nullable DataBase<?> get(@NotNull String id) {\n");
+            implSb.append("    private @NotNull Feature.Identity<DataBase<?>> get(@NotNull String id) {\n");
             implSb.append("        return this.nexo.getFeature(Feature.Type.data(), Location.of(\"minecraft\", id));\n");
             implSb.append("    }\n");
         } else if (helperName.equals("getDouble")) {
-            implSb.append("    private @Nullable DataBase<Double> getDouble(@NotNull String id) {\n");
-            implSb.append("        DataBase<?> data = this.nexo.getFeature(Feature.Type.data(), Location.of(\"minecraft\", id));\n");
-            implSb.append("        return data != null && data.initial() instanceof Double ? Nexo.<DataBase<Double>>type(DataBase.class).cast(data) : null;\n");
+            implSb.append("    private @NotNull Feature.Identity<DataBase<Double>> getDouble(@NotNull String id) {\n");
+            implSb.append("        return MinecraftFeature.filter(\n");
+            implSb.append("                this.nexo,\n");
+            implSb.append("                this.nexo.getFeature(Feature.Type.data(), Location.of(\"minecraft\", id)),\n");
+            implSb.append("                data -> data.initial() instanceof Double ? Nexo.<DataBase<Double>>type(DataBase.class).cast(data) : null\n");
+            implSb.append("        );\n");
             implSb.append("    }\n");
         } else {
-            implSb.append("    private @Nullable DataBase.Constrained<?> getConstrained(@NotNull String id) {\n");
-            implSb.append("        DataBase<?> data = this.nexo.getFeature(Feature.Type.data(), Location.of(\"minecraft\", id));\n");
-            implSb.append("        return data instanceof DataBase.Constrained<?> constrained ? constrained : null;\n");
+            implSb.append("    private @NotNull Feature.Identity<DataBase.Constrained<?>> getConstrained(@NotNull String id) {\n");
+            implSb.append("        return MinecraftFeature.filter(\n");
+            implSb.append("                this.nexo,\n");
+            implSb.append("                this.nexo.getFeature(Feature.Type.data(), Location.of(\"minecraft\", id)),\n");
+            implSb.append("                data -> data instanceof DataBase.Constrained<?> constrained ? constrained : null\n");
+            implSb.append("        );\n");
             implSb.append("    }\n");
         }
         implSb.append("\n}\n");

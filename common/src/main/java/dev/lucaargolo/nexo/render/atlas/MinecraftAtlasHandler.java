@@ -110,7 +110,7 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
             return;
         }
         Object data = textureData.right();
-        if (data instanceof Location) {
+        if (data instanceof Location || isImageResource(data)) {
             atlasRegistry.computeIfAbsent(atlas, k -> new CopyOnWriteArrayList<>()).add(material);
         } else if (data instanceof byte[]) {
             atlasEmbeddedRegistry.computeIfAbsent(atlas, k -> new CopyOnWriteArrayList<>()).add(material);
@@ -150,7 +150,7 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
 
         for (Material<?> material : atlasRegistry.getOrDefault(atlas, List.of())) {
             Pair<Location, ?> texture = material.texture();
-            if (texture == null || !(texture.right() instanceof Location)) {
+            if (texture == null || !(texture.right() instanceof Location || isImageResource(texture.right()))) {
                 continue;
             }
             Location location = texture.left();
@@ -159,8 +159,14 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
             try {
                 Resource<Image> resource = nexo.getResource(Resource.Type.IMAGE, location);
                 byte[] data = resource != null ? resource.data() : null;
+                if (data == null && isImageResource(texture.right())) {
+                    data = ((Resource<?>) texture.right()).data();
+                }
                 if (data != null) {
-                    image = NativeImage.read(data);
+                    byte[] pngData = toPngBytes(data);
+                    try (InputStream in = new ByteArrayInputStream(pngData)) {
+                        image = NativeImage.read(in);
+                    }
                     classify(nexo, material, image);
                     FrameSize dimensions = new FrameSize(image.getWidth(), image.getHeight());
                     SpriteContents spriteContents = new SpriteContents(id, dimensions, image, ResourceMetadata.EMPTY);
@@ -286,6 +292,10 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
             ImageIO.write(decoded, "png", out);
             return out.toByteArray();
         }
+    }
+
+    private static boolean isImageResource(@Nullable Object data) {
+        return data instanceof Resource<?> resource && Resource.Type.IMAGE.isInstance(resource);
     }
 
 }

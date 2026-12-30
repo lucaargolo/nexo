@@ -2,6 +2,8 @@ package dev.lucaargolo.nexo.api.feature.data;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
+import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 
 import java.nio.ByteBuffer;
@@ -9,11 +11,12 @@ import java.nio.charset.StandardCharsets;
 
 public final class StringData extends DataBase<String> {
 
-    public static final @NotNull StringData STRING = new StringData("");
+    public static final @NotNull Location LOCATION = Location.of(Nexo.MOD_ID, "string");
 
     private final @NotNull String initial;
 
-    public StringData(@NotNull String initial) {
+    public StringData(@NotNull Identity<?> identity, @NotNull String initial) {
+        super(identity);
         this.initial = initial;
     }
 
@@ -51,6 +54,10 @@ public final class StringData extends DataBase<String> {
     @Override
     public @NotNull String deserialize(@NotNull JsonElement element) {
         return element.getAsString();
+    }
+
+    public static @NotNull Identity<StringData> get(@NotNull Nexo nexo) {
+        return Nexo.<Identity<StringData>>type(Identity.class).cast(nexo.getFeature(Type.data(), LOCATION));
     }
 
 }

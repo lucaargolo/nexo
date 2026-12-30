@@ -2,169 +2,171 @@ package dev.lucaargolo.nexo.api.platform.minecraft.feature.data;
 
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.Nullable;
+import dev.lucaargolo.nexo.api.feature.Feature;
+import dev.lucaargolo.nexo.api.util.Location;
+import org.jetbrains.annotations.NotNull;
 
 @ApiStatus.NonExtendable
 public interface MinecraftAttributes {
 
-    default @Nullable DataBase<Double> airDragModifier() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> airDragModifier() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "air_drag_modifier"));
     }
 
-    default @Nullable DataBase<Double> armor() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> armor() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "armor"));
     }
 
-    default @Nullable DataBase<Double> armorToughness() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> armorToughness() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "armor_toughness"));
     }
 
-    default @Nullable DataBase<Double> attackDamage() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> attackDamage() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "attack_damage"));
     }
 
-    default @Nullable DataBase<Double> attackKnockback() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> attackKnockback() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "attack_knockback"));
     }
 
-    default @Nullable DataBase<Double> attackSpeed() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> attackSpeed() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "attack_speed"));
     }
 
-    default @Nullable DataBase<Double> belowNameDistance() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> belowNameDistance() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "below_name_distance"));
     }
 
-    default @Nullable DataBase<Double> blockBreakSpeed() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> blockBreakSpeed() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "block_break_speed"));
     }
 
-    default @Nullable DataBase<Double> blockInteractionRange() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> blockInteractionRange() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "block_interaction_range"));
     }
 
-    default @Nullable DataBase<Double> bounciness() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> bounciness() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "bounciness"));
     }
 
-    default @Nullable DataBase<Double> burningTime() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> burningTime() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "burning_time"));
     }
 
-    default @Nullable DataBase<Double> cameraDistance() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> cameraDistance() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "camera_distance"));
     }
 
-    default @Nullable DataBase<Double> entityInteractionRange() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> entityInteractionRange() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "entity_interaction_range"));
     }
 
-    default @Nullable DataBase<Double> explosionKnockbackResistance() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> explosionKnockbackResistance() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "explosion_knockback_resistance"));
     }
 
-    default @Nullable DataBase<Double> fallDamageMultiplier() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> fallDamageMultiplier() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "fall_damage_multiplier"));
     }
 
-    default @Nullable DataBase<Double> flyingSpeed() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> flyingSpeed() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "flying_speed"));
     }
 
-    default @Nullable DataBase<Double> followRange() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> followRange() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "follow_range"));
     }
 
-    default @Nullable DataBase<Double> frictionModifier() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> frictionModifier() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "friction_modifier"));
     }
 
-    default @Nullable DataBase<Double> gravity() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> gravity() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "gravity"));
     }
 
-    default @Nullable DataBase<Double> jumpStrength() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> jumpStrength() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "jump_strength"));
     }
 
-    default @Nullable DataBase<Double> knockbackResistance() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> knockbackResistance() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "knockback_resistance"));
     }
 
-    default @Nullable DataBase<Double> luck() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> luck() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "luck"));
     }
 
-    default @Nullable DataBase<Double> maxAbsorption() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> maxAbsorption() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "max_absorption"));
     }
 
-    default @Nullable DataBase<Double> maxHealth() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> maxHealth() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "max_health"));
     }
 
-    default @Nullable DataBase<Double> miningEfficiency() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> miningEfficiency() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "mining_efficiency"));
     }
 
-    default @Nullable DataBase<Double> movementEfficiency() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> movementEfficiency() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "movement_efficiency"));
     }
 
-    default @Nullable DataBase<Double> movementSpeed() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> movementSpeed() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "movement_speed"));
     }
 
-    default @Nullable DataBase<Double> nameTagDistance() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> nameTagDistance() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "name_tag_distance"));
     }
 
-    default @Nullable DataBase<Double> oxygenBonus() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> oxygenBonus() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "oxygen_bonus"));
     }
 
-    default @Nullable DataBase<Double> safeFallDistance() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> safeFallDistance() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "safe_fall_distance"));
     }
 
-    default @Nullable DataBase<Double> scale() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> scale() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "scale"));
     }
 
-    default @Nullable DataBase<Double> sneakingSpeed() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> sneakingSpeed() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "sneaking_speed"));
     }
 
-    default @Nullable DataBase<Double> spawnReinforcements() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> spawnReinforcements() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "spawn_reinforcements"));
     }
 
-    default @Nullable DataBase<Double> stepHeight() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> stepHeight() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "step_height"));
     }
 
-    default @Nullable DataBase<Double> submergedMiningSpeed() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> submergedMiningSpeed() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "submerged_mining_speed"));
     }
 
-    default @Nullable DataBase<Double> sweepingDamageRatio() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> sweepingDamageRatio() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "sweeping_damage_ratio"));
     }
 
-    default @Nullable DataBase<Double> temptRange() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> temptRange() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "tempt_range"));
     }
 
-    default @Nullable DataBase<Double> waterMovementEfficiency() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> waterMovementEfficiency() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "water_movement_efficiency"));
     }
 
-    default @Nullable DataBase<Double> waypointReceiveRange() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> waypointReceiveRange() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "waypoint_receive_range"));
     }
 
-    default @Nullable DataBase<Double> waypointTransmitRange() {
-        return null;
+    default @NotNull Feature.Identity<DataBase<Double>> waypointTransmitRange() {
+        return Feature.Identity.unbound(Feature.Type.data(), Location.of("minecraft", "waypoint_transmit_range"));
     }
 
 }

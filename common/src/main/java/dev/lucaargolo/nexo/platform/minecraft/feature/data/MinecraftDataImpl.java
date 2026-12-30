@@ -6,7 +6,6 @@ import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.data.MinecraftData;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 public final class MinecraftDataImpl implements MinecraftData {
 
@@ -17,291 +16,291 @@ public final class MinecraftDataImpl implements MinecraftData {
     }
 
     @Override
-    public @Nullable DataBase<?> attributeModifiers() {
+    public @NotNull Feature.Identity<DataBase<?>> attributeModifiers() {
         return get("attribute_modifiers");
     }
 
     @Override
-    public @Nullable DataBase<?> bannerPatterns() {
+    public @NotNull Feature.Identity<DataBase<?>> bannerPatterns() {
         return get("banner_patterns");
     }
 
     @Override
-    public @Nullable DataBase<?> baseColor() {
+    public @NotNull Feature.Identity<DataBase<?>> baseColor() {
         return get("base_color");
     }
 
     @Override
-    public @Nullable DataBase<?> bees() {
+    public @NotNull Feature.Identity<DataBase<?>> bees() {
         return get("bees");
     }
 
     @Override
-    public @Nullable DataBase<?> blockEntityData() {
+    public @NotNull Feature.Identity<DataBase<?>> blockEntityData() {
         return get("block_entity_data");
     }
 
     @Override
-    public @Nullable DataBase<?> blockState() {
+    public @NotNull Feature.Identity<DataBase<?>> blockState() {
         return get("block_state");
     }
 
     @Override
-    public @Nullable DataBase<?> bucketEntityData() {
+    public @NotNull Feature.Identity<DataBase<?>> bucketEntityData() {
         return get("bucket_entity_data");
     }
 
     @Override
-    public @Nullable DataBase<?> bundleContents() {
+    public @NotNull Feature.Identity<DataBase<?>> bundleContents() {
         return get("bundle_contents");
     }
 
     @Override
-    public @Nullable DataBase<?> canBreak() {
+    public @NotNull Feature.Identity<DataBase<?>> canBreak() {
         return get("can_break");
     }
 
     @Override
-    public @Nullable DataBase<?> canPlaceOn() {
+    public @NotNull Feature.Identity<DataBase<?>> canPlaceOn() {
         return get("can_place_on");
     }
 
     @Override
-    public @Nullable DataBase<?> chargedProjectiles() {
+    public @NotNull Feature.Identity<DataBase<?>> chargedProjectiles() {
         return get("charged_projectiles");
     }
 
     @Override
-    public @Nullable DataBase<?> container() {
+    public @NotNull Feature.Identity<DataBase<?>> container() {
         return get("container");
     }
 
     @Override
-    public @Nullable DataBase<?> containerLoot() {
+    public @NotNull Feature.Identity<DataBase<?>> containerLoot() {
         return get("container_loot");
     }
 
     @Override
-    public @Nullable DataBase<?> creativeSlotLock() {
+    public @NotNull Feature.Identity<DataBase<?>> creativeSlotLock() {
         return get("creative_slot_lock");
     }
 
     @Override
-    public @Nullable DataBase<?> customData() {
+    public @NotNull Feature.Identity<DataBase<?>> customData() {
         return get("custom_data");
     }
 
     @Override
-    public @Nullable DataBase<?> customModelData() {
+    public @NotNull Feature.Identity<DataBase<?>> customModelData() {
         return get("custom_model_data");
     }
 
     @Override
-    public @Nullable DataBase<?> customName() {
+    public @NotNull Feature.Identity<DataBase<?>> customName() {
         return get("custom_name");
     }
 
     @Override
-    public @Nullable DataBase<?> damage() {
+    public @NotNull Feature.Identity<DataBase<?>> damage() {
         return get("damage");
     }
 
     @Override
-    public @Nullable DataBase<?> debugStickState() {
+    public @NotNull Feature.Identity<DataBase<?>> debugStickState() {
         return get("debug_stick_state");
     }
 
     @Override
-    public @Nullable DataBase<?> dyedColor() {
+    public @NotNull Feature.Identity<DataBase<?>> dyedColor() {
         return get("dyed_color");
     }
 
     @Override
-    public @Nullable DataBase<?> enchantmentGlintOverride() {
+    public @NotNull Feature.Identity<DataBase<?>> enchantmentGlintOverride() {
         return get("enchantment_glint_override");
     }
 
     @Override
-    public @Nullable DataBase<?> enchantments() {
+    public @NotNull Feature.Identity<DataBase<?>> enchantments() {
         return get("enchantments");
     }
 
     @Override
-    public @Nullable DataBase<?> entityData() {
+    public @NotNull Feature.Identity<DataBase<?>> entityData() {
         return get("entity_data");
     }
 
     @Override
-    public @Nullable DataBase<?> fireResistant() {
+    public @NotNull Feature.Identity<DataBase<?>> fireResistant() {
         return get("fire_resistant");
     }
 
     @Override
-    public @Nullable DataBase<?> fireworkExplosion() {
+    public @NotNull Feature.Identity<DataBase<?>> fireworkExplosion() {
         return get("firework_explosion");
     }
 
     @Override
-    public @Nullable DataBase<?> fireworks() {
+    public @NotNull Feature.Identity<DataBase<?>> fireworks() {
         return get("fireworks");
     }
 
     @Override
-    public @Nullable DataBase<?> food() {
+    public @NotNull Feature.Identity<DataBase<?>> food() {
         return get("food");
     }
 
     @Override
-    public @Nullable DataBase<?> hideAdditionalTooltip() {
+    public @NotNull Feature.Identity<DataBase<?>> hideAdditionalTooltip() {
         return get("hide_additional_tooltip");
     }
 
     @Override
-    public @Nullable DataBase<?> hideTooltip() {
+    public @NotNull Feature.Identity<DataBase<?>> hideTooltip() {
         return get("hide_tooltip");
     }
 
     @Override
-    public @Nullable DataBase<?> instrument() {
+    public @NotNull Feature.Identity<DataBase<?>> instrument() {
         return get("instrument");
     }
 
     @Override
-    public @Nullable DataBase<?> intangibleProjectile() {
+    public @NotNull Feature.Identity<DataBase<?>> intangibleProjectile() {
         return get("intangible_projectile");
     }
 
     @Override
-    public @Nullable DataBase<?> itemName() {
+    public @NotNull Feature.Identity<DataBase<?>> itemName() {
         return get("item_name");
     }
 
     @Override
-    public @Nullable DataBase<?> jukeboxPlayable() {
+    public @NotNull Feature.Identity<DataBase<?>> jukeboxPlayable() {
         return get("jukebox_playable");
     }
 
     @Override
-    public @Nullable DataBase<?> lock() {
+    public @NotNull Feature.Identity<DataBase<?>> lock() {
         return get("lock");
     }
 
     @Override
-    public @Nullable DataBase<?> lodestoneTracker() {
+    public @NotNull Feature.Identity<DataBase<?>> lodestoneTracker() {
         return get("lodestone_tracker");
     }
 
     @Override
-    public @Nullable DataBase<?> lore() {
+    public @NotNull Feature.Identity<DataBase<?>> lore() {
         return get("lore");
     }
 
     @Override
-    public @Nullable DataBase<?> mapColor() {
+    public @NotNull Feature.Identity<DataBase<?>> mapColor() {
         return get("map_color");
     }
 
     @Override
-    public @Nullable DataBase<?> mapDecorations() {
+    public @NotNull Feature.Identity<DataBase<?>> mapDecorations() {
         return get("map_decorations");
     }
 
     @Override
-    public @Nullable DataBase<?> mapId() {
+    public @NotNull Feature.Identity<DataBase<?>> mapId() {
         return get("map_id");
     }
 
     @Override
-    public @Nullable DataBase<?> mapPostProcessing() {
+    public @NotNull Feature.Identity<DataBase<?>> mapPostProcessing() {
         return get("map_post_processing");
     }
 
     @Override
-    public @Nullable DataBase<?> maxDamage() {
+    public @NotNull Feature.Identity<DataBase<?>> maxDamage() {
         return get("max_damage");
     }
 
     @Override
-    public @Nullable DataBase<?> maxStackSize() {
+    public @NotNull Feature.Identity<DataBase<?>> maxStackSize() {
         return get("max_stack_size");
     }
 
     @Override
-    public @Nullable DataBase<?> noteBlockSound() {
+    public @NotNull Feature.Identity<DataBase<?>> noteBlockSound() {
         return get("note_block_sound");
     }
 
     @Override
-    public @Nullable DataBase<?> ominousBottleAmplifier() {
+    public @NotNull Feature.Identity<DataBase<?>> ominousBottleAmplifier() {
         return get("ominous_bottle_amplifier");
     }
 
     @Override
-    public @Nullable DataBase<?> potDecorations() {
+    public @NotNull Feature.Identity<DataBase<?>> potDecorations() {
         return get("pot_decorations");
     }
 
     @Override
-    public @Nullable DataBase<?> potionContents() {
+    public @NotNull Feature.Identity<DataBase<?>> potionContents() {
         return get("potion_contents");
     }
 
     @Override
-    public @Nullable DataBase<?> profile() {
+    public @NotNull Feature.Identity<DataBase<?>> profile() {
         return get("profile");
     }
 
     @Override
-    public @Nullable DataBase<?> rarity() {
+    public @NotNull Feature.Identity<DataBase<?>> rarity() {
         return get("rarity");
     }
 
     @Override
-    public @Nullable DataBase<?> recipes() {
+    public @NotNull Feature.Identity<DataBase<?>> recipes() {
         return get("recipes");
     }
 
     @Override
-    public @Nullable DataBase<?> repairCost() {
+    public @NotNull Feature.Identity<DataBase<?>> repairCost() {
         return get("repair_cost");
     }
 
     @Override
-    public @Nullable DataBase<?> storedEnchantments() {
+    public @NotNull Feature.Identity<DataBase<?>> storedEnchantments() {
         return get("stored_enchantments");
     }
 
     @Override
-    public @Nullable DataBase<?> suspiciousStewEffects() {
+    public @NotNull Feature.Identity<DataBase<?>> suspiciousStewEffects() {
         return get("suspicious_stew_effects");
     }
 
     @Override
-    public @Nullable DataBase<?> tool() {
+    public @NotNull Feature.Identity<DataBase<?>> tool() {
         return get("tool");
     }
 
     @Override
-    public @Nullable DataBase<?> trim() {
+    public @NotNull Feature.Identity<DataBase<?>> trim() {
         return get("trim");
     }
 
     @Override
-    public @Nullable DataBase<?> unbreakable() {
+    public @NotNull Feature.Identity<DataBase<?>> unbreakable() {
         return get("unbreakable");
     }
 
     @Override
-    public @Nullable DataBase<?> writableBookContent() {
+    public @NotNull Feature.Identity<DataBase<?>> writableBookContent() {
         return get("writable_book_content");
     }
 
     @Override
-    public @Nullable DataBase<?> writtenBookContent() {
+    public @NotNull Feature.Identity<DataBase<?>> writtenBookContent() {
         return get("written_book_content");
     }
 
-    private @Nullable DataBase<?> get(@NotNull String id) {
+    private @NotNull Feature.Identity<DataBase<?>> get(@NotNull String id) {
         return this.nexo.getFeature(Feature.Type.data(), Location.of("minecraft", id));
     }
 

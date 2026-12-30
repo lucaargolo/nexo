@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.feature.item;
 
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
@@ -25,8 +26,7 @@ public class MinecraftItemCategory extends ItemCategoryBase {
     private final @NotNull NexoMinecraft nexo;
 
     private MinecraftItemCategory(@NotNull NexoMinecraft nexo, @NotNull Holder<CreativeModeTab> holder) {
-        super(MinecraftRoleType.uncraft(nexo, Type.ITEM_CATEGORY, holder));
-        MinecraftFeature.ITEM_CATEGORY.identifyMinecraft(nexo, this, holder);
+        super(MinecraftFeature.ITEM_CATEGORY.createMinecraftIdentity(nexo, holder), MinecraftRoleType.uncraft(nexo, Type.ITEM_CATEGORY, holder));
         this.nexo = nexo;
     }
 
@@ -77,16 +77,12 @@ public class MinecraftItemCategory extends ItemCategoryBase {
         return identity;
     }
 
-    public static final class Identity extends MinecraftFeature.Identity<CreativeModeTab> {
+    public static final class Identity extends MinecraftFeature.Identity<ItemCategoryBase, CreativeModeTab> {
 
         private final @NotNull List<@NotNull ItemBase> items = new CopyOnWriteArrayList<>();
 
-        public Identity(@NotNull NexoMinecraft nexo, @NotNull Location location) {
-            super(nexo, location);
-        }
-
-        private Identity(@NotNull NexoMinecraft nexo, @NotNull Holder<CreativeModeTab> holder) {
-            super(nexo, holder);
+        public Identity(@NotNull NexoMinecraft nexo, @NotNull Feature.Type<ItemCategoryBase, ?> type, @NotNull Location location) {
+            super(nexo, type, location);
         }
 
     }

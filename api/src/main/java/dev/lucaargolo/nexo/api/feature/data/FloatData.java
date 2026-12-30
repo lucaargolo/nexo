@@ -2,17 +2,20 @@ package dev.lucaargolo.nexo.api.feature.data;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
+import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 
 import java.nio.ByteBuffer;
 
 public final class FloatData extends DataBase<Float> {
 
-    public static final @NotNull FloatData FLOAT = new FloatData(0.0F);
+    public static final @NotNull Location LOCATION = Location.of(Nexo.MOD_ID, "float");
 
     private final @NotNull Float initial;
 
-    public FloatData(@NotNull Float initial) {
+    public FloatData(@NotNull Identity<?> identity, @NotNull Float initial) {
+        super(identity);
         this.initial = initial;
     }
 
@@ -42,6 +45,10 @@ public final class FloatData extends DataBase<Float> {
     @Override
     public @NotNull Float deserialize(@NotNull JsonElement element) {
         return element.getAsFloat();
+    }
+
+    public static @NotNull Identity<FloatData> get(@NotNull Nexo nexo) {
+        return Nexo.<Identity<FloatData>>type(Identity.class).cast(nexo.getFeature(Type.data(), LOCATION));
     }
 
 }

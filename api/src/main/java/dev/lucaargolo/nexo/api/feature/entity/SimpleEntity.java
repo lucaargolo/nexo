@@ -15,13 +15,13 @@ public class SimpleEntity extends EntityBase {
 
     private final @Nullable Renderer<Graphics3D, EntityUnit> renderer;
 
-    public SimpleEntity(@Nullable Renderer<Graphics3D, EntityUnit> renderer) {
-        super();
+    public SimpleEntity(@NotNull Identity<?> identity, @Nullable Renderer<Graphics3D, EntityUnit> renderer) {
+        super(identity);
         this.renderer = renderer;
     }
 
-    public SimpleEntity(@NotNull Supplier<Role> role, @Nullable Renderer<Graphics3D, EntityUnit> renderer) {
-        super(role);
+    public SimpleEntity(@NotNull Identity<?> identity, @NotNull Supplier<Role> role, @Nullable Renderer<Graphics3D, EntityUnit> renderer) {
+        super(identity, role);
         this.renderer = renderer;
     }
 
@@ -31,7 +31,7 @@ public class SimpleEntity extends EntityBase {
     }
 
     @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
+    public @NotNull List<@NotNull Identity<? extends DataBase<?>>> initialData() {
         return List.of();
     }
 

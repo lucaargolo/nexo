@@ -72,7 +72,7 @@ public final class MinecraftParticleUnit extends ParticleUnit {
             @NotNull Vector3d velocity,
             long seed
     ) {
-        super(nexo, feature, role);
+        super(nexo.minecraft(), feature, role);
         this.world = world;
         this.seed = seed;
         SplittableRandom random = new SplittableRandom(seed);
@@ -93,8 +93,11 @@ public final class MinecraftParticleUnit extends ParticleUnit {
         this.color = this.baseColor;
         this.lifetime = Math.max(1, Math.round(feature.lifetime().sample(0.0F, random.nextFloat())));
         this.forceFields = new ArrayList<>();
-        for (DataBase<?> data : feature.initialData()) {
-            this.dataValues.put(data, data.initial());
+        for (Feature.Identity<? extends DataBase<?>> dataIdentity : feature.initialData()) {
+            DataBase<?> data = dataIdentity.orElse(null);
+            if (data != null) {
+                this.dataValues.put(data, data.initial());
+            }
         }
         ParticleBase.Noise noise = feature.noise();
         if (noise != null) {
@@ -243,7 +246,7 @@ public final class MinecraftParticleUnit extends ParticleUnit {
     }
 
     @Override
-    public <D> @Nullable D getData(@NotNull DataBase<D> data) {
+    public <D> @Nullable D getData(@NotNull Feature.Identity<? extends DataBase<D>> data) {
         D base = getBaseData(data);
         Collection<DataModifier<D>> modifiers = getModifiers(data);
         if (modifiers.isEmpty()) {
@@ -253,25 +256,34 @@ public final class MinecraftParticleUnit extends ParticleUnit {
     }
 
     @Override
-    public <D> @Nullable D getBaseData(@NotNull DataBase<D> data) {
+    public <D> @Nullable D getBaseData(@NotNull Feature.Identity<? extends DataBase<D>> data) {
         Objects.requireNonNull(data, "data");
-        return Nexo.<D>type(Object.class).cast(dataValues.get(data));
+        DataBase<D> resolved = data.orElse(null);
+        return resolved != null ? Nexo.<D>type(Object.class).cast(dataValues.get(resolved)) : null;
     }
 
     @Override
-    public <D> @NotNull ParticleUnit setData(@NotNull DataBase<D> data, @Nullable D value) {
+    public <D> @NotNull ParticleUnit setData(@NotNull Feature.Identity<? extends DataBase<D>> data, @Nullable D value) {
         Objects.requireNonNull(data, "data");
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return this;
+        }
         if (value == null) {
-            dataValues.remove(data);
+            dataValues.remove(resolved);
         } else {
-            dataValues.put(data, value);
+            dataValues.put(resolved, value);
         }
         return this;
     }
 
     @Override
-    public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull DataBase<D> data) {
-        Map<Location, DataModifier<?>> map = dataModifiers.get(data);
+    public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull Feature.Identity<? extends DataBase<D>> data) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return List.of();
+        }
+        Map<Location, DataModifier<?>> map = dataModifiers.get(resolved);
         if (map == null || map.isEmpty()) {
             return List.of();
         }
@@ -284,28 +296,37 @@ public final class MinecraftParticleUnit extends ParticleUnit {
     }
 
     @Override
-    public <D> @NotNull ParticleUnit addModifier(@NotNull DataBase<D> data, @NotNull DataModifier<D> modifier) {
+    public <D> @NotNull ParticleUnit addModifier(@NotNull Feature.Identity<? extends DataBase<D>> data, @NotNull DataModifier<D> modifier) {
         Objects.requireNonNull(data, "data");
         Objects.requireNonNull(modifier, "modifier");
-        dataModifiers.computeIfAbsent(data, ignored -> new LinkedHashMap<>()).put(modifier.id(), modifier);
-        return this;
-    }
-
-    @Override
-    public <D> @NotNull ParticleUnit removeModifier(@NotNull DataBase<D> data, @NotNull Location id) {
-        Objects.requireNonNull(data, "data");
-        Objects.requireNonNull(id, "id");
-        Map<Location, DataModifier<?>> map = dataModifiers.get(data);
-        if (map != null) {
-            map.remove(id);
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved != null) {
+            dataModifiers.computeIfAbsent(resolved, ignored -> new LinkedHashMap<>()).put(modifier.id(), modifier);
         }
         return this;
     }
 
     @Override
-    public <D> @NotNull ParticleUnit clearModifiers(@NotNull DataBase<D> data) {
+    public <D> @NotNull ParticleUnit removeModifier(@NotNull Feature.Identity<? extends DataBase<D>> data, @NotNull Location id) {
         Objects.requireNonNull(data, "data");
-        dataModifiers.remove(data);
+        Objects.requireNonNull(id, "id");
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved != null) {
+            Map<Location, DataModifier<?>> map = dataModifiers.get(resolved);
+            if (map != null) {
+                map.remove(id);
+            }
+        }
+        return this;
+    }
+
+    @Override
+    public <D> @NotNull ParticleUnit clearModifiers(@NotNull Feature.Identity<? extends DataBase<D>> data) {
+        Objects.requireNonNull(data, "data");
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved != null) {
+            dataModifiers.remove(resolved);
+        }
         return this;
     }
 
@@ -340,7 +361,7 @@ public final class MinecraftParticleUnit extends ParticleUnit {
             if (sub.probability() < 1.0F && random.nextFloat() > sub.probability()) {
                 continue;
             }
-            ParticleBase childFeature = nexo.getFeature(Feature.Type.PARTICLE, sub.particle());
+            ParticleBase childFeature = nexo.getFeature(Feature.Type.PARTICLE, sub.particle()).orElse(null);
             if (childFeature == null) {
                 continue;
             }

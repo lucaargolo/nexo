@@ -15,8 +15,8 @@ import org.joml.Vector3i;
 public abstract class DecorationUnit extends Unit<DecorationBase> {
 
     @ApiStatus.Internal
-    protected DecorationUnit(@NotNull Nexo nexo, @NotNull DecorationBase feature, @Nullable Role role) {
-        super(nexo, feature, role);
+    protected DecorationUnit(@NotNull Nexo.Platform platform, @NotNull DecorationBase feature, @Nullable Role role) {
+        super(platform, feature, role);
     }
 
     public abstract @Nullable WorldUnit world();

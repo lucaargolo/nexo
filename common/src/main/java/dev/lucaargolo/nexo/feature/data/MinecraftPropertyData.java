@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.feature.data;
 
+import dev.lucaargolo.nexo.api.feature.Feature;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
@@ -17,7 +18,8 @@ public class MinecraftPropertyData<T extends Comparable<T>> extends DataBase.Con
     private final @NotNull Property<T> property;
     private final @NotNull T initial;
 
-    public MinecraftPropertyData(@NotNull Property<T> property, @NotNull T initial) {
+    public MinecraftPropertyData(@NotNull Feature.Identity<?> identity, @NotNull Property<T> property, @NotNull T initial) {
+        super(identity);
         this.property = property;
         this.initial = initial;
     }
@@ -74,8 +76,12 @@ public class MinecraftPropertyData<T extends Comparable<T>> extends DataBase.Con
         return this.property.getValue(string).orElseThrow(() -> new IllegalArgumentException("Unknown value '" + string + "' for property " + this.property));
     }
 
-    public static <T extends Comparable<T>> MinecraftPropertyData<T> of(@NotNull Property<T> property, @NotNull Function<Property<T>, T> provider) {
-        return new MinecraftPropertyData<>(property, provider.apply(property));
+    public static <T extends Comparable<T>> MinecraftPropertyData<T> of(
+            @NotNull Feature.Identity<?> identity,
+            @NotNull Property<T> property,
+            @NotNull Function<Property<T>, T> provider
+    ) {
+        return new MinecraftPropertyData<>(identity, property, provider.apply(property));
     }
 
 }

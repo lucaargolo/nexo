@@ -18,13 +18,14 @@ public class SimplePacket<D, R extends PacketReceiver> extends PacketBase<D, R> 
     private final @NotNull List<@NotNull Tag> tags;
 
     protected SimplePacket(
+            @NotNull Identity<?> identity,
             @NotNull Supplier<Role> role,
-            @NotNull DataBase<D> data,
+            @NotNull Identity<? extends DataBase<D>> data,
             @NotNull Class<R> receiverType,
             @NotNull BiConsumer<@NotNull PacketUnit<D, R>, @NotNull R> handler,
             @NotNull List<@NotNull Tag> tags
     ) {
-        super(role, data, receiverType);
+        super(identity, role, data, receiverType);
         this.handler = Objects.requireNonNull(handler, "handler");
         this.tags = List.copyOf(Objects.requireNonNull(tags, "tags"));
     }
@@ -40,30 +41,31 @@ public class SimplePacket<D, R extends PacketReceiver> extends PacketBase<D, R> 
     }
 
     public static <D, R extends PacketReceiver> @NotNull SimplePacket<D, R> of(
-            @NotNull DataBase<D> data,
+            @NotNull Identity<?> identity,
+            @NotNull Identity<? extends DataBase<D>> data,
             @NotNull Class<R> receiverType,
             @NotNull BiConsumer<@NotNull PacketUnit<D, R>, @NotNull R> handler
     ) {
-        return builder(data, receiverType).handler(handler).build();
+        return builder(data, receiverType).handler(handler).build(identity);
     }
 
-    public static <D, R extends PacketReceiver> @NotNull Builder<D, R> builder(@NotNull DataBase<D> data, @NotNull Class<R> receiverType) {
+    public static <D, R extends PacketReceiver> @NotNull Builder<D, R> builder(@NotNull Identity<? extends DataBase<D>> data, @NotNull Class<R> receiverType) {
         return new Builder<>(data, receiverType);
     }
 
-    public static <D> @NotNull Builder<D, PacketReceiver> builder(@NotNull DataBase<D> data) {
+    public static <D> @NotNull Builder<D, PacketReceiver> builder(@NotNull Identity<? extends DataBase<D>> data) {
         return new Builder<>(data, PacketReceiver.class);
     }
 
     public static final class Builder<D, R extends PacketReceiver> {
 
-        private final @NotNull DataBase<D> data;
+        private final @NotNull Identity<? extends DataBase<D>> data;
         private final @NotNull Class<R> receiverType;
         private @NotNull Supplier<Role> role = () -> null;
         private @Nullable BiConsumer<@NotNull PacketUnit<D, R>, @NotNull R> handler;
         private final @NotNull List<@NotNull Tag> tags = new ArrayList<>();
 
-        private Builder(@NotNull DataBase<D> data, @NotNull Class<R> receiverType) {
+        private Builder(@NotNull Identity<? extends DataBase<D>> data, @NotNull Class<R> receiverType) {
             this.data = Objects.requireNonNull(data, "data");
             this.receiverType = Objects.requireNonNull(receiverType, "receiverType");
         }
@@ -89,11 +91,11 @@ public class SimplePacket<D, R extends PacketReceiver> extends PacketBase<D, R> 
             return this;
         }
 
-        public @NotNull SimplePacket<D, R> build() {
+        public @NotNull SimplePacket<D, R> build(@NotNull Identity<?> identity) {
             if (this.handler == null) {
                 throw new IllegalStateException("Packet handler must be configured");
             }
-            return new SimplePacket<>(this.role, this.data, this.receiverType, this.handler, this.tags);
+            return new SimplePacket<>(identity, this.role, this.data, this.receiverType, this.handler, this.tags);
         }
 
     }

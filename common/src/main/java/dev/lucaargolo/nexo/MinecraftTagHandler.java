@@ -284,12 +284,15 @@ public final class MinecraftTagHandler {
             Block mcBlock = MinecraftFeature.BLOCK.convert(block);
             Holder<Block> holder = BuiltInRegistries.BLOCK.wrapAsHolder(mcBlock);
             T entry = elementType.cast(holder);
-            BlockUnit unit = this.nexo.unit(block);
+            BlockUnit unit = this.nexo.unit(block.identity());
+            if (unit == null) {
+                continue;
+            }
             float bare = block.extractability(unit, null, null);
             float effectiveThreshold = bare <= 0.0F ? 0.0F : Math.max(bare, 1.0F);
             int minRequiredTier = Integer.MAX_VALUE;
             for (ToolProbe probe : probes) {
-                ItemUnit netherite = probe.netherite != null ? this.nexo.unit(probe.netherite) : null;
+                ItemUnit netherite = this.nexo.unit(probe.netherite);
                 if (netherite == null || block.extractability(unit, null, netherite) <= effectiveThreshold) {
                     continue;
                 }
@@ -424,16 +427,20 @@ public final class MinecraftTagHandler {
     }
 
     private static int probeMinimumTier(@NotNull NexoMinecraft nexo, @NotNull BlockBase block, @NotNull BlockUnit unit, @NotNull ToolProbe probe) {
-        if (probe.wooden != null && block.extractability(unit, null, nexo.unit(probe.wooden)) > 0.0F) {
+        ItemUnit wooden = nexo.unit(probe.wooden);
+        if (wooden != null && block.extractability(unit, null, wooden) > 0.0F) {
             return 0;
         }
-        if (probe.stone != null && block.extractability(unit, null, nexo.unit(probe.stone)) > 0.0F) {
+        ItemUnit stone = nexo.unit(probe.stone);
+        if (stone != null && block.extractability(unit, null, stone) > 0.0F) {
             return 1;
         }
-        if (probe.iron != null && block.extractability(unit, null, nexo.unit(probe.iron)) > 0.0F) {
+        ItemUnit iron = nexo.unit(probe.iron);
+        if (iron != null && block.extractability(unit, null, iron) > 0.0F) {
             return 2;
         }
-        if (probe.diamond != null && block.extractability(unit, null, nexo.unit(probe.diamond)) > 0.0F) {
+        ItemUnit diamond = nexo.unit(probe.diamond);
+        if (diamond != null && block.extractability(unit, null, diamond) > 0.0F) {
             return 3;
         }
         return Integer.MAX_VALUE;
@@ -445,11 +452,11 @@ public final class MinecraftTagHandler {
 
     private record ToolProbe(
             @NotNull ResourceLocation mineableTag,
-            @Nullable ItemBase wooden,
-            @Nullable ItemBase stone,
-            @Nullable ItemBase iron,
-            @Nullable ItemBase diamond,
-            @Nullable ItemBase netherite
+            @NotNull Feature.Identity<ItemBase> wooden,
+            @NotNull Feature.Identity<ItemBase> stone,
+            @NotNull Feature.Identity<ItemBase> iron,
+            @NotNull Feature.Identity<ItemBase> diamond,
+            @NotNull Feature.Identity<ItemBase> netherite
     ) {}
 
     private static final class LoaderBucket<T extends Feature<T, ?>> implements Feature.Tag.Builder<T> {
@@ -459,11 +466,6 @@ public final class MinecraftTagHandler {
 
         LoaderBucket(@NotNull List<TagLoader.EntryWithSource> entries) {
             this.entries = entries;
-        }
-
-        @Override
-        public @NotNull Feature.Tag.Builder<T> add(@NotNull T feature) {
-            return add(feature.location());
         }
 
         @Override
@@ -484,11 +486,6 @@ public final class MinecraftTagHandler {
         @Override
         public @NotNull Feature.Tag.Builder<T> addOptionalTag(@NotNull Feature.Tag tag) {
             return addTagEntry(tag, true);
-        }
-
-        @Override
-        public @NotNull Feature.Tag.Builder<T> remove(@NotNull T feature) {
-            return remove(feature.location());
         }
 
         @Override
@@ -533,11 +530,6 @@ public final class MinecraftTagHandler {
         final Set<Feature.Tag> removedChildren = new HashSet<>();
 
         @Override
-        public @NotNull Feature.Tag.Builder<T> add(@NotNull T feature) {
-            return add(feature.location());
-        }
-
-        @Override
         public @NotNull Feature.Tag.Builder<T> add(@NotNull Location location) {
             adds.add(location);
             removes.remove(location);
@@ -559,11 +551,6 @@ public final class MinecraftTagHandler {
         @Override
         public @NotNull Feature.Tag.Builder<T> addOptionalTag(@NotNull Feature.Tag tag) {
             return addTag(tag);
-        }
-
-        @Override
-        public @NotNull Feature.Tag.Builder<T> remove(@NotNull T feature) {
-            return remove(feature.location());
         }
 
         @Override

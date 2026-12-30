@@ -15,10 +15,8 @@ import java.nio.charset.StandardCharsets;
 
 public final class ItemData extends DataBase<ItemUnit> {
 
-    private final @NotNull Nexo nexo;
-
-    public ItemData(@NotNull Nexo nexo) {
-        this.nexo = nexo;
+    public ItemData(@NotNull Feature.Identity<?> identity) {
+        super(identity);
     }
 
     @Override
@@ -63,23 +61,23 @@ public final class ItemData extends DataBase<ItemUnit> {
     @Override
     public @NotNull ItemUnit deserialize(@NotNull JsonElement element) {
         JsonObject serialized = element.getAsJsonObject();
-        ItemBase feature = this.nexo.getFeature(Feature.Type.ITEM, Location.parse(serialized.getAsJsonPrimitive("item").getAsString()));
-        if (feature == null) {
-            throw new IllegalArgumentException("Unknown item feature in item data: " + serialized.getAsJsonPrimitive("item").getAsString());
-        }
+        Feature.Identity<ItemBase> feature = this.nexo().getFeature(Feature.Type.ITEM, Location.parse(serialized.getAsJsonPrimitive("item").getAsString()));
         ItemUnit item;
         if (serialized.has("amount")) {
             int amount = serialized.getAsJsonPrimitive("amount").getAsInt();
             if (amount < 0) {
                 throw new IllegalArgumentException("Item amount must not be negative");
             }
-            item = this.nexo.unit(feature, amount);
+            item = this.nexo().unit(feature, amount);
         } else {
-            item = this.nexo.unit(feature);
+            item = this.nexo().unit(feature);
+        }
+        if (item == null) {
+            throw new IllegalArgumentException("Unknown item feature in item data: " + serialized.getAsJsonPrimitive("item").getAsString());
         }
         JsonObject data = serialized.getAsJsonObject("data");
         for (var entry : data.entrySet()) {
-            DataBase<?> itemData = this.nexo.getFeature(Feature.Type.data(), Location.parse(entry.getKey()));
+            DataBase<?> itemData = this.nexo().getFeature(Feature.Type.data(), Location.parse(entry.getKey())).orElse(null);
             if (itemData == null) {
                 throw new IllegalArgumentException("Unknown data feature in item data: " + entry.getKey());
             }
@@ -94,7 +92,8 @@ public final class ItemData extends DataBase<ItemUnit> {
     }
 
     private static <D> void serializeTypedData(@NotNull ItemUnit item, @NotNull DataBase<D> data, @NotNull JsonObject target) {
-        D value = item.getData(data);
+        Identity<DataBase<D>> identity = Nexo.<Identity<DataBase<D>>>type(Identity.class).cast(data.identity());
+        D value = item.getData(identity);
         if (value != null) {
             target.add(data.location().toString(), data.serialize(value));
         }
@@ -106,7 +105,8 @@ public final class ItemData extends DataBase<ItemUnit> {
     }
 
     private static <D> void deserializeTypedData(@NotNull ItemUnit item, @NotNull DataBase<D> data, @NotNull JsonElement value) {
-        item.setData(data, data.deserialize(value));
+        Identity<DataBase<D>> identity = Nexo.<Identity<DataBase<D>>>type(Identity.class).cast(data.identity());
+        item.setData(identity, data.deserialize(value));
     }
 
 }

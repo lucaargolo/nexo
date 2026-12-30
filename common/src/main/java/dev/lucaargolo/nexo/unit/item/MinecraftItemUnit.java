@@ -2,6 +2,7 @@ package dev.lucaargolo.nexo.unit.item;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.data.DataModifier;
@@ -38,7 +39,7 @@ public abstract class MinecraftItemUnit extends ItemUnit implements MinecraftUni
     private final @NotNull ItemStack stack;
 
     public MinecraftItemUnit(@NotNull NexoMinecraft nexo, @NotNull ItemBase feature, @Nullable Role role, @NotNull ItemStack stack) {
-        super(nexo, feature, role);
+        super(nexo.minecraft(), feature, role);
         this.nexo = nexo;
         this.stack = stack;
     }
@@ -105,20 +106,29 @@ public abstract class MinecraftItemUnit extends ItemUnit implements MinecraftUni
     }
 
     @Override
-    public <D> @Nullable D getBaseData(@NotNull DataBase<D> data) {
-        return stack.get(find(data));
+    public <D> @Nullable D getBaseData(@NotNull Feature.Identity<? extends DataBase<D>> data) {
+        DataBase<D> resolved = data.orElse(null);
+        return resolved != null ? stack.get(find(resolved)) : null;
     }
 
     @Override
-    public <D> @Nullable D getData(@NotNull DataBase<D> data) {
+    public <D> @Nullable D getData(@NotNull Feature.Identity<? extends DataBase<D>> data) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return null;
+        }
         D base = this.getBaseData(data);
         MinecraftDataModifiers.Store store = this.getModifierStore();
-        return MinecraftDataModifiers.apply(this.stack, store, data, base);
+        return MinecraftDataModifiers.apply(this.stack, store, resolved, base);
     }
 
     @Override
-    public <D> @NotNull ItemUnit setData(@NotNull DataBase<D> data, @Nullable D value) {
-        DataComponentType<D> component = find(data);
+    public <D> @NotNull ItemUnit setData(@NotNull Feature.Identity<? extends DataBase<D>> data, @Nullable D value) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return this;
+        }
+        DataComponentType<D> component = find(resolved);
         if (value == null) {
             stack.remove(component);
             return this;
@@ -128,42 +138,55 @@ public abstract class MinecraftItemUnit extends ItemUnit implements MinecraftUni
     }
 
     @Override
-    public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull DataBase<D> data) {
-        return MinecraftDataModifiers.getModifiers(this.stack, this.getModifierStore(), data);
+    public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull Feature.Identity<? extends DataBase<D>> data) {
+        DataBase<D> resolved = data.orElse(null);
+        return resolved != null ? MinecraftDataModifiers.getModifiers(this.stack, this.getModifierStore(), resolved) : List.of();
     }
 
     @Override
-    public <D> @NotNull ItemUnit addModifier(@NotNull DataBase<D> data, @NotNull DataModifier<D> modifier) {
+    public <D> @NotNull ItemUnit addModifier(@NotNull Feature.Identity<? extends DataBase<D>> data, @NotNull DataModifier<D> modifier) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return this;
+        }
         MinecraftDataModifiers.Store store = this.getModifierStore();
         if (modifier.persistent()) {
-            MinecraftDataModifiers.removeTransient(this.stack, data, modifier.id());
-            MinecraftDataModifiers.Store next = (store != null ? store : MinecraftDataModifiers.Store.EMPTY).with(data.location(), modifier);
+            MinecraftDataModifiers.removeTransient(this.stack, resolved, modifier.id());
+            MinecraftDataModifiers.Store next = (store != null ? store : MinecraftDataModifiers.Store.EMPTY).with(resolved.location(), modifier);
             this.setModifierStore(next);
         } else {
             if (store != null) {
-                this.setModifierStore(store.without(data.location(), modifier.id()));
+                this.setModifierStore(store.without(resolved.location(), modifier.id()));
             }
-            MinecraftDataModifiers.addTransient(this.stack, data, modifier);
+            MinecraftDataModifiers.addTransient(this.stack, resolved, modifier);
         }
         return this;
     }
 
     @Override
-    public <D> @NotNull ItemUnit removeModifier(@NotNull DataBase<D> data, @NotNull Location id) {
-        MinecraftDataModifiers.removeTransient(this.stack, data, id);
+    public <D> @NotNull ItemUnit removeModifier(@NotNull Feature.Identity<? extends DataBase<D>> data, @NotNull Location id) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return this;
+        }
+        MinecraftDataModifiers.removeTransient(this.stack, resolved, id);
         MinecraftDataModifiers.Store store = this.getModifierStore();
         if (store != null) {
-            this.setModifierStore(store.without(data.location(), id));
+            this.setModifierStore(store.without(resolved.location(), id));
         }
         return this;
     }
 
     @Override
-    public <D> @NotNull ItemUnit clearModifiers(@NotNull DataBase<D> data) {
-        MinecraftDataModifiers.clearTransient(this.stack, data);
+    public <D> @NotNull ItemUnit clearModifiers(@NotNull Feature.Identity<? extends DataBase<D>> data) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return this;
+        }
+        MinecraftDataModifiers.clearTransient(this.stack, resolved);
         MinecraftDataModifiers.Store store = this.getModifierStore();
         if (store != null) {
-            this.setModifierStore(store.withoutAll(data.location()));
+            this.setModifierStore(store.withoutAll(resolved.location()));
         }
         return this;
     }

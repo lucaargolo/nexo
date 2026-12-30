@@ -24,11 +24,10 @@ public interface Universe extends SideProvider, DataProvider<Universe>, PacketRe
 
     @NotNull WorldUnit primary();
 
-    @Nullable WorldUnit world(@NotNull WorldBase world);
+    @Nullable WorldUnit world(@NotNull Feature.Identity<? extends WorldBase> world);
 
     default @Nullable WorldUnit world(@NotNull Location location) {
-        WorldBase world = this.nexo().getFeature(Feature.Type.WORLD, Objects.requireNonNull(location, "location"));
-        return world != null ? this.world(world) : null;
+        return this.world(this.nexo().getFeature(Feature.Type.WORLD, Objects.requireNonNull(location, "location")));
     }
 
     @NotNull Collection<@NotNull WorldUnit> worlds();

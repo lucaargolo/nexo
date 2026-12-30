@@ -24,19 +24,20 @@ public class SimpleLoot extends LootBase {
 
     private final @NotNull Map<@NotNull Class<? extends Unit<?>>, @NotNull Map<@NotNull String, @NotNull Function<LootUnit, Vault.Slotted<?>>>> vaults;
     private final @NotNull List<@NotNull Tag> tags;
-    private final @NotNull List<@NotNull DataBase<?>> initialData;
+    private final @NotNull List<@NotNull Identity<? extends DataBase<?>>> initialData;
     private final @NotNull List<@NotNull LootPool> pools;
     private final @Nullable GenerateAction generator;
 
     protected SimpleLoot(
+            @NotNull Identity<?> identity,
             @NotNull Supplier<Role> role,
             @NotNull Map<@NotNull Class<? extends Unit<?>>, @NotNull Map<@NotNull String, @NotNull Function<LootUnit, Vault.Slotted<?>>>> vaults,
             @NotNull List<@NotNull Tag> tags,
-            @NotNull List<@NotNull DataBase<?>> initialData,
+            @NotNull List<@NotNull Identity<? extends DataBase<?>>> initialData,
             @NotNull List<@NotNull LootPool> pools,
             @Nullable GenerateAction generator
     ) {
-        super(role);
+        super(identity, role);
         this.vaults = vaults;
         this.tags = List.copyOf(tags);
         this.initialData = List.copyOf(initialData);
@@ -58,7 +59,7 @@ public class SimpleLoot extends LootBase {
     }
 
     @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
+    public @NotNull List<@NotNull Identity<? extends DataBase<?>>> initialData() {
         return this.initialData;
     }
 
@@ -103,7 +104,7 @@ public class SimpleLoot extends LootBase {
         private final @NotNull Supplier<Role> role;
         private final @NotNull Map<@NotNull Class<? extends Unit<?>>, @NotNull Map<@NotNull String, @NotNull Function<LootUnit, Vault.Slotted<?>>>> vaults = new LinkedHashMap<>();
         private final @NotNull List<@NotNull Tag> tags = new ArrayList<>();
-        private final @NotNull List<@NotNull DataBase<?>> initialData = new ArrayList<>();
+        private final @NotNull List<@NotNull Identity<? extends DataBase<?>>> initialData = new ArrayList<>();
         private final @NotNull List<@NotNull LootPool> pools = new ArrayList<>();
         private @Nullable GenerateAction generator;
 
@@ -128,7 +129,7 @@ public class SimpleLoot extends LootBase {
             return this;
         }
 
-        public @NotNull Builder data(@NotNull DataBase<?> data) {
+        public @NotNull Builder data(@NotNull Identity<? extends DataBase<?>> data) {
             this.initialData.add(Objects.requireNonNull(data, "data"));
             return this;
         }
@@ -143,13 +144,13 @@ public class SimpleLoot extends LootBase {
             return this;
         }
 
-        public @NotNull SimpleLoot build() {
+        public @NotNull SimpleLoot build(@NotNull Identity<?> identity) {
             if (this.pools.isEmpty() && this.generator == null) {
                 throw new IllegalStateException("Loot must configure at least one pool or a generate action");
             }
             Map<Class<? extends Unit<?>>, Map<String, Function<LootUnit, Vault.Slotted<?>>>> frozenVaults = new LinkedHashMap<>();
             this.vaults.forEach((type, map) -> frozenVaults.put(type, Collections.unmodifiableMap(new LinkedHashMap<>(map))));
-            return new SimpleLoot(this.role, Collections.unmodifiableMap(frozenVaults), this.tags, this.initialData, this.pools, this.generator);
+            return new SimpleLoot(identity, this.role, Collections.unmodifiableMap(frozenVaults), this.tags, this.initialData, this.pools, this.generator);
         }
 
     }

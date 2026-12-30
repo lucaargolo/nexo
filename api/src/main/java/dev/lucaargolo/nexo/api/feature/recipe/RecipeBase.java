@@ -15,10 +15,12 @@ import java.util.function.Supplier;
 public abstract class RecipeBase extends Feature<RecipeBase, RecipeUnit>
         implements VaultFactory<RecipeUnit>, TickerProvider<RecipeUnit>, DataInitializer {
 
-    public RecipeBase() {}
+    public RecipeBase(@NotNull Feature.Identity<?> identity) {
+        super(identity);
+    }
 
-    public RecipeBase(@NotNull Supplier<Role> role) {
-        super(role);
+    public RecipeBase(@NotNull Feature.Identity<?> identity, @NotNull Supplier<Role> role) {
+        super(identity, role);
     }
 
     @Override

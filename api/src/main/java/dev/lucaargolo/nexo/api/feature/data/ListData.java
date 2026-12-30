@@ -10,14 +10,15 @@ import java.util.List;
 
 public final class ListData<D> extends DataBase<@NotNull List<@NotNull D>> {
 
-    private final @NotNull DataBase<@NotNull D> data;
+    private final @NotNull Identity<? extends DataBase<@NotNull D>> data;
 
-    public ListData(@NotNull DataBase<@NotNull D> data) {
+    public ListData(@NotNull Identity<?> identity, @NotNull Identity<? extends DataBase<@NotNull D>> data) {
+        super(identity);
         this.data = data;
     }
 
     public @NotNull DataBase<@NotNull D> data() {
-        return this.data;
+        return this.data.get();
     }
 
     @Override
@@ -30,7 +31,7 @@ public final class ListData<D> extends DataBase<@NotNull List<@NotNull D>> {
         ByteBuffer[] buffers = new ByteBuffer[value.size()];
         int bytes = Integer.BYTES;
         for (int index = 0; index < value.size(); index++) {
-            ByteBuffer buffer = this.data.write(value.get(index));
+            ByteBuffer buffer = this.data().write(value.get(index));
             buffers[index] = buffer;
             bytes += buffer.remaining();
         }
@@ -48,7 +49,7 @@ public final class ListData<D> extends DataBase<@NotNull List<@NotNull D>> {
         int size = buffer.getInt();
         List<@NotNull D> result = new ArrayList<>(size);
         for (int index = 0; index < size; index++) {
-            result.add(this.data.read(buffer));
+            result.add(this.data().read(buffer));
         }
         return List.copyOf(result);
     }
@@ -57,7 +58,7 @@ public final class ListData<D> extends DataBase<@NotNull List<@NotNull D>> {
     public @NotNull JsonElement serialize(@NotNull List<@NotNull D> value) {
         JsonArray array = new JsonArray(value.size());
         for (@NotNull D element : value) {
-            array.add(this.data.serialize(element));
+            array.add(this.data().serialize(element));
         }
         return array;
     }
@@ -67,7 +68,7 @@ public final class ListData<D> extends DataBase<@NotNull List<@NotNull D>> {
         JsonArray array = element.getAsJsonArray();
         List<@NotNull D> result = new ArrayList<>(array.size());
         for (JsonElement item : array) {
-            result.add(this.data.deserialize(item));
+            result.add(this.data().deserialize(item));
         }
         return List.copyOf(result);
     }

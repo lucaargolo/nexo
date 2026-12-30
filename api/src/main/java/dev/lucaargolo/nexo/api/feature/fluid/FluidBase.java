@@ -17,10 +17,12 @@ import java.util.function.Supplier;
 
 public abstract class FluidBase extends Feature<FluidBase, FluidUnit> implements DataInitializer {
 
-    public FluidBase() {}
+    public FluidBase(@NotNull Feature.Identity<?> identity) {
+        super(identity);
+    }
 
-    public FluidBase(@NotNull Supplier<Role> role) {
-        super(role);
+    public FluidBase(@NotNull Feature.Identity<?> identity, @NotNull Supplier<Role> role) {
+        super(identity, role);
     }
 
     @Override

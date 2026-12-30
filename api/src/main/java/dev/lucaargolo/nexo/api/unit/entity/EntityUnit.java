@@ -34,8 +34,8 @@ import java.util.function.Predicate;
 public abstract class EntityUnit extends Unit<EntityBase> implements SideProvider, DataProvider<EntityUnit>, VaultProvider, PacketReceiver {
 
     @ApiStatus.Internal
-    protected EntityUnit(@NotNull Nexo nexo, @NotNull EntityBase feature, @Nullable Role role) {
-        super(nexo, feature, role);
+    protected EntityUnit(@NotNull Nexo.Platform platform, @NotNull EntityBase feature, @Nullable Role role) {
+        super(platform, feature, role);
     }
 
     public abstract @Nullable WorldUnit world();
@@ -116,35 +116,51 @@ public abstract class EntityUnit extends Unit<EntityBase> implements SideProvide
 
     public abstract boolean teleport(@NotNull WorldUnit world, @NotNull Vector3d position);
 
-    public abstract @Nullable SoundUnit playSound(@NotNull SoundBase sound, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch, boolean looping);
+    public abstract @Nullable SoundUnit playSound(
+            @NotNull Feature.Identity<? extends SoundBase> sound,
+            @Nullable Key<Key.SoundChannel> channel,
+            float volume,
+            float pitch,
+            boolean looping
+    );
 
-    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch) {
+    public @Nullable SoundUnit playSound(@NotNull Feature.Identity<? extends SoundBase> sound, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch) {
         return playSound(sound, channel, volume, pitch, false);
     }
 
-    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, float volume, float pitch) {
-        return playSound(sound, sound.channel(), volume, pitch, false);
+    public @Nullable SoundUnit playSound(@NotNull Feature.Identity<? extends SoundBase> sound, float volume, float pitch) {
+        SoundBase resolved = sound.orElse(null);
+        return resolved != null ? playSound(sound, resolved.channel(), volume, pitch, false) : null;
     }
 
-    public @Nullable SoundUnit playSound(@NotNull SoundBase sound) {
-        return playSound(sound, sound.channel(), 1.0F, 1.0F, false);
+    public @Nullable SoundUnit playSound(@NotNull Feature.Identity<? extends SoundBase> sound) {
+        SoundBase resolved = sound.orElse(null);
+        return resolved != null ? playSound(sound, resolved.channel(), 1.0F, 1.0F, false) : null;
     }
 
-    public @Nullable SoundUnit sendSound(@NotNull SoundBase sound, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch, boolean looping) {
+    public @Nullable SoundUnit sendSound(
+            @NotNull Feature.Identity<? extends SoundBase> sound,
+            @Nullable Key<Key.SoundChannel> channel,
+            float volume,
+            float pitch,
+            boolean looping
+    ) {
         return nexo.playSound(this, sound, channel, volume, pitch, looping);
     }
 
-    public @Nullable SoundUnit sendSound(@NotNull SoundBase sound, float volume, float pitch) {
-        return sendSound(sound, sound.channel(), volume, pitch, false);
+    public @Nullable SoundUnit sendSound(@NotNull Feature.Identity<? extends SoundBase> sound, float volume, float pitch) {
+        SoundBase resolved = sound.orElse(null);
+        return resolved != null ? sendSound(sound, resolved.channel(), volume, pitch, false) : null;
     }
 
-    public @Nullable SoundUnit sendSound(@NotNull SoundBase sound) {
-        return sendSound(sound, sound.channel(), 1.0F, 1.0F, false);
+    public @Nullable SoundUnit sendSound(@NotNull Feature.Identity<? extends SoundBase> sound) {
+        SoundBase resolved = sound.orElse(null);
+        return resolved != null ? sendSound(sound, resolved.channel(), 1.0F, 1.0F, false) : null;
     }
 
-    public abstract @Nullable EmitterUnit spawnEmitter(@NotNull EmitterBase emitter, boolean force);
+    public abstract @Nullable EmitterUnit spawnEmitter(@NotNull Feature.Identity<? extends EmitterBase> emitter, boolean force);
 
-    public @Nullable EmitterUnit spawnEmitter(@NotNull EmitterBase emitter) {
+    public @Nullable EmitterUnit spawnEmitter(@NotNull Feature.Identity<? extends EmitterBase> emitter) {
         return spawnEmitter(emitter, false);
     }
 

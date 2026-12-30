@@ -14,10 +14,12 @@ import java.util.random.RandomGenerator;
 
 public abstract class LootBase extends Feature<LootBase, LootUnit> implements VaultFactory<LootUnit>, DataInitializer {
 
-    public LootBase() {}
+    public LootBase(@NotNull Feature.Identity<?> identity) {
+        super(identity);
+    }
 
-    public LootBase(@NotNull Supplier<Role> role) {
-        super(role);
+    public LootBase(@NotNull Feature.Identity<?> identity, @NotNull Supplier<Role> role) {
+        super(identity, role);
     }
 
     @Override

@@ -20,10 +20,12 @@ import java.util.stream.Stream;
 
 public abstract class DataBase<T> extends Feature<DataBase<?>, Unit<DataBase<?>>> {
 
-    public DataBase() {}
+    public DataBase(@NotNull Feature.Identity<?> identity) {
+        super(identity);
+    }
 
-    public DataBase(@NotNull Supplier<Role> role) {
-        super(role);
+    public DataBase(@NotNull Feature.Identity<?> identity, @NotNull Supplier<Role> role) {
+        super(identity, role);
     }
 
     @Override
@@ -65,21 +67,27 @@ public abstract class DataBase<T> extends Feature<DataBase<?>, Unit<DataBase<?>>
         return true;
     }
 
-    public <R> @NotNull DataBase<R> map(@NotNull Function<@NotNull T, @NotNull R> decode, @NotNull Function<@NotNull R, @NotNull T> encode) {
+    public <R> @NotNull DataBase<R> map(
+            @NotNull Feature.Identity<?> identity,
+            @NotNull Function<@NotNull T, @NotNull R> decode,
+            @NotNull Function<@NotNull R, @NotNull T> encode
+    ) {
         Objects.requireNonNull(decode, "decode");
-        return map(() -> decode.apply(this.initial()), decode, encode);
+        return map(identity, () -> decode.apply(this.initial()), decode, encode);
     }
 
     public <R> @NotNull DataBase<R> map(
+            @NotNull Feature.Identity<?> identity,
             @NotNull Supplier<@NotNull R> initial,
             @NotNull Function<@NotNull T, @NotNull R> decode,
             @NotNull Function<@NotNull R, @NotNull T> encode
     ) {
+        Objects.requireNonNull(identity, "identity");
         Objects.requireNonNull(initial, "initial");
         Objects.requireNonNull(decode, "decode");
         Objects.requireNonNull(encode, "encode");
         DataBase<T> delegate = this;
-        return new DataBase<>() {
+        return new DataBase<>(identity) {
             @Override
             public @NotNull R initial() {
                 return initial.get();
@@ -117,30 +125,42 @@ public abstract class DataBase<T> extends Feature<DataBase<?>, Unit<DataBase<?>>
         };
     }
 
-    public static <D> @NotNull ListData<@NotNull D> list(@NotNull DataBase<@NotNull D> data) {
-        return new ListData<>(data);
+    public static <D> @NotNull ListData<@NotNull D> list(@NotNull Feature.Identity<?> identity, @NotNull Feature.Identity<? extends DataBase<@NotNull D>> data) {
+        return new ListData<>(identity, data);
     }
 
-    public static <D> @NotNull SetData<@NotNull D> set(@NotNull DataBase<@NotNull D> data) {
-        return new SetData<>(data);
+    public static <D> @NotNull SetData<@NotNull D> set(@NotNull Feature.Identity<?> identity, @NotNull Feature.Identity<? extends DataBase<@NotNull D>> data) {
+        return new SetData<>(identity, data);
     }
 
-    public static <K, V> @NotNull MapData<@NotNull K, @NotNull V> map(@NotNull DataBase<@NotNull K> keyData, @NotNull DataBase<@NotNull V> valueData) {
-        return new MapData<>(keyData, valueData);
+    public static <K, V> @NotNull MapData<@NotNull K, @NotNull V> map(
+            @NotNull Feature.Identity<?> identity,
+            @NotNull Feature.Identity<? extends DataBase<@NotNull K>> keyData,
+            @NotNull Feature.Identity<? extends DataBase<@NotNull V>> valueData
+    ) {
+        return new MapData<>(identity, keyData, valueData);
     }
 
-    public static <D> @NotNull ArrayData<@NotNull D> array(@NotNull DataBase<@NotNull D> data, @NotNull IntFunction<@NotNull D @NotNull []> factory) {
-        return new ArrayData<>(data, factory);
+    public static <D> @NotNull ArrayData<@NotNull D> array(
+            @NotNull Feature.Identity<?> identity,
+            @NotNull Feature.Identity<? extends DataBase<@NotNull D>> data,
+            @NotNull IntFunction<@NotNull D @NotNull []> factory
+    ) {
+        return new ArrayData<>(identity, data, factory);
     }
 
-    public static <D> @NotNull ArrayData<@NotNull D> array(@NotNull DataBase<@NotNull D> data, @NotNull Class<@NotNull D> componentType) {
-        return new ArrayData<>(data, componentType);
+    public static <D> @NotNull ArrayData<@NotNull D> array(
+            @NotNull Feature.Identity<?> identity,
+            @NotNull Feature.Identity<? extends DataBase<@NotNull D>> data,
+            @NotNull Class<@NotNull D> componentType
+    ) {
+        return new ArrayData<>(identity, data, componentType);
     }
 
     public abstract static class Constrained<T extends Comparable<T>> extends DataBase<T> {
 
-        public Constrained() {
-            super();
+        public Constrained(@NotNull Feature.Identity<?> identity) {
+            super(identity);
         }
 
         @Override

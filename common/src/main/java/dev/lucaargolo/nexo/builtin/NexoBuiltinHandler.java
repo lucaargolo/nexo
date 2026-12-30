@@ -3,6 +3,7 @@ package dev.lucaargolo.nexo.builtin;
 import dev.lucaargolo.nexo.MinecraftRegistryHandler;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.data.ArrayData;
 import dev.lucaargolo.nexo.api.feature.data.BooleanData;
 import dev.lucaargolo.nexo.api.feature.data.ByteData;
@@ -19,7 +20,9 @@ import dev.lucaargolo.nexo.api.feature.data.StringData;
 import dev.lucaargolo.nexo.api.feature.data.TextData;
 import dev.lucaargolo.nexo.api.feature.packet.PacketBase;
 import dev.lucaargolo.nexo.api.feature.packet.SimplePacket;
+import dev.lucaargolo.nexo.api.render.Text;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
+import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.builtin.network.ChunkWorldGenSyncPayload;
 import dev.lucaargolo.nexo.builtin.network.PlaySoundPayload;
@@ -46,9 +49,27 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Matrix2d;
+import org.joml.Matrix2f;
+import org.joml.Matrix3d;
+import org.joml.Matrix3f;
+import org.joml.Matrix4d;
+import org.joml.Matrix4f;
+import org.joml.Quaterniond;
+import org.joml.Quaternionf;
+import org.joml.Vector2d;
+import org.joml.Vector2f;
+import org.joml.Vector2i;
+import org.joml.Vector3d;
+import org.joml.Vector3f;
+import org.joml.Vector3i;
+import org.joml.Vector4d;
+import org.joml.Vector4f;
+import org.joml.Vector4i;
 
 import java.util.Objects;
 import java.util.UUID;
+import java.util.function.Function;
 
 public final class NexoBuiltinHandler {
 
@@ -134,101 +155,213 @@ public final class NexoBuiltinHandler {
     }
 
     public void init() {
-        this.nexo.registerFeature(BooleanData.BOOLEAN, Location.of(Nexo.MOD_ID, "boolean"));
-        this.nexo.registerFeature(ByteData.BYTE, Location.of(Nexo.MOD_ID, "byte"));
-        this.nexo.registerFeature(ShortData.SHORT, Location.of(Nexo.MOD_ID, "short"));
-        this.nexo.registerFeature(IntegerData.INT, Location.of(Nexo.MOD_ID, "int"));
-        this.nexo.registerFeature(LongData.LONG, Location.of(Nexo.MOD_ID, "long"));
-        this.nexo.registerFeature(FloatData.FLOAT, Location.of(Nexo.MOD_ID, "float"));
-        this.nexo.registerFeature(DoubleData.DOUBLE, Location.of(Nexo.MOD_ID, "double"));
-        this.nexo.registerFeature(CharacterData.CHAR, Location.of(Nexo.MOD_ID, "char"));
-        this.nexo.registerFeature(StringData.STRING, Location.of(Nexo.MOD_ID, "string"));
-        this.nexo.registerFeature(TextData.TEXT, Location.of(Nexo.MOD_ID, "text"));
-        this.nexo.registerFeature(ColorData.COLOR, Location.of(Nexo.MOD_ID, "color"));
-        this.nexo.registerFeature(ArrayData.BOOLEAN, Location.of(Nexo.MOD_ID, "boolean_array"));
-        this.nexo.registerFeature(ArrayData.BYTES, Location.of(Nexo.MOD_ID, "byte_array"));
-        this.nexo.registerFeature(ArrayData.SHORT, Location.of(Nexo.MOD_ID, "short_array"));
-        this.nexo.registerFeature(ArrayData.INT, Location.of(Nexo.MOD_ID, "int_array"));
-        this.nexo.registerFeature(ArrayData.LONG, Location.of(Nexo.MOD_ID, "long_array"));
-        this.nexo.registerFeature(ArrayData.FLOAT, Location.of(Nexo.MOD_ID, "float_array"));
-        this.nexo.registerFeature(ArrayData.DOUBLE, Location.of(Nexo.MOD_ID, "double_array"));
-        this.nexo.registerFeature(ArrayData.CHAR, Location.of(Nexo.MOD_ID, "char_array"));
-        this.nexo.registerFeature(ArrayData.STRING, Location.of(Nexo.MOD_ID, "string_array"));
-        this.nexo.registerFeature(ArrayData.TEXT, Location.of(Nexo.MOD_ID, "text_array"));
-        this.nexo.registerFeature(SimpleData.UUID, Location.of(Nexo.MOD_ID, "uuid"));
-        this.nexo.registerFeature(SimpleData.LOCATION, Location.of(Nexo.MOD_ID, "location"));
-        this.nexo.registerFeature(SimpleData.VECTOR2I, Location.of(Nexo.MOD_ID, "vector2i"));
-        this.nexo.registerFeature(SimpleData.VECTOR3I, Location.of(Nexo.MOD_ID, "vector3i"));
-        this.nexo.registerFeature(SimpleData.VECTOR4I, Location.of(Nexo.MOD_ID, "vector4i"));
-        this.nexo.registerFeature(SimpleData.VECTOR2F, Location.of(Nexo.MOD_ID, "vector2f"));
-        this.nexo.registerFeature(SimpleData.VECTOR3F, Location.of(Nexo.MOD_ID, "vector3f"));
-        this.nexo.registerFeature(SimpleData.VECTOR4F, Location.of(Nexo.MOD_ID, "vector4f"));
-        this.nexo.registerFeature(SimpleData.VECTOR2D, Location.of(Nexo.MOD_ID, "vector2d"));
-        this.nexo.registerFeature(SimpleData.VECTOR3D, Location.of(Nexo.MOD_ID, "vector3d"));
-        this.nexo.registerFeature(SimpleData.VECTOR4D, Location.of(Nexo.MOD_ID, "vector4d"));
-        this.nexo.registerFeature(SimpleData.QUATERNIONF, Location.of(Nexo.MOD_ID, "quaternionf"));
-        this.nexo.registerFeature(SimpleData.QUATERNIOND, Location.of(Nexo.MOD_ID, "quaterniond"));
-        this.nexo.registerFeature(SimpleData.MATRIX2F, Location.of(Nexo.MOD_ID, "matrix2f"));
-        this.nexo.registerFeature(SimpleData.MATRIX3F, Location.of(Nexo.MOD_ID, "matrix3f"));
-        this.nexo.registerFeature(SimpleData.MATRIX4F, Location.of(Nexo.MOD_ID, "matrix4f"));
-        this.nexo.registerFeature(SimpleData.MATRIX2D, Location.of(Nexo.MOD_ID, "matrix2d"));
-        this.nexo.registerFeature(SimpleData.MATRIX3D, Location.of(Nexo.MOD_ID, "matrix3d"));
-        this.nexo.registerFeature(SimpleData.MATRIX4D, Location.of(Nexo.MOD_ID, "matrix4d"));
+        Feature.Identity<BooleanData> boolData = registerData(BooleanData.LOCATION, id -> new BooleanData(id, false));
+        registerData(ByteData.LOCATION, id -> new ByteData(id, (byte) 0));
+        Feature.Identity<ShortData> shortData = registerData(ShortData.LOCATION, id -> new ShortData(id, (short) 0));
+        Feature.Identity<IntegerData> intData = registerData(IntegerData.LOCATION, id -> new IntegerData(id, 0));
+        Feature.Identity<LongData> longData = registerData(LongData.LOCATION, id -> new LongData(id, 0L));
+        Feature.Identity<FloatData> floatData = registerData(FloatData.LOCATION, id -> new FloatData(id, 0.0F));
+        Feature.Identity<DoubleData> doubleData = registerData(DoubleData.LOCATION, id -> new DoubleData(id, 0.0));
+        Feature.Identity<CharacterData> charData = registerData(CharacterData.LOCATION, id -> new CharacterData(id, '\0'));
+        Feature.Identity<StringData> stringData = registerData(StringData.LOCATION, id -> new StringData(id, ""));
+        Feature.Identity<TextData> textData = registerData(TextData.LOCATION, id -> new TextData(id, Text.literal("")));
+        registerData(ColorData.LOCATION, id -> new ColorData(id, Color.WHITE));
+        registerData(ArrayData.BOOLEAN_LOCATION, id -> new ArrayData<>(id, boolData, Boolean[]::new));
+        registerData(ArrayData.BYTES_LOCATION, ArrayData::createBytes);
+        registerData(ArrayData.SHORT_LOCATION, id -> new ArrayData<>(id, shortData, Short[]::new));
+        ArrayData<Integer> intArray = registerData(ArrayData.INT_LOCATION, id -> new ArrayData<>(id, intData, Integer[]::new)).get();
+        ArrayData<Long> longArray = registerData(ArrayData.LONG_LOCATION, id -> new ArrayData<>(id, longData, Long[]::new)).get();
+        ArrayData<Float> floatArray = registerData(ArrayData.FLOAT_LOCATION, id -> new ArrayData<>(id, floatData, Float[]::new)).get();
+        ArrayData<Double> doubleArray = registerData(ArrayData.DOUBLE_LOCATION, id -> new ArrayData<>(id, doubleData, Double[]::new)).get();
+        registerData(ArrayData.CHAR_LOCATION, id -> new ArrayData<>(id, charData, Character[]::new));
+        ArrayData<String> stringArray = registerData(ArrayData.STRING_LOCATION, id -> new ArrayData<>(id, stringData, String[]::new)).get();
+        registerData(ArrayData.TEXT_LOCATION, id -> new ArrayData<>(id, textData, Text[]::new));
+        Feature.Identity<DataBase<UUID>> uuidData = registerData(SimpleData.UUID_LOCATION, id -> longArray.map(
+                id,
+                () -> new UUID(0L, 0L),
+                a -> new UUID(a[0], a[1]),
+                u -> new Long[]{u.getMostSignificantBits(), u.getLeastSignificantBits()}
+        ));
+        registerData(SimpleData.LOCATION_LOCATION, id -> stringArray.map(
+                id,
+                () -> Location.of(Nexo.MOD_ID, "empty"),
+                a -> Location.of(a[0], a[1]),
+                l -> new String[]{l.namespace(), l.path()}
+        ));
+        registerData(SimpleData.VECTOR2I_LOCATION, id -> intArray.map(id, Vector2i::new, a -> new Vector2i(a[0], a[1]), v -> new Integer[]{v.x, v.y}));
+        registerData(SimpleData.VECTOR3I_LOCATION, id -> intArray.map(id, Vector3i::new, a -> new Vector3i(a[0], a[1], a[2]), v -> new Integer[]{v.x, v.y, v.z}));
+        registerData(SimpleData.VECTOR4I_LOCATION, id -> intArray.map(
+                id,
+                Vector4i::new,
+                a -> new Vector4i(a[0], a[1], a[2], a[3]),
+                v -> new Integer[]{v.x, v.y, v.z, v.w}
+        ));
+        registerData(SimpleData.VECTOR2F_LOCATION, id -> floatArray.map(id, Vector2f::new, a -> new Vector2f(a[0], a[1]), v -> new Float[]{v.x, v.y}));
+        registerData(SimpleData.VECTOR3F_LOCATION, id -> floatArray.map(id, Vector3f::new, a -> new Vector3f(a[0], a[1], a[2]), v -> new Float[]{v.x, v.y, v.z}));
+        registerData(SimpleData.VECTOR4F_LOCATION, id -> floatArray.map(
+                id,
+                Vector4f::new,
+                a -> new Vector4f(a[0], a[1], a[2], a[3]),
+                v -> new Float[]{v.x, v.y, v.z, v.w}
+        ));
+        registerData(SimpleData.VECTOR2D_LOCATION, id -> doubleArray.map(id, Vector2d::new, a -> new Vector2d(a[0], a[1]), v -> new Double[]{v.x, v.y}));
+        registerData(SimpleData.VECTOR3D_LOCATION, id -> doubleArray.map(id, Vector3d::new, a -> new Vector3d(a[0], a[1], a[2]), v -> new Double[]{v.x, v.y, v.z}));
+        registerData(SimpleData.VECTOR4D_LOCATION, id -> doubleArray.map(
+                id,
+                Vector4d::new,
+                a -> new Vector4d(a[0], a[1], a[2], a[3]),
+                v -> new Double[]{v.x, v.y, v.z, v.w}
+        ));
+        registerData(SimpleData.QUATERNIONF_LOCATION, id -> floatArray.map(
+                id,
+                Quaternionf::new,
+                a -> new Quaternionf(a[0], a[1], a[2], a[3]),
+                q -> new Float[]{q.x, q.y, q.z, q.w}
+        ));
+        registerData(SimpleData.QUATERNIOND_LOCATION, id -> doubleArray.map(
+                id,
+                Quaterniond::new,
+                a -> new Quaterniond(a[0], a[1], a[2], a[3]),
+                q -> new Double[]{q.x, q.y, q.z, q.w}
+        ));
+        registerData(SimpleData.MATRIX2F_LOCATION, id -> floatArray.map(
+                id,
+                Matrix2f::new,
+                a -> new Matrix2f(a[0], a[1], a[2], a[3]),
+                m -> new Float[]{m.m00(), m.m01(), m.m10(), m.m11()}
+        ));
+        registerData(SimpleData.MATRIX3F_LOCATION, id -> floatArray.map(
+                id,
+                Matrix3f::new,
+                a -> new Matrix3f(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8]),
+                m -> new Float[]{
+                        m.m00(), m.m01(), m.m02(),
+                        m.m10(), m.m11(), m.m12(),
+                        m.m20(), m.m21(), m.m22()
+                }
+        ));
+        registerData(SimpleData.MATRIX4F_LOCATION, id -> floatArray.map(
+                id,
+                Matrix4f::new,
+                a -> new Matrix4f(
+                        a[0], a[1], a[2], a[3],
+                        a[4], a[5], a[6], a[7],
+                        a[8], a[9], a[10], a[11],
+                        a[12], a[13], a[14], a[15]
+                ),
+                m -> new Float[]{
+                        m.m00(), m.m01(), m.m02(), m.m03(),
+                        m.m10(), m.m11(), m.m12(), m.m13(),
+                        m.m20(), m.m21(), m.m22(), m.m23(),
+                        m.m30(), m.m31(), m.m32(), m.m33()
+                }
+        ));
+        registerData(SimpleData.MATRIX2D_LOCATION, id -> doubleArray.map(
+                id,
+                Matrix2d::new,
+                a -> new Matrix2d(a[0], a[1], a[2], a[3]),
+                m -> new Double[]{m.m00(), m.m01(), m.m10(), m.m11()}
+        ));
+        registerData(SimpleData.MATRIX3D_LOCATION, id -> doubleArray.map(
+                id,
+                Matrix3d::new,
+                a -> new Matrix3d(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8]),
+                m -> new Double[]{
+                        m.m00(), m.m01(), m.m02(),
+                        m.m10(), m.m11(), m.m12(),
+                        m.m20(), m.m21(), m.m22()
+                }
+        ));
+        registerData(SimpleData.MATRIX4D_LOCATION, id -> doubleArray.map(
+                id,
+                Matrix4d::new,
+                a -> new Matrix4d(
+                        a[0], a[1], a[2], a[3],
+                        a[4], a[5], a[6], a[7],
+                        a[8], a[9], a[10], a[11],
+                        a[12], a[13], a[14], a[15]
+                ),
+                m -> new Double[]{
+                        m.m00(), m.m01(), m.m02(), m.m03(),
+                        m.m10(), m.m11(), m.m12(), m.m13(),
+                        m.m20(), m.m21(), m.m22(), m.m23(),
+                        m.m30(), m.m31(), m.m32(), m.m33()
+                }
+        ));
 
-        DataBase<UniverseSyncPayload> universeSyncData = this.nexo.registerFeature(UniverseSyncPayload.data(), Location.of(NexoMinecraft.MOD_ID, "universe_sync_data"));
+        Feature.Identity<DataBase<UniverseSyncPayload>> universeSyncData = registerData(
+                Location.of(NexoMinecraft.MOD_ID, "universe_sync_data"),
+                UniverseSyncPayload::data
+        );
         this.universeSync = this.nexo.registerFeature(
-                SimplePacket.builder(universeSyncData, EntityUnit.class)
+                Feature.Type.<UniverseSyncPayload, EntityUnit>packet(),
+                Location.of(NexoMinecraft.MOD_ID, "universe_sync"),
+                id -> SimplePacket.builder(universeSyncData, EntityUnit.class)
                         .handler(UniverseSyncPayload::handle)
-                        .build(),
-                Location.of(NexoMinecraft.MOD_ID, "universe_sync")
-        );
+                        .build(id)
+        ).get();
 
-        DataBase<PlaySoundPayload> playSoundData = this.nexo.registerFeature(PlaySoundPayload.data(), Location.of(NexoMinecraft.MOD_ID, "sound_play_data"));
+        Feature.Identity<DataBase<PlaySoundPayload>> playSoundData = registerData(Location.of(NexoMinecraft.MOD_ID, "sound_play_data"), PlaySoundPayload::data);
         this.playSound = this.nexo.registerFeature(
-                SimplePacket.builder(playSoundData, EntityUnit.class)
+                Feature.Type.<PlaySoundPayload, EntityUnit>packet(),
+                Location.of(NexoMinecraft.MOD_ID, "sound_play"),
+                id -> SimplePacket.builder(playSoundData, EntityUnit.class)
                         .handler(PlaySoundPayload::handle)
-                        .build(),
-                Location.of(NexoMinecraft.MOD_ID, "sound_play")
-        );
+                        .build(id)
+        ).get();
 
-        DataBase<StopSoundPayload> stopSoundData = this.nexo.registerFeature(StopSoundPayload.data(), Location.of(NexoMinecraft.MOD_ID, "sound_stop_data"));
+        Feature.Identity<DataBase<StopSoundPayload>> stopSoundData = registerData(Location.of(NexoMinecraft.MOD_ID, "sound_stop_data"), StopSoundPayload::data);
         this.stopSound = this.nexo.registerFeature(
-                SimplePacket.builder(stopSoundData, EntityUnit.class)
+                Feature.Type.<StopSoundPayload, EntityUnit>packet(),
+                Location.of(NexoMinecraft.MOD_ID, "sound_stop"),
+                id -> SimplePacket.builder(stopSoundData, EntityUnit.class)
                         .handler(StopSoundPayload::handle)
-                        .build(),
-                Location.of(NexoMinecraft.MOD_ID, "sound_stop")
-        );
+                        .build(id)
+        ).get();
 
-        DataBase<SpawnParticlePayload> spawnParticleData = this.nexo.registerFeature(SpawnParticlePayload.data(), Location.of(NexoMinecraft.MOD_ID, "particle_spawn_data"));
+        Feature.Identity<DataBase<SpawnParticlePayload>> spawnParticleData = registerData(
+                Location.of(NexoMinecraft.MOD_ID, "particle_spawn_data"),
+                SpawnParticlePayload::data
+        );
         this.spawnParticle = this.nexo.registerFeature(
-                SimplePacket.builder(spawnParticleData, EntityUnit.class)
+                Feature.Type.<SpawnParticlePayload, EntityUnit>packet(),
+                Location.of(NexoMinecraft.MOD_ID, "particle_spawn"),
+                id -> SimplePacket.builder(spawnParticleData, EntityUnit.class)
                         .handler(SpawnParticlePayload::handle)
-                        .build(),
-                Location.of(NexoMinecraft.MOD_ID, "particle_spawn")
-        );
+                        .build(id)
+        ).get();
 
-        DataBase<SpawnEmitterPayload> spawnEmitterData = this.nexo.registerFeature(SpawnEmitterPayload.data(), Location.of(NexoMinecraft.MOD_ID, "particle_emitter_data"));
-        this.spawnEmitter = this.nexo.registerFeature(
-                SimplePacket.builder(spawnEmitterData, EntityUnit.class)
-                        .handler(SpawnEmitterPayload::handle)
-                        .build(),
-                Location.of(NexoMinecraft.MOD_ID, "particle_emitter")
+        Feature.Identity<DataBase<SpawnEmitterPayload>> spawnEmitterData = registerData(
+                Location.of(NexoMinecraft.MOD_ID, "particle_emitter_data"),
+                SpawnEmitterPayload::data
         );
+        this.spawnEmitter = this.nexo.registerFeature(
+                Feature.Type.<SpawnEmitterPayload, EntityUnit>packet(),
+                Location.of(NexoMinecraft.MOD_ID, "particle_emitter"),
+                id -> SimplePacket.builder(spawnEmitterData, EntityUnit.class)
+                        .handler(SpawnEmitterPayload::handle)
+                        .build(id)
+        ).get();
 
         this.stopEmitter = this.nexo.registerFeature(
-                SimplePacket.builder(SimpleData.UUID, EntityUnit.class)
+                Feature.Type.<UUID, EntityUnit>packet(),
+                Location.of(NexoMinecraft.MOD_ID, "particle_stop_emitter"),
+                id -> SimplePacket.builder(uuidData, EntityUnit.class)
                         .handler((unit, receiver) -> this.nexo.getParticleHandler().handleClientStopEmitter(unit.value()))
-                        .build(),
-                Location.of(NexoMinecraft.MOD_ID, "particle_stop_emitter")
-        );
+                        .build(id)
+        ).get();
 
-        DataBase<ChunkWorldGenSyncPayload> chunkWorldGenSyncData = this.nexo.registerFeature(ChunkWorldGenSyncPayload.data(), Location.of(NexoMinecraft.MOD_ID, "chunk_worldgen_sync_data"));
-        this.chunkWorldGenSync = this.nexo.registerFeature(
-                SimplePacket.builder(chunkWorldGenSyncData, EntityUnit.class)
-                        .handler(ChunkWorldGenSyncPayload::handle)
-                        .build(),
-                Location.of(NexoMinecraft.MOD_ID, "chunk_worldgen_sync")
+        Feature.Identity<DataBase<ChunkWorldGenSyncPayload>> chunkWorldGenSyncData = registerData(
+                Location.of(NexoMinecraft.MOD_ID, "chunk_worldgen_sync_data"),
+                ChunkWorldGenSyncPayload::data
         );
+        this.chunkWorldGenSync = this.nexo.registerFeature(
+                Feature.Type.<ChunkWorldGenSyncPayload, EntityUnit>packet(),
+                Location.of(NexoMinecraft.MOD_ID, "chunk_worldgen_sync"),
+                id -> SimplePacket.builder(chunkWorldGenSyncData, EntityUnit.class)
+                        .handler(ChunkWorldGenSyncPayload::handle)
+                        .build(id)
+        ).get();
 
         MinecraftRegistryHandler handler = this.nexo.getRegistryHandler();
         ResourceLocation recipeId = NexoMinecraft.rl(Location.of(NexoMinecraft.MOD_ID, "recipe"));
@@ -254,6 +387,13 @@ public final class NexoBuiltinHandler {
 
     public boolean hasRecipeBuiltins() {
         return this.recipeType != null && this.recipeSerializer != null;
+    }
+
+    private <D extends DataBase<?>> @NotNull Feature.Identity<D> registerData(
+            @NotNull Location location,
+            @NotNull Function<Feature.@NotNull Identity<?>, @NotNull D> factory
+    ) {
+        return this.nexo.registerFeature(Feature.Type.data(), location, factory);
     }
 
 }

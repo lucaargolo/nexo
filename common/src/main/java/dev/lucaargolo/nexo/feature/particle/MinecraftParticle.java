@@ -37,8 +37,7 @@ import org.joml.Vector3f;
 public final class MinecraftParticle extends ParticleBase {
 
     private MinecraftParticle(@NotNull NexoMinecraft nexo, @NotNull Holder<ParticleType<?>> holder) {
-        super(MinecraftRoleType.uncraft(nexo, Type.PARTICLE, holder));
-        MinecraftFeature.PARTICLE.identifyMinecraft(nexo, this, holder);
+        super(MinecraftFeature.PARTICLE.createMinecraftIdentity(nexo, holder), MinecraftRoleType.uncraft(nexo, Type.PARTICLE, holder));
     }
 
     public static ParticleBase register(NexoMinecraft nexo, ParticleBase particle) {
@@ -116,7 +115,7 @@ public final class MinecraftParticle extends ParticleBase {
     private static @NotNull ItemStack resolveItemStack(@Nullable ParticleUnit unit) {
         if (unit != null) {
             for (DataBase<?> data : unit.data()) {
-                Object value = unit.getData(data);
+                Object value = unit.getData(Nexo.<Identity<DataBase<Object>>>type(Identity.class).cast(data.identity()));
                 if (value instanceof MinecraftItemUnit itemUnit && !itemUnit.get().isEmpty()) {
                     return itemUnit.get();
                 }
@@ -128,7 +127,7 @@ public final class MinecraftParticle extends ParticleBase {
     private static @NotNull BlockState resolveBlockState(@Nullable ParticleUnit unit) {
         if (unit != null) {
             for (DataBase<?> data : unit.data()) {
-                Object value = unit.getData(data);
+                Object value = unit.getData(Nexo.<Identity<DataBase<Object>>>type(Identity.class).cast(data.identity()));
                 if (value instanceof MinecraftBlockUnit blockUnit) {
                     return blockUnit.get();
                 }
@@ -140,11 +139,11 @@ public final class MinecraftParticle extends ParticleBase {
         return Blocks.STONE.defaultBlockState();
     }
 
-    private static @NotNull MinecraftFeature.Identity<ParticleType<?>> identity(@NotNull ParticleBase particle) {
-        if (!(particle.identity() instanceof MinecraftFeature.Identity<?> identity)) {
+    private static @NotNull MinecraftFeature.Identity<ParticleBase, ParticleType<?>> identity(@NotNull ParticleBase particle) {
+        if (!(particle.identity() instanceof MinecraftFeature.Identity<?, ?> identity)) {
             throw new IllegalStateException("Particle " + particle.location() + " does not have a valid particle identity");
         }
-        Class<MinecraftFeature.Identity<ParticleType<?>>> identityType = Nexo.type(MinecraftFeature.Identity.class);
+        Class<MinecraftFeature.Identity<ParticleBase, ParticleType<?>>> identityType = Nexo.type(MinecraftFeature.Identity.class);
         return identityType.cast(identity);
     }
 

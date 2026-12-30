@@ -3,9 +3,11 @@ package dev.lucaargolo.nexo.feature.world.biome;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
 import dev.lucaargolo.nexo.api.feature.world.biome.BiomeBase;
 import dev.lucaargolo.nexo.api.feature.world.biome.BiomeProvider;
+import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
@@ -20,7 +22,7 @@ import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.dimension.DimensionType;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.stream.Stream;
 
@@ -29,22 +31,41 @@ public final class NexoBiomeSource extends BiomeSource {
     private final @NotNull NexoMinecraft nexo;
     private final WorldBase world;
     private final BiomeProvider provider;
-    private final Map<BiomeBase, Holder<Biome>> holders = new IdentityHashMap<>();
+    private final Map<Location, Holder<Biome>> holders = new LinkedHashMap<>();
+    private final BiomeBase fallbackBiome;
     private volatile long seed;
     private ResourceKey<DimensionType> dimensionType;
 
     public NexoBiomeSource(@NotNull NexoMinecraft nexo, ResourceLocation id, HolderGetter<Biome> lookup) {
         this.nexo = nexo;
         this.dimensionType = ResourceKey.create(Registries.DIMENSION_TYPE, id);
-        this.world = MinecraftFeature.WORLD.lookup(NexoMinecraft.id(id));
+        Location location = NexoMinecraft.id(id);
+        WorldBase resolved = MinecraftFeature.WORLD.lookup(location);
+        this.world = resolved != null ? resolved : MinecraftFeature.WORLD.registered(location);
         if (this.world == null) {
             throw new IllegalStateException("Missing Nexo world " + id);
         }
+        Holder<Biome> voidHolder = lookup.getOrThrow(Biomes.THE_VOID);
+        BiomeBase voidBiome = MinecraftFeature.BIOME.index(nexo, voidHolder);
         BiomeProvider configured = this.world.biomeProvider();
-        this.provider = configured != null ? configured : BiomeProvider.fixed(MinecraftFeature.BIOME.index(nexo, lookup.getOrThrow(Biomes.THE_VOID)));
-        for (BiomeBase biome : this.provider.possibleBiomes()) {
-            this.holders.put(biome, lookup.getOrThrow(ResourceKey.create(Registries.BIOME, NexoMinecraft.rl(biome.location()))));
+        this.provider = configured != null ? configured : BiomeProvider.fixed(voidBiome.identity());
+        BiomeBase firstBound = null;
+        for (Feature.Identity<? extends BiomeBase> biome : this.provider.possibleBiomes()) {
+            ResourceKey<Biome> key = ResourceKey.create(Registries.BIOME, NexoMinecraft.rl(biome.location()));
+            Holder.Reference<Biome> holder = lookup.get(key).orElse(null);
+            if (holder != null) {
+                this.holders.put(biome.location(), holder);
+                if (firstBound == null) {
+                    firstBound = biome.orElse(null);
+                }
+            } else {
+                NexoMinecraft.LOGGER.warn("Skipping unbound biome {} in world {}", biome.location(), id);
+            }
         }
+        if (this.holders.isEmpty()) {
+            this.holders.put(voidBiome.location(), voidHolder);
+        }
+        this.fallbackBiome = firstBound != null ? firstBound : voidBiome;
     }
 
     public @NotNull NexoMinecraft nexo() {
@@ -57,7 +78,8 @@ public final class NexoBiomeSource extends BiomeSource {
 
     @Override
     public @NotNull Holder<Biome> getNoiseBiome(int x, int y, int z, @NotNull Climate.Sampler sampler) {
-        return holders.get(biomeAt(x << 2, y << 2, z << 2));
+        Holder<Biome> holder = holders.get(biomeAt(x << 2, y << 2, z << 2).location());
+        return holder != null ? holder : holders.values().iterator().next();
     }
 
     @Override
@@ -87,7 +109,8 @@ public final class NexoBiomeSource extends BiomeSource {
     }
 
     public @NotNull BiomeBase biomeAt(int x, int y, int z) {
-        return provider.biomeAt(x, y, z, seed);
+        BiomeBase biome = provider.biomeAt(x, y, z, seed);
+        return biome != null ? biome : fallbackBiome;
     }
 
     public static @NotNull MapCodec<NexoBiomeSource> codec(@NotNull NexoMinecraft nexo) {

@@ -23,8 +23,8 @@ public abstract class CommandBase extends Feature<CommandBase, CommandUnit> impl
     private final @NotNull Node root;
     private final @NotNull Side side;
 
-    protected CommandBase(@NotNull Supplier<Role> role, @NotNull Node root, @NotNull Side side) {
-        super(role);
+    protected CommandBase(@NotNull Feature.Identity<?> identity, @NotNull Supplier<Role> role, @NotNull Node root, @NotNull Side side) {
+        super(identity, role);
         this.root = Objects.requireNonNull(root, "root");
         this.side = Objects.requireNonNull(side, "side");
         if (!root.isLiteral()) {
@@ -33,8 +33,8 @@ public abstract class CommandBase extends Feature<CommandBase, CommandUnit> impl
         validate(root, Set.of());
     }
 
-    protected CommandBase(@NotNull Node root, @NotNull Side side) {
-        this(() -> null, root, side);
+    protected CommandBase(@NotNull Feature.Identity<?> identity, @NotNull Node root, @NotNull Side side) {
+        this(identity, () -> null, root, side);
     }
 
     public @NotNull Node root() {
@@ -97,7 +97,7 @@ public abstract class CommandBase extends Feature<CommandBase, CommandUnit> impl
     public record Node(
             @Nullable String literal,
             @Nullable String argumentName,
-            @Nullable DataBase<?> argument,
+            @Nullable Feature.Identity<? extends DataBase<?>> argument,
             @Nullable Predicate<@Nullable EntityUnit> requirement,
             @Nullable Function<@NotNull CommandUnit, @NotNull Integer> executor,
             @NotNull List<@NotNull Node> children

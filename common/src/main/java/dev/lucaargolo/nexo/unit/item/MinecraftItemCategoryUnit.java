@@ -23,7 +23,7 @@ public abstract class MinecraftItemCategoryUnit extends ItemCategoryUnit impleme
     protected final Set<ItemUnit> removedItems = ConcurrentHashMap.newKeySet();
 
     public MinecraftItemCategoryUnit(@NotNull NexoMinecraft nexo, @NotNull ItemCategoryBase feature, @Nullable Role role, @NotNull CreativeModeTab tab) {
-        super(nexo, feature, role);
+        super(nexo.minecraft(), feature, role);
         this.nexo = nexo;
         this.tab = tab;
     }

@@ -81,6 +81,7 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             currentServer = null;
             this.clearResourceCache();
+            this.unbindDynamicFeatures();
         });
         ServerTickEvents.END_WORLD_TICK.register(this::tickWorld);
         UseBlockCallback.EVENT.register((player, level, hand, hitResult) -> {
@@ -108,13 +109,6 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
     @Override
     public @NotNull String getLoader() {
         return "Fabric";
-    }
-
-    @Override
-    public @NotNull String getLoaderVersion() {
-        return FabricLoader.getInstance().getModContainer("fabricloader")
-                .map(container -> container.getMetadata().getVersion().getFriendlyString())
-                .orElse("unknown");
     }
 
     @Override

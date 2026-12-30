@@ -15,8 +15,8 @@ import org.jetbrains.annotations.Nullable;
 public abstract class ItemUnit extends Unit<ItemBase> implements DataProvider<ItemUnit>, VaultProvider, Stackable<ItemUnit> {
 
     @ApiStatus.Internal
-    protected ItemUnit(@NotNull Nexo nexo, @NotNull ItemBase feature, @Nullable Role role) {
-        super(nexo, feature, role);
+    protected ItemUnit(@NotNull Nexo.Platform platform, @NotNull ItemBase feature, @Nullable Role role) {
+        super(platform, feature, role);
     }
 
     @Override

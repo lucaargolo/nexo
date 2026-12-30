@@ -2,281 +2,283 @@ package dev.lucaargolo.nexo.api.platform.minecraft.feature.world.biome;
 
 import dev.lucaargolo.nexo.api.feature.world.biome.BiomeBase;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.Nullable;
+import dev.lucaargolo.nexo.api.feature.Feature;
+import dev.lucaargolo.nexo.api.util.Location;
+import org.jetbrains.annotations.NotNull;
 
 @ApiStatus.NonExtendable
 public interface MinecraftBiomes {
 
-    default @Nullable BiomeBase badlands() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> badlands() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "badlands"));
     }
 
-    default @Nullable BiomeBase bambooJungle() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> bambooJungle() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "bamboo_jungle"));
     }
 
-    default @Nullable BiomeBase basaltDeltas() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> basaltDeltas() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "basalt_deltas"));
     }
 
-    default @Nullable BiomeBase beach() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> beach() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "beach"));
     }
 
-    default @Nullable BiomeBase birchForest() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> birchForest() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "birch_forest"));
     }
 
-    default @Nullable BiomeBase cherryGrove() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> cherryGrove() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "cherry_grove"));
     }
 
-    default @Nullable BiomeBase coldOcean() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> coldOcean() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "cold_ocean"));
     }
 
-    default @Nullable BiomeBase crimsonForest() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> crimsonForest() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "crimson_forest"));
     }
 
-    default @Nullable BiomeBase dappledForest() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> dappledForest() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "dappled_forest"));
     }
 
-    default @Nullable BiomeBase darkForest() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> darkForest() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "dark_forest"));
     }
 
-    default @Nullable BiomeBase deepColdOcean() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> deepColdOcean() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "deep_cold_ocean"));
     }
 
-    default @Nullable BiomeBase deepDark() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> deepDark() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "deep_dark"));
     }
 
-    default @Nullable BiomeBase deepFrozenOcean() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> deepFrozenOcean() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "deep_frozen_ocean"));
     }
 
-    default @Nullable BiomeBase deepLukewarmOcean() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> deepLukewarmOcean() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "deep_lukewarm_ocean"));
     }
 
-    default @Nullable BiomeBase deepOcean() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> deepOcean() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "deep_ocean"));
     }
 
-    default @Nullable BiomeBase desert() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> desert() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "desert"));
     }
 
-    default @Nullable BiomeBase dripstoneCaves() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> dripstoneCaves() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "dripstone_caves"));
     }
 
-    default @Nullable BiomeBase endBarrens() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> endBarrens() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "end_barrens"));
     }
 
-    default @Nullable BiomeBase endHighlands() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> endHighlands() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "end_highlands"));
     }
 
-    default @Nullable BiomeBase endMidlands() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> endMidlands() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "end_midlands"));
     }
 
-    default @Nullable BiomeBase erodedBadlands() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> erodedBadlands() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "eroded_badlands"));
     }
 
-    default @Nullable BiomeBase flowerForest() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> flowerForest() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "flower_forest"));
     }
 
-    default @Nullable BiomeBase forest() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> forest() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "forest"));
     }
 
-    default @Nullable BiomeBase frozenOcean() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> frozenOcean() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "frozen_ocean"));
     }
 
-    default @Nullable BiomeBase frozenPeaks() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> frozenPeaks() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "frozen_peaks"));
     }
 
-    default @Nullable BiomeBase frozenRiver() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> frozenRiver() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "frozen_river"));
     }
 
-    default @Nullable BiomeBase grove() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> grove() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "grove"));
     }
 
-    default @Nullable BiomeBase iceCaves() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> iceCaves() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "ice_caves"));
     }
 
-    default @Nullable BiomeBase iceSpikes() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> iceSpikes() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "ice_spikes"));
     }
 
-    default @Nullable BiomeBase jaggedPeaks() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> jaggedPeaks() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "jagged_peaks"));
     }
 
-    default @Nullable BiomeBase jungle() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> jungle() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "jungle"));
     }
 
-    default @Nullable BiomeBase lukewarmOcean() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> lukewarmOcean() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "lukewarm_ocean"));
     }
 
-    default @Nullable BiomeBase lushCaves() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> lushCaves() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "lush_caves"));
     }
 
-    default @Nullable BiomeBase mangroveSwamp() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> mangroveSwamp() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "mangrove_swamp"));
     }
 
-    default @Nullable BiomeBase meadow() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> meadow() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "meadow"));
     }
 
-    default @Nullable BiomeBase mushroomFields() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> mushroomFields() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "mushroom_fields"));
     }
 
-    default @Nullable BiomeBase netherWastes() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> netherWastes() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "nether_wastes"));
     }
 
-    default @Nullable BiomeBase ocean() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> ocean() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "ocean"));
     }
 
-    default @Nullable BiomeBase oldGrowthBirchForest() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> oldGrowthBirchForest() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "old_growth_birch_forest"));
     }
 
-    default @Nullable BiomeBase oldGrowthPineTaiga() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> oldGrowthPineTaiga() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "old_growth_pine_taiga"));
     }
 
-    default @Nullable BiomeBase oldGrowthSpruceTaiga() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> oldGrowthSpruceTaiga() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "old_growth_spruce_taiga"));
     }
 
-    default @Nullable BiomeBase paleGarden() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> paleGarden() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "pale_garden"));
     }
 
-    default @Nullable BiomeBase plains() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> plains() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "plains"));
     }
 
-    default @Nullable BiomeBase river() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> river() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "river"));
     }
 
-    default @Nullable BiomeBase savanna() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> savanna() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "savanna"));
     }
 
-    default @Nullable BiomeBase savannaPlateau() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> savannaPlateau() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "savanna_plateau"));
     }
 
-    default @Nullable BiomeBase smallEndIslands() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> smallEndIslands() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "small_end_islands"));
     }
 
-    default @Nullable BiomeBase snowyBeach() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> snowyBeach() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "snowy_beach"));
     }
 
-    default @Nullable BiomeBase snowyPlains() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> snowyPlains() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "snowy_plains"));
     }
 
-    default @Nullable BiomeBase snowySlopes() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> snowySlopes() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "snowy_slopes"));
     }
 
-    default @Nullable BiomeBase snowyTaiga() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> snowyTaiga() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "snowy_taiga"));
     }
 
-    default @Nullable BiomeBase soulSandValley() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> soulSandValley() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "soul_sand_valley"));
     }
 
-    default @Nullable BiomeBase sparseJungle() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> sparseJungle() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "sparse_jungle"));
     }
 
-    default @Nullable BiomeBase stonyPeaks() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> stonyPeaks() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "stony_peaks"));
     }
 
-    default @Nullable BiomeBase stonyShore() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> stonyShore() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "stony_shore"));
     }
 
-    default @Nullable BiomeBase sulfurCaves() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> sulfurCaves() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "sulfur_caves"));
     }
 
-    default @Nullable BiomeBase sunflowerPlains() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> sunflowerPlains() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "sunflower_plains"));
     }
 
-    default @Nullable BiomeBase swamp() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> swamp() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "swamp"));
     }
 
-    default @Nullable BiomeBase taiga() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> taiga() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "taiga"));
     }
 
-    default @Nullable BiomeBase theEnd() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> theEnd() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "the_end"));
     }
 
-    default @Nullable BiomeBase theVoid() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> theVoid() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "the_void"));
     }
 
-    default @Nullable BiomeBase warmOcean() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> warmOcean() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "warm_ocean"));
     }
 
-    default @Nullable BiomeBase warpedForest() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> warpedForest() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "warped_forest"));
     }
 
-    default @Nullable BiomeBase windsweptForest() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> windsweptForest() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "windswept_forest"));
     }
 
-    default @Nullable BiomeBase windsweptGravellyHills() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> windsweptGravellyHills() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "windswept_gravelly_hills"));
     }
 
-    default @Nullable BiomeBase windsweptHills() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> windsweptHills() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "windswept_hills"));
     }
 
-    default @Nullable BiomeBase windsweptSavanna() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> windsweptSavanna() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "windswept_savanna"));
     }
 
-    default @Nullable BiomeBase woodedBadlands() {
-        return null;
+    default @NotNull Feature.Identity<BiomeBase> woodedBadlands() {
+        return Feature.Identity.unbound(Feature.Type.BIOME, Location.of("minecraft", "wooded_badlands"));
     }
 
 }

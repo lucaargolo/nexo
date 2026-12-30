@@ -66,11 +66,10 @@ public final class MinecraftLoot extends LootBase {
     private @Nullable LootContextParamSet paramSet;
 
     private MinecraftLoot(@NotNull NexoMinecraft nexo, @NotNull ResourceKey<LootTable> key, @Nullable LootContextParamSet paramSet) {
-        super(() -> null);
+        super(MinecraftFeature.LOOT.createIdentity(nexo, NexoMinecraft.id(key.location()), true), () -> null);
         this.nexo = nexo;
         this.key = key;
         this.paramSet = paramSet;
-        MinecraftFeature.LOOT.identify(nexo, this, NexoMinecraft.id(key.location()), true);
     }
 
     public @NotNull ResourceKey<LootTable> key() {
@@ -113,7 +112,7 @@ public final class MinecraftLoot extends LootBase {
     }
 
     @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
+    public @NotNull List<Identity<? extends DataBase<?>>> initialData() {
         return List.of();
     }
 
@@ -176,16 +175,16 @@ public final class MinecraftLoot extends LootBase {
 
     public static @NotNull LootBase wrap(@NotNull NexoMinecraft nexo, @NotNull ResourceKey<LootTable> key, @Nullable LootTable table) {
         Location location = NexoMinecraft.id(key.location());
-        LootBase registered = MinecraftFeature.LOOT.lookup(location);
-        if (registered != null) {
-            return registered;
-        }
         LootContextParamSet set = table != null ? table.getParamSet() : null;
+        LootBase registered = MinecraftFeature.LOOT.registered(location);
+        if (registered != null) {
+            return MinecraftFeature.LOOT.index(registered);
+        }
         MinecraftLoot wrapped = nexo.getWrappedLoots().computeIfAbsent(key, k -> new MinecraftLoot(nexo, k, set));
         if (set != null) {
             wrapped.paramSet = set;
         }
-        return wrapped;
+        return MinecraftFeature.LOOT.index(wrapped);
     }
 
     public static void onVanillaLootGenerated(
@@ -239,8 +238,8 @@ public final class MinecraftLoot extends LootBase {
         ItemListVault vault = new ItemListVault(nexo, drops);
         VaultProvider provider = singleVaultProvider(ItemUnit.class, "drops", vault);
         WorldUnit world = nexo.levelToUnit(level);
-        LootUnit lootUnit = world.loot(loot, provider, role);
-        if (!lootUnit.generate(RandomGenerator.getDefault())) {
+        LootUnit lootUnit = world.loot(loot.identity(), provider, role);
+        if (lootUnit == null || !lootUnit.generate(RandomGenerator.getDefault())) {
             return List.of();
         }
         drops.removeIf(ItemStack::isEmpty);

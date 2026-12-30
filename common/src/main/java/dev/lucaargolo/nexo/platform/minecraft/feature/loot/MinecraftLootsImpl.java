@@ -1,7 +1,9 @@
 package dev.lucaargolo.nexo.platform.minecraft.feature.loot;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.loot.LootBase;
+import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.loot.MinecraftLoots;
 import dev.lucaargolo.nexo.feature.loot.MinecraftLoot;
 import net.minecraft.core.registries.Registries;
@@ -18,5897 +20,5899 @@ public final class MinecraftLootsImpl implements MinecraftLoots {
     }
 
     @Override
-    public @NotNull LootBase archaeologyDesertPyramid() {
+    public @NotNull Feature.Identity<LootBase> archaeologyDesertPyramid() {
         return get("archaeology/desert_pyramid");
     }
 
     @Override
-    public @NotNull LootBase archaeologyDesertWell() {
+    public @NotNull Feature.Identity<LootBase> archaeologyDesertWell() {
         return get("archaeology/desert_well");
     }
 
     @Override
-    public @NotNull LootBase archaeologyOceanRuinCold() {
+    public @NotNull Feature.Identity<LootBase> archaeologyOceanRuinCold() {
         return get("archaeology/ocean_ruin_cold");
     }
 
     @Override
-    public @NotNull LootBase archaeologyOceanRuinWarm() {
+    public @NotNull Feature.Identity<LootBase> archaeologyOceanRuinWarm() {
         return get("archaeology/ocean_ruin_warm");
     }
 
     @Override
-    public @NotNull LootBase archaeologyTrailRuinsCommon() {
+    public @NotNull Feature.Identity<LootBase> archaeologyTrailRuinsCommon() {
         return get("archaeology/trail_ruins_common");
     }
 
     @Override
-    public @NotNull LootBase archaeologyTrailRuinsRare() {
+    public @NotNull Feature.Identity<LootBase> archaeologyTrailRuinsRare() {
         return get("archaeology/trail_ruins_rare");
     }
 
     @Override
-    public @NotNull LootBase blocksAcaciaButton() {
+    public @NotNull Feature.Identity<LootBase> blocksAcaciaButton() {
         return get("blocks/acacia_button");
     }
 
     @Override
-    public @NotNull LootBase blocksAcaciaDoor() {
+    public @NotNull Feature.Identity<LootBase> blocksAcaciaDoor() {
         return get("blocks/acacia_door");
     }
 
     @Override
-    public @NotNull LootBase blocksAcaciaFence() {
+    public @NotNull Feature.Identity<LootBase> blocksAcaciaFence() {
         return get("blocks/acacia_fence");
     }
 
     @Override
-    public @NotNull LootBase blocksAcaciaFenceGate() {
+    public @NotNull Feature.Identity<LootBase> blocksAcaciaFenceGate() {
         return get("blocks/acacia_fence_gate");
     }
 
     @Override
-    public @NotNull LootBase blocksAcaciaHangingSign() {
+    public @NotNull Feature.Identity<LootBase> blocksAcaciaHangingSign() {
         return get("blocks/acacia_hanging_sign");
     }
 
     @Override
-    public @NotNull LootBase blocksAcaciaLeaves() {
+    public @NotNull Feature.Identity<LootBase> blocksAcaciaLeaves() {
         return get("blocks/acacia_leaves");
     }
 
     @Override
-    public @NotNull LootBase blocksAcaciaLog() {
+    public @NotNull Feature.Identity<LootBase> blocksAcaciaLog() {
         return get("blocks/acacia_log");
     }
 
     @Override
-    public @NotNull LootBase blocksAcaciaPlanks() {
+    public @NotNull Feature.Identity<LootBase> blocksAcaciaPlanks() {
         return get("blocks/acacia_planks");
     }
 
     @Override
-    public @NotNull LootBase blocksAcaciaPressurePlate() {
+    public @NotNull Feature.Identity<LootBase> blocksAcaciaPressurePlate() {
         return get("blocks/acacia_pressure_plate");
     }
 
     @Override
-    public @NotNull LootBase blocksAcaciaSapling() {
+    public @NotNull Feature.Identity<LootBase> blocksAcaciaSapling() {
         return get("blocks/acacia_sapling");
     }
 
     @Override
-    public @NotNull LootBase blocksAcaciaSign() {
+    public @NotNull Feature.Identity<LootBase> blocksAcaciaSign() {
         return get("blocks/acacia_sign");
     }
 
     @Override
-    public @NotNull LootBase blocksAcaciaSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksAcaciaSlab() {
         return get("blocks/acacia_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksAcaciaStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksAcaciaStairs() {
         return get("blocks/acacia_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksAcaciaTrapdoor() {
+    public @NotNull Feature.Identity<LootBase> blocksAcaciaTrapdoor() {
         return get("blocks/acacia_trapdoor");
     }
 
     @Override
-    public @NotNull LootBase blocksAcaciaWood() {
+    public @NotNull Feature.Identity<LootBase> blocksAcaciaWood() {
         return get("blocks/acacia_wood");
     }
 
     @Override
-    public @NotNull LootBase blocksActivatorRail() {
+    public @NotNull Feature.Identity<LootBase> blocksActivatorRail() {
         return get("blocks/activator_rail");
     }
 
     @Override
-    public @NotNull LootBase blocksAllium() {
+    public @NotNull Feature.Identity<LootBase> blocksAllium() {
         return get("blocks/allium");
     }
 
     @Override
-    public @NotNull LootBase blocksAmethystBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksAmethystBlock() {
         return get("blocks/amethyst_block");
     }
 
     @Override
-    public @NotNull LootBase blocksAmethystCluster() {
+    public @NotNull Feature.Identity<LootBase> blocksAmethystCluster() {
         return get("blocks/amethyst_cluster");
     }
 
     @Override
-    public @NotNull LootBase blocksAncientDebris() {
+    public @NotNull Feature.Identity<LootBase> blocksAncientDebris() {
         return get("blocks/ancient_debris");
     }
 
     @Override
-    public @NotNull LootBase blocksAndesite() {
+    public @NotNull Feature.Identity<LootBase> blocksAndesite() {
         return get("blocks/andesite");
     }
 
     @Override
-    public @NotNull LootBase blocksAndesiteSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksAndesiteSlab() {
         return get("blocks/andesite_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksAndesiteStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksAndesiteStairs() {
         return get("blocks/andesite_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksAndesiteWall() {
+    public @NotNull Feature.Identity<LootBase> blocksAndesiteWall() {
         return get("blocks/andesite_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksAnvil() {
+    public @NotNull Feature.Identity<LootBase> blocksAnvil() {
         return get("blocks/anvil");
     }
 
     @Override
-    public @NotNull LootBase blocksAttachedMelonStem() {
+    public @NotNull Feature.Identity<LootBase> blocksAttachedMelonStem() {
         return get("blocks/attached_melon_stem");
     }
 
     @Override
-    public @NotNull LootBase blocksAttachedPumpkinStem() {
+    public @NotNull Feature.Identity<LootBase> blocksAttachedPumpkinStem() {
         return get("blocks/attached_pumpkin_stem");
     }
 
     @Override
-    public @NotNull LootBase blocksAzalea() {
+    public @NotNull Feature.Identity<LootBase> blocksAzalea() {
         return get("blocks/azalea");
     }
 
     @Override
-    public @NotNull LootBase blocksAzaleaLeaves() {
+    public @NotNull Feature.Identity<LootBase> blocksAzaleaLeaves() {
         return get("blocks/azalea_leaves");
     }
 
     @Override
-    public @NotNull LootBase blocksAzureBluet() {
+    public @NotNull Feature.Identity<LootBase> blocksAzureBluet() {
         return get("blocks/azure_bluet");
     }
 
     @Override
-    public @NotNull LootBase blocksBamboo() {
+    public @NotNull Feature.Identity<LootBase> blocksBamboo() {
         return get("blocks/bamboo");
     }
 
     @Override
-    public @NotNull LootBase blocksBambooBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksBambooBlock() {
         return get("blocks/bamboo_block");
     }
 
     @Override
-    public @NotNull LootBase blocksBambooButton() {
+    public @NotNull Feature.Identity<LootBase> blocksBambooButton() {
         return get("blocks/bamboo_button");
     }
 
     @Override
-    public @NotNull LootBase blocksBambooDoor() {
+    public @NotNull Feature.Identity<LootBase> blocksBambooDoor() {
         return get("blocks/bamboo_door");
     }
 
     @Override
-    public @NotNull LootBase blocksBambooFence() {
+    public @NotNull Feature.Identity<LootBase> blocksBambooFence() {
         return get("blocks/bamboo_fence");
     }
 
     @Override
-    public @NotNull LootBase blocksBambooFenceGate() {
+    public @NotNull Feature.Identity<LootBase> blocksBambooFenceGate() {
         return get("blocks/bamboo_fence_gate");
     }
 
     @Override
-    public @NotNull LootBase blocksBambooHangingSign() {
+    public @NotNull Feature.Identity<LootBase> blocksBambooHangingSign() {
         return get("blocks/bamboo_hanging_sign");
     }
 
     @Override
-    public @NotNull LootBase blocksBambooMosaic() {
+    public @NotNull Feature.Identity<LootBase> blocksBambooMosaic() {
         return get("blocks/bamboo_mosaic");
     }
 
     @Override
-    public @NotNull LootBase blocksBambooMosaicSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksBambooMosaicSlab() {
         return get("blocks/bamboo_mosaic_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksBambooMosaicStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksBambooMosaicStairs() {
         return get("blocks/bamboo_mosaic_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksBambooPlanks() {
+    public @NotNull Feature.Identity<LootBase> blocksBambooPlanks() {
         return get("blocks/bamboo_planks");
     }
 
     @Override
-    public @NotNull LootBase blocksBambooPressurePlate() {
+    public @NotNull Feature.Identity<LootBase> blocksBambooPressurePlate() {
         return get("blocks/bamboo_pressure_plate");
     }
 
     @Override
-    public @NotNull LootBase blocksBambooSapling() {
+    public @NotNull Feature.Identity<LootBase> blocksBambooSapling() {
         return get("blocks/bamboo_sapling");
     }
 
     @Override
-    public @NotNull LootBase blocksBambooSign() {
+    public @NotNull Feature.Identity<LootBase> blocksBambooSign() {
         return get("blocks/bamboo_sign");
     }
 
     @Override
-    public @NotNull LootBase blocksBambooSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksBambooSlab() {
         return get("blocks/bamboo_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksBambooStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksBambooStairs() {
         return get("blocks/bamboo_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksBambooTrapdoor() {
+    public @NotNull Feature.Identity<LootBase> blocksBambooTrapdoor() {
         return get("blocks/bamboo_trapdoor");
     }
 
     @Override
-    public @NotNull LootBase blocksBarrel() {
+    public @NotNull Feature.Identity<LootBase> blocksBarrel() {
         return get("blocks/barrel");
     }
 
     @Override
-    public @NotNull LootBase blocksBasalt() {
+    public @NotNull Feature.Identity<LootBase> blocksBasalt() {
         return get("blocks/basalt");
     }
 
     @Override
-    public @NotNull LootBase blocksBeacon() {
+    public @NotNull Feature.Identity<LootBase> blocksBeacon() {
         return get("blocks/beacon");
     }
 
     @Override
-    public @NotNull LootBase blocksBeeNest() {
+    public @NotNull Feature.Identity<LootBase> blocksBeeNest() {
         return get("blocks/bee_nest");
     }
 
     @Override
-    public @NotNull LootBase blocksBeehive() {
+    public @NotNull Feature.Identity<LootBase> blocksBeehive() {
         return get("blocks/beehive");
     }
 
     @Override
-    public @NotNull LootBase blocksBeetroots() {
+    public @NotNull Feature.Identity<LootBase> blocksBeetroots() {
         return get("blocks/beetroots");
     }
 
     @Override
-    public @NotNull LootBase blocksBell() {
+    public @NotNull Feature.Identity<LootBase> blocksBell() {
         return get("blocks/bell");
     }
 
     @Override
-    public @NotNull LootBase blocksBigDripleaf() {
+    public @NotNull Feature.Identity<LootBase> blocksBigDripleaf() {
         return get("blocks/big_dripleaf");
     }
 
     @Override
-    public @NotNull LootBase blocksBigDripleafStem() {
+    public @NotNull Feature.Identity<LootBase> blocksBigDripleafStem() {
         return get("blocks/big_dripleaf_stem");
     }
 
     @Override
-    public @NotNull LootBase blocksBirchButton() {
+    public @NotNull Feature.Identity<LootBase> blocksBirchButton() {
         return get("blocks/birch_button");
     }
 
     @Override
-    public @NotNull LootBase blocksBirchDoor() {
+    public @NotNull Feature.Identity<LootBase> blocksBirchDoor() {
         return get("blocks/birch_door");
     }
 
     @Override
-    public @NotNull LootBase blocksBirchFence() {
+    public @NotNull Feature.Identity<LootBase> blocksBirchFence() {
         return get("blocks/birch_fence");
     }
 
     @Override
-    public @NotNull LootBase blocksBirchFenceGate() {
+    public @NotNull Feature.Identity<LootBase> blocksBirchFenceGate() {
         return get("blocks/birch_fence_gate");
     }
 
     @Override
-    public @NotNull LootBase blocksBirchHangingSign() {
+    public @NotNull Feature.Identity<LootBase> blocksBirchHangingSign() {
         return get("blocks/birch_hanging_sign");
     }
 
     @Override
-    public @NotNull LootBase blocksBirchLeaves() {
+    public @NotNull Feature.Identity<LootBase> blocksBirchLeaves() {
         return get("blocks/birch_leaves");
     }
 
     @Override
-    public @NotNull LootBase blocksBirchLog() {
+    public @NotNull Feature.Identity<LootBase> blocksBirchLog() {
         return get("blocks/birch_log");
     }
 
     @Override
-    public @NotNull LootBase blocksBirchPlanks() {
+    public @NotNull Feature.Identity<LootBase> blocksBirchPlanks() {
         return get("blocks/birch_planks");
     }
 
     @Override
-    public @NotNull LootBase blocksBirchPressurePlate() {
+    public @NotNull Feature.Identity<LootBase> blocksBirchPressurePlate() {
         return get("blocks/birch_pressure_plate");
     }
 
     @Override
-    public @NotNull LootBase blocksBirchSapling() {
+    public @NotNull Feature.Identity<LootBase> blocksBirchSapling() {
         return get("blocks/birch_sapling");
     }
 
     @Override
-    public @NotNull LootBase blocksBirchSign() {
+    public @NotNull Feature.Identity<LootBase> blocksBirchSign() {
         return get("blocks/birch_sign");
     }
 
     @Override
-    public @NotNull LootBase blocksBirchSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksBirchSlab() {
         return get("blocks/birch_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksBirchStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksBirchStairs() {
         return get("blocks/birch_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksBirchTrapdoor() {
+    public @NotNull Feature.Identity<LootBase> blocksBirchTrapdoor() {
         return get("blocks/birch_trapdoor");
     }
 
     @Override
-    public @NotNull LootBase blocksBirchWood() {
+    public @NotNull Feature.Identity<LootBase> blocksBirchWood() {
         return get("blocks/birch_wood");
     }
 
     @Override
-    public @NotNull LootBase blocksBlackBanner() {
+    public @NotNull Feature.Identity<LootBase> blocksBlackBanner() {
         return get("blocks/black_banner");
     }
 
     @Override
-    public @NotNull LootBase blocksBlackBed() {
+    public @NotNull Feature.Identity<LootBase> blocksBlackBed() {
         return get("blocks/black_bed");
     }
 
     @Override
-    public @NotNull LootBase blocksBlackCandle() {
+    public @NotNull Feature.Identity<LootBase> blocksBlackCandle() {
         return get("blocks/black_candle");
     }
 
     @Override
-    public @NotNull LootBase blocksBlackCandleCake() {
+    public @NotNull Feature.Identity<LootBase> blocksBlackCandleCake() {
         return get("blocks/black_candle_cake");
     }
 
     @Override
-    public @NotNull LootBase blocksBlackCarpet() {
+    public @NotNull Feature.Identity<LootBase> blocksBlackCarpet() {
         return get("blocks/black_carpet");
     }
 
     @Override
-    public @NotNull LootBase blocksBlackConcrete() {
+    public @NotNull Feature.Identity<LootBase> blocksBlackConcrete() {
         return get("blocks/black_concrete");
     }
 
     @Override
-    public @NotNull LootBase blocksBlackConcretePowder() {
+    public @NotNull Feature.Identity<LootBase> blocksBlackConcretePowder() {
         return get("blocks/black_concrete_powder");
     }
 
     @Override
-    public @NotNull LootBase blocksBlackGlazedTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksBlackGlazedTerracotta() {
         return get("blocks/black_glazed_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksBlackShulkerBox() {
+    public @NotNull Feature.Identity<LootBase> blocksBlackShulkerBox() {
         return get("blocks/black_shulker_box");
     }
 
     @Override
-    public @NotNull LootBase blocksBlackStainedGlass() {
+    public @NotNull Feature.Identity<LootBase> blocksBlackStainedGlass() {
         return get("blocks/black_stained_glass");
     }
 
     @Override
-    public @NotNull LootBase blocksBlackStainedGlassPane() {
+    public @NotNull Feature.Identity<LootBase> blocksBlackStainedGlassPane() {
         return get("blocks/black_stained_glass_pane");
     }
 
     @Override
-    public @NotNull LootBase blocksBlackTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksBlackTerracotta() {
         return get("blocks/black_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksBlackWool() {
+    public @NotNull Feature.Identity<LootBase> blocksBlackWool() {
         return get("blocks/black_wool");
     }
 
     @Override
-    public @NotNull LootBase blocksBlackstone() {
+    public @NotNull Feature.Identity<LootBase> blocksBlackstone() {
         return get("blocks/blackstone");
     }
 
     @Override
-    public @NotNull LootBase blocksBlackstoneSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksBlackstoneSlab() {
         return get("blocks/blackstone_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksBlackstoneStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksBlackstoneStairs() {
         return get("blocks/blackstone_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksBlackstoneWall() {
+    public @NotNull Feature.Identity<LootBase> blocksBlackstoneWall() {
         return get("blocks/blackstone_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksBlastFurnace() {
+    public @NotNull Feature.Identity<LootBase> blocksBlastFurnace() {
         return get("blocks/blast_furnace");
     }
 
     @Override
-    public @NotNull LootBase blocksBlueBanner() {
+    public @NotNull Feature.Identity<LootBase> blocksBlueBanner() {
         return get("blocks/blue_banner");
     }
 
     @Override
-    public @NotNull LootBase blocksBlueBed() {
+    public @NotNull Feature.Identity<LootBase> blocksBlueBed() {
         return get("blocks/blue_bed");
     }
 
     @Override
-    public @NotNull LootBase blocksBlueCandle() {
+    public @NotNull Feature.Identity<LootBase> blocksBlueCandle() {
         return get("blocks/blue_candle");
     }
 
     @Override
-    public @NotNull LootBase blocksBlueCandleCake() {
+    public @NotNull Feature.Identity<LootBase> blocksBlueCandleCake() {
         return get("blocks/blue_candle_cake");
     }
 
     @Override
-    public @NotNull LootBase blocksBlueCarpet() {
+    public @NotNull Feature.Identity<LootBase> blocksBlueCarpet() {
         return get("blocks/blue_carpet");
     }
 
     @Override
-    public @NotNull LootBase blocksBlueConcrete() {
+    public @NotNull Feature.Identity<LootBase> blocksBlueConcrete() {
         return get("blocks/blue_concrete");
     }
 
     @Override
-    public @NotNull LootBase blocksBlueConcretePowder() {
+    public @NotNull Feature.Identity<LootBase> blocksBlueConcretePowder() {
         return get("blocks/blue_concrete_powder");
     }
 
     @Override
-    public @NotNull LootBase blocksBlueGlazedTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksBlueGlazedTerracotta() {
         return get("blocks/blue_glazed_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksBlueIce() {
+    public @NotNull Feature.Identity<LootBase> blocksBlueIce() {
         return get("blocks/blue_ice");
     }
 
     @Override
-    public @NotNull LootBase blocksBlueOrchid() {
+    public @NotNull Feature.Identity<LootBase> blocksBlueOrchid() {
         return get("blocks/blue_orchid");
     }
 
     @Override
-    public @NotNull LootBase blocksBlueShulkerBox() {
+    public @NotNull Feature.Identity<LootBase> blocksBlueShulkerBox() {
         return get("blocks/blue_shulker_box");
     }
 
     @Override
-    public @NotNull LootBase blocksBlueStainedGlass() {
+    public @NotNull Feature.Identity<LootBase> blocksBlueStainedGlass() {
         return get("blocks/blue_stained_glass");
     }
 
     @Override
-    public @NotNull LootBase blocksBlueStainedGlassPane() {
+    public @NotNull Feature.Identity<LootBase> blocksBlueStainedGlassPane() {
         return get("blocks/blue_stained_glass_pane");
     }
 
     @Override
-    public @NotNull LootBase blocksBlueTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksBlueTerracotta() {
         return get("blocks/blue_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksBlueWool() {
+    public @NotNull Feature.Identity<LootBase> blocksBlueWool() {
         return get("blocks/blue_wool");
     }
 
     @Override
-    public @NotNull LootBase blocksBoneBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksBoneBlock() {
         return get("blocks/bone_block");
     }
 
     @Override
-    public @NotNull LootBase blocksBookshelf() {
+    public @NotNull Feature.Identity<LootBase> blocksBookshelf() {
         return get("blocks/bookshelf");
     }
 
     @Override
-    public @NotNull LootBase blocksBrainCoral() {
+    public @NotNull Feature.Identity<LootBase> blocksBrainCoral() {
         return get("blocks/brain_coral");
     }
 
     @Override
-    public @NotNull LootBase blocksBrainCoralBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksBrainCoralBlock() {
         return get("blocks/brain_coral_block");
     }
 
     @Override
-    public @NotNull LootBase blocksBrainCoralFan() {
+    public @NotNull Feature.Identity<LootBase> blocksBrainCoralFan() {
         return get("blocks/brain_coral_fan");
     }
 
     @Override
-    public @NotNull LootBase blocksBrewingStand() {
+    public @NotNull Feature.Identity<LootBase> blocksBrewingStand() {
         return get("blocks/brewing_stand");
     }
 
     @Override
-    public @NotNull LootBase blocksBrickSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksBrickSlab() {
         return get("blocks/brick_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksBrickStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksBrickStairs() {
         return get("blocks/brick_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksBrickWall() {
+    public @NotNull Feature.Identity<LootBase> blocksBrickWall() {
         return get("blocks/brick_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksBricks() {
         return get("blocks/bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksBrownBanner() {
+    public @NotNull Feature.Identity<LootBase> blocksBrownBanner() {
         return get("blocks/brown_banner");
     }
 
     @Override
-    public @NotNull LootBase blocksBrownBed() {
+    public @NotNull Feature.Identity<LootBase> blocksBrownBed() {
         return get("blocks/brown_bed");
     }
 
     @Override
-    public @NotNull LootBase blocksBrownCandle() {
+    public @NotNull Feature.Identity<LootBase> blocksBrownCandle() {
         return get("blocks/brown_candle");
     }
 
     @Override
-    public @NotNull LootBase blocksBrownCandleCake() {
+    public @NotNull Feature.Identity<LootBase> blocksBrownCandleCake() {
         return get("blocks/brown_candle_cake");
     }
 
     @Override
-    public @NotNull LootBase blocksBrownCarpet() {
+    public @NotNull Feature.Identity<LootBase> blocksBrownCarpet() {
         return get("blocks/brown_carpet");
     }
 
     @Override
-    public @NotNull LootBase blocksBrownConcrete() {
+    public @NotNull Feature.Identity<LootBase> blocksBrownConcrete() {
         return get("blocks/brown_concrete");
     }
 
     @Override
-    public @NotNull LootBase blocksBrownConcretePowder() {
+    public @NotNull Feature.Identity<LootBase> blocksBrownConcretePowder() {
         return get("blocks/brown_concrete_powder");
     }
 
     @Override
-    public @NotNull LootBase blocksBrownGlazedTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksBrownGlazedTerracotta() {
         return get("blocks/brown_glazed_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksBrownMushroom() {
+    public @NotNull Feature.Identity<LootBase> blocksBrownMushroom() {
         return get("blocks/brown_mushroom");
     }
 
     @Override
-    public @NotNull LootBase blocksBrownMushroomBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksBrownMushroomBlock() {
         return get("blocks/brown_mushroom_block");
     }
 
     @Override
-    public @NotNull LootBase blocksBrownShulkerBox() {
+    public @NotNull Feature.Identity<LootBase> blocksBrownShulkerBox() {
         return get("blocks/brown_shulker_box");
     }
 
     @Override
-    public @NotNull LootBase blocksBrownStainedGlass() {
+    public @NotNull Feature.Identity<LootBase> blocksBrownStainedGlass() {
         return get("blocks/brown_stained_glass");
     }
 
     @Override
-    public @NotNull LootBase blocksBrownStainedGlassPane() {
+    public @NotNull Feature.Identity<LootBase> blocksBrownStainedGlassPane() {
         return get("blocks/brown_stained_glass_pane");
     }
 
     @Override
-    public @NotNull LootBase blocksBrownTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksBrownTerracotta() {
         return get("blocks/brown_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksBrownWool() {
+    public @NotNull Feature.Identity<LootBase> blocksBrownWool() {
         return get("blocks/brown_wool");
     }
 
     @Override
-    public @NotNull LootBase blocksBubbleCoral() {
+    public @NotNull Feature.Identity<LootBase> blocksBubbleCoral() {
         return get("blocks/bubble_coral");
     }
 
     @Override
-    public @NotNull LootBase blocksBubbleCoralBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksBubbleCoralBlock() {
         return get("blocks/bubble_coral_block");
     }
 
     @Override
-    public @NotNull LootBase blocksBubbleCoralFan() {
+    public @NotNull Feature.Identity<LootBase> blocksBubbleCoralFan() {
         return get("blocks/bubble_coral_fan");
     }
 
     @Override
-    public @NotNull LootBase blocksBuddingAmethyst() {
+    public @NotNull Feature.Identity<LootBase> blocksBuddingAmethyst() {
         return get("blocks/budding_amethyst");
     }
 
     @Override
-    public @NotNull LootBase blocksCactus() {
+    public @NotNull Feature.Identity<LootBase> blocksCactus() {
         return get("blocks/cactus");
     }
 
     @Override
-    public @NotNull LootBase blocksCake() {
+    public @NotNull Feature.Identity<LootBase> blocksCake() {
         return get("blocks/cake");
     }
 
     @Override
-    public @NotNull LootBase blocksCalcite() {
+    public @NotNull Feature.Identity<LootBase> blocksCalcite() {
         return get("blocks/calcite");
     }
 
     @Override
-    public @NotNull LootBase blocksCalibratedSculkSensor() {
+    public @NotNull Feature.Identity<LootBase> blocksCalibratedSculkSensor() {
         return get("blocks/calibrated_sculk_sensor");
     }
 
     @Override
-    public @NotNull LootBase blocksCampfire() {
+    public @NotNull Feature.Identity<LootBase> blocksCampfire() {
         return get("blocks/campfire");
     }
 
     @Override
-    public @NotNull LootBase blocksCandle() {
+    public @NotNull Feature.Identity<LootBase> blocksCandle() {
         return get("blocks/candle");
     }
 
     @Override
-    public @NotNull LootBase blocksCandleCake() {
+    public @NotNull Feature.Identity<LootBase> blocksCandleCake() {
         return get("blocks/candle_cake");
     }
 
     @Override
-    public @NotNull LootBase blocksCarrots() {
+    public @NotNull Feature.Identity<LootBase> blocksCarrots() {
         return get("blocks/carrots");
     }
 
     @Override
-    public @NotNull LootBase blocksCartographyTable() {
+    public @NotNull Feature.Identity<LootBase> blocksCartographyTable() {
         return get("blocks/cartography_table");
     }
 
     @Override
-    public @NotNull LootBase blocksCarvedPumpkin() {
+    public @NotNull Feature.Identity<LootBase> blocksCarvedPumpkin() {
         return get("blocks/carved_pumpkin");
     }
 
     @Override
-    public @NotNull LootBase blocksCauldron() {
+    public @NotNull Feature.Identity<LootBase> blocksCauldron() {
         return get("blocks/cauldron");
     }
 
     @Override
-    public @NotNull LootBase blocksCaveVines() {
+    public @NotNull Feature.Identity<LootBase> blocksCaveVines() {
         return get("blocks/cave_vines");
     }
 
     @Override
-    public @NotNull LootBase blocksCaveVinesPlant() {
+    public @NotNull Feature.Identity<LootBase> blocksCaveVinesPlant() {
         return get("blocks/cave_vines_plant");
     }
 
     @Override
-    public @NotNull LootBase blocksChain() {
+    public @NotNull Feature.Identity<LootBase> blocksChain() {
         return get("blocks/chain");
     }
 
     @Override
-    public @NotNull LootBase blocksCherryButton() {
+    public @NotNull Feature.Identity<LootBase> blocksCherryButton() {
         return get("blocks/cherry_button");
     }
 
     @Override
-    public @NotNull LootBase blocksCherryDoor() {
+    public @NotNull Feature.Identity<LootBase> blocksCherryDoor() {
         return get("blocks/cherry_door");
     }
 
     @Override
-    public @NotNull LootBase blocksCherryFence() {
+    public @NotNull Feature.Identity<LootBase> blocksCherryFence() {
         return get("blocks/cherry_fence");
     }
 
     @Override
-    public @NotNull LootBase blocksCherryFenceGate() {
+    public @NotNull Feature.Identity<LootBase> blocksCherryFenceGate() {
         return get("blocks/cherry_fence_gate");
     }
 
     @Override
-    public @NotNull LootBase blocksCherryHangingSign() {
+    public @NotNull Feature.Identity<LootBase> blocksCherryHangingSign() {
         return get("blocks/cherry_hanging_sign");
     }
 
     @Override
-    public @NotNull LootBase blocksCherryLeaves() {
+    public @NotNull Feature.Identity<LootBase> blocksCherryLeaves() {
         return get("blocks/cherry_leaves");
     }
 
     @Override
-    public @NotNull LootBase blocksCherryLog() {
+    public @NotNull Feature.Identity<LootBase> blocksCherryLog() {
         return get("blocks/cherry_log");
     }
 
     @Override
-    public @NotNull LootBase blocksCherryPlanks() {
+    public @NotNull Feature.Identity<LootBase> blocksCherryPlanks() {
         return get("blocks/cherry_planks");
     }
 
     @Override
-    public @NotNull LootBase blocksCherryPressurePlate() {
+    public @NotNull Feature.Identity<LootBase> blocksCherryPressurePlate() {
         return get("blocks/cherry_pressure_plate");
     }
 
     @Override
-    public @NotNull LootBase blocksCherrySapling() {
+    public @NotNull Feature.Identity<LootBase> blocksCherrySapling() {
         return get("blocks/cherry_sapling");
     }
 
     @Override
-    public @NotNull LootBase blocksCherrySign() {
+    public @NotNull Feature.Identity<LootBase> blocksCherrySign() {
         return get("blocks/cherry_sign");
     }
 
     @Override
-    public @NotNull LootBase blocksCherrySlab() {
+    public @NotNull Feature.Identity<LootBase> blocksCherrySlab() {
         return get("blocks/cherry_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksCherryStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksCherryStairs() {
         return get("blocks/cherry_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksCherryTrapdoor() {
+    public @NotNull Feature.Identity<LootBase> blocksCherryTrapdoor() {
         return get("blocks/cherry_trapdoor");
     }
 
     @Override
-    public @NotNull LootBase blocksCherryWood() {
+    public @NotNull Feature.Identity<LootBase> blocksCherryWood() {
         return get("blocks/cherry_wood");
     }
 
     @Override
-    public @NotNull LootBase blocksChest() {
+    public @NotNull Feature.Identity<LootBase> blocksChest() {
         return get("blocks/chest");
     }
 
     @Override
-    public @NotNull LootBase blocksChippedAnvil() {
+    public @NotNull Feature.Identity<LootBase> blocksChippedAnvil() {
         return get("blocks/chipped_anvil");
     }
 
     @Override
-    public @NotNull LootBase blocksChiseledBookshelf() {
+    public @NotNull Feature.Identity<LootBase> blocksChiseledBookshelf() {
         return get("blocks/chiseled_bookshelf");
     }
 
     @Override
-    public @NotNull LootBase blocksChiseledCopper() {
+    public @NotNull Feature.Identity<LootBase> blocksChiseledCopper() {
         return get("blocks/chiseled_copper");
     }
 
     @Override
-    public @NotNull LootBase blocksChiseledDeepslate() {
+    public @NotNull Feature.Identity<LootBase> blocksChiseledDeepslate() {
         return get("blocks/chiseled_deepslate");
     }
 
     @Override
-    public @NotNull LootBase blocksChiseledNetherBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksChiseledNetherBricks() {
         return get("blocks/chiseled_nether_bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksChiseledPolishedBlackstone() {
+    public @NotNull Feature.Identity<LootBase> blocksChiseledPolishedBlackstone() {
         return get("blocks/chiseled_polished_blackstone");
     }
 
     @Override
-    public @NotNull LootBase blocksChiseledQuartzBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksChiseledQuartzBlock() {
         return get("blocks/chiseled_quartz_block");
     }
 
     @Override
-    public @NotNull LootBase blocksChiseledRedSandstone() {
+    public @NotNull Feature.Identity<LootBase> blocksChiseledRedSandstone() {
         return get("blocks/chiseled_red_sandstone");
     }
 
     @Override
-    public @NotNull LootBase blocksChiseledSandstone() {
+    public @NotNull Feature.Identity<LootBase> blocksChiseledSandstone() {
         return get("blocks/chiseled_sandstone");
     }
 
     @Override
-    public @NotNull LootBase blocksChiseledStoneBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksChiseledStoneBricks() {
         return get("blocks/chiseled_stone_bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksChiseledTuff() {
+    public @NotNull Feature.Identity<LootBase> blocksChiseledTuff() {
         return get("blocks/chiseled_tuff");
     }
 
     @Override
-    public @NotNull LootBase blocksChiseledTuffBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksChiseledTuffBricks() {
         return get("blocks/chiseled_tuff_bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksChorusFlower() {
+    public @NotNull Feature.Identity<LootBase> blocksChorusFlower() {
         return get("blocks/chorus_flower");
     }
 
     @Override
-    public @NotNull LootBase blocksChorusPlant() {
+    public @NotNull Feature.Identity<LootBase> blocksChorusPlant() {
         return get("blocks/chorus_plant");
     }
 
     @Override
-    public @NotNull LootBase blocksClay() {
+    public @NotNull Feature.Identity<LootBase> blocksClay() {
         return get("blocks/clay");
     }
 
     @Override
-    public @NotNull LootBase blocksCoalBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksCoalBlock() {
         return get("blocks/coal_block");
     }
 
     @Override
-    public @NotNull LootBase blocksCoalOre() {
+    public @NotNull Feature.Identity<LootBase> blocksCoalOre() {
         return get("blocks/coal_ore");
     }
 
     @Override
-    public @NotNull LootBase blocksCoarseDirt() {
+    public @NotNull Feature.Identity<LootBase> blocksCoarseDirt() {
         return get("blocks/coarse_dirt");
     }
 
     @Override
-    public @NotNull LootBase blocksCobbledDeepslate() {
+    public @NotNull Feature.Identity<LootBase> blocksCobbledDeepslate() {
         return get("blocks/cobbled_deepslate");
     }
 
     @Override
-    public @NotNull LootBase blocksCobbledDeepslateSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksCobbledDeepslateSlab() {
         return get("blocks/cobbled_deepslate_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksCobbledDeepslateStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksCobbledDeepslateStairs() {
         return get("blocks/cobbled_deepslate_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksCobbledDeepslateWall() {
+    public @NotNull Feature.Identity<LootBase> blocksCobbledDeepslateWall() {
         return get("blocks/cobbled_deepslate_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksCobblestone() {
+    public @NotNull Feature.Identity<LootBase> blocksCobblestone() {
         return get("blocks/cobblestone");
     }
 
     @Override
-    public @NotNull LootBase blocksCobblestoneSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksCobblestoneSlab() {
         return get("blocks/cobblestone_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksCobblestoneStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksCobblestoneStairs() {
         return get("blocks/cobblestone_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksCobblestoneWall() {
+    public @NotNull Feature.Identity<LootBase> blocksCobblestoneWall() {
         return get("blocks/cobblestone_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksCobweb() {
+    public @NotNull Feature.Identity<LootBase> blocksCobweb() {
         return get("blocks/cobweb");
     }
 
     @Override
-    public @NotNull LootBase blocksCocoa() {
+    public @NotNull Feature.Identity<LootBase> blocksCocoa() {
         return get("blocks/cocoa");
     }
 
     @Override
-    public @NotNull LootBase blocksComparator() {
+    public @NotNull Feature.Identity<LootBase> blocksComparator() {
         return get("blocks/comparator");
     }
 
     @Override
-    public @NotNull LootBase blocksComposter() {
+    public @NotNull Feature.Identity<LootBase> blocksComposter() {
         return get("blocks/composter");
     }
 
     @Override
-    public @NotNull LootBase blocksConduit() {
+    public @NotNull Feature.Identity<LootBase> blocksConduit() {
         return get("blocks/conduit");
     }
 
     @Override
-    public @NotNull LootBase blocksCopperBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksCopperBlock() {
         return get("blocks/copper_block");
     }
 
     @Override
-    public @NotNull LootBase blocksCopperBulb() {
+    public @NotNull Feature.Identity<LootBase> blocksCopperBulb() {
         return get("blocks/copper_bulb");
     }
 
     @Override
-    public @NotNull LootBase blocksCopperDoor() {
+    public @NotNull Feature.Identity<LootBase> blocksCopperDoor() {
         return get("blocks/copper_door");
     }
 
     @Override
-    public @NotNull LootBase blocksCopperGrate() {
+    public @NotNull Feature.Identity<LootBase> blocksCopperGrate() {
         return get("blocks/copper_grate");
     }
 
     @Override
-    public @NotNull LootBase blocksCopperOre() {
+    public @NotNull Feature.Identity<LootBase> blocksCopperOre() {
         return get("blocks/copper_ore");
     }
 
     @Override
-    public @NotNull LootBase blocksCopperTrapdoor() {
+    public @NotNull Feature.Identity<LootBase> blocksCopperTrapdoor() {
         return get("blocks/copper_trapdoor");
     }
 
     @Override
-    public @NotNull LootBase blocksCornflower() {
+    public @NotNull Feature.Identity<LootBase> blocksCornflower() {
         return get("blocks/cornflower");
     }
 
     @Override
-    public @NotNull LootBase blocksCrackedDeepslateBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksCrackedDeepslateBricks() {
         return get("blocks/cracked_deepslate_bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksCrackedDeepslateTiles() {
+    public @NotNull Feature.Identity<LootBase> blocksCrackedDeepslateTiles() {
         return get("blocks/cracked_deepslate_tiles");
     }
 
     @Override
-    public @NotNull LootBase blocksCrackedNetherBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksCrackedNetherBricks() {
         return get("blocks/cracked_nether_bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksCrackedPolishedBlackstoneBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksCrackedPolishedBlackstoneBricks() {
         return get("blocks/cracked_polished_blackstone_bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksCrackedStoneBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksCrackedStoneBricks() {
         return get("blocks/cracked_stone_bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksCrafter() {
+    public @NotNull Feature.Identity<LootBase> blocksCrafter() {
         return get("blocks/crafter");
     }
 
     @Override
-    public @NotNull LootBase blocksCraftingTable() {
+    public @NotNull Feature.Identity<LootBase> blocksCraftingTable() {
         return get("blocks/crafting_table");
     }
 
     @Override
-    public @NotNull LootBase blocksCreeperHead() {
+    public @NotNull Feature.Identity<LootBase> blocksCreeperHead() {
         return get("blocks/creeper_head");
     }
 
     @Override
-    public @NotNull LootBase blocksCrimsonButton() {
+    public @NotNull Feature.Identity<LootBase> blocksCrimsonButton() {
         return get("blocks/crimson_button");
     }
 
     @Override
-    public @NotNull LootBase blocksCrimsonDoor() {
+    public @NotNull Feature.Identity<LootBase> blocksCrimsonDoor() {
         return get("blocks/crimson_door");
     }
 
     @Override
-    public @NotNull LootBase blocksCrimsonFence() {
+    public @NotNull Feature.Identity<LootBase> blocksCrimsonFence() {
         return get("blocks/crimson_fence");
     }
 
     @Override
-    public @NotNull LootBase blocksCrimsonFenceGate() {
+    public @NotNull Feature.Identity<LootBase> blocksCrimsonFenceGate() {
         return get("blocks/crimson_fence_gate");
     }
 
     @Override
-    public @NotNull LootBase blocksCrimsonFungus() {
+    public @NotNull Feature.Identity<LootBase> blocksCrimsonFungus() {
         return get("blocks/crimson_fungus");
     }
 
     @Override
-    public @NotNull LootBase blocksCrimsonHangingSign() {
+    public @NotNull Feature.Identity<LootBase> blocksCrimsonHangingSign() {
         return get("blocks/crimson_hanging_sign");
     }
 
     @Override
-    public @NotNull LootBase blocksCrimsonHyphae() {
+    public @NotNull Feature.Identity<LootBase> blocksCrimsonHyphae() {
         return get("blocks/crimson_hyphae");
     }
 
     @Override
-    public @NotNull LootBase blocksCrimsonNylium() {
+    public @NotNull Feature.Identity<LootBase> blocksCrimsonNylium() {
         return get("blocks/crimson_nylium");
     }
 
     @Override
-    public @NotNull LootBase blocksCrimsonPlanks() {
+    public @NotNull Feature.Identity<LootBase> blocksCrimsonPlanks() {
         return get("blocks/crimson_planks");
     }
 
     @Override
-    public @NotNull LootBase blocksCrimsonPressurePlate() {
+    public @NotNull Feature.Identity<LootBase> blocksCrimsonPressurePlate() {
         return get("blocks/crimson_pressure_plate");
     }
 
     @Override
-    public @NotNull LootBase blocksCrimsonRoots() {
+    public @NotNull Feature.Identity<LootBase> blocksCrimsonRoots() {
         return get("blocks/crimson_roots");
     }
 
     @Override
-    public @NotNull LootBase blocksCrimsonSign() {
+    public @NotNull Feature.Identity<LootBase> blocksCrimsonSign() {
         return get("blocks/crimson_sign");
     }
 
     @Override
-    public @NotNull LootBase blocksCrimsonSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksCrimsonSlab() {
         return get("blocks/crimson_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksCrimsonStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksCrimsonStairs() {
         return get("blocks/crimson_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksCrimsonStem() {
+    public @NotNull Feature.Identity<LootBase> blocksCrimsonStem() {
         return get("blocks/crimson_stem");
     }
 
     @Override
-    public @NotNull LootBase blocksCrimsonTrapdoor() {
+    public @NotNull Feature.Identity<LootBase> blocksCrimsonTrapdoor() {
         return get("blocks/crimson_trapdoor");
     }
 
     @Override
-    public @NotNull LootBase blocksCryingObsidian() {
+    public @NotNull Feature.Identity<LootBase> blocksCryingObsidian() {
         return get("blocks/crying_obsidian");
     }
 
     @Override
-    public @NotNull LootBase blocksCutCopper() {
+    public @NotNull Feature.Identity<LootBase> blocksCutCopper() {
         return get("blocks/cut_copper");
     }
 
     @Override
-    public @NotNull LootBase blocksCutCopperSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksCutCopperSlab() {
         return get("blocks/cut_copper_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksCutCopperStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksCutCopperStairs() {
         return get("blocks/cut_copper_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksCutRedSandstone() {
+    public @NotNull Feature.Identity<LootBase> blocksCutRedSandstone() {
         return get("blocks/cut_red_sandstone");
     }
 
     @Override
-    public @NotNull LootBase blocksCutRedSandstoneSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksCutRedSandstoneSlab() {
         return get("blocks/cut_red_sandstone_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksCutSandstone() {
+    public @NotNull Feature.Identity<LootBase> blocksCutSandstone() {
         return get("blocks/cut_sandstone");
     }
 
     @Override
-    public @NotNull LootBase blocksCutSandstoneSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksCutSandstoneSlab() {
         return get("blocks/cut_sandstone_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksCyanBanner() {
+    public @NotNull Feature.Identity<LootBase> blocksCyanBanner() {
         return get("blocks/cyan_banner");
     }
 
     @Override
-    public @NotNull LootBase blocksCyanBed() {
+    public @NotNull Feature.Identity<LootBase> blocksCyanBed() {
         return get("blocks/cyan_bed");
     }
 
     @Override
-    public @NotNull LootBase blocksCyanCandle() {
+    public @NotNull Feature.Identity<LootBase> blocksCyanCandle() {
         return get("blocks/cyan_candle");
     }
 
     @Override
-    public @NotNull LootBase blocksCyanCandleCake() {
+    public @NotNull Feature.Identity<LootBase> blocksCyanCandleCake() {
         return get("blocks/cyan_candle_cake");
     }
 
     @Override
-    public @NotNull LootBase blocksCyanCarpet() {
+    public @NotNull Feature.Identity<LootBase> blocksCyanCarpet() {
         return get("blocks/cyan_carpet");
     }
 
     @Override
-    public @NotNull LootBase blocksCyanConcrete() {
+    public @NotNull Feature.Identity<LootBase> blocksCyanConcrete() {
         return get("blocks/cyan_concrete");
     }
 
     @Override
-    public @NotNull LootBase blocksCyanConcretePowder() {
+    public @NotNull Feature.Identity<LootBase> blocksCyanConcretePowder() {
         return get("blocks/cyan_concrete_powder");
     }
 
     @Override
-    public @NotNull LootBase blocksCyanGlazedTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksCyanGlazedTerracotta() {
         return get("blocks/cyan_glazed_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksCyanShulkerBox() {
+    public @NotNull Feature.Identity<LootBase> blocksCyanShulkerBox() {
         return get("blocks/cyan_shulker_box");
     }
 
     @Override
-    public @NotNull LootBase blocksCyanStainedGlass() {
+    public @NotNull Feature.Identity<LootBase> blocksCyanStainedGlass() {
         return get("blocks/cyan_stained_glass");
     }
 
     @Override
-    public @NotNull LootBase blocksCyanStainedGlassPane() {
+    public @NotNull Feature.Identity<LootBase> blocksCyanStainedGlassPane() {
         return get("blocks/cyan_stained_glass_pane");
     }
 
     @Override
-    public @NotNull LootBase blocksCyanTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksCyanTerracotta() {
         return get("blocks/cyan_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksCyanWool() {
+    public @NotNull Feature.Identity<LootBase> blocksCyanWool() {
         return get("blocks/cyan_wool");
     }
 
     @Override
-    public @NotNull LootBase blocksDamagedAnvil() {
+    public @NotNull Feature.Identity<LootBase> blocksDamagedAnvil() {
         return get("blocks/damaged_anvil");
     }
 
     @Override
-    public @NotNull LootBase blocksDandelion() {
+    public @NotNull Feature.Identity<LootBase> blocksDandelion() {
         return get("blocks/dandelion");
     }
 
     @Override
-    public @NotNull LootBase blocksDarkOakButton() {
+    public @NotNull Feature.Identity<LootBase> blocksDarkOakButton() {
         return get("blocks/dark_oak_button");
     }
 
     @Override
-    public @NotNull LootBase blocksDarkOakDoor() {
+    public @NotNull Feature.Identity<LootBase> blocksDarkOakDoor() {
         return get("blocks/dark_oak_door");
     }
 
     @Override
-    public @NotNull LootBase blocksDarkOakFence() {
+    public @NotNull Feature.Identity<LootBase> blocksDarkOakFence() {
         return get("blocks/dark_oak_fence");
     }
 
     @Override
-    public @NotNull LootBase blocksDarkOakFenceGate() {
+    public @NotNull Feature.Identity<LootBase> blocksDarkOakFenceGate() {
         return get("blocks/dark_oak_fence_gate");
     }
 
     @Override
-    public @NotNull LootBase blocksDarkOakHangingSign() {
+    public @NotNull Feature.Identity<LootBase> blocksDarkOakHangingSign() {
         return get("blocks/dark_oak_hanging_sign");
     }
 
     @Override
-    public @NotNull LootBase blocksDarkOakLeaves() {
+    public @NotNull Feature.Identity<LootBase> blocksDarkOakLeaves() {
         return get("blocks/dark_oak_leaves");
     }
 
     @Override
-    public @NotNull LootBase blocksDarkOakLog() {
+    public @NotNull Feature.Identity<LootBase> blocksDarkOakLog() {
         return get("blocks/dark_oak_log");
     }
 
     @Override
-    public @NotNull LootBase blocksDarkOakPlanks() {
+    public @NotNull Feature.Identity<LootBase> blocksDarkOakPlanks() {
         return get("blocks/dark_oak_planks");
     }
 
     @Override
-    public @NotNull LootBase blocksDarkOakPressurePlate() {
+    public @NotNull Feature.Identity<LootBase> blocksDarkOakPressurePlate() {
         return get("blocks/dark_oak_pressure_plate");
     }
 
     @Override
-    public @NotNull LootBase blocksDarkOakSapling() {
+    public @NotNull Feature.Identity<LootBase> blocksDarkOakSapling() {
         return get("blocks/dark_oak_sapling");
     }
 
     @Override
-    public @NotNull LootBase blocksDarkOakSign() {
+    public @NotNull Feature.Identity<LootBase> blocksDarkOakSign() {
         return get("blocks/dark_oak_sign");
     }
 
     @Override
-    public @NotNull LootBase blocksDarkOakSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksDarkOakSlab() {
         return get("blocks/dark_oak_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksDarkOakStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksDarkOakStairs() {
         return get("blocks/dark_oak_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksDarkOakTrapdoor() {
+    public @NotNull Feature.Identity<LootBase> blocksDarkOakTrapdoor() {
         return get("blocks/dark_oak_trapdoor");
     }
 
     @Override
-    public @NotNull LootBase blocksDarkOakWood() {
+    public @NotNull Feature.Identity<LootBase> blocksDarkOakWood() {
         return get("blocks/dark_oak_wood");
     }
 
     @Override
-    public @NotNull LootBase blocksDarkPrismarine() {
+    public @NotNull Feature.Identity<LootBase> blocksDarkPrismarine() {
         return get("blocks/dark_prismarine");
     }
 
     @Override
-    public @NotNull LootBase blocksDarkPrismarineSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksDarkPrismarineSlab() {
         return get("blocks/dark_prismarine_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksDarkPrismarineStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksDarkPrismarineStairs() {
         return get("blocks/dark_prismarine_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksDaylightDetector() {
+    public @NotNull Feature.Identity<LootBase> blocksDaylightDetector() {
         return get("blocks/daylight_detector");
     }
 
     @Override
-    public @NotNull LootBase blocksDeadBrainCoral() {
+    public @NotNull Feature.Identity<LootBase> blocksDeadBrainCoral() {
         return get("blocks/dead_brain_coral");
     }
 
     @Override
-    public @NotNull LootBase blocksDeadBrainCoralBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksDeadBrainCoralBlock() {
         return get("blocks/dead_brain_coral_block");
     }
 
     @Override
-    public @NotNull LootBase blocksDeadBrainCoralFan() {
+    public @NotNull Feature.Identity<LootBase> blocksDeadBrainCoralFan() {
         return get("blocks/dead_brain_coral_fan");
     }
 
     @Override
-    public @NotNull LootBase blocksDeadBubbleCoral() {
+    public @NotNull Feature.Identity<LootBase> blocksDeadBubbleCoral() {
         return get("blocks/dead_bubble_coral");
     }
 
     @Override
-    public @NotNull LootBase blocksDeadBubbleCoralBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksDeadBubbleCoralBlock() {
         return get("blocks/dead_bubble_coral_block");
     }
 
     @Override
-    public @NotNull LootBase blocksDeadBubbleCoralFan() {
+    public @NotNull Feature.Identity<LootBase> blocksDeadBubbleCoralFan() {
         return get("blocks/dead_bubble_coral_fan");
     }
 
     @Override
-    public @NotNull LootBase blocksDeadBush() {
+    public @NotNull Feature.Identity<LootBase> blocksDeadBush() {
         return get("blocks/dead_bush");
     }
 
     @Override
-    public @NotNull LootBase blocksDeadFireCoral() {
+    public @NotNull Feature.Identity<LootBase> blocksDeadFireCoral() {
         return get("blocks/dead_fire_coral");
     }
 
     @Override
-    public @NotNull LootBase blocksDeadFireCoralBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksDeadFireCoralBlock() {
         return get("blocks/dead_fire_coral_block");
     }
 
     @Override
-    public @NotNull LootBase blocksDeadFireCoralFan() {
+    public @NotNull Feature.Identity<LootBase> blocksDeadFireCoralFan() {
         return get("blocks/dead_fire_coral_fan");
     }
 
     @Override
-    public @NotNull LootBase blocksDeadHornCoral() {
+    public @NotNull Feature.Identity<LootBase> blocksDeadHornCoral() {
         return get("blocks/dead_horn_coral");
     }
 
     @Override
-    public @NotNull LootBase blocksDeadHornCoralBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksDeadHornCoralBlock() {
         return get("blocks/dead_horn_coral_block");
     }
 
     @Override
-    public @NotNull LootBase blocksDeadHornCoralFan() {
+    public @NotNull Feature.Identity<LootBase> blocksDeadHornCoralFan() {
         return get("blocks/dead_horn_coral_fan");
     }
 
     @Override
-    public @NotNull LootBase blocksDeadTubeCoral() {
+    public @NotNull Feature.Identity<LootBase> blocksDeadTubeCoral() {
         return get("blocks/dead_tube_coral");
     }
 
     @Override
-    public @NotNull LootBase blocksDeadTubeCoralBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksDeadTubeCoralBlock() {
         return get("blocks/dead_tube_coral_block");
     }
 
     @Override
-    public @NotNull LootBase blocksDeadTubeCoralFan() {
+    public @NotNull Feature.Identity<LootBase> blocksDeadTubeCoralFan() {
         return get("blocks/dead_tube_coral_fan");
     }
 
     @Override
-    public @NotNull LootBase blocksDecoratedPot() {
+    public @NotNull Feature.Identity<LootBase> blocksDecoratedPot() {
         return get("blocks/decorated_pot");
     }
 
     @Override
-    public @NotNull LootBase blocksDeepslate() {
+    public @NotNull Feature.Identity<LootBase> blocksDeepslate() {
         return get("blocks/deepslate");
     }
 
     @Override
-    public @NotNull LootBase blocksDeepslateBrickSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksDeepslateBrickSlab() {
         return get("blocks/deepslate_brick_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksDeepslateBrickStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksDeepslateBrickStairs() {
         return get("blocks/deepslate_brick_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksDeepslateBrickWall() {
+    public @NotNull Feature.Identity<LootBase> blocksDeepslateBrickWall() {
         return get("blocks/deepslate_brick_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksDeepslateBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksDeepslateBricks() {
         return get("blocks/deepslate_bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksDeepslateCoalOre() {
+    public @NotNull Feature.Identity<LootBase> blocksDeepslateCoalOre() {
         return get("blocks/deepslate_coal_ore");
     }
 
     @Override
-    public @NotNull LootBase blocksDeepslateCopperOre() {
+    public @NotNull Feature.Identity<LootBase> blocksDeepslateCopperOre() {
         return get("blocks/deepslate_copper_ore");
     }
 
     @Override
-    public @NotNull LootBase blocksDeepslateDiamondOre() {
+    public @NotNull Feature.Identity<LootBase> blocksDeepslateDiamondOre() {
         return get("blocks/deepslate_diamond_ore");
     }
 
     @Override
-    public @NotNull LootBase blocksDeepslateEmeraldOre() {
+    public @NotNull Feature.Identity<LootBase> blocksDeepslateEmeraldOre() {
         return get("blocks/deepslate_emerald_ore");
     }
 
     @Override
-    public @NotNull LootBase blocksDeepslateGoldOre() {
+    public @NotNull Feature.Identity<LootBase> blocksDeepslateGoldOre() {
         return get("blocks/deepslate_gold_ore");
     }
 
     @Override
-    public @NotNull LootBase blocksDeepslateIronOre() {
+    public @NotNull Feature.Identity<LootBase> blocksDeepslateIronOre() {
         return get("blocks/deepslate_iron_ore");
     }
 
     @Override
-    public @NotNull LootBase blocksDeepslateLapisOre() {
+    public @NotNull Feature.Identity<LootBase> blocksDeepslateLapisOre() {
         return get("blocks/deepslate_lapis_ore");
     }
 
     @Override
-    public @NotNull LootBase blocksDeepslateRedstoneOre() {
+    public @NotNull Feature.Identity<LootBase> blocksDeepslateRedstoneOre() {
         return get("blocks/deepslate_redstone_ore");
     }
 
     @Override
-    public @NotNull LootBase blocksDeepslateTileSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksDeepslateTileSlab() {
         return get("blocks/deepslate_tile_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksDeepslateTileStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksDeepslateTileStairs() {
         return get("blocks/deepslate_tile_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksDeepslateTileWall() {
+    public @NotNull Feature.Identity<LootBase> blocksDeepslateTileWall() {
         return get("blocks/deepslate_tile_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksDeepslateTiles() {
+    public @NotNull Feature.Identity<LootBase> blocksDeepslateTiles() {
         return get("blocks/deepslate_tiles");
     }
 
     @Override
-    public @NotNull LootBase blocksDetectorRail() {
+    public @NotNull Feature.Identity<LootBase> blocksDetectorRail() {
         return get("blocks/detector_rail");
     }
 
     @Override
-    public @NotNull LootBase blocksDiamondBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksDiamondBlock() {
         return get("blocks/diamond_block");
     }
 
     @Override
-    public @NotNull LootBase blocksDiamondOre() {
+    public @NotNull Feature.Identity<LootBase> blocksDiamondOre() {
         return get("blocks/diamond_ore");
     }
 
     @Override
-    public @NotNull LootBase blocksDiorite() {
+    public @NotNull Feature.Identity<LootBase> blocksDiorite() {
         return get("blocks/diorite");
     }
 
     @Override
-    public @NotNull LootBase blocksDioriteSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksDioriteSlab() {
         return get("blocks/diorite_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksDioriteStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksDioriteStairs() {
         return get("blocks/diorite_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksDioriteWall() {
+    public @NotNull Feature.Identity<LootBase> blocksDioriteWall() {
         return get("blocks/diorite_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksDirt() {
+    public @NotNull Feature.Identity<LootBase> blocksDirt() {
         return get("blocks/dirt");
     }
 
     @Override
-    public @NotNull LootBase blocksDirtPath() {
+    public @NotNull Feature.Identity<LootBase> blocksDirtPath() {
         return get("blocks/dirt_path");
     }
 
     @Override
-    public @NotNull LootBase blocksDispenser() {
+    public @NotNull Feature.Identity<LootBase> blocksDispenser() {
         return get("blocks/dispenser");
     }
 
     @Override
-    public @NotNull LootBase blocksDragonEgg() {
+    public @NotNull Feature.Identity<LootBase> blocksDragonEgg() {
         return get("blocks/dragon_egg");
     }
 
     @Override
-    public @NotNull LootBase blocksDragonHead() {
+    public @NotNull Feature.Identity<LootBase> blocksDragonHead() {
         return get("blocks/dragon_head");
     }
 
     @Override
-    public @NotNull LootBase blocksDriedKelpBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksDriedKelpBlock() {
         return get("blocks/dried_kelp_block");
     }
 
     @Override
-    public @NotNull LootBase blocksDripstoneBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksDripstoneBlock() {
         return get("blocks/dripstone_block");
     }
 
     @Override
-    public @NotNull LootBase blocksDropper() {
+    public @NotNull Feature.Identity<LootBase> blocksDropper() {
         return get("blocks/dropper");
     }
 
     @Override
-    public @NotNull LootBase blocksEmeraldBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksEmeraldBlock() {
         return get("blocks/emerald_block");
     }
 
     @Override
-    public @NotNull LootBase blocksEmeraldOre() {
+    public @NotNull Feature.Identity<LootBase> blocksEmeraldOre() {
         return get("blocks/emerald_ore");
     }
 
     @Override
-    public @NotNull LootBase blocksEnchantingTable() {
+    public @NotNull Feature.Identity<LootBase> blocksEnchantingTable() {
         return get("blocks/enchanting_table");
     }
 
     @Override
-    public @NotNull LootBase blocksEndRod() {
+    public @NotNull Feature.Identity<LootBase> blocksEndRod() {
         return get("blocks/end_rod");
     }
 
     @Override
-    public @NotNull LootBase blocksEndStone() {
+    public @NotNull Feature.Identity<LootBase> blocksEndStone() {
         return get("blocks/end_stone");
     }
 
     @Override
-    public @NotNull LootBase blocksEndStoneBrickSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksEndStoneBrickSlab() {
         return get("blocks/end_stone_brick_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksEndStoneBrickStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksEndStoneBrickStairs() {
         return get("blocks/end_stone_brick_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksEndStoneBrickWall() {
+    public @NotNull Feature.Identity<LootBase> blocksEndStoneBrickWall() {
         return get("blocks/end_stone_brick_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksEndStoneBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksEndStoneBricks() {
         return get("blocks/end_stone_bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksEnderChest() {
+    public @NotNull Feature.Identity<LootBase> blocksEnderChest() {
         return get("blocks/ender_chest");
     }
 
     @Override
-    public @NotNull LootBase blocksExposedChiseledCopper() {
+    public @NotNull Feature.Identity<LootBase> blocksExposedChiseledCopper() {
         return get("blocks/exposed_chiseled_copper");
     }
 
     @Override
-    public @NotNull LootBase blocksExposedCopper() {
+    public @NotNull Feature.Identity<LootBase> blocksExposedCopper() {
         return get("blocks/exposed_copper");
     }
 
     @Override
-    public @NotNull LootBase blocksExposedCopperBulb() {
+    public @NotNull Feature.Identity<LootBase> blocksExposedCopperBulb() {
         return get("blocks/exposed_copper_bulb");
     }
 
     @Override
-    public @NotNull LootBase blocksExposedCopperDoor() {
+    public @NotNull Feature.Identity<LootBase> blocksExposedCopperDoor() {
         return get("blocks/exposed_copper_door");
     }
 
     @Override
-    public @NotNull LootBase blocksExposedCopperGrate() {
+    public @NotNull Feature.Identity<LootBase> blocksExposedCopperGrate() {
         return get("blocks/exposed_copper_grate");
     }
 
     @Override
-    public @NotNull LootBase blocksExposedCopperTrapdoor() {
+    public @NotNull Feature.Identity<LootBase> blocksExposedCopperTrapdoor() {
         return get("blocks/exposed_copper_trapdoor");
     }
 
     @Override
-    public @NotNull LootBase blocksExposedCutCopper() {
+    public @NotNull Feature.Identity<LootBase> blocksExposedCutCopper() {
         return get("blocks/exposed_cut_copper");
     }
 
     @Override
-    public @NotNull LootBase blocksExposedCutCopperSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksExposedCutCopperSlab() {
         return get("blocks/exposed_cut_copper_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksExposedCutCopperStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksExposedCutCopperStairs() {
         return get("blocks/exposed_cut_copper_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksFarmland() {
+    public @NotNull Feature.Identity<LootBase> blocksFarmland() {
         return get("blocks/farmland");
     }
 
     @Override
-    public @NotNull LootBase blocksFern() {
+    public @NotNull Feature.Identity<LootBase> blocksFern() {
         return get("blocks/fern");
     }
 
     @Override
-    public @NotNull LootBase blocksFire() {
+    public @NotNull Feature.Identity<LootBase> blocksFire() {
         return get("blocks/fire");
     }
 
     @Override
-    public @NotNull LootBase blocksFireCoral() {
+    public @NotNull Feature.Identity<LootBase> blocksFireCoral() {
         return get("blocks/fire_coral");
     }
 
     @Override
-    public @NotNull LootBase blocksFireCoralBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksFireCoralBlock() {
         return get("blocks/fire_coral_block");
     }
 
     @Override
-    public @NotNull LootBase blocksFireCoralFan() {
+    public @NotNull Feature.Identity<LootBase> blocksFireCoralFan() {
         return get("blocks/fire_coral_fan");
     }
 
     @Override
-    public @NotNull LootBase blocksFletchingTable() {
+    public @NotNull Feature.Identity<LootBase> blocksFletchingTable() {
         return get("blocks/fletching_table");
     }
 
     @Override
-    public @NotNull LootBase blocksFlowerPot() {
+    public @NotNull Feature.Identity<LootBase> blocksFlowerPot() {
         return get("blocks/flower_pot");
     }
 
     @Override
-    public @NotNull LootBase blocksFloweringAzalea() {
+    public @NotNull Feature.Identity<LootBase> blocksFloweringAzalea() {
         return get("blocks/flowering_azalea");
     }
 
     @Override
-    public @NotNull LootBase blocksFloweringAzaleaLeaves() {
+    public @NotNull Feature.Identity<LootBase> blocksFloweringAzaleaLeaves() {
         return get("blocks/flowering_azalea_leaves");
     }
 
     @Override
-    public @NotNull LootBase blocksFrogspawn() {
+    public @NotNull Feature.Identity<LootBase> blocksFrogspawn() {
         return get("blocks/frogspawn");
     }
 
     @Override
-    public @NotNull LootBase blocksFrostedIce() {
+    public @NotNull Feature.Identity<LootBase> blocksFrostedIce() {
         return get("blocks/frosted_ice");
     }
 
     @Override
-    public @NotNull LootBase blocksFurnace() {
+    public @NotNull Feature.Identity<LootBase> blocksFurnace() {
         return get("blocks/furnace");
     }
 
     @Override
-    public @NotNull LootBase blocksGildedBlackstone() {
+    public @NotNull Feature.Identity<LootBase> blocksGildedBlackstone() {
         return get("blocks/gilded_blackstone");
     }
 
     @Override
-    public @NotNull LootBase blocksGlass() {
+    public @NotNull Feature.Identity<LootBase> blocksGlass() {
         return get("blocks/glass");
     }
 
     @Override
-    public @NotNull LootBase blocksGlassPane() {
+    public @NotNull Feature.Identity<LootBase> blocksGlassPane() {
         return get("blocks/glass_pane");
     }
 
     @Override
-    public @NotNull LootBase blocksGlowLichen() {
+    public @NotNull Feature.Identity<LootBase> blocksGlowLichen() {
         return get("blocks/glow_lichen");
     }
 
     @Override
-    public @NotNull LootBase blocksGlowstone() {
+    public @NotNull Feature.Identity<LootBase> blocksGlowstone() {
         return get("blocks/glowstone");
     }
 
     @Override
-    public @NotNull LootBase blocksGoldBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksGoldBlock() {
         return get("blocks/gold_block");
     }
 
     @Override
-    public @NotNull LootBase blocksGoldOre() {
+    public @NotNull Feature.Identity<LootBase> blocksGoldOre() {
         return get("blocks/gold_ore");
     }
 
     @Override
-    public @NotNull LootBase blocksGranite() {
+    public @NotNull Feature.Identity<LootBase> blocksGranite() {
         return get("blocks/granite");
     }
 
     @Override
-    public @NotNull LootBase blocksGraniteSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksGraniteSlab() {
         return get("blocks/granite_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksGraniteStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksGraniteStairs() {
         return get("blocks/granite_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksGraniteWall() {
+    public @NotNull Feature.Identity<LootBase> blocksGraniteWall() {
         return get("blocks/granite_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksGrassBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksGrassBlock() {
         return get("blocks/grass_block");
     }
 
     @Override
-    public @NotNull LootBase blocksGravel() {
+    public @NotNull Feature.Identity<LootBase> blocksGravel() {
         return get("blocks/gravel");
     }
 
     @Override
-    public @NotNull LootBase blocksGrayBanner() {
+    public @NotNull Feature.Identity<LootBase> blocksGrayBanner() {
         return get("blocks/gray_banner");
     }
 
     @Override
-    public @NotNull LootBase blocksGrayBed() {
+    public @NotNull Feature.Identity<LootBase> blocksGrayBed() {
         return get("blocks/gray_bed");
     }
 
     @Override
-    public @NotNull LootBase blocksGrayCandle() {
+    public @NotNull Feature.Identity<LootBase> blocksGrayCandle() {
         return get("blocks/gray_candle");
     }
 
     @Override
-    public @NotNull LootBase blocksGrayCandleCake() {
+    public @NotNull Feature.Identity<LootBase> blocksGrayCandleCake() {
         return get("blocks/gray_candle_cake");
     }
 
     @Override
-    public @NotNull LootBase blocksGrayCarpet() {
+    public @NotNull Feature.Identity<LootBase> blocksGrayCarpet() {
         return get("blocks/gray_carpet");
     }
 
     @Override
-    public @NotNull LootBase blocksGrayConcrete() {
+    public @NotNull Feature.Identity<LootBase> blocksGrayConcrete() {
         return get("blocks/gray_concrete");
     }
 
     @Override
-    public @NotNull LootBase blocksGrayConcretePowder() {
+    public @NotNull Feature.Identity<LootBase> blocksGrayConcretePowder() {
         return get("blocks/gray_concrete_powder");
     }
 
     @Override
-    public @NotNull LootBase blocksGrayGlazedTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksGrayGlazedTerracotta() {
         return get("blocks/gray_glazed_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksGrayShulkerBox() {
+    public @NotNull Feature.Identity<LootBase> blocksGrayShulkerBox() {
         return get("blocks/gray_shulker_box");
     }
 
     @Override
-    public @NotNull LootBase blocksGrayStainedGlass() {
+    public @NotNull Feature.Identity<LootBase> blocksGrayStainedGlass() {
         return get("blocks/gray_stained_glass");
     }
 
     @Override
-    public @NotNull LootBase blocksGrayStainedGlassPane() {
+    public @NotNull Feature.Identity<LootBase> blocksGrayStainedGlassPane() {
         return get("blocks/gray_stained_glass_pane");
     }
 
     @Override
-    public @NotNull LootBase blocksGrayTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksGrayTerracotta() {
         return get("blocks/gray_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksGrayWool() {
+    public @NotNull Feature.Identity<LootBase> blocksGrayWool() {
         return get("blocks/gray_wool");
     }
 
     @Override
-    public @NotNull LootBase blocksGreenBanner() {
+    public @NotNull Feature.Identity<LootBase> blocksGreenBanner() {
         return get("blocks/green_banner");
     }
 
     @Override
-    public @NotNull LootBase blocksGreenBed() {
+    public @NotNull Feature.Identity<LootBase> blocksGreenBed() {
         return get("blocks/green_bed");
     }
 
     @Override
-    public @NotNull LootBase blocksGreenCandle() {
+    public @NotNull Feature.Identity<LootBase> blocksGreenCandle() {
         return get("blocks/green_candle");
     }
 
     @Override
-    public @NotNull LootBase blocksGreenCandleCake() {
+    public @NotNull Feature.Identity<LootBase> blocksGreenCandleCake() {
         return get("blocks/green_candle_cake");
     }
 
     @Override
-    public @NotNull LootBase blocksGreenCarpet() {
+    public @NotNull Feature.Identity<LootBase> blocksGreenCarpet() {
         return get("blocks/green_carpet");
     }
 
     @Override
-    public @NotNull LootBase blocksGreenConcrete() {
+    public @NotNull Feature.Identity<LootBase> blocksGreenConcrete() {
         return get("blocks/green_concrete");
     }
 
     @Override
-    public @NotNull LootBase blocksGreenConcretePowder() {
+    public @NotNull Feature.Identity<LootBase> blocksGreenConcretePowder() {
         return get("blocks/green_concrete_powder");
     }
 
     @Override
-    public @NotNull LootBase blocksGreenGlazedTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksGreenGlazedTerracotta() {
         return get("blocks/green_glazed_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksGreenShulkerBox() {
+    public @NotNull Feature.Identity<LootBase> blocksGreenShulkerBox() {
         return get("blocks/green_shulker_box");
     }
 
     @Override
-    public @NotNull LootBase blocksGreenStainedGlass() {
+    public @NotNull Feature.Identity<LootBase> blocksGreenStainedGlass() {
         return get("blocks/green_stained_glass");
     }
 
     @Override
-    public @NotNull LootBase blocksGreenStainedGlassPane() {
+    public @NotNull Feature.Identity<LootBase> blocksGreenStainedGlassPane() {
         return get("blocks/green_stained_glass_pane");
     }
 
     @Override
-    public @NotNull LootBase blocksGreenTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksGreenTerracotta() {
         return get("blocks/green_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksGreenWool() {
+    public @NotNull Feature.Identity<LootBase> blocksGreenWool() {
         return get("blocks/green_wool");
     }
 
     @Override
-    public @NotNull LootBase blocksGrindstone() {
+    public @NotNull Feature.Identity<LootBase> blocksGrindstone() {
         return get("blocks/grindstone");
     }
 
     @Override
-    public @NotNull LootBase blocksHangingRoots() {
+    public @NotNull Feature.Identity<LootBase> blocksHangingRoots() {
         return get("blocks/hanging_roots");
     }
 
     @Override
-    public @NotNull LootBase blocksHayBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksHayBlock() {
         return get("blocks/hay_block");
     }
 
     @Override
-    public @NotNull LootBase blocksHeavyCore() {
+    public @NotNull Feature.Identity<LootBase> blocksHeavyCore() {
         return get("blocks/heavy_core");
     }
 
     @Override
-    public @NotNull LootBase blocksHeavyWeightedPressurePlate() {
+    public @NotNull Feature.Identity<LootBase> blocksHeavyWeightedPressurePlate() {
         return get("blocks/heavy_weighted_pressure_plate");
     }
 
     @Override
-    public @NotNull LootBase blocksHoneyBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksHoneyBlock() {
         return get("blocks/honey_block");
     }
 
     @Override
-    public @NotNull LootBase blocksHoneycombBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksHoneycombBlock() {
         return get("blocks/honeycomb_block");
     }
 
     @Override
-    public @NotNull LootBase blocksHopper() {
+    public @NotNull Feature.Identity<LootBase> blocksHopper() {
         return get("blocks/hopper");
     }
 
     @Override
-    public @NotNull LootBase blocksHornCoral() {
+    public @NotNull Feature.Identity<LootBase> blocksHornCoral() {
         return get("blocks/horn_coral");
     }
 
     @Override
-    public @NotNull LootBase blocksHornCoralBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksHornCoralBlock() {
         return get("blocks/horn_coral_block");
     }
 
     @Override
-    public @NotNull LootBase blocksHornCoralFan() {
+    public @NotNull Feature.Identity<LootBase> blocksHornCoralFan() {
         return get("blocks/horn_coral_fan");
     }
 
     @Override
-    public @NotNull LootBase blocksIce() {
+    public @NotNull Feature.Identity<LootBase> blocksIce() {
         return get("blocks/ice");
     }
 
     @Override
-    public @NotNull LootBase blocksInfestedChiseledStoneBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksInfestedChiseledStoneBricks() {
         return get("blocks/infested_chiseled_stone_bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksInfestedCobblestone() {
+    public @NotNull Feature.Identity<LootBase> blocksInfestedCobblestone() {
         return get("blocks/infested_cobblestone");
     }
 
     @Override
-    public @NotNull LootBase blocksInfestedCrackedStoneBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksInfestedCrackedStoneBricks() {
         return get("blocks/infested_cracked_stone_bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksInfestedDeepslate() {
+    public @NotNull Feature.Identity<LootBase> blocksInfestedDeepslate() {
         return get("blocks/infested_deepslate");
     }
 
     @Override
-    public @NotNull LootBase blocksInfestedMossyStoneBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksInfestedMossyStoneBricks() {
         return get("blocks/infested_mossy_stone_bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksInfestedStone() {
+    public @NotNull Feature.Identity<LootBase> blocksInfestedStone() {
         return get("blocks/infested_stone");
     }
 
     @Override
-    public @NotNull LootBase blocksInfestedStoneBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksInfestedStoneBricks() {
         return get("blocks/infested_stone_bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksIronBars() {
+    public @NotNull Feature.Identity<LootBase> blocksIronBars() {
         return get("blocks/iron_bars");
     }
 
     @Override
-    public @NotNull LootBase blocksIronBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksIronBlock() {
         return get("blocks/iron_block");
     }
 
     @Override
-    public @NotNull LootBase blocksIronDoor() {
+    public @NotNull Feature.Identity<LootBase> blocksIronDoor() {
         return get("blocks/iron_door");
     }
 
     @Override
-    public @NotNull LootBase blocksIronOre() {
+    public @NotNull Feature.Identity<LootBase> blocksIronOre() {
         return get("blocks/iron_ore");
     }
 
     @Override
-    public @NotNull LootBase blocksIronTrapdoor() {
+    public @NotNull Feature.Identity<LootBase> blocksIronTrapdoor() {
         return get("blocks/iron_trapdoor");
     }
 
     @Override
-    public @NotNull LootBase blocksJackOLantern() {
+    public @NotNull Feature.Identity<LootBase> blocksJackOLantern() {
         return get("blocks/jack_o_lantern");
     }
 
     @Override
-    public @NotNull LootBase blocksJukebox() {
+    public @NotNull Feature.Identity<LootBase> blocksJukebox() {
         return get("blocks/jukebox");
     }
 
     @Override
-    public @NotNull LootBase blocksJungleButton() {
+    public @NotNull Feature.Identity<LootBase> blocksJungleButton() {
         return get("blocks/jungle_button");
     }
 
     @Override
-    public @NotNull LootBase blocksJungleDoor() {
+    public @NotNull Feature.Identity<LootBase> blocksJungleDoor() {
         return get("blocks/jungle_door");
     }
 
     @Override
-    public @NotNull LootBase blocksJungleFence() {
+    public @NotNull Feature.Identity<LootBase> blocksJungleFence() {
         return get("blocks/jungle_fence");
     }
 
     @Override
-    public @NotNull LootBase blocksJungleFenceGate() {
+    public @NotNull Feature.Identity<LootBase> blocksJungleFenceGate() {
         return get("blocks/jungle_fence_gate");
     }
 
     @Override
-    public @NotNull LootBase blocksJungleHangingSign() {
+    public @NotNull Feature.Identity<LootBase> blocksJungleHangingSign() {
         return get("blocks/jungle_hanging_sign");
     }
 
     @Override
-    public @NotNull LootBase blocksJungleLeaves() {
+    public @NotNull Feature.Identity<LootBase> blocksJungleLeaves() {
         return get("blocks/jungle_leaves");
     }
 
     @Override
-    public @NotNull LootBase blocksJungleLog() {
+    public @NotNull Feature.Identity<LootBase> blocksJungleLog() {
         return get("blocks/jungle_log");
     }
 
     @Override
-    public @NotNull LootBase blocksJunglePlanks() {
+    public @NotNull Feature.Identity<LootBase> blocksJunglePlanks() {
         return get("blocks/jungle_planks");
     }
 
     @Override
-    public @NotNull LootBase blocksJunglePressurePlate() {
+    public @NotNull Feature.Identity<LootBase> blocksJunglePressurePlate() {
         return get("blocks/jungle_pressure_plate");
     }
 
     @Override
-    public @NotNull LootBase blocksJungleSapling() {
+    public @NotNull Feature.Identity<LootBase> blocksJungleSapling() {
         return get("blocks/jungle_sapling");
     }
 
     @Override
-    public @NotNull LootBase blocksJungleSign() {
+    public @NotNull Feature.Identity<LootBase> blocksJungleSign() {
         return get("blocks/jungle_sign");
     }
 
     @Override
-    public @NotNull LootBase blocksJungleSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksJungleSlab() {
         return get("blocks/jungle_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksJungleStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksJungleStairs() {
         return get("blocks/jungle_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksJungleTrapdoor() {
+    public @NotNull Feature.Identity<LootBase> blocksJungleTrapdoor() {
         return get("blocks/jungle_trapdoor");
     }
 
     @Override
-    public @NotNull LootBase blocksJungleWood() {
+    public @NotNull Feature.Identity<LootBase> blocksJungleWood() {
         return get("blocks/jungle_wood");
     }
 
     @Override
-    public @NotNull LootBase blocksKelp() {
+    public @NotNull Feature.Identity<LootBase> blocksKelp() {
         return get("blocks/kelp");
     }
 
     @Override
-    public @NotNull LootBase blocksKelpPlant() {
+    public @NotNull Feature.Identity<LootBase> blocksKelpPlant() {
         return get("blocks/kelp_plant");
     }
 
     @Override
-    public @NotNull LootBase blocksLadder() {
+    public @NotNull Feature.Identity<LootBase> blocksLadder() {
         return get("blocks/ladder");
     }
 
     @Override
-    public @NotNull LootBase blocksLantern() {
+    public @NotNull Feature.Identity<LootBase> blocksLantern() {
         return get("blocks/lantern");
     }
 
     @Override
-    public @NotNull LootBase blocksLapisBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksLapisBlock() {
         return get("blocks/lapis_block");
     }
 
     @Override
-    public @NotNull LootBase blocksLapisOre() {
+    public @NotNull Feature.Identity<LootBase> blocksLapisOre() {
         return get("blocks/lapis_ore");
     }
 
     @Override
-    public @NotNull LootBase blocksLargeAmethystBud() {
+    public @NotNull Feature.Identity<LootBase> blocksLargeAmethystBud() {
         return get("blocks/large_amethyst_bud");
     }
 
     @Override
-    public @NotNull LootBase blocksLargeFern() {
+    public @NotNull Feature.Identity<LootBase> blocksLargeFern() {
         return get("blocks/large_fern");
     }
 
     @Override
-    public @NotNull LootBase blocksLavaCauldron() {
+    public @NotNull Feature.Identity<LootBase> blocksLavaCauldron() {
         return get("blocks/lava_cauldron");
     }
 
     @Override
-    public @NotNull LootBase blocksLectern() {
+    public @NotNull Feature.Identity<LootBase> blocksLectern() {
         return get("blocks/lectern");
     }
 
     @Override
-    public @NotNull LootBase blocksLever() {
+    public @NotNull Feature.Identity<LootBase> blocksLever() {
         return get("blocks/lever");
     }
 
     @Override
-    public @NotNull LootBase blocksLightBlueBanner() {
+    public @NotNull Feature.Identity<LootBase> blocksLightBlueBanner() {
         return get("blocks/light_blue_banner");
     }
 
     @Override
-    public @NotNull LootBase blocksLightBlueBed() {
+    public @NotNull Feature.Identity<LootBase> blocksLightBlueBed() {
         return get("blocks/light_blue_bed");
     }
 
     @Override
-    public @NotNull LootBase blocksLightBlueCandle() {
+    public @NotNull Feature.Identity<LootBase> blocksLightBlueCandle() {
         return get("blocks/light_blue_candle");
     }
 
     @Override
-    public @NotNull LootBase blocksLightBlueCandleCake() {
+    public @NotNull Feature.Identity<LootBase> blocksLightBlueCandleCake() {
         return get("blocks/light_blue_candle_cake");
     }
 
     @Override
-    public @NotNull LootBase blocksLightBlueCarpet() {
+    public @NotNull Feature.Identity<LootBase> blocksLightBlueCarpet() {
         return get("blocks/light_blue_carpet");
     }
 
     @Override
-    public @NotNull LootBase blocksLightBlueConcrete() {
+    public @NotNull Feature.Identity<LootBase> blocksLightBlueConcrete() {
         return get("blocks/light_blue_concrete");
     }
 
     @Override
-    public @NotNull LootBase blocksLightBlueConcretePowder() {
+    public @NotNull Feature.Identity<LootBase> blocksLightBlueConcretePowder() {
         return get("blocks/light_blue_concrete_powder");
     }
 
     @Override
-    public @NotNull LootBase blocksLightBlueGlazedTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksLightBlueGlazedTerracotta() {
         return get("blocks/light_blue_glazed_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksLightBlueShulkerBox() {
+    public @NotNull Feature.Identity<LootBase> blocksLightBlueShulkerBox() {
         return get("blocks/light_blue_shulker_box");
     }
 
     @Override
-    public @NotNull LootBase blocksLightBlueStainedGlass() {
+    public @NotNull Feature.Identity<LootBase> blocksLightBlueStainedGlass() {
         return get("blocks/light_blue_stained_glass");
     }
 
     @Override
-    public @NotNull LootBase blocksLightBlueStainedGlassPane() {
+    public @NotNull Feature.Identity<LootBase> blocksLightBlueStainedGlassPane() {
         return get("blocks/light_blue_stained_glass_pane");
     }
 
     @Override
-    public @NotNull LootBase blocksLightBlueTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksLightBlueTerracotta() {
         return get("blocks/light_blue_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksLightBlueWool() {
+    public @NotNull Feature.Identity<LootBase> blocksLightBlueWool() {
         return get("blocks/light_blue_wool");
     }
 
     @Override
-    public @NotNull LootBase blocksLightGrayBanner() {
+    public @NotNull Feature.Identity<LootBase> blocksLightGrayBanner() {
         return get("blocks/light_gray_banner");
     }
 
     @Override
-    public @NotNull LootBase blocksLightGrayBed() {
+    public @NotNull Feature.Identity<LootBase> blocksLightGrayBed() {
         return get("blocks/light_gray_bed");
     }
 
     @Override
-    public @NotNull LootBase blocksLightGrayCandle() {
+    public @NotNull Feature.Identity<LootBase> blocksLightGrayCandle() {
         return get("blocks/light_gray_candle");
     }
 
     @Override
-    public @NotNull LootBase blocksLightGrayCandleCake() {
+    public @NotNull Feature.Identity<LootBase> blocksLightGrayCandleCake() {
         return get("blocks/light_gray_candle_cake");
     }
 
     @Override
-    public @NotNull LootBase blocksLightGrayCarpet() {
+    public @NotNull Feature.Identity<LootBase> blocksLightGrayCarpet() {
         return get("blocks/light_gray_carpet");
     }
 
     @Override
-    public @NotNull LootBase blocksLightGrayConcrete() {
+    public @NotNull Feature.Identity<LootBase> blocksLightGrayConcrete() {
         return get("blocks/light_gray_concrete");
     }
 
     @Override
-    public @NotNull LootBase blocksLightGrayConcretePowder() {
+    public @NotNull Feature.Identity<LootBase> blocksLightGrayConcretePowder() {
         return get("blocks/light_gray_concrete_powder");
     }
 
     @Override
-    public @NotNull LootBase blocksLightGrayGlazedTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksLightGrayGlazedTerracotta() {
         return get("blocks/light_gray_glazed_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksLightGrayShulkerBox() {
+    public @NotNull Feature.Identity<LootBase> blocksLightGrayShulkerBox() {
         return get("blocks/light_gray_shulker_box");
     }
 
     @Override
-    public @NotNull LootBase blocksLightGrayStainedGlass() {
+    public @NotNull Feature.Identity<LootBase> blocksLightGrayStainedGlass() {
         return get("blocks/light_gray_stained_glass");
     }
 
     @Override
-    public @NotNull LootBase blocksLightGrayStainedGlassPane() {
+    public @NotNull Feature.Identity<LootBase> blocksLightGrayStainedGlassPane() {
         return get("blocks/light_gray_stained_glass_pane");
     }
 
     @Override
-    public @NotNull LootBase blocksLightGrayTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksLightGrayTerracotta() {
         return get("blocks/light_gray_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksLightGrayWool() {
+    public @NotNull Feature.Identity<LootBase> blocksLightGrayWool() {
         return get("blocks/light_gray_wool");
     }
 
     @Override
-    public @NotNull LootBase blocksLightWeightedPressurePlate() {
+    public @NotNull Feature.Identity<LootBase> blocksLightWeightedPressurePlate() {
         return get("blocks/light_weighted_pressure_plate");
     }
 
     @Override
-    public @NotNull LootBase blocksLightningRod() {
+    public @NotNull Feature.Identity<LootBase> blocksLightningRod() {
         return get("blocks/lightning_rod");
     }
 
     @Override
-    public @NotNull LootBase blocksLilac() {
+    public @NotNull Feature.Identity<LootBase> blocksLilac() {
         return get("blocks/lilac");
     }
 
     @Override
-    public @NotNull LootBase blocksLilyOfTheValley() {
+    public @NotNull Feature.Identity<LootBase> blocksLilyOfTheValley() {
         return get("blocks/lily_of_the_valley");
     }
 
     @Override
-    public @NotNull LootBase blocksLilyPad() {
+    public @NotNull Feature.Identity<LootBase> blocksLilyPad() {
         return get("blocks/lily_pad");
     }
 
     @Override
-    public @NotNull LootBase blocksLimeBanner() {
+    public @NotNull Feature.Identity<LootBase> blocksLimeBanner() {
         return get("blocks/lime_banner");
     }
 
     @Override
-    public @NotNull LootBase blocksLimeBed() {
+    public @NotNull Feature.Identity<LootBase> blocksLimeBed() {
         return get("blocks/lime_bed");
     }
 
     @Override
-    public @NotNull LootBase blocksLimeCandle() {
+    public @NotNull Feature.Identity<LootBase> blocksLimeCandle() {
         return get("blocks/lime_candle");
     }
 
     @Override
-    public @NotNull LootBase blocksLimeCandleCake() {
+    public @NotNull Feature.Identity<LootBase> blocksLimeCandleCake() {
         return get("blocks/lime_candle_cake");
     }
 
     @Override
-    public @NotNull LootBase blocksLimeCarpet() {
+    public @NotNull Feature.Identity<LootBase> blocksLimeCarpet() {
         return get("blocks/lime_carpet");
     }
 
     @Override
-    public @NotNull LootBase blocksLimeConcrete() {
+    public @NotNull Feature.Identity<LootBase> blocksLimeConcrete() {
         return get("blocks/lime_concrete");
     }
 
     @Override
-    public @NotNull LootBase blocksLimeConcretePowder() {
+    public @NotNull Feature.Identity<LootBase> blocksLimeConcretePowder() {
         return get("blocks/lime_concrete_powder");
     }
 
     @Override
-    public @NotNull LootBase blocksLimeGlazedTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksLimeGlazedTerracotta() {
         return get("blocks/lime_glazed_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksLimeShulkerBox() {
+    public @NotNull Feature.Identity<LootBase> blocksLimeShulkerBox() {
         return get("blocks/lime_shulker_box");
     }
 
     @Override
-    public @NotNull LootBase blocksLimeStainedGlass() {
+    public @NotNull Feature.Identity<LootBase> blocksLimeStainedGlass() {
         return get("blocks/lime_stained_glass");
     }
 
     @Override
-    public @NotNull LootBase blocksLimeStainedGlassPane() {
+    public @NotNull Feature.Identity<LootBase> blocksLimeStainedGlassPane() {
         return get("blocks/lime_stained_glass_pane");
     }
 
     @Override
-    public @NotNull LootBase blocksLimeTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksLimeTerracotta() {
         return get("blocks/lime_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksLimeWool() {
+    public @NotNull Feature.Identity<LootBase> blocksLimeWool() {
         return get("blocks/lime_wool");
     }
 
     @Override
-    public @NotNull LootBase blocksLodestone() {
+    public @NotNull Feature.Identity<LootBase> blocksLodestone() {
         return get("blocks/lodestone");
     }
 
     @Override
-    public @NotNull LootBase blocksLoom() {
+    public @NotNull Feature.Identity<LootBase> blocksLoom() {
         return get("blocks/loom");
     }
 
     @Override
-    public @NotNull LootBase blocksMagentaBanner() {
+    public @NotNull Feature.Identity<LootBase> blocksMagentaBanner() {
         return get("blocks/magenta_banner");
     }
 
     @Override
-    public @NotNull LootBase blocksMagentaBed() {
+    public @NotNull Feature.Identity<LootBase> blocksMagentaBed() {
         return get("blocks/magenta_bed");
     }
 
     @Override
-    public @NotNull LootBase blocksMagentaCandle() {
+    public @NotNull Feature.Identity<LootBase> blocksMagentaCandle() {
         return get("blocks/magenta_candle");
     }
 
     @Override
-    public @NotNull LootBase blocksMagentaCandleCake() {
+    public @NotNull Feature.Identity<LootBase> blocksMagentaCandleCake() {
         return get("blocks/magenta_candle_cake");
     }
 
     @Override
-    public @NotNull LootBase blocksMagentaCarpet() {
+    public @NotNull Feature.Identity<LootBase> blocksMagentaCarpet() {
         return get("blocks/magenta_carpet");
     }
 
     @Override
-    public @NotNull LootBase blocksMagentaConcrete() {
+    public @NotNull Feature.Identity<LootBase> blocksMagentaConcrete() {
         return get("blocks/magenta_concrete");
     }
 
     @Override
-    public @NotNull LootBase blocksMagentaConcretePowder() {
+    public @NotNull Feature.Identity<LootBase> blocksMagentaConcretePowder() {
         return get("blocks/magenta_concrete_powder");
     }
 
     @Override
-    public @NotNull LootBase blocksMagentaGlazedTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksMagentaGlazedTerracotta() {
         return get("blocks/magenta_glazed_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksMagentaShulkerBox() {
+    public @NotNull Feature.Identity<LootBase> blocksMagentaShulkerBox() {
         return get("blocks/magenta_shulker_box");
     }
 
     @Override
-    public @NotNull LootBase blocksMagentaStainedGlass() {
+    public @NotNull Feature.Identity<LootBase> blocksMagentaStainedGlass() {
         return get("blocks/magenta_stained_glass");
     }
 
     @Override
-    public @NotNull LootBase blocksMagentaStainedGlassPane() {
+    public @NotNull Feature.Identity<LootBase> blocksMagentaStainedGlassPane() {
         return get("blocks/magenta_stained_glass_pane");
     }
 
     @Override
-    public @NotNull LootBase blocksMagentaTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksMagentaTerracotta() {
         return get("blocks/magenta_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksMagentaWool() {
+    public @NotNull Feature.Identity<LootBase> blocksMagentaWool() {
         return get("blocks/magenta_wool");
     }
 
     @Override
-    public @NotNull LootBase blocksMagmaBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksMagmaBlock() {
         return get("blocks/magma_block");
     }
 
     @Override
-    public @NotNull LootBase blocksMangroveButton() {
+    public @NotNull Feature.Identity<LootBase> blocksMangroveButton() {
         return get("blocks/mangrove_button");
     }
 
     @Override
-    public @NotNull LootBase blocksMangroveDoor() {
+    public @NotNull Feature.Identity<LootBase> blocksMangroveDoor() {
         return get("blocks/mangrove_door");
     }
 
     @Override
-    public @NotNull LootBase blocksMangroveFence() {
+    public @NotNull Feature.Identity<LootBase> blocksMangroveFence() {
         return get("blocks/mangrove_fence");
     }
 
     @Override
-    public @NotNull LootBase blocksMangroveFenceGate() {
+    public @NotNull Feature.Identity<LootBase> blocksMangroveFenceGate() {
         return get("blocks/mangrove_fence_gate");
     }
 
     @Override
-    public @NotNull LootBase blocksMangroveHangingSign() {
+    public @NotNull Feature.Identity<LootBase> blocksMangroveHangingSign() {
         return get("blocks/mangrove_hanging_sign");
     }
 
     @Override
-    public @NotNull LootBase blocksMangroveLeaves() {
+    public @NotNull Feature.Identity<LootBase> blocksMangroveLeaves() {
         return get("blocks/mangrove_leaves");
     }
 
     @Override
-    public @NotNull LootBase blocksMangroveLog() {
+    public @NotNull Feature.Identity<LootBase> blocksMangroveLog() {
         return get("blocks/mangrove_log");
     }
 
     @Override
-    public @NotNull LootBase blocksMangrovePlanks() {
+    public @NotNull Feature.Identity<LootBase> blocksMangrovePlanks() {
         return get("blocks/mangrove_planks");
     }
 
     @Override
-    public @NotNull LootBase blocksMangrovePressurePlate() {
+    public @NotNull Feature.Identity<LootBase> blocksMangrovePressurePlate() {
         return get("blocks/mangrove_pressure_plate");
     }
 
     @Override
-    public @NotNull LootBase blocksMangrovePropagule() {
+    public @NotNull Feature.Identity<LootBase> blocksMangrovePropagule() {
         return get("blocks/mangrove_propagule");
     }
 
     @Override
-    public @NotNull LootBase blocksMangroveRoots() {
+    public @NotNull Feature.Identity<LootBase> blocksMangroveRoots() {
         return get("blocks/mangrove_roots");
     }
 
     @Override
-    public @NotNull LootBase blocksMangroveSign() {
+    public @NotNull Feature.Identity<LootBase> blocksMangroveSign() {
         return get("blocks/mangrove_sign");
     }
 
     @Override
-    public @NotNull LootBase blocksMangroveSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksMangroveSlab() {
         return get("blocks/mangrove_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksMangroveStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksMangroveStairs() {
         return get("blocks/mangrove_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksMangroveTrapdoor() {
+    public @NotNull Feature.Identity<LootBase> blocksMangroveTrapdoor() {
         return get("blocks/mangrove_trapdoor");
     }
 
     @Override
-    public @NotNull LootBase blocksMangroveWood() {
+    public @NotNull Feature.Identity<LootBase> blocksMangroveWood() {
         return get("blocks/mangrove_wood");
     }
 
     @Override
-    public @NotNull LootBase blocksMediumAmethystBud() {
+    public @NotNull Feature.Identity<LootBase> blocksMediumAmethystBud() {
         return get("blocks/medium_amethyst_bud");
     }
 
     @Override
-    public @NotNull LootBase blocksMelon() {
+    public @NotNull Feature.Identity<LootBase> blocksMelon() {
         return get("blocks/melon");
     }
 
     @Override
-    public @NotNull LootBase blocksMelonStem() {
+    public @NotNull Feature.Identity<LootBase> blocksMelonStem() {
         return get("blocks/melon_stem");
     }
 
     @Override
-    public @NotNull LootBase blocksMossBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksMossBlock() {
         return get("blocks/moss_block");
     }
 
     @Override
-    public @NotNull LootBase blocksMossCarpet() {
+    public @NotNull Feature.Identity<LootBase> blocksMossCarpet() {
         return get("blocks/moss_carpet");
     }
 
     @Override
-    public @NotNull LootBase blocksMossyCobblestone() {
+    public @NotNull Feature.Identity<LootBase> blocksMossyCobblestone() {
         return get("blocks/mossy_cobblestone");
     }
 
     @Override
-    public @NotNull LootBase blocksMossyCobblestoneSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksMossyCobblestoneSlab() {
         return get("blocks/mossy_cobblestone_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksMossyCobblestoneStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksMossyCobblestoneStairs() {
         return get("blocks/mossy_cobblestone_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksMossyCobblestoneWall() {
+    public @NotNull Feature.Identity<LootBase> blocksMossyCobblestoneWall() {
         return get("blocks/mossy_cobblestone_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksMossyStoneBrickSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksMossyStoneBrickSlab() {
         return get("blocks/mossy_stone_brick_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksMossyStoneBrickStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksMossyStoneBrickStairs() {
         return get("blocks/mossy_stone_brick_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksMossyStoneBrickWall() {
+    public @NotNull Feature.Identity<LootBase> blocksMossyStoneBrickWall() {
         return get("blocks/mossy_stone_brick_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksMossyStoneBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksMossyStoneBricks() {
         return get("blocks/mossy_stone_bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksMud() {
+    public @NotNull Feature.Identity<LootBase> blocksMud() {
         return get("blocks/mud");
     }
 
     @Override
-    public @NotNull LootBase blocksMudBrickSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksMudBrickSlab() {
         return get("blocks/mud_brick_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksMudBrickStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksMudBrickStairs() {
         return get("blocks/mud_brick_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksMudBrickWall() {
+    public @NotNull Feature.Identity<LootBase> blocksMudBrickWall() {
         return get("blocks/mud_brick_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksMudBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksMudBricks() {
         return get("blocks/mud_bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksMuddyMangroveRoots() {
+    public @NotNull Feature.Identity<LootBase> blocksMuddyMangroveRoots() {
         return get("blocks/muddy_mangrove_roots");
     }
 
     @Override
-    public @NotNull LootBase blocksMushroomStem() {
+    public @NotNull Feature.Identity<LootBase> blocksMushroomStem() {
         return get("blocks/mushroom_stem");
     }
 
     @Override
-    public @NotNull LootBase blocksMycelium() {
+    public @NotNull Feature.Identity<LootBase> blocksMycelium() {
         return get("blocks/mycelium");
     }
 
     @Override
-    public @NotNull LootBase blocksNetherBrickFence() {
+    public @NotNull Feature.Identity<LootBase> blocksNetherBrickFence() {
         return get("blocks/nether_brick_fence");
     }
 
     @Override
-    public @NotNull LootBase blocksNetherBrickSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksNetherBrickSlab() {
         return get("blocks/nether_brick_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksNetherBrickStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksNetherBrickStairs() {
         return get("blocks/nether_brick_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksNetherBrickWall() {
+    public @NotNull Feature.Identity<LootBase> blocksNetherBrickWall() {
         return get("blocks/nether_brick_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksNetherBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksNetherBricks() {
         return get("blocks/nether_bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksNetherGoldOre() {
+    public @NotNull Feature.Identity<LootBase> blocksNetherGoldOre() {
         return get("blocks/nether_gold_ore");
     }
 
     @Override
-    public @NotNull LootBase blocksNetherPortal() {
+    public @NotNull Feature.Identity<LootBase> blocksNetherPortal() {
         return get("blocks/nether_portal");
     }
 
     @Override
-    public @NotNull LootBase blocksNetherQuartzOre() {
+    public @NotNull Feature.Identity<LootBase> blocksNetherQuartzOre() {
         return get("blocks/nether_quartz_ore");
     }
 
     @Override
-    public @NotNull LootBase blocksNetherSprouts() {
+    public @NotNull Feature.Identity<LootBase> blocksNetherSprouts() {
         return get("blocks/nether_sprouts");
     }
 
     @Override
-    public @NotNull LootBase blocksNetherWart() {
+    public @NotNull Feature.Identity<LootBase> blocksNetherWart() {
         return get("blocks/nether_wart");
     }
 
     @Override
-    public @NotNull LootBase blocksNetherWartBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksNetherWartBlock() {
         return get("blocks/nether_wart_block");
     }
 
     @Override
-    public @NotNull LootBase blocksNetheriteBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksNetheriteBlock() {
         return get("blocks/netherite_block");
     }
 
     @Override
-    public @NotNull LootBase blocksNetherrack() {
+    public @NotNull Feature.Identity<LootBase> blocksNetherrack() {
         return get("blocks/netherrack");
     }
 
     @Override
-    public @NotNull LootBase blocksNoteBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksNoteBlock() {
         return get("blocks/note_block");
     }
 
     @Override
-    public @NotNull LootBase blocksOakButton() {
+    public @NotNull Feature.Identity<LootBase> blocksOakButton() {
         return get("blocks/oak_button");
     }
 
     @Override
-    public @NotNull LootBase blocksOakDoor() {
+    public @NotNull Feature.Identity<LootBase> blocksOakDoor() {
         return get("blocks/oak_door");
     }
 
     @Override
-    public @NotNull LootBase blocksOakFence() {
+    public @NotNull Feature.Identity<LootBase> blocksOakFence() {
         return get("blocks/oak_fence");
     }
 
     @Override
-    public @NotNull LootBase blocksOakFenceGate() {
+    public @NotNull Feature.Identity<LootBase> blocksOakFenceGate() {
         return get("blocks/oak_fence_gate");
     }
 
     @Override
-    public @NotNull LootBase blocksOakHangingSign() {
+    public @NotNull Feature.Identity<LootBase> blocksOakHangingSign() {
         return get("blocks/oak_hanging_sign");
     }
 
     @Override
-    public @NotNull LootBase blocksOakLeaves() {
+    public @NotNull Feature.Identity<LootBase> blocksOakLeaves() {
         return get("blocks/oak_leaves");
     }
 
     @Override
-    public @NotNull LootBase blocksOakLog() {
+    public @NotNull Feature.Identity<LootBase> blocksOakLog() {
         return get("blocks/oak_log");
     }
 
     @Override
-    public @NotNull LootBase blocksOakPlanks() {
+    public @NotNull Feature.Identity<LootBase> blocksOakPlanks() {
         return get("blocks/oak_planks");
     }
 
     @Override
-    public @NotNull LootBase blocksOakPressurePlate() {
+    public @NotNull Feature.Identity<LootBase> blocksOakPressurePlate() {
         return get("blocks/oak_pressure_plate");
     }
 
     @Override
-    public @NotNull LootBase blocksOakSapling() {
+    public @NotNull Feature.Identity<LootBase> blocksOakSapling() {
         return get("blocks/oak_sapling");
     }
 
     @Override
-    public @NotNull LootBase blocksOakSign() {
+    public @NotNull Feature.Identity<LootBase> blocksOakSign() {
         return get("blocks/oak_sign");
     }
 
     @Override
-    public @NotNull LootBase blocksOakSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksOakSlab() {
         return get("blocks/oak_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksOakStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksOakStairs() {
         return get("blocks/oak_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksOakTrapdoor() {
+    public @NotNull Feature.Identity<LootBase> blocksOakTrapdoor() {
         return get("blocks/oak_trapdoor");
     }
 
     @Override
-    public @NotNull LootBase blocksOakWood() {
+    public @NotNull Feature.Identity<LootBase> blocksOakWood() {
         return get("blocks/oak_wood");
     }
 
     @Override
-    public @NotNull LootBase blocksObserver() {
+    public @NotNull Feature.Identity<LootBase> blocksObserver() {
         return get("blocks/observer");
     }
 
     @Override
-    public @NotNull LootBase blocksObsidian() {
+    public @NotNull Feature.Identity<LootBase> blocksObsidian() {
         return get("blocks/obsidian");
     }
 
     @Override
-    public @NotNull LootBase blocksOchreFroglight() {
+    public @NotNull Feature.Identity<LootBase> blocksOchreFroglight() {
         return get("blocks/ochre_froglight");
     }
 
     @Override
-    public @NotNull LootBase blocksOrangeBanner() {
+    public @NotNull Feature.Identity<LootBase> blocksOrangeBanner() {
         return get("blocks/orange_banner");
     }
 
     @Override
-    public @NotNull LootBase blocksOrangeBed() {
+    public @NotNull Feature.Identity<LootBase> blocksOrangeBed() {
         return get("blocks/orange_bed");
     }
 
     @Override
-    public @NotNull LootBase blocksOrangeCandle() {
+    public @NotNull Feature.Identity<LootBase> blocksOrangeCandle() {
         return get("blocks/orange_candle");
     }
 
     @Override
-    public @NotNull LootBase blocksOrangeCandleCake() {
+    public @NotNull Feature.Identity<LootBase> blocksOrangeCandleCake() {
         return get("blocks/orange_candle_cake");
     }
 
     @Override
-    public @NotNull LootBase blocksOrangeCarpet() {
+    public @NotNull Feature.Identity<LootBase> blocksOrangeCarpet() {
         return get("blocks/orange_carpet");
     }
 
     @Override
-    public @NotNull LootBase blocksOrangeConcrete() {
+    public @NotNull Feature.Identity<LootBase> blocksOrangeConcrete() {
         return get("blocks/orange_concrete");
     }
 
     @Override
-    public @NotNull LootBase blocksOrangeConcretePowder() {
+    public @NotNull Feature.Identity<LootBase> blocksOrangeConcretePowder() {
         return get("blocks/orange_concrete_powder");
     }
 
     @Override
-    public @NotNull LootBase blocksOrangeGlazedTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksOrangeGlazedTerracotta() {
         return get("blocks/orange_glazed_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksOrangeShulkerBox() {
+    public @NotNull Feature.Identity<LootBase> blocksOrangeShulkerBox() {
         return get("blocks/orange_shulker_box");
     }
 
     @Override
-    public @NotNull LootBase blocksOrangeStainedGlass() {
+    public @NotNull Feature.Identity<LootBase> blocksOrangeStainedGlass() {
         return get("blocks/orange_stained_glass");
     }
 
     @Override
-    public @NotNull LootBase blocksOrangeStainedGlassPane() {
+    public @NotNull Feature.Identity<LootBase> blocksOrangeStainedGlassPane() {
         return get("blocks/orange_stained_glass_pane");
     }
 
     @Override
-    public @NotNull LootBase blocksOrangeTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksOrangeTerracotta() {
         return get("blocks/orange_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksOrangeTulip() {
+    public @NotNull Feature.Identity<LootBase> blocksOrangeTulip() {
         return get("blocks/orange_tulip");
     }
 
     @Override
-    public @NotNull LootBase blocksOrangeWool() {
+    public @NotNull Feature.Identity<LootBase> blocksOrangeWool() {
         return get("blocks/orange_wool");
     }
 
     @Override
-    public @NotNull LootBase blocksOxeyeDaisy() {
+    public @NotNull Feature.Identity<LootBase> blocksOxeyeDaisy() {
         return get("blocks/oxeye_daisy");
     }
 
     @Override
-    public @NotNull LootBase blocksOxidizedChiseledCopper() {
+    public @NotNull Feature.Identity<LootBase> blocksOxidizedChiseledCopper() {
         return get("blocks/oxidized_chiseled_copper");
     }
 
     @Override
-    public @NotNull LootBase blocksOxidizedCopper() {
+    public @NotNull Feature.Identity<LootBase> blocksOxidizedCopper() {
         return get("blocks/oxidized_copper");
     }
 
     @Override
-    public @NotNull LootBase blocksOxidizedCopperBulb() {
+    public @NotNull Feature.Identity<LootBase> blocksOxidizedCopperBulb() {
         return get("blocks/oxidized_copper_bulb");
     }
 
     @Override
-    public @NotNull LootBase blocksOxidizedCopperDoor() {
+    public @NotNull Feature.Identity<LootBase> blocksOxidizedCopperDoor() {
         return get("blocks/oxidized_copper_door");
     }
 
     @Override
-    public @NotNull LootBase blocksOxidizedCopperGrate() {
+    public @NotNull Feature.Identity<LootBase> blocksOxidizedCopperGrate() {
         return get("blocks/oxidized_copper_grate");
     }
 
     @Override
-    public @NotNull LootBase blocksOxidizedCopperTrapdoor() {
+    public @NotNull Feature.Identity<LootBase> blocksOxidizedCopperTrapdoor() {
         return get("blocks/oxidized_copper_trapdoor");
     }
 
     @Override
-    public @NotNull LootBase blocksOxidizedCutCopper() {
+    public @NotNull Feature.Identity<LootBase> blocksOxidizedCutCopper() {
         return get("blocks/oxidized_cut_copper");
     }
 
     @Override
-    public @NotNull LootBase blocksOxidizedCutCopperSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksOxidizedCutCopperSlab() {
         return get("blocks/oxidized_cut_copper_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksOxidizedCutCopperStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksOxidizedCutCopperStairs() {
         return get("blocks/oxidized_cut_copper_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksPackedIce() {
+    public @NotNull Feature.Identity<LootBase> blocksPackedIce() {
         return get("blocks/packed_ice");
     }
 
     @Override
-    public @NotNull LootBase blocksPackedMud() {
+    public @NotNull Feature.Identity<LootBase> blocksPackedMud() {
         return get("blocks/packed_mud");
     }
 
     @Override
-    public @NotNull LootBase blocksPearlescentFroglight() {
+    public @NotNull Feature.Identity<LootBase> blocksPearlescentFroglight() {
         return get("blocks/pearlescent_froglight");
     }
 
     @Override
-    public @NotNull LootBase blocksPeony() {
+    public @NotNull Feature.Identity<LootBase> blocksPeony() {
         return get("blocks/peony");
     }
 
     @Override
-    public @NotNull LootBase blocksPetrifiedOakSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksPetrifiedOakSlab() {
         return get("blocks/petrified_oak_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksPiglinHead() {
+    public @NotNull Feature.Identity<LootBase> blocksPiglinHead() {
         return get("blocks/piglin_head");
     }
 
     @Override
-    public @NotNull LootBase blocksPinkBanner() {
+    public @NotNull Feature.Identity<LootBase> blocksPinkBanner() {
         return get("blocks/pink_banner");
     }
 
     @Override
-    public @NotNull LootBase blocksPinkBed() {
+    public @NotNull Feature.Identity<LootBase> blocksPinkBed() {
         return get("blocks/pink_bed");
     }
 
     @Override
-    public @NotNull LootBase blocksPinkCandle() {
+    public @NotNull Feature.Identity<LootBase> blocksPinkCandle() {
         return get("blocks/pink_candle");
     }
 
     @Override
-    public @NotNull LootBase blocksPinkCandleCake() {
+    public @NotNull Feature.Identity<LootBase> blocksPinkCandleCake() {
         return get("blocks/pink_candle_cake");
     }
 
     @Override
-    public @NotNull LootBase blocksPinkCarpet() {
+    public @NotNull Feature.Identity<LootBase> blocksPinkCarpet() {
         return get("blocks/pink_carpet");
     }
 
     @Override
-    public @NotNull LootBase blocksPinkConcrete() {
+    public @NotNull Feature.Identity<LootBase> blocksPinkConcrete() {
         return get("blocks/pink_concrete");
     }
 
     @Override
-    public @NotNull LootBase blocksPinkConcretePowder() {
+    public @NotNull Feature.Identity<LootBase> blocksPinkConcretePowder() {
         return get("blocks/pink_concrete_powder");
     }
 
     @Override
-    public @NotNull LootBase blocksPinkGlazedTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksPinkGlazedTerracotta() {
         return get("blocks/pink_glazed_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksPinkPetals() {
+    public @NotNull Feature.Identity<LootBase> blocksPinkPetals() {
         return get("blocks/pink_petals");
     }
 
     @Override
-    public @NotNull LootBase blocksPinkShulkerBox() {
+    public @NotNull Feature.Identity<LootBase> blocksPinkShulkerBox() {
         return get("blocks/pink_shulker_box");
     }
 
     @Override
-    public @NotNull LootBase blocksPinkStainedGlass() {
+    public @NotNull Feature.Identity<LootBase> blocksPinkStainedGlass() {
         return get("blocks/pink_stained_glass");
     }
 
     @Override
-    public @NotNull LootBase blocksPinkStainedGlassPane() {
+    public @NotNull Feature.Identity<LootBase> blocksPinkStainedGlassPane() {
         return get("blocks/pink_stained_glass_pane");
     }
 
     @Override
-    public @NotNull LootBase blocksPinkTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksPinkTerracotta() {
         return get("blocks/pink_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksPinkTulip() {
+    public @NotNull Feature.Identity<LootBase> blocksPinkTulip() {
         return get("blocks/pink_tulip");
     }
 
     @Override
-    public @NotNull LootBase blocksPinkWool() {
+    public @NotNull Feature.Identity<LootBase> blocksPinkWool() {
         return get("blocks/pink_wool");
     }
 
     @Override
-    public @NotNull LootBase blocksPiston() {
+    public @NotNull Feature.Identity<LootBase> blocksPiston() {
         return get("blocks/piston");
     }
 
     @Override
-    public @NotNull LootBase blocksPitcherCrop() {
+    public @NotNull Feature.Identity<LootBase> blocksPitcherCrop() {
         return get("blocks/pitcher_crop");
     }
 
     @Override
-    public @NotNull LootBase blocksPitcherPlant() {
+    public @NotNull Feature.Identity<LootBase> blocksPitcherPlant() {
         return get("blocks/pitcher_plant");
     }
 
     @Override
-    public @NotNull LootBase blocksPlayerHead() {
+    public @NotNull Feature.Identity<LootBase> blocksPlayerHead() {
         return get("blocks/player_head");
     }
 
     @Override
-    public @NotNull LootBase blocksPodzol() {
+    public @NotNull Feature.Identity<LootBase> blocksPodzol() {
         return get("blocks/podzol");
     }
 
     @Override
-    public @NotNull LootBase blocksPointedDripstone() {
+    public @NotNull Feature.Identity<LootBase> blocksPointedDripstone() {
         return get("blocks/pointed_dripstone");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedAndesite() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedAndesite() {
         return get("blocks/polished_andesite");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedAndesiteSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedAndesiteSlab() {
         return get("blocks/polished_andesite_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedAndesiteStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedAndesiteStairs() {
         return get("blocks/polished_andesite_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedBasalt() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedBasalt() {
         return get("blocks/polished_basalt");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedBlackstone() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedBlackstone() {
         return get("blocks/polished_blackstone");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedBlackstoneBrickSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedBlackstoneBrickSlab() {
         return get("blocks/polished_blackstone_brick_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedBlackstoneBrickStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedBlackstoneBrickStairs() {
         return get("blocks/polished_blackstone_brick_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedBlackstoneBrickWall() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedBlackstoneBrickWall() {
         return get("blocks/polished_blackstone_brick_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedBlackstoneBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedBlackstoneBricks() {
         return get("blocks/polished_blackstone_bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedBlackstoneButton() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedBlackstoneButton() {
         return get("blocks/polished_blackstone_button");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedBlackstonePressurePlate() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedBlackstonePressurePlate() {
         return get("blocks/polished_blackstone_pressure_plate");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedBlackstoneSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedBlackstoneSlab() {
         return get("blocks/polished_blackstone_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedBlackstoneStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedBlackstoneStairs() {
         return get("blocks/polished_blackstone_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedBlackstoneWall() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedBlackstoneWall() {
         return get("blocks/polished_blackstone_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedDeepslate() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedDeepslate() {
         return get("blocks/polished_deepslate");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedDeepslateSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedDeepslateSlab() {
         return get("blocks/polished_deepslate_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedDeepslateStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedDeepslateStairs() {
         return get("blocks/polished_deepslate_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedDeepslateWall() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedDeepslateWall() {
         return get("blocks/polished_deepslate_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedDiorite() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedDiorite() {
         return get("blocks/polished_diorite");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedDioriteSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedDioriteSlab() {
         return get("blocks/polished_diorite_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedDioriteStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedDioriteStairs() {
         return get("blocks/polished_diorite_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedGranite() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedGranite() {
         return get("blocks/polished_granite");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedGraniteSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedGraniteSlab() {
         return get("blocks/polished_granite_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedGraniteStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedGraniteStairs() {
         return get("blocks/polished_granite_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedTuff() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedTuff() {
         return get("blocks/polished_tuff");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedTuffSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedTuffSlab() {
         return get("blocks/polished_tuff_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedTuffStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedTuffStairs() {
         return get("blocks/polished_tuff_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksPolishedTuffWall() {
+    public @NotNull Feature.Identity<LootBase> blocksPolishedTuffWall() {
         return get("blocks/polished_tuff_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksPoppy() {
+    public @NotNull Feature.Identity<LootBase> blocksPoppy() {
         return get("blocks/poppy");
     }
 
     @Override
-    public @NotNull LootBase blocksPotatoes() {
+    public @NotNull Feature.Identity<LootBase> blocksPotatoes() {
         return get("blocks/potatoes");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedAcaciaSapling() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedAcaciaSapling() {
         return get("blocks/potted_acacia_sapling");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedAllium() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedAllium() {
         return get("blocks/potted_allium");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedAzaleaBush() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedAzaleaBush() {
         return get("blocks/potted_azalea_bush");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedAzureBluet() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedAzureBluet() {
         return get("blocks/potted_azure_bluet");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedBamboo() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedBamboo() {
         return get("blocks/potted_bamboo");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedBirchSapling() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedBirchSapling() {
         return get("blocks/potted_birch_sapling");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedBlueOrchid() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedBlueOrchid() {
         return get("blocks/potted_blue_orchid");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedBrownMushroom() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedBrownMushroom() {
         return get("blocks/potted_brown_mushroom");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedCactus() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedCactus() {
         return get("blocks/potted_cactus");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedCherrySapling() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedCherrySapling() {
         return get("blocks/potted_cherry_sapling");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedCornflower() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedCornflower() {
         return get("blocks/potted_cornflower");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedCrimsonFungus() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedCrimsonFungus() {
         return get("blocks/potted_crimson_fungus");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedCrimsonRoots() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedCrimsonRoots() {
         return get("blocks/potted_crimson_roots");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedDandelion() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedDandelion() {
         return get("blocks/potted_dandelion");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedDarkOakSapling() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedDarkOakSapling() {
         return get("blocks/potted_dark_oak_sapling");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedDeadBush() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedDeadBush() {
         return get("blocks/potted_dead_bush");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedFern() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedFern() {
         return get("blocks/potted_fern");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedFloweringAzaleaBush() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedFloweringAzaleaBush() {
         return get("blocks/potted_flowering_azalea_bush");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedJungleSapling() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedJungleSapling() {
         return get("blocks/potted_jungle_sapling");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedLilyOfTheValley() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedLilyOfTheValley() {
         return get("blocks/potted_lily_of_the_valley");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedMangrovePropagule() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedMangrovePropagule() {
         return get("blocks/potted_mangrove_propagule");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedOakSapling() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedOakSapling() {
         return get("blocks/potted_oak_sapling");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedOrangeTulip() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedOrangeTulip() {
         return get("blocks/potted_orange_tulip");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedOxeyeDaisy() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedOxeyeDaisy() {
         return get("blocks/potted_oxeye_daisy");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedPinkTulip() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedPinkTulip() {
         return get("blocks/potted_pink_tulip");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedPoppy() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedPoppy() {
         return get("blocks/potted_poppy");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedRedMushroom() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedRedMushroom() {
         return get("blocks/potted_red_mushroom");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedRedTulip() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedRedTulip() {
         return get("blocks/potted_red_tulip");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedSpruceSapling() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedSpruceSapling() {
         return get("blocks/potted_spruce_sapling");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedTorchflower() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedTorchflower() {
         return get("blocks/potted_torchflower");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedWarpedFungus() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedWarpedFungus() {
         return get("blocks/potted_warped_fungus");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedWarpedRoots() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedWarpedRoots() {
         return get("blocks/potted_warped_roots");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedWhiteTulip() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedWhiteTulip() {
         return get("blocks/potted_white_tulip");
     }
 
     @Override
-    public @NotNull LootBase blocksPottedWitherRose() {
+    public @NotNull Feature.Identity<LootBase> blocksPottedWitherRose() {
         return get("blocks/potted_wither_rose");
     }
 
     @Override
-    public @NotNull LootBase blocksPowderSnow() {
+    public @NotNull Feature.Identity<LootBase> blocksPowderSnow() {
         return get("blocks/powder_snow");
     }
 
     @Override
-    public @NotNull LootBase blocksPowderSnowCauldron() {
+    public @NotNull Feature.Identity<LootBase> blocksPowderSnowCauldron() {
         return get("blocks/powder_snow_cauldron");
     }
 
     @Override
-    public @NotNull LootBase blocksPoweredRail() {
+    public @NotNull Feature.Identity<LootBase> blocksPoweredRail() {
         return get("blocks/powered_rail");
     }
 
     @Override
-    public @NotNull LootBase blocksPrismarine() {
+    public @NotNull Feature.Identity<LootBase> blocksPrismarine() {
         return get("blocks/prismarine");
     }
 
     @Override
-    public @NotNull LootBase blocksPrismarineBrickSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksPrismarineBrickSlab() {
         return get("blocks/prismarine_brick_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksPrismarineBrickStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksPrismarineBrickStairs() {
         return get("blocks/prismarine_brick_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksPrismarineBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksPrismarineBricks() {
         return get("blocks/prismarine_bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksPrismarineSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksPrismarineSlab() {
         return get("blocks/prismarine_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksPrismarineStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksPrismarineStairs() {
         return get("blocks/prismarine_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksPrismarineWall() {
+    public @NotNull Feature.Identity<LootBase> blocksPrismarineWall() {
         return get("blocks/prismarine_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksPumpkin() {
+    public @NotNull Feature.Identity<LootBase> blocksPumpkin() {
         return get("blocks/pumpkin");
     }
 
     @Override
-    public @NotNull LootBase blocksPumpkinStem() {
+    public @NotNull Feature.Identity<LootBase> blocksPumpkinStem() {
         return get("blocks/pumpkin_stem");
     }
 
     @Override
-    public @NotNull LootBase blocksPurpleBanner() {
+    public @NotNull Feature.Identity<LootBase> blocksPurpleBanner() {
         return get("blocks/purple_banner");
     }
 
     @Override
-    public @NotNull LootBase blocksPurpleBed() {
+    public @NotNull Feature.Identity<LootBase> blocksPurpleBed() {
         return get("blocks/purple_bed");
     }
 
     @Override
-    public @NotNull LootBase blocksPurpleCandle() {
+    public @NotNull Feature.Identity<LootBase> blocksPurpleCandle() {
         return get("blocks/purple_candle");
     }
 
     @Override
-    public @NotNull LootBase blocksPurpleCandleCake() {
+    public @NotNull Feature.Identity<LootBase> blocksPurpleCandleCake() {
         return get("blocks/purple_candle_cake");
     }
 
     @Override
-    public @NotNull LootBase blocksPurpleCarpet() {
+    public @NotNull Feature.Identity<LootBase> blocksPurpleCarpet() {
         return get("blocks/purple_carpet");
     }
 
     @Override
-    public @NotNull LootBase blocksPurpleConcrete() {
+    public @NotNull Feature.Identity<LootBase> blocksPurpleConcrete() {
         return get("blocks/purple_concrete");
     }
 
     @Override
-    public @NotNull LootBase blocksPurpleConcretePowder() {
+    public @NotNull Feature.Identity<LootBase> blocksPurpleConcretePowder() {
         return get("blocks/purple_concrete_powder");
     }
 
     @Override
-    public @NotNull LootBase blocksPurpleGlazedTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksPurpleGlazedTerracotta() {
         return get("blocks/purple_glazed_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksPurpleShulkerBox() {
+    public @NotNull Feature.Identity<LootBase> blocksPurpleShulkerBox() {
         return get("blocks/purple_shulker_box");
     }
 
     @Override
-    public @NotNull LootBase blocksPurpleStainedGlass() {
+    public @NotNull Feature.Identity<LootBase> blocksPurpleStainedGlass() {
         return get("blocks/purple_stained_glass");
     }
 
     @Override
-    public @NotNull LootBase blocksPurpleStainedGlassPane() {
+    public @NotNull Feature.Identity<LootBase> blocksPurpleStainedGlassPane() {
         return get("blocks/purple_stained_glass_pane");
     }
 
     @Override
-    public @NotNull LootBase blocksPurpleTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksPurpleTerracotta() {
         return get("blocks/purple_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksPurpleWool() {
+    public @NotNull Feature.Identity<LootBase> blocksPurpleWool() {
         return get("blocks/purple_wool");
     }
 
     @Override
-    public @NotNull LootBase blocksPurpurBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksPurpurBlock() {
         return get("blocks/purpur_block");
     }
 
     @Override
-    public @NotNull LootBase blocksPurpurPillar() {
+    public @NotNull Feature.Identity<LootBase> blocksPurpurPillar() {
         return get("blocks/purpur_pillar");
     }
 
     @Override
-    public @NotNull LootBase blocksPurpurSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksPurpurSlab() {
         return get("blocks/purpur_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksPurpurStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksPurpurStairs() {
         return get("blocks/purpur_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksQuartzBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksQuartzBlock() {
         return get("blocks/quartz_block");
     }
 
     @Override
-    public @NotNull LootBase blocksQuartzBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksQuartzBricks() {
         return get("blocks/quartz_bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksQuartzPillar() {
+    public @NotNull Feature.Identity<LootBase> blocksQuartzPillar() {
         return get("blocks/quartz_pillar");
     }
 
     @Override
-    public @NotNull LootBase blocksQuartzSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksQuartzSlab() {
         return get("blocks/quartz_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksQuartzStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksQuartzStairs() {
         return get("blocks/quartz_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksRail() {
+    public @NotNull Feature.Identity<LootBase> blocksRail() {
         return get("blocks/rail");
     }
 
     @Override
-    public @NotNull LootBase blocksRawCopperBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksRawCopperBlock() {
         return get("blocks/raw_copper_block");
     }
 
     @Override
-    public @NotNull LootBase blocksRawGoldBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksRawGoldBlock() {
         return get("blocks/raw_gold_block");
     }
 
     @Override
-    public @NotNull LootBase blocksRawIronBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksRawIronBlock() {
         return get("blocks/raw_iron_block");
     }
 
     @Override
-    public @NotNull LootBase blocksRedBanner() {
+    public @NotNull Feature.Identity<LootBase> blocksRedBanner() {
         return get("blocks/red_banner");
     }
 
     @Override
-    public @NotNull LootBase blocksRedBed() {
+    public @NotNull Feature.Identity<LootBase> blocksRedBed() {
         return get("blocks/red_bed");
     }
 
     @Override
-    public @NotNull LootBase blocksRedCandle() {
+    public @NotNull Feature.Identity<LootBase> blocksRedCandle() {
         return get("blocks/red_candle");
     }
 
     @Override
-    public @NotNull LootBase blocksRedCandleCake() {
+    public @NotNull Feature.Identity<LootBase> blocksRedCandleCake() {
         return get("blocks/red_candle_cake");
     }
 
     @Override
-    public @NotNull LootBase blocksRedCarpet() {
+    public @NotNull Feature.Identity<LootBase> blocksRedCarpet() {
         return get("blocks/red_carpet");
     }
 
     @Override
-    public @NotNull LootBase blocksRedConcrete() {
+    public @NotNull Feature.Identity<LootBase> blocksRedConcrete() {
         return get("blocks/red_concrete");
     }
 
     @Override
-    public @NotNull LootBase blocksRedConcretePowder() {
+    public @NotNull Feature.Identity<LootBase> blocksRedConcretePowder() {
         return get("blocks/red_concrete_powder");
     }
 
     @Override
-    public @NotNull LootBase blocksRedGlazedTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksRedGlazedTerracotta() {
         return get("blocks/red_glazed_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksRedMushroom() {
+    public @NotNull Feature.Identity<LootBase> blocksRedMushroom() {
         return get("blocks/red_mushroom");
     }
 
     @Override
-    public @NotNull LootBase blocksRedMushroomBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksRedMushroomBlock() {
         return get("blocks/red_mushroom_block");
     }
 
     @Override
-    public @NotNull LootBase blocksRedNetherBrickSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksRedNetherBrickSlab() {
         return get("blocks/red_nether_brick_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksRedNetherBrickStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksRedNetherBrickStairs() {
         return get("blocks/red_nether_brick_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksRedNetherBrickWall() {
+    public @NotNull Feature.Identity<LootBase> blocksRedNetherBrickWall() {
         return get("blocks/red_nether_brick_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksRedNetherBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksRedNetherBricks() {
         return get("blocks/red_nether_bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksRedSand() {
+    public @NotNull Feature.Identity<LootBase> blocksRedSand() {
         return get("blocks/red_sand");
     }
 
     @Override
-    public @NotNull LootBase blocksRedSandstone() {
+    public @NotNull Feature.Identity<LootBase> blocksRedSandstone() {
         return get("blocks/red_sandstone");
     }
 
     @Override
-    public @NotNull LootBase blocksRedSandstoneSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksRedSandstoneSlab() {
         return get("blocks/red_sandstone_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksRedSandstoneStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksRedSandstoneStairs() {
         return get("blocks/red_sandstone_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksRedSandstoneWall() {
+    public @NotNull Feature.Identity<LootBase> blocksRedSandstoneWall() {
         return get("blocks/red_sandstone_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksRedShulkerBox() {
+    public @NotNull Feature.Identity<LootBase> blocksRedShulkerBox() {
         return get("blocks/red_shulker_box");
     }
 
     @Override
-    public @NotNull LootBase blocksRedStainedGlass() {
+    public @NotNull Feature.Identity<LootBase> blocksRedStainedGlass() {
         return get("blocks/red_stained_glass");
     }
 
     @Override
-    public @NotNull LootBase blocksRedStainedGlassPane() {
+    public @NotNull Feature.Identity<LootBase> blocksRedStainedGlassPane() {
         return get("blocks/red_stained_glass_pane");
     }
 
     @Override
-    public @NotNull LootBase blocksRedTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksRedTerracotta() {
         return get("blocks/red_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksRedTulip() {
+    public @NotNull Feature.Identity<LootBase> blocksRedTulip() {
         return get("blocks/red_tulip");
     }
 
     @Override
-    public @NotNull LootBase blocksRedWool() {
+    public @NotNull Feature.Identity<LootBase> blocksRedWool() {
         return get("blocks/red_wool");
     }
 
     @Override
-    public @NotNull LootBase blocksRedstoneBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksRedstoneBlock() {
         return get("blocks/redstone_block");
     }
 
     @Override
-    public @NotNull LootBase blocksRedstoneLamp() {
+    public @NotNull Feature.Identity<LootBase> blocksRedstoneLamp() {
         return get("blocks/redstone_lamp");
     }
 
     @Override
-    public @NotNull LootBase blocksRedstoneOre() {
+    public @NotNull Feature.Identity<LootBase> blocksRedstoneOre() {
         return get("blocks/redstone_ore");
     }
 
     @Override
-    public @NotNull LootBase blocksRedstoneTorch() {
+    public @NotNull Feature.Identity<LootBase> blocksRedstoneTorch() {
         return get("blocks/redstone_torch");
     }
 
     @Override
-    public @NotNull LootBase blocksRedstoneWire() {
+    public @NotNull Feature.Identity<LootBase> blocksRedstoneWire() {
         return get("blocks/redstone_wire");
     }
 
     @Override
-    public @NotNull LootBase blocksReinforcedDeepslate() {
+    public @NotNull Feature.Identity<LootBase> blocksReinforcedDeepslate() {
         return get("blocks/reinforced_deepslate");
     }
 
     @Override
-    public @NotNull LootBase blocksRepeater() {
+    public @NotNull Feature.Identity<LootBase> blocksRepeater() {
         return get("blocks/repeater");
     }
 
     @Override
-    public @NotNull LootBase blocksRespawnAnchor() {
+    public @NotNull Feature.Identity<LootBase> blocksRespawnAnchor() {
         return get("blocks/respawn_anchor");
     }
 
     @Override
-    public @NotNull LootBase blocksRootedDirt() {
+    public @NotNull Feature.Identity<LootBase> blocksRootedDirt() {
         return get("blocks/rooted_dirt");
     }
 
     @Override
-    public @NotNull LootBase blocksRoseBush() {
+    public @NotNull Feature.Identity<LootBase> blocksRoseBush() {
         return get("blocks/rose_bush");
     }
 
     @Override
-    public @NotNull LootBase blocksSand() {
+    public @NotNull Feature.Identity<LootBase> blocksSand() {
         return get("blocks/sand");
     }
 
     @Override
-    public @NotNull LootBase blocksSandstone() {
+    public @NotNull Feature.Identity<LootBase> blocksSandstone() {
         return get("blocks/sandstone");
     }
 
     @Override
-    public @NotNull LootBase blocksSandstoneSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksSandstoneSlab() {
         return get("blocks/sandstone_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksSandstoneStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksSandstoneStairs() {
         return get("blocks/sandstone_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksSandstoneWall() {
+    public @NotNull Feature.Identity<LootBase> blocksSandstoneWall() {
         return get("blocks/sandstone_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksScaffolding() {
+    public @NotNull Feature.Identity<LootBase> blocksScaffolding() {
         return get("blocks/scaffolding");
     }
 
     @Override
-    public @NotNull LootBase blocksSculk() {
+    public @NotNull Feature.Identity<LootBase> blocksSculk() {
         return get("blocks/sculk");
     }
 
     @Override
-    public @NotNull LootBase blocksSculkCatalyst() {
+    public @NotNull Feature.Identity<LootBase> blocksSculkCatalyst() {
         return get("blocks/sculk_catalyst");
     }
 
     @Override
-    public @NotNull LootBase blocksSculkSensor() {
+    public @NotNull Feature.Identity<LootBase> blocksSculkSensor() {
         return get("blocks/sculk_sensor");
     }
 
     @Override
-    public @NotNull LootBase blocksSculkShrieker() {
+    public @NotNull Feature.Identity<LootBase> blocksSculkShrieker() {
         return get("blocks/sculk_shrieker");
     }
 
     @Override
-    public @NotNull LootBase blocksSculkVein() {
+    public @NotNull Feature.Identity<LootBase> blocksSculkVein() {
         return get("blocks/sculk_vein");
     }
 
     @Override
-    public @NotNull LootBase blocksSeaLantern() {
+    public @NotNull Feature.Identity<LootBase> blocksSeaLantern() {
         return get("blocks/sea_lantern");
     }
 
     @Override
-    public @NotNull LootBase blocksSeaPickle() {
+    public @NotNull Feature.Identity<LootBase> blocksSeaPickle() {
         return get("blocks/sea_pickle");
     }
 
     @Override
-    public @NotNull LootBase blocksSeagrass() {
+    public @NotNull Feature.Identity<LootBase> blocksSeagrass() {
         return get("blocks/seagrass");
     }
 
     @Override
-    public @NotNull LootBase blocksShortGrass() {
+    public @NotNull Feature.Identity<LootBase> blocksShortGrass() {
         return get("blocks/short_grass");
     }
 
     @Override
-    public @NotNull LootBase blocksShroomlight() {
+    public @NotNull Feature.Identity<LootBase> blocksShroomlight() {
         return get("blocks/shroomlight");
     }
 
     @Override
-    public @NotNull LootBase blocksShulkerBox() {
+    public @NotNull Feature.Identity<LootBase> blocksShulkerBox() {
         return get("blocks/shulker_box");
     }
 
     @Override
-    public @NotNull LootBase blocksSkeletonSkull() {
+    public @NotNull Feature.Identity<LootBase> blocksSkeletonSkull() {
         return get("blocks/skeleton_skull");
     }
 
     @Override
-    public @NotNull LootBase blocksSlimeBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksSlimeBlock() {
         return get("blocks/slime_block");
     }
 
     @Override
-    public @NotNull LootBase blocksSmallAmethystBud() {
+    public @NotNull Feature.Identity<LootBase> blocksSmallAmethystBud() {
         return get("blocks/small_amethyst_bud");
     }
 
     @Override
-    public @NotNull LootBase blocksSmallDripleaf() {
+    public @NotNull Feature.Identity<LootBase> blocksSmallDripleaf() {
         return get("blocks/small_dripleaf");
     }
 
     @Override
-    public @NotNull LootBase blocksSmithingTable() {
+    public @NotNull Feature.Identity<LootBase> blocksSmithingTable() {
         return get("blocks/smithing_table");
     }
 
     @Override
-    public @NotNull LootBase blocksSmoker() {
+    public @NotNull Feature.Identity<LootBase> blocksSmoker() {
         return get("blocks/smoker");
     }
 
     @Override
-    public @NotNull LootBase blocksSmoothBasalt() {
+    public @NotNull Feature.Identity<LootBase> blocksSmoothBasalt() {
         return get("blocks/smooth_basalt");
     }
 
     @Override
-    public @NotNull LootBase blocksSmoothQuartz() {
+    public @NotNull Feature.Identity<LootBase> blocksSmoothQuartz() {
         return get("blocks/smooth_quartz");
     }
 
     @Override
-    public @NotNull LootBase blocksSmoothQuartzSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksSmoothQuartzSlab() {
         return get("blocks/smooth_quartz_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksSmoothQuartzStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksSmoothQuartzStairs() {
         return get("blocks/smooth_quartz_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksSmoothRedSandstone() {
+    public @NotNull Feature.Identity<LootBase> blocksSmoothRedSandstone() {
         return get("blocks/smooth_red_sandstone");
     }
 
     @Override
-    public @NotNull LootBase blocksSmoothRedSandstoneSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksSmoothRedSandstoneSlab() {
         return get("blocks/smooth_red_sandstone_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksSmoothRedSandstoneStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksSmoothRedSandstoneStairs() {
         return get("blocks/smooth_red_sandstone_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksSmoothSandstone() {
+    public @NotNull Feature.Identity<LootBase> blocksSmoothSandstone() {
         return get("blocks/smooth_sandstone");
     }
 
     @Override
-    public @NotNull LootBase blocksSmoothSandstoneSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksSmoothSandstoneSlab() {
         return get("blocks/smooth_sandstone_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksSmoothSandstoneStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksSmoothSandstoneStairs() {
         return get("blocks/smooth_sandstone_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksSmoothStone() {
+    public @NotNull Feature.Identity<LootBase> blocksSmoothStone() {
         return get("blocks/smooth_stone");
     }
 
     @Override
-    public @NotNull LootBase blocksSmoothStoneSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksSmoothStoneSlab() {
         return get("blocks/smooth_stone_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksSnifferEgg() {
+    public @NotNull Feature.Identity<LootBase> blocksSnifferEgg() {
         return get("blocks/sniffer_egg");
     }
 
     @Override
-    public @NotNull LootBase blocksSnow() {
+    public @NotNull Feature.Identity<LootBase> blocksSnow() {
         return get("blocks/snow");
     }
 
     @Override
-    public @NotNull LootBase blocksSnowBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksSnowBlock() {
         return get("blocks/snow_block");
     }
 
     @Override
-    public @NotNull LootBase blocksSoulCampfire() {
+    public @NotNull Feature.Identity<LootBase> blocksSoulCampfire() {
         return get("blocks/soul_campfire");
     }
 
     @Override
-    public @NotNull LootBase blocksSoulFire() {
+    public @NotNull Feature.Identity<LootBase> blocksSoulFire() {
         return get("blocks/soul_fire");
     }
 
     @Override
-    public @NotNull LootBase blocksSoulLantern() {
+    public @NotNull Feature.Identity<LootBase> blocksSoulLantern() {
         return get("blocks/soul_lantern");
     }
 
     @Override
-    public @NotNull LootBase blocksSoulSand() {
+    public @NotNull Feature.Identity<LootBase> blocksSoulSand() {
         return get("blocks/soul_sand");
     }
 
     @Override
-    public @NotNull LootBase blocksSoulSoil() {
+    public @NotNull Feature.Identity<LootBase> blocksSoulSoil() {
         return get("blocks/soul_soil");
     }
 
     @Override
-    public @NotNull LootBase blocksSoulTorch() {
+    public @NotNull Feature.Identity<LootBase> blocksSoulTorch() {
         return get("blocks/soul_torch");
     }
 
     @Override
-    public @NotNull LootBase blocksSpawner() {
+    public @NotNull Feature.Identity<LootBase> blocksSpawner() {
         return get("blocks/spawner");
     }
 
     @Override
-    public @NotNull LootBase blocksSponge() {
+    public @NotNull Feature.Identity<LootBase> blocksSponge() {
         return get("blocks/sponge");
     }
 
     @Override
-    public @NotNull LootBase blocksSporeBlossom() {
+    public @NotNull Feature.Identity<LootBase> blocksSporeBlossom() {
         return get("blocks/spore_blossom");
     }
 
     @Override
-    public @NotNull LootBase blocksSpruceButton() {
+    public @NotNull Feature.Identity<LootBase> blocksSpruceButton() {
         return get("blocks/spruce_button");
     }
 
     @Override
-    public @NotNull LootBase blocksSpruceDoor() {
+    public @NotNull Feature.Identity<LootBase> blocksSpruceDoor() {
         return get("blocks/spruce_door");
     }
 
     @Override
-    public @NotNull LootBase blocksSpruceFence() {
+    public @NotNull Feature.Identity<LootBase> blocksSpruceFence() {
         return get("blocks/spruce_fence");
     }
 
     @Override
-    public @NotNull LootBase blocksSpruceFenceGate() {
+    public @NotNull Feature.Identity<LootBase> blocksSpruceFenceGate() {
         return get("blocks/spruce_fence_gate");
     }
 
     @Override
-    public @NotNull LootBase blocksSpruceHangingSign() {
+    public @NotNull Feature.Identity<LootBase> blocksSpruceHangingSign() {
         return get("blocks/spruce_hanging_sign");
     }
 
     @Override
-    public @NotNull LootBase blocksSpruceLeaves() {
+    public @NotNull Feature.Identity<LootBase> blocksSpruceLeaves() {
         return get("blocks/spruce_leaves");
     }
 
     @Override
-    public @NotNull LootBase blocksSpruceLog() {
+    public @NotNull Feature.Identity<LootBase> blocksSpruceLog() {
         return get("blocks/spruce_log");
     }
 
     @Override
-    public @NotNull LootBase blocksSprucePlanks() {
+    public @NotNull Feature.Identity<LootBase> blocksSprucePlanks() {
         return get("blocks/spruce_planks");
     }
 
     @Override
-    public @NotNull LootBase blocksSprucePressurePlate() {
+    public @NotNull Feature.Identity<LootBase> blocksSprucePressurePlate() {
         return get("blocks/spruce_pressure_plate");
     }
 
     @Override
-    public @NotNull LootBase blocksSpruceSapling() {
+    public @NotNull Feature.Identity<LootBase> blocksSpruceSapling() {
         return get("blocks/spruce_sapling");
     }
 
     @Override
-    public @NotNull LootBase blocksSpruceSign() {
+    public @NotNull Feature.Identity<LootBase> blocksSpruceSign() {
         return get("blocks/spruce_sign");
     }
 
     @Override
-    public @NotNull LootBase blocksSpruceSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksSpruceSlab() {
         return get("blocks/spruce_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksSpruceStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksSpruceStairs() {
         return get("blocks/spruce_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksSpruceTrapdoor() {
+    public @NotNull Feature.Identity<LootBase> blocksSpruceTrapdoor() {
         return get("blocks/spruce_trapdoor");
     }
 
     @Override
-    public @NotNull LootBase blocksSpruceWood() {
+    public @NotNull Feature.Identity<LootBase> blocksSpruceWood() {
         return get("blocks/spruce_wood");
     }
 
     @Override
-    public @NotNull LootBase blocksStickyPiston() {
+    public @NotNull Feature.Identity<LootBase> blocksStickyPiston() {
         return get("blocks/sticky_piston");
     }
 
     @Override
-    public @NotNull LootBase blocksStone() {
+    public @NotNull Feature.Identity<LootBase> blocksStone() {
         return get("blocks/stone");
     }
 
     @Override
-    public @NotNull LootBase blocksStoneBrickSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksStoneBrickSlab() {
         return get("blocks/stone_brick_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksStoneBrickStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksStoneBrickStairs() {
         return get("blocks/stone_brick_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksStoneBrickWall() {
+    public @NotNull Feature.Identity<LootBase> blocksStoneBrickWall() {
         return get("blocks/stone_brick_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksStoneBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksStoneBricks() {
         return get("blocks/stone_bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksStoneButton() {
+    public @NotNull Feature.Identity<LootBase> blocksStoneButton() {
         return get("blocks/stone_button");
     }
 
     @Override
-    public @NotNull LootBase blocksStonePressurePlate() {
+    public @NotNull Feature.Identity<LootBase> blocksStonePressurePlate() {
         return get("blocks/stone_pressure_plate");
     }
 
     @Override
-    public @NotNull LootBase blocksStoneSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksStoneSlab() {
         return get("blocks/stone_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksStoneStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksStoneStairs() {
         return get("blocks/stone_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksStonecutter() {
+    public @NotNull Feature.Identity<LootBase> blocksStonecutter() {
         return get("blocks/stonecutter");
     }
 
     @Override
-    public @NotNull LootBase blocksStrippedAcaciaLog() {
+    public @NotNull Feature.Identity<LootBase> blocksStrippedAcaciaLog() {
         return get("blocks/stripped_acacia_log");
     }
 
     @Override
-    public @NotNull LootBase blocksStrippedAcaciaWood() {
+    public @NotNull Feature.Identity<LootBase> blocksStrippedAcaciaWood() {
         return get("blocks/stripped_acacia_wood");
     }
 
     @Override
-    public @NotNull LootBase blocksStrippedBambooBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksStrippedBambooBlock() {
         return get("blocks/stripped_bamboo_block");
     }
 
     @Override
-    public @NotNull LootBase blocksStrippedBirchLog() {
+    public @NotNull Feature.Identity<LootBase> blocksStrippedBirchLog() {
         return get("blocks/stripped_birch_log");
     }
 
     @Override
-    public @NotNull LootBase blocksStrippedBirchWood() {
+    public @NotNull Feature.Identity<LootBase> blocksStrippedBirchWood() {
         return get("blocks/stripped_birch_wood");
     }
 
     @Override
-    public @NotNull LootBase blocksStrippedCherryLog() {
+    public @NotNull Feature.Identity<LootBase> blocksStrippedCherryLog() {
         return get("blocks/stripped_cherry_log");
     }
 
     @Override
-    public @NotNull LootBase blocksStrippedCherryWood() {
+    public @NotNull Feature.Identity<LootBase> blocksStrippedCherryWood() {
         return get("blocks/stripped_cherry_wood");
     }
 
     @Override
-    public @NotNull LootBase blocksStrippedCrimsonHyphae() {
+    public @NotNull Feature.Identity<LootBase> blocksStrippedCrimsonHyphae() {
         return get("blocks/stripped_crimson_hyphae");
     }
 
     @Override
-    public @NotNull LootBase blocksStrippedCrimsonStem() {
+    public @NotNull Feature.Identity<LootBase> blocksStrippedCrimsonStem() {
         return get("blocks/stripped_crimson_stem");
     }
 
     @Override
-    public @NotNull LootBase blocksStrippedDarkOakLog() {
+    public @NotNull Feature.Identity<LootBase> blocksStrippedDarkOakLog() {
         return get("blocks/stripped_dark_oak_log");
     }
 
     @Override
-    public @NotNull LootBase blocksStrippedDarkOakWood() {
+    public @NotNull Feature.Identity<LootBase> blocksStrippedDarkOakWood() {
         return get("blocks/stripped_dark_oak_wood");
     }
 
     @Override
-    public @NotNull LootBase blocksStrippedJungleLog() {
+    public @NotNull Feature.Identity<LootBase> blocksStrippedJungleLog() {
         return get("blocks/stripped_jungle_log");
     }
 
     @Override
-    public @NotNull LootBase blocksStrippedJungleWood() {
+    public @NotNull Feature.Identity<LootBase> blocksStrippedJungleWood() {
         return get("blocks/stripped_jungle_wood");
     }
 
     @Override
-    public @NotNull LootBase blocksStrippedMangroveLog() {
+    public @NotNull Feature.Identity<LootBase> blocksStrippedMangroveLog() {
         return get("blocks/stripped_mangrove_log");
     }
 
     @Override
-    public @NotNull LootBase blocksStrippedMangroveWood() {
+    public @NotNull Feature.Identity<LootBase> blocksStrippedMangroveWood() {
         return get("blocks/stripped_mangrove_wood");
     }
 
     @Override
-    public @NotNull LootBase blocksStrippedOakLog() {
+    public @NotNull Feature.Identity<LootBase> blocksStrippedOakLog() {
         return get("blocks/stripped_oak_log");
     }
 
     @Override
-    public @NotNull LootBase blocksStrippedOakWood() {
+    public @NotNull Feature.Identity<LootBase> blocksStrippedOakWood() {
         return get("blocks/stripped_oak_wood");
     }
 
     @Override
-    public @NotNull LootBase blocksStrippedSpruceLog() {
+    public @NotNull Feature.Identity<LootBase> blocksStrippedSpruceLog() {
         return get("blocks/stripped_spruce_log");
     }
 
     @Override
-    public @NotNull LootBase blocksStrippedSpruceWood() {
+    public @NotNull Feature.Identity<LootBase> blocksStrippedSpruceWood() {
         return get("blocks/stripped_spruce_wood");
     }
 
     @Override
-    public @NotNull LootBase blocksStrippedWarpedHyphae() {
+    public @NotNull Feature.Identity<LootBase> blocksStrippedWarpedHyphae() {
         return get("blocks/stripped_warped_hyphae");
     }
 
     @Override
-    public @NotNull LootBase blocksStrippedWarpedStem() {
+    public @NotNull Feature.Identity<LootBase> blocksStrippedWarpedStem() {
         return get("blocks/stripped_warped_stem");
     }
 
     @Override
-    public @NotNull LootBase blocksSugarCane() {
+    public @NotNull Feature.Identity<LootBase> blocksSugarCane() {
         return get("blocks/sugar_cane");
     }
 
     @Override
-    public @NotNull LootBase blocksSunflower() {
+    public @NotNull Feature.Identity<LootBase> blocksSunflower() {
         return get("blocks/sunflower");
     }
 
     @Override
-    public @NotNull LootBase blocksSuspiciousGravel() {
+    public @NotNull Feature.Identity<LootBase> blocksSuspiciousGravel() {
         return get("blocks/suspicious_gravel");
     }
 
     @Override
-    public @NotNull LootBase blocksSuspiciousSand() {
+    public @NotNull Feature.Identity<LootBase> blocksSuspiciousSand() {
         return get("blocks/suspicious_sand");
     }
 
     @Override
-    public @NotNull LootBase blocksSweetBerryBush() {
+    public @NotNull Feature.Identity<LootBase> blocksSweetBerryBush() {
         return get("blocks/sweet_berry_bush");
     }
 
     @Override
-    public @NotNull LootBase blocksTallGrass() {
+    public @NotNull Feature.Identity<LootBase> blocksTallGrass() {
         return get("blocks/tall_grass");
     }
 
     @Override
-    public @NotNull LootBase blocksTallSeagrass() {
+    public @NotNull Feature.Identity<LootBase> blocksTallSeagrass() {
         return get("blocks/tall_seagrass");
     }
 
     @Override
-    public @NotNull LootBase blocksTarget() {
+    public @NotNull Feature.Identity<LootBase> blocksTarget() {
         return get("blocks/target");
     }
 
     @Override
-    public @NotNull LootBase blocksTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksTerracotta() {
         return get("blocks/terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksTintedGlass() {
+    public @NotNull Feature.Identity<LootBase> blocksTintedGlass() {
         return get("blocks/tinted_glass");
     }
 
     @Override
-    public @NotNull LootBase blocksTnt() {
+    public @NotNull Feature.Identity<LootBase> blocksTnt() {
         return get("blocks/tnt");
     }
 
     @Override
-    public @NotNull LootBase blocksTorch() {
+    public @NotNull Feature.Identity<LootBase> blocksTorch() {
         return get("blocks/torch");
     }
 
     @Override
-    public @NotNull LootBase blocksTorchflower() {
+    public @NotNull Feature.Identity<LootBase> blocksTorchflower() {
         return get("blocks/torchflower");
     }
 
     @Override
-    public @NotNull LootBase blocksTorchflowerCrop() {
+    public @NotNull Feature.Identity<LootBase> blocksTorchflowerCrop() {
         return get("blocks/torchflower_crop");
     }
 
     @Override
-    public @NotNull LootBase blocksTrappedChest() {
+    public @NotNull Feature.Identity<LootBase> blocksTrappedChest() {
         return get("blocks/trapped_chest");
     }
 
     @Override
-    public @NotNull LootBase blocksTrialSpawner() {
+    public @NotNull Feature.Identity<LootBase> blocksTrialSpawner() {
         return get("blocks/trial_spawner");
     }
 
     @Override
-    public @NotNull LootBase blocksTripwire() {
+    public @NotNull Feature.Identity<LootBase> blocksTripwire() {
         return get("blocks/tripwire");
     }
 
     @Override
-    public @NotNull LootBase blocksTripwireHook() {
+    public @NotNull Feature.Identity<LootBase> blocksTripwireHook() {
         return get("blocks/tripwire_hook");
     }
 
     @Override
-    public @NotNull LootBase blocksTubeCoral() {
+    public @NotNull Feature.Identity<LootBase> blocksTubeCoral() {
         return get("blocks/tube_coral");
     }
 
     @Override
-    public @NotNull LootBase blocksTubeCoralBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksTubeCoralBlock() {
         return get("blocks/tube_coral_block");
     }
 
     @Override
-    public @NotNull LootBase blocksTubeCoralFan() {
+    public @NotNull Feature.Identity<LootBase> blocksTubeCoralFan() {
         return get("blocks/tube_coral_fan");
     }
 
     @Override
-    public @NotNull LootBase blocksTuff() {
+    public @NotNull Feature.Identity<LootBase> blocksTuff() {
         return get("blocks/tuff");
     }
 
     @Override
-    public @NotNull LootBase blocksTuffBrickSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksTuffBrickSlab() {
         return get("blocks/tuff_brick_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksTuffBrickStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksTuffBrickStairs() {
         return get("blocks/tuff_brick_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksTuffBrickWall() {
+    public @NotNull Feature.Identity<LootBase> blocksTuffBrickWall() {
         return get("blocks/tuff_brick_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksTuffBricks() {
+    public @NotNull Feature.Identity<LootBase> blocksTuffBricks() {
         return get("blocks/tuff_bricks");
     }
 
     @Override
-    public @NotNull LootBase blocksTuffSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksTuffSlab() {
         return get("blocks/tuff_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksTuffStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksTuffStairs() {
         return get("blocks/tuff_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksTuffWall() {
+    public @NotNull Feature.Identity<LootBase> blocksTuffWall() {
         return get("blocks/tuff_wall");
     }
 
     @Override
-    public @NotNull LootBase blocksTurtleEgg() {
+    public @NotNull Feature.Identity<LootBase> blocksTurtleEgg() {
         return get("blocks/turtle_egg");
     }
 
     @Override
-    public @NotNull LootBase blocksTwistingVines() {
+    public @NotNull Feature.Identity<LootBase> blocksTwistingVines() {
         return get("blocks/twisting_vines");
     }
 
     @Override
-    public @NotNull LootBase blocksTwistingVinesPlant() {
+    public @NotNull Feature.Identity<LootBase> blocksTwistingVinesPlant() {
         return get("blocks/twisting_vines_plant");
     }
 
     @Override
-    public @NotNull LootBase blocksVault() {
+    public @NotNull Feature.Identity<LootBase> blocksVault() {
         return get("blocks/vault");
     }
 
     @Override
-    public @NotNull LootBase blocksVerdantFroglight() {
+    public @NotNull Feature.Identity<LootBase> blocksVerdantFroglight() {
         return get("blocks/verdant_froglight");
     }
 
     @Override
-    public @NotNull LootBase blocksVine() {
+    public @NotNull Feature.Identity<LootBase> blocksVine() {
         return get("blocks/vine");
     }
 
     @Override
-    public @NotNull LootBase blocksWarpedButton() {
+    public @NotNull Feature.Identity<LootBase> blocksWarpedButton() {
         return get("blocks/warped_button");
     }
 
     @Override
-    public @NotNull LootBase blocksWarpedDoor() {
+    public @NotNull Feature.Identity<LootBase> blocksWarpedDoor() {
         return get("blocks/warped_door");
     }
 
     @Override
-    public @NotNull LootBase blocksWarpedFence() {
+    public @NotNull Feature.Identity<LootBase> blocksWarpedFence() {
         return get("blocks/warped_fence");
     }
 
     @Override
-    public @NotNull LootBase blocksWarpedFenceGate() {
+    public @NotNull Feature.Identity<LootBase> blocksWarpedFenceGate() {
         return get("blocks/warped_fence_gate");
     }
 
     @Override
-    public @NotNull LootBase blocksWarpedFungus() {
+    public @NotNull Feature.Identity<LootBase> blocksWarpedFungus() {
         return get("blocks/warped_fungus");
     }
 
     @Override
-    public @NotNull LootBase blocksWarpedHangingSign() {
+    public @NotNull Feature.Identity<LootBase> blocksWarpedHangingSign() {
         return get("blocks/warped_hanging_sign");
     }
 
     @Override
-    public @NotNull LootBase blocksWarpedHyphae() {
+    public @NotNull Feature.Identity<LootBase> blocksWarpedHyphae() {
         return get("blocks/warped_hyphae");
     }
 
     @Override
-    public @NotNull LootBase blocksWarpedNylium() {
+    public @NotNull Feature.Identity<LootBase> blocksWarpedNylium() {
         return get("blocks/warped_nylium");
     }
 
     @Override
-    public @NotNull LootBase blocksWarpedPlanks() {
+    public @NotNull Feature.Identity<LootBase> blocksWarpedPlanks() {
         return get("blocks/warped_planks");
     }
 
     @Override
-    public @NotNull LootBase blocksWarpedPressurePlate() {
+    public @NotNull Feature.Identity<LootBase> blocksWarpedPressurePlate() {
         return get("blocks/warped_pressure_plate");
     }
 
     @Override
-    public @NotNull LootBase blocksWarpedRoots() {
+    public @NotNull Feature.Identity<LootBase> blocksWarpedRoots() {
         return get("blocks/warped_roots");
     }
 
     @Override
-    public @NotNull LootBase blocksWarpedSign() {
+    public @NotNull Feature.Identity<LootBase> blocksWarpedSign() {
         return get("blocks/warped_sign");
     }
 
     @Override
-    public @NotNull LootBase blocksWarpedSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksWarpedSlab() {
         return get("blocks/warped_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksWarpedStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksWarpedStairs() {
         return get("blocks/warped_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksWarpedStem() {
+    public @NotNull Feature.Identity<LootBase> blocksWarpedStem() {
         return get("blocks/warped_stem");
     }
 
     @Override
-    public @NotNull LootBase blocksWarpedTrapdoor() {
+    public @NotNull Feature.Identity<LootBase> blocksWarpedTrapdoor() {
         return get("blocks/warped_trapdoor");
     }
 
     @Override
-    public @NotNull LootBase blocksWarpedWartBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksWarpedWartBlock() {
         return get("blocks/warped_wart_block");
     }
 
     @Override
-    public @NotNull LootBase blocksWaterCauldron() {
+    public @NotNull Feature.Identity<LootBase> blocksWaterCauldron() {
         return get("blocks/water_cauldron");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedChiseledCopper() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedChiseledCopper() {
         return get("blocks/waxed_chiseled_copper");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedCopperBlock() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedCopperBlock() {
         return get("blocks/waxed_copper_block");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedCopperBulb() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedCopperBulb() {
         return get("blocks/waxed_copper_bulb");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedCopperDoor() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedCopperDoor() {
         return get("blocks/waxed_copper_door");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedCopperGrate() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedCopperGrate() {
         return get("blocks/waxed_copper_grate");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedCopperTrapdoor() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedCopperTrapdoor() {
         return get("blocks/waxed_copper_trapdoor");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedCutCopper() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedCutCopper() {
         return get("blocks/waxed_cut_copper");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedCutCopperSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedCutCopperSlab() {
         return get("blocks/waxed_cut_copper_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedCutCopperStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedCutCopperStairs() {
         return get("blocks/waxed_cut_copper_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedExposedChiseledCopper() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedExposedChiseledCopper() {
         return get("blocks/waxed_exposed_chiseled_copper");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedExposedCopper() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedExposedCopper() {
         return get("blocks/waxed_exposed_copper");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedExposedCopperBulb() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedExposedCopperBulb() {
         return get("blocks/waxed_exposed_copper_bulb");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedExposedCopperDoor() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedExposedCopperDoor() {
         return get("blocks/waxed_exposed_copper_door");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedExposedCopperGrate() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedExposedCopperGrate() {
         return get("blocks/waxed_exposed_copper_grate");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedExposedCopperTrapdoor() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedExposedCopperTrapdoor() {
         return get("blocks/waxed_exposed_copper_trapdoor");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedExposedCutCopper() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedExposedCutCopper() {
         return get("blocks/waxed_exposed_cut_copper");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedExposedCutCopperSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedExposedCutCopperSlab() {
         return get("blocks/waxed_exposed_cut_copper_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedExposedCutCopperStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedExposedCutCopperStairs() {
         return get("blocks/waxed_exposed_cut_copper_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedOxidizedChiseledCopper() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedOxidizedChiseledCopper() {
         return get("blocks/waxed_oxidized_chiseled_copper");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedOxidizedCopper() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedOxidizedCopper() {
         return get("blocks/waxed_oxidized_copper");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedOxidizedCopperBulb() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedOxidizedCopperBulb() {
         return get("blocks/waxed_oxidized_copper_bulb");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedOxidizedCopperDoor() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedOxidizedCopperDoor() {
         return get("blocks/waxed_oxidized_copper_door");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedOxidizedCopperGrate() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedOxidizedCopperGrate() {
         return get("blocks/waxed_oxidized_copper_grate");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedOxidizedCopperTrapdoor() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedOxidizedCopperTrapdoor() {
         return get("blocks/waxed_oxidized_copper_trapdoor");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedOxidizedCutCopper() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedOxidizedCutCopper() {
         return get("blocks/waxed_oxidized_cut_copper");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedOxidizedCutCopperSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedOxidizedCutCopperSlab() {
         return get("blocks/waxed_oxidized_cut_copper_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedOxidizedCutCopperStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedOxidizedCutCopperStairs() {
         return get("blocks/waxed_oxidized_cut_copper_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedWeatheredChiseledCopper() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedWeatheredChiseledCopper() {
         return get("blocks/waxed_weathered_chiseled_copper");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedWeatheredCopper() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedWeatheredCopper() {
         return get("blocks/waxed_weathered_copper");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedWeatheredCopperBulb() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedWeatheredCopperBulb() {
         return get("blocks/waxed_weathered_copper_bulb");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedWeatheredCopperDoor() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedWeatheredCopperDoor() {
         return get("blocks/waxed_weathered_copper_door");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedWeatheredCopperGrate() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedWeatheredCopperGrate() {
         return get("blocks/waxed_weathered_copper_grate");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedWeatheredCopperTrapdoor() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedWeatheredCopperTrapdoor() {
         return get("blocks/waxed_weathered_copper_trapdoor");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedWeatheredCutCopper() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedWeatheredCutCopper() {
         return get("blocks/waxed_weathered_cut_copper");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedWeatheredCutCopperSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedWeatheredCutCopperSlab() {
         return get("blocks/waxed_weathered_cut_copper_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksWaxedWeatheredCutCopperStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksWaxedWeatheredCutCopperStairs() {
         return get("blocks/waxed_weathered_cut_copper_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksWeatheredChiseledCopper() {
+    public @NotNull Feature.Identity<LootBase> blocksWeatheredChiseledCopper() {
         return get("blocks/weathered_chiseled_copper");
     }
 
     @Override
-    public @NotNull LootBase blocksWeatheredCopper() {
+    public @NotNull Feature.Identity<LootBase> blocksWeatheredCopper() {
         return get("blocks/weathered_copper");
     }
 
     @Override
-    public @NotNull LootBase blocksWeatheredCopperBulb() {
+    public @NotNull Feature.Identity<LootBase> blocksWeatheredCopperBulb() {
         return get("blocks/weathered_copper_bulb");
     }
 
     @Override
-    public @NotNull LootBase blocksWeatheredCopperDoor() {
+    public @NotNull Feature.Identity<LootBase> blocksWeatheredCopperDoor() {
         return get("blocks/weathered_copper_door");
     }
 
     @Override
-    public @NotNull LootBase blocksWeatheredCopperGrate() {
+    public @NotNull Feature.Identity<LootBase> blocksWeatheredCopperGrate() {
         return get("blocks/weathered_copper_grate");
     }
 
     @Override
-    public @NotNull LootBase blocksWeatheredCopperTrapdoor() {
+    public @NotNull Feature.Identity<LootBase> blocksWeatheredCopperTrapdoor() {
         return get("blocks/weathered_copper_trapdoor");
     }
 
     @Override
-    public @NotNull LootBase blocksWeatheredCutCopper() {
+    public @NotNull Feature.Identity<LootBase> blocksWeatheredCutCopper() {
         return get("blocks/weathered_cut_copper");
     }
 
     @Override
-    public @NotNull LootBase blocksWeatheredCutCopperSlab() {
+    public @NotNull Feature.Identity<LootBase> blocksWeatheredCutCopperSlab() {
         return get("blocks/weathered_cut_copper_slab");
     }
 
     @Override
-    public @NotNull LootBase blocksWeatheredCutCopperStairs() {
+    public @NotNull Feature.Identity<LootBase> blocksWeatheredCutCopperStairs() {
         return get("blocks/weathered_cut_copper_stairs");
     }
 
     @Override
-    public @NotNull LootBase blocksWeepingVines() {
+    public @NotNull Feature.Identity<LootBase> blocksWeepingVines() {
         return get("blocks/weeping_vines");
     }
 
     @Override
-    public @NotNull LootBase blocksWeepingVinesPlant() {
+    public @NotNull Feature.Identity<LootBase> blocksWeepingVinesPlant() {
         return get("blocks/weeping_vines_plant");
     }
 
     @Override
-    public @NotNull LootBase blocksWetSponge() {
+    public @NotNull Feature.Identity<LootBase> blocksWetSponge() {
         return get("blocks/wet_sponge");
     }
 
     @Override
-    public @NotNull LootBase blocksWheat() {
+    public @NotNull Feature.Identity<LootBase> blocksWheat() {
         return get("blocks/wheat");
     }
 
     @Override
-    public @NotNull LootBase blocksWhiteBanner() {
+    public @NotNull Feature.Identity<LootBase> blocksWhiteBanner() {
         return get("blocks/white_banner");
     }
 
     @Override
-    public @NotNull LootBase blocksWhiteBed() {
+    public @NotNull Feature.Identity<LootBase> blocksWhiteBed() {
         return get("blocks/white_bed");
     }
 
     @Override
-    public @NotNull LootBase blocksWhiteCandle() {
+    public @NotNull Feature.Identity<LootBase> blocksWhiteCandle() {
         return get("blocks/white_candle");
     }
 
     @Override
-    public @NotNull LootBase blocksWhiteCandleCake() {
+    public @NotNull Feature.Identity<LootBase> blocksWhiteCandleCake() {
         return get("blocks/white_candle_cake");
     }
 
     @Override
-    public @NotNull LootBase blocksWhiteCarpet() {
+    public @NotNull Feature.Identity<LootBase> blocksWhiteCarpet() {
         return get("blocks/white_carpet");
     }
 
     @Override
-    public @NotNull LootBase blocksWhiteConcrete() {
+    public @NotNull Feature.Identity<LootBase> blocksWhiteConcrete() {
         return get("blocks/white_concrete");
     }
 
     @Override
-    public @NotNull LootBase blocksWhiteConcretePowder() {
+    public @NotNull Feature.Identity<LootBase> blocksWhiteConcretePowder() {
         return get("blocks/white_concrete_powder");
     }
 
     @Override
-    public @NotNull LootBase blocksWhiteGlazedTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksWhiteGlazedTerracotta() {
         return get("blocks/white_glazed_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksWhiteShulkerBox() {
+    public @NotNull Feature.Identity<LootBase> blocksWhiteShulkerBox() {
         return get("blocks/white_shulker_box");
     }
 
     @Override
-    public @NotNull LootBase blocksWhiteStainedGlass() {
+    public @NotNull Feature.Identity<LootBase> blocksWhiteStainedGlass() {
         return get("blocks/white_stained_glass");
     }
 
     @Override
-    public @NotNull LootBase blocksWhiteStainedGlassPane() {
+    public @NotNull Feature.Identity<LootBase> blocksWhiteStainedGlassPane() {
         return get("blocks/white_stained_glass_pane");
     }
 
     @Override
-    public @NotNull LootBase blocksWhiteTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksWhiteTerracotta() {
         return get("blocks/white_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksWhiteTulip() {
+    public @NotNull Feature.Identity<LootBase> blocksWhiteTulip() {
         return get("blocks/white_tulip");
     }
 
     @Override
-    public @NotNull LootBase blocksWhiteWool() {
+    public @NotNull Feature.Identity<LootBase> blocksWhiteWool() {
         return get("blocks/white_wool");
     }
 
     @Override
-    public @NotNull LootBase blocksWitherRose() {
+    public @NotNull Feature.Identity<LootBase> blocksWitherRose() {
         return get("blocks/wither_rose");
     }
 
     @Override
-    public @NotNull LootBase blocksWitherSkeletonSkull() {
+    public @NotNull Feature.Identity<LootBase> blocksWitherSkeletonSkull() {
         return get("blocks/wither_skeleton_skull");
     }
 
     @Override
-    public @NotNull LootBase blocksYellowBanner() {
+    public @NotNull Feature.Identity<LootBase> blocksYellowBanner() {
         return get("blocks/yellow_banner");
     }
 
     @Override
-    public @NotNull LootBase blocksYellowBed() {
+    public @NotNull Feature.Identity<LootBase> blocksYellowBed() {
         return get("blocks/yellow_bed");
     }
 
     @Override
-    public @NotNull LootBase blocksYellowCandle() {
+    public @NotNull Feature.Identity<LootBase> blocksYellowCandle() {
         return get("blocks/yellow_candle");
     }
 
     @Override
-    public @NotNull LootBase blocksYellowCandleCake() {
+    public @NotNull Feature.Identity<LootBase> blocksYellowCandleCake() {
         return get("blocks/yellow_candle_cake");
     }
 
     @Override
-    public @NotNull LootBase blocksYellowCarpet() {
+    public @NotNull Feature.Identity<LootBase> blocksYellowCarpet() {
         return get("blocks/yellow_carpet");
     }
 
     @Override
-    public @NotNull LootBase blocksYellowConcrete() {
+    public @NotNull Feature.Identity<LootBase> blocksYellowConcrete() {
         return get("blocks/yellow_concrete");
     }
 
     @Override
-    public @NotNull LootBase blocksYellowConcretePowder() {
+    public @NotNull Feature.Identity<LootBase> blocksYellowConcretePowder() {
         return get("blocks/yellow_concrete_powder");
     }
 
     @Override
-    public @NotNull LootBase blocksYellowGlazedTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksYellowGlazedTerracotta() {
         return get("blocks/yellow_glazed_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksYellowShulkerBox() {
+    public @NotNull Feature.Identity<LootBase> blocksYellowShulkerBox() {
         return get("blocks/yellow_shulker_box");
     }
 
     @Override
-    public @NotNull LootBase blocksYellowStainedGlass() {
+    public @NotNull Feature.Identity<LootBase> blocksYellowStainedGlass() {
         return get("blocks/yellow_stained_glass");
     }
 
     @Override
-    public @NotNull LootBase blocksYellowStainedGlassPane() {
+    public @NotNull Feature.Identity<LootBase> blocksYellowStainedGlassPane() {
         return get("blocks/yellow_stained_glass_pane");
     }
 
     @Override
-    public @NotNull LootBase blocksYellowTerracotta() {
+    public @NotNull Feature.Identity<LootBase> blocksYellowTerracotta() {
         return get("blocks/yellow_terracotta");
     }
 
     @Override
-    public @NotNull LootBase blocksYellowWool() {
+    public @NotNull Feature.Identity<LootBase> blocksYellowWool() {
         return get("blocks/yellow_wool");
     }
 
     @Override
-    public @NotNull LootBase blocksZombieHead() {
+    public @NotNull Feature.Identity<LootBase> blocksZombieHead() {
         return get("blocks/zombie_head");
     }
 
     @Override
-    public @NotNull LootBase chestsAbandonedMineshaft() {
+    public @NotNull Feature.Identity<LootBase> chestsAbandonedMineshaft() {
         return get("chests/abandoned_mineshaft");
     }
 
     @Override
-    public @NotNull LootBase chestsAncientCity() {
+    public @NotNull Feature.Identity<LootBase> chestsAncientCity() {
         return get("chests/ancient_city");
     }
 
     @Override
-    public @NotNull LootBase chestsAncientCityIceBox() {
+    public @NotNull Feature.Identity<LootBase> chestsAncientCityIceBox() {
         return get("chests/ancient_city_ice_box");
     }
 
     @Override
-    public @NotNull LootBase chestsBastionBridge() {
+    public @NotNull Feature.Identity<LootBase> chestsBastionBridge() {
         return get("chests/bastion_bridge");
     }
 
     @Override
-    public @NotNull LootBase chestsBastionHoglinStable() {
+    public @NotNull Feature.Identity<LootBase> chestsBastionHoglinStable() {
         return get("chests/bastion_hoglin_stable");
     }
 
     @Override
-    public @NotNull LootBase chestsBastionOther() {
+    public @NotNull Feature.Identity<LootBase> chestsBastionOther() {
         return get("chests/bastion_other");
     }
 
     @Override
-    public @NotNull LootBase chestsBastionTreasure() {
+    public @NotNull Feature.Identity<LootBase> chestsBastionTreasure() {
         return get("chests/bastion_treasure");
     }
 
     @Override
-    public @NotNull LootBase chestsBuriedTreasure() {
+    public @NotNull Feature.Identity<LootBase> chestsBuriedTreasure() {
         return get("chests/buried_treasure");
     }
 
     @Override
-    public @NotNull LootBase chestsDesertPyramid() {
+    public @NotNull Feature.Identity<LootBase> chestsDesertPyramid() {
         return get("chests/desert_pyramid");
     }
 
     @Override
-    public @NotNull LootBase chestsEndCityTreasure() {
+    public @NotNull Feature.Identity<LootBase> chestsEndCityTreasure() {
         return get("chests/end_city_treasure");
     }
 
     @Override
-    public @NotNull LootBase chestsIglooChest() {
+    public @NotNull Feature.Identity<LootBase> chestsIglooChest() {
         return get("chests/igloo_chest");
     }
 
     @Override
-    public @NotNull LootBase chestsJungleTemple() {
+    public @NotNull Feature.Identity<LootBase> chestsJungleTemple() {
         return get("chests/jungle_temple");
     }
 
     @Override
-    public @NotNull LootBase chestsJungleTempleDispenser() {
+    public @NotNull Feature.Identity<LootBase> chestsJungleTempleDispenser() {
         return get("chests/jungle_temple_dispenser");
     }
 
     @Override
-    public @NotNull LootBase chestsNetherBridge() {
+    public @NotNull Feature.Identity<LootBase> chestsNetherBridge() {
         return get("chests/nether_bridge");
     }
 
     @Override
-    public @NotNull LootBase chestsPillagerOutpost() {
+    public @NotNull Feature.Identity<LootBase> chestsPillagerOutpost() {
         return get("chests/pillager_outpost");
     }
 
     @Override
-    public @NotNull LootBase chestsRuinedPortal() {
+    public @NotNull Feature.Identity<LootBase> chestsRuinedPortal() {
         return get("chests/ruined_portal");
     }
 
     @Override
-    public @NotNull LootBase chestsShipwreckMap() {
+    public @NotNull Feature.Identity<LootBase> chestsShipwreckMap() {
         return get("chests/shipwreck_map");
     }
 
     @Override
-    public @NotNull LootBase chestsShipwreckSupply() {
+    public @NotNull Feature.Identity<LootBase> chestsShipwreckSupply() {
         return get("chests/shipwreck_supply");
     }
 
     @Override
-    public @NotNull LootBase chestsShipwreckTreasure() {
+    public @NotNull Feature.Identity<LootBase> chestsShipwreckTreasure() {
         return get("chests/shipwreck_treasure");
     }
 
     @Override
-    public @NotNull LootBase chestsSimpleDungeon() {
+    public @NotNull Feature.Identity<LootBase> chestsSimpleDungeon() {
         return get("chests/simple_dungeon");
     }
 
     @Override
-    public @NotNull LootBase chestsSpawnBonusChest() {
+    public @NotNull Feature.Identity<LootBase> chestsSpawnBonusChest() {
         return get("chests/spawn_bonus_chest");
     }
 
     @Override
-    public @NotNull LootBase chestsStrongholdCorridor() {
+    public @NotNull Feature.Identity<LootBase> chestsStrongholdCorridor() {
         return get("chests/stronghold_corridor");
     }
 
     @Override
-    public @NotNull LootBase chestsStrongholdCrossing() {
+    public @NotNull Feature.Identity<LootBase> chestsStrongholdCrossing() {
         return get("chests/stronghold_crossing");
     }
 
     @Override
-    public @NotNull LootBase chestsStrongholdLibrary() {
+    public @NotNull Feature.Identity<LootBase> chestsStrongholdLibrary() {
         return get("chests/stronghold_library");
     }
 
     @Override
-    public @NotNull LootBase chestsTrialChambersCorridor() {
+    public @NotNull Feature.Identity<LootBase> chestsTrialChambersCorridor() {
         return get("chests/trial_chambers/corridor");
     }
 
     @Override
-    public @NotNull LootBase chestsTrialChambersEntrance() {
+    public @NotNull Feature.Identity<LootBase> chestsTrialChambersEntrance() {
         return get("chests/trial_chambers/entrance");
     }
 
     @Override
-    public @NotNull LootBase chestsTrialChambersIntersection() {
+    public @NotNull Feature.Identity<LootBase> chestsTrialChambersIntersection() {
         return get("chests/trial_chambers/intersection");
     }
 
     @Override
-    public @NotNull LootBase chestsTrialChambersIntersectionBarrel() {
+    public @NotNull Feature.Identity<LootBase> chestsTrialChambersIntersectionBarrel() {
         return get("chests/trial_chambers/intersection_barrel");
     }
 
     @Override
-    public @NotNull LootBase chestsTrialChambersReward() {
+    public @NotNull Feature.Identity<LootBase> chestsTrialChambersReward() {
         return get("chests/trial_chambers/reward");
     }
 
     @Override
-    public @NotNull LootBase chestsTrialChambersRewardCommon() {
+    public @NotNull Feature.Identity<LootBase> chestsTrialChambersRewardCommon() {
         return get("chests/trial_chambers/reward_common");
     }
 
     @Override
-    public @NotNull LootBase chestsTrialChambersRewardOminous() {
+    public @NotNull Feature.Identity<LootBase> chestsTrialChambersRewardOminous() {
         return get("chests/trial_chambers/reward_ominous");
     }
 
     @Override
-    public @NotNull LootBase chestsTrialChambersRewardOminousCommon() {
+    public @NotNull Feature.Identity<LootBase> chestsTrialChambersRewardOminousCommon() {
         return get("chests/trial_chambers/reward_ominous_common");
     }
 
     @Override
-    public @NotNull LootBase chestsTrialChambersRewardOminousRare() {
+    public @NotNull Feature.Identity<LootBase> chestsTrialChambersRewardOminousRare() {
         return get("chests/trial_chambers/reward_ominous_rare");
     }
 
     @Override
-    public @NotNull LootBase chestsTrialChambersRewardOminousUnique() {
+    public @NotNull Feature.Identity<LootBase> chestsTrialChambersRewardOminousUnique() {
         return get("chests/trial_chambers/reward_ominous_unique");
     }
 
     @Override
-    public @NotNull LootBase chestsTrialChambersRewardRare() {
+    public @NotNull Feature.Identity<LootBase> chestsTrialChambersRewardRare() {
         return get("chests/trial_chambers/reward_rare");
     }
 
     @Override
-    public @NotNull LootBase chestsTrialChambersRewardUnique() {
+    public @NotNull Feature.Identity<LootBase> chestsTrialChambersRewardUnique() {
         return get("chests/trial_chambers/reward_unique");
     }
 
     @Override
-    public @NotNull LootBase chestsTrialChambersSupply() {
+    public @NotNull Feature.Identity<LootBase> chestsTrialChambersSupply() {
         return get("chests/trial_chambers/supply");
     }
 
     @Override
-    public @NotNull LootBase chestsUnderwaterRuinBig() {
+    public @NotNull Feature.Identity<LootBase> chestsUnderwaterRuinBig() {
         return get("chests/underwater_ruin_big");
     }
 
     @Override
-    public @NotNull LootBase chestsUnderwaterRuinSmall() {
+    public @NotNull Feature.Identity<LootBase> chestsUnderwaterRuinSmall() {
         return get("chests/underwater_ruin_small");
     }
 
     @Override
-    public @NotNull LootBase chestsVillageVillageArmorer() {
+    public @NotNull Feature.Identity<LootBase> chestsVillageVillageArmorer() {
         return get("chests/village/village_armorer");
     }
 
     @Override
-    public @NotNull LootBase chestsVillageVillageButcher() {
+    public @NotNull Feature.Identity<LootBase> chestsVillageVillageButcher() {
         return get("chests/village/village_butcher");
     }
 
     @Override
-    public @NotNull LootBase chestsVillageVillageCartographer() {
+    public @NotNull Feature.Identity<LootBase> chestsVillageVillageCartographer() {
         return get("chests/village/village_cartographer");
     }
 
     @Override
-    public @NotNull LootBase chestsVillageVillageDesertHouse() {
+    public @NotNull Feature.Identity<LootBase> chestsVillageVillageDesertHouse() {
         return get("chests/village/village_desert_house");
     }
 
     @Override
-    public @NotNull LootBase chestsVillageVillageFisher() {
+    public @NotNull Feature.Identity<LootBase> chestsVillageVillageFisher() {
         return get("chests/village/village_fisher");
     }
 
     @Override
-    public @NotNull LootBase chestsVillageVillageFletcher() {
+    public @NotNull Feature.Identity<LootBase> chestsVillageVillageFletcher() {
         return get("chests/village/village_fletcher");
     }
 
     @Override
-    public @NotNull LootBase chestsVillageVillageMason() {
+    public @NotNull Feature.Identity<LootBase> chestsVillageVillageMason() {
         return get("chests/village/village_mason");
     }
 
     @Override
-    public @NotNull LootBase chestsVillageVillagePlainsHouse() {
+    public @NotNull Feature.Identity<LootBase> chestsVillageVillagePlainsHouse() {
         return get("chests/village/village_plains_house");
     }
 
     @Override
-    public @NotNull LootBase chestsVillageVillageSavannaHouse() {
+    public @NotNull Feature.Identity<LootBase> chestsVillageVillageSavannaHouse() {
         return get("chests/village/village_savanna_house");
     }
 
     @Override
-    public @NotNull LootBase chestsVillageVillageShepherd() {
+    public @NotNull Feature.Identity<LootBase> chestsVillageVillageShepherd() {
         return get("chests/village/village_shepherd");
     }
 
     @Override
-    public @NotNull LootBase chestsVillageVillageSnowyHouse() {
+    public @NotNull Feature.Identity<LootBase> chestsVillageVillageSnowyHouse() {
         return get("chests/village/village_snowy_house");
     }
 
     @Override
-    public @NotNull LootBase chestsVillageVillageTaigaHouse() {
+    public @NotNull Feature.Identity<LootBase> chestsVillageVillageTaigaHouse() {
         return get("chests/village/village_taiga_house");
     }
 
     @Override
-    public @NotNull LootBase chestsVillageVillageTannery() {
+    public @NotNull Feature.Identity<LootBase> chestsVillageVillageTannery() {
         return get("chests/village/village_tannery");
     }
 
     @Override
-    public @NotNull LootBase chestsVillageVillageTemple() {
+    public @NotNull Feature.Identity<LootBase> chestsVillageVillageTemple() {
         return get("chests/village/village_temple");
     }
 
     @Override
-    public @NotNull LootBase chestsVillageVillageToolsmith() {
+    public @NotNull Feature.Identity<LootBase> chestsVillageVillageToolsmith() {
         return get("chests/village/village_toolsmith");
     }
 
     @Override
-    public @NotNull LootBase chestsVillageVillageWeaponsmith() {
+    public @NotNull Feature.Identity<LootBase> chestsVillageVillageWeaponsmith() {
         return get("chests/village/village_weaponsmith");
     }
 
     @Override
-    public @NotNull LootBase chestsWoodlandMansion() {
+    public @NotNull Feature.Identity<LootBase> chestsWoodlandMansion() {
         return get("chests/woodland_mansion");
     }
 
     @Override
-    public @NotNull LootBase dispensersTrialChambersChamber() {
+    public @NotNull Feature.Identity<LootBase> dispensersTrialChambersChamber() {
         return get("dispensers/trial_chambers/chamber");
     }
 
     @Override
-    public @NotNull LootBase dispensersTrialChambersCorridor() {
+    public @NotNull Feature.Identity<LootBase> dispensersTrialChambersCorridor() {
         return get("dispensers/trial_chambers/corridor");
     }
 
     @Override
-    public @NotNull LootBase dispensersTrialChambersWater() {
+    public @NotNull Feature.Identity<LootBase> dispensersTrialChambersWater() {
         return get("dispensers/trial_chambers/water");
     }
 
     @Override
-    public @NotNull LootBase entitiesAllay() {
+    public @NotNull Feature.Identity<LootBase> entitiesAllay() {
         return get("entities/allay");
     }
 
     @Override
-    public @NotNull LootBase entitiesArmadillo() {
+    public @NotNull Feature.Identity<LootBase> entitiesArmadillo() {
         return get("entities/armadillo");
     }
 
     @Override
-    public @NotNull LootBase entitiesArmorStand() {
+    public @NotNull Feature.Identity<LootBase> entitiesArmorStand() {
         return get("entities/armor_stand");
     }
 
     @Override
-    public @NotNull LootBase entitiesAxolotl() {
+    public @NotNull Feature.Identity<LootBase> entitiesAxolotl() {
         return get("entities/axolotl");
     }
 
     @Override
-    public @NotNull LootBase entitiesBat() {
+    public @NotNull Feature.Identity<LootBase> entitiesBat() {
         return get("entities/bat");
     }
 
     @Override
-    public @NotNull LootBase entitiesBee() {
+    public @NotNull Feature.Identity<LootBase> entitiesBee() {
         return get("entities/bee");
     }
 
     @Override
-    public @NotNull LootBase entitiesBlaze() {
+    public @NotNull Feature.Identity<LootBase> entitiesBlaze() {
         return get("entities/blaze");
     }
 
     @Override
-    public @NotNull LootBase entitiesBogged() {
+    public @NotNull Feature.Identity<LootBase> entitiesBogged() {
         return get("entities/bogged");
     }
 
     @Override
-    public @NotNull LootBase entitiesBreeze() {
+    public @NotNull Feature.Identity<LootBase> entitiesBreeze() {
         return get("entities/breeze");
     }
 
     @Override
-    public @NotNull LootBase entitiesCamel() {
+    public @NotNull Feature.Identity<LootBase> entitiesCamel() {
         return get("entities/camel");
     }
 
     @Override
-    public @NotNull LootBase entitiesCat() {
+    public @NotNull Feature.Identity<LootBase> entitiesCat() {
         return get("entities/cat");
     }
 
     @Override
-    public @NotNull LootBase entitiesCaveSpider() {
+    public @NotNull Feature.Identity<LootBase> entitiesCaveSpider() {
         return get("entities/cave_spider");
     }
 
     @Override
-    public @NotNull LootBase entitiesChicken() {
+    public @NotNull Feature.Identity<LootBase> entitiesChicken() {
         return get("entities/chicken");
     }
 
     @Override
-    public @NotNull LootBase entitiesCod() {
+    public @NotNull Feature.Identity<LootBase> entitiesCod() {
         return get("entities/cod");
     }
 
     @Override
-    public @NotNull LootBase entitiesCow() {
+    public @NotNull Feature.Identity<LootBase> entitiesCow() {
         return get("entities/cow");
     }
 
     @Override
-    public @NotNull LootBase entitiesCreeper() {
+    public @NotNull Feature.Identity<LootBase> entitiesCreeper() {
         return get("entities/creeper");
     }
 
     @Override
-    public @NotNull LootBase entitiesDolphin() {
+    public @NotNull Feature.Identity<LootBase> entitiesDolphin() {
         return get("entities/dolphin");
     }
 
     @Override
-    public @NotNull LootBase entitiesDonkey() {
+    public @NotNull Feature.Identity<LootBase> entitiesDonkey() {
         return get("entities/donkey");
     }
 
     @Override
-    public @NotNull LootBase entitiesDrowned() {
+    public @NotNull Feature.Identity<LootBase> entitiesDrowned() {
         return get("entities/drowned");
     }
 
     @Override
-    public @NotNull LootBase entitiesElderGuardian() {
+    public @NotNull Feature.Identity<LootBase> entitiesElderGuardian() {
         return get("entities/elder_guardian");
     }
 
     @Override
-    public @NotNull LootBase entitiesEnderDragon() {
+    public @NotNull Feature.Identity<LootBase> entitiesEnderDragon() {
         return get("entities/ender_dragon");
     }
 
     @Override
-    public @NotNull LootBase entitiesEnderman() {
+    public @NotNull Feature.Identity<LootBase> entitiesEnderman() {
         return get("entities/enderman");
     }
 
     @Override
-    public @NotNull LootBase entitiesEndermite() {
+    public @NotNull Feature.Identity<LootBase> entitiesEndermite() {
         return get("entities/endermite");
     }
 
     @Override
-    public @NotNull LootBase entitiesEvoker() {
+    public @NotNull Feature.Identity<LootBase> entitiesEvoker() {
         return get("entities/evoker");
     }
 
     @Override
-    public @NotNull LootBase entitiesFox() {
+    public @NotNull Feature.Identity<LootBase> entitiesFox() {
         return get("entities/fox");
     }
 
     @Override
-    public @NotNull LootBase entitiesFrog() {
+    public @NotNull Feature.Identity<LootBase> entitiesFrog() {
         return get("entities/frog");
     }
 
     @Override
-    public @NotNull LootBase entitiesGhast() {
+    public @NotNull Feature.Identity<LootBase> entitiesGhast() {
         return get("entities/ghast");
     }
 
     @Override
-    public @NotNull LootBase entitiesGiant() {
+    public @NotNull Feature.Identity<LootBase> entitiesGiant() {
         return get("entities/giant");
     }
 
     @Override
-    public @NotNull LootBase entitiesGlowSquid() {
+    public @NotNull Feature.Identity<LootBase> entitiesGlowSquid() {
         return get("entities/glow_squid");
     }
 
     @Override
-    public @NotNull LootBase entitiesGoat() {
+    public @NotNull Feature.Identity<LootBase> entitiesGoat() {
         return get("entities/goat");
     }
 
     @Override
-    public @NotNull LootBase entitiesGuardian() {
+    public @NotNull Feature.Identity<LootBase> entitiesGuardian() {
         return get("entities/guardian");
     }
 
     @Override
-    public @NotNull LootBase entitiesHoglin() {
+    public @NotNull Feature.Identity<LootBase> entitiesHoglin() {
         return get("entities/hoglin");
     }
 
     @Override
-    public @NotNull LootBase entitiesHorse() {
+    public @NotNull Feature.Identity<LootBase> entitiesHorse() {
         return get("entities/horse");
     }
 
     @Override
-    public @NotNull LootBase entitiesHusk() {
+    public @NotNull Feature.Identity<LootBase> entitiesHusk() {
         return get("entities/husk");
     }
 
     @Override
-    public @NotNull LootBase entitiesIllusioner() {
+    public @NotNull Feature.Identity<LootBase> entitiesIllusioner() {
         return get("entities/illusioner");
     }
 
     @Override
-    public @NotNull LootBase entitiesIronGolem() {
+    public @NotNull Feature.Identity<LootBase> entitiesIronGolem() {
         return get("entities/iron_golem");
     }
 
     @Override
-    public @NotNull LootBase entitiesLlama() {
+    public @NotNull Feature.Identity<LootBase> entitiesLlama() {
         return get("entities/llama");
     }
 
     @Override
-    public @NotNull LootBase entitiesMagmaCube() {
+    public @NotNull Feature.Identity<LootBase> entitiesMagmaCube() {
         return get("entities/magma_cube");
     }
 
     @Override
-    public @NotNull LootBase entitiesMooshroom() {
+    public @NotNull Feature.Identity<LootBase> entitiesMooshroom() {
         return get("entities/mooshroom");
     }
 
     @Override
-    public @NotNull LootBase entitiesMule() {
+    public @NotNull Feature.Identity<LootBase> entitiesMule() {
         return get("entities/mule");
     }
 
     @Override
-    public @NotNull LootBase entitiesOcelot() {
+    public @NotNull Feature.Identity<LootBase> entitiesOcelot() {
         return get("entities/ocelot");
     }
 
     @Override
-    public @NotNull LootBase entitiesPanda() {
+    public @NotNull Feature.Identity<LootBase> entitiesPanda() {
         return get("entities/panda");
     }
 
     @Override
-    public @NotNull LootBase entitiesParrot() {
+    public @NotNull Feature.Identity<LootBase> entitiesParrot() {
         return get("entities/parrot");
     }
 
     @Override
-    public @NotNull LootBase entitiesPhantom() {
+    public @NotNull Feature.Identity<LootBase> entitiesPhantom() {
         return get("entities/phantom");
     }
 
     @Override
-    public @NotNull LootBase entitiesPig() {
+    public @NotNull Feature.Identity<LootBase> entitiesPig() {
         return get("entities/pig");
     }
 
     @Override
-    public @NotNull LootBase entitiesPiglin() {
+    public @NotNull Feature.Identity<LootBase> entitiesPiglin() {
         return get("entities/piglin");
     }
 
     @Override
-    public @NotNull LootBase entitiesPiglinBrute() {
+    public @NotNull Feature.Identity<LootBase> entitiesPiglinBrute() {
         return get("entities/piglin_brute");
     }
 
     @Override
-    public @NotNull LootBase entitiesPillager() {
+    public @NotNull Feature.Identity<LootBase> entitiesPillager() {
         return get("entities/pillager");
     }
 
     @Override
-    public @NotNull LootBase entitiesPlayer() {
+    public @NotNull Feature.Identity<LootBase> entitiesPlayer() {
         return get("entities/player");
     }
 
     @Override
-    public @NotNull LootBase entitiesPolarBear() {
+    public @NotNull Feature.Identity<LootBase> entitiesPolarBear() {
         return get("entities/polar_bear");
     }
 
     @Override
-    public @NotNull LootBase entitiesPufferfish() {
+    public @NotNull Feature.Identity<LootBase> entitiesPufferfish() {
         return get("entities/pufferfish");
     }
 
     @Override
-    public @NotNull LootBase entitiesRabbit() {
+    public @NotNull Feature.Identity<LootBase> entitiesRabbit() {
         return get("entities/rabbit");
     }
 
     @Override
-    public @NotNull LootBase entitiesRavager() {
+    public @NotNull Feature.Identity<LootBase> entitiesRavager() {
         return get("entities/ravager");
     }
 
     @Override
-    public @NotNull LootBase entitiesSalmon() {
+    public @NotNull Feature.Identity<LootBase> entitiesSalmon() {
         return get("entities/salmon");
     }
 
     @Override
-    public @NotNull LootBase entitiesSheep() {
+    public @NotNull Feature.Identity<LootBase> entitiesSheep() {
         return get("entities/sheep");
     }
 
     @Override
-    public @NotNull LootBase entitiesSheepBlack() {
+    public @NotNull Feature.Identity<LootBase> entitiesSheepBlack() {
         return get("entities/sheep/black");
     }
 
     @Override
-    public @NotNull LootBase entitiesSheepBlue() {
+    public @NotNull Feature.Identity<LootBase> entitiesSheepBlue() {
         return get("entities/sheep/blue");
     }
 
     @Override
-    public @NotNull LootBase entitiesSheepBrown() {
+    public @NotNull Feature.Identity<LootBase> entitiesSheepBrown() {
         return get("entities/sheep/brown");
     }
 
     @Override
-    public @NotNull LootBase entitiesSheepCyan() {
+    public @NotNull Feature.Identity<LootBase> entitiesSheepCyan() {
         return get("entities/sheep/cyan");
     }
 
     @Override
-    public @NotNull LootBase entitiesSheepGray() {
+    public @NotNull Feature.Identity<LootBase> entitiesSheepGray() {
         return get("entities/sheep/gray");
     }
 
     @Override
-    public @NotNull LootBase entitiesSheepGreen() {
+    public @NotNull Feature.Identity<LootBase> entitiesSheepGreen() {
         return get("entities/sheep/green");
     }
 
     @Override
-    public @NotNull LootBase entitiesSheepLightBlue() {
+    public @NotNull Feature.Identity<LootBase> entitiesSheepLightBlue() {
         return get("entities/sheep/light_blue");
     }
 
     @Override
-    public @NotNull LootBase entitiesSheepLightGray() {
+    public @NotNull Feature.Identity<LootBase> entitiesSheepLightGray() {
         return get("entities/sheep/light_gray");
     }
 
     @Override
-    public @NotNull LootBase entitiesSheepLime() {
+    public @NotNull Feature.Identity<LootBase> entitiesSheepLime() {
         return get("entities/sheep/lime");
     }
 
     @Override
-    public @NotNull LootBase entitiesSheepMagenta() {
+    public @NotNull Feature.Identity<LootBase> entitiesSheepMagenta() {
         return get("entities/sheep/magenta");
     }
 
     @Override
-    public @NotNull LootBase entitiesSheepOrange() {
+    public @NotNull Feature.Identity<LootBase> entitiesSheepOrange() {
         return get("entities/sheep/orange");
     }
 
     @Override
-    public @NotNull LootBase entitiesSheepPink() {
+    public @NotNull Feature.Identity<LootBase> entitiesSheepPink() {
         return get("entities/sheep/pink");
     }
 
     @Override
-    public @NotNull LootBase entitiesSheepPurple() {
+    public @NotNull Feature.Identity<LootBase> entitiesSheepPurple() {
         return get("entities/sheep/purple");
     }
 
     @Override
-    public @NotNull LootBase entitiesSheepRed() {
+    public @NotNull Feature.Identity<LootBase> entitiesSheepRed() {
         return get("entities/sheep/red");
     }
 
     @Override
-    public @NotNull LootBase entitiesSheepWhite() {
+    public @NotNull Feature.Identity<LootBase> entitiesSheepWhite() {
         return get("entities/sheep/white");
     }
 
     @Override
-    public @NotNull LootBase entitiesSheepYellow() {
+    public @NotNull Feature.Identity<LootBase> entitiesSheepYellow() {
         return get("entities/sheep/yellow");
     }
 
     @Override
-    public @NotNull LootBase entitiesShulker() {
+    public @NotNull Feature.Identity<LootBase> entitiesShulker() {
         return get("entities/shulker");
     }
 
     @Override
-    public @NotNull LootBase entitiesSilverfish() {
+    public @NotNull Feature.Identity<LootBase> entitiesSilverfish() {
         return get("entities/silverfish");
     }
 
     @Override
-    public @NotNull LootBase entitiesSkeleton() {
+    public @NotNull Feature.Identity<LootBase> entitiesSkeleton() {
         return get("entities/skeleton");
     }
 
     @Override
-    public @NotNull LootBase entitiesSkeletonHorse() {
+    public @NotNull Feature.Identity<LootBase> entitiesSkeletonHorse() {
         return get("entities/skeleton_horse");
     }
 
     @Override
-    public @NotNull LootBase entitiesSlime() {
+    public @NotNull Feature.Identity<LootBase> entitiesSlime() {
         return get("entities/slime");
     }
 
     @Override
-    public @NotNull LootBase entitiesSniffer() {
+    public @NotNull Feature.Identity<LootBase> entitiesSniffer() {
         return get("entities/sniffer");
     }
 
     @Override
-    public @NotNull LootBase entitiesSnowGolem() {
+    public @NotNull Feature.Identity<LootBase> entitiesSnowGolem() {
         return get("entities/snow_golem");
     }
 
     @Override
-    public @NotNull LootBase entitiesSpider() {
+    public @NotNull Feature.Identity<LootBase> entitiesSpider() {
         return get("entities/spider");
     }
 
     @Override
-    public @NotNull LootBase entitiesSquid() {
+    public @NotNull Feature.Identity<LootBase> entitiesSquid() {
         return get("entities/squid");
     }
 
     @Override
-    public @NotNull LootBase entitiesStray() {
+    public @NotNull Feature.Identity<LootBase> entitiesStray() {
         return get("entities/stray");
     }
 
     @Override
-    public @NotNull LootBase entitiesStrider() {
+    public @NotNull Feature.Identity<LootBase> entitiesStrider() {
         return get("entities/strider");
     }
 
     @Override
-    public @NotNull LootBase entitiesTadpole() {
+    public @NotNull Feature.Identity<LootBase> entitiesTadpole() {
         return get("entities/tadpole");
     }
 
     @Override
-    public @NotNull LootBase entitiesTraderLlama() {
+    public @NotNull Feature.Identity<LootBase> entitiesTraderLlama() {
         return get("entities/trader_llama");
     }
 
     @Override
-    public @NotNull LootBase entitiesTropicalFish() {
+    public @NotNull Feature.Identity<LootBase> entitiesTropicalFish() {
         return get("entities/tropical_fish");
     }
 
     @Override
-    public @NotNull LootBase entitiesTurtle() {
+    public @NotNull Feature.Identity<LootBase> entitiesTurtle() {
         return get("entities/turtle");
     }
 
     @Override
-    public @NotNull LootBase entitiesVex() {
+    public @NotNull Feature.Identity<LootBase> entitiesVex() {
         return get("entities/vex");
     }
 
     @Override
-    public @NotNull LootBase entitiesVillager() {
+    public @NotNull Feature.Identity<LootBase> entitiesVillager() {
         return get("entities/villager");
     }
 
     @Override
-    public @NotNull LootBase entitiesVindicator() {
+    public @NotNull Feature.Identity<LootBase> entitiesVindicator() {
         return get("entities/vindicator");
     }
 
     @Override
-    public @NotNull LootBase entitiesWanderingTrader() {
+    public @NotNull Feature.Identity<LootBase> entitiesWanderingTrader() {
         return get("entities/wandering_trader");
     }
 
     @Override
-    public @NotNull LootBase entitiesWarden() {
+    public @NotNull Feature.Identity<LootBase> entitiesWarden() {
         return get("entities/warden");
     }
 
     @Override
-    public @NotNull LootBase entitiesWitch() {
+    public @NotNull Feature.Identity<LootBase> entitiesWitch() {
         return get("entities/witch");
     }
 
     @Override
-    public @NotNull LootBase entitiesWither() {
+    public @NotNull Feature.Identity<LootBase> entitiesWither() {
         return get("entities/wither");
     }
 
     @Override
-    public @NotNull LootBase entitiesWitherSkeleton() {
+    public @NotNull Feature.Identity<LootBase> entitiesWitherSkeleton() {
         return get("entities/wither_skeleton");
     }
 
     @Override
-    public @NotNull LootBase entitiesWolf() {
+    public @NotNull Feature.Identity<LootBase> entitiesWolf() {
         return get("entities/wolf");
     }
 
     @Override
-    public @NotNull LootBase entitiesZoglin() {
+    public @NotNull Feature.Identity<LootBase> entitiesZoglin() {
         return get("entities/zoglin");
     }
 
     @Override
-    public @NotNull LootBase entitiesZombie() {
+    public @NotNull Feature.Identity<LootBase> entitiesZombie() {
         return get("entities/zombie");
     }
 
     @Override
-    public @NotNull LootBase entitiesZombieHorse() {
+    public @NotNull Feature.Identity<LootBase> entitiesZombieHorse() {
         return get("entities/zombie_horse");
     }
 
     @Override
-    public @NotNull LootBase entitiesZombieVillager() {
+    public @NotNull Feature.Identity<LootBase> entitiesZombieVillager() {
         return get("entities/zombie_villager");
     }
 
     @Override
-    public @NotNull LootBase entitiesZombifiedPiglin() {
+    public @NotNull Feature.Identity<LootBase> entitiesZombifiedPiglin() {
         return get("entities/zombified_piglin");
     }
 
     @Override
-    public @NotNull LootBase equipmentTrialChamber() {
+    public @NotNull Feature.Identity<LootBase> equipmentTrialChamber() {
         return get("equipment/trial_chamber");
     }
 
     @Override
-    public @NotNull LootBase equipmentTrialChamberMelee() {
+    public @NotNull Feature.Identity<LootBase> equipmentTrialChamberMelee() {
         return get("equipment/trial_chamber_melee");
     }
 
     @Override
-    public @NotNull LootBase equipmentTrialChamberRanged() {
+    public @NotNull Feature.Identity<LootBase> equipmentTrialChamberRanged() {
         return get("equipment/trial_chamber_ranged");
     }
 
     @Override
-    public @NotNull LootBase gameplayCatMorningGift() {
+    public @NotNull Feature.Identity<LootBase> gameplayCatMorningGift() {
         return get("gameplay/cat_morning_gift");
     }
 
     @Override
-    public @NotNull LootBase gameplayFishing() {
+    public @NotNull Feature.Identity<LootBase> gameplayFishing() {
         return get("gameplay/fishing");
     }
 
     @Override
-    public @NotNull LootBase gameplayFishingFish() {
+    public @NotNull Feature.Identity<LootBase> gameplayFishingFish() {
         return get("gameplay/fishing/fish");
     }
 
     @Override
-    public @NotNull LootBase gameplayFishingJunk() {
+    public @NotNull Feature.Identity<LootBase> gameplayFishingJunk() {
         return get("gameplay/fishing/junk");
     }
 
     @Override
-    public @NotNull LootBase gameplayFishingTreasure() {
+    public @NotNull Feature.Identity<LootBase> gameplayFishingTreasure() {
         return get("gameplay/fishing/treasure");
     }
 
     @Override
-    public @NotNull LootBase gameplayHeroOfTheVillageArmorerGift() {
+    public @NotNull Feature.Identity<LootBase> gameplayHeroOfTheVillageArmorerGift() {
         return get("gameplay/hero_of_the_village/armorer_gift");
     }
 
     @Override
-    public @NotNull LootBase gameplayHeroOfTheVillageButcherGift() {
+    public @NotNull Feature.Identity<LootBase> gameplayHeroOfTheVillageButcherGift() {
         return get("gameplay/hero_of_the_village/butcher_gift");
     }
 
     @Override
-    public @NotNull LootBase gameplayHeroOfTheVillageCartographerGift() {
+    public @NotNull Feature.Identity<LootBase> gameplayHeroOfTheVillageCartographerGift() {
         return get("gameplay/hero_of_the_village/cartographer_gift");
     }
 
     @Override
-    public @NotNull LootBase gameplayHeroOfTheVillageClericGift() {
+    public @NotNull Feature.Identity<LootBase> gameplayHeroOfTheVillageClericGift() {
         return get("gameplay/hero_of_the_village/cleric_gift");
     }
 
     @Override
-    public @NotNull LootBase gameplayHeroOfTheVillageFarmerGift() {
+    public @NotNull Feature.Identity<LootBase> gameplayHeroOfTheVillageFarmerGift() {
         return get("gameplay/hero_of_the_village/farmer_gift");
     }
 
     @Override
-    public @NotNull LootBase gameplayHeroOfTheVillageFishermanGift() {
+    public @NotNull Feature.Identity<LootBase> gameplayHeroOfTheVillageFishermanGift() {
         return get("gameplay/hero_of_the_village/fisherman_gift");
     }
 
     @Override
-    public @NotNull LootBase gameplayHeroOfTheVillageFletcherGift() {
+    public @NotNull Feature.Identity<LootBase> gameplayHeroOfTheVillageFletcherGift() {
         return get("gameplay/hero_of_the_village/fletcher_gift");
     }
 
     @Override
-    public @NotNull LootBase gameplayHeroOfTheVillageLeatherworkerGift() {
+    public @NotNull Feature.Identity<LootBase> gameplayHeroOfTheVillageLeatherworkerGift() {
         return get("gameplay/hero_of_the_village/leatherworker_gift");
     }
 
     @Override
-    public @NotNull LootBase gameplayHeroOfTheVillageLibrarianGift() {
+    public @NotNull Feature.Identity<LootBase> gameplayHeroOfTheVillageLibrarianGift() {
         return get("gameplay/hero_of_the_village/librarian_gift");
     }
 
     @Override
-    public @NotNull LootBase gameplayHeroOfTheVillageMasonGift() {
+    public @NotNull Feature.Identity<LootBase> gameplayHeroOfTheVillageMasonGift() {
         return get("gameplay/hero_of_the_village/mason_gift");
     }
 
     @Override
-    public @NotNull LootBase gameplayHeroOfTheVillageShepherdGift() {
+    public @NotNull Feature.Identity<LootBase> gameplayHeroOfTheVillageShepherdGift() {
         return get("gameplay/hero_of_the_village/shepherd_gift");
     }
 
     @Override
-    public @NotNull LootBase gameplayHeroOfTheVillageToolsmithGift() {
+    public @NotNull Feature.Identity<LootBase> gameplayHeroOfTheVillageToolsmithGift() {
         return get("gameplay/hero_of_the_village/toolsmith_gift");
     }
 
     @Override
-    public @NotNull LootBase gameplayHeroOfTheVillageWeaponsmithGift() {
+    public @NotNull Feature.Identity<LootBase> gameplayHeroOfTheVillageWeaponsmithGift() {
         return get("gameplay/hero_of_the_village/weaponsmith_gift");
     }
 
     @Override
-    public @NotNull LootBase gameplayPandaSneeze() {
+    public @NotNull Feature.Identity<LootBase> gameplayPandaSneeze() {
         return get("gameplay/panda_sneeze");
     }
 
     @Override
-    public @NotNull LootBase gameplayPiglinBartering() {
+    public @NotNull Feature.Identity<LootBase> gameplayPiglinBartering() {
         return get("gameplay/piglin_bartering");
     }
 
     @Override
-    public @NotNull LootBase gameplaySnifferDigging() {
+    public @NotNull Feature.Identity<LootBase> gameplaySnifferDigging() {
         return get("gameplay/sniffer_digging");
     }
 
     @Override
-    public @NotNull LootBase potsTrialChambersCorridor() {
+    public @NotNull Feature.Identity<LootBase> potsTrialChambersCorridor() {
         return get("pots/trial_chambers/corridor");
     }
 
     @Override
-    public @NotNull LootBase shearingBogged() {
+    public @NotNull Feature.Identity<LootBase> shearingBogged() {
         return get("shearing/bogged");
     }
 
     @Override
-    public @NotNull LootBase spawnersOminousTrialChamberConsumables() {
+    public @NotNull Feature.Identity<LootBase> spawnersOminousTrialChamberConsumables() {
         return get("spawners/ominous/trial_chamber/consumables");
     }
 
     @Override
-    public @NotNull LootBase spawnersOminousTrialChamberKey() {
+    public @NotNull Feature.Identity<LootBase> spawnersOminousTrialChamberKey() {
         return get("spawners/ominous/trial_chamber/key");
     }
 
     @Override
-    public @NotNull LootBase spawnersTrialChamberConsumables() {
+    public @NotNull Feature.Identity<LootBase> spawnersTrialChamberConsumables() {
         return get("spawners/trial_chamber/consumables");
     }
 
     @Override
-    public @NotNull LootBase spawnersTrialChamberItemsToDropWhenOminous() {
+    public @NotNull Feature.Identity<LootBase> spawnersTrialChamberItemsToDropWhenOminous() {
         return get("spawners/trial_chamber/items_to_drop_when_ominous");
     }
 
     @Override
-    public @NotNull LootBase spawnersTrialChamberKey() {
+    public @NotNull Feature.Identity<LootBase> spawnersTrialChamberKey() {
         return get("spawners/trial_chamber/key");
     }
 
-    private @NotNull LootBase get(@NotNull String id) {
-        return MinecraftLoot.wrap(this.nexo, ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace(id)), null);
+    private @NotNull Feature.Identity<LootBase> get(@NotNull String id) {
+        Location location = Location.of("minecraft", id);
+        MinecraftLoot.wrap(this.nexo, ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace(id)), null);
+        return this.nexo.getFeature(Feature.Type.LOOT, location);
     }
 
 }

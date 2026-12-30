@@ -4,7 +4,7 @@ import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.world.MinecraftWorlds;
 import dev.lucaargolo.nexo.api.util.Location;
-import dev.lucaargolo.nexo.feature.world.MinecraftWorld;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import org.jetbrains.annotations.NotNull;
 
 public final class MinecraftWorldsImpl implements MinecraftWorlds {
@@ -16,22 +16,22 @@ public final class MinecraftWorldsImpl implements MinecraftWorlds {
     }
 
     @Override
-    public @NotNull WorldBase overworld() {
+    public @NotNull Feature.Identity<WorldBase> overworld() {
         return get("overworld");
     }
 
     @Override
-    public @NotNull WorldBase theEnd() {
+    public @NotNull Feature.Identity<WorldBase> theEnd() {
         return get("the_end");
     }
 
     @Override
-    public @NotNull WorldBase theNether() {
+    public @NotNull Feature.Identity<WorldBase> theNether() {
         return get("the_nether");
     }
 
-    private @NotNull WorldBase get(@NotNull String id) {
-        return MinecraftWorld.reference(this.nexo, Location.of("minecraft", id));
+    private @NotNull Feature.Identity<WorldBase> get(@NotNull String id) {
+        return this.nexo.getFeature(Feature.Type.WORLD, Location.of("minecraft", id));
     }
 
 }

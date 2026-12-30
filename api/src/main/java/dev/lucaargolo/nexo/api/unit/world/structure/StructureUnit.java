@@ -19,8 +19,8 @@ import java.util.Objects;
 public abstract class StructureUnit extends Unit<StructureBase> {
 
     @ApiStatus.Internal
-    protected StructureUnit(@NotNull Nexo nexo, @NotNull StructureBase feature, @Nullable Role role) {
-        super(nexo, feature, role);
+    protected StructureUnit(@NotNull Nexo.Platform platform, @NotNull StructureBase feature, @Nullable Role role) {
+        super(platform, feature, role);
     }
 
     public abstract @Nullable WorldUnit world();

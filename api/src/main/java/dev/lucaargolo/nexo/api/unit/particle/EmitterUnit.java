@@ -14,8 +14,8 @@ import java.util.UUID;
 public abstract class EmitterUnit extends Unit<EmitterBase> {
 
     @ApiStatus.Internal
-    protected EmitterUnit(@NotNull Nexo nexo, @NotNull EmitterBase feature, @Nullable Role role) {
-        super(nexo, feature, role);
+    protected EmitterUnit(@NotNull Nexo.Platform platform, @NotNull EmitterBase feature, @Nullable Role role) {
+        super(platform, feature, role);
     }
 
     public abstract @NotNull UUID id();

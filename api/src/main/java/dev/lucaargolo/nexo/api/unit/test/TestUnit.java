@@ -23,8 +23,8 @@ import java.util.function.BooleanSupplier;
 public abstract class TestUnit extends Unit<TestBase> implements SideProvider {
 
     @ApiStatus.Internal
-    protected TestUnit(@NotNull Nexo nexo, @NotNull TestBase feature) {
-        super(nexo, feature, feature.role());
+    protected TestUnit(@NotNull Nexo.Platform platform, @NotNull TestBase feature) {
+        super(platform, feature, feature.role());
     }
 
     public @NotNull Location location() {

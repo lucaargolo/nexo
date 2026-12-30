@@ -4,6 +4,7 @@ import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.role.world.decoration.SpringRole;
 import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
+import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
@@ -17,17 +18,18 @@ import java.util.random.RandomGenerator;
 public final class SpringDecoration extends DecorationBase {
 
     public SpringDecoration(
+            @NotNull Feature.Identity<?> identity,
             @NotNull Placement placement,
             @NotNull SpringRole role,
             @NotNull Set<@NotNull Location> biomes,
             @NotNull Set<@NotNull Location> worlds,
             @NotNull Set<Feature.@NotNull Tag> biomeTags
     ) {
-        super(role, Stage.UNDERGROUND, placement, biomes, worlds, biomeTags);
+        super(identity, role, Stage.UNDERGROUND, placement, biomes, worlds, biomeTags);
     }
 
-    private SpringDecoration(@NotNull Builder builder) {
-        this(builder.placement, new SpringRole(builder.fluid, builder.validBlocks, builder.requiresBlockBelow), builder.biomes, builder.worlds, builder.biomeTags);
+    private SpringDecoration(@NotNull Feature.Identity<?> identity, @NotNull Builder builder) {
+        this(identity, builder.placement, new SpringRole(builder.fluid, builder.validBlocks, builder.requiresBlockBelow), builder.biomes, builder.worlds, builder.biomeTags);
     }
 
     @Override
@@ -64,18 +66,19 @@ public final class SpringDecoration extends DecorationBase {
             }
         }
         if (rockCount == 3 && airCount == 1) {
-            return world.setFluid(origin, world.nexo().unit(spring.fluid()));
+            FluidUnit fluid = world.nexo().unit(spring.fluid());
+            return fluid != null && world.setFluid(origin, fluid);
         }
         return false;
     }
 
-    public static @NotNull Builder builder(@NotNull FluidBase fluid, @NotNull Feature.Tag validBlocks) {
+    public static @NotNull Builder builder(@NotNull Feature.Identity<? extends FluidBase> fluid, @NotNull Feature.Tag validBlocks) {
         return new Builder(fluid, validBlocks);
     }
 
     public static final class Builder {
 
-        private final @NotNull FluidBase fluid;
+        private final @NotNull Feature.Identity<? extends FluidBase> fluid;
         private final @NotNull Feature.Tag validBlocks;
         private boolean requiresBlockBelow = true;
         private @NotNull Placement placement = Placement.uniform(4);
@@ -83,7 +86,7 @@ public final class SpringDecoration extends DecorationBase {
         private final @NotNull Set<@NotNull Location> worlds = new LinkedHashSet<>();
         private final @NotNull Set<Feature.@NotNull Tag> biomeTags = new LinkedHashSet<>();
 
-        private Builder(@NotNull FluidBase fluid, @NotNull Feature.Tag validBlocks) {
+        private Builder(@NotNull Feature.Identity<? extends FluidBase> fluid, @NotNull Feature.Tag validBlocks) {
             this.fluid = Objects.requireNonNull(fluid, "fluid");
             this.validBlocks = Objects.requireNonNull(validBlocks, "validBlocks");
         }
@@ -128,8 +131,8 @@ public final class SpringDecoration extends DecorationBase {
             return this;
         }
 
-        public @NotNull SpringDecoration build() {
-            return new SpringDecoration(this);
+        public @NotNull SpringDecoration build(@NotNull Feature.Identity<?> identity) {
+            return new SpringDecoration(identity, this);
         }
 
     }

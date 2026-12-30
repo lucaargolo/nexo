@@ -52,8 +52,8 @@ import java.util.random.RandomGenerator;
 public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider, DataProvider<WorldUnit>, PacketReceiver {
 
     @ApiStatus.Internal
-    protected WorldUnit(@NotNull Nexo nexo, @NotNull WorldBase feature, @Nullable Role role) {
-        super(nexo, feature, role);
+    protected WorldUnit(@NotNull Nexo.Platform platform, @NotNull WorldBase feature, @Nullable Role role) {
+        super(platform, feature, role);
     }
 
     public abstract @NotNull Universe universe();
@@ -62,9 +62,9 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
 
     public abstract @Nullable BiomeBase getBiome(@NotNull Vector3i pos);
 
-    public abstract @Nullable Vector3i findBiome(@NotNull BiomeBase biome, @NotNull Vector3i origin, int radius);
+    public abstract @Nullable Vector3i findBiome(@NotNull Feature.Identity<? extends BiomeBase> biome, @NotNull Vector3i origin, int radius);
 
-    public abstract @Nullable Vector3i findStructure(@NotNull StructureBase structure, @NotNull Vector3i origin, int radius);
+    public abstract @Nullable Vector3i findStructure(@NotNull Feature.Identity<? extends StructureBase> structure, @NotNull Vector3i origin, int radius);
 
     public abstract @NotNull Collection<@NotNull StructureUnit> structures(@NotNull Vector3i min, @NotNull Vector3i max);
 
@@ -76,7 +76,7 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
 
     public abstract @NotNull Collection<@NotNull DecorationUnit> decorations(@NotNull Vector3i min, @NotNull Vector3i max);
 
-    public abstract boolean place(@NotNull DecorationBase decoration, @NotNull Vector3i origin, @NotNull RandomGenerator random);
+    public abstract boolean place(@NotNull Feature.Identity<? extends DecorationBase> decoration, @NotNull Vector3i origin, @NotNull RandomGenerator random);
 
     public abstract int surfaceY(int x, int z);
 
@@ -156,15 +156,16 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
 
     public abstract @NotNull Optional<@NotNull LootBase> loot(@NotNull Location location);
 
-    public abstract @NotNull LootUnit loot(@NotNull LootBase loot, @NotNull VaultProvider vaults, @Nullable Role role);
+    public abstract @Nullable LootUnit loot(@NotNull Feature.Identity<? extends LootBase> loot, @NotNull VaultProvider vaults, @Nullable Role role);
 
-    public @NotNull LootUnit loot(@NotNull LootBase loot, @NotNull VaultProvider vaults) {
-        return this.loot(loot, vaults, loot.role());
+    public @Nullable LootUnit loot(@NotNull Feature.Identity<? extends LootBase> loot, @NotNull VaultProvider vaults) {
+        LootBase resolved = loot.orElse(null);
+        return resolved != null ? this.loot(loot, vaults, resolved.role()) : null;
     }
 
     public abstract @Nullable SoundUnit playSound(
             @Nullable EntityUnit except,
-            @NotNull SoundBase sound,
+            @NotNull Feature.Identity<? extends SoundBase> sound,
             @NotNull Vector3d pos,
             @Nullable Key<Key.SoundChannel> channel,
             float volume,
@@ -172,33 +173,49 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
             boolean looping
     );
 
-    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull Vector3d pos, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch) {
+    public @Nullable SoundUnit playSound(
+            @NotNull Feature.Identity<? extends SoundBase> sound,
+            @NotNull Vector3d pos,
+            @Nullable Key<Key.SoundChannel> channel,
+            float volume,
+            float pitch
+    ) {
         return playSound(null, sound, pos, channel, volume, pitch, false);
     }
 
-    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull Vector3d pos, float volume, float pitch) {
-        return playSound(null, sound, pos, sound.channel(), volume, pitch, false);
+    public @Nullable SoundUnit playSound(@NotNull Feature.Identity<? extends SoundBase> sound, @NotNull Vector3d pos, float volume, float pitch) {
+        SoundBase resolved = sound.orElse(null);
+        return resolved != null ? playSound(null, sound, pos, resolved.channel(), volume, pitch, false) : null;
     }
 
-    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull Vector3d pos) {
-        return playSound(null, sound, pos, sound.channel(), 1.0F, 1.0F, false);
+    public @Nullable SoundUnit playSound(@NotNull Feature.Identity<? extends SoundBase> sound, @NotNull Vector3d pos) {
+        SoundBase resolved = sound.orElse(null);
+        return resolved != null ? playSound(null, sound, pos, resolved.channel(), 1.0F, 1.0F, false) : null;
     }
 
-    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull Vector3i pos, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch) {
+    public @Nullable SoundUnit playSound(
+            @NotNull Feature.Identity<? extends SoundBase> sound,
+            @NotNull Vector3i pos,
+            @Nullable Key<Key.SoundChannel> channel,
+            float volume,
+            float pitch
+    ) {
         return playSound(null, sound, new Vector3d(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5), channel, volume, pitch, false);
     }
 
-    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull Vector3i pos, float volume, float pitch) {
-        return playSound(sound, pos, sound.channel(), volume, pitch);
+    public @Nullable SoundUnit playSound(@NotNull Feature.Identity<? extends SoundBase> sound, @NotNull Vector3i pos, float volume, float pitch) {
+        SoundBase resolved = sound.orElse(null);
+        return resolved != null ? playSound(sound, pos, resolved.channel(), volume, pitch) : null;
     }
 
-    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @NotNull Vector3i pos) {
-        return playSound(sound, pos, sound.channel(), 1.0F, 1.0F);
+    public @Nullable SoundUnit playSound(@NotNull Feature.Identity<? extends SoundBase> sound, @NotNull Vector3i pos) {
+        SoundBase resolved = sound.orElse(null);
+        return resolved != null ? playSound(sound, pos, resolved.channel(), 1.0F, 1.0F) : null;
     }
 
     public abstract @Nullable ParticleUnit spawnParticle(
             @Nullable EntityUnit except,
-            @NotNull ParticleBase particle,
+            @NotNull Feature.Identity<? extends ParticleBase> particle,
             @NotNull Vector3d pos,
             @NotNull Vector3d velocity,
             int count,
@@ -208,7 +225,7 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
     );
 
     public @Nullable ParticleUnit spawnParticle(
-            @NotNull ParticleBase particle,
+            @NotNull Feature.Identity<? extends ParticleBase> particle,
             @NotNull Vector3d pos,
             @NotNull Vector3d velocity,
             int count,
@@ -219,7 +236,7 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
     }
 
     public @Nullable ParticleUnit spawnParticle(
-            @NotNull ParticleBase particle,
+            @NotNull Feature.Identity<? extends ParticleBase> particle,
             @NotNull Vector3d pos,
             @NotNull Vector3d velocity,
             int count,
@@ -228,25 +245,30 @@ public abstract class WorldUnit extends Unit<WorldBase> implements SideProvider,
         return spawnParticle(null, particle, pos, velocity, count, spread, false, null);
     }
 
-    public @Nullable ParticleUnit spawnParticle(@NotNull ParticleBase particle, @NotNull Vector3d pos, @NotNull Vector3d velocity) {
+    public @Nullable ParticleUnit spawnParticle(@NotNull Feature.Identity<? extends ParticleBase> particle, @NotNull Vector3d pos, @NotNull Vector3d velocity) {
         return spawnParticle(null, particle, pos, velocity, 1, new Vector3d(), false, null);
     }
 
-    public @Nullable ParticleUnit spawnParticle(@NotNull ParticleBase particle, @NotNull Vector3d pos) {
+    public @Nullable ParticleUnit spawnParticle(@NotNull Feature.Identity<? extends ParticleBase> particle, @NotNull Vector3d pos) {
         return spawnParticle(null, particle, pos, new Vector3d(), 1, new Vector3d(), false, null);
     }
 
-    public @Nullable ParticleUnit spawnParticle(@NotNull ParticleBase particle, @NotNull Vector3i pos) {
+    public @Nullable ParticleUnit spawnParticle(@NotNull Feature.Identity<? extends ParticleBase> particle, @NotNull Vector3i pos) {
         return spawnParticle(null, particle, new Vector3d(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5), new Vector3d(), 1, new Vector3d(), false, null);
     }
 
-    public abstract @Nullable EmitterUnit spawnEmitter(@Nullable EntityUnit except, @NotNull EmitterBase emitter, @NotNull Vector3d pos, boolean force);
+    public abstract @Nullable EmitterUnit spawnEmitter(
+            @Nullable EntityUnit except,
+            @NotNull Feature.Identity<? extends EmitterBase> emitter,
+            @NotNull Vector3d pos,
+            boolean force
+    );
 
-    public @Nullable EmitterUnit spawnEmitter(@NotNull EmitterBase emitter, @NotNull Vector3d pos) {
+    public @Nullable EmitterUnit spawnEmitter(@NotNull Feature.Identity<? extends EmitterBase> emitter, @NotNull Vector3d pos) {
         return spawnEmitter(null, emitter, pos, false);
     }
 
-    public @Nullable EmitterUnit spawnEmitter(@NotNull EmitterBase emitter, @NotNull Vector3i pos) {
+    public @Nullable EmitterUnit spawnEmitter(@NotNull Feature.Identity<? extends EmitterBase> emitter, @NotNull Vector3i pos) {
         return spawnEmitter(null, emitter, new Vector3d(pos.x + 0.5, pos.y + 0.5, pos.z + 0.5), false);
     }
 

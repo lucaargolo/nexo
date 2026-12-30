@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.builtin.network;
 
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.data.ArrayData;
@@ -18,12 +19,13 @@ public record UniverseSyncPayload(@NotNull Location location, byte @Nullable [] 
 
     public static final @NotNull UniverseSyncPayload INITIAL = new UniverseSyncPayload(Location.of(Nexo.MOD_ID, "empty"), null);
 
-    public static @NotNull DataBase<UniverseSyncPayload> data() {
+    public static @NotNull DataBase<UniverseSyncPayload> data(@NotNull Feature.Identity<?> identity) {
+        Nexo nexo = identity.nexo();
         return SimpleData.builder(INITIAL)
-                .field("location", SimpleData.LOCATION, UniverseSyncPayload::location)
-                .nullableField("encoded", ArrayData.BYTES, UniverseSyncPayload::encoded)
+                .field("location", SimpleData.location(nexo), UniverseSyncPayload::location)
+                .nullableField("encoded", ArrayData.bytes(nexo), UniverseSyncPayload::encoded)
                 .apply(UniverseSyncPayload::new)
-                .build();
+                .build(identity);
     }
 
     public static <D> @NotNull UniverseSyncPayload of(@NotNull DataBase<D> dataBase, @Nullable Object value) {

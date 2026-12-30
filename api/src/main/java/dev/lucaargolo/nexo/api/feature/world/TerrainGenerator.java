@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.api.feature.world;
 
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.world.biome.BiomeBase;
@@ -47,8 +48,15 @@ public interface TerrainGenerator {
         };
     }
 
-    static @NotNull TerrainGenerator heightmap(@NotNull BlockBase base, @Nullable FluidBase sea, @NotNull HeightFunction height) {
+    static @NotNull TerrainGenerator heightmap(
+            @NotNull Feature.Identity<? extends BlockBase> base,
+            @Nullable Feature.Identity<? extends FluidBase> sea,
+            @NotNull HeightFunction height
+    ) {
         return (x, z, column, biome, seed) -> {
+            if (base.isEmpty()) {
+                return;
+            }
             int min = column.minY();
             int max = column.maxY();
             int top = Math.clamp(height.height(x, z, biome, seed), min - 1, max - 1);
@@ -58,20 +66,27 @@ public interface TerrainGenerator {
                 int start = sub == null ? top : top - Math.min(top - min, biome.surfaceDepth());
                 column.fill(min, start, base);
                 if (sub != null) {
-                    column.fill(start, top, sub);
+                    column.fill(start, top, sub.identity());
                 }
-                column.setBlock(top, surface == null ? base : surface);
+                column.setBlock(top, surface == null ? base : surface.identity());
             }
-            if (sea != null && column.seaLevel() > top) {
+            if (sea != null && sea.isPresent() && column.seaLevel() > top) {
                 column.fillFluid(top + 1, Math.min(max - 1, column.seaLevel()) + 1, sea);
             }
         };
     }
 
-    static @NotNull TerrainGenerator density(@NotNull BlockBase base, @Nullable FluidBase sea, @NotNull DensityFunction density) {
+    static @NotNull TerrainGenerator density(
+            @NotNull Feature.Identity<? extends BlockBase> base,
+            @Nullable Feature.Identity<? extends FluidBase> sea,
+            @NotNull DensityFunction density
+    ) {
         Objects.requireNonNull(base, "base");
         Objects.requireNonNull(density, "density");
         return (x, z, column, biome, seed) -> {
+            if (base.isEmpty()) {
+                return;
+            }
             int min = column.minY();
             int max = column.maxY();
             int seaLevel = column.seaLevel();
@@ -82,10 +97,10 @@ public interface TerrainGenerator {
             for (int y = max - 1; y >= min; y--) {
                 if (density.sample(x, y, z, biome, seed) > 0.0) {
                     if (depthBelowAir == 0) {
-                        column.setBlock(y, surface != null ? surface : base);
+                        column.setBlock(y, surface != null ? surface.identity() : base);
                         depthBelowAir = 1;
                     } else if (depthBelowAir > 0 && depthBelowAir <= subDepth && sub != null) {
-                        column.setBlock(y, sub);
+                        column.setBlock(y, sub.identity());
                         depthBelowAir++;
                     } else {
                         column.setBlock(y, base);
@@ -94,7 +109,7 @@ public interface TerrainGenerator {
                         }
                     }
                 } else {
-                    if (sea != null && y <= seaLevel) {
+                    if (sea != null && sea.isPresent() && y <= seaLevel) {
                         column.setFluid(y, sea);
                         depthBelowAir = -1;
                     } else {
@@ -117,13 +132,13 @@ public interface TerrainGenerator {
 
         void clear(int y);
 
-        void setBlock(int y, @NotNull BlockBase block);
+        void setBlock(int y, @NotNull Feature.Identity<? extends BlockBase> block);
 
-        void setFluid(int y, @NotNull FluidBase fluid);
+        void setFluid(int y, @NotNull Feature.Identity<? extends FluidBase> fluid);
 
-        void fill(int from, int to, @NotNull BlockBase block);
+        void fill(int from, int to, @NotNull Feature.Identity<? extends BlockBase> block);
 
-        void fillFluid(int from, int to, @NotNull FluidBase fluid);
+        void fillFluid(int from, int to, @NotNull Feature.Identity<? extends FluidBase> fluid);
 
     }
 
@@ -148,7 +163,7 @@ public interface TerrainGenerator {
 
     }
 
-    record Layer(@NotNull BlockBase block, int height) {
+    record Layer(@NotNull Feature.Identity<? extends BlockBase> block, int height) {
 
         public Layer {
             if (height < 1) {

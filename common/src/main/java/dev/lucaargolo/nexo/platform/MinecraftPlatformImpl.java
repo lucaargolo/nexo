@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.platform;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
 import dev.lucaargolo.nexo.api.platform.minecraft.color.MinecraftColors;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.block.MinecraftBlocks;
@@ -92,106 +93,71 @@ import dev.lucaargolo.nexo.platform.minecraft.tag.recipe.MinecraftRecipeTagsImpl
 import dev.lucaargolo.nexo.platform.minecraft.tag.world.biome.MinecraftBiomeTagsImpl;
 import dev.lucaargolo.nexo.platform.minecraft.tag.world.structure.MinecraftStructureTagsImpl;
 import dev.lucaargolo.nexo.platform.minecraft.tool.MinecraftToolsImpl;
+import net.minecraft.SharedConstants;
 import org.jetbrains.annotations.NotNull;
 
-public final class MinecraftPlatformImpl implements MinecraftPlatform {
+import java.util.Objects;
 
-    private final @NotNull MinecraftBlocks blocks;
-    private final @NotNull MinecraftData data;
-    private final @NotNull MinecraftAttributes attributes;
-    private final @NotNull MinecraftProperties properties;
-    private final @NotNull MinecraftItems items;
-    private final @NotNull MinecraftFluids fluids;
-    private final @NotNull MinecraftItemCategories itemCategories;
-    private final @NotNull MinecraftEntities entities;
-    private final @NotNull MinecraftSounds sounds;
-    private final @NotNull MinecraftParticles particles;
-    private final @NotNull MinecraftLoots loots;
-    private final @NotNull MinecraftBiomes biomes;
-    private final @NotNull MinecraftDecorations decorations;
-    private final @NotNull MinecraftStructures structures;
-    private final @NotNull MinecraftWorlds worlds;
+public abstract class MinecraftPlatformImpl implements MinecraftPlatform {
 
-    private final @NotNull MinecraftBlockShapes blockShapes;
-    private final @NotNull MinecraftBlockSounds blockSounds;
-    private final @NotNull MinecraftBlockColors blockColors;
-    private final @NotNull MinecraftBlockMobilities blockMobilities;
-    private final @NotNull MinecraftItemRarities itemRarities;
-    private final @NotNull MinecraftFluidSounds fluidSounds;
-    private final @NotNull MinecraftSoundChannels soundChannels;
-    private final @NotNull MinecraftBiomeColors biomeColors;
-    private final @NotNull MinecraftBiomeSounds biomeSounds;
-    private final @NotNull MinecraftBiomePrecipitations biomePrecipitations;
-    private final @NotNull MinecraftSpawnCategories spawnCategories;
-    private final @NotNull MinecraftRenderLayers renderLayers;
-    private final @NotNull MinecraftModelTransforms modelTransforms;
-    private final @NotNull MinecraftModelLights modelLights;
-    private final @NotNull MinecraftLightLayers lightLayers;
-    private final @NotNull MinecraftSignals signals;
+    protected final @NotNull NexoMinecraft nexo;
+    private MinecraftBlocks blocks;
+    private MinecraftData data;
+    private MinecraftAttributes attributes;
+    private MinecraftProperties properties;
+    private MinecraftItems items;
+    private MinecraftFluids fluids;
+    private MinecraftItemCategories itemCategories;
+    private MinecraftEntities entities;
+    private MinecraftSounds sounds;
+    private MinecraftParticles particles;
+    private MinecraftLoots loots;
+    private MinecraftBiomes biomes;
+    private MinecraftDecorations decorations;
+    private MinecraftStructures structures;
+    private MinecraftWorlds worlds;
 
-    private final @NotNull MinecraftShaders shaders;
-    private final @NotNull MinecraftImages images;
-    private final @NotNull MinecraftModels models;
-    private final @NotNull MinecraftFonts fonts;
-    private final @NotNull MinecraftLanguages languages;
+    private MinecraftBlockShapes blockShapes;
+    private MinecraftBlockSounds blockSounds;
+    private MinecraftBlockColors blockColors;
+    private MinecraftBlockMobilities blockMobilities;
+    private MinecraftItemRarities itemRarities;
+    private MinecraftFluidSounds fluidSounds;
+    private MinecraftSoundChannels soundChannels;
+    private MinecraftBiomeColors biomeColors;
+    private MinecraftBiomeSounds biomeSounds;
+    private MinecraftBiomePrecipitations biomePrecipitations;
+    private MinecraftSpawnCategories spawnCategories;
+    private MinecraftRenderLayers renderLayers;
+    private MinecraftModelTransforms modelTransforms;
+    private MinecraftModelLights modelLights;
+    private MinecraftLightLayers lightLayers;
+    private MinecraftSignals signals;
 
-    private final @NotNull MinecraftBlockTags blockTags;
-    private final @NotNull MinecraftItemTags itemTags;
-    private final @NotNull MinecraftFluidTags fluidTags;
-    private final @NotNull MinecraftEntityTags entityTags;
-    private final @NotNull MinecraftRecipeTags recipeTags;
-    private final @NotNull MinecraftBiomeTags biomeTags;
-    private final @NotNull MinecraftStructureTags structureTags;
+    private MinecraftShaders shaders;
+    private MinecraftImages images;
+    private MinecraftModels models;
+    private MinecraftFonts fonts;
+    private MinecraftLanguages languages;
 
-    private final @NotNull MinecraftColors colors;
-    private final @NotNull MinecraftTools tools;
+    private MinecraftBlockTags blockTags;
+    private MinecraftItemTags itemTags;
+    private MinecraftFluidTags fluidTags;
+    private MinecraftEntityTags entityTags;
+    private MinecraftRecipeTags recipeTags;
+    private MinecraftBiomeTags biomeTags;
+    private MinecraftStructureTags structureTags;
 
-    public MinecraftPlatformImpl(@NotNull NexoMinecraft nexo) {
-        this.blocks = new MinecraftBlocksImpl(nexo);
-        this.data = new MinecraftDataImpl(nexo);
-        this.attributes = new MinecraftAttributesImpl(nexo);
-        this.properties = new MinecraftPropertiesImpl(nexo);
-        this.items = new MinecraftItemsImpl(nexo);
-        this.fluids = new MinecraftFluidsImpl(nexo);
-        this.itemCategories = new MinecraftItemCategoriesImpl(nexo);
-        this.entities = new MinecraftEntitiesImpl(nexo);
-        this.sounds = new MinecraftSoundsImpl(nexo);
-        this.particles = new MinecraftParticlesImpl(nexo);
-        this.loots = new MinecraftLootsImpl(nexo);
-        this.biomes = new MinecraftBiomesImpl(nexo);
-        this.decorations = new MinecraftDecorationsImpl(nexo);
-        this.structures = new MinecraftStructuresImpl(nexo);
-        this.worlds = new MinecraftWorldsImpl(nexo);
-        this.blockShapes = new MinecraftBlockShapesImpl(nexo);
-        this.blockSounds = new MinecraftBlockSoundsImpl(nexo);
-        this.blockColors = new MinecraftBlockColorsImpl(nexo);
-        this.blockMobilities = new MinecraftBlockMobilitiesImpl(nexo);
-        this.itemRarities = new MinecraftItemRaritiesImpl(nexo);
-        this.fluidSounds = new MinecraftFluidSoundsImpl(nexo);
-        this.soundChannels = new MinecraftSoundChannelsImpl(nexo);
-        this.biomeColors = new MinecraftBiomeColorsImpl(nexo);
-        this.biomeSounds = new MinecraftBiomeSoundsImpl(nexo);
-        this.biomePrecipitations = new MinecraftBiomePrecipitationsImpl(nexo);
-        this.spawnCategories = new MinecraftSpawnCategoriesImpl(nexo);
-        this.renderLayers = new MinecraftRenderLayersImpl(nexo);
-        this.modelTransforms = new MinecraftModelTransformsImpl(nexo);
-        this.modelLights = new MinecraftModelLightsImpl(nexo);
-        this.lightLayers = new MinecraftLightLayersImpl(nexo);
-        this.signals = new MinecraftSignalsImpl(nexo);
-        this.shaders = new MinecraftShadersImpl(nexo);
-        this.images = new MinecraftImagesImpl(nexo);
-        this.models = new MinecraftModelsImpl(nexo);
-        this.fonts = new MinecraftFontsImpl(nexo);
-        this.languages = new MinecraftLanguagesImpl(nexo);
-        this.blockTags = new MinecraftBlockTagsImpl();
-        this.itemTags = new MinecraftItemTagsImpl();
-        this.fluidTags = new MinecraftFluidTagsImpl();
-        this.entityTags = new MinecraftEntityTagsImpl();
-        this.recipeTags = new MinecraftRecipeTagsImpl();
-        this.biomeTags = new MinecraftBiomeTagsImpl();
-        this.structureTags = new MinecraftStructureTagsImpl();
-        this.colors = new MinecraftColorsImpl(nexo);
-        this.tools = new MinecraftToolsImpl(nexo);
+    private MinecraftColors colors;
+    private MinecraftTools tools;
+
+    protected MinecraftPlatformImpl(@NotNull NexoMinecraft nexo) {
+        this.nexo = Objects.requireNonNull(nexo, "nexo");
+    }
+
+    @Override
+    public @NotNull Nexo nexo() {
+        return this.nexo;
     }
 
     @Override
@@ -417,6 +383,74 @@ public final class MinecraftPlatformImpl implements MinecraftPlatform {
     @Override
     public @NotNull MinecraftTools tools() {
         return this.tools;
+    }
+
+    @Override
+    public @NotNull String id() {
+        return "minecraft";
+    }
+
+    @Override
+    public @NotNull String name() {
+        return "Minecraft";
+    }
+
+    @Override
+    public @NotNull String version() {
+        return SharedConstants.getCurrentVersion().getName();
+    }
+
+    @Override
+    public @NotNull String toString() {
+        return name() + " " + version() + " (" + loader() + " " + loaderVersion() + ")";
+    }
+
+    public final void init() {
+        this.blocks = new MinecraftBlocksImpl(this.nexo);
+        this.data = new MinecraftDataImpl(this.nexo);
+        this.attributes = new MinecraftAttributesImpl(this.nexo);
+        this.properties = new MinecraftPropertiesImpl(this.nexo);
+        this.items = new MinecraftItemsImpl(this.nexo);
+        this.fluids = new MinecraftFluidsImpl(this.nexo);
+        this.itemCategories = new MinecraftItemCategoriesImpl(this.nexo);
+        this.entities = new MinecraftEntitiesImpl(this.nexo);
+        this.sounds = new MinecraftSoundsImpl(this.nexo);
+        this.particles = new MinecraftParticlesImpl(this.nexo);
+        this.loots = new MinecraftLootsImpl(this.nexo);
+        this.biomes = new MinecraftBiomesImpl(this.nexo);
+        this.decorations = new MinecraftDecorationsImpl(this.nexo);
+        this.structures = new MinecraftStructuresImpl(this.nexo);
+        this.worlds = new MinecraftWorldsImpl(this.nexo);
+        this.blockShapes = new MinecraftBlockShapesImpl(this.nexo);
+        this.blockSounds = new MinecraftBlockSoundsImpl(this.nexo);
+        this.blockColors = new MinecraftBlockColorsImpl(this.nexo);
+        this.blockMobilities = new MinecraftBlockMobilitiesImpl(this.nexo);
+        this.itemRarities = new MinecraftItemRaritiesImpl(this.nexo);
+        this.fluidSounds = new MinecraftFluidSoundsImpl(this.nexo);
+        this.soundChannels = new MinecraftSoundChannelsImpl(this.nexo);
+        this.biomeColors = new MinecraftBiomeColorsImpl(this.nexo);
+        this.biomeSounds = new MinecraftBiomeSoundsImpl(this.nexo);
+        this.biomePrecipitations = new MinecraftBiomePrecipitationsImpl(this.nexo);
+        this.spawnCategories = new MinecraftSpawnCategoriesImpl(this.nexo);
+        this.renderLayers = new MinecraftRenderLayersImpl(this.nexo);
+        this.modelTransforms = new MinecraftModelTransformsImpl(this.nexo);
+        this.modelLights = new MinecraftModelLightsImpl(this.nexo);
+        this.lightLayers = new MinecraftLightLayersImpl(this.nexo);
+        this.signals = new MinecraftSignalsImpl(this.nexo);
+        this.shaders = new MinecraftShadersImpl(this.nexo);
+        this.images = new MinecraftImagesImpl(this.nexo);
+        this.models = new MinecraftModelsImpl(this.nexo);
+        this.fonts = new MinecraftFontsImpl(this.nexo);
+        this.languages = new MinecraftLanguagesImpl(this.nexo);
+        this.blockTags = new MinecraftBlockTagsImpl();
+        this.itemTags = new MinecraftItemTagsImpl();
+        this.fluidTags = new MinecraftFluidTagsImpl();
+        this.entityTags = new MinecraftEntityTagsImpl();
+        this.recipeTags = new MinecraftRecipeTagsImpl();
+        this.biomeTags = new MinecraftBiomeTagsImpl();
+        this.structureTags = new MinecraftStructureTagsImpl();
+        this.colors = new MinecraftColorsImpl(this.nexo);
+        this.tools = new MinecraftToolsImpl(this.nexo);
     }
 
 }

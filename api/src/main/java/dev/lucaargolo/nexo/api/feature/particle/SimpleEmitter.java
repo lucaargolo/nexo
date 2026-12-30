@@ -20,9 +20,10 @@ public class SimpleEmitter extends EmitterBase {
     private final @NotNull ParticleBase.Space simulationSpace;
     private final int maxParticles;
     private final @NotNull List<@NotNull ForceField> forceFields;
-    private final @NotNull List<@NotNull EmitterBase> children;
+    private final @NotNull List<@NotNull Identity<? extends EmitterBase>> children;
 
     private SimpleEmitter(
+            @NotNull Identity<?> identity,
             @NotNull Location particle,
             int durationTicks,
             boolean looping,
@@ -34,8 +35,9 @@ public class SimpleEmitter extends EmitterBase {
             @NotNull ParticleBase.Space simulationSpace,
             int maxParticles,
             @NotNull List<@NotNull ForceField> forceFields,
-            @NotNull List<@NotNull EmitterBase> children
+            @NotNull List<@NotNull Identity<? extends EmitterBase>> children
     ) {
+        super(identity);
         this.particle = Objects.requireNonNull(particle, "particle");
         if (durationTicks <= 0) {
             throw new IllegalArgumentException("durationTicks must be positive: " + durationTicks);
@@ -121,11 +123,11 @@ public class SimpleEmitter extends EmitterBase {
     }
 
     @Override
-    public @NotNull List<@NotNull EmitterBase> children() {
+    public @NotNull List<@NotNull Identity<? extends EmitterBase>> children() {
         return children;
     }
 
-    public static @NotNull Builder builder(@NotNull ParticleBase particle) {
+    public static @NotNull Builder builder(@NotNull Identity<? extends ParticleBase> particle) {
         Objects.requireNonNull(particle, "particle");
         return new Builder(particle.location());
     }
@@ -147,7 +149,7 @@ public class SimpleEmitter extends EmitterBase {
         private @NotNull ParticleBase.Space simulationSpace = ParticleBase.Space.WORLD;
         private int maxParticles = 1000;
         private final List<@NotNull ForceField> forceFields = new ArrayList<>();
-        private final List<@NotNull EmitterBase> children = new ArrayList<>();
+        private final List<@NotNull Identity<? extends EmitterBase>> children = new ArrayList<>();
 
         private Builder(@NotNull Location particle) {
             this.particle = Objects.requireNonNull(particle, "particle");
@@ -207,13 +209,14 @@ public class SimpleEmitter extends EmitterBase {
             return this;
         }
 
-        public @NotNull Builder child(@NotNull EmitterBase child) {
+        public @NotNull Builder child(@NotNull Identity<? extends EmitterBase> child) {
             this.children.add(Objects.requireNonNull(child, "child"));
             return this;
         }
 
-        public @NotNull SimpleEmitter build() {
+        public @NotNull SimpleEmitter build(@NotNull Identity<?> identity) {
             return new SimpleEmitter(
+                    identity,
                     particle,
                     durationTicks,
                     looping,

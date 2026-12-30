@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.feature.block;
 
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.Ticker;
@@ -104,26 +105,24 @@ public class MinecraftBlock extends BlockBase {
     private static final @NotNull IntegerProperty LIGHT_EMISSION = IntegerProperty.create("nexo_light", 0, 15);
 
     private final @NotNull NexoMinecraft nexo;
-    private final @NotNull List<@NotNull DataBase<?>> initialData;
+    private final @NotNull List<Feature.@NotNull Identity<? extends DataBase<?>>> initialData;
 
     private MinecraftBlock(@NotNull NexoMinecraft nexo, @NotNull Holder<Block> holder) {
-        super(MinecraftRoleType.uncraft(nexo, Type.BLOCK, holder));
-        MinecraftFeature.BLOCK.identifyMinecraft(nexo, this, holder);
+        super(MinecraftFeature.BLOCK.createMinecraftIdentity(nexo, holder), MinecraftRoleType.uncraft(nexo, Type.BLOCK, holder));
         this.nexo = nexo;
         Block block = holder.value();
         BlockState defaultState = block.defaultBlockState();
-        List<@NotNull DataBase<?>> initialData = new ArrayList<>();
+        List<Feature.@NotNull Identity<? extends DataBase<?>>> initialData = new ArrayList<>();
         for (Property<?> property : block.getStateDefinition().getProperties()) {
             Location location = NexoMinecraft.id(holder).withPath(l -> l.path() + "/" + property.getName());
-            MinecraftPropertyData<?> data = MinecraftPropertyData.of(property, defaultState::getValue);
-            nexo.registerFeature(data, location);
+            Feature.Identity<DataBase<?>> data = nexo.registerFeature(Type.data(), location, id -> MinecraftPropertyData.of(id, property, defaultState::getValue));
             initialData.add(data);
         }
         this.initialData = List.copyOf(initialData);
     }
 
     @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
+    public @NotNull List<Feature.@NotNull Identity<? extends DataBase<?>>> initialData() {
         return this.initialData;
     }
 
@@ -232,7 +231,7 @@ public class MinecraftBlock extends BlockBase {
             return null;
         }
         SoundBase sound = MinecraftFeature.SOUND.convert(this.nexo, event);
-        return this.nexo.unit(sound, soundType.getVolume(), soundType.getPitch());
+        return this.nexo.unit(sound.identity(), soundType.getVolume(), soundType.getPitch());
     }
 
     @Override
@@ -393,7 +392,8 @@ public class MinecraftBlock extends BlockBase {
         boolean dynamicLight = overridesLight && dynamicBlock;
         boolean dynamicSignal = overridesSignal && dynamicBlock;
         List<MinecraftDataProperty<?>> dataProperties = new ArrayList<>();
-        for (DataBase<?> data : block.initialData()) {
+        for (Feature.Identity<? extends DataBase<?>> dataIdentity : block.initialData()) {
+            DataBase<?> data = dataIdentity.orElse(null);
             if (data instanceof DataBase.Constrained<?> constrained) {
                 dataProperties.add(new MinecraftDataProperty<>(constrained));
             }
@@ -686,8 +686,8 @@ public class MinecraftBlock extends BlockBase {
                         super.collectImplicitComponents(components);
                         if (this.level != null && !block.initialData().isEmpty()) {
                             BlockUnit unit = nexo.blockToUnit(this.level, this.worldPosition, this.getBlockState(), this);
-                            for (DataBase<?> data : block.initialData()) {
-                                collectComponent(unit, components, data);
+                            for (Feature.Identity<? extends DataBase<?>> data : block.initialData()) {
+                                collectComponentWildcard(unit, components, data);
                             }
                         }
                     }
@@ -913,24 +913,24 @@ public class MinecraftBlock extends BlockBase {
     }
 
     private static @NotNull BlockUnit copySharedData(@NotNull ItemUnit item, @NotNull BlockUnit block) {
-        List<@NotNull DataBase<?>> blockData = block.feature().initialData();
+        List<Feature.@NotNull Identity<? extends DataBase<?>>> blockData = block.feature().initialData();
         if (blockData.isEmpty()) {
             return block;
         }
-        List<@NotNull DataBase<?>> itemData = item.feature().initialData();
+        List<Feature.@NotNull Identity<? extends DataBase<?>>> itemData = item.feature().initialData();
         if (itemData.isEmpty()) {
             return block;
         }
         BlockUnit current = block;
-        for (DataBase<?> data : blockData) {
+        for (Feature.Identity<? extends DataBase<?>> data : blockData) {
             if (itemData.contains(data)) {
-                current = copyData(item, current, data);
+                current = copyDataWildcard(item, current, data);
             }
         }
         return current;
     }
 
-    private static <D> @NotNull BlockUnit copyData(@NotNull ItemUnit item, @NotNull BlockUnit block, @NotNull DataBase<D> data) {
+    private static <D> @NotNull BlockUnit copyData(@NotNull ItemUnit item, @NotNull BlockUnit block, @NotNull Feature.Identity<? extends DataBase<D>> data) {
         D value = item.getBaseData(data);
         if (value != null) {
             return block.setData(data, value);
@@ -938,12 +938,32 @@ public class MinecraftBlock extends BlockBase {
         return block;
     }
 
-    private static <D> void collectComponent(@NotNull BlockUnit unit, @NotNull DataComponentMap.Builder components, @NotNull DataBase<D> data) {
+    private static @NotNull BlockUnit copyDataWildcard(@NotNull ItemUnit item, @NotNull BlockUnit block, @NotNull Feature.Identity<? extends DataBase<?>> data) {
+        return copyData(item, block, Nexo.<Feature.Identity<DataBase<Object>>>type(Feature.Identity.class).cast(data));
+    }
+
+    private static <D> void collectComponent(
+            @NotNull BlockUnit unit,
+            @NotNull DataComponentMap.Builder components,
+            @NotNull Feature.Identity<? extends DataBase<D>> data
+    ) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return;
+        }
         D value = unit.getBaseData(data);
         if (value != null) {
-            DataComponentType<D> type = Nexo.<DataComponentType<D>>type(DataComponentType.class).cast(MinecraftFeature.DATA.convert(data));
+            DataComponentType<D> type = Nexo.<DataComponentType<D>>type(DataComponentType.class).cast(MinecraftFeature.DATA.convert(resolved));
             components.set(type, value);
         }
+    }
+
+    private static void collectComponentWildcard(
+            @NotNull BlockUnit unit,
+            @NotNull DataComponentMap.Builder components,
+            @NotNull Feature.Identity<? extends DataBase<?>> data
+    ) {
+        collectComponent(unit, components, Nexo.<Feature.Identity<DataBase<Object>>>type(Feature.Identity.class).cast(data));
     }
 
     private static @NotNull BlockUnit blockUnitForShape(@NotNull NexoMinecraft nexo, @NotNull BlockGetter level, @NotNull BlockPos pos, @NotNull BlockState state) {
@@ -981,7 +1001,7 @@ public class MinecraftBlock extends BlockBase {
         Renderer<Graphics3D, BlockUnit> renderer = block.renderer();
         return block.ticker() != null
                 || (renderer != null && !(renderer instanceof StaticRenderer<?, ?>))
-                || block.initialData().stream().anyMatch(data -> !(data instanceof DataBase.Constrained<?>))
+                || block.initialData().stream().anyMatch(data -> !(data.orElse(null) instanceof DataBase.Constrained<?>))
                 || !block.vaults(ItemUnit.class).isEmpty()
                 || !block.vaults(FluidUnit.class).isEmpty();
     }
@@ -993,17 +1013,13 @@ public class MinecraftBlock extends BlockBase {
         return identity;
     }
 
-    public static final class Identity extends MinecraftFeature.Identity<Block> {
+    public static final class Identity extends MinecraftFeature.Identity<BlockBase, Block> {
 
         private @Nullable BlockEntityType.BlockEntitySupplier<?> entitySupplier;
         private @Nullable Holder<BlockEntityType<?>> entityHolder;
 
-        public Identity(@NotNull NexoMinecraft nexo, @NotNull Location location) {
-            super(nexo, location);
-        }
-
-        private Identity(@NotNull NexoMinecraft nexo, @NotNull Holder<Block> holder) {
-            super(nexo, holder);
+        public Identity(@NotNull NexoMinecraft nexo, @NotNull Feature.Type<BlockBase, ?> type, @NotNull Location location) {
+            super(nexo, type, location);
         }
 
         private @NotNull BlockEntityType.BlockEntitySupplier<?> entitySupplier() {

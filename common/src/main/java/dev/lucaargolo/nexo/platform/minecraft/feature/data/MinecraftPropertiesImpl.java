@@ -2,11 +2,11 @@ package dev.lucaargolo.nexo.platform.minecraft.feature.data;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.feature.Feature;
+import dev.lucaargolo.nexo.feature.MinecraftFeature;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.data.MinecraftProperties;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 public final class MinecraftPropertiesImpl implements MinecraftProperties {
 
@@ -17,8598 +17,8601 @@ public final class MinecraftPropertiesImpl implements MinecraftProperties {
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaButtonFace() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaButtonFace() {
         return getConstrained("acacia_button/face");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaButtonFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaButtonFacing() {
         return getConstrained("acacia_button/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaButtonPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaButtonPowered() {
         return getConstrained("acacia_button/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaDoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaDoorFacing() {
         return getConstrained("acacia_door/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaDoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaDoorHalf() {
         return getConstrained("acacia_door/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaDoorHinge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaDoorHinge() {
         return getConstrained("acacia_door/hinge");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaDoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaDoorOpen() {
         return getConstrained("acacia_door/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaDoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaDoorPowered() {
         return getConstrained("acacia_door/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaFenceEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaFenceEast() {
         return getConstrained("acacia_fence/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaFenceNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaFenceNorth() {
         return getConstrained("acacia_fence/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaFenceSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaFenceSouth() {
         return getConstrained("acacia_fence/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaFenceWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaFenceWaterlogged() {
         return getConstrained("acacia_fence/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaFenceWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaFenceWest() {
         return getConstrained("acacia_fence/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaFenceGateFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaFenceGateFacing() {
         return getConstrained("acacia_fence_gate/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaFenceGateInWall() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaFenceGateInWall() {
         return getConstrained("acacia_fence_gate/in_wall");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaFenceGateOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaFenceGateOpen() {
         return getConstrained("acacia_fence_gate/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaFenceGatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaFenceGatePowered() {
         return getConstrained("acacia_fence_gate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaHangingSignAttached() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaHangingSignAttached() {
         return getConstrained("acacia_hanging_sign/attached");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaHangingSignRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaHangingSignRotation() {
         return getConstrained("acacia_hanging_sign/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaHangingSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaHangingSignWaterlogged() {
         return getConstrained("acacia_hanging_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaLeavesDistance() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaLeavesDistance() {
         return getConstrained("acacia_leaves/distance");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaLeavesPersistent() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaLeavesPersistent() {
         return getConstrained("acacia_leaves/persistent");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaLeavesWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaLeavesWaterlogged() {
         return getConstrained("acacia_leaves/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaLogAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaLogAxis() {
         return getConstrained("acacia_log/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaPressurePlatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaPressurePlatePowered() {
         return getConstrained("acacia_pressure_plate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaSaplingStage() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaSaplingStage() {
         return getConstrained("acacia_sapling/stage");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaSignRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaSignRotation() {
         return getConstrained("acacia_sign/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaSignWaterlogged() {
         return getConstrained("acacia_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaSlabType() {
         return getConstrained("acacia_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaSlabWaterlogged() {
         return getConstrained("acacia_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaStairsFacing() {
         return getConstrained("acacia_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaStairsHalf() {
         return getConstrained("acacia_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaStairsShape() {
         return getConstrained("acacia_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaStairsWaterlogged() {
         return getConstrained("acacia_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaTrapdoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaTrapdoorFacing() {
         return getConstrained("acacia_trapdoor/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaTrapdoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaTrapdoorHalf() {
         return getConstrained("acacia_trapdoor/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaTrapdoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaTrapdoorOpen() {
         return getConstrained("acacia_trapdoor/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaTrapdoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaTrapdoorPowered() {
         return getConstrained("acacia_trapdoor/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaTrapdoorWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaTrapdoorWaterlogged() {
         return getConstrained("acacia_trapdoor/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaWallHangingSignFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaWallHangingSignFacing() {
         return getConstrained("acacia_wall_hanging_sign/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaWallHangingSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaWallHangingSignWaterlogged() {
         return getConstrained("acacia_wall_hanging_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaWallSignFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaWallSignFacing() {
         return getConstrained("acacia_wall_sign/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaWallSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaWallSignWaterlogged() {
         return getConstrained("acacia_wall_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> acaciaWoodAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> acaciaWoodAxis() {
         return getConstrained("acacia_wood/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> activatorRailPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> activatorRailPowered() {
         return getConstrained("activator_rail/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> activatorRailShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> activatorRailShape() {
         return getConstrained("activator_rail/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> activatorRailWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> activatorRailWaterlogged() {
         return getConstrained("activator_rail/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> amethystClusterFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> amethystClusterFacing() {
         return getConstrained("amethyst_cluster/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> amethystClusterWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> amethystClusterWaterlogged() {
         return getConstrained("amethyst_cluster/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> andesiteSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> andesiteSlabType() {
         return getConstrained("andesite_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> andesiteSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> andesiteSlabWaterlogged() {
         return getConstrained("andesite_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> andesiteStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> andesiteStairsFacing() {
         return getConstrained("andesite_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> andesiteStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> andesiteStairsHalf() {
         return getConstrained("andesite_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> andesiteStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> andesiteStairsShape() {
         return getConstrained("andesite_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> andesiteStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> andesiteStairsWaterlogged() {
         return getConstrained("andesite_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> andesiteWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> andesiteWallEast() {
         return getConstrained("andesite_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> andesiteWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> andesiteWallNorth() {
         return getConstrained("andesite_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> andesiteWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> andesiteWallSouth() {
         return getConstrained("andesite_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> andesiteWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> andesiteWallUp() {
         return getConstrained("andesite_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> andesiteWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> andesiteWallWaterlogged() {
         return getConstrained("andesite_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> andesiteWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> andesiteWallWest() {
         return getConstrained("andesite_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> anvilFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> anvilFacing() {
         return getConstrained("anvil/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> attachedMelonStemFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> attachedMelonStemFacing() {
         return getConstrained("attached_melon_stem/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> attachedPumpkinStemFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> attachedPumpkinStemFacing() {
         return getConstrained("attached_pumpkin_stem/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> azaleaLeavesDistance() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> azaleaLeavesDistance() {
         return getConstrained("azalea_leaves/distance");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> azaleaLeavesPersistent() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> azaleaLeavesPersistent() {
         return getConstrained("azalea_leaves/persistent");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> azaleaLeavesWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> azaleaLeavesWaterlogged() {
         return getConstrained("azalea_leaves/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooAge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooAge() {
         return getConstrained("bamboo/age");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooLeaves() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooLeaves() {
         return getConstrained("bamboo/leaves");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooStage() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooStage() {
         return getConstrained("bamboo/stage");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooBlockAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooBlockAxis() {
         return getConstrained("bamboo_block/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooButtonFace() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooButtonFace() {
         return getConstrained("bamboo_button/face");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooButtonFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooButtonFacing() {
         return getConstrained("bamboo_button/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooButtonPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooButtonPowered() {
         return getConstrained("bamboo_button/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooDoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooDoorFacing() {
         return getConstrained("bamboo_door/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooDoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooDoorHalf() {
         return getConstrained("bamboo_door/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooDoorHinge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooDoorHinge() {
         return getConstrained("bamboo_door/hinge");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooDoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooDoorOpen() {
         return getConstrained("bamboo_door/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooDoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooDoorPowered() {
         return getConstrained("bamboo_door/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooFenceEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooFenceEast() {
         return getConstrained("bamboo_fence/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooFenceNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooFenceNorth() {
         return getConstrained("bamboo_fence/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooFenceSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooFenceSouth() {
         return getConstrained("bamboo_fence/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooFenceWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooFenceWaterlogged() {
         return getConstrained("bamboo_fence/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooFenceWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooFenceWest() {
         return getConstrained("bamboo_fence/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooFenceGateFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooFenceGateFacing() {
         return getConstrained("bamboo_fence_gate/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooFenceGateInWall() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooFenceGateInWall() {
         return getConstrained("bamboo_fence_gate/in_wall");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooFenceGateOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooFenceGateOpen() {
         return getConstrained("bamboo_fence_gate/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooFenceGatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooFenceGatePowered() {
         return getConstrained("bamboo_fence_gate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooHangingSignAttached() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooHangingSignAttached() {
         return getConstrained("bamboo_hanging_sign/attached");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooHangingSignRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooHangingSignRotation() {
         return getConstrained("bamboo_hanging_sign/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooHangingSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooHangingSignWaterlogged() {
         return getConstrained("bamboo_hanging_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooMosaicSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooMosaicSlabType() {
         return getConstrained("bamboo_mosaic_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooMosaicSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooMosaicSlabWaterlogged() {
         return getConstrained("bamboo_mosaic_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooMosaicStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooMosaicStairsFacing() {
         return getConstrained("bamboo_mosaic_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooMosaicStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooMosaicStairsHalf() {
         return getConstrained("bamboo_mosaic_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooMosaicStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooMosaicStairsShape() {
         return getConstrained("bamboo_mosaic_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooMosaicStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooMosaicStairsWaterlogged() {
         return getConstrained("bamboo_mosaic_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooPressurePlatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooPressurePlatePowered() {
         return getConstrained("bamboo_pressure_plate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooSignRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooSignRotation() {
         return getConstrained("bamboo_sign/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooSignWaterlogged() {
         return getConstrained("bamboo_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooSlabType() {
         return getConstrained("bamboo_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooSlabWaterlogged() {
         return getConstrained("bamboo_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooStairsFacing() {
         return getConstrained("bamboo_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooStairsHalf() {
         return getConstrained("bamboo_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooStairsShape() {
         return getConstrained("bamboo_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooStairsWaterlogged() {
         return getConstrained("bamboo_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooTrapdoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooTrapdoorFacing() {
         return getConstrained("bamboo_trapdoor/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooTrapdoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooTrapdoorHalf() {
         return getConstrained("bamboo_trapdoor/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooTrapdoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooTrapdoorOpen() {
         return getConstrained("bamboo_trapdoor/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooTrapdoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooTrapdoorPowered() {
         return getConstrained("bamboo_trapdoor/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooTrapdoorWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooTrapdoorWaterlogged() {
         return getConstrained("bamboo_trapdoor/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooWallHangingSignFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooWallHangingSignFacing() {
         return getConstrained("bamboo_wall_hanging_sign/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooWallHangingSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooWallHangingSignWaterlogged() {
         return getConstrained("bamboo_wall_hanging_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooWallSignFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooWallSignFacing() {
         return getConstrained("bamboo_wall_sign/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bambooWallSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bambooWallSignWaterlogged() {
         return getConstrained("bamboo_wall_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> barrelFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> barrelFacing() {
         return getConstrained("barrel/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> barrelOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> barrelOpen() {
         return getConstrained("barrel/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> barrierWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> barrierWaterlogged() {
         return getConstrained("barrier/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> basaltAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> basaltAxis() {
         return getConstrained("basalt/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> beeNestFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> beeNestFacing() {
         return getConstrained("bee_nest/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> beeNestHoneyLevel() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> beeNestHoneyLevel() {
         return getConstrained("bee_nest/honey_level");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> beehiveFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> beehiveFacing() {
         return getConstrained("beehive/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> beehiveHoneyLevel() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> beehiveHoneyLevel() {
         return getConstrained("beehive/honey_level");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> beetrootsAge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> beetrootsAge() {
         return getConstrained("beetroots/age");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bellAttachment() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bellAttachment() {
         return getConstrained("bell/attachment");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bellFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bellFacing() {
         return getConstrained("bell/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bellPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bellPowered() {
         return getConstrained("bell/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bigDripleafFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bigDripleafFacing() {
         return getConstrained("big_dripleaf/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bigDripleafTilt() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bigDripleafTilt() {
         return getConstrained("big_dripleaf/tilt");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bigDripleafWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bigDripleafWaterlogged() {
         return getConstrained("big_dripleaf/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bigDripleafStemFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bigDripleafStemFacing() {
         return getConstrained("big_dripleaf_stem/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bigDripleafStemWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bigDripleafStemWaterlogged() {
         return getConstrained("big_dripleaf_stem/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchButtonFace() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchButtonFace() {
         return getConstrained("birch_button/face");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchButtonFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchButtonFacing() {
         return getConstrained("birch_button/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchButtonPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchButtonPowered() {
         return getConstrained("birch_button/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchDoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchDoorFacing() {
         return getConstrained("birch_door/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchDoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchDoorHalf() {
         return getConstrained("birch_door/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchDoorHinge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchDoorHinge() {
         return getConstrained("birch_door/hinge");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchDoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchDoorOpen() {
         return getConstrained("birch_door/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchDoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchDoorPowered() {
         return getConstrained("birch_door/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchFenceEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchFenceEast() {
         return getConstrained("birch_fence/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchFenceNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchFenceNorth() {
         return getConstrained("birch_fence/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchFenceSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchFenceSouth() {
         return getConstrained("birch_fence/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchFenceWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchFenceWaterlogged() {
         return getConstrained("birch_fence/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchFenceWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchFenceWest() {
         return getConstrained("birch_fence/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchFenceGateFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchFenceGateFacing() {
         return getConstrained("birch_fence_gate/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchFenceGateInWall() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchFenceGateInWall() {
         return getConstrained("birch_fence_gate/in_wall");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchFenceGateOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchFenceGateOpen() {
         return getConstrained("birch_fence_gate/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchFenceGatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchFenceGatePowered() {
         return getConstrained("birch_fence_gate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchHangingSignAttached() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchHangingSignAttached() {
         return getConstrained("birch_hanging_sign/attached");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchHangingSignRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchHangingSignRotation() {
         return getConstrained("birch_hanging_sign/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchHangingSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchHangingSignWaterlogged() {
         return getConstrained("birch_hanging_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchLeavesDistance() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchLeavesDistance() {
         return getConstrained("birch_leaves/distance");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchLeavesPersistent() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchLeavesPersistent() {
         return getConstrained("birch_leaves/persistent");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchLeavesWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchLeavesWaterlogged() {
         return getConstrained("birch_leaves/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchLogAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchLogAxis() {
         return getConstrained("birch_log/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchPressurePlatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchPressurePlatePowered() {
         return getConstrained("birch_pressure_plate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchSaplingStage() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchSaplingStage() {
         return getConstrained("birch_sapling/stage");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchSignRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchSignRotation() {
         return getConstrained("birch_sign/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchSignWaterlogged() {
         return getConstrained("birch_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchSlabType() {
         return getConstrained("birch_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchSlabWaterlogged() {
         return getConstrained("birch_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchStairsFacing() {
         return getConstrained("birch_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchStairsHalf() {
         return getConstrained("birch_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchStairsShape() {
         return getConstrained("birch_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchStairsWaterlogged() {
         return getConstrained("birch_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchTrapdoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchTrapdoorFacing() {
         return getConstrained("birch_trapdoor/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchTrapdoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchTrapdoorHalf() {
         return getConstrained("birch_trapdoor/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchTrapdoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchTrapdoorOpen() {
         return getConstrained("birch_trapdoor/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchTrapdoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchTrapdoorPowered() {
         return getConstrained("birch_trapdoor/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchTrapdoorWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchTrapdoorWaterlogged() {
         return getConstrained("birch_trapdoor/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchWallHangingSignFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchWallHangingSignFacing() {
         return getConstrained("birch_wall_hanging_sign/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchWallHangingSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchWallHangingSignWaterlogged() {
         return getConstrained("birch_wall_hanging_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchWallSignFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchWallSignFacing() {
         return getConstrained("birch_wall_sign/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchWallSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchWallSignWaterlogged() {
         return getConstrained("birch_wall_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> birchWoodAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> birchWoodAxis() {
         return getConstrained("birch_wood/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackBannerRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackBannerRotation() {
         return getConstrained("black_banner/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackBedFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackBedFacing() {
         return getConstrained("black_bed/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackBedOccupied() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackBedOccupied() {
         return getConstrained("black_bed/occupied");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackBedPart() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackBedPart() {
         return getConstrained("black_bed/part");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackCandleCandles() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackCandleCandles() {
         return getConstrained("black_candle/candles");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackCandleLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackCandleLit() {
         return getConstrained("black_candle/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackCandleWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackCandleWaterlogged() {
         return getConstrained("black_candle/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackCandleCakeLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackCandleCakeLit() {
         return getConstrained("black_candle_cake/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackGlazedTerracottaFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackGlazedTerracottaFacing() {
         return getConstrained("black_glazed_terracotta/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackShulkerBoxFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackShulkerBoxFacing() {
         return getConstrained("black_shulker_box/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackStainedGlassPaneEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackStainedGlassPaneEast() {
         return getConstrained("black_stained_glass_pane/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackStainedGlassPaneNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackStainedGlassPaneNorth() {
         return getConstrained("black_stained_glass_pane/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackStainedGlassPaneSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackStainedGlassPaneSouth() {
         return getConstrained("black_stained_glass_pane/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackStainedGlassPaneWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackStainedGlassPaneWaterlogged() {
         return getConstrained("black_stained_glass_pane/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackStainedGlassPaneWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackStainedGlassPaneWest() {
         return getConstrained("black_stained_glass_pane/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackWallBannerFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackWallBannerFacing() {
         return getConstrained("black_wall_banner/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackstoneSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackstoneSlabType() {
         return getConstrained("blackstone_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackstoneSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackstoneSlabWaterlogged() {
         return getConstrained("blackstone_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackstoneStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackstoneStairsFacing() {
         return getConstrained("blackstone_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackstoneStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackstoneStairsHalf() {
         return getConstrained("blackstone_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackstoneStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackstoneStairsShape() {
         return getConstrained("blackstone_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackstoneStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackstoneStairsWaterlogged() {
         return getConstrained("blackstone_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackstoneWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackstoneWallEast() {
         return getConstrained("blackstone_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackstoneWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackstoneWallNorth() {
         return getConstrained("blackstone_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackstoneWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackstoneWallSouth() {
         return getConstrained("blackstone_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackstoneWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackstoneWallUp() {
         return getConstrained("blackstone_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackstoneWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackstoneWallWaterlogged() {
         return getConstrained("blackstone_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blackstoneWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blackstoneWallWest() {
         return getConstrained("blackstone_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blastFurnaceFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blastFurnaceFacing() {
         return getConstrained("blast_furnace/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blastFurnaceLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blastFurnaceLit() {
         return getConstrained("blast_furnace/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blueBannerRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blueBannerRotation() {
         return getConstrained("blue_banner/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blueBedFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blueBedFacing() {
         return getConstrained("blue_bed/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blueBedOccupied() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blueBedOccupied() {
         return getConstrained("blue_bed/occupied");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blueBedPart() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blueBedPart() {
         return getConstrained("blue_bed/part");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blueCandleCandles() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blueCandleCandles() {
         return getConstrained("blue_candle/candles");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blueCandleLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blueCandleLit() {
         return getConstrained("blue_candle/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blueCandleWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blueCandleWaterlogged() {
         return getConstrained("blue_candle/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blueCandleCakeLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blueCandleCakeLit() {
         return getConstrained("blue_candle_cake/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blueGlazedTerracottaFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blueGlazedTerracottaFacing() {
         return getConstrained("blue_glazed_terracotta/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blueShulkerBoxFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blueShulkerBoxFacing() {
         return getConstrained("blue_shulker_box/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blueStainedGlassPaneEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blueStainedGlassPaneEast() {
         return getConstrained("blue_stained_glass_pane/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blueStainedGlassPaneNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blueStainedGlassPaneNorth() {
         return getConstrained("blue_stained_glass_pane/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blueStainedGlassPaneSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blueStainedGlassPaneSouth() {
         return getConstrained("blue_stained_glass_pane/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blueStainedGlassPaneWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blueStainedGlassPaneWaterlogged() {
         return getConstrained("blue_stained_glass_pane/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blueStainedGlassPaneWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blueStainedGlassPaneWest() {
         return getConstrained("blue_stained_glass_pane/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> blueWallBannerFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> blueWallBannerFacing() {
         return getConstrained("blue_wall_banner/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> boneBlockAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> boneBlockAxis() {
         return getConstrained("bone_block/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brainCoralWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brainCoralWaterlogged() {
         return getConstrained("brain_coral/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brainCoralFanWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brainCoralFanWaterlogged() {
         return getConstrained("brain_coral_fan/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brainCoralWallFanFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brainCoralWallFanFacing() {
         return getConstrained("brain_coral_wall_fan/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brainCoralWallFanWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brainCoralWallFanWaterlogged() {
         return getConstrained("brain_coral_wall_fan/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brewingStandHasBottle0() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brewingStandHasBottle0() {
         return getConstrained("brewing_stand/has_bottle_0");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brewingStandHasBottle1() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brewingStandHasBottle1() {
         return getConstrained("brewing_stand/has_bottle_1");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brewingStandHasBottle2() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brewingStandHasBottle2() {
         return getConstrained("brewing_stand/has_bottle_2");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brickSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brickSlabType() {
         return getConstrained("brick_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brickSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brickSlabWaterlogged() {
         return getConstrained("brick_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brickStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brickStairsFacing() {
         return getConstrained("brick_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brickStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brickStairsHalf() {
         return getConstrained("brick_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brickStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brickStairsShape() {
         return getConstrained("brick_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brickStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brickStairsWaterlogged() {
         return getConstrained("brick_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brickWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brickWallEast() {
         return getConstrained("brick_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brickWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brickWallNorth() {
         return getConstrained("brick_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brickWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brickWallSouth() {
         return getConstrained("brick_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brickWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brickWallUp() {
         return getConstrained("brick_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brickWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brickWallWaterlogged() {
         return getConstrained("brick_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brickWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brickWallWest() {
         return getConstrained("brick_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brownBannerRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brownBannerRotation() {
         return getConstrained("brown_banner/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brownBedFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brownBedFacing() {
         return getConstrained("brown_bed/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brownBedOccupied() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brownBedOccupied() {
         return getConstrained("brown_bed/occupied");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brownBedPart() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brownBedPart() {
         return getConstrained("brown_bed/part");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brownCandleCandles() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brownCandleCandles() {
         return getConstrained("brown_candle/candles");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brownCandleLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brownCandleLit() {
         return getConstrained("brown_candle/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brownCandleWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brownCandleWaterlogged() {
         return getConstrained("brown_candle/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brownCandleCakeLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brownCandleCakeLit() {
         return getConstrained("brown_candle_cake/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brownGlazedTerracottaFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brownGlazedTerracottaFacing() {
         return getConstrained("brown_glazed_terracotta/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brownMushroomBlockDown() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brownMushroomBlockDown() {
         return getConstrained("brown_mushroom_block/down");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brownMushroomBlockEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brownMushroomBlockEast() {
         return getConstrained("brown_mushroom_block/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brownMushroomBlockNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brownMushroomBlockNorth() {
         return getConstrained("brown_mushroom_block/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brownMushroomBlockSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brownMushroomBlockSouth() {
         return getConstrained("brown_mushroom_block/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brownMushroomBlockUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brownMushroomBlockUp() {
         return getConstrained("brown_mushroom_block/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brownMushroomBlockWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brownMushroomBlockWest() {
         return getConstrained("brown_mushroom_block/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brownShulkerBoxFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brownShulkerBoxFacing() {
         return getConstrained("brown_shulker_box/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brownStainedGlassPaneEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brownStainedGlassPaneEast() {
         return getConstrained("brown_stained_glass_pane/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brownStainedGlassPaneNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brownStainedGlassPaneNorth() {
         return getConstrained("brown_stained_glass_pane/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brownStainedGlassPaneSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brownStainedGlassPaneSouth() {
         return getConstrained("brown_stained_glass_pane/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brownStainedGlassPaneWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brownStainedGlassPaneWaterlogged() {
         return getConstrained("brown_stained_glass_pane/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brownStainedGlassPaneWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brownStainedGlassPaneWest() {
         return getConstrained("brown_stained_glass_pane/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> brownWallBannerFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> brownWallBannerFacing() {
         return getConstrained("brown_wall_banner/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bubbleColumnDrag() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bubbleColumnDrag() {
         return getConstrained("bubble_column/drag");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bubbleCoralWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bubbleCoralWaterlogged() {
         return getConstrained("bubble_coral/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bubbleCoralFanWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bubbleCoralFanWaterlogged() {
         return getConstrained("bubble_coral_fan/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bubbleCoralWallFanFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bubbleCoralWallFanFacing() {
         return getConstrained("bubble_coral_wall_fan/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> bubbleCoralWallFanWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> bubbleCoralWallFanWaterlogged() {
         return getConstrained("bubble_coral_wall_fan/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cactusAge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cactusAge() {
         return getConstrained("cactus/age");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cakeBites() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cakeBites() {
         return getConstrained("cake/bites");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> calibratedSculkSensorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> calibratedSculkSensorFacing() {
         return getConstrained("calibrated_sculk_sensor/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> calibratedSculkSensorPower() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> calibratedSculkSensorPower() {
         return getConstrained("calibrated_sculk_sensor/power");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> calibratedSculkSensorSculkSensorPhase() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> calibratedSculkSensorSculkSensorPhase() {
         return getConstrained("calibrated_sculk_sensor/sculk_sensor_phase");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> calibratedSculkSensorWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> calibratedSculkSensorWaterlogged() {
         return getConstrained("calibrated_sculk_sensor/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> campfireFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> campfireFacing() {
         return getConstrained("campfire/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> campfireLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> campfireLit() {
         return getConstrained("campfire/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> campfireSignalFire() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> campfireSignalFire() {
         return getConstrained("campfire/signal_fire");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> campfireWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> campfireWaterlogged() {
         return getConstrained("campfire/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> candleCandles() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> candleCandles() {
         return getConstrained("candle/candles");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> candleLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> candleLit() {
         return getConstrained("candle/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> candleWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> candleWaterlogged() {
         return getConstrained("candle/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> candleCakeLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> candleCakeLit() {
         return getConstrained("candle_cake/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> carrotsAge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> carrotsAge() {
         return getConstrained("carrots/age");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> carvedPumpkinFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> carvedPumpkinFacing() {
         return getConstrained("carved_pumpkin/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> caveVinesAge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> caveVinesAge() {
         return getConstrained("cave_vines/age");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> caveVinesBerries() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> caveVinesBerries() {
         return getConstrained("cave_vines/berries");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> caveVinesPlantBerries() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> caveVinesPlantBerries() {
         return getConstrained("cave_vines_plant/berries");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> chainCommandBlockConditional() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> chainCommandBlockConditional() {
         return getConstrained("chain_command_block/conditional");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> chainCommandBlockFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> chainCommandBlockFacing() {
         return getConstrained("chain_command_block/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryButtonFace() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryButtonFace() {
         return getConstrained("cherry_button/face");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryButtonFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryButtonFacing() {
         return getConstrained("cherry_button/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryButtonPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryButtonPowered() {
         return getConstrained("cherry_button/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryDoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryDoorFacing() {
         return getConstrained("cherry_door/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryDoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryDoorHalf() {
         return getConstrained("cherry_door/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryDoorHinge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryDoorHinge() {
         return getConstrained("cherry_door/hinge");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryDoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryDoorOpen() {
         return getConstrained("cherry_door/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryDoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryDoorPowered() {
         return getConstrained("cherry_door/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryFenceEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryFenceEast() {
         return getConstrained("cherry_fence/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryFenceNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryFenceNorth() {
         return getConstrained("cherry_fence/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryFenceSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryFenceSouth() {
         return getConstrained("cherry_fence/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryFenceWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryFenceWaterlogged() {
         return getConstrained("cherry_fence/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryFenceWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryFenceWest() {
         return getConstrained("cherry_fence/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryFenceGateFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryFenceGateFacing() {
         return getConstrained("cherry_fence_gate/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryFenceGateInWall() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryFenceGateInWall() {
         return getConstrained("cherry_fence_gate/in_wall");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryFenceGateOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryFenceGateOpen() {
         return getConstrained("cherry_fence_gate/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryFenceGatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryFenceGatePowered() {
         return getConstrained("cherry_fence_gate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryHangingSignAttached() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryHangingSignAttached() {
         return getConstrained("cherry_hanging_sign/attached");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryHangingSignRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryHangingSignRotation() {
         return getConstrained("cherry_hanging_sign/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryHangingSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryHangingSignWaterlogged() {
         return getConstrained("cherry_hanging_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryLeavesDistance() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryLeavesDistance() {
         return getConstrained("cherry_leaves/distance");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryLeavesPersistent() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryLeavesPersistent() {
         return getConstrained("cherry_leaves/persistent");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryLeavesWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryLeavesWaterlogged() {
         return getConstrained("cherry_leaves/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryLogAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryLogAxis() {
         return getConstrained("cherry_log/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryPressurePlatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryPressurePlatePowered() {
         return getConstrained("cherry_pressure_plate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherrySaplingStage() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherrySaplingStage() {
         return getConstrained("cherry_sapling/stage");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherrySignRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherrySignRotation() {
         return getConstrained("cherry_sign/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherrySignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherrySignWaterlogged() {
         return getConstrained("cherry_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherrySlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherrySlabType() {
         return getConstrained("cherry_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherrySlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherrySlabWaterlogged() {
         return getConstrained("cherry_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryStairsFacing() {
         return getConstrained("cherry_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryStairsHalf() {
         return getConstrained("cherry_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryStairsShape() {
         return getConstrained("cherry_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryStairsWaterlogged() {
         return getConstrained("cherry_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryTrapdoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryTrapdoorFacing() {
         return getConstrained("cherry_trapdoor/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryTrapdoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryTrapdoorHalf() {
         return getConstrained("cherry_trapdoor/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryTrapdoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryTrapdoorOpen() {
         return getConstrained("cherry_trapdoor/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryTrapdoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryTrapdoorPowered() {
         return getConstrained("cherry_trapdoor/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryTrapdoorWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryTrapdoorWaterlogged() {
         return getConstrained("cherry_trapdoor/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryWallHangingSignFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryWallHangingSignFacing() {
         return getConstrained("cherry_wall_hanging_sign/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryWallHangingSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryWallHangingSignWaterlogged() {
         return getConstrained("cherry_wall_hanging_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryWallSignFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryWallSignFacing() {
         return getConstrained("cherry_wall_sign/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryWallSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryWallSignWaterlogged() {
         return getConstrained("cherry_wall_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cherryWoodAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cherryWoodAxis() {
         return getConstrained("cherry_wood/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> chestFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> chestFacing() {
         return getConstrained("chest/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> chestType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> chestType() {
         return getConstrained("chest/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> chestWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> chestWaterlogged() {
         return getConstrained("chest/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> chippedAnvilFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> chippedAnvilFacing() {
         return getConstrained("chipped_anvil/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> chiseledBookshelfFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> chiseledBookshelfFacing() {
         return getConstrained("chiseled_bookshelf/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> chiseledBookshelfSlot0Occupied() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> chiseledBookshelfSlot0Occupied() {
         return getConstrained("chiseled_bookshelf/slot_0_occupied");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> chiseledBookshelfSlot1Occupied() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> chiseledBookshelfSlot1Occupied() {
         return getConstrained("chiseled_bookshelf/slot_1_occupied");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> chiseledBookshelfSlot2Occupied() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> chiseledBookshelfSlot2Occupied() {
         return getConstrained("chiseled_bookshelf/slot_2_occupied");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> chiseledBookshelfSlot3Occupied() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> chiseledBookshelfSlot3Occupied() {
         return getConstrained("chiseled_bookshelf/slot_3_occupied");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> chiseledBookshelfSlot4Occupied() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> chiseledBookshelfSlot4Occupied() {
         return getConstrained("chiseled_bookshelf/slot_4_occupied");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> chiseledBookshelfSlot5Occupied() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> chiseledBookshelfSlot5Occupied() {
         return getConstrained("chiseled_bookshelf/slot_5_occupied");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> chorusFlowerAge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> chorusFlowerAge() {
         return getConstrained("chorus_flower/age");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> chorusPlantDown() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> chorusPlantDown() {
         return getConstrained("chorus_plant/down");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> chorusPlantEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> chorusPlantEast() {
         return getConstrained("chorus_plant/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> chorusPlantNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> chorusPlantNorth() {
         return getConstrained("chorus_plant/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> chorusPlantSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> chorusPlantSouth() {
         return getConstrained("chorus_plant/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> chorusPlantUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> chorusPlantUp() {
         return getConstrained("chorus_plant/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> chorusPlantWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> chorusPlantWest() {
         return getConstrained("chorus_plant/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobbledDeepslateSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobbledDeepslateSlabType() {
         return getConstrained("cobbled_deepslate_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobbledDeepslateSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobbledDeepslateSlabWaterlogged() {
         return getConstrained("cobbled_deepslate_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobbledDeepslateStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobbledDeepslateStairsFacing() {
         return getConstrained("cobbled_deepslate_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobbledDeepslateStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobbledDeepslateStairsHalf() {
         return getConstrained("cobbled_deepslate_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobbledDeepslateStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobbledDeepslateStairsShape() {
         return getConstrained("cobbled_deepslate_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobbledDeepslateStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobbledDeepslateStairsWaterlogged() {
         return getConstrained("cobbled_deepslate_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobbledDeepslateWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobbledDeepslateWallEast() {
         return getConstrained("cobbled_deepslate_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobbledDeepslateWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobbledDeepslateWallNorth() {
         return getConstrained("cobbled_deepslate_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobbledDeepslateWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobbledDeepslateWallSouth() {
         return getConstrained("cobbled_deepslate_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobbledDeepslateWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobbledDeepslateWallUp() {
         return getConstrained("cobbled_deepslate_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobbledDeepslateWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobbledDeepslateWallWaterlogged() {
         return getConstrained("cobbled_deepslate_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobbledDeepslateWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobbledDeepslateWallWest() {
         return getConstrained("cobbled_deepslate_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobblestoneSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobblestoneSlabType() {
         return getConstrained("cobblestone_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobblestoneSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobblestoneSlabWaterlogged() {
         return getConstrained("cobblestone_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobblestoneStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobblestoneStairsFacing() {
         return getConstrained("cobblestone_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobblestoneStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobblestoneStairsHalf() {
         return getConstrained("cobblestone_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobblestoneStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobblestoneStairsShape() {
         return getConstrained("cobblestone_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobblestoneStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobblestoneStairsWaterlogged() {
         return getConstrained("cobblestone_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobblestoneWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobblestoneWallEast() {
         return getConstrained("cobblestone_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobblestoneWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobblestoneWallNorth() {
         return getConstrained("cobblestone_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobblestoneWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobblestoneWallSouth() {
         return getConstrained("cobblestone_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobblestoneWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobblestoneWallUp() {
         return getConstrained("cobblestone_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobblestoneWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobblestoneWallWaterlogged() {
         return getConstrained("cobblestone_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cobblestoneWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cobblestoneWallWest() {
         return getConstrained("cobblestone_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cocoaAge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cocoaAge() {
         return getConstrained("cocoa/age");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cocoaFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cocoaFacing() {
         return getConstrained("cocoa/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> commandBlockConditional() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> commandBlockConditional() {
         return getConstrained("command_block/conditional");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> commandBlockFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> commandBlockFacing() {
         return getConstrained("command_block/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> comparatorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> comparatorFacing() {
         return getConstrained("comparator/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> comparatorMode() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> comparatorMode() {
         return getConstrained("comparator/mode");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> comparatorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> comparatorPowered() {
         return getConstrained("comparator/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> composterLevel() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> composterLevel() {
         return getConstrained("composter/level");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> conduitWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> conduitWaterlogged() {
         return getConstrained("conduit/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> copperBulbLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> copperBulbLit() {
         return getConstrained("copper_bulb/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> copperBulbPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> copperBulbPowered() {
         return getConstrained("copper_bulb/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> copperDoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> copperDoorFacing() {
         return getConstrained("copper_door/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> copperDoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> copperDoorHalf() {
         return getConstrained("copper_door/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> copperDoorHinge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> copperDoorHinge() {
         return getConstrained("copper_door/hinge");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> copperDoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> copperDoorOpen() {
         return getConstrained("copper_door/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> copperDoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> copperDoorPowered() {
         return getConstrained("copper_door/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> copperGrateWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> copperGrateWaterlogged() {
         return getConstrained("copper_grate/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> copperTrapdoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> copperTrapdoorFacing() {
         return getConstrained("copper_trapdoor/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> copperTrapdoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> copperTrapdoorHalf() {
         return getConstrained("copper_trapdoor/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> copperTrapdoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> copperTrapdoorOpen() {
         return getConstrained("copper_trapdoor/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> copperTrapdoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> copperTrapdoorPowered() {
         return getConstrained("copper_trapdoor/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> copperTrapdoorWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> copperTrapdoorWaterlogged() {
         return getConstrained("copper_trapdoor/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crafterCrafting() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crafterCrafting() {
         return getConstrained("crafter/crafting");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crafterOrientation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crafterOrientation() {
         return getConstrained("crafter/orientation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crafterTriggered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crafterTriggered() {
         return getConstrained("crafter/triggered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> creeperHeadPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> creeperHeadPowered() {
         return getConstrained("creeper_head/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> creeperHeadRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> creeperHeadRotation() {
         return getConstrained("creeper_head/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> creeperWallHeadFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> creeperWallHeadFacing() {
         return getConstrained("creeper_wall_head/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> creeperWallHeadPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> creeperWallHeadPowered() {
         return getConstrained("creeper_wall_head/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonButtonFace() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonButtonFace() {
         return getConstrained("crimson_button/face");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonButtonFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonButtonFacing() {
         return getConstrained("crimson_button/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonButtonPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonButtonPowered() {
         return getConstrained("crimson_button/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonDoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonDoorFacing() {
         return getConstrained("crimson_door/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonDoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonDoorHalf() {
         return getConstrained("crimson_door/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonDoorHinge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonDoorHinge() {
         return getConstrained("crimson_door/hinge");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonDoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonDoorOpen() {
         return getConstrained("crimson_door/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonDoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonDoorPowered() {
         return getConstrained("crimson_door/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonFenceEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonFenceEast() {
         return getConstrained("crimson_fence/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonFenceNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonFenceNorth() {
         return getConstrained("crimson_fence/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonFenceSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonFenceSouth() {
         return getConstrained("crimson_fence/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonFenceWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonFenceWaterlogged() {
         return getConstrained("crimson_fence/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonFenceWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonFenceWest() {
         return getConstrained("crimson_fence/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonFenceGateFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonFenceGateFacing() {
         return getConstrained("crimson_fence_gate/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonFenceGateInWall() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonFenceGateInWall() {
         return getConstrained("crimson_fence_gate/in_wall");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonFenceGateOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonFenceGateOpen() {
         return getConstrained("crimson_fence_gate/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonFenceGatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonFenceGatePowered() {
         return getConstrained("crimson_fence_gate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonHangingSignAttached() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonHangingSignAttached() {
         return getConstrained("crimson_hanging_sign/attached");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonHangingSignRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonHangingSignRotation() {
         return getConstrained("crimson_hanging_sign/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonHangingSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonHangingSignWaterlogged() {
         return getConstrained("crimson_hanging_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonHyphaeAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonHyphaeAxis() {
         return getConstrained("crimson_hyphae/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonPressurePlatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonPressurePlatePowered() {
         return getConstrained("crimson_pressure_plate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonSignRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonSignRotation() {
         return getConstrained("crimson_sign/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonSignWaterlogged() {
         return getConstrained("crimson_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonSlabType() {
         return getConstrained("crimson_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonSlabWaterlogged() {
         return getConstrained("crimson_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonStairsFacing() {
         return getConstrained("crimson_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonStairsHalf() {
         return getConstrained("crimson_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonStairsShape() {
         return getConstrained("crimson_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonStairsWaterlogged() {
         return getConstrained("crimson_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonStemAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonStemAxis() {
         return getConstrained("crimson_stem/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonTrapdoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonTrapdoorFacing() {
         return getConstrained("crimson_trapdoor/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonTrapdoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonTrapdoorHalf() {
         return getConstrained("crimson_trapdoor/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonTrapdoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonTrapdoorOpen() {
         return getConstrained("crimson_trapdoor/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonTrapdoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonTrapdoorPowered() {
         return getConstrained("crimson_trapdoor/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonTrapdoorWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonTrapdoorWaterlogged() {
         return getConstrained("crimson_trapdoor/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonWallHangingSignFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonWallHangingSignFacing() {
         return getConstrained("crimson_wall_hanging_sign/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonWallHangingSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonWallHangingSignWaterlogged() {
         return getConstrained("crimson_wall_hanging_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonWallSignFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonWallSignFacing() {
         return getConstrained("crimson_wall_sign/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> crimsonWallSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> crimsonWallSignWaterlogged() {
         return getConstrained("crimson_wall_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cutCopperSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cutCopperSlabType() {
         return getConstrained("cut_copper_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cutCopperSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cutCopperSlabWaterlogged() {
         return getConstrained("cut_copper_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cutCopperStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cutCopperStairsFacing() {
         return getConstrained("cut_copper_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cutCopperStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cutCopperStairsHalf() {
         return getConstrained("cut_copper_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cutCopperStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cutCopperStairsShape() {
         return getConstrained("cut_copper_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cutCopperStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cutCopperStairsWaterlogged() {
         return getConstrained("cut_copper_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cutRedSandstoneSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cutRedSandstoneSlabType() {
         return getConstrained("cut_red_sandstone_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cutRedSandstoneSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cutRedSandstoneSlabWaterlogged() {
         return getConstrained("cut_red_sandstone_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cutSandstoneSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cutSandstoneSlabType() {
         return getConstrained("cut_sandstone_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cutSandstoneSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cutSandstoneSlabWaterlogged() {
         return getConstrained("cut_sandstone_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cyanBannerRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cyanBannerRotation() {
         return getConstrained("cyan_banner/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cyanBedFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cyanBedFacing() {
         return getConstrained("cyan_bed/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cyanBedOccupied() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cyanBedOccupied() {
         return getConstrained("cyan_bed/occupied");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cyanBedPart() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cyanBedPart() {
         return getConstrained("cyan_bed/part");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cyanCandleCandles() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cyanCandleCandles() {
         return getConstrained("cyan_candle/candles");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cyanCandleLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cyanCandleLit() {
         return getConstrained("cyan_candle/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cyanCandleWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cyanCandleWaterlogged() {
         return getConstrained("cyan_candle/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cyanCandleCakeLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cyanCandleCakeLit() {
         return getConstrained("cyan_candle_cake/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cyanGlazedTerracottaFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cyanGlazedTerracottaFacing() {
         return getConstrained("cyan_glazed_terracotta/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cyanShulkerBoxFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cyanShulkerBoxFacing() {
         return getConstrained("cyan_shulker_box/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cyanStainedGlassPaneEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cyanStainedGlassPaneEast() {
         return getConstrained("cyan_stained_glass_pane/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cyanStainedGlassPaneNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cyanStainedGlassPaneNorth() {
         return getConstrained("cyan_stained_glass_pane/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cyanStainedGlassPaneSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cyanStainedGlassPaneSouth() {
         return getConstrained("cyan_stained_glass_pane/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cyanStainedGlassPaneWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cyanStainedGlassPaneWaterlogged() {
         return getConstrained("cyan_stained_glass_pane/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cyanStainedGlassPaneWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cyanStainedGlassPaneWest() {
         return getConstrained("cyan_stained_glass_pane/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> cyanWallBannerFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> cyanWallBannerFacing() {
         return getConstrained("cyan_wall_banner/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> damagedAnvilFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> damagedAnvilFacing() {
         return getConstrained("damaged_anvil/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakButtonFace() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakButtonFace() {
         return getConstrained("dark_oak_button/face");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakButtonFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakButtonFacing() {
         return getConstrained("dark_oak_button/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakButtonPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakButtonPowered() {
         return getConstrained("dark_oak_button/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakDoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakDoorFacing() {
         return getConstrained("dark_oak_door/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakDoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakDoorHalf() {
         return getConstrained("dark_oak_door/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakDoorHinge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakDoorHinge() {
         return getConstrained("dark_oak_door/hinge");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakDoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakDoorOpen() {
         return getConstrained("dark_oak_door/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakDoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakDoorPowered() {
         return getConstrained("dark_oak_door/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakFenceEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakFenceEast() {
         return getConstrained("dark_oak_fence/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakFenceNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakFenceNorth() {
         return getConstrained("dark_oak_fence/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakFenceSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakFenceSouth() {
         return getConstrained("dark_oak_fence/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakFenceWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakFenceWaterlogged() {
         return getConstrained("dark_oak_fence/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakFenceWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakFenceWest() {
         return getConstrained("dark_oak_fence/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakFenceGateFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakFenceGateFacing() {
         return getConstrained("dark_oak_fence_gate/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakFenceGateInWall() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakFenceGateInWall() {
         return getConstrained("dark_oak_fence_gate/in_wall");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakFenceGateOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakFenceGateOpen() {
         return getConstrained("dark_oak_fence_gate/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakFenceGatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakFenceGatePowered() {
         return getConstrained("dark_oak_fence_gate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakHangingSignAttached() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakHangingSignAttached() {
         return getConstrained("dark_oak_hanging_sign/attached");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakHangingSignRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakHangingSignRotation() {
         return getConstrained("dark_oak_hanging_sign/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakHangingSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakHangingSignWaterlogged() {
         return getConstrained("dark_oak_hanging_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakLeavesDistance() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakLeavesDistance() {
         return getConstrained("dark_oak_leaves/distance");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakLeavesPersistent() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakLeavesPersistent() {
         return getConstrained("dark_oak_leaves/persistent");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakLeavesWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakLeavesWaterlogged() {
         return getConstrained("dark_oak_leaves/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakLogAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakLogAxis() {
         return getConstrained("dark_oak_log/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakPressurePlatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakPressurePlatePowered() {
         return getConstrained("dark_oak_pressure_plate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakSaplingStage() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakSaplingStage() {
         return getConstrained("dark_oak_sapling/stage");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakSignRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakSignRotation() {
         return getConstrained("dark_oak_sign/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakSignWaterlogged() {
         return getConstrained("dark_oak_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakSlabType() {
         return getConstrained("dark_oak_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakSlabWaterlogged() {
         return getConstrained("dark_oak_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakStairsFacing() {
         return getConstrained("dark_oak_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakStairsHalf() {
         return getConstrained("dark_oak_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakStairsShape() {
         return getConstrained("dark_oak_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakStairsWaterlogged() {
         return getConstrained("dark_oak_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakTrapdoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakTrapdoorFacing() {
         return getConstrained("dark_oak_trapdoor/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakTrapdoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakTrapdoorHalf() {
         return getConstrained("dark_oak_trapdoor/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakTrapdoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakTrapdoorOpen() {
         return getConstrained("dark_oak_trapdoor/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakTrapdoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakTrapdoorPowered() {
         return getConstrained("dark_oak_trapdoor/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakTrapdoorWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakTrapdoorWaterlogged() {
         return getConstrained("dark_oak_trapdoor/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakWallHangingSignFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakWallHangingSignFacing() {
         return getConstrained("dark_oak_wall_hanging_sign/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakWallHangingSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakWallHangingSignWaterlogged() {
         return getConstrained("dark_oak_wall_hanging_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakWallSignFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakWallSignFacing() {
         return getConstrained("dark_oak_wall_sign/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakWallSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakWallSignWaterlogged() {
         return getConstrained("dark_oak_wall_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkOakWoodAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkOakWoodAxis() {
         return getConstrained("dark_oak_wood/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkPrismarineSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkPrismarineSlabType() {
         return getConstrained("dark_prismarine_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkPrismarineSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkPrismarineSlabWaterlogged() {
         return getConstrained("dark_prismarine_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkPrismarineStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkPrismarineStairsFacing() {
         return getConstrained("dark_prismarine_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkPrismarineStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkPrismarineStairsHalf() {
         return getConstrained("dark_prismarine_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkPrismarineStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkPrismarineStairsShape() {
         return getConstrained("dark_prismarine_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> darkPrismarineStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> darkPrismarineStairsWaterlogged() {
         return getConstrained("dark_prismarine_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> daylightDetectorInverted() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> daylightDetectorInverted() {
         return getConstrained("daylight_detector/inverted");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> daylightDetectorPower() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> daylightDetectorPower() {
         return getConstrained("daylight_detector/power");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deadBrainCoralWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deadBrainCoralWaterlogged() {
         return getConstrained("dead_brain_coral/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deadBrainCoralFanWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deadBrainCoralFanWaterlogged() {
         return getConstrained("dead_brain_coral_fan/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deadBrainCoralWallFanFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deadBrainCoralWallFanFacing() {
         return getConstrained("dead_brain_coral_wall_fan/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deadBrainCoralWallFanWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deadBrainCoralWallFanWaterlogged() {
         return getConstrained("dead_brain_coral_wall_fan/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deadBubbleCoralWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deadBubbleCoralWaterlogged() {
         return getConstrained("dead_bubble_coral/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deadBubbleCoralFanWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deadBubbleCoralFanWaterlogged() {
         return getConstrained("dead_bubble_coral_fan/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deadBubbleCoralWallFanFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deadBubbleCoralWallFanFacing() {
         return getConstrained("dead_bubble_coral_wall_fan/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deadBubbleCoralWallFanWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deadBubbleCoralWallFanWaterlogged() {
         return getConstrained("dead_bubble_coral_wall_fan/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deadFireCoralWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deadFireCoralWaterlogged() {
         return getConstrained("dead_fire_coral/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deadFireCoralFanWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deadFireCoralFanWaterlogged() {
         return getConstrained("dead_fire_coral_fan/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deadFireCoralWallFanFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deadFireCoralWallFanFacing() {
         return getConstrained("dead_fire_coral_wall_fan/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deadFireCoralWallFanWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deadFireCoralWallFanWaterlogged() {
         return getConstrained("dead_fire_coral_wall_fan/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deadHornCoralWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deadHornCoralWaterlogged() {
         return getConstrained("dead_horn_coral/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deadHornCoralFanWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deadHornCoralFanWaterlogged() {
         return getConstrained("dead_horn_coral_fan/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deadHornCoralWallFanFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deadHornCoralWallFanFacing() {
         return getConstrained("dead_horn_coral_wall_fan/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deadHornCoralWallFanWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deadHornCoralWallFanWaterlogged() {
         return getConstrained("dead_horn_coral_wall_fan/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deadTubeCoralWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deadTubeCoralWaterlogged() {
         return getConstrained("dead_tube_coral/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deadTubeCoralFanWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deadTubeCoralFanWaterlogged() {
         return getConstrained("dead_tube_coral_fan/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deadTubeCoralWallFanFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deadTubeCoralWallFanFacing() {
         return getConstrained("dead_tube_coral_wall_fan/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deadTubeCoralWallFanWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deadTubeCoralWallFanWaterlogged() {
         return getConstrained("dead_tube_coral_wall_fan/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> decoratedPotCracked() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> decoratedPotCracked() {
         return getConstrained("decorated_pot/cracked");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> decoratedPotFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> decoratedPotFacing() {
         return getConstrained("decorated_pot/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> decoratedPotWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> decoratedPotWaterlogged() {
         return getConstrained("decorated_pot/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateAxis() {
         return getConstrained("deepslate/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateBrickSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateBrickSlabType() {
         return getConstrained("deepslate_brick_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateBrickSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateBrickSlabWaterlogged() {
         return getConstrained("deepslate_brick_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateBrickStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateBrickStairsFacing() {
         return getConstrained("deepslate_brick_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateBrickStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateBrickStairsHalf() {
         return getConstrained("deepslate_brick_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateBrickStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateBrickStairsShape() {
         return getConstrained("deepslate_brick_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateBrickStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateBrickStairsWaterlogged() {
         return getConstrained("deepslate_brick_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateBrickWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateBrickWallEast() {
         return getConstrained("deepslate_brick_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateBrickWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateBrickWallNorth() {
         return getConstrained("deepslate_brick_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateBrickWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateBrickWallSouth() {
         return getConstrained("deepslate_brick_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateBrickWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateBrickWallUp() {
         return getConstrained("deepslate_brick_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateBrickWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateBrickWallWaterlogged() {
         return getConstrained("deepslate_brick_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateBrickWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateBrickWallWest() {
         return getConstrained("deepslate_brick_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateRedstoneOreLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateRedstoneOreLit() {
         return getConstrained("deepslate_redstone_ore/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateTileSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateTileSlabType() {
         return getConstrained("deepslate_tile_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateTileSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateTileSlabWaterlogged() {
         return getConstrained("deepslate_tile_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateTileStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateTileStairsFacing() {
         return getConstrained("deepslate_tile_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateTileStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateTileStairsHalf() {
         return getConstrained("deepslate_tile_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateTileStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateTileStairsShape() {
         return getConstrained("deepslate_tile_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateTileStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateTileStairsWaterlogged() {
         return getConstrained("deepslate_tile_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateTileWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateTileWallEast() {
         return getConstrained("deepslate_tile_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateTileWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateTileWallNorth() {
         return getConstrained("deepslate_tile_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateTileWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateTileWallSouth() {
         return getConstrained("deepslate_tile_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateTileWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateTileWallUp() {
         return getConstrained("deepslate_tile_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateTileWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateTileWallWaterlogged() {
         return getConstrained("deepslate_tile_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> deepslateTileWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> deepslateTileWallWest() {
         return getConstrained("deepslate_tile_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> detectorRailPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> detectorRailPowered() {
         return getConstrained("detector_rail/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> detectorRailShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> detectorRailShape() {
         return getConstrained("detector_rail/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> detectorRailWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> detectorRailWaterlogged() {
         return getConstrained("detector_rail/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> dioriteSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> dioriteSlabType() {
         return getConstrained("diorite_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> dioriteSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> dioriteSlabWaterlogged() {
         return getConstrained("diorite_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> dioriteStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> dioriteStairsFacing() {
         return getConstrained("diorite_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> dioriteStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> dioriteStairsHalf() {
         return getConstrained("diorite_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> dioriteStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> dioriteStairsShape() {
         return getConstrained("diorite_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> dioriteStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> dioriteStairsWaterlogged() {
         return getConstrained("diorite_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> dioriteWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> dioriteWallEast() {
         return getConstrained("diorite_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> dioriteWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> dioriteWallNorth() {
         return getConstrained("diorite_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> dioriteWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> dioriteWallSouth() {
         return getConstrained("diorite_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> dioriteWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> dioriteWallUp() {
         return getConstrained("diorite_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> dioriteWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> dioriteWallWaterlogged() {
         return getConstrained("diorite_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> dioriteWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> dioriteWallWest() {
         return getConstrained("diorite_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> dispenserFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> dispenserFacing() {
         return getConstrained("dispenser/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> dispenserTriggered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> dispenserTriggered() {
         return getConstrained("dispenser/triggered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> dragonHeadPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> dragonHeadPowered() {
         return getConstrained("dragon_head/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> dragonHeadRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> dragonHeadRotation() {
         return getConstrained("dragon_head/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> dragonWallHeadFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> dragonWallHeadFacing() {
         return getConstrained("dragon_wall_head/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> dragonWallHeadPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> dragonWallHeadPowered() {
         return getConstrained("dragon_wall_head/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> dropperFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> dropperFacing() {
         return getConstrained("dropper/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> dropperTriggered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> dropperTriggered() {
         return getConstrained("dropper/triggered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> endPortalFrameEye() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> endPortalFrameEye() {
         return getConstrained("end_portal_frame/eye");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> endPortalFrameFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> endPortalFrameFacing() {
         return getConstrained("end_portal_frame/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> endRodFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> endRodFacing() {
         return getConstrained("end_rod/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> endStoneBrickSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> endStoneBrickSlabType() {
         return getConstrained("end_stone_brick_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> endStoneBrickSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> endStoneBrickSlabWaterlogged() {
         return getConstrained("end_stone_brick_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> endStoneBrickStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> endStoneBrickStairsFacing() {
         return getConstrained("end_stone_brick_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> endStoneBrickStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> endStoneBrickStairsHalf() {
         return getConstrained("end_stone_brick_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> endStoneBrickStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> endStoneBrickStairsShape() {
         return getConstrained("end_stone_brick_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> endStoneBrickStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> endStoneBrickStairsWaterlogged() {
         return getConstrained("end_stone_brick_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> endStoneBrickWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> endStoneBrickWallEast() {
         return getConstrained("end_stone_brick_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> endStoneBrickWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> endStoneBrickWallNorth() {
         return getConstrained("end_stone_brick_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> endStoneBrickWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> endStoneBrickWallSouth() {
         return getConstrained("end_stone_brick_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> endStoneBrickWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> endStoneBrickWallUp() {
         return getConstrained("end_stone_brick_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> endStoneBrickWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> endStoneBrickWallWaterlogged() {
         return getConstrained("end_stone_brick_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> endStoneBrickWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> endStoneBrickWallWest() {
         return getConstrained("end_stone_brick_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> enderChestFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> enderChestFacing() {
         return getConstrained("ender_chest/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> enderChestWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> enderChestWaterlogged() {
         return getConstrained("ender_chest/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> exposedCopperBulbLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> exposedCopperBulbLit() {
         return getConstrained("exposed_copper_bulb/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> exposedCopperBulbPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> exposedCopperBulbPowered() {
         return getConstrained("exposed_copper_bulb/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> exposedCopperDoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> exposedCopperDoorFacing() {
         return getConstrained("exposed_copper_door/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> exposedCopperDoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> exposedCopperDoorHalf() {
         return getConstrained("exposed_copper_door/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> exposedCopperDoorHinge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> exposedCopperDoorHinge() {
         return getConstrained("exposed_copper_door/hinge");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> exposedCopperDoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> exposedCopperDoorOpen() {
         return getConstrained("exposed_copper_door/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> exposedCopperDoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> exposedCopperDoorPowered() {
         return getConstrained("exposed_copper_door/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> exposedCopperGrateWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> exposedCopperGrateWaterlogged() {
         return getConstrained("exposed_copper_grate/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> exposedCopperTrapdoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> exposedCopperTrapdoorFacing() {
         return getConstrained("exposed_copper_trapdoor/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> exposedCopperTrapdoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> exposedCopperTrapdoorHalf() {
         return getConstrained("exposed_copper_trapdoor/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> exposedCopperTrapdoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> exposedCopperTrapdoorOpen() {
         return getConstrained("exposed_copper_trapdoor/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> exposedCopperTrapdoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> exposedCopperTrapdoorPowered() {
         return getConstrained("exposed_copper_trapdoor/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> exposedCopperTrapdoorWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> exposedCopperTrapdoorWaterlogged() {
         return getConstrained("exposed_copper_trapdoor/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> exposedCutCopperSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> exposedCutCopperSlabType() {
         return getConstrained("exposed_cut_copper_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> exposedCutCopperSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> exposedCutCopperSlabWaterlogged() {
         return getConstrained("exposed_cut_copper_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> exposedCutCopperStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> exposedCutCopperStairsFacing() {
         return getConstrained("exposed_cut_copper_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> exposedCutCopperStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> exposedCutCopperStairsHalf() {
         return getConstrained("exposed_cut_copper_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> exposedCutCopperStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> exposedCutCopperStairsShape() {
         return getConstrained("exposed_cut_copper_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> exposedCutCopperStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> exposedCutCopperStairsWaterlogged() {
         return getConstrained("exposed_cut_copper_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> farmlandMoisture() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> farmlandMoisture() {
         return getConstrained("farmland/moisture");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> fireAge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> fireAge() {
         return getConstrained("fire/age");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> fireEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> fireEast() {
         return getConstrained("fire/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> fireNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> fireNorth() {
         return getConstrained("fire/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> fireSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> fireSouth() {
         return getConstrained("fire/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> fireUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> fireUp() {
         return getConstrained("fire/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> fireWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> fireWest() {
         return getConstrained("fire/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> fireCoralWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> fireCoralWaterlogged() {
         return getConstrained("fire_coral/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> fireCoralFanWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> fireCoralFanWaterlogged() {
         return getConstrained("fire_coral_fan/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> fireCoralWallFanFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> fireCoralWallFanFacing() {
         return getConstrained("fire_coral_wall_fan/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> fireCoralWallFanWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> fireCoralWallFanWaterlogged() {
         return getConstrained("fire_coral_wall_fan/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> floweringAzaleaLeavesDistance() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> floweringAzaleaLeavesDistance() {
         return getConstrained("flowering_azalea_leaves/distance");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> floweringAzaleaLeavesPersistent() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> floweringAzaleaLeavesPersistent() {
         return getConstrained("flowering_azalea_leaves/persistent");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> floweringAzaleaLeavesWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> floweringAzaleaLeavesWaterlogged() {
         return getConstrained("flowering_azalea_leaves/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> flowingLavaFalling() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> flowingLavaFalling() {
         return getConstrained("flowing_lava/falling");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> flowingLavaLevel() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> flowingLavaLevel() {
         return getConstrained("flowing_lava/level");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> flowingWaterFalling() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> flowingWaterFalling() {
         return getConstrained("flowing_water/falling");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> flowingWaterLevel() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> flowingWaterLevel() {
         return getConstrained("flowing_water/level");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> frostedIceAge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> frostedIceAge() {
         return getConstrained("frosted_ice/age");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> furnaceFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> furnaceFacing() {
         return getConstrained("furnace/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> furnaceLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> furnaceLit() {
         return getConstrained("furnace/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> glassPaneEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> glassPaneEast() {
         return getConstrained("glass_pane/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> glassPaneNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> glassPaneNorth() {
         return getConstrained("glass_pane/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> glassPaneSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> glassPaneSouth() {
         return getConstrained("glass_pane/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> glassPaneWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> glassPaneWaterlogged() {
         return getConstrained("glass_pane/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> glassPaneWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> glassPaneWest() {
         return getConstrained("glass_pane/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> glowLichenDown() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> glowLichenDown() {
         return getConstrained("glow_lichen/down");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> glowLichenEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> glowLichenEast() {
         return getConstrained("glow_lichen/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> glowLichenNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> glowLichenNorth() {
         return getConstrained("glow_lichen/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> glowLichenSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> glowLichenSouth() {
         return getConstrained("glow_lichen/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> glowLichenUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> glowLichenUp() {
         return getConstrained("glow_lichen/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> glowLichenWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> glowLichenWaterlogged() {
         return getConstrained("glow_lichen/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> glowLichenWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> glowLichenWest() {
         return getConstrained("glow_lichen/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> graniteSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> graniteSlabType() {
         return getConstrained("granite_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> graniteSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> graniteSlabWaterlogged() {
         return getConstrained("granite_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> graniteStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> graniteStairsFacing() {
         return getConstrained("granite_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> graniteStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> graniteStairsHalf() {
         return getConstrained("granite_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> graniteStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> graniteStairsShape() {
         return getConstrained("granite_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> graniteStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> graniteStairsWaterlogged() {
         return getConstrained("granite_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> graniteWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> graniteWallEast() {
         return getConstrained("granite_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> graniteWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> graniteWallNorth() {
         return getConstrained("granite_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> graniteWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> graniteWallSouth() {
         return getConstrained("granite_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> graniteWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> graniteWallUp() {
         return getConstrained("granite_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> graniteWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> graniteWallWaterlogged() {
         return getConstrained("granite_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> graniteWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> graniteWallWest() {
         return getConstrained("granite_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> grassBlockSnowy() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> grassBlockSnowy() {
         return getConstrained("grass_block/snowy");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> grayBannerRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> grayBannerRotation() {
         return getConstrained("gray_banner/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> grayBedFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> grayBedFacing() {
         return getConstrained("gray_bed/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> grayBedOccupied() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> grayBedOccupied() {
         return getConstrained("gray_bed/occupied");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> grayBedPart() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> grayBedPart() {
         return getConstrained("gray_bed/part");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> grayCandleCandles() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> grayCandleCandles() {
         return getConstrained("gray_candle/candles");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> grayCandleLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> grayCandleLit() {
         return getConstrained("gray_candle/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> grayCandleWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> grayCandleWaterlogged() {
         return getConstrained("gray_candle/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> grayCandleCakeLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> grayCandleCakeLit() {
         return getConstrained("gray_candle_cake/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> grayGlazedTerracottaFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> grayGlazedTerracottaFacing() {
         return getConstrained("gray_glazed_terracotta/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> grayShulkerBoxFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> grayShulkerBoxFacing() {
         return getConstrained("gray_shulker_box/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> grayStainedGlassPaneEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> grayStainedGlassPaneEast() {
         return getConstrained("gray_stained_glass_pane/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> grayStainedGlassPaneNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> grayStainedGlassPaneNorth() {
         return getConstrained("gray_stained_glass_pane/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> grayStainedGlassPaneSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> grayStainedGlassPaneSouth() {
         return getConstrained("gray_stained_glass_pane/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> grayStainedGlassPaneWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> grayStainedGlassPaneWaterlogged() {
         return getConstrained("gray_stained_glass_pane/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> grayStainedGlassPaneWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> grayStainedGlassPaneWest() {
         return getConstrained("gray_stained_glass_pane/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> grayWallBannerFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> grayWallBannerFacing() {
         return getConstrained("gray_wall_banner/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> greenBannerRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> greenBannerRotation() {
         return getConstrained("green_banner/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> greenBedFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> greenBedFacing() {
         return getConstrained("green_bed/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> greenBedOccupied() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> greenBedOccupied() {
         return getConstrained("green_bed/occupied");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> greenBedPart() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> greenBedPart() {
         return getConstrained("green_bed/part");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> greenCandleCandles() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> greenCandleCandles() {
         return getConstrained("green_candle/candles");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> greenCandleLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> greenCandleLit() {
         return getConstrained("green_candle/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> greenCandleWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> greenCandleWaterlogged() {
         return getConstrained("green_candle/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> greenCandleCakeLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> greenCandleCakeLit() {
         return getConstrained("green_candle_cake/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> greenGlazedTerracottaFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> greenGlazedTerracottaFacing() {
         return getConstrained("green_glazed_terracotta/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> greenShulkerBoxFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> greenShulkerBoxFacing() {
         return getConstrained("green_shulker_box/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> greenStainedGlassPaneEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> greenStainedGlassPaneEast() {
         return getConstrained("green_stained_glass_pane/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> greenStainedGlassPaneNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> greenStainedGlassPaneNorth() {
         return getConstrained("green_stained_glass_pane/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> greenStainedGlassPaneSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> greenStainedGlassPaneSouth() {
         return getConstrained("green_stained_glass_pane/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> greenStainedGlassPaneWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> greenStainedGlassPaneWaterlogged() {
         return getConstrained("green_stained_glass_pane/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> greenStainedGlassPaneWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> greenStainedGlassPaneWest() {
         return getConstrained("green_stained_glass_pane/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> greenWallBannerFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> greenWallBannerFacing() {
         return getConstrained("green_wall_banner/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> grindstoneFace() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> grindstoneFace() {
         return getConstrained("grindstone/face");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> grindstoneFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> grindstoneFacing() {
         return getConstrained("grindstone/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> hangingRootsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> hangingRootsWaterlogged() {
         return getConstrained("hanging_roots/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> hayBlockAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> hayBlockAxis() {
         return getConstrained("hay_block/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> heavyCoreWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> heavyCoreWaterlogged() {
         return getConstrained("heavy_core/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> heavyWeightedPressurePlatePower() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> heavyWeightedPressurePlatePower() {
         return getConstrained("heavy_weighted_pressure_plate/power");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> hopperEnabled() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> hopperEnabled() {
         return getConstrained("hopper/enabled");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> hopperFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> hopperFacing() {
         return getConstrained("hopper/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> hornCoralWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> hornCoralWaterlogged() {
         return getConstrained("horn_coral/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> hornCoralFanWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> hornCoralFanWaterlogged() {
         return getConstrained("horn_coral_fan/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> hornCoralWallFanFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> hornCoralWallFanFacing() {
         return getConstrained("horn_coral_wall_fan/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> hornCoralWallFanWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> hornCoralWallFanWaterlogged() {
         return getConstrained("horn_coral_wall_fan/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> infestedDeepslateAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> infestedDeepslateAxis() {
         return getConstrained("infested_deepslate/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> ironBarsEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> ironBarsEast() {
         return getConstrained("iron_bars/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> ironBarsNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> ironBarsNorth() {
         return getConstrained("iron_bars/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> ironBarsSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> ironBarsSouth() {
         return getConstrained("iron_bars/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> ironBarsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> ironBarsWaterlogged() {
         return getConstrained("iron_bars/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> ironBarsWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> ironBarsWest() {
         return getConstrained("iron_bars/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> ironChainAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> ironChainAxis() {
         return getConstrained("chain/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> ironChainWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> ironChainWaterlogged() {
         return getConstrained("chain/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> ironDoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> ironDoorFacing() {
         return getConstrained("iron_door/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> ironDoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> ironDoorHalf() {
         return getConstrained("iron_door/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> ironDoorHinge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> ironDoorHinge() {
         return getConstrained("iron_door/hinge");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> ironDoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> ironDoorOpen() {
         return getConstrained("iron_door/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> ironDoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> ironDoorPowered() {
         return getConstrained("iron_door/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> ironTrapdoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> ironTrapdoorFacing() {
         return getConstrained("iron_trapdoor/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> ironTrapdoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> ironTrapdoorHalf() {
         return getConstrained("iron_trapdoor/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> ironTrapdoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> ironTrapdoorOpen() {
         return getConstrained("iron_trapdoor/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> ironTrapdoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> ironTrapdoorPowered() {
         return getConstrained("iron_trapdoor/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> ironTrapdoorWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> ironTrapdoorWaterlogged() {
         return getConstrained("iron_trapdoor/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jackOLanternFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jackOLanternFacing() {
         return getConstrained("jack_o_lantern/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jigsawOrientation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jigsawOrientation() {
         return getConstrained("jigsaw/orientation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jukeboxHasRecord() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jukeboxHasRecord() {
         return getConstrained("jukebox/has_record");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleButtonFace() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleButtonFace() {
         return getConstrained("jungle_button/face");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleButtonFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleButtonFacing() {
         return getConstrained("jungle_button/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleButtonPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleButtonPowered() {
         return getConstrained("jungle_button/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleDoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleDoorFacing() {
         return getConstrained("jungle_door/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleDoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleDoorHalf() {
         return getConstrained("jungle_door/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleDoorHinge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleDoorHinge() {
         return getConstrained("jungle_door/hinge");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleDoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleDoorOpen() {
         return getConstrained("jungle_door/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleDoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleDoorPowered() {
         return getConstrained("jungle_door/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleFenceEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleFenceEast() {
         return getConstrained("jungle_fence/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleFenceNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleFenceNorth() {
         return getConstrained("jungle_fence/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleFenceSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleFenceSouth() {
         return getConstrained("jungle_fence/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleFenceWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleFenceWaterlogged() {
         return getConstrained("jungle_fence/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleFenceWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleFenceWest() {
         return getConstrained("jungle_fence/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleFenceGateFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleFenceGateFacing() {
         return getConstrained("jungle_fence_gate/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleFenceGateInWall() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleFenceGateInWall() {
         return getConstrained("jungle_fence_gate/in_wall");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleFenceGateOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleFenceGateOpen() {
         return getConstrained("jungle_fence_gate/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleFenceGatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleFenceGatePowered() {
         return getConstrained("jungle_fence_gate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleHangingSignAttached() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleHangingSignAttached() {
         return getConstrained("jungle_hanging_sign/attached");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleHangingSignRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleHangingSignRotation() {
         return getConstrained("jungle_hanging_sign/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleHangingSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleHangingSignWaterlogged() {
         return getConstrained("jungle_hanging_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleLeavesDistance() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleLeavesDistance() {
         return getConstrained("jungle_leaves/distance");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleLeavesPersistent() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleLeavesPersistent() {
         return getConstrained("jungle_leaves/persistent");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleLeavesWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleLeavesWaterlogged() {
         return getConstrained("jungle_leaves/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleLogAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleLogAxis() {
         return getConstrained("jungle_log/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> junglePressurePlatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> junglePressurePlatePowered() {
         return getConstrained("jungle_pressure_plate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleSaplingStage() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleSaplingStage() {
         return getConstrained("jungle_sapling/stage");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleSignRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleSignRotation() {
         return getConstrained("jungle_sign/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleSignWaterlogged() {
         return getConstrained("jungle_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleSlabType() {
         return getConstrained("jungle_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleSlabWaterlogged() {
         return getConstrained("jungle_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleStairsFacing() {
         return getConstrained("jungle_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleStairsHalf() {
         return getConstrained("jungle_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleStairsShape() {
         return getConstrained("jungle_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleStairsWaterlogged() {
         return getConstrained("jungle_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleTrapdoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleTrapdoorFacing() {
         return getConstrained("jungle_trapdoor/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleTrapdoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleTrapdoorHalf() {
         return getConstrained("jungle_trapdoor/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleTrapdoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleTrapdoorOpen() {
         return getConstrained("jungle_trapdoor/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleTrapdoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleTrapdoorPowered() {
         return getConstrained("jungle_trapdoor/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleTrapdoorWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleTrapdoorWaterlogged() {
         return getConstrained("jungle_trapdoor/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleWallHangingSignFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleWallHangingSignFacing() {
         return getConstrained("jungle_wall_hanging_sign/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleWallHangingSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleWallHangingSignWaterlogged() {
         return getConstrained("jungle_wall_hanging_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleWallSignFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleWallSignFacing() {
         return getConstrained("jungle_wall_sign/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleWallSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleWallSignWaterlogged() {
         return getConstrained("jungle_wall_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> jungleWoodAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> jungleWoodAxis() {
         return getConstrained("jungle_wood/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> kelpAge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> kelpAge() {
         return getConstrained("kelp/age");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> ladderFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> ladderFacing() {
         return getConstrained("ladder/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> ladderWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> ladderWaterlogged() {
         return getConstrained("ladder/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lanternHanging() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lanternHanging() {
         return getConstrained("lantern/hanging");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lanternWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lanternWaterlogged() {
         return getConstrained("lantern/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> largeAmethystBudFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> largeAmethystBudFacing() {
         return getConstrained("large_amethyst_bud/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> largeAmethystBudWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> largeAmethystBudWaterlogged() {
         return getConstrained("large_amethyst_bud/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> largeFernHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> largeFernHalf() {
         return getConstrained("large_fern/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lavaFalling() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lavaFalling() {
         return getConstrained("lava/falling");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lavaLevel() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lavaLevel() {
         return getConstrained("lava/level");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lecternFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lecternFacing() {
         return getConstrained("lectern/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lecternHasBook() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lecternHasBook() {
         return getConstrained("lectern/has_book");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lecternPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lecternPowered() {
         return getConstrained("lectern/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> leverFace() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> leverFace() {
         return getConstrained("lever/face");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> leverFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> leverFacing() {
         return getConstrained("lever/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> leverPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> leverPowered() {
         return getConstrained("lever/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightLevel() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightLevel() {
         return getConstrained("light/level");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightWaterlogged() {
         return getConstrained("light/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightBlueBannerRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightBlueBannerRotation() {
         return getConstrained("light_blue_banner/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightBlueBedFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightBlueBedFacing() {
         return getConstrained("light_blue_bed/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightBlueBedOccupied() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightBlueBedOccupied() {
         return getConstrained("light_blue_bed/occupied");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightBlueBedPart() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightBlueBedPart() {
         return getConstrained("light_blue_bed/part");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightBlueCandleCandles() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightBlueCandleCandles() {
         return getConstrained("light_blue_candle/candles");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightBlueCandleLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightBlueCandleLit() {
         return getConstrained("light_blue_candle/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightBlueCandleWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightBlueCandleWaterlogged() {
         return getConstrained("light_blue_candle/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightBlueCandleCakeLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightBlueCandleCakeLit() {
         return getConstrained("light_blue_candle_cake/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightBlueGlazedTerracottaFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightBlueGlazedTerracottaFacing() {
         return getConstrained("light_blue_glazed_terracotta/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightBlueShulkerBoxFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightBlueShulkerBoxFacing() {
         return getConstrained("light_blue_shulker_box/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightBlueStainedGlassPaneEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightBlueStainedGlassPaneEast() {
         return getConstrained("light_blue_stained_glass_pane/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightBlueStainedGlassPaneNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightBlueStainedGlassPaneNorth() {
         return getConstrained("light_blue_stained_glass_pane/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightBlueStainedGlassPaneSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightBlueStainedGlassPaneSouth() {
         return getConstrained("light_blue_stained_glass_pane/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightBlueStainedGlassPaneWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightBlueStainedGlassPaneWaterlogged() {
         return getConstrained("light_blue_stained_glass_pane/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightBlueStainedGlassPaneWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightBlueStainedGlassPaneWest() {
         return getConstrained("light_blue_stained_glass_pane/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightBlueWallBannerFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightBlueWallBannerFacing() {
         return getConstrained("light_blue_wall_banner/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightGrayBannerRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightGrayBannerRotation() {
         return getConstrained("light_gray_banner/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightGrayBedFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightGrayBedFacing() {
         return getConstrained("light_gray_bed/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightGrayBedOccupied() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightGrayBedOccupied() {
         return getConstrained("light_gray_bed/occupied");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightGrayBedPart() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightGrayBedPart() {
         return getConstrained("light_gray_bed/part");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightGrayCandleCandles() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightGrayCandleCandles() {
         return getConstrained("light_gray_candle/candles");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightGrayCandleLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightGrayCandleLit() {
         return getConstrained("light_gray_candle/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightGrayCandleWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightGrayCandleWaterlogged() {
         return getConstrained("light_gray_candle/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightGrayCandleCakeLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightGrayCandleCakeLit() {
         return getConstrained("light_gray_candle_cake/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightGrayGlazedTerracottaFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightGrayGlazedTerracottaFacing() {
         return getConstrained("light_gray_glazed_terracotta/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightGrayShulkerBoxFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightGrayShulkerBoxFacing() {
         return getConstrained("light_gray_shulker_box/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightGrayStainedGlassPaneEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightGrayStainedGlassPaneEast() {
         return getConstrained("light_gray_stained_glass_pane/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightGrayStainedGlassPaneNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightGrayStainedGlassPaneNorth() {
         return getConstrained("light_gray_stained_glass_pane/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightGrayStainedGlassPaneSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightGrayStainedGlassPaneSouth() {
         return getConstrained("light_gray_stained_glass_pane/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightGrayStainedGlassPaneWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightGrayStainedGlassPaneWaterlogged() {
         return getConstrained("light_gray_stained_glass_pane/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightGrayStainedGlassPaneWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightGrayStainedGlassPaneWest() {
         return getConstrained("light_gray_stained_glass_pane/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightGrayWallBannerFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightGrayWallBannerFacing() {
         return getConstrained("light_gray_wall_banner/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightWeightedPressurePlatePower() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightWeightedPressurePlatePower() {
         return getConstrained("light_weighted_pressure_plate/power");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightningRodFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightningRodFacing() {
         return getConstrained("lightning_rod/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightningRodPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightningRodPowered() {
         return getConstrained("lightning_rod/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lightningRodWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lightningRodWaterlogged() {
         return getConstrained("lightning_rod/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> lilacHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> lilacHalf() {
         return getConstrained("lilac/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> limeBannerRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> limeBannerRotation() {
         return getConstrained("lime_banner/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> limeBedFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> limeBedFacing() {
         return getConstrained("lime_bed/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> limeBedOccupied() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> limeBedOccupied() {
         return getConstrained("lime_bed/occupied");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> limeBedPart() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> limeBedPart() {
         return getConstrained("lime_bed/part");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> limeCandleCandles() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> limeCandleCandles() {
         return getConstrained("lime_candle/candles");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> limeCandleLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> limeCandleLit() {
         return getConstrained("lime_candle/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> limeCandleWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> limeCandleWaterlogged() {
         return getConstrained("lime_candle/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> limeCandleCakeLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> limeCandleCakeLit() {
         return getConstrained("lime_candle_cake/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> limeGlazedTerracottaFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> limeGlazedTerracottaFacing() {
         return getConstrained("lime_glazed_terracotta/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> limeShulkerBoxFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> limeShulkerBoxFacing() {
         return getConstrained("lime_shulker_box/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> limeStainedGlassPaneEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> limeStainedGlassPaneEast() {
         return getConstrained("lime_stained_glass_pane/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> limeStainedGlassPaneNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> limeStainedGlassPaneNorth() {
         return getConstrained("lime_stained_glass_pane/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> limeStainedGlassPaneSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> limeStainedGlassPaneSouth() {
         return getConstrained("lime_stained_glass_pane/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> limeStainedGlassPaneWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> limeStainedGlassPaneWaterlogged() {
         return getConstrained("lime_stained_glass_pane/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> limeStainedGlassPaneWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> limeStainedGlassPaneWest() {
         return getConstrained("lime_stained_glass_pane/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> limeWallBannerFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> limeWallBannerFacing() {
         return getConstrained("lime_wall_banner/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> loomFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> loomFacing() {
         return getConstrained("loom/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> magentaBannerRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> magentaBannerRotation() {
         return getConstrained("magenta_banner/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> magentaBedFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> magentaBedFacing() {
         return getConstrained("magenta_bed/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> magentaBedOccupied() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> magentaBedOccupied() {
         return getConstrained("magenta_bed/occupied");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> magentaBedPart() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> magentaBedPart() {
         return getConstrained("magenta_bed/part");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> magentaCandleCandles() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> magentaCandleCandles() {
         return getConstrained("magenta_candle/candles");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> magentaCandleLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> magentaCandleLit() {
         return getConstrained("magenta_candle/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> magentaCandleWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> magentaCandleWaterlogged() {
         return getConstrained("magenta_candle/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> magentaCandleCakeLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> magentaCandleCakeLit() {
         return getConstrained("magenta_candle_cake/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> magentaGlazedTerracottaFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> magentaGlazedTerracottaFacing() {
         return getConstrained("magenta_glazed_terracotta/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> magentaShulkerBoxFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> magentaShulkerBoxFacing() {
         return getConstrained("magenta_shulker_box/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> magentaStainedGlassPaneEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> magentaStainedGlassPaneEast() {
         return getConstrained("magenta_stained_glass_pane/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> magentaStainedGlassPaneNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> magentaStainedGlassPaneNorth() {
         return getConstrained("magenta_stained_glass_pane/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> magentaStainedGlassPaneSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> magentaStainedGlassPaneSouth() {
         return getConstrained("magenta_stained_glass_pane/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> magentaStainedGlassPaneWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> magentaStainedGlassPaneWaterlogged() {
         return getConstrained("magenta_stained_glass_pane/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> magentaStainedGlassPaneWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> magentaStainedGlassPaneWest() {
         return getConstrained("magenta_stained_glass_pane/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> magentaWallBannerFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> magentaWallBannerFacing() {
         return getConstrained("magenta_wall_banner/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveButtonFace() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveButtonFace() {
         return getConstrained("mangrove_button/face");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveButtonFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveButtonFacing() {
         return getConstrained("mangrove_button/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveButtonPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveButtonPowered() {
         return getConstrained("mangrove_button/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveDoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveDoorFacing() {
         return getConstrained("mangrove_door/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveDoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveDoorHalf() {
         return getConstrained("mangrove_door/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveDoorHinge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveDoorHinge() {
         return getConstrained("mangrove_door/hinge");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveDoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveDoorOpen() {
         return getConstrained("mangrove_door/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveDoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveDoorPowered() {
         return getConstrained("mangrove_door/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveFenceEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveFenceEast() {
         return getConstrained("mangrove_fence/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveFenceNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveFenceNorth() {
         return getConstrained("mangrove_fence/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveFenceSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveFenceSouth() {
         return getConstrained("mangrove_fence/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveFenceWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveFenceWaterlogged() {
         return getConstrained("mangrove_fence/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveFenceWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveFenceWest() {
         return getConstrained("mangrove_fence/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveFenceGateFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveFenceGateFacing() {
         return getConstrained("mangrove_fence_gate/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveFenceGateInWall() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveFenceGateInWall() {
         return getConstrained("mangrove_fence_gate/in_wall");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveFenceGateOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveFenceGateOpen() {
         return getConstrained("mangrove_fence_gate/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveFenceGatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveFenceGatePowered() {
         return getConstrained("mangrove_fence_gate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveHangingSignAttached() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveHangingSignAttached() {
         return getConstrained("mangrove_hanging_sign/attached");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveHangingSignRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveHangingSignRotation() {
         return getConstrained("mangrove_hanging_sign/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveHangingSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveHangingSignWaterlogged() {
         return getConstrained("mangrove_hanging_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveLeavesDistance() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveLeavesDistance() {
         return getConstrained("mangrove_leaves/distance");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveLeavesPersistent() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveLeavesPersistent() {
         return getConstrained("mangrove_leaves/persistent");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveLeavesWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveLeavesWaterlogged() {
         return getConstrained("mangrove_leaves/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveLogAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveLogAxis() {
         return getConstrained("mangrove_log/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangrovePressurePlatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangrovePressurePlatePowered() {
         return getConstrained("mangrove_pressure_plate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangrovePropaguleAge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangrovePropaguleAge() {
         return getConstrained("mangrove_propagule/age");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangrovePropaguleHanging() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangrovePropaguleHanging() {
         return getConstrained("mangrove_propagule/hanging");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangrovePropaguleStage() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangrovePropaguleStage() {
         return getConstrained("mangrove_propagule/stage");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangrovePropaguleWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangrovePropaguleWaterlogged() {
         return getConstrained("mangrove_propagule/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveRootsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveRootsWaterlogged() {
         return getConstrained("mangrove_roots/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveSignRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveSignRotation() {
         return getConstrained("mangrove_sign/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveSignWaterlogged() {
         return getConstrained("mangrove_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveSlabType() {
         return getConstrained("mangrove_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveSlabWaterlogged() {
         return getConstrained("mangrove_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveStairsFacing() {
         return getConstrained("mangrove_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveStairsHalf() {
         return getConstrained("mangrove_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveStairsShape() {
         return getConstrained("mangrove_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveStairsWaterlogged() {
         return getConstrained("mangrove_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveTrapdoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveTrapdoorFacing() {
         return getConstrained("mangrove_trapdoor/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveTrapdoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveTrapdoorHalf() {
         return getConstrained("mangrove_trapdoor/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveTrapdoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveTrapdoorOpen() {
         return getConstrained("mangrove_trapdoor/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveTrapdoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveTrapdoorPowered() {
         return getConstrained("mangrove_trapdoor/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveTrapdoorWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveTrapdoorWaterlogged() {
         return getConstrained("mangrove_trapdoor/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveWallHangingSignFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveWallHangingSignFacing() {
         return getConstrained("mangrove_wall_hanging_sign/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveWallHangingSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveWallHangingSignWaterlogged() {
         return getConstrained("mangrove_wall_hanging_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveWallSignFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveWallSignFacing() {
         return getConstrained("mangrove_wall_sign/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveWallSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveWallSignWaterlogged() {
         return getConstrained("mangrove_wall_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mangroveWoodAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mangroveWoodAxis() {
         return getConstrained("mangrove_wood/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mediumAmethystBudFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mediumAmethystBudFacing() {
         return getConstrained("medium_amethyst_bud/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mediumAmethystBudWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mediumAmethystBudWaterlogged() {
         return getConstrained("medium_amethyst_bud/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> melonStemAge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> melonStemAge() {
         return getConstrained("melon_stem/age");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyCobblestoneSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyCobblestoneSlabType() {
         return getConstrained("mossy_cobblestone_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyCobblestoneSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyCobblestoneSlabWaterlogged() {
         return getConstrained("mossy_cobblestone_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyCobblestoneStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyCobblestoneStairsFacing() {
         return getConstrained("mossy_cobblestone_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyCobblestoneStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyCobblestoneStairsHalf() {
         return getConstrained("mossy_cobblestone_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyCobblestoneStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyCobblestoneStairsShape() {
         return getConstrained("mossy_cobblestone_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyCobblestoneStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyCobblestoneStairsWaterlogged() {
         return getConstrained("mossy_cobblestone_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyCobblestoneWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyCobblestoneWallEast() {
         return getConstrained("mossy_cobblestone_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyCobblestoneWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyCobblestoneWallNorth() {
         return getConstrained("mossy_cobblestone_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyCobblestoneWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyCobblestoneWallSouth() {
         return getConstrained("mossy_cobblestone_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyCobblestoneWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyCobblestoneWallUp() {
         return getConstrained("mossy_cobblestone_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyCobblestoneWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyCobblestoneWallWaterlogged() {
         return getConstrained("mossy_cobblestone_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyCobblestoneWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyCobblestoneWallWest() {
         return getConstrained("mossy_cobblestone_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyStoneBrickSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyStoneBrickSlabType() {
         return getConstrained("mossy_stone_brick_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyStoneBrickSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyStoneBrickSlabWaterlogged() {
         return getConstrained("mossy_stone_brick_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyStoneBrickStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyStoneBrickStairsFacing() {
         return getConstrained("mossy_stone_brick_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyStoneBrickStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyStoneBrickStairsHalf() {
         return getConstrained("mossy_stone_brick_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyStoneBrickStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyStoneBrickStairsShape() {
         return getConstrained("mossy_stone_brick_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyStoneBrickStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyStoneBrickStairsWaterlogged() {
         return getConstrained("mossy_stone_brick_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyStoneBrickWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyStoneBrickWallEast() {
         return getConstrained("mossy_stone_brick_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyStoneBrickWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyStoneBrickWallNorth() {
         return getConstrained("mossy_stone_brick_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyStoneBrickWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyStoneBrickWallSouth() {
         return getConstrained("mossy_stone_brick_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyStoneBrickWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyStoneBrickWallUp() {
         return getConstrained("mossy_stone_brick_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyStoneBrickWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyStoneBrickWallWaterlogged() {
         return getConstrained("mossy_stone_brick_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mossyStoneBrickWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mossyStoneBrickWallWest() {
         return getConstrained("mossy_stone_brick_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> movingPistonFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> movingPistonFacing() {
         return getConstrained("moving_piston/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> movingPistonType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> movingPistonType() {
         return getConstrained("moving_piston/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mudBrickSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mudBrickSlabType() {
         return getConstrained("mud_brick_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mudBrickSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mudBrickSlabWaterlogged() {
         return getConstrained("mud_brick_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mudBrickStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mudBrickStairsFacing() {
         return getConstrained("mud_brick_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mudBrickStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mudBrickStairsHalf() {
         return getConstrained("mud_brick_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mudBrickStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mudBrickStairsShape() {
         return getConstrained("mud_brick_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mudBrickStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mudBrickStairsWaterlogged() {
         return getConstrained("mud_brick_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mudBrickWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mudBrickWallEast() {
         return getConstrained("mud_brick_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mudBrickWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mudBrickWallNorth() {
         return getConstrained("mud_brick_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mudBrickWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mudBrickWallSouth() {
         return getConstrained("mud_brick_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mudBrickWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mudBrickWallUp() {
         return getConstrained("mud_brick_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mudBrickWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mudBrickWallWaterlogged() {
         return getConstrained("mud_brick_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mudBrickWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mudBrickWallWest() {
         return getConstrained("mud_brick_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> muddyMangroveRootsAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> muddyMangroveRootsAxis() {
         return getConstrained("muddy_mangrove_roots/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mushroomStemDown() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mushroomStemDown() {
         return getConstrained("mushroom_stem/down");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mushroomStemEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mushroomStemEast() {
         return getConstrained("mushroom_stem/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mushroomStemNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mushroomStemNorth() {
         return getConstrained("mushroom_stem/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mushroomStemSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mushroomStemSouth() {
         return getConstrained("mushroom_stem/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mushroomStemUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mushroomStemUp() {
         return getConstrained("mushroom_stem/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> mushroomStemWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> mushroomStemWest() {
         return getConstrained("mushroom_stem/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> myceliumSnowy() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> myceliumSnowy() {
         return getConstrained("mycelium/snowy");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> netherBrickFenceEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> netherBrickFenceEast() {
         return getConstrained("nether_brick_fence/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> netherBrickFenceNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> netherBrickFenceNorth() {
         return getConstrained("nether_brick_fence/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> netherBrickFenceSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> netherBrickFenceSouth() {
         return getConstrained("nether_brick_fence/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> netherBrickFenceWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> netherBrickFenceWaterlogged() {
         return getConstrained("nether_brick_fence/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> netherBrickFenceWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> netherBrickFenceWest() {
         return getConstrained("nether_brick_fence/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> netherBrickSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> netherBrickSlabType() {
         return getConstrained("nether_brick_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> netherBrickSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> netherBrickSlabWaterlogged() {
         return getConstrained("nether_brick_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> netherBrickStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> netherBrickStairsFacing() {
         return getConstrained("nether_brick_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> netherBrickStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> netherBrickStairsHalf() {
         return getConstrained("nether_brick_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> netherBrickStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> netherBrickStairsShape() {
         return getConstrained("nether_brick_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> netherBrickStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> netherBrickStairsWaterlogged() {
         return getConstrained("nether_brick_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> netherBrickWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> netherBrickWallEast() {
         return getConstrained("nether_brick_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> netherBrickWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> netherBrickWallNorth() {
         return getConstrained("nether_brick_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> netherBrickWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> netherBrickWallSouth() {
         return getConstrained("nether_brick_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> netherBrickWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> netherBrickWallUp() {
         return getConstrained("nether_brick_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> netherBrickWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> netherBrickWallWaterlogged() {
         return getConstrained("nether_brick_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> netherBrickWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> netherBrickWallWest() {
         return getConstrained("nether_brick_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> netherPortalAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> netherPortalAxis() {
         return getConstrained("nether_portal/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> netherWartAge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> netherWartAge() {
         return getConstrained("nether_wart/age");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> noteBlockInstrument() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> noteBlockInstrument() {
         return getConstrained("note_block/instrument");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> noteBlockNote() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> noteBlockNote() {
         return getConstrained("note_block/note");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> noteBlockPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> noteBlockPowered() {
         return getConstrained("note_block/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakButtonFace() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakButtonFace() {
         return getConstrained("oak_button/face");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakButtonFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakButtonFacing() {
         return getConstrained("oak_button/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakButtonPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakButtonPowered() {
         return getConstrained("oak_button/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakDoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakDoorFacing() {
         return getConstrained("oak_door/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakDoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakDoorHalf() {
         return getConstrained("oak_door/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakDoorHinge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakDoorHinge() {
         return getConstrained("oak_door/hinge");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakDoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakDoorOpen() {
         return getConstrained("oak_door/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakDoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakDoorPowered() {
         return getConstrained("oak_door/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakFenceEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakFenceEast() {
         return getConstrained("oak_fence/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakFenceNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakFenceNorth() {
         return getConstrained("oak_fence/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakFenceSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakFenceSouth() {
         return getConstrained("oak_fence/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakFenceWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakFenceWaterlogged() {
         return getConstrained("oak_fence/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakFenceWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakFenceWest() {
         return getConstrained("oak_fence/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakFenceGateFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakFenceGateFacing() {
         return getConstrained("oak_fence_gate/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakFenceGateInWall() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakFenceGateInWall() {
         return getConstrained("oak_fence_gate/in_wall");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakFenceGateOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakFenceGateOpen() {
         return getConstrained("oak_fence_gate/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakFenceGatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakFenceGatePowered() {
         return getConstrained("oak_fence_gate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakHangingSignAttached() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakHangingSignAttached() {
         return getConstrained("oak_hanging_sign/attached");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakHangingSignRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakHangingSignRotation() {
         return getConstrained("oak_hanging_sign/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakHangingSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakHangingSignWaterlogged() {
         return getConstrained("oak_hanging_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakLeavesDistance() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakLeavesDistance() {
         return getConstrained("oak_leaves/distance");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakLeavesPersistent() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakLeavesPersistent() {
         return getConstrained("oak_leaves/persistent");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakLeavesWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakLeavesWaterlogged() {
         return getConstrained("oak_leaves/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakLogAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakLogAxis() {
         return getConstrained("oak_log/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakPressurePlatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakPressurePlatePowered() {
         return getConstrained("oak_pressure_plate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakSaplingStage() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakSaplingStage() {
         return getConstrained("oak_sapling/stage");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakSignRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakSignRotation() {
         return getConstrained("oak_sign/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakSignWaterlogged() {
         return getConstrained("oak_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakSlabType() {
         return getConstrained("oak_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakSlabWaterlogged() {
         return getConstrained("oak_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakStairsFacing() {
         return getConstrained("oak_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakStairsHalf() {
         return getConstrained("oak_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakStairsShape() {
         return getConstrained("oak_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakStairsWaterlogged() {
         return getConstrained("oak_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakTrapdoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakTrapdoorFacing() {
         return getConstrained("oak_trapdoor/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakTrapdoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakTrapdoorHalf() {
         return getConstrained("oak_trapdoor/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakTrapdoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakTrapdoorOpen() {
         return getConstrained("oak_trapdoor/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakTrapdoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakTrapdoorPowered() {
         return getConstrained("oak_trapdoor/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakTrapdoorWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakTrapdoorWaterlogged() {
         return getConstrained("oak_trapdoor/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakWallHangingSignFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakWallHangingSignFacing() {
         return getConstrained("oak_wall_hanging_sign/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakWallHangingSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakWallHangingSignWaterlogged() {
         return getConstrained("oak_wall_hanging_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakWallSignFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakWallSignFacing() {
         return getConstrained("oak_wall_sign/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakWallSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakWallSignWaterlogged() {
         return getConstrained("oak_wall_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oakWoodAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oakWoodAxis() {
         return getConstrained("oak_wood/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> observerFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> observerFacing() {
         return getConstrained("observer/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> observerPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> observerPowered() {
         return getConstrained("observer/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> ochreFroglightAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> ochreFroglightAxis() {
         return getConstrained("ochre_froglight/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> orangeBannerRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> orangeBannerRotation() {
         return getConstrained("orange_banner/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> orangeBedFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> orangeBedFacing() {
         return getConstrained("orange_bed/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> orangeBedOccupied() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> orangeBedOccupied() {
         return getConstrained("orange_bed/occupied");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> orangeBedPart() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> orangeBedPart() {
         return getConstrained("orange_bed/part");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> orangeCandleCandles() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> orangeCandleCandles() {
         return getConstrained("orange_candle/candles");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> orangeCandleLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> orangeCandleLit() {
         return getConstrained("orange_candle/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> orangeCandleWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> orangeCandleWaterlogged() {
         return getConstrained("orange_candle/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> orangeCandleCakeLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> orangeCandleCakeLit() {
         return getConstrained("orange_candle_cake/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> orangeGlazedTerracottaFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> orangeGlazedTerracottaFacing() {
         return getConstrained("orange_glazed_terracotta/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> orangeShulkerBoxFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> orangeShulkerBoxFacing() {
         return getConstrained("orange_shulker_box/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> orangeStainedGlassPaneEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> orangeStainedGlassPaneEast() {
         return getConstrained("orange_stained_glass_pane/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> orangeStainedGlassPaneNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> orangeStainedGlassPaneNorth() {
         return getConstrained("orange_stained_glass_pane/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> orangeStainedGlassPaneSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> orangeStainedGlassPaneSouth() {
         return getConstrained("orange_stained_glass_pane/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> orangeStainedGlassPaneWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> orangeStainedGlassPaneWaterlogged() {
         return getConstrained("orange_stained_glass_pane/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> orangeStainedGlassPaneWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> orangeStainedGlassPaneWest() {
         return getConstrained("orange_stained_glass_pane/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> orangeWallBannerFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> orangeWallBannerFacing() {
         return getConstrained("orange_wall_banner/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oxidizedCopperBulbLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oxidizedCopperBulbLit() {
         return getConstrained("oxidized_copper_bulb/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oxidizedCopperBulbPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oxidizedCopperBulbPowered() {
         return getConstrained("oxidized_copper_bulb/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oxidizedCopperDoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oxidizedCopperDoorFacing() {
         return getConstrained("oxidized_copper_door/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oxidizedCopperDoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oxidizedCopperDoorHalf() {
         return getConstrained("oxidized_copper_door/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oxidizedCopperDoorHinge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oxidizedCopperDoorHinge() {
         return getConstrained("oxidized_copper_door/hinge");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oxidizedCopperDoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oxidizedCopperDoorOpen() {
         return getConstrained("oxidized_copper_door/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oxidizedCopperDoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oxidizedCopperDoorPowered() {
         return getConstrained("oxidized_copper_door/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oxidizedCopperGrateWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oxidizedCopperGrateWaterlogged() {
         return getConstrained("oxidized_copper_grate/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oxidizedCopperTrapdoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oxidizedCopperTrapdoorFacing() {
         return getConstrained("oxidized_copper_trapdoor/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oxidizedCopperTrapdoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oxidizedCopperTrapdoorHalf() {
         return getConstrained("oxidized_copper_trapdoor/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oxidizedCopperTrapdoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oxidizedCopperTrapdoorOpen() {
         return getConstrained("oxidized_copper_trapdoor/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oxidizedCopperTrapdoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oxidizedCopperTrapdoorPowered() {
         return getConstrained("oxidized_copper_trapdoor/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oxidizedCopperTrapdoorWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oxidizedCopperTrapdoorWaterlogged() {
         return getConstrained("oxidized_copper_trapdoor/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oxidizedCutCopperSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oxidizedCutCopperSlabType() {
         return getConstrained("oxidized_cut_copper_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oxidizedCutCopperSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oxidizedCutCopperSlabWaterlogged() {
         return getConstrained("oxidized_cut_copper_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oxidizedCutCopperStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oxidizedCutCopperStairsFacing() {
         return getConstrained("oxidized_cut_copper_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oxidizedCutCopperStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oxidizedCutCopperStairsHalf() {
         return getConstrained("oxidized_cut_copper_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oxidizedCutCopperStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oxidizedCutCopperStairsShape() {
         return getConstrained("oxidized_cut_copper_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> oxidizedCutCopperStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> oxidizedCutCopperStairsWaterlogged() {
         return getConstrained("oxidized_cut_copper_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pearlescentFroglightAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pearlescentFroglightAxis() {
         return getConstrained("pearlescent_froglight/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> peonyHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> peonyHalf() {
         return getConstrained("peony/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> petrifiedOakSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> petrifiedOakSlabType() {
         return getConstrained("petrified_oak_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> petrifiedOakSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> petrifiedOakSlabWaterlogged() {
         return getConstrained("petrified_oak_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> piglinHeadPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> piglinHeadPowered() {
         return getConstrained("piglin_head/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> piglinHeadRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> piglinHeadRotation() {
         return getConstrained("piglin_head/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> piglinWallHeadFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> piglinWallHeadFacing() {
         return getConstrained("piglin_wall_head/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> piglinWallHeadPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> piglinWallHeadPowered() {
         return getConstrained("piglin_wall_head/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pinkBannerRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pinkBannerRotation() {
         return getConstrained("pink_banner/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pinkBedFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pinkBedFacing() {
         return getConstrained("pink_bed/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pinkBedOccupied() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pinkBedOccupied() {
         return getConstrained("pink_bed/occupied");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pinkBedPart() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pinkBedPart() {
         return getConstrained("pink_bed/part");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pinkCandleCandles() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pinkCandleCandles() {
         return getConstrained("pink_candle/candles");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pinkCandleLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pinkCandleLit() {
         return getConstrained("pink_candle/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pinkCandleWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pinkCandleWaterlogged() {
         return getConstrained("pink_candle/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pinkCandleCakeLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pinkCandleCakeLit() {
         return getConstrained("pink_candle_cake/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pinkGlazedTerracottaFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pinkGlazedTerracottaFacing() {
         return getConstrained("pink_glazed_terracotta/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pinkPetalsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pinkPetalsFacing() {
         return getConstrained("pink_petals/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pinkPetalsFlowerAmount() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pinkPetalsFlowerAmount() {
         return getConstrained("pink_petals/flower_amount");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pinkShulkerBoxFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pinkShulkerBoxFacing() {
         return getConstrained("pink_shulker_box/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pinkStainedGlassPaneEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pinkStainedGlassPaneEast() {
         return getConstrained("pink_stained_glass_pane/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pinkStainedGlassPaneNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pinkStainedGlassPaneNorth() {
         return getConstrained("pink_stained_glass_pane/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pinkStainedGlassPaneSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pinkStainedGlassPaneSouth() {
         return getConstrained("pink_stained_glass_pane/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pinkStainedGlassPaneWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pinkStainedGlassPaneWaterlogged() {
         return getConstrained("pink_stained_glass_pane/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pinkStainedGlassPaneWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pinkStainedGlassPaneWest() {
         return getConstrained("pink_stained_glass_pane/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pinkWallBannerFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pinkWallBannerFacing() {
         return getConstrained("pink_wall_banner/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pistonExtended() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pistonExtended() {
         return getConstrained("piston/extended");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pistonFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pistonFacing() {
         return getConstrained("piston/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pistonHeadFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pistonHeadFacing() {
         return getConstrained("piston_head/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pistonHeadShort() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pistonHeadShort() {
         return getConstrained("piston_head/short");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pistonHeadType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pistonHeadType() {
         return getConstrained("piston_head/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pitcherCropAge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pitcherCropAge() {
         return getConstrained("pitcher_crop/age");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pitcherCropHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pitcherCropHalf() {
         return getConstrained("pitcher_crop/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pitcherPlantHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pitcherPlantHalf() {
         return getConstrained("pitcher_plant/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> playerHeadPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> playerHeadPowered() {
         return getConstrained("player_head/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> playerHeadRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> playerHeadRotation() {
         return getConstrained("player_head/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> playerWallHeadFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> playerWallHeadFacing() {
         return getConstrained("player_wall_head/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> playerWallHeadPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> playerWallHeadPowered() {
         return getConstrained("player_wall_head/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> podzolSnowy() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> podzolSnowy() {
         return getConstrained("podzol/snowy");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pointedDripstoneThickness() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pointedDripstoneThickness() {
         return getConstrained("pointed_dripstone/thickness");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pointedDripstoneVerticalDirection() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pointedDripstoneVerticalDirection() {
         return getConstrained("pointed_dripstone/vertical_direction");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pointedDripstoneWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pointedDripstoneWaterlogged() {
         return getConstrained("pointed_dripstone/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedAndesiteSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedAndesiteSlabType() {
         return getConstrained("polished_andesite_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedAndesiteSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedAndesiteSlabWaterlogged() {
         return getConstrained("polished_andesite_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedAndesiteStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedAndesiteStairsFacing() {
         return getConstrained("polished_andesite_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedAndesiteStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedAndesiteStairsHalf() {
         return getConstrained("polished_andesite_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedAndesiteStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedAndesiteStairsShape() {
         return getConstrained("polished_andesite_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedAndesiteStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedAndesiteStairsWaterlogged() {
         return getConstrained("polished_andesite_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBasaltAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBasaltAxis() {
         return getConstrained("polished_basalt/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneBrickSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneBrickSlabType() {
         return getConstrained("polished_blackstone_brick_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneBrickSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneBrickSlabWaterlogged() {
         return getConstrained("polished_blackstone_brick_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneBrickStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneBrickStairsFacing() {
         return getConstrained("polished_blackstone_brick_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneBrickStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneBrickStairsHalf() {
         return getConstrained("polished_blackstone_brick_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneBrickStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneBrickStairsShape() {
         return getConstrained("polished_blackstone_brick_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneBrickStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneBrickStairsWaterlogged() {
         return getConstrained("polished_blackstone_brick_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneBrickWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneBrickWallEast() {
         return getConstrained("polished_blackstone_brick_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneBrickWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneBrickWallNorth() {
         return getConstrained("polished_blackstone_brick_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneBrickWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneBrickWallSouth() {
         return getConstrained("polished_blackstone_brick_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneBrickWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneBrickWallUp() {
         return getConstrained("polished_blackstone_brick_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneBrickWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneBrickWallWaterlogged() {
         return getConstrained("polished_blackstone_brick_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneBrickWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneBrickWallWest() {
         return getConstrained("polished_blackstone_brick_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneButtonFace() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneButtonFace() {
         return getConstrained("polished_blackstone_button/face");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneButtonFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneButtonFacing() {
         return getConstrained("polished_blackstone_button/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneButtonPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneButtonPowered() {
         return getConstrained("polished_blackstone_button/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstonePressurePlatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstonePressurePlatePowered() {
         return getConstrained("polished_blackstone_pressure_plate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneSlabType() {
         return getConstrained("polished_blackstone_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneSlabWaterlogged() {
         return getConstrained("polished_blackstone_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneStairsFacing() {
         return getConstrained("polished_blackstone_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneStairsHalf() {
         return getConstrained("polished_blackstone_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneStairsShape() {
         return getConstrained("polished_blackstone_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneStairsWaterlogged() {
         return getConstrained("polished_blackstone_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneWallEast() {
         return getConstrained("polished_blackstone_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneWallNorth() {
         return getConstrained("polished_blackstone_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneWallSouth() {
         return getConstrained("polished_blackstone_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneWallUp() {
         return getConstrained("polished_blackstone_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneWallWaterlogged() {
         return getConstrained("polished_blackstone_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedBlackstoneWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedBlackstoneWallWest() {
         return getConstrained("polished_blackstone_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedDeepslateSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedDeepslateSlabType() {
         return getConstrained("polished_deepslate_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedDeepslateSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedDeepslateSlabWaterlogged() {
         return getConstrained("polished_deepslate_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedDeepslateStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedDeepslateStairsFacing() {
         return getConstrained("polished_deepslate_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedDeepslateStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedDeepslateStairsHalf() {
         return getConstrained("polished_deepslate_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedDeepslateStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedDeepslateStairsShape() {
         return getConstrained("polished_deepslate_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedDeepslateStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedDeepslateStairsWaterlogged() {
         return getConstrained("polished_deepslate_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedDeepslateWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedDeepslateWallEast() {
         return getConstrained("polished_deepslate_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedDeepslateWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedDeepslateWallNorth() {
         return getConstrained("polished_deepslate_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedDeepslateWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedDeepslateWallSouth() {
         return getConstrained("polished_deepslate_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedDeepslateWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedDeepslateWallUp() {
         return getConstrained("polished_deepslate_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedDeepslateWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedDeepslateWallWaterlogged() {
         return getConstrained("polished_deepslate_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedDeepslateWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedDeepslateWallWest() {
         return getConstrained("polished_deepslate_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedDioriteSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedDioriteSlabType() {
         return getConstrained("polished_diorite_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedDioriteSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedDioriteSlabWaterlogged() {
         return getConstrained("polished_diorite_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedDioriteStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedDioriteStairsFacing() {
         return getConstrained("polished_diorite_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedDioriteStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedDioriteStairsHalf() {
         return getConstrained("polished_diorite_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedDioriteStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedDioriteStairsShape() {
         return getConstrained("polished_diorite_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedDioriteStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedDioriteStairsWaterlogged() {
         return getConstrained("polished_diorite_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedGraniteSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedGraniteSlabType() {
         return getConstrained("polished_granite_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedGraniteSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedGraniteSlabWaterlogged() {
         return getConstrained("polished_granite_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedGraniteStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedGraniteStairsFacing() {
         return getConstrained("polished_granite_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedGraniteStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedGraniteStairsHalf() {
         return getConstrained("polished_granite_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedGraniteStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedGraniteStairsShape() {
         return getConstrained("polished_granite_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedGraniteStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedGraniteStairsWaterlogged() {
         return getConstrained("polished_granite_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedTuffSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedTuffSlabType() {
         return getConstrained("polished_tuff_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedTuffSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedTuffSlabWaterlogged() {
         return getConstrained("polished_tuff_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedTuffStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedTuffStairsFacing() {
         return getConstrained("polished_tuff_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedTuffStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedTuffStairsHalf() {
         return getConstrained("polished_tuff_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedTuffStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedTuffStairsShape() {
         return getConstrained("polished_tuff_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedTuffStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedTuffStairsWaterlogged() {
         return getConstrained("polished_tuff_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedTuffWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedTuffWallEast() {
         return getConstrained("polished_tuff_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedTuffWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedTuffWallNorth() {
         return getConstrained("polished_tuff_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedTuffWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedTuffWallSouth() {
         return getConstrained("polished_tuff_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedTuffWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedTuffWallUp() {
         return getConstrained("polished_tuff_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedTuffWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedTuffWallWaterlogged() {
         return getConstrained("polished_tuff_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> polishedTuffWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> polishedTuffWallWest() {
         return getConstrained("polished_tuff_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> potatoesAge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> potatoesAge() {
         return getConstrained("potatoes/age");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> powderSnowCauldronLevel() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> powderSnowCauldronLevel() {
         return getConstrained("powder_snow_cauldron/level");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> poweredRailPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> poweredRailPowered() {
         return getConstrained("powered_rail/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> poweredRailShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> poweredRailShape() {
         return getConstrained("powered_rail/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> poweredRailWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> poweredRailWaterlogged() {
         return getConstrained("powered_rail/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> prismarineBrickSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> prismarineBrickSlabType() {
         return getConstrained("prismarine_brick_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> prismarineBrickSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> prismarineBrickSlabWaterlogged() {
         return getConstrained("prismarine_brick_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> prismarineBrickStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> prismarineBrickStairsFacing() {
         return getConstrained("prismarine_brick_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> prismarineBrickStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> prismarineBrickStairsHalf() {
         return getConstrained("prismarine_brick_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> prismarineBrickStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> prismarineBrickStairsShape() {
         return getConstrained("prismarine_brick_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> prismarineBrickStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> prismarineBrickStairsWaterlogged() {
         return getConstrained("prismarine_brick_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> prismarineSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> prismarineSlabType() {
         return getConstrained("prismarine_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> prismarineSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> prismarineSlabWaterlogged() {
         return getConstrained("prismarine_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> prismarineStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> prismarineStairsFacing() {
         return getConstrained("prismarine_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> prismarineStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> prismarineStairsHalf() {
         return getConstrained("prismarine_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> prismarineStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> prismarineStairsShape() {
         return getConstrained("prismarine_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> prismarineStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> prismarineStairsWaterlogged() {
         return getConstrained("prismarine_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> prismarineWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> prismarineWallEast() {
         return getConstrained("prismarine_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> prismarineWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> prismarineWallNorth() {
         return getConstrained("prismarine_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> prismarineWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> prismarineWallSouth() {
         return getConstrained("prismarine_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> prismarineWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> prismarineWallUp() {
         return getConstrained("prismarine_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> prismarineWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> prismarineWallWaterlogged() {
         return getConstrained("prismarine_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> prismarineWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> prismarineWallWest() {
         return getConstrained("prismarine_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> pumpkinStemAge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> pumpkinStemAge() {
         return getConstrained("pumpkin_stem/age");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpleBannerRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpleBannerRotation() {
         return getConstrained("purple_banner/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpleBedFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpleBedFacing() {
         return getConstrained("purple_bed/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpleBedOccupied() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpleBedOccupied() {
         return getConstrained("purple_bed/occupied");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpleBedPart() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpleBedPart() {
         return getConstrained("purple_bed/part");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpleCandleCandles() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpleCandleCandles() {
         return getConstrained("purple_candle/candles");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpleCandleLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpleCandleLit() {
         return getConstrained("purple_candle/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpleCandleWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpleCandleWaterlogged() {
         return getConstrained("purple_candle/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpleCandleCakeLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpleCandleCakeLit() {
         return getConstrained("purple_candle_cake/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpleGlazedTerracottaFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpleGlazedTerracottaFacing() {
         return getConstrained("purple_glazed_terracotta/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpleShulkerBoxFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpleShulkerBoxFacing() {
         return getConstrained("purple_shulker_box/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpleStainedGlassPaneEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpleStainedGlassPaneEast() {
         return getConstrained("purple_stained_glass_pane/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpleStainedGlassPaneNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpleStainedGlassPaneNorth() {
         return getConstrained("purple_stained_glass_pane/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpleStainedGlassPaneSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpleStainedGlassPaneSouth() {
         return getConstrained("purple_stained_glass_pane/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpleStainedGlassPaneWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpleStainedGlassPaneWaterlogged() {
         return getConstrained("purple_stained_glass_pane/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpleStainedGlassPaneWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpleStainedGlassPaneWest() {
         return getConstrained("purple_stained_glass_pane/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpleWallBannerFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpleWallBannerFacing() {
         return getConstrained("purple_wall_banner/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpurPillarAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpurPillarAxis() {
         return getConstrained("purpur_pillar/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpurSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpurSlabType() {
         return getConstrained("purpur_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpurSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpurSlabWaterlogged() {
         return getConstrained("purpur_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpurStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpurStairsFacing() {
         return getConstrained("purpur_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpurStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpurStairsHalf() {
         return getConstrained("purpur_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpurStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpurStairsShape() {
         return getConstrained("purpur_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> purpurStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> purpurStairsWaterlogged() {
         return getConstrained("purpur_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> quartzPillarAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> quartzPillarAxis() {
         return getConstrained("quartz_pillar/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> quartzSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> quartzSlabType() {
         return getConstrained("quartz_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> quartzSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> quartzSlabWaterlogged() {
         return getConstrained("quartz_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> quartzStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> quartzStairsFacing() {
         return getConstrained("quartz_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> quartzStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> quartzStairsHalf() {
         return getConstrained("quartz_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> quartzStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> quartzStairsShape() {
         return getConstrained("quartz_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> quartzStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> quartzStairsWaterlogged() {
         return getConstrained("quartz_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> railShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> railShape() {
         return getConstrained("rail/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> railWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> railWaterlogged() {
         return getConstrained("rail/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redBannerRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redBannerRotation() {
         return getConstrained("red_banner/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redBedFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redBedFacing() {
         return getConstrained("red_bed/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redBedOccupied() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redBedOccupied() {
         return getConstrained("red_bed/occupied");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redBedPart() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redBedPart() {
         return getConstrained("red_bed/part");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redCandleCandles() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redCandleCandles() {
         return getConstrained("red_candle/candles");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redCandleLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redCandleLit() {
         return getConstrained("red_candle/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redCandleWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redCandleWaterlogged() {
         return getConstrained("red_candle/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redCandleCakeLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redCandleCakeLit() {
         return getConstrained("red_candle_cake/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redGlazedTerracottaFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redGlazedTerracottaFacing() {
         return getConstrained("red_glazed_terracotta/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redMushroomBlockDown() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redMushroomBlockDown() {
         return getConstrained("red_mushroom_block/down");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redMushroomBlockEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redMushroomBlockEast() {
         return getConstrained("red_mushroom_block/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redMushroomBlockNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redMushroomBlockNorth() {
         return getConstrained("red_mushroom_block/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redMushroomBlockSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redMushroomBlockSouth() {
         return getConstrained("red_mushroom_block/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redMushroomBlockUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redMushroomBlockUp() {
         return getConstrained("red_mushroom_block/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redMushroomBlockWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redMushroomBlockWest() {
         return getConstrained("red_mushroom_block/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redNetherBrickSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redNetherBrickSlabType() {
         return getConstrained("red_nether_brick_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redNetherBrickSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redNetherBrickSlabWaterlogged() {
         return getConstrained("red_nether_brick_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redNetherBrickStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redNetherBrickStairsFacing() {
         return getConstrained("red_nether_brick_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redNetherBrickStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redNetherBrickStairsHalf() {
         return getConstrained("red_nether_brick_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redNetherBrickStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redNetherBrickStairsShape() {
         return getConstrained("red_nether_brick_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redNetherBrickStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redNetherBrickStairsWaterlogged() {
         return getConstrained("red_nether_brick_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redNetherBrickWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redNetherBrickWallEast() {
         return getConstrained("red_nether_brick_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redNetherBrickWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redNetherBrickWallNorth() {
         return getConstrained("red_nether_brick_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redNetherBrickWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redNetherBrickWallSouth() {
         return getConstrained("red_nether_brick_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redNetherBrickWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redNetherBrickWallUp() {
         return getConstrained("red_nether_brick_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redNetherBrickWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redNetherBrickWallWaterlogged() {
         return getConstrained("red_nether_brick_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redNetherBrickWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redNetherBrickWallWest() {
         return getConstrained("red_nether_brick_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redSandstoneSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redSandstoneSlabType() {
         return getConstrained("red_sandstone_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redSandstoneSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redSandstoneSlabWaterlogged() {
         return getConstrained("red_sandstone_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redSandstoneStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redSandstoneStairsFacing() {
         return getConstrained("red_sandstone_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redSandstoneStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redSandstoneStairsHalf() {
         return getConstrained("red_sandstone_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redSandstoneStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redSandstoneStairsShape() {
         return getConstrained("red_sandstone_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redSandstoneStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redSandstoneStairsWaterlogged() {
         return getConstrained("red_sandstone_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redSandstoneWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redSandstoneWallEast() {
         return getConstrained("red_sandstone_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redSandstoneWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redSandstoneWallNorth() {
         return getConstrained("red_sandstone_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redSandstoneWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redSandstoneWallSouth() {
         return getConstrained("red_sandstone_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redSandstoneWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redSandstoneWallUp() {
         return getConstrained("red_sandstone_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redSandstoneWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redSandstoneWallWaterlogged() {
         return getConstrained("red_sandstone_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redSandstoneWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redSandstoneWallWest() {
         return getConstrained("red_sandstone_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redShulkerBoxFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redShulkerBoxFacing() {
         return getConstrained("red_shulker_box/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redStainedGlassPaneEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redStainedGlassPaneEast() {
         return getConstrained("red_stained_glass_pane/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redStainedGlassPaneNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redStainedGlassPaneNorth() {
         return getConstrained("red_stained_glass_pane/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redStainedGlassPaneSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redStainedGlassPaneSouth() {
         return getConstrained("red_stained_glass_pane/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redStainedGlassPaneWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redStainedGlassPaneWaterlogged() {
         return getConstrained("red_stained_glass_pane/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redStainedGlassPaneWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redStainedGlassPaneWest() {
         return getConstrained("red_stained_glass_pane/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redWallBannerFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redWallBannerFacing() {
         return getConstrained("red_wall_banner/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redstoneLampLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redstoneLampLit() {
         return getConstrained("redstone_lamp/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redstoneOreLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redstoneOreLit() {
         return getConstrained("redstone_ore/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redstoneTorchLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redstoneTorchLit() {
         return getConstrained("redstone_torch/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redstoneWallTorchFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redstoneWallTorchFacing() {
         return getConstrained("redstone_wall_torch/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redstoneWallTorchLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redstoneWallTorchLit() {
         return getConstrained("redstone_wall_torch/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redstoneWireEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redstoneWireEast() {
         return getConstrained("redstone_wire/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redstoneWireNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redstoneWireNorth() {
         return getConstrained("redstone_wire/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redstoneWirePower() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redstoneWirePower() {
         return getConstrained("redstone_wire/power");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redstoneWireSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redstoneWireSouth() {
         return getConstrained("redstone_wire/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> redstoneWireWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> redstoneWireWest() {
         return getConstrained("redstone_wire/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> repeaterDelay() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> repeaterDelay() {
         return getConstrained("repeater/delay");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> repeaterFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> repeaterFacing() {
         return getConstrained("repeater/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> repeaterLocked() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> repeaterLocked() {
         return getConstrained("repeater/locked");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> repeaterPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> repeaterPowered() {
         return getConstrained("repeater/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> repeatingCommandBlockConditional() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> repeatingCommandBlockConditional() {
         return getConstrained("repeating_command_block/conditional");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> repeatingCommandBlockFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> repeatingCommandBlockFacing() {
         return getConstrained("repeating_command_block/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> respawnAnchorCharges() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> respawnAnchorCharges() {
         return getConstrained("respawn_anchor/charges");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> roseBushHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> roseBushHalf() {
         return getConstrained("rose_bush/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sandstoneSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sandstoneSlabType() {
         return getConstrained("sandstone_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sandstoneSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sandstoneSlabWaterlogged() {
         return getConstrained("sandstone_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sandstoneStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sandstoneStairsFacing() {
         return getConstrained("sandstone_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sandstoneStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sandstoneStairsHalf() {
         return getConstrained("sandstone_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sandstoneStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sandstoneStairsShape() {
         return getConstrained("sandstone_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sandstoneStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sandstoneStairsWaterlogged() {
         return getConstrained("sandstone_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sandstoneWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sandstoneWallEast() {
         return getConstrained("sandstone_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sandstoneWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sandstoneWallNorth() {
         return getConstrained("sandstone_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sandstoneWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sandstoneWallSouth() {
         return getConstrained("sandstone_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sandstoneWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sandstoneWallUp() {
         return getConstrained("sandstone_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sandstoneWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sandstoneWallWaterlogged() {
         return getConstrained("sandstone_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sandstoneWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sandstoneWallWest() {
         return getConstrained("sandstone_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> scaffoldingBottom() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> scaffoldingBottom() {
         return getConstrained("scaffolding/bottom");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> scaffoldingDistance() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> scaffoldingDistance() {
         return getConstrained("scaffolding/distance");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> scaffoldingWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> scaffoldingWaterlogged() {
         return getConstrained("scaffolding/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sculkCatalystBloom() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sculkCatalystBloom() {
         return getConstrained("sculk_catalyst/bloom");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sculkSensorPower() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sculkSensorPower() {
         return getConstrained("sculk_sensor/power");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sculkSensorSculkSensorPhase() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sculkSensorSculkSensorPhase() {
         return getConstrained("sculk_sensor/sculk_sensor_phase");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sculkSensorWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sculkSensorWaterlogged() {
         return getConstrained("sculk_sensor/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sculkShriekerCanSummon() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sculkShriekerCanSummon() {
         return getConstrained("sculk_shrieker/can_summon");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sculkShriekerShrieking() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sculkShriekerShrieking() {
         return getConstrained("sculk_shrieker/shrieking");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sculkShriekerWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sculkShriekerWaterlogged() {
         return getConstrained("sculk_shrieker/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sculkVeinDown() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sculkVeinDown() {
         return getConstrained("sculk_vein/down");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sculkVeinEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sculkVeinEast() {
         return getConstrained("sculk_vein/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sculkVeinNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sculkVeinNorth() {
         return getConstrained("sculk_vein/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sculkVeinSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sculkVeinSouth() {
         return getConstrained("sculk_vein/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sculkVeinUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sculkVeinUp() {
         return getConstrained("sculk_vein/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sculkVeinWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sculkVeinWaterlogged() {
         return getConstrained("sculk_vein/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sculkVeinWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sculkVeinWest() {
         return getConstrained("sculk_vein/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> seaPicklePickles() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> seaPicklePickles() {
         return getConstrained("sea_pickle/pickles");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> seaPickleWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> seaPickleWaterlogged() {
         return getConstrained("sea_pickle/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> shulkerBoxFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> shulkerBoxFacing() {
         return getConstrained("shulker_box/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> skeletonSkullPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> skeletonSkullPowered() {
         return getConstrained("skeleton_skull/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> skeletonSkullRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> skeletonSkullRotation() {
         return getConstrained("skeleton_skull/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> skeletonWallSkullFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> skeletonWallSkullFacing() {
         return getConstrained("skeleton_wall_skull/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> skeletonWallSkullPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> skeletonWallSkullPowered() {
         return getConstrained("skeleton_wall_skull/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smallAmethystBudFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smallAmethystBudFacing() {
         return getConstrained("small_amethyst_bud/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smallAmethystBudWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smallAmethystBudWaterlogged() {
         return getConstrained("small_amethyst_bud/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smallDripleafFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smallDripleafFacing() {
         return getConstrained("small_dripleaf/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smallDripleafHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smallDripleafHalf() {
         return getConstrained("small_dripleaf/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smallDripleafWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smallDripleafWaterlogged() {
         return getConstrained("small_dripleaf/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smokerFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smokerFacing() {
         return getConstrained("smoker/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smokerLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smokerLit() {
         return getConstrained("smoker/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smoothQuartzSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smoothQuartzSlabType() {
         return getConstrained("smooth_quartz_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smoothQuartzSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smoothQuartzSlabWaterlogged() {
         return getConstrained("smooth_quartz_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smoothQuartzStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smoothQuartzStairsFacing() {
         return getConstrained("smooth_quartz_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smoothQuartzStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smoothQuartzStairsHalf() {
         return getConstrained("smooth_quartz_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smoothQuartzStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smoothQuartzStairsShape() {
         return getConstrained("smooth_quartz_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smoothQuartzStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smoothQuartzStairsWaterlogged() {
         return getConstrained("smooth_quartz_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smoothRedSandstoneSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smoothRedSandstoneSlabType() {
         return getConstrained("smooth_red_sandstone_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smoothRedSandstoneSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smoothRedSandstoneSlabWaterlogged() {
         return getConstrained("smooth_red_sandstone_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smoothRedSandstoneStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smoothRedSandstoneStairsFacing() {
         return getConstrained("smooth_red_sandstone_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smoothRedSandstoneStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smoothRedSandstoneStairsHalf() {
         return getConstrained("smooth_red_sandstone_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smoothRedSandstoneStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smoothRedSandstoneStairsShape() {
         return getConstrained("smooth_red_sandstone_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smoothRedSandstoneStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smoothRedSandstoneStairsWaterlogged() {
         return getConstrained("smooth_red_sandstone_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smoothSandstoneSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smoothSandstoneSlabType() {
         return getConstrained("smooth_sandstone_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smoothSandstoneSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smoothSandstoneSlabWaterlogged() {
         return getConstrained("smooth_sandstone_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smoothSandstoneStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smoothSandstoneStairsFacing() {
         return getConstrained("smooth_sandstone_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smoothSandstoneStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smoothSandstoneStairsHalf() {
         return getConstrained("smooth_sandstone_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smoothSandstoneStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smoothSandstoneStairsShape() {
         return getConstrained("smooth_sandstone_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smoothSandstoneStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smoothSandstoneStairsWaterlogged() {
         return getConstrained("smooth_sandstone_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smoothStoneSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smoothStoneSlabType() {
         return getConstrained("smooth_stone_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> smoothStoneSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> smoothStoneSlabWaterlogged() {
         return getConstrained("smooth_stone_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> snifferEggHatch() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> snifferEggHatch() {
         return getConstrained("sniffer_egg/hatch");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> snowLayers() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> snowLayers() {
         return getConstrained("snow/layers");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> soulCampfireFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> soulCampfireFacing() {
         return getConstrained("soul_campfire/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> soulCampfireLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> soulCampfireLit() {
         return getConstrained("soul_campfire/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> soulCampfireSignalFire() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> soulCampfireSignalFire() {
         return getConstrained("soul_campfire/signal_fire");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> soulCampfireWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> soulCampfireWaterlogged() {
         return getConstrained("soul_campfire/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> soulLanternHanging() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> soulLanternHanging() {
         return getConstrained("soul_lantern/hanging");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> soulLanternWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> soulLanternWaterlogged() {
         return getConstrained("soul_lantern/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> soulWallTorchFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> soulWallTorchFacing() {
         return getConstrained("soul_wall_torch/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceButtonFace() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceButtonFace() {
         return getConstrained("spruce_button/face");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceButtonFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceButtonFacing() {
         return getConstrained("spruce_button/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceButtonPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceButtonPowered() {
         return getConstrained("spruce_button/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceDoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceDoorFacing() {
         return getConstrained("spruce_door/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceDoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceDoorHalf() {
         return getConstrained("spruce_door/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceDoorHinge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceDoorHinge() {
         return getConstrained("spruce_door/hinge");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceDoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceDoorOpen() {
         return getConstrained("spruce_door/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceDoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceDoorPowered() {
         return getConstrained("spruce_door/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceFenceEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceFenceEast() {
         return getConstrained("spruce_fence/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceFenceNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceFenceNorth() {
         return getConstrained("spruce_fence/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceFenceSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceFenceSouth() {
         return getConstrained("spruce_fence/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceFenceWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceFenceWaterlogged() {
         return getConstrained("spruce_fence/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceFenceWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceFenceWest() {
         return getConstrained("spruce_fence/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceFenceGateFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceFenceGateFacing() {
         return getConstrained("spruce_fence_gate/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceFenceGateInWall() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceFenceGateInWall() {
         return getConstrained("spruce_fence_gate/in_wall");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceFenceGateOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceFenceGateOpen() {
         return getConstrained("spruce_fence_gate/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceFenceGatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceFenceGatePowered() {
         return getConstrained("spruce_fence_gate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceHangingSignAttached() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceHangingSignAttached() {
         return getConstrained("spruce_hanging_sign/attached");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceHangingSignRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceHangingSignRotation() {
         return getConstrained("spruce_hanging_sign/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceHangingSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceHangingSignWaterlogged() {
         return getConstrained("spruce_hanging_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceLeavesDistance() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceLeavesDistance() {
         return getConstrained("spruce_leaves/distance");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceLeavesPersistent() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceLeavesPersistent() {
         return getConstrained("spruce_leaves/persistent");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceLeavesWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceLeavesWaterlogged() {
         return getConstrained("spruce_leaves/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceLogAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceLogAxis() {
         return getConstrained("spruce_log/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sprucePressurePlatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sprucePressurePlatePowered() {
         return getConstrained("spruce_pressure_plate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceSaplingStage() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceSaplingStage() {
         return getConstrained("spruce_sapling/stage");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceSignRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceSignRotation() {
         return getConstrained("spruce_sign/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceSignWaterlogged() {
         return getConstrained("spruce_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceSlabType() {
         return getConstrained("spruce_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceSlabWaterlogged() {
         return getConstrained("spruce_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceStairsFacing() {
         return getConstrained("spruce_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceStairsHalf() {
         return getConstrained("spruce_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceStairsShape() {
         return getConstrained("spruce_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceStairsWaterlogged() {
         return getConstrained("spruce_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceTrapdoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceTrapdoorFacing() {
         return getConstrained("spruce_trapdoor/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceTrapdoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceTrapdoorHalf() {
         return getConstrained("spruce_trapdoor/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceTrapdoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceTrapdoorOpen() {
         return getConstrained("spruce_trapdoor/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceTrapdoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceTrapdoorPowered() {
         return getConstrained("spruce_trapdoor/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceTrapdoorWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceTrapdoorWaterlogged() {
         return getConstrained("spruce_trapdoor/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceWallHangingSignFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceWallHangingSignFacing() {
         return getConstrained("spruce_wall_hanging_sign/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceWallHangingSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceWallHangingSignWaterlogged() {
         return getConstrained("spruce_wall_hanging_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceWallSignFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceWallSignFacing() {
         return getConstrained("spruce_wall_sign/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceWallSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceWallSignWaterlogged() {
         return getConstrained("spruce_wall_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> spruceWoodAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> spruceWoodAxis() {
         return getConstrained("spruce_wood/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stickyPistonExtended() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stickyPistonExtended() {
         return getConstrained("sticky_piston/extended");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stickyPistonFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stickyPistonFacing() {
         return getConstrained("sticky_piston/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stoneBrickSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stoneBrickSlabType() {
         return getConstrained("stone_brick_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stoneBrickSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stoneBrickSlabWaterlogged() {
         return getConstrained("stone_brick_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stoneBrickStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stoneBrickStairsFacing() {
         return getConstrained("stone_brick_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stoneBrickStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stoneBrickStairsHalf() {
         return getConstrained("stone_brick_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stoneBrickStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stoneBrickStairsShape() {
         return getConstrained("stone_brick_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stoneBrickStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stoneBrickStairsWaterlogged() {
         return getConstrained("stone_brick_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stoneBrickWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stoneBrickWallEast() {
         return getConstrained("stone_brick_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stoneBrickWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stoneBrickWallNorth() {
         return getConstrained("stone_brick_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stoneBrickWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stoneBrickWallSouth() {
         return getConstrained("stone_brick_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stoneBrickWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stoneBrickWallUp() {
         return getConstrained("stone_brick_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stoneBrickWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stoneBrickWallWaterlogged() {
         return getConstrained("stone_brick_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stoneBrickWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stoneBrickWallWest() {
         return getConstrained("stone_brick_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stoneButtonFace() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stoneButtonFace() {
         return getConstrained("stone_button/face");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stoneButtonFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stoneButtonFacing() {
         return getConstrained("stone_button/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stoneButtonPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stoneButtonPowered() {
         return getConstrained("stone_button/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stonePressurePlatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stonePressurePlatePowered() {
         return getConstrained("stone_pressure_plate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stoneSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stoneSlabType() {
         return getConstrained("stone_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stoneSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stoneSlabWaterlogged() {
         return getConstrained("stone_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stoneStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stoneStairsFacing() {
         return getConstrained("stone_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stoneStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stoneStairsHalf() {
         return getConstrained("stone_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stoneStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stoneStairsShape() {
         return getConstrained("stone_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stoneStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stoneStairsWaterlogged() {
         return getConstrained("stone_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> stonecutterFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> stonecutterFacing() {
         return getConstrained("stonecutter/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> strippedAcaciaLogAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> strippedAcaciaLogAxis() {
         return getConstrained("stripped_acacia_log/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> strippedAcaciaWoodAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> strippedAcaciaWoodAxis() {
         return getConstrained("stripped_acacia_wood/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> strippedBambooBlockAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> strippedBambooBlockAxis() {
         return getConstrained("stripped_bamboo_block/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> strippedBirchLogAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> strippedBirchLogAxis() {
         return getConstrained("stripped_birch_log/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> strippedBirchWoodAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> strippedBirchWoodAxis() {
         return getConstrained("stripped_birch_wood/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> strippedCherryLogAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> strippedCherryLogAxis() {
         return getConstrained("stripped_cherry_log/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> strippedCherryWoodAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> strippedCherryWoodAxis() {
         return getConstrained("stripped_cherry_wood/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> strippedCrimsonHyphaeAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> strippedCrimsonHyphaeAxis() {
         return getConstrained("stripped_crimson_hyphae/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> strippedCrimsonStemAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> strippedCrimsonStemAxis() {
         return getConstrained("stripped_crimson_stem/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> strippedDarkOakLogAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> strippedDarkOakLogAxis() {
         return getConstrained("stripped_dark_oak_log/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> strippedDarkOakWoodAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> strippedDarkOakWoodAxis() {
         return getConstrained("stripped_dark_oak_wood/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> strippedJungleLogAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> strippedJungleLogAxis() {
         return getConstrained("stripped_jungle_log/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> strippedJungleWoodAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> strippedJungleWoodAxis() {
         return getConstrained("stripped_jungle_wood/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> strippedMangroveLogAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> strippedMangroveLogAxis() {
         return getConstrained("stripped_mangrove_log/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> strippedMangroveWoodAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> strippedMangroveWoodAxis() {
         return getConstrained("stripped_mangrove_wood/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> strippedOakLogAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> strippedOakLogAxis() {
         return getConstrained("stripped_oak_log/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> strippedOakWoodAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> strippedOakWoodAxis() {
         return getConstrained("stripped_oak_wood/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> strippedSpruceLogAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> strippedSpruceLogAxis() {
         return getConstrained("stripped_spruce_log/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> strippedSpruceWoodAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> strippedSpruceWoodAxis() {
         return getConstrained("stripped_spruce_wood/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> strippedWarpedHyphaeAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> strippedWarpedHyphaeAxis() {
         return getConstrained("stripped_warped_hyphae/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> strippedWarpedStemAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> strippedWarpedStemAxis() {
         return getConstrained("stripped_warped_stem/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> structureBlockMode() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> structureBlockMode() {
         return getConstrained("structure_block/mode");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sugarCaneAge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sugarCaneAge() {
         return getConstrained("sugar_cane/age");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sunflowerHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sunflowerHalf() {
         return getConstrained("sunflower/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> suspiciousGravelDusted() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> suspiciousGravelDusted() {
         return getConstrained("suspicious_gravel/dusted");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> suspiciousSandDusted() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> suspiciousSandDusted() {
         return getConstrained("suspicious_sand/dusted");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> sweetBerryBushAge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> sweetBerryBushAge() {
         return getConstrained("sweet_berry_bush/age");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tallGrassHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tallGrassHalf() {
         return getConstrained("tall_grass/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tallSeagrassHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tallSeagrassHalf() {
         return getConstrained("tall_seagrass/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> targetPower() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> targetPower() {
         return getConstrained("target/power");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tntUnstable() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tntUnstable() {
         return getConstrained("tnt/unstable");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> torchflowerCropAge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> torchflowerCropAge() {
         return getConstrained("torchflower_crop/age");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> trappedChestFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> trappedChestFacing() {
         return getConstrained("trapped_chest/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> trappedChestType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> trappedChestType() {
         return getConstrained("trapped_chest/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> trappedChestWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> trappedChestWaterlogged() {
         return getConstrained("trapped_chest/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> trialSpawnerOminous() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> trialSpawnerOminous() {
         return getConstrained("trial_spawner/ominous");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> trialSpawnerTrialSpawnerState() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> trialSpawnerTrialSpawnerState() {
         return getConstrained("trial_spawner/trial_spawner_state");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tripwireAttached() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tripwireAttached() {
         return getConstrained("tripwire/attached");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tripwireDisarmed() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tripwireDisarmed() {
         return getConstrained("tripwire/disarmed");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tripwireEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tripwireEast() {
         return getConstrained("tripwire/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tripwireNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tripwireNorth() {
         return getConstrained("tripwire/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tripwirePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tripwirePowered() {
         return getConstrained("tripwire/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tripwireSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tripwireSouth() {
         return getConstrained("tripwire/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tripwireWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tripwireWest() {
         return getConstrained("tripwire/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tripwireHookAttached() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tripwireHookAttached() {
         return getConstrained("tripwire_hook/attached");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tripwireHookFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tripwireHookFacing() {
         return getConstrained("tripwire_hook/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tripwireHookPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tripwireHookPowered() {
         return getConstrained("tripwire_hook/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tubeCoralWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tubeCoralWaterlogged() {
         return getConstrained("tube_coral/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tubeCoralFanWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tubeCoralFanWaterlogged() {
         return getConstrained("tube_coral_fan/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tubeCoralWallFanFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tubeCoralWallFanFacing() {
         return getConstrained("tube_coral_wall_fan/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tubeCoralWallFanWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tubeCoralWallFanWaterlogged() {
         return getConstrained("tube_coral_wall_fan/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffBrickSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffBrickSlabType() {
         return getConstrained("tuff_brick_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffBrickSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffBrickSlabWaterlogged() {
         return getConstrained("tuff_brick_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffBrickStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffBrickStairsFacing() {
         return getConstrained("tuff_brick_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffBrickStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffBrickStairsHalf() {
         return getConstrained("tuff_brick_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffBrickStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffBrickStairsShape() {
         return getConstrained("tuff_brick_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffBrickStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffBrickStairsWaterlogged() {
         return getConstrained("tuff_brick_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffBrickWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffBrickWallEast() {
         return getConstrained("tuff_brick_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffBrickWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffBrickWallNorth() {
         return getConstrained("tuff_brick_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffBrickWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffBrickWallSouth() {
         return getConstrained("tuff_brick_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffBrickWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffBrickWallUp() {
         return getConstrained("tuff_brick_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffBrickWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffBrickWallWaterlogged() {
         return getConstrained("tuff_brick_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffBrickWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffBrickWallWest() {
         return getConstrained("tuff_brick_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffSlabType() {
         return getConstrained("tuff_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffSlabWaterlogged() {
         return getConstrained("tuff_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffStairsFacing() {
         return getConstrained("tuff_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffStairsHalf() {
         return getConstrained("tuff_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffStairsShape() {
         return getConstrained("tuff_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffStairsWaterlogged() {
         return getConstrained("tuff_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffWallEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffWallEast() {
         return getConstrained("tuff_wall/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffWallNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffWallNorth() {
         return getConstrained("tuff_wall/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffWallSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffWallSouth() {
         return getConstrained("tuff_wall/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffWallUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffWallUp() {
         return getConstrained("tuff_wall/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffWallWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffWallWaterlogged() {
         return getConstrained("tuff_wall/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> tuffWallWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> tuffWallWest() {
         return getConstrained("tuff_wall/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> turtleEggEggs() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> turtleEggEggs() {
         return getConstrained("turtle_egg/eggs");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> turtleEggHatch() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> turtleEggHatch() {
         return getConstrained("turtle_egg/hatch");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> twistingVinesAge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> twistingVinesAge() {
         return getConstrained("twisting_vines/age");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> vaultFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> vaultFacing() {
         return getConstrained("vault/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> vaultOminous() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> vaultOminous() {
         return getConstrained("vault/ominous");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> vaultVaultState() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> vaultVaultState() {
         return getConstrained("vault/vault_state");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> verdantFroglightAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> verdantFroglightAxis() {
         return getConstrained("verdant_froglight/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> vineEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> vineEast() {
         return getConstrained("vine/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> vineNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> vineNorth() {
         return getConstrained("vine/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> vineSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> vineSouth() {
         return getConstrained("vine/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> vineUp() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> vineUp() {
         return getConstrained("vine/up");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> vineWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> vineWest() {
         return getConstrained("vine/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> wallTorchFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> wallTorchFacing() {
         return getConstrained("wall_torch/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedButtonFace() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedButtonFace() {
         return getConstrained("warped_button/face");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedButtonFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedButtonFacing() {
         return getConstrained("warped_button/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedButtonPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedButtonPowered() {
         return getConstrained("warped_button/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedDoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedDoorFacing() {
         return getConstrained("warped_door/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedDoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedDoorHalf() {
         return getConstrained("warped_door/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedDoorHinge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedDoorHinge() {
         return getConstrained("warped_door/hinge");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedDoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedDoorOpen() {
         return getConstrained("warped_door/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedDoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedDoorPowered() {
         return getConstrained("warped_door/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedFenceEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedFenceEast() {
         return getConstrained("warped_fence/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedFenceNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedFenceNorth() {
         return getConstrained("warped_fence/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedFenceSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedFenceSouth() {
         return getConstrained("warped_fence/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedFenceWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedFenceWaterlogged() {
         return getConstrained("warped_fence/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedFenceWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedFenceWest() {
         return getConstrained("warped_fence/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedFenceGateFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedFenceGateFacing() {
         return getConstrained("warped_fence_gate/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedFenceGateInWall() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedFenceGateInWall() {
         return getConstrained("warped_fence_gate/in_wall");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedFenceGateOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedFenceGateOpen() {
         return getConstrained("warped_fence_gate/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedFenceGatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedFenceGatePowered() {
         return getConstrained("warped_fence_gate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedHangingSignAttached() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedHangingSignAttached() {
         return getConstrained("warped_hanging_sign/attached");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedHangingSignRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedHangingSignRotation() {
         return getConstrained("warped_hanging_sign/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedHangingSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedHangingSignWaterlogged() {
         return getConstrained("warped_hanging_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedHyphaeAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedHyphaeAxis() {
         return getConstrained("warped_hyphae/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedPressurePlatePowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedPressurePlatePowered() {
         return getConstrained("warped_pressure_plate/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedSignRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedSignRotation() {
         return getConstrained("warped_sign/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedSignWaterlogged() {
         return getConstrained("warped_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedSlabType() {
         return getConstrained("warped_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedSlabWaterlogged() {
         return getConstrained("warped_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedStairsFacing() {
         return getConstrained("warped_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedStairsHalf() {
         return getConstrained("warped_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedStairsShape() {
         return getConstrained("warped_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedStairsWaterlogged() {
         return getConstrained("warped_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedStemAxis() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedStemAxis() {
         return getConstrained("warped_stem/axis");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedTrapdoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedTrapdoorFacing() {
         return getConstrained("warped_trapdoor/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedTrapdoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedTrapdoorHalf() {
         return getConstrained("warped_trapdoor/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedTrapdoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedTrapdoorOpen() {
         return getConstrained("warped_trapdoor/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedTrapdoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedTrapdoorPowered() {
         return getConstrained("warped_trapdoor/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedTrapdoorWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedTrapdoorWaterlogged() {
         return getConstrained("warped_trapdoor/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedWallHangingSignFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedWallHangingSignFacing() {
         return getConstrained("warped_wall_hanging_sign/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedWallHangingSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedWallHangingSignWaterlogged() {
         return getConstrained("warped_wall_hanging_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedWallSignFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedWallSignFacing() {
         return getConstrained("warped_wall_sign/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> warpedWallSignWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> warpedWallSignWaterlogged() {
         return getConstrained("warped_wall_sign/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waterFalling() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waterFalling() {
         return getConstrained("water/falling");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waterLevel() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waterLevel() {
         return getConstrained("water/level");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waterCauldronLevel() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waterCauldronLevel() {
         return getConstrained("water_cauldron/level");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedCopperBulbLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedCopperBulbLit() {
         return getConstrained("waxed_copper_bulb/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedCopperBulbPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedCopperBulbPowered() {
         return getConstrained("waxed_copper_bulb/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedCopperDoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedCopperDoorFacing() {
         return getConstrained("waxed_copper_door/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedCopperDoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedCopperDoorHalf() {
         return getConstrained("waxed_copper_door/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedCopperDoorHinge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedCopperDoorHinge() {
         return getConstrained("waxed_copper_door/hinge");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedCopperDoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedCopperDoorOpen() {
         return getConstrained("waxed_copper_door/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedCopperDoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedCopperDoorPowered() {
         return getConstrained("waxed_copper_door/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedCopperGrateWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedCopperGrateWaterlogged() {
         return getConstrained("waxed_copper_grate/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedCopperTrapdoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedCopperTrapdoorFacing() {
         return getConstrained("waxed_copper_trapdoor/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedCopperTrapdoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedCopperTrapdoorHalf() {
         return getConstrained("waxed_copper_trapdoor/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedCopperTrapdoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedCopperTrapdoorOpen() {
         return getConstrained("waxed_copper_trapdoor/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedCopperTrapdoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedCopperTrapdoorPowered() {
         return getConstrained("waxed_copper_trapdoor/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedCopperTrapdoorWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedCopperTrapdoorWaterlogged() {
         return getConstrained("waxed_copper_trapdoor/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedCutCopperSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedCutCopperSlabType() {
         return getConstrained("waxed_cut_copper_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedCutCopperSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedCutCopperSlabWaterlogged() {
         return getConstrained("waxed_cut_copper_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedCutCopperStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedCutCopperStairsFacing() {
         return getConstrained("waxed_cut_copper_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedCutCopperStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedCutCopperStairsHalf() {
         return getConstrained("waxed_cut_copper_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedCutCopperStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedCutCopperStairsShape() {
         return getConstrained("waxed_cut_copper_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedCutCopperStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedCutCopperStairsWaterlogged() {
         return getConstrained("waxed_cut_copper_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedExposedCopperBulbLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedExposedCopperBulbLit() {
         return getConstrained("waxed_exposed_copper_bulb/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedExposedCopperBulbPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedExposedCopperBulbPowered() {
         return getConstrained("waxed_exposed_copper_bulb/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedExposedCopperDoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedExposedCopperDoorFacing() {
         return getConstrained("waxed_exposed_copper_door/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedExposedCopperDoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedExposedCopperDoorHalf() {
         return getConstrained("waxed_exposed_copper_door/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedExposedCopperDoorHinge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedExposedCopperDoorHinge() {
         return getConstrained("waxed_exposed_copper_door/hinge");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedExposedCopperDoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedExposedCopperDoorOpen() {
         return getConstrained("waxed_exposed_copper_door/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedExposedCopperDoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedExposedCopperDoorPowered() {
         return getConstrained("waxed_exposed_copper_door/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedExposedCopperGrateWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedExposedCopperGrateWaterlogged() {
         return getConstrained("waxed_exposed_copper_grate/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedExposedCopperTrapdoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedExposedCopperTrapdoorFacing() {
         return getConstrained("waxed_exposed_copper_trapdoor/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedExposedCopperTrapdoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedExposedCopperTrapdoorHalf() {
         return getConstrained("waxed_exposed_copper_trapdoor/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedExposedCopperTrapdoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedExposedCopperTrapdoorOpen() {
         return getConstrained("waxed_exposed_copper_trapdoor/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedExposedCopperTrapdoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedExposedCopperTrapdoorPowered() {
         return getConstrained("waxed_exposed_copper_trapdoor/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedExposedCopperTrapdoorWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedExposedCopperTrapdoorWaterlogged() {
         return getConstrained("waxed_exposed_copper_trapdoor/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedExposedCutCopperSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedExposedCutCopperSlabType() {
         return getConstrained("waxed_exposed_cut_copper_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedExposedCutCopperSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedExposedCutCopperSlabWaterlogged() {
         return getConstrained("waxed_exposed_cut_copper_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedExposedCutCopperStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedExposedCutCopperStairsFacing() {
         return getConstrained("waxed_exposed_cut_copper_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedExposedCutCopperStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedExposedCutCopperStairsHalf() {
         return getConstrained("waxed_exposed_cut_copper_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedExposedCutCopperStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedExposedCutCopperStairsShape() {
         return getConstrained("waxed_exposed_cut_copper_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedExposedCutCopperStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedExposedCutCopperStairsWaterlogged() {
         return getConstrained("waxed_exposed_cut_copper_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedOxidizedCopperBulbLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedOxidizedCopperBulbLit() {
         return getConstrained("waxed_oxidized_copper_bulb/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedOxidizedCopperBulbPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedOxidizedCopperBulbPowered() {
         return getConstrained("waxed_oxidized_copper_bulb/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedOxidizedCopperDoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedOxidizedCopperDoorFacing() {
         return getConstrained("waxed_oxidized_copper_door/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedOxidizedCopperDoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedOxidizedCopperDoorHalf() {
         return getConstrained("waxed_oxidized_copper_door/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedOxidizedCopperDoorHinge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedOxidizedCopperDoorHinge() {
         return getConstrained("waxed_oxidized_copper_door/hinge");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedOxidizedCopperDoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedOxidizedCopperDoorOpen() {
         return getConstrained("waxed_oxidized_copper_door/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedOxidizedCopperDoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedOxidizedCopperDoorPowered() {
         return getConstrained("waxed_oxidized_copper_door/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedOxidizedCopperGrateWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedOxidizedCopperGrateWaterlogged() {
         return getConstrained("waxed_oxidized_copper_grate/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedOxidizedCopperTrapdoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedOxidizedCopperTrapdoorFacing() {
         return getConstrained("waxed_oxidized_copper_trapdoor/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedOxidizedCopperTrapdoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedOxidizedCopperTrapdoorHalf() {
         return getConstrained("waxed_oxidized_copper_trapdoor/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedOxidizedCopperTrapdoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedOxidizedCopperTrapdoorOpen() {
         return getConstrained("waxed_oxidized_copper_trapdoor/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedOxidizedCopperTrapdoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedOxidizedCopperTrapdoorPowered() {
         return getConstrained("waxed_oxidized_copper_trapdoor/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedOxidizedCopperTrapdoorWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedOxidizedCopperTrapdoorWaterlogged() {
         return getConstrained("waxed_oxidized_copper_trapdoor/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedOxidizedCutCopperSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedOxidizedCutCopperSlabType() {
         return getConstrained("waxed_oxidized_cut_copper_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedOxidizedCutCopperSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedOxidizedCutCopperSlabWaterlogged() {
         return getConstrained("waxed_oxidized_cut_copper_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedOxidizedCutCopperStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedOxidizedCutCopperStairsFacing() {
         return getConstrained("waxed_oxidized_cut_copper_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedOxidizedCutCopperStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedOxidizedCutCopperStairsHalf() {
         return getConstrained("waxed_oxidized_cut_copper_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedOxidizedCutCopperStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedOxidizedCutCopperStairsShape() {
         return getConstrained("waxed_oxidized_cut_copper_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedOxidizedCutCopperStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedOxidizedCutCopperStairsWaterlogged() {
         return getConstrained("waxed_oxidized_cut_copper_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedWeatheredCopperBulbLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedWeatheredCopperBulbLit() {
         return getConstrained("waxed_weathered_copper_bulb/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedWeatheredCopperBulbPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedWeatheredCopperBulbPowered() {
         return getConstrained("waxed_weathered_copper_bulb/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedWeatheredCopperDoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedWeatheredCopperDoorFacing() {
         return getConstrained("waxed_weathered_copper_door/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedWeatheredCopperDoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedWeatheredCopperDoorHalf() {
         return getConstrained("waxed_weathered_copper_door/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedWeatheredCopperDoorHinge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedWeatheredCopperDoorHinge() {
         return getConstrained("waxed_weathered_copper_door/hinge");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedWeatheredCopperDoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedWeatheredCopperDoorOpen() {
         return getConstrained("waxed_weathered_copper_door/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedWeatheredCopperDoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedWeatheredCopperDoorPowered() {
         return getConstrained("waxed_weathered_copper_door/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedWeatheredCopperGrateWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedWeatheredCopperGrateWaterlogged() {
         return getConstrained("waxed_weathered_copper_grate/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedWeatheredCopperTrapdoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedWeatheredCopperTrapdoorFacing() {
         return getConstrained("waxed_weathered_copper_trapdoor/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedWeatheredCopperTrapdoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedWeatheredCopperTrapdoorHalf() {
         return getConstrained("waxed_weathered_copper_trapdoor/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedWeatheredCopperTrapdoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedWeatheredCopperTrapdoorOpen() {
         return getConstrained("waxed_weathered_copper_trapdoor/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedWeatheredCopperTrapdoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedWeatheredCopperTrapdoorPowered() {
         return getConstrained("waxed_weathered_copper_trapdoor/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedWeatheredCopperTrapdoorWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedWeatheredCopperTrapdoorWaterlogged() {
         return getConstrained("waxed_weathered_copper_trapdoor/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedWeatheredCutCopperSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedWeatheredCutCopperSlabType() {
         return getConstrained("waxed_weathered_cut_copper_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedWeatheredCutCopperSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedWeatheredCutCopperSlabWaterlogged() {
         return getConstrained("waxed_weathered_cut_copper_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedWeatheredCutCopperStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedWeatheredCutCopperStairsFacing() {
         return getConstrained("waxed_weathered_cut_copper_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedWeatheredCutCopperStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedWeatheredCutCopperStairsHalf() {
         return getConstrained("waxed_weathered_cut_copper_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedWeatheredCutCopperStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedWeatheredCutCopperStairsShape() {
         return getConstrained("waxed_weathered_cut_copper_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> waxedWeatheredCutCopperStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> waxedWeatheredCutCopperStairsWaterlogged() {
         return getConstrained("waxed_weathered_cut_copper_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> weatheredCopperBulbLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> weatheredCopperBulbLit() {
         return getConstrained("weathered_copper_bulb/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> weatheredCopperBulbPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> weatheredCopperBulbPowered() {
         return getConstrained("weathered_copper_bulb/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> weatheredCopperDoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> weatheredCopperDoorFacing() {
         return getConstrained("weathered_copper_door/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> weatheredCopperDoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> weatheredCopperDoorHalf() {
         return getConstrained("weathered_copper_door/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> weatheredCopperDoorHinge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> weatheredCopperDoorHinge() {
         return getConstrained("weathered_copper_door/hinge");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> weatheredCopperDoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> weatheredCopperDoorOpen() {
         return getConstrained("weathered_copper_door/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> weatheredCopperDoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> weatheredCopperDoorPowered() {
         return getConstrained("weathered_copper_door/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> weatheredCopperGrateWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> weatheredCopperGrateWaterlogged() {
         return getConstrained("weathered_copper_grate/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> weatheredCopperTrapdoorFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> weatheredCopperTrapdoorFacing() {
         return getConstrained("weathered_copper_trapdoor/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> weatheredCopperTrapdoorHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> weatheredCopperTrapdoorHalf() {
         return getConstrained("weathered_copper_trapdoor/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> weatheredCopperTrapdoorOpen() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> weatheredCopperTrapdoorOpen() {
         return getConstrained("weathered_copper_trapdoor/open");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> weatheredCopperTrapdoorPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> weatheredCopperTrapdoorPowered() {
         return getConstrained("weathered_copper_trapdoor/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> weatheredCopperTrapdoorWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> weatheredCopperTrapdoorWaterlogged() {
         return getConstrained("weathered_copper_trapdoor/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> weatheredCutCopperSlabType() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> weatheredCutCopperSlabType() {
         return getConstrained("weathered_cut_copper_slab/type");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> weatheredCutCopperSlabWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> weatheredCutCopperSlabWaterlogged() {
         return getConstrained("weathered_cut_copper_slab/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> weatheredCutCopperStairsFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> weatheredCutCopperStairsFacing() {
         return getConstrained("weathered_cut_copper_stairs/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> weatheredCutCopperStairsHalf() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> weatheredCutCopperStairsHalf() {
         return getConstrained("weathered_cut_copper_stairs/half");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> weatheredCutCopperStairsShape() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> weatheredCutCopperStairsShape() {
         return getConstrained("weathered_cut_copper_stairs/shape");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> weatheredCutCopperStairsWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> weatheredCutCopperStairsWaterlogged() {
         return getConstrained("weathered_cut_copper_stairs/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> weepingVinesAge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> weepingVinesAge() {
         return getConstrained("weeping_vines/age");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> wheatAge() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> wheatAge() {
         return getConstrained("wheat/age");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> whiteBannerRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> whiteBannerRotation() {
         return getConstrained("white_banner/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> whiteBedFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> whiteBedFacing() {
         return getConstrained("white_bed/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> whiteBedOccupied() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> whiteBedOccupied() {
         return getConstrained("white_bed/occupied");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> whiteBedPart() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> whiteBedPart() {
         return getConstrained("white_bed/part");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> whiteCandleCandles() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> whiteCandleCandles() {
         return getConstrained("white_candle/candles");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> whiteCandleLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> whiteCandleLit() {
         return getConstrained("white_candle/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> whiteCandleWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> whiteCandleWaterlogged() {
         return getConstrained("white_candle/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> whiteCandleCakeLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> whiteCandleCakeLit() {
         return getConstrained("white_candle_cake/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> whiteGlazedTerracottaFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> whiteGlazedTerracottaFacing() {
         return getConstrained("white_glazed_terracotta/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> whiteShulkerBoxFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> whiteShulkerBoxFacing() {
         return getConstrained("white_shulker_box/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> whiteStainedGlassPaneEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> whiteStainedGlassPaneEast() {
         return getConstrained("white_stained_glass_pane/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> whiteStainedGlassPaneNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> whiteStainedGlassPaneNorth() {
         return getConstrained("white_stained_glass_pane/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> whiteStainedGlassPaneSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> whiteStainedGlassPaneSouth() {
         return getConstrained("white_stained_glass_pane/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> whiteStainedGlassPaneWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> whiteStainedGlassPaneWaterlogged() {
         return getConstrained("white_stained_glass_pane/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> whiteStainedGlassPaneWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> whiteStainedGlassPaneWest() {
         return getConstrained("white_stained_glass_pane/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> whiteWallBannerFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> whiteWallBannerFacing() {
         return getConstrained("white_wall_banner/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> witherSkeletonSkullPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> witherSkeletonSkullPowered() {
         return getConstrained("wither_skeleton_skull/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> witherSkeletonSkullRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> witherSkeletonSkullRotation() {
         return getConstrained("wither_skeleton_skull/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> witherSkeletonWallSkullFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> witherSkeletonWallSkullFacing() {
         return getConstrained("wither_skeleton_wall_skull/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> witherSkeletonWallSkullPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> witherSkeletonWallSkullPowered() {
         return getConstrained("wither_skeleton_wall_skull/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> yellowBannerRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> yellowBannerRotation() {
         return getConstrained("yellow_banner/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> yellowBedFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> yellowBedFacing() {
         return getConstrained("yellow_bed/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> yellowBedOccupied() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> yellowBedOccupied() {
         return getConstrained("yellow_bed/occupied");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> yellowBedPart() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> yellowBedPart() {
         return getConstrained("yellow_bed/part");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> yellowCandleCandles() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> yellowCandleCandles() {
         return getConstrained("yellow_candle/candles");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> yellowCandleLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> yellowCandleLit() {
         return getConstrained("yellow_candle/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> yellowCandleWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> yellowCandleWaterlogged() {
         return getConstrained("yellow_candle/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> yellowCandleCakeLit() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> yellowCandleCakeLit() {
         return getConstrained("yellow_candle_cake/lit");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> yellowGlazedTerracottaFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> yellowGlazedTerracottaFacing() {
         return getConstrained("yellow_glazed_terracotta/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> yellowShulkerBoxFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> yellowShulkerBoxFacing() {
         return getConstrained("yellow_shulker_box/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> yellowStainedGlassPaneEast() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> yellowStainedGlassPaneEast() {
         return getConstrained("yellow_stained_glass_pane/east");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> yellowStainedGlassPaneNorth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> yellowStainedGlassPaneNorth() {
         return getConstrained("yellow_stained_glass_pane/north");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> yellowStainedGlassPaneSouth() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> yellowStainedGlassPaneSouth() {
         return getConstrained("yellow_stained_glass_pane/south");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> yellowStainedGlassPaneWaterlogged() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> yellowStainedGlassPaneWaterlogged() {
         return getConstrained("yellow_stained_glass_pane/waterlogged");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> yellowStainedGlassPaneWest() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> yellowStainedGlassPaneWest() {
         return getConstrained("yellow_stained_glass_pane/west");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> yellowWallBannerFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> yellowWallBannerFacing() {
         return getConstrained("yellow_wall_banner/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> zombieHeadPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> zombieHeadPowered() {
         return getConstrained("zombie_head/powered");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> zombieHeadRotation() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> zombieHeadRotation() {
         return getConstrained("zombie_head/rotation");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> zombieWallHeadFacing() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> zombieWallHeadFacing() {
         return getConstrained("zombie_wall_head/facing");
     }
 
     @Override
-    public @Nullable DataBase.Constrained<?> zombieWallHeadPowered() {
+    public @NotNull Feature.Identity<DataBase.Constrained<?>> zombieWallHeadPowered() {
         return getConstrained("zombie_wall_head/powered");
     }
 
-    private @Nullable DataBase.Constrained<?> getConstrained(@NotNull String id) {
-        DataBase<?> data = this.nexo.getFeature(Feature.Type.data(), Location.of("minecraft", id));
-        return data instanceof DataBase.Constrained<?> constrained ? constrained : null;
+    private @NotNull Feature.Identity<DataBase.Constrained<?>> getConstrained(@NotNull String id) {
+        return MinecraftFeature.filter(
+                this.nexo,
+                this.nexo.getFeature(Feature.Type.data(), Location.of("minecraft", id)),
+                data -> data instanceof DataBase.Constrained<?> constrained ? constrained : null
+        );
     }
 
 }

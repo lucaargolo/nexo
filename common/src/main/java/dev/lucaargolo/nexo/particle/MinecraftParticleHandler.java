@@ -354,7 +354,7 @@ public class MinecraftParticleHandler {
         if (!nexo.getSide().isClient()) {
             return;
         }
-        ParticleBase particle = nexo.getFeature(Feature.Type.PARTICLE, payload.particle());
+        ParticleBase particle = nexo.getFeature(Feature.Type.PARTICLE, payload.particle()).orElse(null);
         if (particle == null) {
             return;
         }
@@ -379,7 +379,7 @@ public class MinecraftParticleHandler {
         if (!nexo.getSide().isClient()) {
             return;
         }
-        EmitterBase emitter = nexo.getFeature(Feature.Type.EMITTER, payload.emitter());
+        EmitterBase emitter = nexo.getFeature(Feature.Type.EMITTER, payload.emitter()).orElse(null);
         if (emitter == null) {
             nexo.getLogger().warn("Received unknown particle emitter {}", payload.emitter());
             return;
@@ -489,21 +489,30 @@ public class MinecraftParticleHandler {
     private void sendSpawnPacket(@NotNull PacketReceiver receiver, @NotNull SpawnParticlePayload payload) {
         PacketBase<SpawnParticlePayload, EntityUnit> packet = this.nexo.getBuiltinHandler().spawnParticle();
         if (packet != null) {
-            this.nexo.unit(packet, payload).send(receiver);
+            var unit = this.nexo.unit(packet.identity(), payload);
+            if (unit != null) {
+                unit.send(receiver);
+            }
         }
     }
 
     private void sendEmitterPacket(@NotNull PacketReceiver receiver, @NotNull SpawnEmitterPayload payload) {
         PacketBase<SpawnEmitterPayload, EntityUnit> packet = this.nexo.getBuiltinHandler().spawnEmitter();
         if (packet != null) {
-            this.nexo.unit(packet, payload).send(receiver);
+            var unit = this.nexo.unit(packet.identity(), payload);
+            if (unit != null) {
+                unit.send(receiver);
+            }
         }
     }
 
     private void sendStopEmitterPacket(@NotNull PacketReceiver receiver, @NotNull UUID id) {
         PacketBase<UUID, EntityUnit> packet = this.nexo.getBuiltinHandler().stopEmitter();
         if (packet != null) {
-            this.nexo.unit(packet, id).send(receiver);
+            var unit = this.nexo.unit(packet.identity(), id);
+            if (unit != null) {
+                unit.send(receiver);
+            }
         }
     }
 

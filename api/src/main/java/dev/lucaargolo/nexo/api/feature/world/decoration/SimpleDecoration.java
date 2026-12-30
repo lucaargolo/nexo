@@ -16,6 +16,7 @@ public final class SimpleDecoration extends DecorationBase {
     private final @NotNull Generator generator;
 
     public SimpleDecoration(
+            @NotNull Feature.Identity<?> identity,
             @NotNull Stage stage,
             @NotNull Placement placement,
             @NotNull Set<@NotNull Location> biomes,
@@ -23,12 +24,12 @@ public final class SimpleDecoration extends DecorationBase {
             @NotNull Set<Feature.@NotNull Tag> biomeTags,
             @NotNull Generator generator
     ) {
-        super(null, stage, placement, biomes, worlds, biomeTags);
+        super(identity, null, stage, placement, biomes, worlds, biomeTags);
         this.generator = Objects.requireNonNull(generator, "generator");
     }
 
-    private SimpleDecoration(@NotNull Builder builder) {
-        this(builder.stage, builder.placement, builder.biomes, builder.worlds, builder.biomeTags, builder.generator);
+    private SimpleDecoration(@NotNull Feature.Identity<?> identity, @NotNull Builder builder) {
+        this(identity, builder.stage, builder.placement, builder.biomes, builder.worlds, builder.biomeTags, builder.generator);
     }
 
     @Override
@@ -93,8 +94,8 @@ public final class SimpleDecoration extends DecorationBase {
             return this;
         }
 
-        public @NotNull SimpleDecoration build() {
-            return new SimpleDecoration(this);
+        public @NotNull SimpleDecoration build(@NotNull Feature.Identity<?> identity) {
+            return new SimpleDecoration(identity, this);
         }
 
     }

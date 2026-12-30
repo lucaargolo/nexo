@@ -32,6 +32,7 @@ public abstract class TestBase extends Feature<TestBase, TestUnit> {
     private final @NotNull Map<@NotNull Integer, @NotNull Consumer<@NotNull TestUnit>> clientActions;
 
     protected TestBase(
+            @NotNull Feature.Identity<?> identity,
             @NotNull Supplier<Role> role,
             @NotNull Phase phase,
             boolean server,
@@ -44,7 +45,7 @@ public abstract class TestBase extends Feature<TestBase, TestUnit> {
             @Nullable Consumer<@NotNull TestUnit> serverAction,
             @NotNull Map<@NotNull Integer, @NotNull Consumer<@NotNull TestUnit>> clientActions
     ) {
-        super(role);
+        super(identity, role);
         this.phase = Objects.requireNonNull(phase, "phase");
         this.server = server;
         this.clients = clients;
@@ -58,6 +59,7 @@ public abstract class TestBase extends Feature<TestBase, TestUnit> {
     }
 
     protected TestBase(
+            @NotNull Feature.Identity<?> identity,
             @NotNull Phase phase,
             boolean server,
             int clients,
@@ -69,7 +71,7 @@ public abstract class TestBase extends Feature<TestBase, TestUnit> {
             @Nullable Consumer<@NotNull TestUnit> serverAction,
             @NotNull Map<@NotNull Integer, @NotNull Consumer<@NotNull TestUnit>> clientActions
     ) {
-        this(() -> null, phase, server, clients, freshProcess, width, height, timeout, loadAction, serverAction, clientActions);
+        this(identity, () -> null, phase, server, clients, freshProcess, width, height, timeout, loadAction, serverAction, clientActions);
     }
 
     public @NotNull Phase phase() {

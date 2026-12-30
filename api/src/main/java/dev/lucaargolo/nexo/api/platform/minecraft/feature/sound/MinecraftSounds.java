@@ -2,8233 +2,8235 @@ package dev.lucaargolo.nexo.api.platform.minecraft.feature.sound;
 
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.Nullable;
+import dev.lucaargolo.nexo.api.feature.Feature;
+import dev.lucaargolo.nexo.api.util.Location;
+import org.jetbrains.annotations.NotNull;
 
 @ApiStatus.NonExtendable
 public interface MinecraftSounds {
 
-    default @Nullable SoundBase ambientBasaltDeltasAdditions() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> ambientBasaltDeltasAdditions() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ambient_basalt_deltas_additions"));
     }
 
-    default @Nullable SoundBase ambientBasaltDeltasLoop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> ambientBasaltDeltasLoop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ambient_basalt_deltas_loop"));
     }
 
-    default @Nullable SoundBase ambientBasaltDeltasMood() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> ambientBasaltDeltasMood() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ambient_basalt_deltas_mood"));
     }
 
-    default @Nullable SoundBase ambientCave() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> ambientCave() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ambient_cave"));
     }
 
-    default @Nullable SoundBase ambientCrimsonForestAdditions() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> ambientCrimsonForestAdditions() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ambient_crimson_forest_additions"));
     }
 
-    default @Nullable SoundBase ambientCrimsonForestLoop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> ambientCrimsonForestLoop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ambient_crimson_forest_loop"));
     }
 
-    default @Nullable SoundBase ambientCrimsonForestMood() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> ambientCrimsonForestMood() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ambient_crimson_forest_mood"));
     }
 
-    default @Nullable SoundBase ambientNetherWastesAdditions() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> ambientNetherWastesAdditions() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ambient_nether_wastes_additions"));
     }
 
-    default @Nullable SoundBase ambientNetherWastesLoop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> ambientNetherWastesLoop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ambient_nether_wastes_loop"));
     }
 
-    default @Nullable SoundBase ambientNetherWastesMood() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> ambientNetherWastesMood() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ambient_nether_wastes_mood"));
     }
 
-    default @Nullable SoundBase ambientSoulSandValleyAdditions() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> ambientSoulSandValleyAdditions() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ambient_soul_sand_valley_additions"));
     }
 
-    default @Nullable SoundBase ambientSoulSandValleyLoop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> ambientSoulSandValleyLoop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ambient_soul_sand_valley_loop"));
     }
 
-    default @Nullable SoundBase ambientSoulSandValleyMood() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> ambientSoulSandValleyMood() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ambient_soul_sand_valley_mood"));
     }
 
-    default @Nullable SoundBase ambientUnderwaterEnter() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> ambientUnderwaterEnter() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ambient_underwater_enter"));
     }
 
-    default @Nullable SoundBase ambientUnderwaterExit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> ambientUnderwaterExit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ambient_underwater_exit"));
     }
 
-    default @Nullable SoundBase ambientUnderwaterLoop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> ambientUnderwaterLoop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ambient_underwater_loop"));
     }
 
-    default @Nullable SoundBase ambientUnderwaterLoopAdditions() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> ambientUnderwaterLoopAdditions() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ambient_underwater_loop_additions"));
     }
 
-    default @Nullable SoundBase ambientUnderwaterLoopAdditionsRare() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> ambientUnderwaterLoopAdditionsRare() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ambient_underwater_loop_additions_rare"));
     }
 
-    default @Nullable SoundBase ambientUnderwaterLoopAdditionsUltraRare() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> ambientUnderwaterLoopAdditionsUltraRare() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ambient_underwater_loop_additions_ultra_rare"));
     }
 
-    default @Nullable SoundBase ambientWarpedForestAdditions() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> ambientWarpedForestAdditions() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ambient_warped_forest_additions"));
     }
 
-    default @Nullable SoundBase ambientWarpedForestLoop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> ambientWarpedForestLoop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ambient_warped_forest_loop"));
     }
 
-    default @Nullable SoundBase ambientWarpedForestMood() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> ambientWarpedForestMood() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ambient_warped_forest_mood"));
     }
 
-    default @Nullable SoundBase blockAmethystBlockBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAmethystBlockBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_amethyst_block_break"));
     }
 
-    default @Nullable SoundBase blockAmethystBlockChime() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAmethystBlockChime() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_amethyst_block_chime"));
     }
 
-    default @Nullable SoundBase blockAmethystBlockFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAmethystBlockFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_amethyst_block_fall"));
     }
 
-    default @Nullable SoundBase blockAmethystBlockHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAmethystBlockHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_amethyst_block_hit"));
     }
 
-    default @Nullable SoundBase blockAmethystBlockPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAmethystBlockPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_amethyst_block_place"));
     }
 
-    default @Nullable SoundBase blockAmethystBlockResonate() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAmethystBlockResonate() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_amethyst_block_resonate"));
     }
 
-    default @Nullable SoundBase blockAmethystBlockStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAmethystBlockStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_amethyst_block_step"));
     }
 
-    default @Nullable SoundBase blockAmethystClusterBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAmethystClusterBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_amethyst_cluster_break"));
     }
 
-    default @Nullable SoundBase blockAmethystClusterFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAmethystClusterFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_amethyst_cluster_fall"));
     }
 
-    default @Nullable SoundBase blockAmethystClusterHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAmethystClusterHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_amethyst_cluster_hit"));
     }
 
-    default @Nullable SoundBase blockAmethystClusterPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAmethystClusterPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_amethyst_cluster_place"));
     }
 
-    default @Nullable SoundBase blockAmethystClusterStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAmethystClusterStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_amethyst_cluster_step"));
     }
 
-    default @Nullable SoundBase blockAncientDebrisBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAncientDebrisBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ancient_debris_break"));
     }
 
-    default @Nullable SoundBase blockAncientDebrisFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAncientDebrisFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ancient_debris_fall"));
     }
 
-    default @Nullable SoundBase blockAncientDebrisHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAncientDebrisHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ancient_debris_hit"));
     }
 
-    default @Nullable SoundBase blockAncientDebrisPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAncientDebrisPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ancient_debris_place"));
     }
 
-    default @Nullable SoundBase blockAncientDebrisStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAncientDebrisStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ancient_debris_step"));
     }
 
-    default @Nullable SoundBase blockAnvilBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAnvilBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_anvil_break"));
     }
 
-    default @Nullable SoundBase blockAnvilDestroy() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAnvilDestroy() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_anvil_destroy"));
     }
 
-    default @Nullable SoundBase blockAnvilFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAnvilFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_anvil_fall"));
     }
 
-    default @Nullable SoundBase blockAnvilHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAnvilHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_anvil_hit"));
     }
 
-    default @Nullable SoundBase blockAnvilLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAnvilLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_anvil_land"));
     }
 
-    default @Nullable SoundBase blockAnvilPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAnvilPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_anvil_place"));
     }
 
-    default @Nullable SoundBase blockAnvilStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAnvilStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_anvil_step"));
     }
 
-    default @Nullable SoundBase blockAnvilUse() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAnvilUse() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_anvil_use"));
     }
 
-    default @Nullable SoundBase blockAzaleaBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAzaleaBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_azalea_break"));
     }
 
-    default @Nullable SoundBase blockAzaleaFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAzaleaFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_azalea_fall"));
     }
 
-    default @Nullable SoundBase blockAzaleaHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAzaleaHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_azalea_hit"));
     }
 
-    default @Nullable SoundBase blockAzaleaPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAzaleaPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_azalea_place"));
     }
 
-    default @Nullable SoundBase blockAzaleaStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAzaleaStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_azalea_step"));
     }
 
-    default @Nullable SoundBase blockAzaleaLeavesBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAzaleaLeavesBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_azalea_leaves_break"));
     }
 
-    default @Nullable SoundBase blockAzaleaLeavesFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAzaleaLeavesFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_azalea_leaves_fall"));
     }
 
-    default @Nullable SoundBase blockAzaleaLeavesHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAzaleaLeavesHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_azalea_leaves_hit"));
     }
 
-    default @Nullable SoundBase blockAzaleaLeavesPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAzaleaLeavesPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_azalea_leaves_place"));
     }
 
-    default @Nullable SoundBase blockAzaleaLeavesStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockAzaleaLeavesStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_azalea_leaves_step"));
     }
 
-    default @Nullable SoundBase blockBambooBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_break"));
     }
 
-    default @Nullable SoundBase blockBambooFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_fall"));
     }
 
-    default @Nullable SoundBase blockBambooHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_hit"));
     }
 
-    default @Nullable SoundBase blockBambooPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_place"));
     }
 
-    default @Nullable SoundBase blockBambooStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_step"));
     }
 
-    default @Nullable SoundBase blockBambooSaplingBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooSaplingBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_sapling_break"));
     }
 
-    default @Nullable SoundBase blockBambooSaplingHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooSaplingHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_sapling_hit"));
     }
 
-    default @Nullable SoundBase blockBambooSaplingPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooSaplingPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_sapling_place"));
     }
 
-    default @Nullable SoundBase blockBambooWoodBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooWoodBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_wood_break"));
     }
 
-    default @Nullable SoundBase blockBambooWoodFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooWoodFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_wood_fall"));
     }
 
-    default @Nullable SoundBase blockBambooWoodHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooWoodHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_wood_hit"));
     }
 
-    default @Nullable SoundBase blockBambooWoodPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooWoodPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_wood_place"));
     }
 
-    default @Nullable SoundBase blockBambooWoodStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooWoodStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_wood_step"));
     }
 
-    default @Nullable SoundBase blockBambooWoodButtonClickOff() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooWoodButtonClickOff() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_wood_button_click_off"));
     }
 
-    default @Nullable SoundBase blockBambooWoodButtonClickOn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooWoodButtonClickOn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_wood_button_click_on"));
     }
 
-    default @Nullable SoundBase blockBambooWoodDoorClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooWoodDoorClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_wood_door_close"));
     }
 
-    default @Nullable SoundBase blockBambooWoodDoorOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooWoodDoorOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_wood_door_open"));
     }
 
-    default @Nullable SoundBase blockBambooWoodFenceGateClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooWoodFenceGateClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_wood_fence_gate_close"));
     }
 
-    default @Nullable SoundBase blockBambooWoodFenceGateOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooWoodFenceGateOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_wood_fence_gate_open"));
     }
 
-    default @Nullable SoundBase blockBambooWoodHangingSignBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooWoodHangingSignBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_wood_hanging_sign_break"));
     }
 
-    default @Nullable SoundBase blockBambooWoodHangingSignFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooWoodHangingSignFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_wood_hanging_sign_fall"));
     }
 
-    default @Nullable SoundBase blockBambooWoodHangingSignHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooWoodHangingSignHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_wood_hanging_sign_hit"));
     }
 
-    default @Nullable SoundBase blockBambooWoodHangingSignPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooWoodHangingSignPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_wood_hanging_sign_place"));
     }
 
-    default @Nullable SoundBase blockBambooWoodHangingSignStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooWoodHangingSignStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_wood_hanging_sign_step"));
     }
 
-    default @Nullable SoundBase blockBambooWoodPressurePlateClickOff() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooWoodPressurePlateClickOff() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_wood_pressure_plate_click_off"));
     }
 
-    default @Nullable SoundBase blockBambooWoodPressurePlateClickOn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooWoodPressurePlateClickOn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_wood_pressure_plate_click_on"));
     }
 
-    default @Nullable SoundBase blockBambooWoodTrapdoorClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooWoodTrapdoorClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_wood_trapdoor_close"));
     }
 
-    default @Nullable SoundBase blockBambooWoodTrapdoorOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBambooWoodTrapdoorOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bamboo_wood_trapdoor_open"));
     }
 
-    default @Nullable SoundBase blockBarrelClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBarrelClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_barrel_close"));
     }
 
-    default @Nullable SoundBase blockBarrelOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBarrelOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_barrel_open"));
     }
 
-    default @Nullable SoundBase blockBasaltBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBasaltBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_basalt_break"));
     }
 
-    default @Nullable SoundBase blockBasaltFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBasaltFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_basalt_fall"));
     }
 
-    default @Nullable SoundBase blockBasaltHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBasaltHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_basalt_hit"));
     }
 
-    default @Nullable SoundBase blockBasaltPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBasaltPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_basalt_place"));
     }
 
-    default @Nullable SoundBase blockBasaltStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBasaltStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_basalt_step"));
     }
 
-    default @Nullable SoundBase blockBeaconActivate() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBeaconActivate() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_beacon_activate"));
     }
 
-    default @Nullable SoundBase blockBeaconAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBeaconAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_beacon_ambient"));
     }
 
-    default @Nullable SoundBase blockBeaconDeactivate() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBeaconDeactivate() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_beacon_deactivate"));
     }
 
-    default @Nullable SoundBase blockBeaconPowerSelect() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBeaconPowerSelect() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_beacon_power_select"));
     }
 
-    default @Nullable SoundBase blockBeehiveDrip() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBeehiveDrip() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_beehive_drip"));
     }
 
-    default @Nullable SoundBase blockBeehiveEnter() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBeehiveEnter() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_beehive_enter"));
     }
 
-    default @Nullable SoundBase blockBeehiveExit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBeehiveExit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_beehive_exit"));
     }
 
-    default @Nullable SoundBase blockBeehiveShear() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBeehiveShear() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_beehive_shear"));
     }
 
-    default @Nullable SoundBase blockBeehiveWork() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBeehiveWork() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_beehive_work"));
     }
 
-    default @Nullable SoundBase blockBellResonate() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBellResonate() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bell_resonate"));
     }
 
-    default @Nullable SoundBase blockBellUse() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBellUse() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bell_use"));
     }
 
-    default @Nullable SoundBase blockBigDripleafBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBigDripleafBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_big_dripleaf_break"));
     }
 
-    default @Nullable SoundBase blockBigDripleafFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBigDripleafFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_big_dripleaf_fall"));
     }
 
-    default @Nullable SoundBase blockBigDripleafHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBigDripleafHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_big_dripleaf_hit"));
     }
 
-    default @Nullable SoundBase blockBigDripleafPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBigDripleafPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_big_dripleaf_place"));
     }
 
-    default @Nullable SoundBase blockBigDripleafStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBigDripleafStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_big_dripleaf_step"));
     }
 
-    default @Nullable SoundBase blockBigDripleafTiltDown() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBigDripleafTiltDown() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_big_dripleaf_tilt_down"));
     }
 
-    default @Nullable SoundBase blockBigDripleafTiltUp() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBigDripleafTiltUp() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_big_dripleaf_tilt_up"));
     }
 
-    default @Nullable SoundBase blockBlastfurnaceFireCrackle() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBlastfurnaceFireCrackle() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_blastfurnace_fire_crackle"));
     }
 
-    default @Nullable SoundBase blockBlueIceBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBlueIceBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_blue_ice_break"));
     }
 
-    default @Nullable SoundBase blockBlueIceFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBlueIceFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_blue_ice_fall"));
     }
 
-    default @Nullable SoundBase blockBlueIceHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBlueIceHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_blue_ice_hit"));
     }
 
-    default @Nullable SoundBase blockBlueIcePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBlueIcePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_blue_ice_place"));
     }
 
-    default @Nullable SoundBase blockBlueIceStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBlueIceStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_blue_ice_step"));
     }
 
-    default @Nullable SoundBase blockBoneBlockBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBoneBlockBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bone_block_break"));
     }
 
-    default @Nullable SoundBase blockBoneBlockFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBoneBlockFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bone_block_fall"));
     }
 
-    default @Nullable SoundBase blockBoneBlockHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBoneBlockHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bone_block_hit"));
     }
 
-    default @Nullable SoundBase blockBoneBlockPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBoneBlockPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bone_block_place"));
     }
 
-    default @Nullable SoundBase blockBoneBlockStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBoneBlockStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bone_block_step"));
     }
 
-    default @Nullable SoundBase blockBrewingStandBrew() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBrewingStandBrew() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_brewing_stand_brew"));
     }
 
-    default @Nullable SoundBase blockBrittleIceBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBrittleIceBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_brittle_ice_break"));
     }
 
-    default @Nullable SoundBase blockBrittleIceCrack() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBrittleIceCrack() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_brittle_ice_crack"));
     }
 
-    default @Nullable SoundBase blockBrittleIceFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBrittleIceFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_brittle_ice_fall"));
     }
 
-    default @Nullable SoundBase blockBrittleIceHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBrittleIceHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_brittle_ice_hit"));
     }
 
-    default @Nullable SoundBase blockBrittleIcePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBrittleIcePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_brittle_ice_place"));
     }
 
-    default @Nullable SoundBase blockBrittleIceStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBrittleIceStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_brittle_ice_step"));
     }
 
-    default @Nullable SoundBase blockBubbleColumnBubblePop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBubbleColumnBubblePop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bubble_column_bubble_pop"));
     }
 
-    default @Nullable SoundBase blockBubbleColumnUpwardsAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBubbleColumnUpwardsAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bubble_column_upwards_ambient"));
     }
 
-    default @Nullable SoundBase blockBubbleColumnUpwardsInside() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBubbleColumnUpwardsInside() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bubble_column_upwards_inside"));
     }
 
-    default @Nullable SoundBase blockBubbleColumnWhirlpoolAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBubbleColumnWhirlpoolAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bubble_column_whirlpool_ambient"));
     }
 
-    default @Nullable SoundBase blockBubbleColumnWhirlpoolInside() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockBubbleColumnWhirlpoolInside() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_bubble_column_whirlpool_inside"));
     }
 
-    default @Nullable SoundBase blockCactusFlowerBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCactusFlowerBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cactus_flower_break"));
     }
 
-    default @Nullable SoundBase blockCactusFlowerPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCactusFlowerPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cactus_flower_place"));
     }
 
-    default @Nullable SoundBase blockCakeAddCandle() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCakeAddCandle() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cake_add_candle"));
     }
 
-    default @Nullable SoundBase blockCalciteBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCalciteBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_calcite_break"));
     }
 
-    default @Nullable SoundBase blockCalciteFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCalciteFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_calcite_fall"));
     }
 
-    default @Nullable SoundBase blockCalciteHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCalciteHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_calcite_hit"));
     }
 
-    default @Nullable SoundBase blockCalcitePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCalcitePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_calcite_place"));
     }
 
-    default @Nullable SoundBase blockCalciteStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCalciteStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_calcite_step"));
     }
 
-    default @Nullable SoundBase blockCampfireCrackle() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCampfireCrackle() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_campfire_crackle"));
     }
 
-    default @Nullable SoundBase blockCandleAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCandleAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_candle_ambient"));
     }
 
-    default @Nullable SoundBase blockCandleBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCandleBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_candle_break"));
     }
 
-    default @Nullable SoundBase blockCandleExtinguish() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCandleExtinguish() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_candle_extinguish"));
     }
 
-    default @Nullable SoundBase blockCandleFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCandleFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_candle_fall"));
     }
 
-    default @Nullable SoundBase blockCandleHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCandleHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_candle_hit"));
     }
 
-    default @Nullable SoundBase blockCandlePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCandlePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_candle_place"));
     }
 
-    default @Nullable SoundBase blockCandleStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCandleStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_candle_step"));
     }
 
-    default @Nullable SoundBase blockCaveVinesBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCaveVinesBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cave_vines_break"));
     }
 
-    default @Nullable SoundBase blockCaveVinesFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCaveVinesFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cave_vines_fall"));
     }
 
-    default @Nullable SoundBase blockCaveVinesHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCaveVinesHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cave_vines_hit"));
     }
 
-    default @Nullable SoundBase blockCaveVinesPickBerries() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCaveVinesPickBerries() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cave_vines_pick_berries"));
     }
 
-    default @Nullable SoundBase blockCaveVinesPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCaveVinesPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cave_vines_place"));
     }
 
-    default @Nullable SoundBase blockCaveVinesStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCaveVinesStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cave_vines_step"));
     }
 
-    default @Nullable SoundBase blockChainBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChainBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chain_break"));
     }
 
-    default @Nullable SoundBase blockChainFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChainFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chain_fall"));
     }
 
-    default @Nullable SoundBase blockChainHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChainHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chain_hit"));
     }
 
-    default @Nullable SoundBase blockChainPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChainPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chain_place"));
     }
 
-    default @Nullable SoundBase blockChainStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChainStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chain_step"));
     }
 
-    default @Nullable SoundBase blockCherryLeavesBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryLeavesBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_leaves_break"));
     }
 
-    default @Nullable SoundBase blockCherryLeavesFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryLeavesFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_leaves_fall"));
     }
 
-    default @Nullable SoundBase blockCherryLeavesHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryLeavesHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_leaves_hit"));
     }
 
-    default @Nullable SoundBase blockCherryLeavesPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryLeavesPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_leaves_place"));
     }
 
-    default @Nullable SoundBase blockCherryLeavesStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryLeavesStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_leaves_step"));
     }
 
-    default @Nullable SoundBase blockCherrySaplingBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherrySaplingBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_sapling_break"));
     }
 
-    default @Nullable SoundBase blockCherrySaplingFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherrySaplingFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_sapling_fall"));
     }
 
-    default @Nullable SoundBase blockCherrySaplingHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherrySaplingHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_sapling_hit"));
     }
 
-    default @Nullable SoundBase blockCherrySaplingPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherrySaplingPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_sapling_place"));
     }
 
-    default @Nullable SoundBase blockCherrySaplingStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherrySaplingStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_sapling_step"));
     }
 
-    default @Nullable SoundBase blockCherryWoodBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryWoodBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_wood_break"));
     }
 
-    default @Nullable SoundBase blockCherryWoodFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryWoodFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_wood_fall"));
     }
 
-    default @Nullable SoundBase blockCherryWoodHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryWoodHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_wood_hit"));
     }
 
-    default @Nullable SoundBase blockCherryWoodPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryWoodPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_wood_place"));
     }
 
-    default @Nullable SoundBase blockCherryWoodStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryWoodStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_wood_step"));
     }
 
-    default @Nullable SoundBase blockCherryWoodButtonClickOff() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryWoodButtonClickOff() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_wood_button_click_off"));
     }
 
-    default @Nullable SoundBase blockCherryWoodButtonClickOn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryWoodButtonClickOn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_wood_button_click_on"));
     }
 
-    default @Nullable SoundBase blockCherryWoodDoorClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryWoodDoorClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_wood_door_close"));
     }
 
-    default @Nullable SoundBase blockCherryWoodDoorOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryWoodDoorOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_wood_door_open"));
     }
 
-    default @Nullable SoundBase blockCherryWoodFenceGateClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryWoodFenceGateClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_wood_fence_gate_close"));
     }
 
-    default @Nullable SoundBase blockCherryWoodFenceGateOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryWoodFenceGateOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_wood_fence_gate_open"));
     }
 
-    default @Nullable SoundBase blockCherryWoodHangingSignBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryWoodHangingSignBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_wood_hanging_sign_break"));
     }
 
-    default @Nullable SoundBase blockCherryWoodHangingSignFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryWoodHangingSignFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_wood_hanging_sign_fall"));
     }
 
-    default @Nullable SoundBase blockCherryWoodHangingSignHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryWoodHangingSignHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_wood_hanging_sign_hit"));
     }
 
-    default @Nullable SoundBase blockCherryWoodHangingSignPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryWoodHangingSignPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_wood_hanging_sign_place"));
     }
 
-    default @Nullable SoundBase blockCherryWoodHangingSignStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryWoodHangingSignStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_wood_hanging_sign_step"));
     }
 
-    default @Nullable SoundBase blockCherryWoodPressurePlateClickOff() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryWoodPressurePlateClickOff() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_wood_pressure_plate_click_off"));
     }
 
-    default @Nullable SoundBase blockCherryWoodPressurePlateClickOn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryWoodPressurePlateClickOn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_wood_pressure_plate_click_on"));
     }
 
-    default @Nullable SoundBase blockCherryWoodTrapdoorClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryWoodTrapdoorClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_wood_trapdoor_close"));
     }
 
-    default @Nullable SoundBase blockCherryWoodTrapdoorOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCherryWoodTrapdoorOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cherry_wood_trapdoor_open"));
     }
 
-    default @Nullable SoundBase blockChestClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChestClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chest_close"));
     }
 
-    default @Nullable SoundBase blockChestLocked() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChestLocked() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chest_locked"));
     }
 
-    default @Nullable SoundBase blockChestOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChestOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chest_open"));
     }
 
-    default @Nullable SoundBase blockChiseledBookshelfBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chiseled_bookshelf_break"));
     }
 
-    default @Nullable SoundBase blockChiseledBookshelfFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chiseled_bookshelf_fall"));
     }
 
-    default @Nullable SoundBase blockChiseledBookshelfHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chiseled_bookshelf_hit"));
     }
 
-    default @Nullable SoundBase blockChiseledBookshelfInsert() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfInsert() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chiseled_bookshelf_insert"));
     }
 
-    default @Nullable SoundBase blockChiseledBookshelfInsertEnchanted() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfInsertEnchanted() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chiseled_bookshelf_insert_enchanted"));
     }
 
-    default @Nullable SoundBase blockChiseledBookshelfPickup() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfPickup() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chiseled_bookshelf_pickup"));
     }
 
-    default @Nullable SoundBase blockChiseledBookshelfPickupEnchanted() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfPickupEnchanted() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chiseled_bookshelf_pickup_enchanted"));
     }
 
-    default @Nullable SoundBase blockChiseledBookshelfPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chiseled_bookshelf_place"));
     }
 
-    default @Nullable SoundBase blockChiseledBookshelfStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chiseled_bookshelf_step"));
     }
 
-    default @Nullable SoundBase blockChiseledSoulshaleBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChiseledSoulshaleBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chiseled_soulshale_break"));
     }
 
-    default @Nullable SoundBase blockChiseledSoulshaleFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChiseledSoulshaleFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chiseled_soulshale_fall"));
     }
 
-    default @Nullable SoundBase blockChiseledSoulshaleHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChiseledSoulshaleHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chiseled_soulshale_hit"));
     }
 
-    default @Nullable SoundBase blockChiseledSoulshalePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChiseledSoulshalePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chiseled_soulshale_place"));
     }
 
-    default @Nullable SoundBase blockChiseledSoulshaleStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChiseledSoulshaleStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chiseled_soulshale_step"));
     }
 
-    default @Nullable SoundBase blockChorusFlowerDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChorusFlowerDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chorus_flower_death"));
     }
 
-    default @Nullable SoundBase blockChorusFlowerGrow() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockChorusFlowerGrow() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_chorus_flower_grow"));
     }
 
-    default @Nullable SoundBase blockCinnabarBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCinnabarBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cinnabar_break"));
     }
 
-    default @Nullable SoundBase blockCinnabarFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCinnabarFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cinnabar_fall"));
     }
 
-    default @Nullable SoundBase blockCinnabarHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCinnabarHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cinnabar_hit"));
     }
 
-    default @Nullable SoundBase blockCinnabarPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCinnabarPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cinnabar_place"));
     }
 
-    default @Nullable SoundBase blockCinnabarStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCinnabarStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cinnabar_step"));
     }
 
-    default @Nullable SoundBase blockCobwebBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCobwebBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cobweb_break"));
     }
 
-    default @Nullable SoundBase blockCobwebFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCobwebFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cobweb_fall"));
     }
 
-    default @Nullable SoundBase blockCobwebHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCobwebHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cobweb_hit"));
     }
 
-    default @Nullable SoundBase blockCobwebPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCobwebPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cobweb_place"));
     }
 
-    default @Nullable SoundBase blockCobwebStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCobwebStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_cobweb_step"));
     }
 
-    default @Nullable SoundBase blockComparatorClick() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockComparatorClick() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_comparator_click"));
     }
 
-    default @Nullable SoundBase blockComposterEmpty() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockComposterEmpty() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_composter_empty"));
     }
 
-    default @Nullable SoundBase blockComposterFill() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockComposterFill() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_composter_fill"));
     }
 
-    default @Nullable SoundBase blockComposterFillSuccess() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockComposterFillSuccess() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_composter_fill_success"));
     }
 
-    default @Nullable SoundBase blockComposterReady() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockComposterReady() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_composter_ready"));
     }
 
-    default @Nullable SoundBase blockConduitActivate() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockConduitActivate() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_conduit_activate"));
     }
 
-    default @Nullable SoundBase blockConduitAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockConduitAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_conduit_ambient"));
     }
 
-    default @Nullable SoundBase blockConduitAmbientShort() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockConduitAmbientShort() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_conduit_ambient_short"));
     }
 
-    default @Nullable SoundBase blockConduitAttackTarget() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockConduitAttackTarget() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_conduit_attack_target"));
     }
 
-    default @Nullable SoundBase blockConduitDeactivate() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockConduitDeactivate() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_conduit_deactivate"));
     }
 
-    default @Nullable SoundBase blockCopperBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_break"));
     }
 
-    default @Nullable SoundBase blockCopperFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_fall"));
     }
 
-    default @Nullable SoundBase blockCopperHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_hit"));
     }
 
-    default @Nullable SoundBase blockCopperPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_place"));
     }
 
-    default @Nullable SoundBase blockCopperStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_step"));
     }
 
-    default @Nullable SoundBase blockCopperBulbBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperBulbBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_bulb_break"));
     }
 
-    default @Nullable SoundBase blockCopperBulbFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperBulbFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_bulb_fall"));
     }
 
-    default @Nullable SoundBase blockCopperBulbHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperBulbHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_bulb_hit"));
     }
 
-    default @Nullable SoundBase blockCopperBulbPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperBulbPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_bulb_place"));
     }
 
-    default @Nullable SoundBase blockCopperBulbStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperBulbStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_bulb_step"));
     }
 
-    default @Nullable SoundBase blockCopperBulbTurnOff() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperBulbTurnOff() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_bulb_turn_off"));
     }
 
-    default @Nullable SoundBase blockCopperBulbTurnOn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperBulbTurnOn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_bulb_turn_on"));
     }
 
-    default @Nullable SoundBase blockCopperChestClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperChestClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_chest_close"));
     }
 
-    default @Nullable SoundBase blockCopperChestOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperChestOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_chest_open"));
     }
 
-    default @Nullable SoundBase blockCopperChestOxidizedClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperChestOxidizedClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_chest_oxidized_close"));
     }
 
-    default @Nullable SoundBase blockCopperChestOxidizedOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperChestOxidizedOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_chest_oxidized_open"));
     }
 
-    default @Nullable SoundBase blockCopperChestWeatheredClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperChestWeatheredClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_chest_weathered_close"));
     }
 
-    default @Nullable SoundBase blockCopperChestWeatheredOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperChestWeatheredOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_chest_weathered_open"));
     }
 
-    default @Nullable SoundBase blockCopperDoorClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperDoorClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_door_close"));
     }
 
-    default @Nullable SoundBase blockCopperDoorOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperDoorOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_door_open"));
     }
 
-    default @Nullable SoundBase blockCopperGolemStatueBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperGolemStatueBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_golem_statue_break"));
     }
 
-    default @Nullable SoundBase blockCopperGolemStatueFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperGolemStatueFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_golem_statue_fall"));
     }
 
-    default @Nullable SoundBase blockCopperGolemStatueHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperGolemStatueHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_golem_statue_hit"));
     }
 
-    default @Nullable SoundBase blockCopperGolemStatuePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperGolemStatuePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_golem_statue_place"));
     }
 
-    default @Nullable SoundBase blockCopperGolemStatueStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperGolemStatueStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_golem_statue_step"));
     }
 
-    default @Nullable SoundBase blockCopperGrateBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperGrateBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_grate_break"));
     }
 
-    default @Nullable SoundBase blockCopperGrateFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperGrateFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_grate_fall"));
     }
 
-    default @Nullable SoundBase blockCopperGrateHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperGrateHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_grate_hit"));
     }
 
-    default @Nullable SoundBase blockCopperGratePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperGratePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_grate_place"));
     }
 
-    default @Nullable SoundBase blockCopperGrateStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperGrateStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_grate_step"));
     }
 
-    default @Nullable SoundBase blockCopperTrapdoorClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperTrapdoorClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_trapdoor_close"));
     }
 
-    default @Nullable SoundBase blockCopperTrapdoorOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCopperTrapdoorOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_copper_trapdoor_open"));
     }
 
-    default @Nullable SoundBase blockCoralBlockBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCoralBlockBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_coral_block_break"));
     }
 
-    default @Nullable SoundBase blockCoralBlockFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCoralBlockFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_coral_block_fall"));
     }
 
-    default @Nullable SoundBase blockCoralBlockHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCoralBlockHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_coral_block_hit"));
     }
 
-    default @Nullable SoundBase blockCoralBlockPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCoralBlockPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_coral_block_place"));
     }
 
-    default @Nullable SoundBase blockCoralBlockStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCoralBlockStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_coral_block_step"));
     }
 
-    default @Nullable SoundBase blockCrafterCraft() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCrafterCraft() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_crafter_craft"));
     }
 
-    default @Nullable SoundBase blockCrafterFail() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCrafterFail() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_crafter_fail"));
     }
 
-    default @Nullable SoundBase blockCreakingHeartBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCreakingHeartBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_creaking_heart_break"));
     }
 
-    default @Nullable SoundBase blockCreakingHeartFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCreakingHeartFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_creaking_heart_fall"));
     }
 
-    default @Nullable SoundBase blockCreakingHeartHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCreakingHeartHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_creaking_heart_hit"));
     }
 
-    default @Nullable SoundBase blockCreakingHeartHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCreakingHeartHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_creaking_heart_hurt"));
     }
 
-    default @Nullable SoundBase blockCreakingHeartIdle() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCreakingHeartIdle() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_creaking_heart_idle"));
     }
 
-    default @Nullable SoundBase blockCreakingHeartPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCreakingHeartPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_creaking_heart_place"));
     }
 
-    default @Nullable SoundBase blockCreakingHeartSpawn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCreakingHeartSpawn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_creaking_heart_spawn"));
     }
 
-    default @Nullable SoundBase blockCreakingHeartStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCreakingHeartStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_creaking_heart_step"));
     }
 
-    default @Nullable SoundBase blockCropBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockCropBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_crop_break"));
     }
 
-    default @Nullable SoundBase blockDeadbushIdle() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDeadbushIdle() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_deadbush_idle"));
     }
 
-    default @Nullable SoundBase blockDecoratedPotBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDecoratedPotBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_decorated_pot_break"));
     }
 
-    default @Nullable SoundBase blockDecoratedPotFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDecoratedPotFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_decorated_pot_fall"));
     }
 
-    default @Nullable SoundBase blockDecoratedPotHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDecoratedPotHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_decorated_pot_hit"));
     }
 
-    default @Nullable SoundBase blockDecoratedPotInsert() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDecoratedPotInsert() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_decorated_pot_insert"));
     }
 
-    default @Nullable SoundBase blockDecoratedPotInsertFail() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDecoratedPotInsertFail() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_decorated_pot_insert_fail"));
     }
 
-    default @Nullable SoundBase blockDecoratedPotPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDecoratedPotPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_decorated_pot_place"));
     }
 
-    default @Nullable SoundBase blockDecoratedPotShatter() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDecoratedPotShatter() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_decorated_pot_shatter"));
     }
 
-    default @Nullable SoundBase blockDecoratedPotStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDecoratedPotStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_decorated_pot_step"));
     }
 
-    default @Nullable SoundBase blockDeepslateBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDeepslateBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_deepslate_break"));
     }
 
-    default @Nullable SoundBase blockDeepslateFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDeepslateFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_deepslate_fall"));
     }
 
-    default @Nullable SoundBase blockDeepslateHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDeepslateHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_deepslate_hit"));
     }
 
-    default @Nullable SoundBase blockDeepslatePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDeepslatePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_deepslate_place"));
     }
 
-    default @Nullable SoundBase blockDeepslateStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDeepslateStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_deepslate_step"));
     }
 
-    default @Nullable SoundBase blockDeepslateBricksBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDeepslateBricksBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_deepslate_bricks_break"));
     }
 
-    default @Nullable SoundBase blockDeepslateBricksFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDeepslateBricksFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_deepslate_bricks_fall"));
     }
 
-    default @Nullable SoundBase blockDeepslateBricksHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDeepslateBricksHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_deepslate_bricks_hit"));
     }
 
-    default @Nullable SoundBase blockDeepslateBricksPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDeepslateBricksPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_deepslate_bricks_place"));
     }
 
-    default @Nullable SoundBase blockDeepslateBricksStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDeepslateBricksStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_deepslate_bricks_step"));
     }
 
-    default @Nullable SoundBase blockDeepslateTilesBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDeepslateTilesBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_deepslate_tiles_break"));
     }
 
-    default @Nullable SoundBase blockDeepslateTilesFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDeepslateTilesFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_deepslate_tiles_fall"));
     }
 
-    default @Nullable SoundBase blockDeepslateTilesHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDeepslateTilesHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_deepslate_tiles_hit"));
     }
 
-    default @Nullable SoundBase blockDeepslateTilesPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDeepslateTilesPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_deepslate_tiles_place"));
     }
 
-    default @Nullable SoundBase blockDeepslateTilesStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDeepslateTilesStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_deepslate_tiles_step"));
     }
 
-    default @Nullable SoundBase blockDispenserDispense() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDispenserDispense() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_dispenser_dispense"));
     }
 
-    default @Nullable SoundBase blockDispenserFail() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDispenserFail() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_dispenser_fail"));
     }
 
-    default @Nullable SoundBase blockDispenserLaunch() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDispenserLaunch() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_dispenser_launch"));
     }
 
-    default @Nullable SoundBase blockDriedGhastAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDriedGhastAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_dried_ghast_ambient"));
     }
 
-    default @Nullable SoundBase blockDriedGhastAmbientWater() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDriedGhastAmbientWater() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_dried_ghast_ambient_water"));
     }
 
-    default @Nullable SoundBase blockDriedGhastBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDriedGhastBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_dried_ghast_break"));
     }
 
-    default @Nullable SoundBase blockDriedGhastFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDriedGhastFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_dried_ghast_fall"));
     }
 
-    default @Nullable SoundBase blockDriedGhastPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDriedGhastPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_dried_ghast_place"));
     }
 
-    default @Nullable SoundBase blockDriedGhastPlaceInWater() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDriedGhastPlaceInWater() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_dried_ghast_place_in_water"));
     }
 
-    default @Nullable SoundBase blockDriedGhastStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDriedGhastStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_dried_ghast_step"));
     }
 
-    default @Nullable SoundBase blockDriedGhastTransition() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDriedGhastTransition() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_dried_ghast_transition"));
     }
 
-    default @Nullable SoundBase blockDripstoneBlockBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDripstoneBlockBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_dripstone_block_break"));
     }
 
-    default @Nullable SoundBase blockDripstoneBlockFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDripstoneBlockFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_dripstone_block_fall"));
     }
 
-    default @Nullable SoundBase blockDripstoneBlockHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDripstoneBlockHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_dripstone_block_hit"));
     }
 
-    default @Nullable SoundBase blockDripstoneBlockPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDripstoneBlockPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_dripstone_block_place"));
     }
 
-    default @Nullable SoundBase blockDripstoneBlockStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDripstoneBlockStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_dripstone_block_step"));
     }
 
-    default @Nullable SoundBase blockDryGrassAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockDryGrassAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_dry_grass_ambient"));
     }
 
-    default @Nullable SoundBase blockEnchantmentTableUse() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockEnchantmentTableUse() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_enchantment_table_use"));
     }
 
-    default @Nullable SoundBase blockEndGatewaySpawn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockEndGatewaySpawn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_end_gateway_spawn"));
     }
 
-    default @Nullable SoundBase blockEndPortalSpawn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockEndPortalSpawn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_end_portal_spawn"));
     }
 
-    default @Nullable SoundBase blockEndPortalFrameFill() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockEndPortalFrameFill() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_end_portal_frame_fill"));
     }
 
-    default @Nullable SoundBase blockEnderChestClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockEnderChestClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ender_chest_close"));
     }
 
-    default @Nullable SoundBase blockEnderChestOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockEnderChestOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ender_chest_open"));
     }
 
-    default @Nullable SoundBase blockEyeblossomClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockEyeblossomClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_eyeblossom_close"));
     }
 
-    default @Nullable SoundBase blockEyeblossomCloseLong() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockEyeblossomCloseLong() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_eyeblossom_close_long"));
     }
 
-    default @Nullable SoundBase blockEyeblossomIdle() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockEyeblossomIdle() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_eyeblossom_idle"));
     }
 
-    default @Nullable SoundBase blockEyeblossomOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockEyeblossomOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_eyeblossom_open"));
     }
 
-    default @Nullable SoundBase blockEyeblossomOpenLong() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockEyeblossomOpenLong() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_eyeblossom_open_long"));
     }
 
-    default @Nullable SoundBase blockFenceGateClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFenceGateClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_fence_gate_close"));
     }
 
-    default @Nullable SoundBase blockFenceGateOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFenceGateOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_fence_gate_open"));
     }
 
-    default @Nullable SoundBase blockFireAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFireAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_fire_ambient"));
     }
 
-    default @Nullable SoundBase blockFireExtinguish() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFireExtinguish() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_fire_extinguish"));
     }
 
-    default @Nullable SoundBase blockFireflyBushIdle() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFireflyBushIdle() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_firefly_bush_idle"));
     }
 
-    default @Nullable SoundBase blockFloweringAzaleaBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFloweringAzaleaBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_flowering_azalea_break"));
     }
 
-    default @Nullable SoundBase blockFloweringAzaleaFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFloweringAzaleaFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_flowering_azalea_fall"));
     }
 
-    default @Nullable SoundBase blockFloweringAzaleaHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFloweringAzaleaHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_flowering_azalea_hit"));
     }
 
-    default @Nullable SoundBase blockFloweringAzaleaPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFloweringAzaleaPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_flowering_azalea_place"));
     }
 
-    default @Nullable SoundBase blockFloweringAzaleaStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFloweringAzaleaStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_flowering_azalea_step"));
     }
 
-    default @Nullable SoundBase blockFroglightBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFroglightBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_froglight_break"));
     }
 
-    default @Nullable SoundBase blockFroglightFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFroglightFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_froglight_fall"));
     }
 
-    default @Nullable SoundBase blockFroglightHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFroglightHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_froglight_hit"));
     }
 
-    default @Nullable SoundBase blockFroglightPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFroglightPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_froglight_place"));
     }
 
-    default @Nullable SoundBase blockFroglightStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFroglightStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_froglight_step"));
     }
 
-    default @Nullable SoundBase blockFrogspawnBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFrogspawnBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_frogspawn_break"));
     }
 
-    default @Nullable SoundBase blockFrogspawnFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFrogspawnFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_frogspawn_fall"));
     }
 
-    default @Nullable SoundBase blockFrogspawnHatch() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFrogspawnHatch() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_frogspawn_hatch"));
     }
 
-    default @Nullable SoundBase blockFrogspawnHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFrogspawnHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_frogspawn_hit"));
     }
 
-    default @Nullable SoundBase blockFrogspawnPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFrogspawnPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_frogspawn_place"));
     }
 
-    default @Nullable SoundBase blockFrogspawnStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFrogspawnStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_frogspawn_step"));
     }
 
-    default @Nullable SoundBase blockFrostedIceBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFrostedIceBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_frosted_ice_break"));
     }
 
-    default @Nullable SoundBase blockFrostedIceFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFrostedIceFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_frosted_ice_fall"));
     }
 
-    default @Nullable SoundBase blockFrostedIceHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFrostedIceHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_frosted_ice_hit"));
     }
 
-    default @Nullable SoundBase blockFrostedIcePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFrostedIcePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_frosted_ice_place"));
     }
 
-    default @Nullable SoundBase blockFrostedIceStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFrostedIceStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_frosted_ice_step"));
     }
 
-    default @Nullable SoundBase blockFungusBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFungusBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_fungus_break"));
     }
 
-    default @Nullable SoundBase blockFungusFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFungusFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_fungus_fall"));
     }
 
-    default @Nullable SoundBase blockFungusHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFungusHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_fungus_hit"));
     }
 
-    default @Nullable SoundBase blockFungusPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFungusPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_fungus_place"));
     }
 
-    default @Nullable SoundBase blockFungusStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFungusStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_fungus_step"));
     }
 
-    default @Nullable SoundBase blockFurnaceFireCrackle() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockFurnaceFireCrackle() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_furnace_fire_crackle"));
     }
 
-    default @Nullable SoundBase blockGildedBlackstoneBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockGildedBlackstoneBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_gilded_blackstone_break"));
     }
 
-    default @Nullable SoundBase blockGildedBlackstoneFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockGildedBlackstoneFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_gilded_blackstone_fall"));
     }
 
-    default @Nullable SoundBase blockGildedBlackstoneHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockGildedBlackstoneHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_gilded_blackstone_hit"));
     }
 
-    default @Nullable SoundBase blockGildedBlackstonePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockGildedBlackstonePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_gilded_blackstone_place"));
     }
 
-    default @Nullable SoundBase blockGildedBlackstoneStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockGildedBlackstoneStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_gilded_blackstone_step"));
     }
 
-    default @Nullable SoundBase blockGlassBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockGlassBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_glass_break"));
     }
 
-    default @Nullable SoundBase blockGlassFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockGlassFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_glass_fall"));
     }
 
-    default @Nullable SoundBase blockGlassHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockGlassHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_glass_hit"));
     }
 
-    default @Nullable SoundBase blockGlassPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockGlassPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_glass_place"));
     }
 
-    default @Nullable SoundBase blockGlassStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockGlassStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_glass_step"));
     }
 
-    default @Nullable SoundBase blockGrassBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockGrassBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_grass_break"));
     }
 
-    default @Nullable SoundBase blockGrassFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockGrassFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_grass_fall"));
     }
 
-    default @Nullable SoundBase blockGrassHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockGrassHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_grass_hit"));
     }
 
-    default @Nullable SoundBase blockGrassPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockGrassPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_grass_place"));
     }
 
-    default @Nullable SoundBase blockGrassStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockGrassStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_grass_step"));
     }
 
-    default @Nullable SoundBase blockGravelBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockGravelBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_gravel_break"));
     }
 
-    default @Nullable SoundBase blockGravelFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockGravelFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_gravel_fall"));
     }
 
-    default @Nullable SoundBase blockGravelHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockGravelHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_gravel_hit"));
     }
 
-    default @Nullable SoundBase blockGravelPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockGravelPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_gravel_place"));
     }
 
-    default @Nullable SoundBase blockGravelStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockGravelStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_gravel_step"));
     }
 
-    default @Nullable SoundBase blockGrindstoneUse() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockGrindstoneUse() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_grindstone_use"));
     }
 
-    default @Nullable SoundBase blockGrowingPlantCrop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockGrowingPlantCrop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_growing_plant_crop"));
     }
 
-    default @Nullable SoundBase blockHangingRootsBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockHangingRootsBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_hanging_roots_break"));
     }
 
-    default @Nullable SoundBase blockHangingRootsFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockHangingRootsFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_hanging_roots_fall"));
     }
 
-    default @Nullable SoundBase blockHangingRootsHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockHangingRootsHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_hanging_roots_hit"));
     }
 
-    default @Nullable SoundBase blockHangingRootsPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockHangingRootsPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_hanging_roots_place"));
     }
 
-    default @Nullable SoundBase blockHangingRootsStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockHangingRootsStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_hanging_roots_step"));
     }
 
-    default @Nullable SoundBase blockHangingSignBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockHangingSignBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_hanging_sign_break"));
     }
 
-    default @Nullable SoundBase blockHangingSignFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockHangingSignFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_hanging_sign_fall"));
     }
 
-    default @Nullable SoundBase blockHangingSignHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockHangingSignHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_hanging_sign_hit"));
     }
 
-    default @Nullable SoundBase blockHangingSignPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockHangingSignPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_hanging_sign_place"));
     }
 
-    default @Nullable SoundBase blockHangingSignStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockHangingSignStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_hanging_sign_step"));
     }
 
-    default @Nullable SoundBase blockHangingSignWaxedInteractFail() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockHangingSignWaxedInteractFail() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_hanging_sign_waxed_interact_fail"));
     }
 
-    default @Nullable SoundBase blockHeavyCoreBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockHeavyCoreBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_heavy_core_break"));
     }
 
-    default @Nullable SoundBase blockHeavyCoreFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockHeavyCoreFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_heavy_core_fall"));
     }
 
-    default @Nullable SoundBase blockHeavyCoreHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockHeavyCoreHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_heavy_core_hit"));
     }
 
-    default @Nullable SoundBase blockHeavyCorePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockHeavyCorePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_heavy_core_place"));
     }
 
-    default @Nullable SoundBase blockHeavyCoreStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockHeavyCoreStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_heavy_core_step"));
     }
 
-    default @Nullable SoundBase blockHoneyBlockBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockHoneyBlockBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_honey_block_break"));
     }
 
-    default @Nullable SoundBase blockHoneyBlockFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockHoneyBlockFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_honey_block_fall"));
     }
 
-    default @Nullable SoundBase blockHoneyBlockHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockHoneyBlockHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_honey_block_hit"));
     }
 
-    default @Nullable SoundBase blockHoneyBlockPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockHoneyBlockPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_honey_block_place"));
     }
 
-    default @Nullable SoundBase blockHoneyBlockSlide() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockHoneyBlockSlide() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_honey_block_slide"));
     }
 
-    default @Nullable SoundBase blockHoneyBlockStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockHoneyBlockStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_honey_block_step"));
     }
 
-    default @Nullable SoundBase blockIceAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIceAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ice_ambient"));
     }
 
-    default @Nullable SoundBase blockIceBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIceBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ice_break"));
     }
 
-    default @Nullable SoundBase blockIceFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIceFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ice_fall"));
     }
 
-    default @Nullable SoundBase blockIceHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIceHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ice_hit"));
     }
 
-    default @Nullable SoundBase blockIcePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIcePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ice_place"));
     }
 
-    default @Nullable SoundBase blockIceStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIceStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ice_step"));
     }
 
-    default @Nullable SoundBase blockIceCrystalAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIceCrystalAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ice_crystal_ambient"));
     }
 
-    default @Nullable SoundBase blockIceCrystalBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIceCrystalBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ice_crystal_break"));
     }
 
-    default @Nullable SoundBase blockIceCrystalFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIceCrystalFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ice_crystal_fall"));
     }
 
-    default @Nullable SoundBase blockIceCrystalHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIceCrystalHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ice_crystal_hit"));
     }
 
-    default @Nullable SoundBase blockIceCrystalPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIceCrystalPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ice_crystal_place"));
     }
 
-    default @Nullable SoundBase blockIceCrystalStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIceCrystalStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ice_crystal_step"));
     }
 
-    default @Nullable SoundBase blockIcicleBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIcicleBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_icicle_break"));
     }
 
-    default @Nullable SoundBase blockIcicleFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIcicleFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_icicle_fall"));
     }
 
-    default @Nullable SoundBase blockIcicleHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIcicleHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_icicle_hit"));
     }
 
-    default @Nullable SoundBase blockIcicleLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIcicleLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_icicle_land"));
     }
 
-    default @Nullable SoundBase blockIciclePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIciclePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_icicle_place"));
     }
 
-    default @Nullable SoundBase blockIcicleStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIcicleStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_icicle_step"));
     }
 
-    default @Nullable SoundBase blockIronBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIronBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_iron_break"));
     }
 
-    default @Nullable SoundBase blockIronFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIronFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_iron_fall"));
     }
 
-    default @Nullable SoundBase blockIronHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIronHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_iron_hit"));
     }
 
-    default @Nullable SoundBase blockIronPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIronPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_iron_place"));
     }
 
-    default @Nullable SoundBase blockIronStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIronStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_iron_step"));
     }
 
-    default @Nullable SoundBase blockIronDoorClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIronDoorClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_iron_door_close"));
     }
 
-    default @Nullable SoundBase blockIronDoorOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIronDoorOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_iron_door_open"));
     }
 
-    default @Nullable SoundBase blockIronTrapdoorClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIronTrapdoorClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_iron_trapdoor_close"));
     }
 
-    default @Nullable SoundBase blockIronTrapdoorOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockIronTrapdoorOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_iron_trapdoor_open"));
     }
 
-    default @Nullable SoundBase blockLadderBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLadderBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ladder_break"));
     }
 
-    default @Nullable SoundBase blockLadderFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLadderFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ladder_fall"));
     }
 
-    default @Nullable SoundBase blockLadderHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLadderHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ladder_hit"));
     }
 
-    default @Nullable SoundBase blockLadderPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLadderPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ladder_place"));
     }
 
-    default @Nullable SoundBase blockLadderStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLadderStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_ladder_step"));
     }
 
-    default @Nullable SoundBase blockLanternBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLanternBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_lantern_break"));
     }
 
-    default @Nullable SoundBase blockLanternFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLanternFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_lantern_fall"));
     }
 
-    default @Nullable SoundBase blockLanternHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLanternHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_lantern_hit"));
     }
 
-    default @Nullable SoundBase blockLanternPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLanternPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_lantern_place"));
     }
 
-    default @Nullable SoundBase blockLanternStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLanternStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_lantern_step"));
     }
 
-    default @Nullable SoundBase blockLargeAmethystBudBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLargeAmethystBudBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_large_amethyst_bud_break"));
     }
 
-    default @Nullable SoundBase blockLargeAmethystBudPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLargeAmethystBudPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_large_amethyst_bud_place"));
     }
 
-    default @Nullable SoundBase blockLavaAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLavaAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_lava_ambient"));
     }
 
-    default @Nullable SoundBase blockLavaExtinguish() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLavaExtinguish() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_lava_extinguish"));
     }
 
-    default @Nullable SoundBase blockLavaPop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLavaPop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_lava_pop"));
     }
 
-    default @Nullable SoundBase blockLeafLitterBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLeafLitterBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_leaf_litter_break"));
     }
 
-    default @Nullable SoundBase blockLeafLitterFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLeafLitterFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_leaf_litter_fall"));
     }
 
-    default @Nullable SoundBase blockLeafLitterHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLeafLitterHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_leaf_litter_hit"));
     }
 
-    default @Nullable SoundBase blockLeafLitterPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLeafLitterPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_leaf_litter_place"));
     }
 
-    default @Nullable SoundBase blockLeafLitterStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLeafLitterStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_leaf_litter_step"));
     }
 
-    default @Nullable SoundBase blockLeverClick() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLeverClick() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_lever_click"));
     }
 
-    default @Nullable SoundBase blockLilyPadPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLilyPadPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_lily_pad_place"));
     }
 
-    default @Nullable SoundBase blockLodestoneBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLodestoneBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_lodestone_break"));
     }
 
-    default @Nullable SoundBase blockLodestoneFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLodestoneFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_lodestone_fall"));
     }
 
-    default @Nullable SoundBase blockLodestoneHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLodestoneHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_lodestone_hit"));
     }
 
-    default @Nullable SoundBase blockLodestonePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLodestonePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_lodestone_place"));
     }
 
-    default @Nullable SoundBase blockLodestoneStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockLodestoneStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_lodestone_step"));
     }
 
-    default @Nullable SoundBase blockMangroveRootsBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMangroveRootsBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_mangrove_roots_break"));
     }
 
-    default @Nullable SoundBase blockMangroveRootsFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMangroveRootsFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_mangrove_roots_fall"));
     }
 
-    default @Nullable SoundBase blockMangroveRootsHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMangroveRootsHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_mangrove_roots_hit"));
     }
 
-    default @Nullable SoundBase blockMangroveRootsPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMangroveRootsPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_mangrove_roots_place"));
     }
 
-    default @Nullable SoundBase blockMangroveRootsStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMangroveRootsStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_mangrove_roots_step"));
     }
 
-    default @Nullable SoundBase blockMediumAmethystBudBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMediumAmethystBudBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_medium_amethyst_bud_break"));
     }
 
-    default @Nullable SoundBase blockMediumAmethystBudPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMediumAmethystBudPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_medium_amethyst_bud_place"));
     }
 
-    default @Nullable SoundBase blockMetalBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMetalBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_metal_break"));
     }
 
-    default @Nullable SoundBase blockMetalFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMetalFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_metal_fall"));
     }
 
-    default @Nullable SoundBase blockMetalHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMetalHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_metal_hit"));
     }
 
-    default @Nullable SoundBase blockMetalPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMetalPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_metal_place"));
     }
 
-    default @Nullable SoundBase blockMetalStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMetalStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_metal_step"));
     }
 
-    default @Nullable SoundBase blockMetalPressurePlateClickOff() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMetalPressurePlateClickOff() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_metal_pressure_plate_click_off"));
     }
 
-    default @Nullable SoundBase blockMetalPressurePlateClickOn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMetalPressurePlateClickOn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_metal_pressure_plate_click_on"));
     }
 
-    default @Nullable SoundBase blockMossBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMossBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_moss_break"));
     }
 
-    default @Nullable SoundBase blockMossFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMossFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_moss_fall"));
     }
 
-    default @Nullable SoundBase blockMossHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMossHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_moss_hit"));
     }
 
-    default @Nullable SoundBase blockMossPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMossPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_moss_place"));
     }
 
-    default @Nullable SoundBase blockMossStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMossStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_moss_step"));
     }
 
-    default @Nullable SoundBase blockMossCarpetBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMossCarpetBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_moss_carpet_break"));
     }
 
-    default @Nullable SoundBase blockMossCarpetFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMossCarpetFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_moss_carpet_fall"));
     }
 
-    default @Nullable SoundBase blockMossCarpetHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMossCarpetHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_moss_carpet_hit"));
     }
 
-    default @Nullable SoundBase blockMossCarpetPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMossCarpetPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_moss_carpet_place"));
     }
 
-    default @Nullable SoundBase blockMossCarpetStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMossCarpetStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_moss_carpet_step"));
     }
 
-    default @Nullable SoundBase blockMudBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMudBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_mud_break"));
     }
 
-    default @Nullable SoundBase blockMudFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMudFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_mud_fall"));
     }
 
-    default @Nullable SoundBase blockMudHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMudHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_mud_hit"));
     }
 
-    default @Nullable SoundBase blockMudPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMudPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_mud_place"));
     }
 
-    default @Nullable SoundBase blockMudStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMudStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_mud_step"));
     }
 
-    default @Nullable SoundBase blockMudBricksBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMudBricksBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_mud_bricks_break"));
     }
 
-    default @Nullable SoundBase blockMudBricksFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMudBricksFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_mud_bricks_fall"));
     }
 
-    default @Nullable SoundBase blockMudBricksHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMudBricksHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_mud_bricks_hit"));
     }
 
-    default @Nullable SoundBase blockMudBricksPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMudBricksPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_mud_bricks_place"));
     }
 
-    default @Nullable SoundBase blockMudBricksStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMudBricksStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_mud_bricks_step"));
     }
 
-    default @Nullable SoundBase blockMuddyMangroveRootsBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMuddyMangroveRootsBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_muddy_mangrove_roots_break"));
     }
 
-    default @Nullable SoundBase blockMuddyMangroveRootsFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMuddyMangroveRootsFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_muddy_mangrove_roots_fall"));
     }
 
-    default @Nullable SoundBase blockMuddyMangroveRootsHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMuddyMangroveRootsHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_muddy_mangrove_roots_hit"));
     }
 
-    default @Nullable SoundBase blockMuddyMangroveRootsPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMuddyMangroveRootsPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_muddy_mangrove_roots_place"));
     }
 
-    default @Nullable SoundBase blockMuddyMangroveRootsStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockMuddyMangroveRootsStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_muddy_mangrove_roots_step"));
     }
 
-    default @Nullable SoundBase blockNetherBricksBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherBricksBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_bricks_break"));
     }
 
-    default @Nullable SoundBase blockNetherBricksFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherBricksFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_bricks_fall"));
     }
 
-    default @Nullable SoundBase blockNetherBricksHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherBricksHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_bricks_hit"));
     }
 
-    default @Nullable SoundBase blockNetherBricksPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherBricksPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_bricks_place"));
     }
 
-    default @Nullable SoundBase blockNetherBricksStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherBricksStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_bricks_step"));
     }
 
-    default @Nullable SoundBase blockNetherGoldOreBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherGoldOreBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_gold_ore_break"));
     }
 
-    default @Nullable SoundBase blockNetherGoldOreFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherGoldOreFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_gold_ore_fall"));
     }
 
-    default @Nullable SoundBase blockNetherGoldOreHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherGoldOreHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_gold_ore_hit"));
     }
 
-    default @Nullable SoundBase blockNetherGoldOrePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherGoldOrePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_gold_ore_place"));
     }
 
-    default @Nullable SoundBase blockNetherGoldOreStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherGoldOreStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_gold_ore_step"));
     }
 
-    default @Nullable SoundBase blockNetherOreBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherOreBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_ore_break"));
     }
 
-    default @Nullable SoundBase blockNetherOreFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherOreFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_ore_fall"));
     }
 
-    default @Nullable SoundBase blockNetherOreHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherOreHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_ore_hit"));
     }
 
-    default @Nullable SoundBase blockNetherOrePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherOrePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_ore_place"));
     }
 
-    default @Nullable SoundBase blockNetherOreStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherOreStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_ore_step"));
     }
 
-    default @Nullable SoundBase blockNetherSproutsBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherSproutsBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_sprouts_break"));
     }
 
-    default @Nullable SoundBase blockNetherSproutsFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherSproutsFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_sprouts_fall"));
     }
 
-    default @Nullable SoundBase blockNetherSproutsHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherSproutsHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_sprouts_hit"));
     }
 
-    default @Nullable SoundBase blockNetherSproutsPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherSproutsPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_sprouts_place"));
     }
 
-    default @Nullable SoundBase blockNetherSproutsStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherSproutsStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_sprouts_step"));
     }
 
-    default @Nullable SoundBase blockNetherWartBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherWartBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_wart_break"));
     }
 
-    default @Nullable SoundBase blockNetherWoodBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherWoodBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_wood_break"));
     }
 
-    default @Nullable SoundBase blockNetherWoodFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherWoodFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_wood_fall"));
     }
 
-    default @Nullable SoundBase blockNetherWoodHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherWoodHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_wood_hit"));
     }
 
-    default @Nullable SoundBase blockNetherWoodPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherWoodPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_wood_place"));
     }
 
-    default @Nullable SoundBase blockNetherWoodStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherWoodStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_wood_step"));
     }
 
-    default @Nullable SoundBase blockNetherWoodButtonClickOff() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherWoodButtonClickOff() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_wood_button_click_off"));
     }
 
-    default @Nullable SoundBase blockNetherWoodButtonClickOn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherWoodButtonClickOn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_wood_button_click_on"));
     }
 
-    default @Nullable SoundBase blockNetherWoodDoorClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherWoodDoorClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_wood_door_close"));
     }
 
-    default @Nullable SoundBase blockNetherWoodDoorOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherWoodDoorOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_wood_door_open"));
     }
 
-    default @Nullable SoundBase blockNetherWoodFenceGateClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherWoodFenceGateClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_wood_fence_gate_close"));
     }
 
-    default @Nullable SoundBase blockNetherWoodFenceGateOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherWoodFenceGateOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_wood_fence_gate_open"));
     }
 
-    default @Nullable SoundBase blockNetherWoodHangingSignBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherWoodHangingSignBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_wood_hanging_sign_break"));
     }
 
-    default @Nullable SoundBase blockNetherWoodHangingSignFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherWoodHangingSignFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_wood_hanging_sign_fall"));
     }
 
-    default @Nullable SoundBase blockNetherWoodHangingSignHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherWoodHangingSignHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_wood_hanging_sign_hit"));
     }
 
-    default @Nullable SoundBase blockNetherWoodHangingSignPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherWoodHangingSignPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_wood_hanging_sign_place"));
     }
 
-    default @Nullable SoundBase blockNetherWoodHangingSignStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherWoodHangingSignStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_wood_hanging_sign_step"));
     }
 
-    default @Nullable SoundBase blockNetherWoodPressurePlateClickOff() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherWoodPressurePlateClickOff() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_wood_pressure_plate_click_off"));
     }
 
-    default @Nullable SoundBase blockNetherWoodPressurePlateClickOn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherWoodPressurePlateClickOn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_wood_pressure_plate_click_on"));
     }
 
-    default @Nullable SoundBase blockNetherWoodTrapdoorClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherWoodTrapdoorClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_wood_trapdoor_close"));
     }
 
-    default @Nullable SoundBase blockNetherWoodTrapdoorOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherWoodTrapdoorOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nether_wood_trapdoor_open"));
     }
 
-    default @Nullable SoundBase blockNetheriteBlockBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetheriteBlockBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_netherite_block_break"));
     }
 
-    default @Nullable SoundBase blockNetheriteBlockFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetheriteBlockFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_netherite_block_fall"));
     }
 
-    default @Nullable SoundBase blockNetheriteBlockHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetheriteBlockHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_netherite_block_hit"));
     }
 
-    default @Nullable SoundBase blockNetheriteBlockPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetheriteBlockPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_netherite_block_place"));
     }
 
-    default @Nullable SoundBase blockNetheriteBlockStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetheriteBlockStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_netherite_block_step"));
     }
 
-    default @Nullable SoundBase blockNetherrackBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherrackBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_netherrack_break"));
     }
 
-    default @Nullable SoundBase blockNetherrackFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherrackFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_netherrack_fall"));
     }
 
-    default @Nullable SoundBase blockNetherrackHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherrackHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_netherrack_hit"));
     }
 
-    default @Nullable SoundBase blockNetherrackPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherrackPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_netherrack_place"));
     }
 
-    default @Nullable SoundBase blockNetherrackStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNetherrackStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_netherrack_step"));
     }
 
-    default @Nullable SoundBase blockNoteBlockBanjo() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockBanjo() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_banjo"));
     }
 
-    default @Nullable SoundBase blockNoteBlockBasedrum() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockBasedrum() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_basedrum"));
     }
 
-    default @Nullable SoundBase blockNoteBlockBass() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockBass() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_bass"));
     }
 
-    default @Nullable SoundBase blockNoteBlockBell() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockBell() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_bell"));
     }
 
-    default @Nullable SoundBase blockNoteBlockBit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockBit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_bit"));
     }
 
-    default @Nullable SoundBase blockNoteBlockChime() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockChime() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_chime"));
     }
 
-    default @Nullable SoundBase blockNoteBlockCowBell() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockCowBell() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_cow_bell"));
     }
 
-    default @Nullable SoundBase blockNoteBlockDidgeridoo() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockDidgeridoo() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_didgeridoo"));
     }
 
-    default @Nullable SoundBase blockNoteBlockFlute() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockFlute() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_flute"));
     }
 
-    default @Nullable SoundBase blockNoteBlockGuitar() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockGuitar() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_guitar"));
     }
 
-    default @Nullable SoundBase blockNoteBlockHarp() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockHarp() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_harp"));
     }
 
-    default @Nullable SoundBase blockNoteBlockHat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockHat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_hat"));
     }
 
-    default @Nullable SoundBase blockNoteBlockImitateCreeper() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockImitateCreeper() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_imitate_creeper"));
     }
 
-    default @Nullable SoundBase blockNoteBlockImitateEnderDragon() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockImitateEnderDragon() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_imitate_ender_dragon"));
     }
 
-    default @Nullable SoundBase blockNoteBlockImitatePiglin() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockImitatePiglin() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_imitate_piglin"));
     }
 
-    default @Nullable SoundBase blockNoteBlockImitateSkeleton() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockImitateSkeleton() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_imitate_skeleton"));
     }
 
-    default @Nullable SoundBase blockNoteBlockImitateWitherSkeleton() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockImitateWitherSkeleton() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_imitate_wither_skeleton"));
     }
 
-    default @Nullable SoundBase blockNoteBlockImitateZombie() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockImitateZombie() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_imitate_zombie"));
     }
 
-    default @Nullable SoundBase blockNoteBlockIronXylophone() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockIronXylophone() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_iron_xylophone"));
     }
 
-    default @Nullable SoundBase blockNoteBlockPling() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockPling() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_pling"));
     }
 
-    default @Nullable SoundBase blockNoteBlockSnare() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockSnare() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_snare"));
     }
 
-    default @Nullable SoundBase blockNoteBlockTrumpet() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockTrumpet() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_trumpet"));
     }
 
-    default @Nullable SoundBase blockNoteBlockTrumpetExposed() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockTrumpetExposed() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_trumpet_exposed"));
     }
 
-    default @Nullable SoundBase blockNoteBlockTrumpetOxidized() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockTrumpetOxidized() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_trumpet_oxidized"));
     }
 
-    default @Nullable SoundBase blockNoteBlockTrumpetWeathered() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockTrumpetWeathered() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_trumpet_weathered"));
     }
 
-    default @Nullable SoundBase blockNoteBlockXylophone() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNoteBlockXylophone() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_note_block_xylophone"));
     }
 
-    default @Nullable SoundBase blockNyliumBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNyliumBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nylium_break"));
     }
 
-    default @Nullable SoundBase blockNyliumFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNyliumFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nylium_fall"));
     }
 
-    default @Nullable SoundBase blockNyliumHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNyliumHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nylium_hit"));
     }
 
-    default @Nullable SoundBase blockNyliumPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNyliumPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nylium_place"));
     }
 
-    default @Nullable SoundBase blockNyliumStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockNyliumStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_nylium_step"));
     }
 
-    default @Nullable SoundBase blockPackedIceBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPackedIceBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_packed_ice_break"));
     }
 
-    default @Nullable SoundBase blockPackedIceFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPackedIceFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_packed_ice_fall"));
     }
 
-    default @Nullable SoundBase blockPackedIceHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPackedIceHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_packed_ice_hit"));
     }
 
-    default @Nullable SoundBase blockPackedIcePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPackedIcePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_packed_ice_place"));
     }
 
-    default @Nullable SoundBase blockPackedIceStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPackedIceStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_packed_ice_step"));
     }
 
-    default @Nullable SoundBase blockPackedMudBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPackedMudBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_packed_mud_break"));
     }
 
-    default @Nullable SoundBase blockPackedMudFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPackedMudFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_packed_mud_fall"));
     }
 
-    default @Nullable SoundBase blockPackedMudHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPackedMudHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_packed_mud_hit"));
     }
 
-    default @Nullable SoundBase blockPackedMudPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPackedMudPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_packed_mud_place"));
     }
 
-    default @Nullable SoundBase blockPackedMudStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPackedMudStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_packed_mud_step"));
     }
 
-    default @Nullable SoundBase blockPaleHangingMossIdle() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPaleHangingMossIdle() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_pale_hanging_moss_idle"));
     }
 
-    default @Nullable SoundBase blockPinkPetalsBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPinkPetalsBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_pink_petals_break"));
     }
 
-    default @Nullable SoundBase blockPinkPetalsFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPinkPetalsFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_pink_petals_fall"));
     }
 
-    default @Nullable SoundBase blockPinkPetalsHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPinkPetalsHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_pink_petals_hit"));
     }
 
-    default @Nullable SoundBase blockPinkPetalsPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPinkPetalsPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_pink_petals_place"));
     }
 
-    default @Nullable SoundBase blockPinkPetalsStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPinkPetalsStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_pink_petals_step"));
     }
 
-    default @Nullable SoundBase blockPistonContract() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPistonContract() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_piston_contract"));
     }
 
-    default @Nullable SoundBase blockPistonExtend() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPistonExtend() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_piston_extend"));
     }
 
-    default @Nullable SoundBase blockPointedDripstoneBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPointedDripstoneBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_pointed_dripstone_break"));
     }
 
-    default @Nullable SoundBase blockPointedDripstoneDripLava() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPointedDripstoneDripLava() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_pointed_dripstone_drip_lava"));
     }
 
-    default @Nullable SoundBase blockPointedDripstoneDripLavaIntoCauldron() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPointedDripstoneDripLavaIntoCauldron() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_pointed_dripstone_drip_lava_into_cauldron"));
     }
 
-    default @Nullable SoundBase blockPointedDripstoneDripWater() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPointedDripstoneDripWater() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_pointed_dripstone_drip_water"));
     }
 
-    default @Nullable SoundBase blockPointedDripstoneDripWaterIntoCauldron() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPointedDripstoneDripWaterIntoCauldron() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_pointed_dripstone_drip_water_into_cauldron"));
     }
 
-    default @Nullable SoundBase blockPointedDripstoneFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPointedDripstoneFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_pointed_dripstone_fall"));
     }
 
-    default @Nullable SoundBase blockPointedDripstoneHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPointedDripstoneHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_pointed_dripstone_hit"));
     }
 
-    default @Nullable SoundBase blockPointedDripstoneLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPointedDripstoneLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_pointed_dripstone_land"));
     }
 
-    default @Nullable SoundBase blockPointedDripstonePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPointedDripstonePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_pointed_dripstone_place"));
     }
 
-    default @Nullable SoundBase blockPointedDripstoneStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPointedDripstoneStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_pointed_dripstone_step"));
     }
 
-    default @Nullable SoundBase blockPolishedDeepslateBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPolishedDeepslateBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_polished_deepslate_break"));
     }
 
-    default @Nullable SoundBase blockPolishedDeepslateFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPolishedDeepslateFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_polished_deepslate_fall"));
     }
 
-    default @Nullable SoundBase blockPolishedDeepslateHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPolishedDeepslateHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_polished_deepslate_hit"));
     }
 
-    default @Nullable SoundBase blockPolishedDeepslatePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPolishedDeepslatePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_polished_deepslate_place"));
     }
 
-    default @Nullable SoundBase blockPolishedDeepslateStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPolishedDeepslateStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_polished_deepslate_step"));
     }
 
-    default @Nullable SoundBase blockPolishedTuffBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPolishedTuffBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_polished_tuff_break"));
     }
 
-    default @Nullable SoundBase blockPolishedTuffFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPolishedTuffFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_polished_tuff_fall"));
     }
 
-    default @Nullable SoundBase blockPolishedTuffHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPolishedTuffHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_polished_tuff_hit"));
     }
 
-    default @Nullable SoundBase blockPolishedTuffPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPolishedTuffPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_polished_tuff_place"));
     }
 
-    default @Nullable SoundBase blockPolishedTuffStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPolishedTuffStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_polished_tuff_step"));
     }
 
-    default @Nullable SoundBase blockPoplarLeavesAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPoplarLeavesAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_poplar_leaves_ambient"));
     }
 
-    default @Nullable SoundBase blockPoplarLeavesBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPoplarLeavesBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_poplar_leaves_break"));
     }
 
-    default @Nullable SoundBase blockPoplarLeavesFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPoplarLeavesFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_poplar_leaves_fall"));
     }
 
-    default @Nullable SoundBase blockPoplarLeavesHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPoplarLeavesHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_poplar_leaves_hit"));
     }
 
-    default @Nullable SoundBase blockPoplarLeavesPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPoplarLeavesPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_poplar_leaves_place"));
     }
 
-    default @Nullable SoundBase blockPoplarLeavesStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPoplarLeavesStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_poplar_leaves_step"));
     }
 
-    default @Nullable SoundBase blockPortalAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPortalAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_portal_ambient"));
     }
 
-    default @Nullable SoundBase blockPortalTravel() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPortalTravel() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_portal_travel"));
     }
 
-    default @Nullable SoundBase blockPortalTrigger() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPortalTrigger() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_portal_trigger"));
     }
 
-    default @Nullable SoundBase blockPotentSulfurBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPotentSulfurBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_potent_sulfur_break"));
     }
 
-    default @Nullable SoundBase blockPotentSulfurFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPotentSulfurFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_potent_sulfur_fall"));
     }
 
-    default @Nullable SoundBase blockPotentSulfurGeyserContinuousEruption() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPotentSulfurGeyserContinuousEruption() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_potent_sulfur_geyser_continuous_eruption"));
     }
 
-    default @Nullable SoundBase blockPotentSulfurGeyserContinuousEruptionActive() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPotentSulfurGeyserContinuousEruptionActive() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_potent_sulfur_geyser_continuous_eruption_active"));
     }
 
-    default @Nullable SoundBase blockPotentSulfurGeyserEruption() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPotentSulfurGeyserEruption() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_potent_sulfur_geyser_eruption"));
     }
 
-    default @Nullable SoundBase blockPotentSulfurGeyserEruptionActive() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPotentSulfurGeyserEruptionActive() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_potent_sulfur_geyser_eruption_active"));
     }
 
-    default @Nullable SoundBase blockPotentSulfurHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPotentSulfurHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_potent_sulfur_hit"));
     }
 
-    default @Nullable SoundBase blockPotentSulfurNoxiousGas() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPotentSulfurNoxiousGas() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_potent_sulfur_noxious_gas"));
     }
 
-    default @Nullable SoundBase blockPotentSulfurPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPotentSulfurPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_potent_sulfur_place"));
     }
 
-    default @Nullable SoundBase blockPotentSulfurStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPotentSulfurStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_potent_sulfur_step"));
     }
 
-    default @Nullable SoundBase blockPowderSnowBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPowderSnowBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_powder_snow_break"));
     }
 
-    default @Nullable SoundBase blockPowderSnowFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPowderSnowFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_powder_snow_fall"));
     }
 
-    default @Nullable SoundBase blockPowderSnowHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPowderSnowHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_powder_snow_hit"));
     }
 
-    default @Nullable SoundBase blockPowderSnowPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPowderSnowPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_powder_snow_place"));
     }
 
-    default @Nullable SoundBase blockPowderSnowStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPowderSnowStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_powder_snow_step"));
     }
 
-    default @Nullable SoundBase blockPumpkinCarve() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockPumpkinCarve() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_pumpkin_carve"));
     }
 
-    default @Nullable SoundBase blockRedShrubBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockRedShrubBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_red_shrub_break"));
     }
 
-    default @Nullable SoundBase blockRedShrubPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockRedShrubPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_red_shrub_place"));
     }
 
-    default @Nullable SoundBase blockRedstoneTorchBurnout() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockRedstoneTorchBurnout() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_redstone_torch_burnout"));
     }
 
-    default @Nullable SoundBase blockResinBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockResinBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_resin_break"));
     }
 
-    default @Nullable SoundBase blockResinFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockResinFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_resin_fall"));
     }
 
-    default @Nullable SoundBase blockResinPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockResinPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_resin_place"));
     }
 
-    default @Nullable SoundBase blockResinStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockResinStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_resin_step"));
     }
 
-    default @Nullable SoundBase blockResinBricksBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockResinBricksBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_resin_bricks_break"));
     }
 
-    default @Nullable SoundBase blockResinBricksFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockResinBricksFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_resin_bricks_fall"));
     }
 
-    default @Nullable SoundBase blockResinBricksHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockResinBricksHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_resin_bricks_hit"));
     }
 
-    default @Nullable SoundBase blockResinBricksPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockResinBricksPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_resin_bricks_place"));
     }
 
-    default @Nullable SoundBase blockResinBricksStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockResinBricksStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_resin_bricks_step"));
     }
 
-    default @Nullable SoundBase blockRespawnAnchorAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockRespawnAnchorAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_respawn_anchor_ambient"));
     }
 
-    default @Nullable SoundBase blockRespawnAnchorCharge() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockRespawnAnchorCharge() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_respawn_anchor_charge"));
     }
 
-    default @Nullable SoundBase blockRespawnAnchorDeplete() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockRespawnAnchorDeplete() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_respawn_anchor_deplete"));
     }
 
-    default @Nullable SoundBase blockRespawnAnchorSetSpawn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockRespawnAnchorSetSpawn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_respawn_anchor_set_spawn"));
     }
 
-    default @Nullable SoundBase blockRootedDirtBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockRootedDirtBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_rooted_dirt_break"));
     }
 
-    default @Nullable SoundBase blockRootedDirtFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockRootedDirtFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_rooted_dirt_fall"));
     }
 
-    default @Nullable SoundBase blockRootedDirtHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockRootedDirtHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_rooted_dirt_hit"));
     }
 
-    default @Nullable SoundBase blockRootedDirtPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockRootedDirtPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_rooted_dirt_place"));
     }
 
-    default @Nullable SoundBase blockRootedDirtStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockRootedDirtStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_rooted_dirt_step"));
     }
 
-    default @Nullable SoundBase blockRootsBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockRootsBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_roots_break"));
     }
 
-    default @Nullable SoundBase blockRootsFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockRootsFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_roots_fall"));
     }
 
-    default @Nullable SoundBase blockRootsHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockRootsHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_roots_hit"));
     }
 
-    default @Nullable SoundBase blockRootsPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockRootsPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_roots_place"));
     }
 
-    default @Nullable SoundBase blockRootsStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockRootsStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_roots_step"));
     }
 
-    default @Nullable SoundBase blockSandBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSandBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sand_break"));
     }
 
-    default @Nullable SoundBase blockSandFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSandFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sand_fall"));
     }
 
-    default @Nullable SoundBase blockSandHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSandHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sand_hit"));
     }
 
-    default @Nullable SoundBase blockSandIdle() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSandIdle() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sand_idle"));
     }
 
-    default @Nullable SoundBase blockSandPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSandPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sand_place"));
     }
 
-    default @Nullable SoundBase blockSandStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSandStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sand_step"));
     }
 
-    default @Nullable SoundBase blockScaffoldingBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockScaffoldingBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_scaffolding_break"));
     }
 
-    default @Nullable SoundBase blockScaffoldingFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockScaffoldingFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_scaffolding_fall"));
     }
 
-    default @Nullable SoundBase blockScaffoldingHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockScaffoldingHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_scaffolding_hit"));
     }
 
-    default @Nullable SoundBase blockScaffoldingPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockScaffoldingPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_scaffolding_place"));
     }
 
-    default @Nullable SoundBase blockScaffoldingStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockScaffoldingStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_scaffolding_step"));
     }
 
-    default @Nullable SoundBase blockSculkBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_break"));
     }
 
-    default @Nullable SoundBase blockSculkCharge() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkCharge() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_charge"));
     }
 
-    default @Nullable SoundBase blockSculkFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_fall"));
     }
 
-    default @Nullable SoundBase blockSculkHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_hit"));
     }
 
-    default @Nullable SoundBase blockSculkPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_place"));
     }
 
-    default @Nullable SoundBase blockSculkSpread() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkSpread() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_spread"));
     }
 
-    default @Nullable SoundBase blockSculkStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_step"));
     }
 
-    default @Nullable SoundBase blockSculkCatalystBloom() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkCatalystBloom() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_catalyst_bloom"));
     }
 
-    default @Nullable SoundBase blockSculkCatalystBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkCatalystBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_catalyst_break"));
     }
 
-    default @Nullable SoundBase blockSculkCatalystFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkCatalystFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_catalyst_fall"));
     }
 
-    default @Nullable SoundBase blockSculkCatalystHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkCatalystHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_catalyst_hit"));
     }
 
-    default @Nullable SoundBase blockSculkCatalystPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkCatalystPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_catalyst_place"));
     }
 
-    default @Nullable SoundBase blockSculkCatalystStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkCatalystStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_catalyst_step"));
     }
 
-    default @Nullable SoundBase blockSculkSensorBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkSensorBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_sensor_break"));
     }
 
-    default @Nullable SoundBase blockSculkSensorClicking() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkSensorClicking() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_sensor_clicking"));
     }
 
-    default @Nullable SoundBase blockSculkSensorClickingStop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkSensorClickingStop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_sensor_clicking_stop"));
     }
 
-    default @Nullable SoundBase blockSculkSensorFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkSensorFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_sensor_fall"));
     }
 
-    default @Nullable SoundBase blockSculkSensorHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkSensorHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_sensor_hit"));
     }
 
-    default @Nullable SoundBase blockSculkSensorPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkSensorPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_sensor_place"));
     }
 
-    default @Nullable SoundBase blockSculkSensorStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkSensorStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_sensor_step"));
     }
 
-    default @Nullable SoundBase blockSculkShriekerBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkShriekerBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_shrieker_break"));
     }
 
-    default @Nullable SoundBase blockSculkShriekerFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkShriekerFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_shrieker_fall"));
     }
 
-    default @Nullable SoundBase blockSculkShriekerHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkShriekerHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_shrieker_hit"));
     }
 
-    default @Nullable SoundBase blockSculkShriekerPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkShriekerPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_shrieker_place"));
     }
 
-    default @Nullable SoundBase blockSculkShriekerShriek() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkShriekerShriek() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_shrieker_shriek"));
     }
 
-    default @Nullable SoundBase blockSculkShriekerStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkShriekerStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_shrieker_step"));
     }
 
-    default @Nullable SoundBase blockSculkVeinBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkVeinBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_vein_break"));
     }
 
-    default @Nullable SoundBase blockSculkVeinFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkVeinFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_vein_fall"));
     }
 
-    default @Nullable SoundBase blockSculkVeinHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkVeinHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_vein_hit"));
     }
 
-    default @Nullable SoundBase blockSculkVeinPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkVeinPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_vein_place"));
     }
 
-    default @Nullable SoundBase blockSculkVeinStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSculkVeinStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sculk_vein_step"));
     }
 
-    default @Nullable SoundBase blockShelfActivate() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShelfActivate() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shelf_activate"));
     }
 
-    default @Nullable SoundBase blockShelfBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShelfBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shelf_break"));
     }
 
-    default @Nullable SoundBase blockShelfDeactivate() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShelfDeactivate() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shelf_deactivate"));
     }
 
-    default @Nullable SoundBase blockShelfFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShelfFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shelf_fall"));
     }
 
-    default @Nullable SoundBase blockShelfHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShelfHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shelf_hit"));
     }
 
-    default @Nullable SoundBase blockShelfMultiSwap() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShelfMultiSwap() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shelf_multi_swap"));
     }
 
-    default @Nullable SoundBase blockShelfPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShelfPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shelf_place"));
     }
 
-    default @Nullable SoundBase blockShelfPlaceItem() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShelfPlaceItem() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shelf_place_item"));
     }
 
-    default @Nullable SoundBase blockShelfSingleSwap() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShelfSingleSwap() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shelf_single_swap"));
     }
 
-    default @Nullable SoundBase blockShelfStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShelfStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shelf_step"));
     }
 
-    default @Nullable SoundBase blockShelfTakeItem() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShelfTakeItem() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shelf_take_item"));
     }
 
-    default @Nullable SoundBase blockShelfMushroomBounce() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShelfMushroomBounce() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shelf_mushroom_bounce"));
     }
 
-    default @Nullable SoundBase blockShelfMushroomBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShelfMushroomBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shelf_mushroom_break"));
     }
 
-    default @Nullable SoundBase blockShelfMushroomFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShelfMushroomFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shelf_mushroom_fall"));
     }
 
-    default @Nullable SoundBase blockShelfMushroomPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShelfMushroomPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shelf_mushroom_place"));
     }
 
-    default @Nullable SoundBase blockShelfMushroomStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShelfMushroomStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shelf_mushroom_step"));
     }
 
-    default @Nullable SoundBase blockShroomlightBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShroomlightBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shroomlight_break"));
     }
 
-    default @Nullable SoundBase blockShroomlightFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShroomlightFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shroomlight_fall"));
     }
 
-    default @Nullable SoundBase blockShroomlightHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShroomlightHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shroomlight_hit"));
     }
 
-    default @Nullable SoundBase blockShroomlightPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShroomlightPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shroomlight_place"));
     }
 
-    default @Nullable SoundBase blockShroomlightStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShroomlightStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shroomlight_step"));
     }
 
-    default @Nullable SoundBase blockShulkerBoxClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShulkerBoxClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shulker_box_close"));
     }
 
-    default @Nullable SoundBase blockShulkerBoxOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockShulkerBoxOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_shulker_box_open"));
     }
 
-    default @Nullable SoundBase blockSignWaxedInteractFail() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSignWaxedInteractFail() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sign_waxed_interact_fail"));
     }
 
-    default @Nullable SoundBase blockSlimeBlockBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSlimeBlockBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_slime_block_break"));
     }
 
-    default @Nullable SoundBase blockSlimeBlockFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSlimeBlockFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_slime_block_fall"));
     }
 
-    default @Nullable SoundBase blockSlimeBlockHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSlimeBlockHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_slime_block_hit"));
     }
 
-    default @Nullable SoundBase blockSlimeBlockPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSlimeBlockPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_slime_block_place"));
     }
 
-    default @Nullable SoundBase blockSlimeBlockStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSlimeBlockStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_slime_block_step"));
     }
 
-    default @Nullable SoundBase blockSmallAmethystBudBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSmallAmethystBudBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_small_amethyst_bud_break"));
     }
 
-    default @Nullable SoundBase blockSmallAmethystBudPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSmallAmethystBudPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_small_amethyst_bud_place"));
     }
 
-    default @Nullable SoundBase blockSmallDripleafBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSmallDripleafBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_small_dripleaf_break"));
     }
 
-    default @Nullable SoundBase blockSmallDripleafFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSmallDripleafFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_small_dripleaf_fall"));
     }
 
-    default @Nullable SoundBase blockSmallDripleafHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSmallDripleafHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_small_dripleaf_hit"));
     }
 
-    default @Nullable SoundBase blockSmallDripleafPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSmallDripleafPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_small_dripleaf_place"));
     }
 
-    default @Nullable SoundBase blockSmallDripleafStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSmallDripleafStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_small_dripleaf_step"));
     }
 
-    default @Nullable SoundBase blockSmithingTableUse() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSmithingTableUse() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_smithing_table_use"));
     }
 
-    default @Nullable SoundBase blockSmokerSmoke() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSmokerSmoke() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_smoker_smoke"));
     }
 
-    default @Nullable SoundBase blockSnifferEggCrack() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSnifferEggCrack() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sniffer_egg_crack"));
     }
 
-    default @Nullable SoundBase blockSnifferEggHatch() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSnifferEggHatch() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sniffer_egg_hatch"));
     }
 
-    default @Nullable SoundBase blockSnifferEggPlop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSnifferEggPlop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sniffer_egg_plop"));
     }
 
-    default @Nullable SoundBase blockSnowBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSnowBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_snow_break"));
     }
 
-    default @Nullable SoundBase blockSnowFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSnowFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_snow_fall"));
     }
 
-    default @Nullable SoundBase blockSnowHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSnowHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_snow_hit"));
     }
 
-    default @Nullable SoundBase blockSnowPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSnowPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_snow_place"));
     }
 
-    default @Nullable SoundBase blockSnowStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSnowStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_snow_step"));
     }
 
-    default @Nullable SoundBase blockSoulSandBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSoulSandBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_soul_sand_break"));
     }
 
-    default @Nullable SoundBase blockSoulSandFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSoulSandFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_soul_sand_fall"));
     }
 
-    default @Nullable SoundBase blockSoulSandHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSoulSandHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_soul_sand_hit"));
     }
 
-    default @Nullable SoundBase blockSoulSandPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSoulSandPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_soul_sand_place"));
     }
 
-    default @Nullable SoundBase blockSoulSandStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSoulSandStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_soul_sand_step"));
     }
 
-    default @Nullable SoundBase blockSoulSoilBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSoulSoilBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_soul_soil_break"));
     }
 
-    default @Nullable SoundBase blockSoulSoilFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSoulSoilFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_soul_soil_fall"));
     }
 
-    default @Nullable SoundBase blockSoulSoilHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSoulSoilHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_soul_soil_hit"));
     }
 
-    default @Nullable SoundBase blockSoulSoilPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSoulSoilPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_soul_soil_place"));
     }
 
-    default @Nullable SoundBase blockSoulSoilStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSoulSoilStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_soul_soil_step"));
     }
 
-    default @Nullable SoundBase blockSpawnerBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSpawnerBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_spawner_break"));
     }
 
-    default @Nullable SoundBase blockSpawnerFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSpawnerFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_spawner_fall"));
     }
 
-    default @Nullable SoundBase blockSpawnerHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSpawnerHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_spawner_hit"));
     }
 
-    default @Nullable SoundBase blockSpawnerPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSpawnerPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_spawner_place"));
     }
 
-    default @Nullable SoundBase blockSpawnerStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSpawnerStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_spawner_step"));
     }
 
-    default @Nullable SoundBase blockSpongeAbsorb() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSpongeAbsorb() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sponge_absorb"));
     }
 
-    default @Nullable SoundBase blockSpongeBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSpongeBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sponge_break"));
     }
 
-    default @Nullable SoundBase blockSpongeFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSpongeFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sponge_fall"));
     }
 
-    default @Nullable SoundBase blockSpongeHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSpongeHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sponge_hit"));
     }
 
-    default @Nullable SoundBase blockSpongePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSpongePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sponge_place"));
     }
 
-    default @Nullable SoundBase blockSpongeStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSpongeStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sponge_step"));
     }
 
-    default @Nullable SoundBase blockSporeBlossomBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSporeBlossomBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_spore_blossom_break"));
     }
 
-    default @Nullable SoundBase blockSporeBlossomFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSporeBlossomFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_spore_blossom_fall"));
     }
 
-    default @Nullable SoundBase blockSporeBlossomHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSporeBlossomHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_spore_blossom_hit"));
     }
 
-    default @Nullable SoundBase blockSporeBlossomPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSporeBlossomPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_spore_blossom_place"));
     }
 
-    default @Nullable SoundBase blockSporeBlossomStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSporeBlossomStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_spore_blossom_step"));
     }
 
-    default @Nullable SoundBase blockStemBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockStemBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_stem_break"));
     }
 
-    default @Nullable SoundBase blockStemFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockStemFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_stem_fall"));
     }
 
-    default @Nullable SoundBase blockStemHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockStemHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_stem_hit"));
     }
 
-    default @Nullable SoundBase blockStemPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockStemPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_stem_place"));
     }
 
-    default @Nullable SoundBase blockStemStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockStemStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_stem_step"));
     }
 
-    default @Nullable SoundBase blockStoneBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockStoneBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_stone_break"));
     }
 
-    default @Nullable SoundBase blockStoneFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockStoneFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_stone_fall"));
     }
 
-    default @Nullable SoundBase blockStoneHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockStoneHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_stone_hit"));
     }
 
-    default @Nullable SoundBase blockStonePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockStonePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_stone_place"));
     }
 
-    default @Nullable SoundBase blockStoneStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockStoneStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_stone_step"));
     }
 
-    default @Nullable SoundBase blockStoneButtonClickOff() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockStoneButtonClickOff() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_stone_button_click_off"));
     }
 
-    default @Nullable SoundBase blockStoneButtonClickOn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockStoneButtonClickOn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_stone_button_click_on"));
     }
 
-    default @Nullable SoundBase blockStonePressurePlateClickOff() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockStonePressurePlateClickOff() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_stone_pressure_plate_click_off"));
     }
 
-    default @Nullable SoundBase blockStonePressurePlateClickOn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockStonePressurePlateClickOn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_stone_pressure_plate_click_on"));
     }
 
-    default @Nullable SoundBase blockStrawBedBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockStrawBedBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_straw_bed_break"));
     }
 
-    default @Nullable SoundBase blockStrawBedBreakLeave() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockStrawBedBreakLeave() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_straw_bed_break_leave"));
     }
 
-    default @Nullable SoundBase blockStrawBedFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockStrawBedFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_straw_bed_fall"));
     }
 
-    default @Nullable SoundBase blockStrawBedHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockStrawBedHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_straw_bed_hit"));
     }
 
-    default @Nullable SoundBase blockStrawBedPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockStrawBedPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_straw_bed_place"));
     }
 
-    default @Nullable SoundBase blockStrawBedStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockStrawBedStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_straw_bed_step"));
     }
 
-    default @Nullable SoundBase blockSulfurBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSulfurBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sulfur_break"));
     }
 
-    default @Nullable SoundBase blockSulfurFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSulfurFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sulfur_fall"));
     }
 
-    default @Nullable SoundBase blockSulfurHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSulfurHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sulfur_hit"));
     }
 
-    default @Nullable SoundBase blockSulfurPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSulfurPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sulfur_place"));
     }
 
-    default @Nullable SoundBase blockSulfurStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSulfurStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sulfur_step"));
     }
 
-    default @Nullable SoundBase blockSulfurSpikeBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSulfurSpikeBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sulfur_spike_break"));
     }
 
-    default @Nullable SoundBase blockSulfurSpikeFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSulfurSpikeFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sulfur_spike_fall"));
     }
 
-    default @Nullable SoundBase blockSulfurSpikeHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSulfurSpikeHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sulfur_spike_hit"));
     }
 
-    default @Nullable SoundBase blockSulfurSpikeLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSulfurSpikeLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sulfur_spike_land"));
     }
 
-    default @Nullable SoundBase blockSulfurSpikePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSulfurSpikePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sulfur_spike_place"));
     }
 
-    default @Nullable SoundBase blockSulfurSpikeStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSulfurSpikeStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sulfur_spike_step"));
     }
 
-    default @Nullable SoundBase blockSuspiciousGravelBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSuspiciousGravelBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_suspicious_gravel_break"));
     }
 
-    default @Nullable SoundBase blockSuspiciousGravelFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSuspiciousGravelFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_suspicious_gravel_fall"));
     }
 
-    default @Nullable SoundBase blockSuspiciousGravelHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSuspiciousGravelHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_suspicious_gravel_hit"));
     }
 
-    default @Nullable SoundBase blockSuspiciousGravelPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSuspiciousGravelPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_suspicious_gravel_place"));
     }
 
-    default @Nullable SoundBase blockSuspiciousGravelStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSuspiciousGravelStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_suspicious_gravel_step"));
     }
 
-    default @Nullable SoundBase blockSuspiciousSandBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSuspiciousSandBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_suspicious_sand_break"));
     }
 
-    default @Nullable SoundBase blockSuspiciousSandFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSuspiciousSandFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_suspicious_sand_fall"));
     }
 
-    default @Nullable SoundBase blockSuspiciousSandHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSuspiciousSandHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_suspicious_sand_hit"));
     }
 
-    default @Nullable SoundBase blockSuspiciousSandPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSuspiciousSandPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_suspicious_sand_place"));
     }
 
-    default @Nullable SoundBase blockSuspiciousSandStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSuspiciousSandStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_suspicious_sand_step"));
     }
 
-    default @Nullable SoundBase blockSweetBerryBushBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSweetBerryBushBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sweet_berry_bush_break"));
     }
 
-    default @Nullable SoundBase blockSweetBerryBushPickBerries() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSweetBerryBushPickBerries() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sweet_berry_bush_pick_berries"));
     }
 
-    default @Nullable SoundBase blockSweetBerryBushPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockSweetBerryBushPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_sweet_berry_bush_place"));
     }
 
-    default @Nullable SoundBase blockTrialSpawnerAboutToSpawnItem() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTrialSpawnerAboutToSpawnItem() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_trial_spawner_about_to_spawn_item"));
     }
 
-    default @Nullable SoundBase blockTrialSpawnerAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTrialSpawnerAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_trial_spawner_ambient"));
     }
 
-    default @Nullable SoundBase blockTrialSpawnerAmbientOminous() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTrialSpawnerAmbientOminous() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_trial_spawner_ambient_ominous"));
     }
 
-    default @Nullable SoundBase blockTrialSpawnerBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTrialSpawnerBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_trial_spawner_break"));
     }
 
-    default @Nullable SoundBase blockTrialSpawnerCloseShutter() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTrialSpawnerCloseShutter() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_trial_spawner_close_shutter"));
     }
 
-    default @Nullable SoundBase blockTrialSpawnerDetectPlayer() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTrialSpawnerDetectPlayer() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_trial_spawner_detect_player"));
     }
 
-    default @Nullable SoundBase blockTrialSpawnerEjectItem() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTrialSpawnerEjectItem() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_trial_spawner_eject_item"));
     }
 
-    default @Nullable SoundBase blockTrialSpawnerFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTrialSpawnerFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_trial_spawner_fall"));
     }
 
-    default @Nullable SoundBase blockTrialSpawnerHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTrialSpawnerHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_trial_spawner_hit"));
     }
 
-    default @Nullable SoundBase blockTrialSpawnerOminousActivate() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTrialSpawnerOminousActivate() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_trial_spawner_ominous_activate"));
     }
 
-    default @Nullable SoundBase blockTrialSpawnerOpenShutter() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTrialSpawnerOpenShutter() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_trial_spawner_open_shutter"));
     }
 
-    default @Nullable SoundBase blockTrialSpawnerPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTrialSpawnerPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_trial_spawner_place"));
     }
 
-    default @Nullable SoundBase blockTrialSpawnerSpawnItem() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTrialSpawnerSpawnItem() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_trial_spawner_spawn_item"));
     }
 
-    default @Nullable SoundBase blockTrialSpawnerSpawnItemBegin() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTrialSpawnerSpawnItemBegin() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_trial_spawner_spawn_item_begin"));
     }
 
-    default @Nullable SoundBase blockTrialSpawnerSpawnMob() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTrialSpawnerSpawnMob() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_trial_spawner_spawn_mob"));
     }
 
-    default @Nullable SoundBase blockTrialSpawnerStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTrialSpawnerStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_trial_spawner_step"));
     }
 
-    default @Nullable SoundBase blockTripwireAttach() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTripwireAttach() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_tripwire_attach"));
     }
 
-    default @Nullable SoundBase blockTripwireClickOff() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTripwireClickOff() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_tripwire_click_off"));
     }
 
-    default @Nullable SoundBase blockTripwireClickOn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTripwireClickOn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_tripwire_click_on"));
     }
 
-    default @Nullable SoundBase blockTripwireDetach() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTripwireDetach() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_tripwire_detach"));
     }
 
-    default @Nullable SoundBase blockTuffBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTuffBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_tuff_break"));
     }
 
-    default @Nullable SoundBase blockTuffFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTuffFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_tuff_fall"));
     }
 
-    default @Nullable SoundBase blockTuffHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTuffHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_tuff_hit"));
     }
 
-    default @Nullable SoundBase blockTuffPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTuffPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_tuff_place"));
     }
 
-    default @Nullable SoundBase blockTuffStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTuffStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_tuff_step"));
     }
 
-    default @Nullable SoundBase blockTuffBricksBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTuffBricksBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_tuff_bricks_break"));
     }
 
-    default @Nullable SoundBase blockTuffBricksFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTuffBricksFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_tuff_bricks_fall"));
     }
 
-    default @Nullable SoundBase blockTuffBricksHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTuffBricksHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_tuff_bricks_hit"));
     }
 
-    default @Nullable SoundBase blockTuffBricksPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTuffBricksPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_tuff_bricks_place"));
     }
 
-    default @Nullable SoundBase blockTuffBricksStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockTuffBricksStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_tuff_bricks_step"));
     }
 
-    default @Nullable SoundBase blockVaultActivate() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockVaultActivate() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_vault_activate"));
     }
 
-    default @Nullable SoundBase blockVaultAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockVaultAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_vault_ambient"));
     }
 
-    default @Nullable SoundBase blockVaultBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockVaultBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_vault_break"));
     }
 
-    default @Nullable SoundBase blockVaultCloseShutter() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockVaultCloseShutter() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_vault_close_shutter"));
     }
 
-    default @Nullable SoundBase blockVaultDeactivate() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockVaultDeactivate() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_vault_deactivate"));
     }
 
-    default @Nullable SoundBase blockVaultEjectItem() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockVaultEjectItem() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_vault_eject_item"));
     }
 
-    default @Nullable SoundBase blockVaultFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockVaultFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_vault_fall"));
     }
 
-    default @Nullable SoundBase blockVaultHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockVaultHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_vault_hit"));
     }
 
-    default @Nullable SoundBase blockVaultInsertItem() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockVaultInsertItem() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_vault_insert_item"));
     }
 
-    default @Nullable SoundBase blockVaultInsertItemFail() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockVaultInsertItemFail() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_vault_insert_item_fail"));
     }
 
-    default @Nullable SoundBase blockVaultOpenShutter() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockVaultOpenShutter() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_vault_open_shutter"));
     }
 
-    default @Nullable SoundBase blockVaultPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockVaultPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_vault_place"));
     }
 
-    default @Nullable SoundBase blockVaultRejectRewardedPlayer() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockVaultRejectRewardedPlayer() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_vault_reject_rewarded_player"));
     }
 
-    default @Nullable SoundBase blockVaultStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockVaultStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_vault_step"));
     }
 
-    default @Nullable SoundBase blockVineBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockVineBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_vine_break"));
     }
 
-    default @Nullable SoundBase blockVineFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockVineFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_vine_fall"));
     }
 
-    default @Nullable SoundBase blockVineHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockVineHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_vine_hit"));
     }
 
-    default @Nullable SoundBase blockVinePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockVinePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_vine_place"));
     }
 
-    default @Nullable SoundBase blockVineStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockVineStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_vine_step"));
     }
 
-    default @Nullable SoundBase blockWartBlockBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWartBlockBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wart_block_break"));
     }
 
-    default @Nullable SoundBase blockWartBlockFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWartBlockFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wart_block_fall"));
     }
 
-    default @Nullable SoundBase blockWartBlockHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWartBlockHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wart_block_hit"));
     }
 
-    default @Nullable SoundBase blockWartBlockPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWartBlockPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wart_block_place"));
     }
 
-    default @Nullable SoundBase blockWartBlockStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWartBlockStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wart_block_step"));
     }
 
-    default @Nullable SoundBase blockWaterAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWaterAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_water_ambient"));
     }
 
-    default @Nullable SoundBase blockWeepingVinesBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWeepingVinesBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_weeping_vines_break"));
     }
 
-    default @Nullable SoundBase blockWeepingVinesFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWeepingVinesFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_weeping_vines_fall"));
     }
 
-    default @Nullable SoundBase blockWeepingVinesHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWeepingVinesHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_weeping_vines_hit"));
     }
 
-    default @Nullable SoundBase blockWeepingVinesPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWeepingVinesPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_weeping_vines_place"));
     }
 
-    default @Nullable SoundBase blockWeepingVinesStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWeepingVinesStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_weeping_vines_step"));
     }
 
-    default @Nullable SoundBase blockWetGrassBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWetGrassBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wet_grass_break"));
     }
 
-    default @Nullable SoundBase blockWetGrassFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWetGrassFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wet_grass_fall"));
     }
 
-    default @Nullable SoundBase blockWetGrassHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWetGrassHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wet_grass_hit"));
     }
 
-    default @Nullable SoundBase blockWetGrassPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWetGrassPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wet_grass_place"));
     }
 
-    default @Nullable SoundBase blockWetGrassStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWetGrassStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wet_grass_step"));
     }
 
-    default @Nullable SoundBase blockWetSpongeBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWetSpongeBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wet_sponge_break"));
     }
 
-    default @Nullable SoundBase blockWetSpongeDries() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWetSpongeDries() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wet_sponge_dries"));
     }
 
-    default @Nullable SoundBase blockWetSpongeFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWetSpongeFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wet_sponge_fall"));
     }
 
-    default @Nullable SoundBase blockWetSpongeHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWetSpongeHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wet_sponge_hit"));
     }
 
-    default @Nullable SoundBase blockWetSpongePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWetSpongePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wet_sponge_place"));
     }
 
-    default @Nullable SoundBase blockWetSpongeStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWetSpongeStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wet_sponge_step"));
     }
 
-    default @Nullable SoundBase blockWoodBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWoodBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wood_break"));
     }
 
-    default @Nullable SoundBase blockWoodFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWoodFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wood_fall"));
     }
 
-    default @Nullable SoundBase blockWoodHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWoodHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wood_hit"));
     }
 
-    default @Nullable SoundBase blockWoodPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWoodPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wood_place"));
     }
 
-    default @Nullable SoundBase blockWoodStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWoodStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wood_step"));
     }
 
-    default @Nullable SoundBase blockWoodenButtonClickOff() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWoodenButtonClickOff() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wooden_button_click_off"));
     }
 
-    default @Nullable SoundBase blockWoodenButtonClickOn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWoodenButtonClickOn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wooden_button_click_on"));
     }
 
-    default @Nullable SoundBase blockWoodenDoorClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWoodenDoorClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wooden_door_close"));
     }
 
-    default @Nullable SoundBase blockWoodenDoorOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWoodenDoorOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wooden_door_open"));
     }
 
-    default @Nullable SoundBase blockWoodenPressurePlateClickOff() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWoodenPressurePlateClickOff() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wooden_pressure_plate_click_off"));
     }
 
-    default @Nullable SoundBase blockWoodenPressurePlateClickOn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWoodenPressurePlateClickOn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wooden_pressure_plate_click_on"));
     }
 
-    default @Nullable SoundBase blockWoodenTrapdoorClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWoodenTrapdoorClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wooden_trapdoor_close"));
     }
 
-    default @Nullable SoundBase blockWoodenTrapdoorOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWoodenTrapdoorOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wooden_trapdoor_open"));
     }
 
-    default @Nullable SoundBase blockWoolBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWoolBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wool_break"));
     }
 
-    default @Nullable SoundBase blockWoolFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWoolFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wool_fall"));
     }
 
-    default @Nullable SoundBase blockWoolHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWoolHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wool_hit"));
     }
 
-    default @Nullable SoundBase blockWoolPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWoolPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wool_place"));
     }
 
-    default @Nullable SoundBase blockWoolStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> blockWoolStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "block_wool_step"));
     }
 
-    default @Nullable SoundBase enchantThornsHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> enchantThornsHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "enchant_thorns_hit"));
     }
 
-    default @Nullable SoundBase entityAllayAmbientWithItem() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityAllayAmbientWithItem() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_allay_ambient_with_item"));
     }
 
-    default @Nullable SoundBase entityAllayAmbientWithoutItem() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityAllayAmbientWithoutItem() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_allay_ambient_without_item"));
     }
 
-    default @Nullable SoundBase entityAllayDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityAllayDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_allay_death"));
     }
 
-    default @Nullable SoundBase entityAllayHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityAllayHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_allay_hurt"));
     }
 
-    default @Nullable SoundBase entityAllayItemGiven() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityAllayItemGiven() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_allay_item_given"));
     }
 
-    default @Nullable SoundBase entityAllayItemTaken() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityAllayItemTaken() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_allay_item_taken"));
     }
 
-    default @Nullable SoundBase entityAllayItemThrown() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityAllayItemThrown() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_allay_item_thrown"));
     }
 
-    default @Nullable SoundBase entityArmadilloAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityArmadilloAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_armadillo_ambient"));
     }
 
-    default @Nullable SoundBase entityArmadilloBrush() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityArmadilloBrush() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_armadillo_brush"));
     }
 
-    default @Nullable SoundBase entityArmadilloDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityArmadilloDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_armadillo_death"));
     }
 
-    default @Nullable SoundBase entityArmadilloEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityArmadilloEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_armadillo_eat"));
     }
 
-    default @Nullable SoundBase entityArmadilloHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityArmadilloHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_armadillo_hurt"));
     }
 
-    default @Nullable SoundBase entityArmadilloHurtReduced() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityArmadilloHurtReduced() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_armadillo_hurt_reduced"));
     }
 
-    default @Nullable SoundBase entityArmadilloLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityArmadilloLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_armadillo_land"));
     }
 
-    default @Nullable SoundBase entityArmadilloPeek() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityArmadilloPeek() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_armadillo_peek"));
     }
 
-    default @Nullable SoundBase entityArmadilloRoll() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityArmadilloRoll() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_armadillo_roll"));
     }
 
-    default @Nullable SoundBase entityArmadilloScuteDrop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityArmadilloScuteDrop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_armadillo_scute_drop"));
     }
 
-    default @Nullable SoundBase entityArmadilloStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityArmadilloStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_armadillo_step"));
     }
 
-    default @Nullable SoundBase entityArmadilloUnrollFinish() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityArmadilloUnrollFinish() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_armadillo_unroll_finish"));
     }
 
-    default @Nullable SoundBase entityArmadilloUnrollStart() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityArmadilloUnrollStart() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_armadillo_unroll_start"));
     }
 
-    default @Nullable SoundBase entityArmorStandBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityArmorStandBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_armor_stand_break"));
     }
 
-    default @Nullable SoundBase entityArmorStandFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityArmorStandFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_armor_stand_fall"));
     }
 
-    default @Nullable SoundBase entityArmorStandHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityArmorStandHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_armor_stand_hit"));
     }
 
-    default @Nullable SoundBase entityArmorStandPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityArmorStandPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_armor_stand_place"));
     }
 
-    default @Nullable SoundBase entityArrowHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityArrowHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_arrow_hit"));
     }
 
-    default @Nullable SoundBase entityArrowHitPlayer() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityArrowHitPlayer() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_arrow_hit_player"));
     }
 
-    default @Nullable SoundBase entityArrowShoot() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityArrowShoot() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_arrow_shoot"));
     }
 
-    default @Nullable SoundBase entityAxolotlAttack() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityAxolotlAttack() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_axolotl_attack"));
     }
 
-    default @Nullable SoundBase entityAxolotlDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityAxolotlDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_axolotl_death"));
     }
 
-    default @Nullable SoundBase entityAxolotlHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityAxolotlHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_axolotl_hurt"));
     }
 
-    default @Nullable SoundBase entityAxolotlIdleAir() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityAxolotlIdleAir() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_axolotl_idle_air"));
     }
 
-    default @Nullable SoundBase entityAxolotlIdleWater() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityAxolotlIdleWater() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_axolotl_idle_water"));
     }
 
-    default @Nullable SoundBase entityAxolotlSplash() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityAxolotlSplash() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_axolotl_splash"));
     }
 
-    default @Nullable SoundBase entityAxolotlSwim() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityAxolotlSwim() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_axolotl_swim"));
     }
 
-    default @Nullable SoundBase entityBabyCatAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyCatAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_cat_ambient"));
     }
 
-    default @Nullable SoundBase entityBabyCatBegForFood() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyCatBegForFood() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_cat_beg_for_food"));
     }
 
-    default @Nullable SoundBase entityBabyCatDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyCatDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_cat_death"));
     }
 
-    default @Nullable SoundBase entityBabyCatEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyCatEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_cat_eat"));
     }
 
-    default @Nullable SoundBase entityBabyCatHiss() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyCatHiss() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_cat_hiss"));
     }
 
-    default @Nullable SoundBase entityBabyCatHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyCatHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_cat_hurt"));
     }
 
-    default @Nullable SoundBase entityBabyCatPurr() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyCatPurr() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_cat_purr"));
     }
 
-    default @Nullable SoundBase entityBabyCatPurreow() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyCatPurreow() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_cat_purreow"));
     }
 
-    default @Nullable SoundBase entityBabyCatStrayAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyCatStrayAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_cat_stray_ambient"));
     }
 
-    default @Nullable SoundBase entityBabyChickenAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyChickenAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_chicken_ambient"));
     }
 
-    default @Nullable SoundBase entityBabyChickenDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyChickenDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_chicken_death"));
     }
 
-    default @Nullable SoundBase entityBabyChickenHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyChickenHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_chicken_hurt"));
     }
 
-    default @Nullable SoundBase entityBabyChickenStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyChickenStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_chicken_step"));
     }
 
-    default @Nullable SoundBase entityBabyHorseAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyHorseAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_horse_ambient"));
     }
 
-    default @Nullable SoundBase entityBabyHorseAngry() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyHorseAngry() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_horse_angry"));
     }
 
-    default @Nullable SoundBase entityBabyHorseBreathe() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyHorseBreathe() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_horse_breathe"));
     }
 
-    default @Nullable SoundBase entityBabyHorseDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyHorseDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_horse_death"));
     }
 
-    default @Nullable SoundBase entityBabyHorseEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyHorseEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_horse_eat"));
     }
 
-    default @Nullable SoundBase entityBabyHorseHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyHorseHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_horse_hurt"));
     }
 
-    default @Nullable SoundBase entityBabyHorseLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyHorseLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_horse_land"));
     }
 
-    default @Nullable SoundBase entityBabyHorseStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyHorseStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_horse_step"));
     }
 
-    default @Nullable SoundBase entityBabyNautilusAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyNautilusAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_nautilus_ambient"));
     }
 
-    default @Nullable SoundBase entityBabyNautilusAmbientLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyNautilusAmbientLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_nautilus_ambient_land"));
     }
 
-    default @Nullable SoundBase entityBabyNautilusDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyNautilusDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_nautilus_death"));
     }
 
-    default @Nullable SoundBase entityBabyNautilusDeathLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyNautilusDeathLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_nautilus_death_land"));
     }
 
-    default @Nullable SoundBase entityBabyNautilusEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyNautilusEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_nautilus_eat"));
     }
 
-    default @Nullable SoundBase entityBabyNautilusHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyNautilusHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_nautilus_hurt"));
     }
 
-    default @Nullable SoundBase entityBabyNautilusHurtLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyNautilusHurtLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_nautilus_hurt_land"));
     }
 
-    default @Nullable SoundBase entityBabyNautilusSwim() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyNautilusSwim() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_nautilus_swim"));
     }
 
-    default @Nullable SoundBase entityBabyPigAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyPigAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_pig_ambient"));
     }
 
-    default @Nullable SoundBase entityBabyPigDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyPigDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_pig_death"));
     }
 
-    default @Nullable SoundBase entityBabyPigEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyPigEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_pig_eat"));
     }
 
-    default @Nullable SoundBase entityBabyPigHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyPigHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_pig_hurt"));
     }
 
-    default @Nullable SoundBase entityBabyPigStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyPigStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_pig_step"));
     }
 
-    default @Nullable SoundBase entityBabyWolfAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyWolfAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_wolf_ambient"));
     }
 
-    default @Nullable SoundBase entityBabyWolfDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyWolfDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_wolf_death"));
     }
 
-    default @Nullable SoundBase entityBabyWolfGrowl() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyWolfGrowl() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_wolf_growl"));
     }
 
-    default @Nullable SoundBase entityBabyWolfHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyWolfHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_wolf_hurt"));
     }
 
-    default @Nullable SoundBase entityBabyWolfPant() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyWolfPant() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_wolf_pant"));
     }
 
-    default @Nullable SoundBase entityBabyWolfStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyWolfStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_wolf_step"));
     }
 
-    default @Nullable SoundBase entityBabyWolfWhine() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBabyWolfWhine() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_baby_wolf_whine"));
     }
 
-    default @Nullable SoundBase entityBatAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBatAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_bat_ambient"));
     }
 
-    default @Nullable SoundBase entityBatDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBatDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_bat_death"));
     }
 
-    default @Nullable SoundBase entityBatHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBatHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_bat_hurt"));
     }
 
-    default @Nullable SoundBase entityBatLoop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBatLoop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_bat_loop"));
     }
 
-    default @Nullable SoundBase entityBatTakeoff() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBatTakeoff() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_bat_takeoff"));
     }
 
-    default @Nullable SoundBase entityBeeDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBeeDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_bee_death"));
     }
 
-    default @Nullable SoundBase entityBeeHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBeeHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_bee_hurt"));
     }
 
-    default @Nullable SoundBase entityBeeLoop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBeeLoop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_bee_loop"));
     }
 
-    default @Nullable SoundBase entityBeeLoopAggressive() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBeeLoopAggressive() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_bee_loop_aggressive"));
     }
 
-    default @Nullable SoundBase entityBeePollinate() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBeePollinate() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_bee_pollinate"));
     }
 
-    default @Nullable SoundBase entityBeeSting() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBeeSting() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_bee_sting"));
     }
 
-    default @Nullable SoundBase entityBlazeAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBlazeAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_blaze_ambient"));
     }
 
-    default @Nullable SoundBase entityBlazeBurn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBlazeBurn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_blaze_burn"));
     }
 
-    default @Nullable SoundBase entityBlazeDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBlazeDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_blaze_death"));
     }
 
-    default @Nullable SoundBase entityBlazeHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBlazeHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_blaze_hurt"));
     }
 
-    default @Nullable SoundBase entityBlazeShoot() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBlazeShoot() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_blaze_shoot"));
     }
 
-    default @Nullable SoundBase entityBoatPaddleLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBoatPaddleLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_boat_paddle_land"));
     }
 
-    default @Nullable SoundBase entityBoatPaddleWater() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBoatPaddleWater() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_boat_paddle_water"));
     }
 
-    default @Nullable SoundBase entityBoggedAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBoggedAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_bogged_ambient"));
     }
 
-    default @Nullable SoundBase entityBoggedDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBoggedDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_bogged_death"));
     }
 
-    default @Nullable SoundBase entityBoggedHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBoggedHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_bogged_hurt"));
     }
 
-    default @Nullable SoundBase entityBoggedShear() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBoggedShear() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_bogged_shear"));
     }
 
-    default @Nullable SoundBase entityBoggedStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBoggedStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_bogged_step"));
     }
 
-    default @Nullable SoundBase entityBreezeCharge() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBreezeCharge() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_breeze_charge"));
     }
 
-    default @Nullable SoundBase entityBreezeDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBreezeDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_breeze_death"));
     }
 
-    default @Nullable SoundBase entityBreezeDeflect() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBreezeDeflect() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_breeze_deflect"));
     }
 
-    default @Nullable SoundBase entityBreezeHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBreezeHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_breeze_hurt"));
     }
 
-    default @Nullable SoundBase entityBreezeIdleAir() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBreezeIdleAir() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_breeze_idle_air"));
     }
 
-    default @Nullable SoundBase entityBreezeIdleGround() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBreezeIdleGround() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_breeze_idle_ground"));
     }
 
-    default @Nullable SoundBase entityBreezeInhale() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBreezeInhale() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_breeze_inhale"));
     }
 
-    default @Nullable SoundBase entityBreezeJump() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBreezeJump() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_breeze_jump"));
     }
 
-    default @Nullable SoundBase entityBreezeLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBreezeLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_breeze_land"));
     }
 
-    default @Nullable SoundBase entityBreezeShoot() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBreezeShoot() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_breeze_shoot"));
     }
 
-    default @Nullable SoundBase entityBreezeSlide() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBreezeSlide() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_breeze_slide"));
     }
 
-    default @Nullable SoundBase entityBreezeWhirl() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBreezeWhirl() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_breeze_whirl"));
     }
 
-    default @Nullable SoundBase entityBreezeWindBurst() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityBreezeWindBurst() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_breeze_wind_burst"));
     }
 
-    default @Nullable SoundBase entityCamelAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCamelAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_camel_ambient"));
     }
 
-    default @Nullable SoundBase entityCamelDash() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCamelDash() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_camel_dash"));
     }
 
-    default @Nullable SoundBase entityCamelDashReady() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCamelDashReady() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_camel_dash_ready"));
     }
 
-    default @Nullable SoundBase entityCamelDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCamelDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_camel_death"));
     }
 
-    default @Nullable SoundBase entityCamelEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCamelEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_camel_eat"));
     }
 
-    default @Nullable SoundBase entityCamelHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCamelHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_camel_hurt"));
     }
 
-    default @Nullable SoundBase entityCamelSaddle() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCamelSaddle() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_camel_saddle"));
     }
 
-    default @Nullable SoundBase entityCamelSit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCamelSit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_camel_sit"));
     }
 
-    default @Nullable SoundBase entityCamelStand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCamelStand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_camel_stand"));
     }
 
-    default @Nullable SoundBase entityCamelStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCamelStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_camel_step"));
     }
 
-    default @Nullable SoundBase entityCamelStepSand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCamelStepSand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_camel_step_sand"));
     }
 
-    default @Nullable SoundBase entityCamelHuskAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCamelHuskAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_camel_husk_ambient"));
     }
 
-    default @Nullable SoundBase entityCamelHuskDash() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCamelHuskDash() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_camel_husk_dash"));
     }
 
-    default @Nullable SoundBase entityCamelHuskDashReady() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCamelHuskDashReady() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_camel_husk_dash_ready"));
     }
 
-    default @Nullable SoundBase entityCamelHuskDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCamelHuskDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_camel_husk_death"));
     }
 
-    default @Nullable SoundBase entityCamelHuskEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCamelHuskEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_camel_husk_eat"));
     }
 
-    default @Nullable SoundBase entityCamelHuskHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCamelHuskHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_camel_husk_hurt"));
     }
 
-    default @Nullable SoundBase entityCamelHuskSaddle() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCamelHuskSaddle() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_camel_husk_saddle"));
     }
 
-    default @Nullable SoundBase entityCamelHuskSit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCamelHuskSit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_camel_husk_sit"));
     }
 
-    default @Nullable SoundBase entityCamelHuskStand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCamelHuskStand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_camel_husk_stand"));
     }
 
-    default @Nullable SoundBase entityCamelHuskStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCamelHuskStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_camel_husk_step"));
     }
 
-    default @Nullable SoundBase entityCamelHuskStepSand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCamelHuskStepSand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_camel_husk_step_sand"));
     }
 
-    default @Nullable SoundBase entityCatAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCatAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cat_ambient"));
     }
 
-    default @Nullable SoundBase entityCatBegForFood() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCatBegForFood() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cat_beg_for_food"));
     }
 
-    default @Nullable SoundBase entityCatDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCatDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cat_death"));
     }
 
-    default @Nullable SoundBase entityCatEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCatEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cat_eat"));
     }
 
-    default @Nullable SoundBase entityCatHiss() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCatHiss() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cat_hiss"));
     }
 
-    default @Nullable SoundBase entityCatHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCatHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cat_hurt"));
     }
 
-    default @Nullable SoundBase entityCatPurr() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCatPurr() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cat_purr"));
     }
 
-    default @Nullable SoundBase entityCatPurreow() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCatPurreow() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cat_purreow"));
     }
 
-    default @Nullable SoundBase entityCatStrayAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCatStrayAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cat_stray_ambient"));
     }
 
-    default @Nullable SoundBase entityCatRoyalAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCatRoyalAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cat_royal_ambient"));
     }
 
-    default @Nullable SoundBase entityCatRoyalBegForFood() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCatRoyalBegForFood() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cat_royal_beg_for_food"));
     }
 
-    default @Nullable SoundBase entityCatRoyalDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCatRoyalDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cat_royal_death"));
     }
 
-    default @Nullable SoundBase entityCatRoyalEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCatRoyalEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cat_royal_eat"));
     }
 
-    default @Nullable SoundBase entityCatRoyalHiss() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCatRoyalHiss() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cat_royal_hiss"));
     }
 
-    default @Nullable SoundBase entityCatRoyalHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCatRoyalHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cat_royal_hurt"));
     }
 
-    default @Nullable SoundBase entityCatRoyalPurr() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCatRoyalPurr() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cat_royal_purr"));
     }
 
-    default @Nullable SoundBase entityCatRoyalPurreow() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCatRoyalPurreow() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cat_royal_purreow"));
     }
 
-    default @Nullable SoundBase entityCatRoyalStrayAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCatRoyalStrayAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cat_royal_stray_ambient"));
     }
 
-    default @Nullable SoundBase entityChickenAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityChickenAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_chicken_ambient"));
     }
 
-    default @Nullable SoundBase entityChickenDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityChickenDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_chicken_death"));
     }
 
-    default @Nullable SoundBase entityChickenEgg() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityChickenEgg() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_chicken_egg"));
     }
 
-    default @Nullable SoundBase entityChickenHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityChickenHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_chicken_hurt"));
     }
 
-    default @Nullable SoundBase entityChickenStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityChickenStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_chicken_step"));
     }
 
-    default @Nullable SoundBase entityChickenPickyAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityChickenPickyAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_chicken_picky_ambient"));
     }
 
-    default @Nullable SoundBase entityChickenPickyDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityChickenPickyDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_chicken_picky_death"));
     }
 
-    default @Nullable SoundBase entityChickenPickyHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityChickenPickyHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_chicken_picky_hurt"));
     }
 
-    default @Nullable SoundBase entityChickenPickyStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityChickenPickyStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_chicken_picky_step"));
     }
 
-    default @Nullable SoundBase entityCodAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCodAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cod_ambient"));
     }
 
-    default @Nullable SoundBase entityCodDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCodDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cod_death"));
     }
 
-    default @Nullable SoundBase entityCodFlop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCodFlop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cod_flop"));
     }
 
-    default @Nullable SoundBase entityCodHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCodHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cod_hurt"));
     }
 
-    default @Nullable SoundBase entityCopperGolemDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCopperGolemDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_copper_golem_death"));
     }
 
-    default @Nullable SoundBase entityCopperGolemHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCopperGolemHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_copper_golem_hurt"));
     }
 
-    default @Nullable SoundBase entityCopperGolemItemDrop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCopperGolemItemDrop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_copper_golem_item_drop"));
     }
 
-    default @Nullable SoundBase entityCopperGolemItemNoDrop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCopperGolemItemNoDrop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_copper_golem_item_no_drop"));
     }
 
-    default @Nullable SoundBase entityCopperGolemNoItemGet() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCopperGolemNoItemGet() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_copper_golem_no_item_get"));
     }
 
-    default @Nullable SoundBase entityCopperGolemNoItemNoGet() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCopperGolemNoItemNoGet() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_copper_golem_no_item_no_get"));
     }
 
-    default @Nullable SoundBase entityCopperGolemShear() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCopperGolemShear() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_copper_golem_shear"));
     }
 
-    default @Nullable SoundBase entityCopperGolemSpawn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCopperGolemSpawn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_copper_golem_spawn"));
     }
 
-    default @Nullable SoundBase entityCopperGolemSpin() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCopperGolemSpin() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_copper_golem_spin"));
     }
 
-    default @Nullable SoundBase entityCopperGolemStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCopperGolemStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_copper_golem_step"));
     }
 
-    default @Nullable SoundBase entityCopperGolemBecomeStatue() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCopperGolemBecomeStatue() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_copper_golem_become_statue"));
     }
 
-    default @Nullable SoundBase entityCopperGolemOxidizedDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCopperGolemOxidizedDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_copper_golem_oxidized_death"));
     }
 
-    default @Nullable SoundBase entityCopperGolemOxidizedHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCopperGolemOxidizedHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_copper_golem_oxidized_hurt"));
     }
 
-    default @Nullable SoundBase entityCopperGolemOxidizedSpin() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCopperGolemOxidizedSpin() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_copper_golem_oxidized_spin"));
     }
 
-    default @Nullable SoundBase entityCopperGolemOxidizedStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCopperGolemOxidizedStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_copper_golem_oxidized_step"));
     }
 
-    default @Nullable SoundBase entityCopperGolemWeatheredDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCopperGolemWeatheredDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_copper_golem_weathered_death"));
     }
 
-    default @Nullable SoundBase entityCopperGolemWeatheredHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCopperGolemWeatheredHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_copper_golem_weathered_hurt"));
     }
 
-    default @Nullable SoundBase entityCopperGolemWeatheredSpin() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCopperGolemWeatheredSpin() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_copper_golem_weathered_spin"));
     }
 
-    default @Nullable SoundBase entityCopperGolemWeatheredStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCopperGolemWeatheredStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_copper_golem_weathered_step"));
     }
 
-    default @Nullable SoundBase entityCowAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCowAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cow_ambient"));
     }
 
-    default @Nullable SoundBase entityCowDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCowDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cow_death"));
     }
 
-    default @Nullable SoundBase entityCowHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCowHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cow_hurt"));
     }
 
-    default @Nullable SoundBase entityCowMilk() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCowMilk() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cow_milk"));
     }
 
-    default @Nullable SoundBase entityCowStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCowStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cow_step"));
     }
 
-    default @Nullable SoundBase entityCowMoodyAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCowMoodyAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cow_moody_ambient"));
     }
 
-    default @Nullable SoundBase entityCowMoodyDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCowMoodyDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cow_moody_death"));
     }
 
-    default @Nullable SoundBase entityCowMoodyHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCowMoodyHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cow_moody_hurt"));
     }
 
-    default @Nullable SoundBase entityCowMoodyStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCowMoodyStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cow_moody_step"));
     }
 
-    default @Nullable SoundBase entityCreakingActivate() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCreakingActivate() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_creaking_activate"));
     }
 
-    default @Nullable SoundBase entityCreakingAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCreakingAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_creaking_ambient"));
     }
 
-    default @Nullable SoundBase entityCreakingAttack() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCreakingAttack() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_creaking_attack"));
     }
 
-    default @Nullable SoundBase entityCreakingDeactivate() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCreakingDeactivate() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_creaking_deactivate"));
     }
 
-    default @Nullable SoundBase entityCreakingDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCreakingDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_creaking_death"));
     }
 
-    default @Nullable SoundBase entityCreakingFreeze() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCreakingFreeze() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_creaking_freeze"));
     }
 
-    default @Nullable SoundBase entityCreakingSpawn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCreakingSpawn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_creaking_spawn"));
     }
 
-    default @Nullable SoundBase entityCreakingStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCreakingStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_creaking_step"));
     }
 
-    default @Nullable SoundBase entityCreakingSway() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCreakingSway() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_creaking_sway"));
     }
 
-    default @Nullable SoundBase entityCreakingTwitch() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCreakingTwitch() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_creaking_twitch"));
     }
 
-    default @Nullable SoundBase entityCreakingUnfreeze() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCreakingUnfreeze() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_creaking_unfreeze"));
     }
 
-    default @Nullable SoundBase entityCreeperDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCreeperDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_creeper_death"));
     }
 
-    default @Nullable SoundBase entityCreeperHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCreeperHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_creeper_hurt"));
     }
 
-    default @Nullable SoundBase entityCreeperPrimed() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCreeperPrimed() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_creeper_primed"));
     }
 
-    default @Nullable SoundBase entityCushionBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCushionBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cushion_break"));
     }
 
-    default @Nullable SoundBase entityCushionGetUp() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCushionGetUp() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cushion_get_up"));
     }
 
-    default @Nullable SoundBase entityCushionPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCushionPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cushion_place"));
     }
 
-    default @Nullable SoundBase entityCushionSit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityCushionSit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_cushion_sit"));
     }
 
-    default @Nullable SoundBase entityDolphinAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDolphinAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_dolphin_ambient"));
     }
 
-    default @Nullable SoundBase entityDolphinAmbientWater() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDolphinAmbientWater() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_dolphin_ambient_water"));
     }
 
-    default @Nullable SoundBase entityDolphinAttack() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDolphinAttack() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_dolphin_attack"));
     }
 
-    default @Nullable SoundBase entityDolphinDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDolphinDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_dolphin_death"));
     }
 
-    default @Nullable SoundBase entityDolphinEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDolphinEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_dolphin_eat"));
     }
 
-    default @Nullable SoundBase entityDolphinHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDolphinHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_dolphin_hurt"));
     }
 
-    default @Nullable SoundBase entityDolphinJump() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDolphinJump() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_dolphin_jump"));
     }
 
-    default @Nullable SoundBase entityDolphinPlay() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDolphinPlay() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_dolphin_play"));
     }
 
-    default @Nullable SoundBase entityDolphinSplash() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDolphinSplash() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_dolphin_splash"));
     }
 
-    default @Nullable SoundBase entityDolphinSwim() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDolphinSwim() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_dolphin_swim"));
     }
 
-    default @Nullable SoundBase entityDonkeyAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDonkeyAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_donkey_ambient"));
     }
 
-    default @Nullable SoundBase entityDonkeyAngry() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDonkeyAngry() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_donkey_angry"));
     }
 
-    default @Nullable SoundBase entityDonkeyChest() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDonkeyChest() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_donkey_chest"));
     }
 
-    default @Nullable SoundBase entityDonkeyDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDonkeyDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_donkey_death"));
     }
 
-    default @Nullable SoundBase entityDonkeyEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDonkeyEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_donkey_eat"));
     }
 
-    default @Nullable SoundBase entityDonkeyHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDonkeyHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_donkey_hurt"));
     }
 
-    default @Nullable SoundBase entityDonkeyJump() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDonkeyJump() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_donkey_jump"));
     }
 
-    default @Nullable SoundBase entityDragonFireballExplode() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDragonFireballExplode() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_dragon_fireball_explode"));
     }
 
-    default @Nullable SoundBase entityDrownedAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDrownedAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_drowned_ambient"));
     }
 
-    default @Nullable SoundBase entityDrownedAmbientWater() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDrownedAmbientWater() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_drowned_ambient_water"));
     }
 
-    default @Nullable SoundBase entityDrownedConvertedToZombie() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDrownedConvertedToZombie() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_drowned_converted_to_zombie"));
     }
 
-    default @Nullable SoundBase entityDrownedDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDrownedDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_drowned_death"));
     }
 
-    default @Nullable SoundBase entityDrownedDeathWater() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDrownedDeathWater() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_drowned_death_water"));
     }
 
-    default @Nullable SoundBase entityDrownedHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDrownedHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_drowned_hurt"));
     }
 
-    default @Nullable SoundBase entityDrownedHurtWater() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDrownedHurtWater() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_drowned_hurt_water"));
     }
 
-    default @Nullable SoundBase entityDrownedShoot() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDrownedShoot() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_drowned_shoot"));
     }
 
-    default @Nullable SoundBase entityDrownedStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDrownedStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_drowned_step"));
     }
 
-    default @Nullable SoundBase entityDrownedSwim() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityDrownedSwim() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_drowned_swim"));
     }
 
-    default @Nullable SoundBase entityEggThrow() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEggThrow() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_egg_throw"));
     }
 
-    default @Nullable SoundBase entityElderGuardianAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityElderGuardianAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_elder_guardian_ambient"));
     }
 
-    default @Nullable SoundBase entityElderGuardianAmbientLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityElderGuardianAmbientLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_elder_guardian_ambient_land"));
     }
 
-    default @Nullable SoundBase entityElderGuardianCurse() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityElderGuardianCurse() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_elder_guardian_curse"));
     }
 
-    default @Nullable SoundBase entityElderGuardianDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityElderGuardianDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_elder_guardian_death"));
     }
 
-    default @Nullable SoundBase entityElderGuardianDeathLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityElderGuardianDeathLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_elder_guardian_death_land"));
     }
 
-    default @Nullable SoundBase entityElderGuardianFlop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityElderGuardianFlop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_elder_guardian_flop"));
     }
 
-    default @Nullable SoundBase entityElderGuardianHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityElderGuardianHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_elder_guardian_hurt"));
     }
 
-    default @Nullable SoundBase entityElderGuardianHurtLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityElderGuardianHurtLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_elder_guardian_hurt_land"));
     }
 
-    default @Nullable SoundBase entityEnderDragonAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEnderDragonAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ender_dragon_ambient"));
     }
 
-    default @Nullable SoundBase entityEnderDragonDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEnderDragonDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ender_dragon_death"));
     }
 
-    default @Nullable SoundBase entityEnderDragonFlap() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEnderDragonFlap() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ender_dragon_flap"));
     }
 
-    default @Nullable SoundBase entityEnderDragonGrowl() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEnderDragonGrowl() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ender_dragon_growl"));
     }
 
-    default @Nullable SoundBase entityEnderDragonHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEnderDragonHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ender_dragon_hurt"));
     }
 
-    default @Nullable SoundBase entityEnderDragonShoot() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEnderDragonShoot() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ender_dragon_shoot"));
     }
 
-    default @Nullable SoundBase entityEnderEyeDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEnderEyeDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ender_eye_death"));
     }
 
-    default @Nullable SoundBase entityEnderEyeLaunch() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEnderEyeLaunch() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ender_eye_launch"));
     }
 
-    default @Nullable SoundBase entityEnderPearlThrow() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEnderPearlThrow() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ender_pearl_throw"));
     }
 
-    default @Nullable SoundBase entityEndermanAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEndermanAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_enderman_ambient"));
     }
 
-    default @Nullable SoundBase entityEndermanDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEndermanDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_enderman_death"));
     }
 
-    default @Nullable SoundBase entityEndermanHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEndermanHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_enderman_hurt"));
     }
 
-    default @Nullable SoundBase entityEndermanScream() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEndermanScream() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_enderman_scream"));
     }
 
-    default @Nullable SoundBase entityEndermanStare() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEndermanStare() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_enderman_stare"));
     }
 
-    default @Nullable SoundBase entityEndermanTeleport() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEndermanTeleport() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_enderman_teleport"));
     }
 
-    default @Nullable SoundBase entityEndermiteAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEndermiteAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_endermite_ambient"));
     }
 
-    default @Nullable SoundBase entityEndermiteDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEndermiteDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_endermite_death"));
     }
 
-    default @Nullable SoundBase entityEndermiteHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEndermiteHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_endermite_hurt"));
     }
 
-    default @Nullable SoundBase entityEndermiteStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEndermiteStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_endermite_step"));
     }
 
-    default @Nullable SoundBase entityEvokerAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEvokerAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_evoker_ambient"));
     }
 
-    default @Nullable SoundBase entityEvokerCastSpell() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEvokerCastSpell() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_evoker_cast_spell"));
     }
 
-    default @Nullable SoundBase entityEvokerCelebrate() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEvokerCelebrate() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_evoker_celebrate"));
     }
 
-    default @Nullable SoundBase entityEvokerDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEvokerDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_evoker_death"));
     }
 
-    default @Nullable SoundBase entityEvokerHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEvokerHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_evoker_hurt"));
     }
 
-    default @Nullable SoundBase entityEvokerPrepareAttack() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEvokerPrepareAttack() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_evoker_prepare_attack"));
     }
 
-    default @Nullable SoundBase entityEvokerPrepareSummon() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEvokerPrepareSummon() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_evoker_prepare_summon"));
     }
 
-    default @Nullable SoundBase entityEvokerPrepareWololo() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEvokerPrepareWololo() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_evoker_prepare_wololo"));
     }
 
-    default @Nullable SoundBase entityEvokerFangsAttack() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityEvokerFangsAttack() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_evoker_fangs_attack"));
     }
 
-    default @Nullable SoundBase entityExperienceBottleThrow() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityExperienceBottleThrow() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_experience_bottle_throw"));
     }
 
-    default @Nullable SoundBase entityExperienceOrbPickup() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityExperienceOrbPickup() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_experience_orb_pickup"));
     }
 
-    default @Nullable SoundBase entityFireworkRocketBlast() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFireworkRocketBlast() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_firework_rocket_blast"));
     }
 
-    default @Nullable SoundBase entityFireworkRocketBlastFar() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFireworkRocketBlastFar() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_firework_rocket_blast_far"));
     }
 
-    default @Nullable SoundBase entityFireworkRocketLargeBlast() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFireworkRocketLargeBlast() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_firework_rocket_large_blast"));
     }
 
-    default @Nullable SoundBase entityFireworkRocketLargeBlastFar() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFireworkRocketLargeBlastFar() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_firework_rocket_large_blast_far"));
     }
 
-    default @Nullable SoundBase entityFireworkRocketLaunch() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFireworkRocketLaunch() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_firework_rocket_launch"));
     }
 
-    default @Nullable SoundBase entityFireworkRocketShoot() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFireworkRocketShoot() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_firework_rocket_shoot"));
     }
 
-    default @Nullable SoundBase entityFireworkRocketTwinkle() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFireworkRocketTwinkle() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_firework_rocket_twinkle"));
     }
 
-    default @Nullable SoundBase entityFireworkRocketTwinkleFar() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFireworkRocketTwinkleFar() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_firework_rocket_twinkle_far"));
     }
 
-    default @Nullable SoundBase entityFishSwim() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFishSwim() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_fish_swim"));
     }
 
-    default @Nullable SoundBase entityFishingBobberRetrieve() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFishingBobberRetrieve() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_fishing_bobber_retrieve"));
     }
 
-    default @Nullable SoundBase entityFishingBobberSplash() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFishingBobberSplash() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_fishing_bobber_splash"));
     }
 
-    default @Nullable SoundBase entityFishingBobberThrow() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFishingBobberThrow() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_fishing_bobber_throw"));
     }
 
-    default @Nullable SoundBase entityFoxAggro() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFoxAggro() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_fox_aggro"));
     }
 
-    default @Nullable SoundBase entityFoxAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFoxAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_fox_ambient"));
     }
 
-    default @Nullable SoundBase entityFoxBite() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFoxBite() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_fox_bite"));
     }
 
-    default @Nullable SoundBase entityFoxDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFoxDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_fox_death"));
     }
 
-    default @Nullable SoundBase entityFoxEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFoxEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_fox_eat"));
     }
 
-    default @Nullable SoundBase entityFoxHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFoxHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_fox_hurt"));
     }
 
-    default @Nullable SoundBase entityFoxScreech() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFoxScreech() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_fox_screech"));
     }
 
-    default @Nullable SoundBase entityFoxSleep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFoxSleep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_fox_sleep"));
     }
 
-    default @Nullable SoundBase entityFoxSniff() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFoxSniff() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_fox_sniff"));
     }
 
-    default @Nullable SoundBase entityFoxSpit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFoxSpit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_fox_spit"));
     }
 
-    default @Nullable SoundBase entityFoxTeleport() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFoxTeleport() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_fox_teleport"));
     }
 
-    default @Nullable SoundBase entityFrogAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFrogAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_frog_ambient"));
     }
 
-    default @Nullable SoundBase entityFrogDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFrogDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_frog_death"));
     }
 
-    default @Nullable SoundBase entityFrogEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFrogEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_frog_eat"));
     }
 
-    default @Nullable SoundBase entityFrogHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFrogHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_frog_hurt"));
     }
 
-    default @Nullable SoundBase entityFrogLaySpawn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFrogLaySpawn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_frog_lay_spawn"));
     }
 
-    default @Nullable SoundBase entityFrogLongJump() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFrogLongJump() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_frog_long_jump"));
     }
 
-    default @Nullable SoundBase entityFrogStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFrogStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_frog_step"));
     }
 
-    default @Nullable SoundBase entityFrogTongue() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFrogTongue() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_frog_tongue"));
     }
 
-    default @Nullable SoundBase entityFrostbiteAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFrostbiteAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_frostbite_ambient"));
     }
 
-    default @Nullable SoundBase entityFrostbiteConvertedToZombie() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFrostbiteConvertedToZombie() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_frostbite_converted_to_zombie"));
     }
 
-    default @Nullable SoundBase entityFrostbiteDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFrostbiteDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_frostbite_death"));
     }
 
-    default @Nullable SoundBase entityFrostbiteHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFrostbiteHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_frostbite_hurt"));
     }
 
-    default @Nullable SoundBase entityFrostbiteStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFrostbiteStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_frostbite_step"));
     }
 
-    default @Nullable SoundBase entityFrostbiteThrow() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityFrostbiteThrow() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_frostbite_throw"));
     }
 
-    default @Nullable SoundBase entityGenericBigFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGenericBigFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_generic_big_fall"));
     }
 
-    default @Nullable SoundBase entityGenericBurn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGenericBurn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_generic_burn"));
     }
 
-    default @Nullable SoundBase entityGenericDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGenericDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_generic_death"));
     }
 
-    default @Nullable SoundBase entityGenericDrink() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGenericDrink() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_generic_drink"));
     }
 
-    default @Nullable SoundBase entityGenericEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGenericEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_generic_eat"));
     }
 
-    default @Nullable SoundBase entityGenericExplode() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGenericExplode() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_generic_explode"));
     }
 
-    default @Nullable SoundBase entityGenericExtinguishFire() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGenericExtinguishFire() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_generic_extinguish_fire"));
     }
 
-    default @Nullable SoundBase entityGenericHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGenericHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_generic_hurt"));
     }
 
-    default @Nullable SoundBase entityGenericSmallFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGenericSmallFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_generic_small_fall"));
     }
 
-    default @Nullable SoundBase entityGenericSplash() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGenericSplash() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_generic_splash"));
     }
 
-    default @Nullable SoundBase entityGenericSwim() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGenericSwim() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_generic_swim"));
     }
 
-    default @Nullable SoundBase entityGhastAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGhastAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ghast_ambient"));
     }
 
-    default @Nullable SoundBase entityGhastDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGhastDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ghast_death"));
     }
 
-    default @Nullable SoundBase entityGhastHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGhastHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ghast_hurt"));
     }
 
-    default @Nullable SoundBase entityGhastScream() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGhastScream() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ghast_scream"));
     }
 
-    default @Nullable SoundBase entityGhastShoot() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGhastShoot() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ghast_shoot"));
     }
 
-    default @Nullable SoundBase entityGhastWarn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGhastWarn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ghast_warn"));
     }
 
-    default @Nullable SoundBase entityGhastlingAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGhastlingAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ghastling_ambient"));
     }
 
-    default @Nullable SoundBase entityGhastlingDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGhastlingDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ghastling_death"));
     }
 
-    default @Nullable SoundBase entityGhastlingHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGhastlingHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ghastling_hurt"));
     }
 
-    default @Nullable SoundBase entityGhastlingSpawn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGhastlingSpawn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ghastling_spawn"));
     }
 
-    default @Nullable SoundBase entityGlowItemFrameAddItem() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGlowItemFrameAddItem() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_glow_item_frame_add_item"));
     }
 
-    default @Nullable SoundBase entityGlowItemFrameBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGlowItemFrameBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_glow_item_frame_break"));
     }
 
-    default @Nullable SoundBase entityGlowItemFramePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGlowItemFramePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_glow_item_frame_place"));
     }
 
-    default @Nullable SoundBase entityGlowItemFrameRemoveItem() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGlowItemFrameRemoveItem() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_glow_item_frame_remove_item"));
     }
 
-    default @Nullable SoundBase entityGlowItemFrameRotateItem() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGlowItemFrameRotateItem() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_glow_item_frame_rotate_item"));
     }
 
-    default @Nullable SoundBase entityGlowSquidAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGlowSquidAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_glow_squid_ambient"));
     }
 
-    default @Nullable SoundBase entityGlowSquidDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGlowSquidDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_glow_squid_death"));
     }
 
-    default @Nullable SoundBase entityGlowSquidHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGlowSquidHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_glow_squid_hurt"));
     }
 
-    default @Nullable SoundBase entityGlowSquidSquirt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGlowSquidSquirt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_glow_squid_squirt"));
     }
 
-    default @Nullable SoundBase entityGoatAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGoatAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_goat_ambient"));
     }
 
-    default @Nullable SoundBase entityGoatDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGoatDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_goat_death"));
     }
 
-    default @Nullable SoundBase entityGoatEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGoatEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_goat_eat"));
     }
 
-    default @Nullable SoundBase entityGoatHornBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGoatHornBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_goat_horn_break"));
     }
 
-    default @Nullable SoundBase entityGoatHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGoatHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_goat_hurt"));
     }
 
-    default @Nullable SoundBase entityGoatLongJump() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGoatLongJump() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_goat_long_jump"));
     }
 
-    default @Nullable SoundBase entityGoatMilk() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGoatMilk() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_goat_milk"));
     }
 
-    default @Nullable SoundBase entityGoatPrepareRam() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGoatPrepareRam() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_goat_prepare_ram"));
     }
 
-    default @Nullable SoundBase entityGoatRamImpact() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGoatRamImpact() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_goat_ram_impact"));
     }
 
-    default @Nullable SoundBase entityGoatScreamingAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGoatScreamingAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_goat_screaming_ambient"));
     }
 
-    default @Nullable SoundBase entityGoatScreamingDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGoatScreamingDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_goat_screaming_death"));
     }
 
-    default @Nullable SoundBase entityGoatScreamingEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGoatScreamingEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_goat_screaming_eat"));
     }
 
-    default @Nullable SoundBase entityGoatScreamingHornBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGoatScreamingHornBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_goat_screaming_horn_break"));
     }
 
-    default @Nullable SoundBase entityGoatScreamingHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGoatScreamingHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_goat_screaming_hurt"));
     }
 
-    default @Nullable SoundBase entityGoatScreamingLongJump() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGoatScreamingLongJump() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_goat_screaming_long_jump"));
     }
 
-    default @Nullable SoundBase entityGoatScreamingMilk() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGoatScreamingMilk() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_goat_screaming_milk"));
     }
 
-    default @Nullable SoundBase entityGoatScreamingPrepareRam() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGoatScreamingPrepareRam() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_goat_screaming_prepare_ram"));
     }
 
-    default @Nullable SoundBase entityGoatScreamingRamImpact() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGoatScreamingRamImpact() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_goat_screaming_ram_impact"));
     }
 
-    default @Nullable SoundBase entityGoatStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGoatStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_goat_step"));
     }
 
-    default @Nullable SoundBase entityGuardianAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGuardianAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_guardian_ambient"));
     }
 
-    default @Nullable SoundBase entityGuardianAmbientLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGuardianAmbientLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_guardian_ambient_land"));
     }
 
-    default @Nullable SoundBase entityGuardianAttack() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGuardianAttack() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_guardian_attack"));
     }
 
-    default @Nullable SoundBase entityGuardianDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGuardianDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_guardian_death"));
     }
 
-    default @Nullable SoundBase entityGuardianDeathLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGuardianDeathLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_guardian_death_land"));
     }
 
-    default @Nullable SoundBase entityGuardianFlop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGuardianFlop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_guardian_flop"));
     }
 
-    default @Nullable SoundBase entityGuardianHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGuardianHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_guardian_hurt"));
     }
 
-    default @Nullable SoundBase entityGuardianHurtLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityGuardianHurtLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_guardian_hurt_land"));
     }
 
-    default @Nullable SoundBase entityHappyGhastAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHappyGhastAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_happy_ghast_ambient"));
     }
 
-    default @Nullable SoundBase entityHappyGhastDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHappyGhastDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_happy_ghast_death"));
     }
 
-    default @Nullable SoundBase entityHappyGhastEquip() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHappyGhastEquip() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_happy_ghast_equip"));
     }
 
-    default @Nullable SoundBase entityHappyGhastHarnessGogglesDown() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHappyGhastHarnessGogglesDown() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_happy_ghast_harness_goggles_down"));
     }
 
-    default @Nullable SoundBase entityHappyGhastHarnessGogglesUp() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHappyGhastHarnessGogglesUp() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_happy_ghast_harness_goggles_up"));
     }
 
-    default @Nullable SoundBase entityHappyGhastHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHappyGhastHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_happy_ghast_hurt"));
     }
 
-    default @Nullable SoundBase entityHappyGhastRiding() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHappyGhastRiding() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_happy_ghast_riding"));
     }
 
-    default @Nullable SoundBase entityHappyGhastUnequip() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHappyGhastUnequip() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_happy_ghast_unequip"));
     }
 
-    default @Nullable SoundBase entityHoglinAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHoglinAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_hoglin_ambient"));
     }
 
-    default @Nullable SoundBase entityHoglinAngry() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHoglinAngry() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_hoglin_angry"));
     }
 
-    default @Nullable SoundBase entityHoglinAttack() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHoglinAttack() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_hoglin_attack"));
     }
 
-    default @Nullable SoundBase entityHoglinConvertedToZombified() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHoglinConvertedToZombified() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_hoglin_converted_to_zombified"));
     }
 
-    default @Nullable SoundBase entityHoglinDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHoglinDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_hoglin_death"));
     }
 
-    default @Nullable SoundBase entityHoglinHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHoglinHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_hoglin_hurt"));
     }
 
-    default @Nullable SoundBase entityHoglinRetreat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHoglinRetreat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_hoglin_retreat"));
     }
 
-    default @Nullable SoundBase entityHoglinStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHoglinStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_hoglin_step"));
     }
 
-    default @Nullable SoundBase entityHorseAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHorseAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_horse_ambient"));
     }
 
-    default @Nullable SoundBase entityHorseAngry() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHorseAngry() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_horse_angry"));
     }
 
-    default @Nullable SoundBase entityHorseArmor() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHorseArmor() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_horse_armor"));
     }
 
-    default @Nullable SoundBase entityHorseBreathe() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHorseBreathe() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_horse_breathe"));
     }
 
-    default @Nullable SoundBase entityHorseDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHorseDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_horse_death"));
     }
 
-    default @Nullable SoundBase entityHorseEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHorseEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_horse_eat"));
     }
 
-    default @Nullable SoundBase entityHorseGallop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHorseGallop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_horse_gallop"));
     }
 
-    default @Nullable SoundBase entityHorseHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHorseHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_horse_hurt"));
     }
 
-    default @Nullable SoundBase entityHorseJump() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHorseJump() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_horse_jump"));
     }
 
-    default @Nullable SoundBase entityHorseLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHorseLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_horse_land"));
     }
 
-    default @Nullable SoundBase entityHorseSaddle() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHorseSaddle() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_horse_saddle"));
     }
 
-    default @Nullable SoundBase entityHorseStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHorseStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_horse_step"));
     }
 
-    default @Nullable SoundBase entityHorseStepWood() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHorseStepWood() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_horse_step_wood"));
     }
 
-    default @Nullable SoundBase entityHostileBigFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHostileBigFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_hostile_big_fall"));
     }
 
-    default @Nullable SoundBase entityHostileDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHostileDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_hostile_death"));
     }
 
-    default @Nullable SoundBase entityHostileHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHostileHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_hostile_hurt"));
     }
 
-    default @Nullable SoundBase entityHostileSmallFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHostileSmallFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_hostile_small_fall"));
     }
 
-    default @Nullable SoundBase entityHostileSplash() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHostileSplash() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_hostile_splash"));
     }
 
-    default @Nullable SoundBase entityHostileSwim() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHostileSwim() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_hostile_swim"));
     }
 
-    default @Nullable SoundBase entityHuskAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHuskAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_husk_ambient"));
     }
 
-    default @Nullable SoundBase entityHuskConvertedToZombie() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHuskConvertedToZombie() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_husk_converted_to_zombie"));
     }
 
-    default @Nullable SoundBase entityHuskDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHuskDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_husk_death"));
     }
 
-    default @Nullable SoundBase entityHuskHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHuskHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_husk_hurt"));
     }
 
-    default @Nullable SoundBase entityHuskStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityHuskStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_husk_step"));
     }
 
-    default @Nullable SoundBase entityIceBallBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityIceBallBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ice_ball_break"));
     }
 
-    default @Nullable SoundBase entityIceBallThrow() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityIceBallThrow() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ice_ball_throw"));
     }
 
-    default @Nullable SoundBase entityIllusionerAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityIllusionerAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_illusioner_ambient"));
     }
 
-    default @Nullable SoundBase entityIllusionerCastSpell() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityIllusionerCastSpell() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_illusioner_cast_spell"));
     }
 
-    default @Nullable SoundBase entityIllusionerDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityIllusionerDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_illusioner_death"));
     }
 
-    default @Nullable SoundBase entityIllusionerHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityIllusionerHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_illusioner_hurt"));
     }
 
-    default @Nullable SoundBase entityIllusionerMirrorMove() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityIllusionerMirrorMove() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_illusioner_mirror_move"));
     }
 
-    default @Nullable SoundBase entityIllusionerPrepareBlindness() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityIllusionerPrepareBlindness() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_illusioner_prepare_blindness"));
     }
 
-    default @Nullable SoundBase entityIllusionerPrepareMirror() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityIllusionerPrepareMirror() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_illusioner_prepare_mirror"));
     }
 
-    default @Nullable SoundBase entityIronGolemAttack() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityIronGolemAttack() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_iron_golem_attack"));
     }
 
-    default @Nullable SoundBase entityIronGolemDamage() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityIronGolemDamage() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_iron_golem_damage"));
     }
 
-    default @Nullable SoundBase entityIronGolemDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityIronGolemDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_iron_golem_death"));
     }
 
-    default @Nullable SoundBase entityIronGolemHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityIronGolemHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_iron_golem_hurt"));
     }
 
-    default @Nullable SoundBase entityIronGolemRepair() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityIronGolemRepair() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_iron_golem_repair"));
     }
 
-    default @Nullable SoundBase entityIronGolemStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityIronGolemStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_iron_golem_step"));
     }
 
-    default @Nullable SoundBase entityItemBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityItemBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_item_break"));
     }
 
-    default @Nullable SoundBase entityItemPickup() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityItemPickup() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_item_pickup"));
     }
 
-    default @Nullable SoundBase entityItemFrameAddItem() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityItemFrameAddItem() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_item_frame_add_item"));
     }
 
-    default @Nullable SoundBase entityItemFrameBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityItemFrameBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_item_frame_break"));
     }
 
-    default @Nullable SoundBase entityItemFramePlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityItemFramePlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_item_frame_place"));
     }
 
-    default @Nullable SoundBase entityItemFrameRemoveItem() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityItemFrameRemoveItem() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_item_frame_remove_item"));
     }
 
-    default @Nullable SoundBase entityItemFrameRotateItem() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityItemFrameRotateItem() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_item_frame_rotate_item"));
     }
 
-    default @Nullable SoundBase entityLeashKnotBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityLeashKnotBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_leash_knot_break"));
     }
 
-    default @Nullable SoundBase entityLeashKnotPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityLeashKnotPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_leash_knot_place"));
     }
 
-    default @Nullable SoundBase entityLightningBoltImpact() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityLightningBoltImpact() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_lightning_bolt_impact"));
     }
 
-    default @Nullable SoundBase entityLightningBoltThunder() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityLightningBoltThunder() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_lightning_bolt_thunder"));
     }
 
-    default @Nullable SoundBase entityLingeringPotionThrow() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityLingeringPotionThrow() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_lingering_potion_throw"));
     }
 
-    default @Nullable SoundBase entityLlamaAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityLlamaAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_llama_ambient"));
     }
 
-    default @Nullable SoundBase entityLlamaAngry() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityLlamaAngry() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_llama_angry"));
     }
 
-    default @Nullable SoundBase entityLlamaChest() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityLlamaChest() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_llama_chest"));
     }
 
-    default @Nullable SoundBase entityLlamaDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityLlamaDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_llama_death"));
     }
 
-    default @Nullable SoundBase entityLlamaEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityLlamaEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_llama_eat"));
     }
 
-    default @Nullable SoundBase entityLlamaHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityLlamaHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_llama_hurt"));
     }
 
-    default @Nullable SoundBase entityLlamaSpit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityLlamaSpit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_llama_spit"));
     }
 
-    default @Nullable SoundBase entityLlamaStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityLlamaStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_llama_step"));
     }
 
-    default @Nullable SoundBase entityLlamaSwag() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityLlamaSwag() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_llama_swag"));
     }
 
-    default @Nullable SoundBase entityMagmaCubeDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityMagmaCubeDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_magma_cube_death"));
     }
 
-    default @Nullable SoundBase entityMagmaCubeDeathSmall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityMagmaCubeDeathSmall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_magma_cube_death_small"));
     }
 
-    default @Nullable SoundBase entityMagmaCubeHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityMagmaCubeHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_magma_cube_hurt"));
     }
 
-    default @Nullable SoundBase entityMagmaCubeHurtSmall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityMagmaCubeHurtSmall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_magma_cube_hurt_small"));
     }
 
-    default @Nullable SoundBase entityMagmaCubeJump() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityMagmaCubeJump() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_magma_cube_jump"));
     }
 
-    default @Nullable SoundBase entityMagmaCubeSquish() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityMagmaCubeSquish() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_magma_cube_squish"));
     }
 
-    default @Nullable SoundBase entityMagmaCubeSquishSmall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityMagmaCubeSquishSmall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_magma_cube_squish_small"));
     }
 
-    default @Nullable SoundBase entityMinecartInside() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityMinecartInside() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_minecart_inside"));
     }
 
-    default @Nullable SoundBase entityMinecartInsideUnderwater() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityMinecartInsideUnderwater() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_minecart_inside_underwater"));
     }
 
-    default @Nullable SoundBase entityMinecartRiding() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityMinecartRiding() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_minecart_riding"));
     }
 
-    default @Nullable SoundBase entityMooshroomConvert() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityMooshroomConvert() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_mooshroom_convert"));
     }
 
-    default @Nullable SoundBase entityMooshroomEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityMooshroomEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_mooshroom_eat"));
     }
 
-    default @Nullable SoundBase entityMooshroomMilk() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityMooshroomMilk() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_mooshroom_milk"));
     }
 
-    default @Nullable SoundBase entityMooshroomShear() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityMooshroomShear() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_mooshroom_shear"));
     }
 
-    default @Nullable SoundBase entityMooshroomSuspiciousMilk() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityMooshroomSuspiciousMilk() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_mooshroom_suspicious_milk"));
     }
 
-    default @Nullable SoundBase entityMuleAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityMuleAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_mule_ambient"));
     }
 
-    default @Nullable SoundBase entityMuleAngry() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityMuleAngry() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_mule_angry"));
     }
 
-    default @Nullable SoundBase entityMuleChest() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityMuleChest() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_mule_chest"));
     }
 
-    default @Nullable SoundBase entityMuleDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityMuleDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_mule_death"));
     }
 
-    default @Nullable SoundBase entityMuleEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityMuleEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_mule_eat"));
     }
 
-    default @Nullable SoundBase entityMuleHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityMuleHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_mule_hurt"));
     }
 
-    default @Nullable SoundBase entityMuleJump() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityMuleJump() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_mule_jump"));
     }
 
-    default @Nullable SoundBase entityNautilusAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityNautilusAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_nautilus_ambient"));
     }
 
-    default @Nullable SoundBase entityNautilusAmbientLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityNautilusAmbientLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_nautilus_ambient_land"));
     }
 
-    default @Nullable SoundBase entityNautilusDash() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityNautilusDash() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_nautilus_dash"));
     }
 
-    default @Nullable SoundBase entityNautilusDashLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityNautilusDashLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_nautilus_dash_land"));
     }
 
-    default @Nullable SoundBase entityNautilusDashReady() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityNautilusDashReady() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_nautilus_dash_ready"));
     }
 
-    default @Nullable SoundBase entityNautilusDashReadyLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityNautilusDashReadyLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_nautilus_dash_ready_land"));
     }
 
-    default @Nullable SoundBase entityNautilusDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityNautilusDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_nautilus_death"));
     }
 
-    default @Nullable SoundBase entityNautilusDeathLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityNautilusDeathLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_nautilus_death_land"));
     }
 
-    default @Nullable SoundBase entityNautilusEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityNautilusEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_nautilus_eat"));
     }
 
-    default @Nullable SoundBase entityNautilusHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityNautilusHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_nautilus_hurt"));
     }
 
-    default @Nullable SoundBase entityNautilusHurtLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityNautilusHurtLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_nautilus_hurt_land"));
     }
 
-    default @Nullable SoundBase entityNautilusRiding() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityNautilusRiding() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_nautilus_riding"));
     }
 
-    default @Nullable SoundBase entityNautilusSwim() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityNautilusSwim() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_nautilus_swim"));
     }
 
-    default @Nullable SoundBase entityOcelotAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityOcelotAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ocelot_ambient"));
     }
 
-    default @Nullable SoundBase entityOcelotDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityOcelotDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ocelot_death"));
     }
 
-    default @Nullable SoundBase entityOcelotHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityOcelotHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ocelot_hurt"));
     }
 
-    default @Nullable SoundBase entityPaintingBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPaintingBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_painting_break"));
     }
 
-    default @Nullable SoundBase entityPaintingPlace() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPaintingPlace() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_painting_place"));
     }
 
-    default @Nullable SoundBase entityPandaAggressiveAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPandaAggressiveAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_panda_aggressive_ambient"));
     }
 
-    default @Nullable SoundBase entityPandaAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPandaAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_panda_ambient"));
     }
 
-    default @Nullable SoundBase entityPandaBite() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPandaBite() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_panda_bite"));
     }
 
-    default @Nullable SoundBase entityPandaCantBreed() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPandaCantBreed() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_panda_cant_breed"));
     }
 
-    default @Nullable SoundBase entityPandaDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPandaDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_panda_death"));
     }
 
-    default @Nullable SoundBase entityPandaEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPandaEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_panda_eat"));
     }
 
-    default @Nullable SoundBase entityPandaHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPandaHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_panda_hurt"));
     }
 
-    default @Nullable SoundBase entityPandaPreSneeze() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPandaPreSneeze() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_panda_pre_sneeze"));
     }
 
-    default @Nullable SoundBase entityPandaSneeze() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPandaSneeze() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_panda_sneeze"));
     }
 
-    default @Nullable SoundBase entityPandaStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPandaStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_panda_step"));
     }
 
-    default @Nullable SoundBase entityPandaWorriedAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPandaWorriedAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_panda_worried_ambient"));
     }
 
-    default @Nullable SoundBase entityParchedAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParchedAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parched_ambient"));
     }
 
-    default @Nullable SoundBase entityParchedDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParchedDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parched_death"));
     }
 
-    default @Nullable SoundBase entityParchedHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParchedHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parched_hurt"));
     }
 
-    default @Nullable SoundBase entityParchedStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParchedStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parched_step"));
     }
 
-    default @Nullable SoundBase entityParrotAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_ambient"));
     }
 
-    default @Nullable SoundBase entityParrotDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_death"));
     }
 
-    default @Nullable SoundBase entityParrotEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_eat"));
     }
 
-    default @Nullable SoundBase entityParrotFly() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotFly() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_fly"));
     }
 
-    default @Nullable SoundBase entityParrotHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_hurt"));
     }
 
-    default @Nullable SoundBase entityParrotImitateBlaze() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateBlaze() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_blaze"));
     }
 
-    default @Nullable SoundBase entityParrotImitateBogged() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateBogged() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_bogged"));
     }
 
-    default @Nullable SoundBase entityParrotImitateBreeze() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateBreeze() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_breeze"));
     }
 
-    default @Nullable SoundBase entityParrotImitateCamelHusk() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateCamelHusk() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_camel_husk"));
     }
 
-    default @Nullable SoundBase entityParrotImitateCreaking() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateCreaking() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_creaking"));
     }
 
-    default @Nullable SoundBase entityParrotImitateCreeper() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateCreeper() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_creeper"));
     }
 
-    default @Nullable SoundBase entityParrotImitateDrowned() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateDrowned() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_drowned"));
     }
 
-    default @Nullable SoundBase entityParrotImitateElderGuardian() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateElderGuardian() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_elder_guardian"));
     }
 
-    default @Nullable SoundBase entityParrotImitateEnderDragon() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateEnderDragon() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_ender_dragon"));
     }
 
-    default @Nullable SoundBase entityParrotImitateEndermite() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateEndermite() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_endermite"));
     }
 
-    default @Nullable SoundBase entityParrotImitateEvoker() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateEvoker() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_evoker"));
     }
 
-    default @Nullable SoundBase entityParrotImitateFrostbite() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateFrostbite() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_frostbite"));
     }
 
-    default @Nullable SoundBase entityParrotImitateGhast() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateGhast() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_ghast"));
     }
 
-    default @Nullable SoundBase entityParrotImitateGuardian() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateGuardian() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_guardian"));
     }
 
-    default @Nullable SoundBase entityParrotImitateHoglin() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateHoglin() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_hoglin"));
     }
 
-    default @Nullable SoundBase entityParrotImitateHusk() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateHusk() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_husk"));
     }
 
-    default @Nullable SoundBase entityParrotImitateIllusioner() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateIllusioner() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_illusioner"));
     }
 
-    default @Nullable SoundBase entityParrotImitateMagmaCube() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateMagmaCube() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_magma_cube"));
     }
 
-    default @Nullable SoundBase entityParrotImitateParched() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateParched() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_parched"));
     }
 
-    default @Nullable SoundBase entityParrotImitatePhantom() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitatePhantom() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_phantom"));
     }
 
-    default @Nullable SoundBase entityParrotImitatePiglin() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitatePiglin() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_piglin"));
     }
 
-    default @Nullable SoundBase entityParrotImitatePiglinBrute() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitatePiglinBrute() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_piglin_brute"));
     }
 
-    default @Nullable SoundBase entityParrotImitatePillager() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitatePillager() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_pillager"));
     }
 
-    default @Nullable SoundBase entityParrotImitateRavager() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateRavager() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_ravager"));
     }
 
-    default @Nullable SoundBase entityParrotImitateShulker() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateShulker() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_shulker"));
     }
 
-    default @Nullable SoundBase entityParrotImitateSilverfish() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateSilverfish() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_silverfish"));
     }
 
-    default @Nullable SoundBase entityParrotImitateSkeleton() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateSkeleton() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_skeleton"));
     }
 
-    default @Nullable SoundBase entityParrotImitateSlime() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateSlime() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_slime"));
     }
 
-    default @Nullable SoundBase entityParrotImitateSpider() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateSpider() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_spider"));
     }
 
-    default @Nullable SoundBase entityParrotImitateStray() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateStray() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_stray"));
     }
 
-    default @Nullable SoundBase entityParrotImitateVex() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateVex() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_vex"));
     }
 
-    default @Nullable SoundBase entityParrotImitateVindicator() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateVindicator() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_vindicator"));
     }
 
-    default @Nullable SoundBase entityParrotImitateWarden() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateWarden() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_warden"));
     }
 
-    default @Nullable SoundBase entityParrotImitateWitch() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateWitch() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_witch"));
     }
 
-    default @Nullable SoundBase entityParrotImitateWither() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateWither() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_wither"));
     }
 
-    default @Nullable SoundBase entityParrotImitateWitherSkeleton() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateWitherSkeleton() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_wither_skeleton"));
     }
 
-    default @Nullable SoundBase entityParrotImitateZoglin() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateZoglin() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_zoglin"));
     }
 
-    default @Nullable SoundBase entityParrotImitateZombie() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateZombie() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_zombie"));
     }
 
-    default @Nullable SoundBase entityParrotImitateZombieHorse() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateZombieHorse() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_zombie_horse"));
     }
 
-    default @Nullable SoundBase entityParrotImitateZombieNautilus() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateZombieNautilus() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_zombie_nautilus"));
     }
 
-    default @Nullable SoundBase entityParrotImitateZombieVillager() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotImitateZombieVillager() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_imitate_zombie_villager"));
     }
 
-    default @Nullable SoundBase entityParrotStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityParrotStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_parrot_step"));
     }
 
-    default @Nullable SoundBase entityPhantomAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPhantomAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_phantom_ambient"));
     }
 
-    default @Nullable SoundBase entityPhantomBite() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPhantomBite() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_phantom_bite"));
     }
 
-    default @Nullable SoundBase entityPhantomDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPhantomDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_phantom_death"));
     }
 
-    default @Nullable SoundBase entityPhantomFlap() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPhantomFlap() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_phantom_flap"));
     }
 
-    default @Nullable SoundBase entityPhantomHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPhantomHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_phantom_hurt"));
     }
 
-    default @Nullable SoundBase entityPhantomSwoop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPhantomSwoop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_phantom_swoop"));
     }
 
-    default @Nullable SoundBase entityPigAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPigAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_pig_ambient"));
     }
 
-    default @Nullable SoundBase entityPigDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPigDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_pig_death"));
     }
 
-    default @Nullable SoundBase entityPigEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPigEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_pig_eat"));
     }
 
-    default @Nullable SoundBase entityPigHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPigHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_pig_hurt"));
     }
 
-    default @Nullable SoundBase entityPigSaddle() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPigSaddle() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_pig_saddle"));
     }
 
-    default @Nullable SoundBase entityPigStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPigStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_pig_step"));
     }
 
-    default @Nullable SoundBase entityPigBigAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPigBigAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_pig_big_ambient"));
     }
 
-    default @Nullable SoundBase entityPigBigDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPigBigDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_pig_big_death"));
     }
 
-    default @Nullable SoundBase entityPigBigEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPigBigEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_pig_big_eat"));
     }
 
-    default @Nullable SoundBase entityPigBigHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPigBigHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_pig_big_hurt"));
     }
 
-    default @Nullable SoundBase entityPigMiniAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPigMiniAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_pig_mini_ambient"));
     }
 
-    default @Nullable SoundBase entityPigMiniDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPigMiniDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_pig_mini_death"));
     }
 
-    default @Nullable SoundBase entityPigMiniEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPigMiniEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_pig_mini_eat"));
     }
 
-    default @Nullable SoundBase entityPigMiniHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPigMiniHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_pig_mini_hurt"));
     }
 
-    default @Nullable SoundBase entityPiglinAdmiringItem() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPiglinAdmiringItem() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_piglin_admiring_item"));
     }
 
-    default @Nullable SoundBase entityPiglinAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPiglinAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_piglin_ambient"));
     }
 
-    default @Nullable SoundBase entityPiglinAngry() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPiglinAngry() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_piglin_angry"));
     }
 
-    default @Nullable SoundBase entityPiglinCelebrate() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPiglinCelebrate() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_piglin_celebrate"));
     }
 
-    default @Nullable SoundBase entityPiglinConvertedToZombified() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPiglinConvertedToZombified() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_piglin_converted_to_zombified"));
     }
 
-    default @Nullable SoundBase entityPiglinDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPiglinDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_piglin_death"));
     }
 
-    default @Nullable SoundBase entityPiglinHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPiglinHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_piglin_hurt"));
     }
 
-    default @Nullable SoundBase entityPiglinJealous() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPiglinJealous() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_piglin_jealous"));
     }
 
-    default @Nullable SoundBase entityPiglinRetreat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPiglinRetreat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_piglin_retreat"));
     }
 
-    default @Nullable SoundBase entityPiglinStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPiglinStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_piglin_step"));
     }
 
-    default @Nullable SoundBase entityPiglinBruteAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPiglinBruteAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_piglin_brute_ambient"));
     }
 
-    default @Nullable SoundBase entityPiglinBruteAngry() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPiglinBruteAngry() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_piglin_brute_angry"));
     }
 
-    default @Nullable SoundBase entityPiglinBruteConvertedToZombified() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPiglinBruteConvertedToZombified() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_piglin_brute_converted_to_zombified"));
     }
 
-    default @Nullable SoundBase entityPiglinBruteDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPiglinBruteDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_piglin_brute_death"));
     }
 
-    default @Nullable SoundBase entityPiglinBruteHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPiglinBruteHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_piglin_brute_hurt"));
     }
 
-    default @Nullable SoundBase entityPiglinBruteStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPiglinBruteStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_piglin_brute_step"));
     }
 
-    default @Nullable SoundBase entityPillagerAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPillagerAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_pillager_ambient"));
     }
 
-    default @Nullable SoundBase entityPillagerCelebrate() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPillagerCelebrate() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_pillager_celebrate"));
     }
 
-    default @Nullable SoundBase entityPillagerDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPillagerDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_pillager_death"));
     }
 
-    default @Nullable SoundBase entityPillagerHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPillagerHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_pillager_hurt"));
     }
 
-    default @Nullable SoundBase entityPlayerAttackCrit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPlayerAttackCrit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_player_attack_crit"));
     }
 
-    default @Nullable SoundBase entityPlayerAttackKnockback() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPlayerAttackKnockback() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_player_attack_knockback"));
     }
 
-    default @Nullable SoundBase entityPlayerAttackNodamage() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPlayerAttackNodamage() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_player_attack_nodamage"));
     }
 
-    default @Nullable SoundBase entityPlayerAttackStrong() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPlayerAttackStrong() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_player_attack_strong"));
     }
 
-    default @Nullable SoundBase entityPlayerAttackSweep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPlayerAttackSweep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_player_attack_sweep"));
     }
 
-    default @Nullable SoundBase entityPlayerAttackWeak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPlayerAttackWeak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_player_attack_weak"));
     }
 
-    default @Nullable SoundBase entityPlayerBigFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPlayerBigFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_player_big_fall"));
     }
 
-    default @Nullable SoundBase entityPlayerBreath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPlayerBreath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_player_breath"));
     }
 
-    default @Nullable SoundBase entityPlayerBurp() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPlayerBurp() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_player_burp"));
     }
 
-    default @Nullable SoundBase entityPlayerDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPlayerDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_player_death"));
     }
 
-    default @Nullable SoundBase entityPlayerHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPlayerHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_player_hurt"));
     }
 
-    default @Nullable SoundBase entityPlayerHurtDrown() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPlayerHurtDrown() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_player_hurt_drown"));
     }
 
-    default @Nullable SoundBase entityPlayerHurtFreeze() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPlayerHurtFreeze() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_player_hurt_freeze"));
     }
 
-    default @Nullable SoundBase entityPlayerHurtOnFire() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPlayerHurtOnFire() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_player_hurt_on_fire"));
     }
 
-    default @Nullable SoundBase entityPlayerHurtSweetBerryBush() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPlayerHurtSweetBerryBush() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_player_hurt_sweet_berry_bush"));
     }
 
-    default @Nullable SoundBase entityPlayerLevelup() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPlayerLevelup() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_player_levelup"));
     }
 
-    default @Nullable SoundBase entityPlayerSmallFall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPlayerSmallFall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_player_small_fall"));
     }
 
-    default @Nullable SoundBase entityPlayerSplash() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPlayerSplash() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_player_splash"));
     }
 
-    default @Nullable SoundBase entityPlayerSplashHighSpeed() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPlayerSplashHighSpeed() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_player_splash_high_speed"));
     }
 
-    default @Nullable SoundBase entityPlayerSwim() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPlayerSwim() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_player_swim"));
     }
 
-    default @Nullable SoundBase entityPlayerTeleport() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPlayerTeleport() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_player_teleport"));
     }
 
-    default @Nullable SoundBase entityPolarBearAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPolarBearAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_polar_bear_ambient"));
     }
 
-    default @Nullable SoundBase entityPolarBearAmbientBaby() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPolarBearAmbientBaby() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_polar_bear_ambient_baby"));
     }
 
-    default @Nullable SoundBase entityPolarBearDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPolarBearDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_polar_bear_death"));
     }
 
-    default @Nullable SoundBase entityPolarBearHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPolarBearHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_polar_bear_hurt"));
     }
 
-    default @Nullable SoundBase entityPolarBearStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPolarBearStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_polar_bear_step"));
     }
 
-    default @Nullable SoundBase entityPolarBearWarning() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPolarBearWarning() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_polar_bear_warning"));
     }
 
-    default @Nullable SoundBase entityPufferFishAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPufferFishAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_puffer_fish_ambient"));
     }
 
-    default @Nullable SoundBase entityPufferFishBlowOut() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPufferFishBlowOut() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_puffer_fish_blow_out"));
     }
 
-    default @Nullable SoundBase entityPufferFishBlowUp() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPufferFishBlowUp() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_puffer_fish_blow_up"));
     }
 
-    default @Nullable SoundBase entityPufferFishDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPufferFishDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_puffer_fish_death"));
     }
 
-    default @Nullable SoundBase entityPufferFishFlop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPufferFishFlop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_puffer_fish_flop"));
     }
 
-    default @Nullable SoundBase entityPufferFishHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPufferFishHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_puffer_fish_hurt"));
     }
 
-    default @Nullable SoundBase entityPufferFishSting() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityPufferFishSting() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_puffer_fish_sting"));
     }
 
-    default @Nullable SoundBase entityRabbitAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityRabbitAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_rabbit_ambient"));
     }
 
-    default @Nullable SoundBase entityRabbitAttack() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityRabbitAttack() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_rabbit_attack"));
     }
 
-    default @Nullable SoundBase entityRabbitDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityRabbitDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_rabbit_death"));
     }
 
-    default @Nullable SoundBase entityRabbitHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityRabbitHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_rabbit_hurt"));
     }
 
-    default @Nullable SoundBase entityRabbitJump() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityRabbitJump() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_rabbit_jump"));
     }
 
-    default @Nullable SoundBase entityRavagerAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityRavagerAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ravager_ambient"));
     }
 
-    default @Nullable SoundBase entityRavagerAttack() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityRavagerAttack() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ravager_attack"));
     }
 
-    default @Nullable SoundBase entityRavagerCelebrate() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityRavagerCelebrate() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ravager_celebrate"));
     }
 
-    default @Nullable SoundBase entityRavagerDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityRavagerDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ravager_death"));
     }
 
-    default @Nullable SoundBase entityRavagerHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityRavagerHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ravager_hurt"));
     }
 
-    default @Nullable SoundBase entityRavagerRoar() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityRavagerRoar() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ravager_roar"));
     }
 
-    default @Nullable SoundBase entityRavagerStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityRavagerStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ravager_step"));
     }
 
-    default @Nullable SoundBase entityRavagerStunned() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityRavagerStunned() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_ravager_stunned"));
     }
 
-    default @Nullable SoundBase entitySalmonAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySalmonAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_salmon_ambient"));
     }
 
-    default @Nullable SoundBase entitySalmonDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySalmonDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_salmon_death"));
     }
 
-    default @Nullable SoundBase entitySalmonFlop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySalmonFlop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_salmon_flop"));
     }
 
-    default @Nullable SoundBase entitySalmonHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySalmonHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_salmon_hurt"));
     }
 
-    default @Nullable SoundBase entitySheepAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySheepAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sheep_ambient"));
     }
 
-    default @Nullable SoundBase entitySheepDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySheepDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sheep_death"));
     }
 
-    default @Nullable SoundBase entitySheepHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySheepHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sheep_hurt"));
     }
 
-    default @Nullable SoundBase entitySheepShear() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySheepShear() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sheep_shear"));
     }
 
-    default @Nullable SoundBase entitySheepStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySheepStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sheep_step"));
     }
 
-    default @Nullable SoundBase entityShulkerAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityShulkerAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_shulker_ambient"));
     }
 
-    default @Nullable SoundBase entityShulkerClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityShulkerClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_shulker_close"));
     }
 
-    default @Nullable SoundBase entityShulkerDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityShulkerDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_shulker_death"));
     }
 
-    default @Nullable SoundBase entityShulkerHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityShulkerHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_shulker_hurt"));
     }
 
-    default @Nullable SoundBase entityShulkerHurtClosed() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityShulkerHurtClosed() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_shulker_hurt_closed"));
     }
 
-    default @Nullable SoundBase entityShulkerOpen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityShulkerOpen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_shulker_open"));
     }
 
-    default @Nullable SoundBase entityShulkerShoot() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityShulkerShoot() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_shulker_shoot"));
     }
 
-    default @Nullable SoundBase entityShulkerTeleport() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityShulkerTeleport() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_shulker_teleport"));
     }
 
-    default @Nullable SoundBase entityShulkerBulletHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityShulkerBulletHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_shulker_bullet_hit"));
     }
 
-    default @Nullable SoundBase entityShulkerBulletHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityShulkerBulletHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_shulker_bullet_hurt"));
     }
 
-    default @Nullable SoundBase entitySilverfishAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySilverfishAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_silverfish_ambient"));
     }
 
-    default @Nullable SoundBase entitySilverfishDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySilverfishDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_silverfish_death"));
     }
 
-    default @Nullable SoundBase entitySilverfishHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySilverfishHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_silverfish_hurt"));
     }
 
-    default @Nullable SoundBase entitySilverfishStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySilverfishStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_silverfish_step"));
     }
 
-    default @Nullable SoundBase entitySkeletonAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySkeletonAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_skeleton_ambient"));
     }
 
-    default @Nullable SoundBase entitySkeletonConvertedToStray() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySkeletonConvertedToStray() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_skeleton_converted_to_stray"));
     }
 
-    default @Nullable SoundBase entitySkeletonDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySkeletonDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_skeleton_death"));
     }
 
-    default @Nullable SoundBase entitySkeletonHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySkeletonHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_skeleton_hurt"));
     }
 
-    default @Nullable SoundBase entitySkeletonShoot() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySkeletonShoot() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_skeleton_shoot"));
     }
 
-    default @Nullable SoundBase entitySkeletonStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySkeletonStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_skeleton_step"));
     }
 
-    default @Nullable SoundBase entitySkeletonHorseAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySkeletonHorseAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_skeleton_horse_ambient"));
     }
 
-    default @Nullable SoundBase entitySkeletonHorseAmbientWater() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySkeletonHorseAmbientWater() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_skeleton_horse_ambient_water"));
     }
 
-    default @Nullable SoundBase entitySkeletonHorseDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySkeletonHorseDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_skeleton_horse_death"));
     }
 
-    default @Nullable SoundBase entitySkeletonHorseGallopWater() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySkeletonHorseGallopWater() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_skeleton_horse_gallop_water"));
     }
 
-    default @Nullable SoundBase entitySkeletonHorseHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySkeletonHorseHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_skeleton_horse_hurt"));
     }
 
-    default @Nullable SoundBase entitySkeletonHorseJumpWater() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySkeletonHorseJumpWater() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_skeleton_horse_jump_water"));
     }
 
-    default @Nullable SoundBase entitySkeletonHorseStepWater() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySkeletonHorseStepWater() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_skeleton_horse_step_water"));
     }
 
-    default @Nullable SoundBase entitySkeletonHorseSwim() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySkeletonHorseSwim() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_skeleton_horse_swim"));
     }
 
-    default @Nullable SoundBase entitySlimeAttack() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySlimeAttack() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_slime_attack"));
     }
 
-    default @Nullable SoundBase entitySlimeDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySlimeDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_slime_death"));
     }
 
-    default @Nullable SoundBase entitySlimeDeathSmall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySlimeDeathSmall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_slime_death_small"));
     }
 
-    default @Nullable SoundBase entitySlimeHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySlimeHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_slime_hurt"));
     }
 
-    default @Nullable SoundBase entitySlimeHurtSmall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySlimeHurtSmall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_slime_hurt_small"));
     }
 
-    default @Nullable SoundBase entitySlimeJump() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySlimeJump() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_slime_jump"));
     }
 
-    default @Nullable SoundBase entitySlimeJumpSmall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySlimeJumpSmall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_slime_jump_small"));
     }
 
-    default @Nullable SoundBase entitySlimeSquish() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySlimeSquish() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_slime_squish"));
     }
 
-    default @Nullable SoundBase entitySlimeSquishSmall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySlimeSquishSmall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_slime_squish_small"));
     }
 
-    default @Nullable SoundBase entitySmallSulfurCubeDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySmallSulfurCubeDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_small_sulfur_cube_death"));
     }
 
-    default @Nullable SoundBase entitySmallSulfurCubeEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySmallSulfurCubeEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_small_sulfur_cube_eat"));
     }
 
-    default @Nullable SoundBase entitySmallSulfurCubeHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySmallSulfurCubeHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_small_sulfur_cube_hurt"));
     }
 
-    default @Nullable SoundBase entitySmallSulfurCubeJump() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySmallSulfurCubeJump() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_small_sulfur_cube_jump"));
     }
 
-    default @Nullable SoundBase entitySmallSulfurCubeSquish() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySmallSulfurCubeSquish() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_small_sulfur_cube_squish"));
     }
 
-    default @Nullable SoundBase entitySnifferDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySnifferDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sniffer_death"));
     }
 
-    default @Nullable SoundBase entitySnifferDigging() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySnifferDigging() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sniffer_digging"));
     }
 
-    default @Nullable SoundBase entitySnifferDiggingStop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySnifferDiggingStop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sniffer_digging_stop"));
     }
 
-    default @Nullable SoundBase entitySnifferDropSeed() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySnifferDropSeed() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sniffer_drop_seed"));
     }
 
-    default @Nullable SoundBase entitySnifferEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySnifferEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sniffer_eat"));
     }
 
-    default @Nullable SoundBase entitySnifferHappy() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySnifferHappy() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sniffer_happy"));
     }
 
-    default @Nullable SoundBase entitySnifferHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySnifferHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sniffer_hurt"));
     }
 
-    default @Nullable SoundBase entitySnifferIdle() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySnifferIdle() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sniffer_idle"));
     }
 
-    default @Nullable SoundBase entitySnifferScenting() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySnifferScenting() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sniffer_scenting"));
     }
 
-    default @Nullable SoundBase entitySnifferSearching() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySnifferSearching() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sniffer_searching"));
     }
 
-    default @Nullable SoundBase entitySnifferSniffing() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySnifferSniffing() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sniffer_sniffing"));
     }
 
-    default @Nullable SoundBase entitySnifferStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySnifferStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sniffer_step"));
     }
 
-    default @Nullable SoundBase entitySnowGolemAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySnowGolemAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_snow_golem_ambient"));
     }
 
-    default @Nullable SoundBase entitySnowGolemDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySnowGolemDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_snow_golem_death"));
     }
 
-    default @Nullable SoundBase entitySnowGolemHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySnowGolemHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_snow_golem_hurt"));
     }
 
-    default @Nullable SoundBase entitySnowGolemShear() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySnowGolemShear() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_snow_golem_shear"));
     }
 
-    default @Nullable SoundBase entitySnowGolemShoot() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySnowGolemShoot() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_snow_golem_shoot"));
     }
 
-    default @Nullable SoundBase entitySnowballThrow() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySnowballThrow() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_snowball_throw"));
     }
 
-    default @Nullable SoundBase entitySpiderAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySpiderAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_spider_ambient"));
     }
 
-    default @Nullable SoundBase entitySpiderDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySpiderDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_spider_death"));
     }
 
-    default @Nullable SoundBase entitySpiderHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySpiderHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_spider_hurt"));
     }
 
-    default @Nullable SoundBase entitySpiderStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySpiderStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_spider_step"));
     }
 
-    default @Nullable SoundBase entitySplashPotionBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySplashPotionBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_splash_potion_break"));
     }
 
-    default @Nullable SoundBase entitySplashPotionThrow() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySplashPotionThrow() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_splash_potion_throw"));
     }
 
-    default @Nullable SoundBase entitySquidAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySquidAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_squid_ambient"));
     }
 
-    default @Nullable SoundBase entitySquidDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySquidDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_squid_death"));
     }
 
-    default @Nullable SoundBase entitySquidHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySquidHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_squid_hurt"));
     }
 
-    default @Nullable SoundBase entitySquidSquirt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySquidSquirt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_squid_squirt"));
     }
 
-    default @Nullable SoundBase entityStrayAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityStrayAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_stray_ambient"));
     }
 
-    default @Nullable SoundBase entityStrayDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityStrayDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_stray_death"));
     }
 
-    default @Nullable SoundBase entityStrayHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityStrayHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_stray_hurt"));
     }
 
-    default @Nullable SoundBase entityStrayStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityStrayStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_stray_step"));
     }
 
-    default @Nullable SoundBase entityStriderAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityStriderAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_strider_ambient"));
     }
 
-    default @Nullable SoundBase entityStriderDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityStriderDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_strider_death"));
     }
 
-    default @Nullable SoundBase entityStriderEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityStriderEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_strider_eat"));
     }
 
-    default @Nullable SoundBase entityStriderHappy() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityStriderHappy() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_strider_happy"));
     }
 
-    default @Nullable SoundBase entityStriderHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityStriderHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_strider_hurt"));
     }
 
-    default @Nullable SoundBase entityStriderRetreat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityStriderRetreat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_strider_retreat"));
     }
 
-    default @Nullable SoundBase entityStriderSaddle() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityStriderSaddle() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_strider_saddle"));
     }
 
-    default @Nullable SoundBase entityStriderStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityStriderStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_strider_step"));
     }
 
-    default @Nullable SoundBase entityStriderStepLava() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityStriderStepLava() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_strider_step_lava"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeAbsorb() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeAbsorb() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_absorb"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeBounce() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeBounce() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_bounce"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeBouncyHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeBouncyHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_bouncy_hit"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeBouncyPush() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeBouncyPush() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_bouncy_push"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_death"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeEject() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeEject() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_eject"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeExplosiveHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeExplosiveHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_explosive_hit"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeExplosivePush() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeExplosivePush() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_explosive_push"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeFastFlatHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeFastFlatHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_fast_flat_hit"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeFastFlatPush() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeFastFlatPush() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_fast_flat_push"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeFastSlidingHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeFastSlidingHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_fast_sliding_hit"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeFastSlidingPush() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeFastSlidingPush() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_fast_sliding_push"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeHighResistanceHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeHighResistanceHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_high_resistance_hit"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeHighResistancePush() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeHighResistancePush() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_high_resistance_push"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeHotHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeHotHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_hot_hit"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeHotPush() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeHotPush() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_hot_push"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_hurt"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeJump() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeJump() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_jump"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeLightHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeLightHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_light_hit"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeLightPush() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeLightPush() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_light_push"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeRegularHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeRegularHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_regular_hit"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeRegularPush() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeRegularPush() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_regular_push"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeSlowBouncyHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeSlowBouncyHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_slow_bouncy_hit"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeSlowBouncyPush() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeSlowBouncyPush() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_slow_bouncy_push"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeSlowFlatHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeSlowFlatHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_slow_flat_hit"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeSlowFlatPush() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeSlowFlatPush() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_slow_flat_push"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeSlowSlidingHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeSlowSlidingHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_slow_sliding_hit"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeSlowSlidingPush() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeSlowSlidingPush() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_slow_sliding_push"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeSquish() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeSquish() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_squish"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeStickyHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeStickyHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_sticky_hit"));
     }
 
-    default @Nullable SoundBase entitySulfurCubeStickyPush() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entitySulfurCubeStickyPush() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_sulfur_cube_sticky_push"));
     }
 
-    default @Nullable SoundBase entityTadpoleDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityTadpoleDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_tadpole_death"));
     }
 
-    default @Nullable SoundBase entityTadpoleFlop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityTadpoleFlop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_tadpole_flop"));
     }
 
-    default @Nullable SoundBase entityTadpoleGrowUp() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityTadpoleGrowUp() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_tadpole_grow_up"));
     }
 
-    default @Nullable SoundBase entityTadpoleHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityTadpoleHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_tadpole_hurt"));
     }
 
-    default @Nullable SoundBase entityTntPrimed() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityTntPrimed() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_tnt_primed"));
     }
 
-    default @Nullable SoundBase entityTropicalFishAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityTropicalFishAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_tropical_fish_ambient"));
     }
 
-    default @Nullable SoundBase entityTropicalFishDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityTropicalFishDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_tropical_fish_death"));
     }
 
-    default @Nullable SoundBase entityTropicalFishFlop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityTropicalFishFlop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_tropical_fish_flop"));
     }
 
-    default @Nullable SoundBase entityTropicalFishHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityTropicalFishHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_tropical_fish_hurt"));
     }
 
-    default @Nullable SoundBase entityTurtleAmbientLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityTurtleAmbientLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_turtle_ambient_land"));
     }
 
-    default @Nullable SoundBase entityTurtleDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityTurtleDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_turtle_death"));
     }
 
-    default @Nullable SoundBase entityTurtleDeathBaby() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityTurtleDeathBaby() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_turtle_death_baby"));
     }
 
-    default @Nullable SoundBase entityTurtleEggBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityTurtleEggBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_turtle_egg_break"));
     }
 
-    default @Nullable SoundBase entityTurtleEggCrack() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityTurtleEggCrack() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_turtle_egg_crack"));
     }
 
-    default @Nullable SoundBase entityTurtleEggHatch() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityTurtleEggHatch() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_turtle_egg_hatch"));
     }
 
-    default @Nullable SoundBase entityTurtleHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityTurtleHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_turtle_hurt"));
     }
 
-    default @Nullable SoundBase entityTurtleHurtBaby() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityTurtleHurtBaby() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_turtle_hurt_baby"));
     }
 
-    default @Nullable SoundBase entityTurtleLayEgg() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityTurtleLayEgg() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_turtle_lay_egg"));
     }
 
-    default @Nullable SoundBase entityTurtleShamble() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityTurtleShamble() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_turtle_shamble"));
     }
 
-    default @Nullable SoundBase entityTurtleShambleBaby() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityTurtleShambleBaby() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_turtle_shamble_baby"));
     }
 
-    default @Nullable SoundBase entityTurtleSwim() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityTurtleSwim() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_turtle_swim"));
     }
 
-    default @Nullable SoundBase entityVexAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVexAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_vex_ambient"));
     }
 
-    default @Nullable SoundBase entityVexCharge() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVexCharge() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_vex_charge"));
     }
 
-    default @Nullable SoundBase entityVexDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVexDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_vex_death"));
     }
 
-    default @Nullable SoundBase entityVexHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVexHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_vex_hurt"));
     }
 
-    default @Nullable SoundBase entityVillagerAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVillagerAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_villager_ambient"));
     }
 
-    default @Nullable SoundBase entityVillagerCelebrate() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVillagerCelebrate() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_villager_celebrate"));
     }
 
-    default @Nullable SoundBase entityVillagerDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVillagerDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_villager_death"));
     }
 
-    default @Nullable SoundBase entityVillagerHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVillagerHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_villager_hurt"));
     }
 
-    default @Nullable SoundBase entityVillagerNo() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVillagerNo() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_villager_no"));
     }
 
-    default @Nullable SoundBase entityVillagerTrade() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVillagerTrade() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_villager_trade"));
     }
 
-    default @Nullable SoundBase entityVillagerWorkArmorer() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVillagerWorkArmorer() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_villager_work_armorer"));
     }
 
-    default @Nullable SoundBase entityVillagerWorkButcher() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVillagerWorkButcher() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_villager_work_butcher"));
     }
 
-    default @Nullable SoundBase entityVillagerWorkCartographer() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVillagerWorkCartographer() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_villager_work_cartographer"));
     }
 
-    default @Nullable SoundBase entityVillagerWorkCleric() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVillagerWorkCleric() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_villager_work_cleric"));
     }
 
-    default @Nullable SoundBase entityVillagerWorkFarmer() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVillagerWorkFarmer() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_villager_work_farmer"));
     }
 
-    default @Nullable SoundBase entityVillagerWorkFisherman() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVillagerWorkFisherman() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_villager_work_fisherman"));
     }
 
-    default @Nullable SoundBase entityVillagerWorkFletcher() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVillagerWorkFletcher() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_villager_work_fletcher"));
     }
 
-    default @Nullable SoundBase entityVillagerWorkLeatherworker() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVillagerWorkLeatherworker() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_villager_work_leatherworker"));
     }
 
-    default @Nullable SoundBase entityVillagerWorkLibrarian() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVillagerWorkLibrarian() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_villager_work_librarian"));
     }
 
-    default @Nullable SoundBase entityVillagerWorkMason() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVillagerWorkMason() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_villager_work_mason"));
     }
 
-    default @Nullable SoundBase entityVillagerWorkShepherd() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVillagerWorkShepherd() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_villager_work_shepherd"));
     }
 
-    default @Nullable SoundBase entityVillagerWorkToolsmith() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVillagerWorkToolsmith() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_villager_work_toolsmith"));
     }
 
-    default @Nullable SoundBase entityVillagerWorkWeaponsmith() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVillagerWorkWeaponsmith() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_villager_work_weaponsmith"));
     }
 
-    default @Nullable SoundBase entityVillagerYes() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVillagerYes() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_villager_yes"));
     }
 
-    default @Nullable SoundBase entityVindicatorAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVindicatorAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_vindicator_ambient"));
     }
 
-    default @Nullable SoundBase entityVindicatorCelebrate() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVindicatorCelebrate() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_vindicator_celebrate"));
     }
 
-    default @Nullable SoundBase entityVindicatorDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVindicatorDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_vindicator_death"));
     }
 
-    default @Nullable SoundBase entityVindicatorHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityVindicatorHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_vindicator_hurt"));
     }
 
-    default @Nullable SoundBase entityWanderingTraderAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWanderingTraderAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wandering_trader_ambient"));
     }
 
-    default @Nullable SoundBase entityWanderingTraderDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWanderingTraderDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wandering_trader_death"));
     }
 
-    default @Nullable SoundBase entityWanderingTraderDisappeared() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWanderingTraderDisappeared() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wandering_trader_disappeared"));
     }
 
-    default @Nullable SoundBase entityWanderingTraderDrinkMilk() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWanderingTraderDrinkMilk() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wandering_trader_drink_milk"));
     }
 
-    default @Nullable SoundBase entityWanderingTraderDrinkPotion() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWanderingTraderDrinkPotion() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wandering_trader_drink_potion"));
     }
 
-    default @Nullable SoundBase entityWanderingTraderHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWanderingTraderHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wandering_trader_hurt"));
     }
 
-    default @Nullable SoundBase entityWanderingTraderNo() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWanderingTraderNo() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wandering_trader_no"));
     }
 
-    default @Nullable SoundBase entityWanderingTraderReappeared() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWanderingTraderReappeared() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wandering_trader_reappeared"));
     }
 
-    default @Nullable SoundBase entityWanderingTraderTrade() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWanderingTraderTrade() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wandering_trader_trade"));
     }
 
-    default @Nullable SoundBase entityWanderingTraderYes() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWanderingTraderYes() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wandering_trader_yes"));
     }
 
-    default @Nullable SoundBase entityWardenAgitated() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWardenAgitated() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_warden_agitated"));
     }
 
-    default @Nullable SoundBase entityWardenAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWardenAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_warden_ambient"));
     }
 
-    default @Nullable SoundBase entityWardenAngry() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWardenAngry() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_warden_angry"));
     }
 
-    default @Nullable SoundBase entityWardenAttackImpact() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWardenAttackImpact() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_warden_attack_impact"));
     }
 
-    default @Nullable SoundBase entityWardenDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWardenDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_warden_death"));
     }
 
-    default @Nullable SoundBase entityWardenDig() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWardenDig() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_warden_dig"));
     }
 
-    default @Nullable SoundBase entityWardenEmerge() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWardenEmerge() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_warden_emerge"));
     }
 
-    default @Nullable SoundBase entityWardenHeartbeat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWardenHeartbeat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_warden_heartbeat"));
     }
 
-    default @Nullable SoundBase entityWardenHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWardenHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_warden_hurt"));
     }
 
-    default @Nullable SoundBase entityWardenListening() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWardenListening() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_warden_listening"));
     }
 
-    default @Nullable SoundBase entityWardenListeningAngry() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWardenListeningAngry() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_warden_listening_angry"));
     }
 
-    default @Nullable SoundBase entityWardenNearbyClose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWardenNearbyClose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_warden_nearby_close"));
     }
 
-    default @Nullable SoundBase entityWardenNearbyCloser() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWardenNearbyCloser() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_warden_nearby_closer"));
     }
 
-    default @Nullable SoundBase entityWardenNearbyClosest() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWardenNearbyClosest() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_warden_nearby_closest"));
     }
 
-    default @Nullable SoundBase entityWardenRoar() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWardenRoar() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_warden_roar"));
     }
 
-    default @Nullable SoundBase entityWardenSniff() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWardenSniff() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_warden_sniff"));
     }
 
-    default @Nullable SoundBase entityWardenSonicBoom() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWardenSonicBoom() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_warden_sonic_boom"));
     }
 
-    default @Nullable SoundBase entityWardenSonicCharge() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWardenSonicCharge() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_warden_sonic_charge"));
     }
 
-    default @Nullable SoundBase entityWardenStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWardenStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_warden_step"));
     }
 
-    default @Nullable SoundBase entityWardenTendrilClicks() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWardenTendrilClicks() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_warden_tendril_clicks"));
     }
 
-    default @Nullable SoundBase entityWindChargeThrow() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWindChargeThrow() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wind_charge_throw"));
     }
 
-    default @Nullable SoundBase entityWindChargeWindBurst() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWindChargeWindBurst() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wind_charge_wind_burst"));
     }
 
-    default @Nullable SoundBase entityWitchAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWitchAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_witch_ambient"));
     }
 
-    default @Nullable SoundBase entityWitchCelebrate() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWitchCelebrate() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_witch_celebrate"));
     }
 
-    default @Nullable SoundBase entityWitchDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWitchDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_witch_death"));
     }
 
-    default @Nullable SoundBase entityWitchDrink() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWitchDrink() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_witch_drink"));
     }
 
-    default @Nullable SoundBase entityWitchHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWitchHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_witch_hurt"));
     }
 
-    default @Nullable SoundBase entityWitchThrow() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWitchThrow() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_witch_throw"));
     }
 
-    default @Nullable SoundBase entityWitherAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWitherAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wither_ambient"));
     }
 
-    default @Nullable SoundBase entityWitherBreakBlock() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWitherBreakBlock() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wither_break_block"));
     }
 
-    default @Nullable SoundBase entityWitherDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWitherDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wither_death"));
     }
 
-    default @Nullable SoundBase entityWitherHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWitherHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wither_hurt"));
     }
 
-    default @Nullable SoundBase entityWitherShoot() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWitherShoot() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wither_shoot"));
     }
 
-    default @Nullable SoundBase entityWitherSpawn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWitherSpawn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wither_spawn"));
     }
 
-    default @Nullable SoundBase entityWitherSkeletonAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWitherSkeletonAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wither_skeleton_ambient"));
     }
 
-    default @Nullable SoundBase entityWitherSkeletonDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWitherSkeletonDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wither_skeleton_death"));
     }
 
-    default @Nullable SoundBase entityWitherSkeletonHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWitherSkeletonHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wither_skeleton_hurt"));
     }
 
-    default @Nullable SoundBase entityWitherSkeletonStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWitherSkeletonStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wither_skeleton_step"));
     }
 
-    default @Nullable SoundBase entityWolfAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_ambient"));
     }
 
-    default @Nullable SoundBase entityWolfDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_death"));
     }
 
-    default @Nullable SoundBase entityWolfGrowl() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfGrowl() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_growl"));
     }
 
-    default @Nullable SoundBase entityWolfHowl() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfHowl() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_howl"));
     }
 
-    default @Nullable SoundBase entityWolfHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_hurt"));
     }
 
-    default @Nullable SoundBase entityWolfPant() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfPant() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_pant"));
     }
 
-    default @Nullable SoundBase entityWolfShake() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfShake() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_shake"));
     }
 
-    default @Nullable SoundBase entityWolfStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_step"));
     }
 
-    default @Nullable SoundBase entityWolfWhine() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfWhine() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_whine"));
     }
 
-    default @Nullable SoundBase entityWolfAngryAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfAngryAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_angry_ambient"));
     }
 
-    default @Nullable SoundBase entityWolfAngryDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfAngryDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_angry_death"));
     }
 
-    default @Nullable SoundBase entityWolfAngryGrowl() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfAngryGrowl() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_angry_growl"));
     }
 
-    default @Nullable SoundBase entityWolfAngryHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfAngryHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_angry_hurt"));
     }
 
-    default @Nullable SoundBase entityWolfAngryPant() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfAngryPant() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_angry_pant"));
     }
 
-    default @Nullable SoundBase entityWolfAngryWhine() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfAngryWhine() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_angry_whine"));
     }
 
-    default @Nullable SoundBase entityWolfBigAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfBigAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_big_ambient"));
     }
 
-    default @Nullable SoundBase entityWolfBigDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfBigDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_big_death"));
     }
 
-    default @Nullable SoundBase entityWolfBigGrowl() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfBigGrowl() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_big_growl"));
     }
 
-    default @Nullable SoundBase entityWolfBigHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfBigHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_big_hurt"));
     }
 
-    default @Nullable SoundBase entityWolfBigPant() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfBigPant() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_big_pant"));
     }
 
-    default @Nullable SoundBase entityWolfBigWhine() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfBigWhine() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_big_whine"));
     }
 
-    default @Nullable SoundBase entityWolfCuteAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfCuteAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_cute_ambient"));
     }
 
-    default @Nullable SoundBase entityWolfCuteDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfCuteDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_cute_death"));
     }
 
-    default @Nullable SoundBase entityWolfCuteGrowl() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfCuteGrowl() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_cute_growl"));
     }
 
-    default @Nullable SoundBase entityWolfCuteHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfCuteHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_cute_hurt"));
     }
 
-    default @Nullable SoundBase entityWolfCutePant() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfCutePant() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_cute_pant"));
     }
 
-    default @Nullable SoundBase entityWolfCuteWhine() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfCuteWhine() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_cute_whine"));
     }
 
-    default @Nullable SoundBase entityWolfGrumpyAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfGrumpyAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_grumpy_ambient"));
     }
 
-    default @Nullable SoundBase entityWolfGrumpyDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfGrumpyDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_grumpy_death"));
     }
 
-    default @Nullable SoundBase entityWolfGrumpyGrowl() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfGrumpyGrowl() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_grumpy_growl"));
     }
 
-    default @Nullable SoundBase entityWolfGrumpyHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfGrumpyHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_grumpy_hurt"));
     }
 
-    default @Nullable SoundBase entityWolfGrumpyPant() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfGrumpyPant() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_grumpy_pant"));
     }
 
-    default @Nullable SoundBase entityWolfGrumpyWhine() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfGrumpyWhine() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_grumpy_whine"));
     }
 
-    default @Nullable SoundBase entityWolfPuglinAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfPuglinAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_puglin_ambient"));
     }
 
-    default @Nullable SoundBase entityWolfPuglinDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfPuglinDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_puglin_death"));
     }
 
-    default @Nullable SoundBase entityWolfPuglinGrowl() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfPuglinGrowl() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_puglin_growl"));
     }
 
-    default @Nullable SoundBase entityWolfPuglinHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfPuglinHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_puglin_hurt"));
     }
 
-    default @Nullable SoundBase entityWolfPuglinPant() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfPuglinPant() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_puglin_pant"));
     }
 
-    default @Nullable SoundBase entityWolfPuglinWhine() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfPuglinWhine() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_puglin_whine"));
     }
 
-    default @Nullable SoundBase entityWolfSadAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfSadAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_sad_ambient"));
     }
 
-    default @Nullable SoundBase entityWolfSadDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfSadDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_sad_death"));
     }
 
-    default @Nullable SoundBase entityWolfSadGrowl() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfSadGrowl() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_sad_growl"));
     }
 
-    default @Nullable SoundBase entityWolfSadHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfSadHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_sad_hurt"));
     }
 
-    default @Nullable SoundBase entityWolfSadPant() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfSadPant() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_sad_pant"));
     }
 
-    default @Nullable SoundBase entityWolfSadWhine() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityWolfSadWhine() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_wolf_sad_whine"));
     }
 
-    default @Nullable SoundBase entityZoglinAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZoglinAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zoglin_ambient"));
     }
 
-    default @Nullable SoundBase entityZoglinAngry() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZoglinAngry() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zoglin_angry"));
     }
 
-    default @Nullable SoundBase entityZoglinAttack() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZoglinAttack() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zoglin_attack"));
     }
 
-    default @Nullable SoundBase entityZoglinDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZoglinDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zoglin_death"));
     }
 
-    default @Nullable SoundBase entityZoglinHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZoglinHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zoglin_hurt"));
     }
 
-    default @Nullable SoundBase entityZoglinStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZoglinStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zoglin_step"));
     }
 
-    default @Nullable SoundBase entityZombieAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_ambient"));
     }
 
-    default @Nullable SoundBase entityZombieAttackIronDoor() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieAttackIronDoor() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_attack_iron_door"));
     }
 
-    default @Nullable SoundBase entityZombieAttackWoodenDoor() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieAttackWoodenDoor() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_attack_wooden_door"));
     }
 
-    default @Nullable SoundBase entityZombieBreakWoodenDoor() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieBreakWoodenDoor() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_break_wooden_door"));
     }
 
-    default @Nullable SoundBase entityZombieConvertedToDrowned() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieConvertedToDrowned() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_converted_to_drowned"));
     }
 
-    default @Nullable SoundBase entityZombieConvertedToFrostbite() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieConvertedToFrostbite() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_converted_to_frostbite"));
     }
 
-    default @Nullable SoundBase entityZombieDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_death"));
     }
 
-    default @Nullable SoundBase entityZombieDestroyEgg() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieDestroyEgg() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_destroy_egg"));
     }
 
-    default @Nullable SoundBase entityZombieHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_hurt"));
     }
 
-    default @Nullable SoundBase entityZombieInfect() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieInfect() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_infect"));
     }
 
-    default @Nullable SoundBase entityZombieStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_step"));
     }
 
-    default @Nullable SoundBase entityZombieHorseAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieHorseAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_horse_ambient"));
     }
 
-    default @Nullable SoundBase entityZombieHorseAngry() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieHorseAngry() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_horse_angry"));
     }
 
-    default @Nullable SoundBase entityZombieHorseDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieHorseDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_horse_death"));
     }
 
-    default @Nullable SoundBase entityZombieHorseEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieHorseEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_horse_eat"));
     }
 
-    default @Nullable SoundBase entityZombieHorseHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieHorseHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_horse_hurt"));
     }
 
-    default @Nullable SoundBase entityZombieNautilusAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieNautilusAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_nautilus_ambient"));
     }
 
-    default @Nullable SoundBase entityZombieNautilusAmbientLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieNautilusAmbientLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_nautilus_ambient_land"));
     }
 
-    default @Nullable SoundBase entityZombieNautilusDash() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieNautilusDash() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_nautilus_dash"));
     }
 
-    default @Nullable SoundBase entityZombieNautilusDashLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieNautilusDashLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_nautilus_dash_land"));
     }
 
-    default @Nullable SoundBase entityZombieNautilusDashReady() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieNautilusDashReady() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_nautilus_dash_ready"));
     }
 
-    default @Nullable SoundBase entityZombieNautilusDashReadyLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieNautilusDashReadyLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_nautilus_dash_ready_land"));
     }
 
-    default @Nullable SoundBase entityZombieNautilusDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieNautilusDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_nautilus_death"));
     }
 
-    default @Nullable SoundBase entityZombieNautilusDeathLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieNautilusDeathLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_nautilus_death_land"));
     }
 
-    default @Nullable SoundBase entityZombieNautilusEat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieNautilusEat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_nautilus_eat"));
     }
 
-    default @Nullable SoundBase entityZombieNautilusHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieNautilusHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_nautilus_hurt"));
     }
 
-    default @Nullable SoundBase entityZombieNautilusHurtLand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieNautilusHurtLand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_nautilus_hurt_land"));
     }
 
-    default @Nullable SoundBase entityZombieNautilusRiding() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieNautilusRiding() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_nautilus_riding"));
     }
 
-    default @Nullable SoundBase entityZombieNautilusSwim() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieNautilusSwim() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_nautilus_swim"));
     }
 
-    default @Nullable SoundBase entityZombieVillagerAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieVillagerAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_villager_ambient"));
     }
 
-    default @Nullable SoundBase entityZombieVillagerConverted() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieVillagerConverted() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_villager_converted"));
     }
 
-    default @Nullable SoundBase entityZombieVillagerCure() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieVillagerCure() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_villager_cure"));
     }
 
-    default @Nullable SoundBase entityZombieVillagerDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieVillagerDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_villager_death"));
     }
 
-    default @Nullable SoundBase entityZombieVillagerHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieVillagerHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_villager_hurt"));
     }
 
-    default @Nullable SoundBase entityZombieVillagerStep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombieVillagerStep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombie_villager_step"));
     }
 
-    default @Nullable SoundBase entityZombifiedPiglinAmbient() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinAmbient() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombified_piglin_ambient"));
     }
 
-    default @Nullable SoundBase entityZombifiedPiglinAngry() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinAngry() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombified_piglin_angry"));
     }
 
-    default @Nullable SoundBase entityZombifiedPiglinDeath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinDeath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombified_piglin_death"));
     }
 
-    default @Nullable SoundBase entityZombifiedPiglinHurt() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinHurt() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "entity_zombified_piglin_hurt"));
     }
 
-    default @Nullable SoundBase eventMobEffectBadOmen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> eventMobEffectBadOmen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "event_mob_effect_bad_omen"));
     }
 
-    default @Nullable SoundBase eventMobEffectFreezing() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> eventMobEffectFreezing() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "event_mob_effect_freezing"));
     }
 
-    default @Nullable SoundBase eventMobEffectRaidOmen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> eventMobEffectRaidOmen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "event_mob_effect_raid_omen"));
     }
 
-    default @Nullable SoundBase eventMobEffectTrialOmen() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> eventMobEffectTrialOmen() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "event_mob_effect_trial_omen"));
     }
 
-    default @Nullable SoundBase eventRaidHorn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> eventRaidHorn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "event_raid_horn"));
     }
 
-    default @Nullable SoundBase intentionallyEmpty() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> intentionallyEmpty() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "intentionally_empty"));
     }
 
-    default @Nullable SoundBase itemArmorEquipChain() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemArmorEquipChain() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_armor_equip_chain"));
     }
 
-    default @Nullable SoundBase itemArmorEquipCopper() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemArmorEquipCopper() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_armor_equip_copper"));
     }
 
-    default @Nullable SoundBase itemArmorEquipDiamond() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemArmorEquipDiamond() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_armor_equip_diamond"));
     }
 
-    default @Nullable SoundBase itemArmorEquipElytra() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemArmorEquipElytra() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_armor_equip_elytra"));
     }
 
-    default @Nullable SoundBase itemArmorEquipGeneric() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemArmorEquipGeneric() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_armor_equip_generic"));
     }
 
-    default @Nullable SoundBase itemArmorEquipGold() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemArmorEquipGold() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_armor_equip_gold"));
     }
 
-    default @Nullable SoundBase itemArmorEquipIron() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemArmorEquipIron() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_armor_equip_iron"));
     }
 
-    default @Nullable SoundBase itemArmorEquipLeather() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemArmorEquipLeather() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_armor_equip_leather"));
     }
 
-    default @Nullable SoundBase itemArmorEquipNautilus() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemArmorEquipNautilus() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_armor_equip_nautilus"));
     }
 
-    default @Nullable SoundBase itemArmorEquipNetherite() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemArmorEquipNetherite() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_armor_equip_netherite"));
     }
 
-    default @Nullable SoundBase itemArmorEquipTurtle() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemArmorEquipTurtle() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_armor_equip_turtle"));
     }
 
-    default @Nullable SoundBase itemArmorEquipWolf() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemArmorEquipWolf() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_armor_equip_wolf"));
     }
 
-    default @Nullable SoundBase itemArmorUnequipNautilus() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemArmorUnequipNautilus() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_armor_unequip_nautilus"));
     }
 
-    default @Nullable SoundBase itemArmorUnequipWolf() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemArmorUnequipWolf() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_armor_unequip_wolf"));
     }
 
-    default @Nullable SoundBase itemAxeScrape() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemAxeScrape() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_axe_scrape"));
     }
 
-    default @Nullable SoundBase itemAxeStrip() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemAxeStrip() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_axe_strip"));
     }
 
-    default @Nullable SoundBase itemAxeWaxOff() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemAxeWaxOff() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_axe_wax_off"));
     }
 
-    default @Nullable SoundBase itemBoneMealUse() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBoneMealUse() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_bone_meal_use"));
     }
 
-    default @Nullable SoundBase itemBookPageTurn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBookPageTurn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_book_page_turn"));
     }
 
-    default @Nullable SoundBase itemBookPut() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBookPut() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_book_put"));
     }
 
-    default @Nullable SoundBase itemBottleEmpty() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBottleEmpty() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_bottle_empty"));
     }
 
-    default @Nullable SoundBase itemBottleFill() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBottleFill() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_bottle_fill"));
     }
 
-    default @Nullable SoundBase itemBottleFillDragonbreath() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBottleFillDragonbreath() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_bottle_fill_dragonbreath"));
     }
 
-    default @Nullable SoundBase itemBrushBrushingGeneric() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBrushBrushingGeneric() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_brush_brushing_generic"));
     }
 
-    default @Nullable SoundBase itemBrushBrushingGravel() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBrushBrushingGravel() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_brush_brushing_gravel"));
     }
 
-    default @Nullable SoundBase itemBrushBrushingGravelComplete() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBrushBrushingGravelComplete() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_brush_brushing_gravel_complete"));
     }
 
-    default @Nullable SoundBase itemBrushBrushingSand() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBrushBrushingSand() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_brush_brushing_sand"));
     }
 
-    default @Nullable SoundBase itemBrushBrushingSandComplete() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBrushBrushingSandComplete() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_brush_brushing_sand_complete"));
     }
 
-    default @Nullable SoundBase itemBucketEmpty() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBucketEmpty() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_bucket_empty"));
     }
 
-    default @Nullable SoundBase itemBucketEmptyAxolotl() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBucketEmptyAxolotl() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_bucket_empty_axolotl"));
     }
 
-    default @Nullable SoundBase itemBucketEmptyFish() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBucketEmptyFish() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_bucket_empty_fish"));
     }
 
-    default @Nullable SoundBase itemBucketEmptyLava() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBucketEmptyLava() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_bucket_empty_lava"));
     }
 
-    default @Nullable SoundBase itemBucketEmptyPowderSnow() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBucketEmptyPowderSnow() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_bucket_empty_powder_snow"));
     }
 
-    default @Nullable SoundBase itemBucketEmptySulfurCube() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBucketEmptySulfurCube() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_bucket_empty_sulfur_cube"));
     }
 
-    default @Nullable SoundBase itemBucketEmptyTadpole() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBucketEmptyTadpole() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_bucket_empty_tadpole"));
     }
 
-    default @Nullable SoundBase itemBucketFill() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBucketFill() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_bucket_fill"));
     }
 
-    default @Nullable SoundBase itemBucketFillAxolotl() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBucketFillAxolotl() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_bucket_fill_axolotl"));
     }
 
-    default @Nullable SoundBase itemBucketFillFish() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBucketFillFish() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_bucket_fill_fish"));
     }
 
-    default @Nullable SoundBase itemBucketFillLava() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBucketFillLava() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_bucket_fill_lava"));
     }
 
-    default @Nullable SoundBase itemBucketFillPowderSnow() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBucketFillPowderSnow() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_bucket_fill_powder_snow"));
     }
 
-    default @Nullable SoundBase itemBucketFillSulfurCube() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBucketFillSulfurCube() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_bucket_fill_sulfur_cube"));
     }
 
-    default @Nullable SoundBase itemBucketFillTadpole() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBucketFillTadpole() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_bucket_fill_tadpole"));
     }
 
-    default @Nullable SoundBase itemBundleDropContents() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBundleDropContents() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_bundle_drop_contents"));
     }
 
-    default @Nullable SoundBase itemBundleInsert() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBundleInsert() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_bundle_insert"));
     }
 
-    default @Nullable SoundBase itemBundleInsertFail() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBundleInsertFail() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_bundle_insert_fail"));
     }
 
-    default @Nullable SoundBase itemBundleRemoveOne() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemBundleRemoveOne() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_bundle_remove_one"));
     }
 
-    default @Nullable SoundBase itemChorusFruitTeleport() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemChorusFruitTeleport() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_chorus_fruit_teleport"));
     }
 
-    default @Nullable SoundBase itemCropPlant() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemCropPlant() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_crop_plant"));
     }
 
-    default @Nullable SoundBase itemCrossbowHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemCrossbowHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_crossbow_hit"));
     }
 
-    default @Nullable SoundBase itemCrossbowLoadingEnd() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemCrossbowLoadingEnd() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_crossbow_loading_end"));
     }
 
-    default @Nullable SoundBase itemCrossbowLoadingMiddle() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemCrossbowLoadingMiddle() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_crossbow_loading_middle"));
     }
 
-    default @Nullable SoundBase itemCrossbowLoadingStart() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemCrossbowLoadingStart() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_crossbow_loading_start"));
     }
 
-    default @Nullable SoundBase itemCrossbowQuickCharge1() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemCrossbowQuickCharge1() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_crossbow_quick_charge1"));
     }
 
-    default @Nullable SoundBase itemCrossbowQuickCharge2() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemCrossbowQuickCharge2() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_crossbow_quick_charge2"));
     }
 
-    default @Nullable SoundBase itemCrossbowQuickCharge3() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemCrossbowQuickCharge3() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_crossbow_quick_charge3"));
     }
 
-    default @Nullable SoundBase itemCrossbowShoot() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemCrossbowShoot() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_crossbow_shoot"));
     }
 
-    default @Nullable SoundBase itemDyeUse() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemDyeUse() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_dye_use"));
     }
 
-    default @Nullable SoundBase itemElytraFlying() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemElytraFlying() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_elytra_flying"));
     }
 
-    default @Nullable SoundBase itemFirechargeUse() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemFirechargeUse() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_firecharge_use"));
     }
 
-    default @Nullable SoundBase itemFlintandsteelUse() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemFlintandsteelUse() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_flintandsteel_use"));
     }
 
-    default @Nullable SoundBase itemGlowInkSacUse() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemGlowInkSacUse() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_glow_ink_sac_use"));
     }
 
-    default @Nullable SoundBase itemGoatHornPlay() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemGoatHornPlay() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_goat_horn_play"));
     }
 
-    default @Nullable SoundBase itemGoatHornSound0() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemGoatHornSound0() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_goat_horn_sound0"));
     }
 
-    default @Nullable SoundBase itemGoatHornSound1() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemGoatHornSound1() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_goat_horn_sound1"));
     }
 
-    default @Nullable SoundBase itemGoatHornSound2() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemGoatHornSound2() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_goat_horn_sound2"));
     }
 
-    default @Nullable SoundBase itemGoatHornSound3() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemGoatHornSound3() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_goat_horn_sound3"));
     }
 
-    default @Nullable SoundBase itemGoatHornSound4() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemGoatHornSound4() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_goat_horn_sound4"));
     }
 
-    default @Nullable SoundBase itemGoatHornSound5() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemGoatHornSound5() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_goat_horn_sound5"));
     }
 
-    default @Nullable SoundBase itemGoatHornSound6() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemGoatHornSound6() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_goat_horn_sound6"));
     }
 
-    default @Nullable SoundBase itemGoatHornSound7() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemGoatHornSound7() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_goat_horn_sound7"));
     }
 
-    default @Nullable SoundBase itemGoldenDandelionUnuse() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemGoldenDandelionUnuse() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_golden_dandelion_unuse"));
     }
 
-    default @Nullable SoundBase itemGoldenDandelionUse() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemGoldenDandelionUse() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_golden_dandelion_use"));
     }
 
-    default @Nullable SoundBase itemHoeTill() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemHoeTill() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_hoe_till"));
     }
 
-    default @Nullable SoundBase itemHoneyBottleDrink() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemHoneyBottleDrink() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_honey_bottle_drink"));
     }
 
-    default @Nullable SoundBase itemHoneycombWaxOn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemHoneycombWaxOn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_honeycomb_wax_on"));
     }
 
-    default @Nullable SoundBase itemHorseArmorUnequip() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemHorseArmorUnequip() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_horse_armor_unequip"));
     }
 
-    default @Nullable SoundBase itemInkSacUse() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemInkSacUse() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_ink_sac_use"));
     }
 
-    default @Nullable SoundBase itemLeadBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemLeadBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_lead_break"));
     }
 
-    default @Nullable SoundBase itemLeadTied() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemLeadTied() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_lead_tied"));
     }
 
-    default @Nullable SoundBase itemLeadUntied() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemLeadUntied() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_lead_untied"));
     }
 
-    default @Nullable SoundBase itemLlamaCarpetUnequip() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemLlamaCarpetUnequip() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_llama_carpet_unequip"));
     }
 
-    default @Nullable SoundBase itemLodestoneCompassLock() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemLodestoneCompassLock() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_lodestone_compass_lock"));
     }
 
-    default @Nullable SoundBase itemMaceSmashAir() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemMaceSmashAir() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_mace_smash_air"));
     }
 
-    default @Nullable SoundBase itemMaceSmashGround() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemMaceSmashGround() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_mace_smash_ground"));
     }
 
-    default @Nullable SoundBase itemMaceSmashGroundHeavy() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemMaceSmashGroundHeavy() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_mace_smash_ground_heavy"));
     }
 
-    default @Nullable SoundBase itemNautilusSaddleEquip() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemNautilusSaddleEquip() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_nautilus_saddle_equip"));
     }
 
-    default @Nullable SoundBase itemNautilusSaddleUnderwaterEquip() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemNautilusSaddleUnderwaterEquip() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_nautilus_saddle_underwater_equip"));
     }
 
-    default @Nullable SoundBase itemNetherWartPlant() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemNetherWartPlant() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_nether_wart_plant"));
     }
 
-    default @Nullable SoundBase itemOminousBottleDispose() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemOminousBottleDispose() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_ominous_bottle_dispose"));
     }
 
-    default @Nullable SoundBase itemSaddleUnequip() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemSaddleUnequip() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_saddle_unequip"));
     }
 
-    default @Nullable SoundBase itemShearsSnip() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemShearsSnip() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_shears_snip"));
     }
 
-    default @Nullable SoundBase itemShieldBlock() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemShieldBlock() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_shield_block"));
     }
 
-    default @Nullable SoundBase itemShieldBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemShieldBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_shield_break"));
     }
 
-    default @Nullable SoundBase itemShovelFlatten() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemShovelFlatten() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_shovel_flatten"));
     }
 
-    default @Nullable SoundBase itemSpearAttack() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemSpearAttack() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_spear_attack"));
     }
 
-    default @Nullable SoundBase itemSpearHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemSpearHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_spear_hit"));
     }
 
-    default @Nullable SoundBase itemSpearLunge1() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemSpearLunge1() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_spear_lunge1"));
     }
 
-    default @Nullable SoundBase itemSpearLunge2() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemSpearLunge2() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_spear_lunge2"));
     }
 
-    default @Nullable SoundBase itemSpearLunge3() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemSpearLunge3() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_spear_lunge3"));
     }
 
-    default @Nullable SoundBase itemSpearUse() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemSpearUse() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_spear_use"));
     }
 
-    default @Nullable SoundBase itemSpearWoodAttack() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemSpearWoodAttack() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_spear_wood_attack"));
     }
 
-    default @Nullable SoundBase itemSpearWoodHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemSpearWoodHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_spear_wood_hit"));
     }
 
-    default @Nullable SoundBase itemSpearWoodUse() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemSpearWoodUse() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_spear_wood_use"));
     }
 
-    default @Nullable SoundBase itemSpyglassStopUsing() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemSpyglassStopUsing() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_spyglass_stop_using"));
     }
 
-    default @Nullable SoundBase itemSpyglassUse() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemSpyglassUse() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_spyglass_use"));
     }
 
-    default @Nullable SoundBase itemTotemUse() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemTotemUse() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_totem_use"));
     }
 
-    default @Nullable SoundBase itemTridentHit() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemTridentHit() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_trident_hit"));
     }
 
-    default @Nullable SoundBase itemTridentHitGround() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemTridentHitGround() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_trident_hit_ground"));
     }
 
-    default @Nullable SoundBase itemTridentReturn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemTridentReturn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_trident_return"));
     }
 
-    default @Nullable SoundBase itemTridentRiptide1() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemTridentRiptide1() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_trident_riptide1"));
     }
 
-    default @Nullable SoundBase itemTridentRiptide2() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemTridentRiptide2() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_trident_riptide2"));
     }
 
-    default @Nullable SoundBase itemTridentRiptide3() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemTridentRiptide3() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_trident_riptide3"));
     }
 
-    default @Nullable SoundBase itemTridentThrow() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemTridentThrow() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_trident_throw"));
     }
 
-    default @Nullable SoundBase itemTridentThunder() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemTridentThunder() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_trident_thunder"));
     }
 
-    default @Nullable SoundBase itemWolfArmorBreak() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemWolfArmorBreak() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_wolf_armor_break"));
     }
 
-    default @Nullable SoundBase itemWolfArmorCrack() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemWolfArmorCrack() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_wolf_armor_crack"));
     }
 
-    default @Nullable SoundBase itemWolfArmorDamage() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemWolfArmorDamage() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_wolf_armor_damage"));
     }
 
-    default @Nullable SoundBase itemWolfArmorRepair() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> itemWolfArmorRepair() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "item_wolf_armor_repair"));
     }
 
-    default @Nullable SoundBase musicCreative() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicCreative() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_creative"));
     }
 
-    default @Nullable SoundBase musicCredits() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicCredits() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_credits"));
     }
 
-    default @Nullable SoundBase musicDragon() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDragon() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_dragon"));
     }
 
-    default @Nullable SoundBase musicEnd() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicEnd() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_end"));
     }
 
-    default @Nullable SoundBase musicGame() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicGame() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_game"));
     }
 
-    default @Nullable SoundBase musicMenu() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicMenu() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_menu"));
     }
 
-    default @Nullable SoundBase musicNetherBasaltDeltas() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicNetherBasaltDeltas() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_nether_basalt_deltas"));
     }
 
-    default @Nullable SoundBase musicNetherCrimsonForest() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicNetherCrimsonForest() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_nether_crimson_forest"));
     }
 
-    default @Nullable SoundBase musicNetherNetherWastes() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicNetherNetherWastes() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_nether_nether_wastes"));
     }
 
-    default @Nullable SoundBase musicNetherSoulSandValley() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicNetherSoulSandValley() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_nether_soul_sand_valley"));
     }
 
-    default @Nullable SoundBase musicNetherWarpedForest() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicNetherWarpedForest() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_nether_warped_forest"));
     }
 
-    default @Nullable SoundBase musicOverworldBadlands() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicOverworldBadlands() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_overworld_badlands"));
     }
 
-    default @Nullable SoundBase musicOverworldBambooJungle() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicOverworldBambooJungle() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_overworld_bamboo_jungle"));
     }
 
-    default @Nullable SoundBase musicOverworldCherryGrove() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicOverworldCherryGrove() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_overworld_cherry_grove"));
     }
 
-    default @Nullable SoundBase musicOverworldDeepDark() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicOverworldDeepDark() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_overworld_deep_dark"));
     }
 
-    default @Nullable SoundBase musicOverworldDesert() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicOverworldDesert() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_overworld_desert"));
     }
 
-    default @Nullable SoundBase musicOverworldDripstoneCaves() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicOverworldDripstoneCaves() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_overworld_dripstone_caves"));
     }
 
-    default @Nullable SoundBase musicOverworldFlowerForest() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicOverworldFlowerForest() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_overworld_flower_forest"));
     }
 
-    default @Nullable SoundBase musicOverworldForest() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicOverworldForest() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_overworld_forest"));
     }
 
-    default @Nullable SoundBase musicOverworldFrozenPeaks() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicOverworldFrozenPeaks() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_overworld_frozen_peaks"));
     }
 
-    default @Nullable SoundBase musicOverworldGrove() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicOverworldGrove() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_overworld_grove"));
     }
 
-    default @Nullable SoundBase musicOverworldJaggedPeaks() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicOverworldJaggedPeaks() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_overworld_jagged_peaks"));
     }
 
-    default @Nullable SoundBase musicOverworldJungle() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicOverworldJungle() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_overworld_jungle"));
     }
 
-    default @Nullable SoundBase musicOverworldLushCaves() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicOverworldLushCaves() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_overworld_lush_caves"));
     }
 
-    default @Nullable SoundBase musicOverworldMeadow() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicOverworldMeadow() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_overworld_meadow"));
     }
 
-    default @Nullable SoundBase musicOverworldOldGrowthTaiga() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicOverworldOldGrowthTaiga() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_overworld_old_growth_taiga"));
     }
 
-    default @Nullable SoundBase musicOverworldSnowySlopes() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicOverworldSnowySlopes() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_overworld_snowy_slopes"));
     }
 
-    default @Nullable SoundBase musicOverworldSparseJungle() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicOverworldSparseJungle() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_overworld_sparse_jungle"));
     }
 
-    default @Nullable SoundBase musicOverworldStonyPeaks() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicOverworldStonyPeaks() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_overworld_stony_peaks"));
     }
 
-    default @Nullable SoundBase musicOverworldSulfurCaves() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicOverworldSulfurCaves() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_overworld_sulfur_caves"));
     }
 
-    default @Nullable SoundBase musicOverworldSwamp() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicOverworldSwamp() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_overworld_swamp"));
     }
 
-    default @Nullable SoundBase musicUnderWater() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicUnderWater() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_under_water"));
     }
 
-    default @Nullable SoundBase musicDisc11() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDisc11() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc11"));
     }
 
-    default @Nullable SoundBase musicDisc13() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDisc13() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc13"));
     }
 
-    default @Nullable SoundBase musicDisc5() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDisc5() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc5"));
     }
 
-    default @Nullable SoundBase musicDiscBlocks() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDiscBlocks() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc_blocks"));
     }
 
-    default @Nullable SoundBase musicDiscBounce() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDiscBounce() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc_bounce"));
     }
 
-    default @Nullable SoundBase musicDiscCat() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDiscCat() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc_cat"));
     }
 
-    default @Nullable SoundBase musicDiscChirp() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDiscChirp() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc_chirp"));
     }
 
-    default @Nullable SoundBase musicDiscCreator() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDiscCreator() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc_creator"));
     }
 
-    default @Nullable SoundBase musicDiscCreatorMusicBox() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDiscCreatorMusicBox() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc_creator_music_box"));
     }
 
-    default @Nullable SoundBase musicDiscFar() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDiscFar() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc_far"));
     }
 
-    default @Nullable SoundBase musicDiscFlurry() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDiscFlurry() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc_flurry"));
     }
 
-    default @Nullable SoundBase musicDiscLavaChicken() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDiscLavaChicken() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc_lava_chicken"));
     }
 
-    default @Nullable SoundBase musicDiscMall() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDiscMall() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc_mall"));
     }
 
-    default @Nullable SoundBase musicDiscMellohi() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDiscMellohi() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc_mellohi"));
     }
 
-    default @Nullable SoundBase musicDiscOtherside() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDiscOtherside() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc_otherside"));
     }
 
-    default @Nullable SoundBase musicDiscPigstep() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDiscPigstep() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc_pigstep"));
     }
 
-    default @Nullable SoundBase musicDiscPrecipice() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDiscPrecipice() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc_precipice"));
     }
 
-    default @Nullable SoundBase musicDiscRelic() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDiscRelic() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc_relic"));
     }
 
-    default @Nullable SoundBase musicDiscStal() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDiscStal() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc_stal"));
     }
 
-    default @Nullable SoundBase musicDiscStrad() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDiscStrad() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc_strad"));
     }
 
-    default @Nullable SoundBase musicDiscTears() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDiscTears() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc_tears"));
     }
 
-    default @Nullable SoundBase musicDiscWait() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDiscWait() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc_wait"));
     }
 
-    default @Nullable SoundBase musicDiscWard() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> musicDiscWard() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "music_disc_ward"));
     }
 
-    default @Nullable SoundBase particleSoulEscape() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> particleSoulEscape() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "particle_soul_escape"));
     }
 
-    default @Nullable SoundBase uiButtonClick() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> uiButtonClick() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ui_button_click"));
     }
 
-    default @Nullable SoundBase uiCartographyTableTakeResult() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> uiCartographyTableTakeResult() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ui_cartography_table_take_result"));
     }
 
-    default @Nullable SoundBase uiHudBubblePop() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> uiHudBubblePop() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ui_hud_bubble_pop"));
     }
 
-    default @Nullable SoundBase uiLoomSelectPattern() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> uiLoomSelectPattern() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ui_loom_select_pattern"));
     }
 
-    default @Nullable SoundBase uiLoomTakeResult() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> uiLoomTakeResult() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ui_loom_take_result"));
     }
 
-    default @Nullable SoundBase uiStonecutterSelectRecipe() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> uiStonecutterSelectRecipe() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ui_stonecutter_select_recipe"));
     }
 
-    default @Nullable SoundBase uiStonecutterTakeResult() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> uiStonecutterTakeResult() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ui_stonecutter_take_result"));
     }
 
-    default @Nullable SoundBase uiToastChallengeComplete() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> uiToastChallengeComplete() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ui_toast_challenge_complete"));
     }
 
-    default @Nullable SoundBase uiToastIn() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> uiToastIn() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ui_toast_in"));
     }
 
-    default @Nullable SoundBase uiToastOut() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> uiToastOut() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "ui_toast_out"));
     }
 
-    default @Nullable SoundBase weatherEndFlash() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> weatherEndFlash() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "weather_end_flash"));
     }
 
-    default @Nullable SoundBase weatherRain() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> weatherRain() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "weather_rain"));
     }
 
-    default @Nullable SoundBase weatherRainAbove() {
-        return null;
+    default @NotNull Feature.Identity<SoundBase> weatherRainAbove() {
+        return Feature.Identity.unbound(Feature.Type.SOUND, Location.of("minecraft", "weather_rain_above"));
     }
 
 }

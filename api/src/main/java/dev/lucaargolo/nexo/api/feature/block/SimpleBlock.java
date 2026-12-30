@@ -17,17 +17,15 @@ import java.util.List;
 public class SimpleBlock extends BlockBase {
 
     private final @Nullable StaticRenderer<Graphics3D, BlockUnit> renderer;
-    private boolean computedItem = false;
-    private @Nullable ItemBase item = null;
-    private boolean computedLoot = false;
-    private @Nullable LootBase loot = null;
+    private @Nullable Identity<ItemBase> item;
+    private @Nullable Identity<LootBase> loot;
 
-    public SimpleBlock(@Nullable Resource<Model> resource) {
-        this(resource, null);
+    public SimpleBlock(@NotNull Identity<?> identity, @Nullable Resource<Model> resource) {
+        this(identity, resource, null);
     }
 
-    public SimpleBlock(@Nullable Resource<Model> resource, @Nullable BlockBase template) {
-        super(template);
+    public SimpleBlock(@NotNull Identity<?> identity, @Nullable Resource<Model> resource, @Nullable Identity<? extends BlockBase> template) {
+        super(identity, template);
         this.renderer = resource != null ? new ModelRenderer<>(resource) : null;
     }
 
@@ -38,24 +36,22 @@ public class SimpleBlock extends BlockBase {
 
     @Override
     public @Nullable ItemBase item() {
-        if (!this.computedItem) {
-            this.computedItem = true;
+        if (this.item == null) {
             this.item = this.nexo().getFeature(Type.ITEM, this.location());
         }
-        return this.item;
+        return this.item.orElse(null);
     }
 
     @Override
     public @Nullable LootBase loot() {
-        if (!this.computedLoot) {
-            this.computedLoot = true;
+        if (this.loot == null) {
             this.loot = this.nexo().getFeature(Type.LOOT, this.location());
         }
-        return this.loot;
+        return this.loot.orElse(null);
     }
 
     @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
+    public @NotNull List<@NotNull Identity<? extends DataBase<?>>> initialData() {
         return List.of();
     }
 

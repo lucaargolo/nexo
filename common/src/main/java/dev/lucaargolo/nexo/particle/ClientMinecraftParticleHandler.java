@@ -237,7 +237,11 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
     protected void addClientEmitter(@NotNull UUID id, @NotNull EmitterBase emitter, @NotNull Vector3d pos, int attachedEntityId, boolean force) {
         ClientEmitterInstance emitterInstance = new ClientEmitterInstance(id, emitter, new Vector3d(pos), attachedEntityId, force);
         activeEmitters.put(id, emitterInstance);
-        for (EmitterBase child : emitter.children()) {
+        for (Feature.Identity<? extends EmitterBase> childIdentity : emitter.children()) {
+            EmitterBase child = childIdentity.orElse(null);
+            if (child == null) {
+                continue;
+            }
             UUID childId = UUID.randomUUID();
             emitterInstance.childIds.add(childId);
             addClientEmitter(childId, child, pos, attachedEntityId, force);
@@ -896,7 +900,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
                 return false;
             }
 
-            ParticleBase particleFeature = nexo.getFeature(Feature.Type.PARTICLE, config.particle());
+            ParticleBase particleFeature = nexo.getFeature(Feature.Type.PARTICLE, config.particle()).orElse(null);
             if (particleFeature != null) {
                 int toSpawn = 0;
                 if (config.rateOverTime() > 0.0F) {

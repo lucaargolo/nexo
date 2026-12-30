@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.unit.world;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.data.DataModifier;
 import dev.lucaargolo.nexo.api.feature.world.WorldBase;
@@ -44,41 +45,56 @@ public class FabricMinecraftWorldUnit extends MinecraftWorldUnit {
     }
 
     @Override
-    public @Nullable <D> D getBaseData(@NotNull DataBase<D> data) {
-        return FabricAttachmentData.getData(this.nexo, this.feature.initialData(), this.level, data);
+    public @Nullable <D> D getBaseData(@NotNull Feature.Identity<? extends DataBase<D>> data) {
+        DataBase<D> resolved = data.orElse(null);
+        return resolved != null ? FabricAttachmentData.getData(this.nexo, this.feature.initialData(), this.level, resolved) : null;
     }
 
     @Override
-    public @Nullable <D> D getData(@NotNull DataBase<D> data) {
-        return FabricAttachmentData.applyModifiers(this.nexo, this.level, data, this.getBaseData(data));
+    public @Nullable <D> D getData(@NotNull Feature.Identity<? extends DataBase<D>> data) {
+        DataBase<D> resolved = data.orElse(null);
+        return resolved != null ? FabricAttachmentData.applyModifiers(this.nexo, this.level, resolved, this.getBaseData(data)) : null;
     }
 
     @Override
-    public <D> @NotNull WorldUnit setData(@NotNull DataBase<D> data, @Nullable D d) {
-        FabricAttachmentData.setData(this.nexo, writableLevel(), data, d);
+    public <D> @NotNull WorldUnit setData(@NotNull Feature.Identity<? extends DataBase<D>> data, @Nullable D d) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved != null) {
+            FabricAttachmentData.setData(this.nexo, writableLevel(), resolved, d);
+        }
         return this;
     }
 
     @Override
-    public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull DataBase<D> data) {
-        return FabricAttachmentData.getModifiers(this.nexo, this.level, data);
+    public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull Feature.Identity<? extends DataBase<D>> data) {
+        DataBase<D> resolved = data.orElse(null);
+        return resolved != null ? FabricAttachmentData.getModifiers(this.nexo, this.level, resolved) : List.of();
     }
 
     @Override
-    public <D> @NotNull WorldUnit addModifier(@NotNull DataBase<D> data, @NotNull DataModifier<D> modifier) {
-        FabricAttachmentData.addModifier(this.nexo, writableLevel(), data, modifier);
+    public <D> @NotNull WorldUnit addModifier(@NotNull Feature.Identity<? extends DataBase<D>> data, @NotNull DataModifier<D> modifier) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved != null) {
+            FabricAttachmentData.addModifier(this.nexo, writableLevel(), resolved, modifier);
+        }
         return this;
     }
 
     @Override
-    public <D> @NotNull WorldUnit removeModifier(@NotNull DataBase<D> data, @NotNull Location id) {
-        FabricAttachmentData.removeModifier(this.nexo, writableLevel(), data, id);
+    public <D> @NotNull WorldUnit removeModifier(@NotNull Feature.Identity<? extends DataBase<D>> data, @NotNull Location id) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved != null) {
+            FabricAttachmentData.removeModifier(this.nexo, writableLevel(), resolved, id);
+        }
         return this;
     }
 
     @Override
-    public <D> @NotNull WorldUnit clearModifiers(@NotNull DataBase<D> data) {
-        FabricAttachmentData.clearModifiers(this.nexo, writableLevel(), data);
+    public <D> @NotNull WorldUnit clearModifiers(@NotNull Feature.Identity<? extends DataBase<D>> data) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved != null) {
+            FabricAttachmentData.clearModifiers(this.nexo, writableLevel(), resolved);
+        }
         return this;
     }
 

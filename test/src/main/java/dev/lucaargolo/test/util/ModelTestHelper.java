@@ -1,11 +1,11 @@
 package dev.lucaargolo.test.util;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.block.SimpleBlock;
 import dev.lucaargolo.nexo.api.feature.data.TextData;
 import dev.lucaargolo.nexo.api.feature.item.BlockItem;
-import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.item.SimpleItem;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
@@ -27,19 +27,28 @@ public final class ModelTestHelper {
         return requireNonNull(nexo.getResource(Resource.Type.MODEL, location), "Missing model resource: " + location);
     }
 
-    public static void registerBlock(@NotNull Nexo nexo, @NotNull ItemCategoryBase category, @NotNull Location location, @NotNull Resource<Model> model) {
-        BlockBase block = nexo.registerFeature(new SimpleBlock(model), location);
-        nexo.registerFeature(new BlockItem(block, category), block.location());
+    public static void registerBlock(
+            @NotNull Nexo nexo,
+            @NotNull Feature.Identity<? extends ItemCategoryBase> category,
+            @NotNull Location location,
+            @NotNull Resource<Model> model
+    ) {
+        Feature.Identity<BlockBase> block = nexo.registerFeature(Feature.Type.BLOCK, location, id -> new SimpleBlock(id, model));
+        nexo.registerFeature(Feature.Type.ITEM, block.location(), id -> new BlockItem(id, block, category));
     }
 
-    public static void registerItem(@NotNull Nexo nexo, @NotNull ItemCategoryBase category, @NotNull Location location, @NotNull Resource<Model> model) {
-        ItemBase item = new SimpleItem(model, category);
-        nexo.registerFeature(item, location);
+    public static void registerItem(
+            @NotNull Nexo nexo,
+            @NotNull Feature.Identity<? extends ItemCategoryBase> category,
+            @NotNull Location location,
+            @NotNull Resource<Model> model
+    ) {
+        nexo.registerFeature(Feature.Type.ITEM, location, id -> new SimpleItem(id, model, category));
     }
 
-    public static @NotNull ScreenBase<Text> registerItemsScreen(@NotNull Nexo nexo, @NotNull Location location, int count) {
+    public static @NotNull Feature.Identity<ScreenBase<Text>> registerItemsScreen(@NotNull Nexo nexo, @NotNull Location location, int count) {
         int startX = 88 - (count * 20 - 4) / 2;
-        return nexo.registerFeature(new ScreenBase<>(() -> new InventoryRole(
+        return nexo.registerFeature(Feature.Type.<Text>screen(), location, id -> new ScreenBase<>(id, () -> new InventoryRole(
                 new InventoryRole.ItemInventory(
                         InventoryRole.Target.ENTITY,
                         "inventory",
@@ -50,7 +59,7 @@ public final class ModelTestHelper {
                         18,
                         (slot, graphics) -> {}
                 )
-        ), TextData.TEXT) {}, location);
+        ), TextData.get(nexo)) {});
     }
 
 }

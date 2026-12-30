@@ -39,135 +39,25 @@ import java.util.function.Supplier;
 
 public class SimpleData<T> extends DataBase<T> {
 
-    public static final @NotNull DataBase<UUID> UUID = ArrayData.LONG.map(
-            () -> new UUID(0L, 0L),
-            a -> new UUID(a[0], a[1]),
-            u -> new Long[]{u.getMostSignificantBits(), u.getLeastSignificantBits()}
-    );
-
-    public static final @NotNull DataBase<Location> LOCATION = ArrayData.STRING.map(
-            () -> Location.of(Nexo.MOD_ID, "empty"),
-            a -> Location.of(a[0], a[1]),
-            l -> new String[]{l.namespace(), l.path()}
-    );
-
-    public static final @NotNull DataBase<Vector2i> VECTOR2I = ArrayData.INT.map(Vector2i::new, a -> new Vector2i(a[0], a[1]), v -> new Integer[]{v.x, v.y});
-
-    public static final @NotNull DataBase<Vector3i> VECTOR3I = ArrayData.INT.map(
-            Vector3i::new,
-            a -> new Vector3i(a[0], a[1], a[2]),
-            v -> new Integer[]{v.x, v.y, v.z}
-    );
-
-    public static final @NotNull DataBase<Vector4i> VECTOR4I = ArrayData.INT.map(
-            Vector4i::new,
-            a -> new Vector4i(a[0], a[1], a[2], a[3]),
-            v -> new Integer[]{v.x, v.y, v.z, v.w}
-    );
-
-    public static final @NotNull DataBase<Vector2f> VECTOR2F = ArrayData.FLOAT.map(Vector2f::new, a -> new Vector2f(a[0], a[1]), v -> new Float[]{v.x, v.y});
-
-    public static final @NotNull DataBase<Vector3f> VECTOR3F = ArrayData.FLOAT.map(
-            Vector3f::new,
-            a -> new Vector3f(a[0], a[1], a[2]),
-            v -> new Float[]{v.x, v.y, v.z}
-    );
-
-    public static final @NotNull DataBase<Vector4f> VECTOR4F = ArrayData.FLOAT.map(
-            Vector4f::new,
-            a -> new Vector4f(a[0], a[1], a[2], a[3]),
-            v -> new Float[]{v.x, v.y, v.z, v.w}
-    );
-
-    public static final @NotNull DataBase<Vector2d> VECTOR2D = ArrayData.DOUBLE.map(Vector2d::new, a -> new Vector2d(a[0], a[1]), v -> new Double[]{v.x, v.y});
-
-    public static final @NotNull DataBase<Vector3d> VECTOR3D = ArrayData.DOUBLE.map(
-            Vector3d::new,
-            a -> new Vector3d(a[0], a[1], a[2]),
-            v -> new Double[]{v.x, v.y, v.z}
-    );
-
-    public static final @NotNull DataBase<Vector4d> VECTOR4D = ArrayData.DOUBLE.map(
-            Vector4d::new,
-            a -> new Vector4d(a[0], a[1], a[2], a[3]),
-            v -> new Double[]{v.x, v.y, v.z, v.w}
-    );
-
-    public static final @NotNull DataBase<Quaternionf> QUATERNIONF = ArrayData.FLOAT.map(
-            Quaternionf::new,
-            a -> new Quaternionf(a[0], a[1], a[2], a[3]),
-            q -> new Float[]{q.x, q.y, q.z, q.w}
-    );
-
-    public static final @NotNull DataBase<Quaterniond> QUATERNIOND = ArrayData.DOUBLE.map(
-            Quaterniond::new,
-            a -> new Quaterniond(a[0], a[1], a[2], a[3]),
-            q -> new Double[]{q.x, q.y, q.z, q.w}
-    );
-
-    public static final @NotNull DataBase<Matrix2f> MATRIX2F = ArrayData.FLOAT.map(
-            Matrix2f::new,
-            a -> new Matrix2f(a[0], a[1], a[2], a[3]),
-            m -> new Float[]{m.m00(), m.m01(), m.m10(), m.m11()}
-    );
-
-    public static final @NotNull DataBase<Matrix3f> MATRIX3F = ArrayData.FLOAT.map(
-            Matrix3f::new,
-            a -> new Matrix3f(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8]),
-            m -> new Float[]{
-                    m.m00(), m.m01(), m.m02(),
-                    m.m10(), m.m11(), m.m12(),
-                    m.m20(), m.m21(), m.m22()
-            }
-    );
-
-    public static final @NotNull DataBase<Matrix4f> MATRIX4F = ArrayData.FLOAT.map(
-            Matrix4f::new,
-            a -> new Matrix4f(
-                    a[0], a[1], a[2], a[3],
-                    a[4], a[5], a[6], a[7],
-                    a[8], a[9], a[10], a[11],
-                    a[12], a[13], a[14], a[15]
-            ),
-            m -> new Float[]{
-                    m.m00(), m.m01(), m.m02(), m.m03(),
-                    m.m10(), m.m11(), m.m12(), m.m13(),
-                    m.m20(), m.m21(), m.m22(), m.m23(),
-                    m.m30(), m.m31(), m.m32(), m.m33()
-            }
-    );
-
-    public static final @NotNull DataBase<Matrix2d> MATRIX2D = ArrayData.DOUBLE.map(
-            Matrix2d::new,
-            a -> new Matrix2d(a[0], a[1], a[2], a[3]),
-            m -> new Double[]{m.m00(), m.m01(), m.m10(), m.m11()}
-    );
-
-    public static final @NotNull DataBase<Matrix3d> MATRIX3D = ArrayData.DOUBLE.map(
-            Matrix3d::new,
-            a -> new Matrix3d(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8]),
-            m -> new Double[]{
-                    m.m00(), m.m01(), m.m02(),
-                    m.m10(), m.m11(), m.m12(),
-                    m.m20(), m.m21(), m.m22()
-            }
-    );
-
-    public static final @NotNull DataBase<Matrix4d> MATRIX4D = ArrayData.DOUBLE.map(
-            Matrix4d::new,
-            a -> new Matrix4d(
-                    a[0], a[1], a[2], a[3],
-                    a[4], a[5], a[6], a[7],
-                    a[8], a[9], a[10], a[11],
-                    a[12], a[13], a[14], a[15]
-            ),
-            m -> new Double[]{
-                    m.m00(), m.m01(), m.m02(), m.m03(),
-                    m.m10(), m.m11(), m.m12(), m.m13(),
-                    m.m20(), m.m21(), m.m22(), m.m23(),
-                    m.m30(), m.m31(), m.m32(), m.m33()
-            }
-    );
+    public static final @NotNull Location UUID_LOCATION = Location.of(Nexo.MOD_ID, "uuid");
+    public static final @NotNull Location LOCATION_LOCATION = Location.of(Nexo.MOD_ID, "location");
+    public static final @NotNull Location VECTOR2I_LOCATION = Location.of(Nexo.MOD_ID, "vector2i");
+    public static final @NotNull Location VECTOR3I_LOCATION = Location.of(Nexo.MOD_ID, "vector3i");
+    public static final @NotNull Location VECTOR4I_LOCATION = Location.of(Nexo.MOD_ID, "vector4i");
+    public static final @NotNull Location VECTOR2F_LOCATION = Location.of(Nexo.MOD_ID, "vector2f");
+    public static final @NotNull Location VECTOR3F_LOCATION = Location.of(Nexo.MOD_ID, "vector3f");
+    public static final @NotNull Location VECTOR4F_LOCATION = Location.of(Nexo.MOD_ID, "vector4f");
+    public static final @NotNull Location VECTOR2D_LOCATION = Location.of(Nexo.MOD_ID, "vector2d");
+    public static final @NotNull Location VECTOR3D_LOCATION = Location.of(Nexo.MOD_ID, "vector3d");
+    public static final @NotNull Location VECTOR4D_LOCATION = Location.of(Nexo.MOD_ID, "vector4d");
+    public static final @NotNull Location QUATERNIONF_LOCATION = Location.of(Nexo.MOD_ID, "quaternionf");
+    public static final @NotNull Location QUATERNIOND_LOCATION = Location.of(Nexo.MOD_ID, "quaterniond");
+    public static final @NotNull Location MATRIX2F_LOCATION = Location.of(Nexo.MOD_ID, "matrix2f");
+    public static final @NotNull Location MATRIX3F_LOCATION = Location.of(Nexo.MOD_ID, "matrix3f");
+    public static final @NotNull Location MATRIX4F_LOCATION = Location.of(Nexo.MOD_ID, "matrix4f");
+    public static final @NotNull Location MATRIX2D_LOCATION = Location.of(Nexo.MOD_ID, "matrix2d");
+    public static final @NotNull Location MATRIX3D_LOCATION = Location.of(Nexo.MOD_ID, "matrix3d");
+    public static final @NotNull Location MATRIX4D_LOCATION = Location.of(Nexo.MOD_ID, "matrix4d");
 
     private final @NotNull T initial;
     private final @NotNull List<@NotNull Entry<T, ?>> entries;
@@ -178,6 +68,7 @@ public class SimpleData<T> extends DataBase<T> {
     private final @NotNull List<@NotNull Tag> tags;
 
     protected SimpleData(
+            @NotNull Identity<?> identity,
             @NotNull Supplier<Role> role,
             @NotNull T initial,
             @NotNull List<@NotNull Entry<T, ?>> entries,
@@ -187,7 +78,7 @@ public class SimpleData<T> extends DataBase<T> {
             boolean synced,
             @NotNull List<@NotNull Tag> tags
     ) {
-        super(role);
+        super(identity, role);
         this.initial = Objects.requireNonNull(initial, "initial");
         this.entries = List.copyOf(Objects.requireNonNull(entries, "entries"));
         this.reader = Objects.requireNonNull(reader, "reader");
@@ -255,6 +146,82 @@ public class SimpleData<T> extends DataBase<T> {
 
     public static <T> @NotNull Builder<T> builder(@NotNull T initial) {
         return new Builder<>(initial);
+    }
+
+    public static @NotNull Identity<DataBase<UUID>> uuid(@NotNull Nexo nexo) {
+        return Nexo.<Identity<DataBase<UUID>>>type(Identity.class).cast(nexo.getFeature(Type.data(), UUID_LOCATION));
+    }
+
+    public static @NotNull Identity<DataBase<Location>> location(@NotNull Nexo nexo) {
+        return Nexo.<Identity<DataBase<Location>>>type(Identity.class).cast(nexo.getFeature(Type.data(), LOCATION_LOCATION));
+    }
+
+    public static @NotNull Identity<DataBase<Vector2i>> vector2i(@NotNull Nexo nexo) {
+        return Nexo.<Identity<DataBase<Vector2i>>>type(Identity.class).cast(nexo.getFeature(Type.data(), VECTOR2I_LOCATION));
+    }
+
+    public static @NotNull Identity<DataBase<Vector3i>> vector3i(@NotNull Nexo nexo) {
+        return Nexo.<Identity<DataBase<Vector3i>>>type(Identity.class).cast(nexo.getFeature(Type.data(), VECTOR3I_LOCATION));
+    }
+
+    public static @NotNull Identity<DataBase<Vector4i>> vector4i(@NotNull Nexo nexo) {
+        return Nexo.<Identity<DataBase<Vector4i>>>type(Identity.class).cast(nexo.getFeature(Type.data(), VECTOR4I_LOCATION));
+    }
+
+    public static @NotNull Identity<DataBase<Vector2f>> vector2f(@NotNull Nexo nexo) {
+        return Nexo.<Identity<DataBase<Vector2f>>>type(Identity.class).cast(nexo.getFeature(Type.data(), VECTOR2F_LOCATION));
+    }
+
+    public static @NotNull Identity<DataBase<Vector3f>> vector3f(@NotNull Nexo nexo) {
+        return Nexo.<Identity<DataBase<Vector3f>>>type(Identity.class).cast(nexo.getFeature(Type.data(), VECTOR3F_LOCATION));
+    }
+
+    public static @NotNull Identity<DataBase<Vector4f>> vector4f(@NotNull Nexo nexo) {
+        return Nexo.<Identity<DataBase<Vector4f>>>type(Identity.class).cast(nexo.getFeature(Type.data(), VECTOR4F_LOCATION));
+    }
+
+    public static @NotNull Identity<DataBase<Vector2d>> vector2d(@NotNull Nexo nexo) {
+        return Nexo.<Identity<DataBase<Vector2d>>>type(Identity.class).cast(nexo.getFeature(Type.data(), VECTOR2D_LOCATION));
+    }
+
+    public static @NotNull Identity<DataBase<Vector3d>> vector3d(@NotNull Nexo nexo) {
+        return Nexo.<Identity<DataBase<Vector3d>>>type(Identity.class).cast(nexo.getFeature(Type.data(), VECTOR3D_LOCATION));
+    }
+
+    public static @NotNull Identity<DataBase<Vector4d>> vector4d(@NotNull Nexo nexo) {
+        return Nexo.<Identity<DataBase<Vector4d>>>type(Identity.class).cast(nexo.getFeature(Type.data(), VECTOR4D_LOCATION));
+    }
+
+    public static @NotNull Identity<DataBase<Quaternionf>> quaternionf(@NotNull Nexo nexo) {
+        return Nexo.<Identity<DataBase<Quaternionf>>>type(Identity.class).cast(nexo.getFeature(Type.data(), QUATERNIONF_LOCATION));
+    }
+
+    public static @NotNull Identity<DataBase<Quaterniond>> quaterniond(@NotNull Nexo nexo) {
+        return Nexo.<Identity<DataBase<Quaterniond>>>type(Identity.class).cast(nexo.getFeature(Type.data(), QUATERNIOND_LOCATION));
+    }
+
+    public static @NotNull Identity<DataBase<Matrix2f>> matrix2f(@NotNull Nexo nexo) {
+        return Nexo.<Identity<DataBase<Matrix2f>>>type(Identity.class).cast(nexo.getFeature(Type.data(), MATRIX2F_LOCATION));
+    }
+
+    public static @NotNull Identity<DataBase<Matrix3f>> matrix3f(@NotNull Nexo nexo) {
+        return Nexo.<Identity<DataBase<Matrix3f>>>type(Identity.class).cast(nexo.getFeature(Type.data(), MATRIX3F_LOCATION));
+    }
+
+    public static @NotNull Identity<DataBase<Matrix4f>> matrix4f(@NotNull Nexo nexo) {
+        return Nexo.<Identity<DataBase<Matrix4f>>>type(Identity.class).cast(nexo.getFeature(Type.data(), MATRIX4F_LOCATION));
+    }
+
+    public static @NotNull Identity<DataBase<Matrix2d>> matrix2d(@NotNull Nexo nexo) {
+        return Nexo.<Identity<DataBase<Matrix2d>>>type(Identity.class).cast(nexo.getFeature(Type.data(), MATRIX2D_LOCATION));
+    }
+
+    public static @NotNull Identity<DataBase<Matrix3d>> matrix3d(@NotNull Nexo nexo) {
+        return Nexo.<Identity<DataBase<Matrix3d>>>type(Identity.class).cast(nexo.getFeature(Type.data(), MATRIX3D_LOCATION));
+    }
+
+    public static @NotNull Identity<DataBase<Matrix4d>> matrix4d(@NotNull Nexo nexo) {
+        return Nexo.<Identity<DataBase<Matrix4d>>>type(Identity.class).cast(nexo.getFeature(Type.data(), MATRIX4D_LOCATION));
     }
 
     @FunctionalInterface
@@ -400,11 +367,19 @@ public class SimpleData<T> extends DataBase<T> {
             return this;
         }
 
-        public <A> @NotNull Step1<T, A> field(@NotNull String name, @NotNull DataBase<A> data, @NotNull Function<@NotNull T, @NotNull A> getter) {
+        public <A> @NotNull Step1<T, A> field(
+                @NotNull String name,
+                @NotNull Identity<? extends DataBase<A>> data,
+                @NotNull Function<@NotNull T, @NotNull A> getter
+        ) {
             return new Step1<>(this, this.add(name, data, getter, false));
         }
 
-        public <A> @NotNull Step1<T, @Nullable A> nullableField(@NotNull String name, @NotNull DataBase<A> data, @NotNull Function<@NotNull T, @Nullable A> getter) {
+        public <A> @NotNull Step1<T, @Nullable A> nullableField(
+                @NotNull String name,
+                @NotNull Identity<? extends DataBase<A>> data,
+                @NotNull Function<@NotNull T, @Nullable A> getter
+        ) {
             return new Step1<>(this, this.add(name, data, getter, true));
         }
 
@@ -413,14 +388,19 @@ public class SimpleData<T> extends DataBase<T> {
             return this;
         }
 
-        public @NotNull SimpleData<T> build() {
+        public @NotNull SimpleData<T> build(@NotNull Identity<?> identity) {
             if (this.reader == null || this.deserializer == null) {
                 throw new IllegalStateException("Data factory must be configured via apply(...)");
             }
-            return new SimpleData<>(this.role, this.initial, this.entries, this.reader, this.deserializer, this.persistent, this.synced, this.tags);
+            return new SimpleData<>(identity, this.role, this.initial, this.entries, this.reader, this.deserializer, this.persistent, this.synced, this.tags);
         }
 
-        private <F> @NotNull Entry<T, F> add(@NotNull String name, @NotNull DataBase<F> data, @NotNull Function<@NotNull T, @Nullable F> getter, boolean nullable) {
+        private <F> @NotNull Entry<T, F> add(
+                @NotNull String name,
+                @NotNull Identity<? extends DataBase<F>> data,
+                @NotNull Function<@NotNull T, @Nullable F> getter,
+                boolean nullable
+        ) {
             Objects.requireNonNull(name, "name");
             Objects.requireNonNull(data, "data");
             Objects.requireNonNull(getter, "getter");
@@ -453,13 +433,17 @@ public class SimpleData<T> extends DataBase<T> {
             this.a = a;
         }
 
-        public <B> @NotNull Step2<T, A, B> field(@NotNull String name, @NotNull DataBase<B> data, @NotNull Function<@NotNull T, @NotNull B> getter) {
+        public <B> @NotNull Step2<T, A, B> field(
+                @NotNull String name,
+                @NotNull Identity<? extends DataBase<B>> data,
+                @NotNull Function<@NotNull T, @NotNull B> getter
+        ) {
             return new Step2<>(this.builder, this.a, this.builder.add(name, data, getter, false));
         }
 
         public <B> @NotNull Step2<T, A, @Nullable B> nullableField(
                 @NotNull String name,
-                @NotNull DataBase<B> data,
+                @NotNull Identity<? extends DataBase<B>> data,
                 @NotNull Function<@NotNull T, @Nullable B> getter
         ) {
             return new Step2<>(this.builder, this.a, this.builder.add(name, data, getter, true));
@@ -483,13 +467,17 @@ public class SimpleData<T> extends DataBase<T> {
             this.b = b;
         }
 
-        public <C> @NotNull Step3<T, A, B, C> field(@NotNull String name, @NotNull DataBase<C> data, @NotNull Function<@NotNull T, @NotNull C> getter) {
+        public <C> @NotNull Step3<T, A, B, C> field(
+                @NotNull String name,
+                @NotNull Identity<? extends DataBase<C>> data,
+                @NotNull Function<@NotNull T, @NotNull C> getter
+        ) {
             return new Step3<>(this.builder, this.a, this.b, this.builder.add(name, data, getter, false));
         }
 
         public <C> @NotNull Step3<T, A, B, @Nullable C> nullableField(
                 @NotNull String name,
-                @NotNull DataBase<C> data,
+                @NotNull Identity<? extends DataBase<C>> data,
                 @NotNull Function<@NotNull T, @Nullable C> getter
         ) {
             return new Step3<>(this.builder, this.a, this.b, this.builder.add(name, data, getter, true));
@@ -518,13 +506,17 @@ public class SimpleData<T> extends DataBase<T> {
             this.c = c;
         }
 
-        public <D> @NotNull Step4<T, A, B, C, D> field(@NotNull String name, @NotNull DataBase<D> data, @NotNull Function<@NotNull T, @NotNull D> getter) {
+        public <D> @NotNull Step4<T, A, B, C, D> field(
+                @NotNull String name,
+                @NotNull Identity<? extends DataBase<D>> data,
+                @NotNull Function<@NotNull T, @NotNull D> getter
+        ) {
             return new Step4<>(this.builder, this.a, this.b, this.c, this.builder.add(name, data, getter, false));
         }
 
         public <D> @NotNull Step4<T, A, B, C, @Nullable D> nullableField(
                 @NotNull String name,
-                @NotNull DataBase<D> data,
+                @NotNull Identity<? extends DataBase<D>> data,
                 @NotNull Function<@NotNull T, @Nullable D> getter
         ) {
             return new Step4<>(this.builder, this.a, this.b, this.c, this.builder.add(name, data, getter, true));
@@ -555,13 +547,17 @@ public class SimpleData<T> extends DataBase<T> {
             this.d = d;
         }
 
-        public <E> @NotNull Step5<T, A, B, C, D, E> field(@NotNull String name, @NotNull DataBase<E> data, @NotNull Function<@NotNull T, @NotNull E> getter) {
+        public <E> @NotNull Step5<T, A, B, C, D, E> field(
+                @NotNull String name,
+                @NotNull Identity<? extends DataBase<E>> data,
+                @NotNull Function<@NotNull T, @NotNull E> getter
+        ) {
             return new Step5<>(this.builder, this.a, this.b, this.c, this.d, this.builder.add(name, data, getter, false));
         }
 
         public <E> @NotNull Step5<T, A, B, C, D, @Nullable E> nullableField(
                 @NotNull String name,
-                @NotNull DataBase<E> data,
+                @NotNull Identity<? extends DataBase<E>> data,
                 @NotNull Function<@NotNull T, @Nullable E> getter
         ) {
             return new Step5<>(this.builder, this.a, this.b, this.c, this.d, this.builder.add(name, data, getter, true));
@@ -601,13 +597,17 @@ public class SimpleData<T> extends DataBase<T> {
             this.e = e;
         }
 
-        public <F> @NotNull Step6<T, A, B, C, D, E, F> field(@NotNull String name, @NotNull DataBase<F> data, @NotNull Function<@NotNull T, @NotNull F> getter) {
+        public <F> @NotNull Step6<T, A, B, C, D, E, F> field(
+                @NotNull String name,
+                @NotNull Identity<? extends DataBase<F>> data,
+                @NotNull Function<@NotNull T, @NotNull F> getter
+        ) {
             return new Step6<>(this.builder, this.a, this.b, this.c, this.d, this.e, this.builder.add(name, data, getter, false));
         }
 
         public <F> @NotNull Step6<T, A, B, C, D, E, @Nullable F> nullableField(
                 @NotNull String name,
-                @NotNull DataBase<F> data,
+                @NotNull Identity<? extends DataBase<F>> data,
                 @NotNull Function<@NotNull T, @Nullable F> getter
         ) {
             return new Step6<>(this.builder, this.a, this.b, this.c, this.d, this.e, this.builder.add(name, data, getter, true));
@@ -650,13 +650,17 @@ public class SimpleData<T> extends DataBase<T> {
             this.f = f;
         }
 
-        public <G> @NotNull Step7<T, A, B, C, D, E, F, G> field(@NotNull String name, @NotNull DataBase<G> data, @NotNull Function<@NotNull T, @NotNull G> getter) {
+        public <G> @NotNull Step7<T, A, B, C, D, E, F, G> field(
+                @NotNull String name,
+                @NotNull Identity<? extends DataBase<G>> data,
+                @NotNull Function<@NotNull T, @NotNull G> getter
+        ) {
             return new Step7<>(this.builder, this.a, this.b, this.c, this.d, this.e, this.f, this.builder.add(name, data, getter, false));
         }
 
         public <G> @NotNull Step7<T, A, B, C, D, E, F, @Nullable G> nullableField(
                 @NotNull String name,
-                @NotNull DataBase<G> data,
+                @NotNull Identity<? extends DataBase<G>> data,
                 @NotNull Function<@NotNull T, @Nullable G> getter
         ) {
             return new Step7<>(this.builder, this.a, this.b, this.c, this.d, this.e, this.f, this.builder.add(name, data, getter, true));
@@ -704,7 +708,7 @@ public class SimpleData<T> extends DataBase<T> {
 
         public <H> @NotNull Step8<T, A, B, C, D, E, F, G, H> field(
                 @NotNull String name,
-                @NotNull DataBase<H> data,
+                @NotNull Identity<? extends DataBase<H>> data,
                 @NotNull Function<@NotNull T, @NotNull H> getter
         ) {
             return new Step8<>(this.builder, this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.builder.add(name, data, getter, false));
@@ -712,7 +716,7 @@ public class SimpleData<T> extends DataBase<T> {
 
         public <H> @NotNull Step8<T, A, B, C, D, E, F, G, @Nullable H> nullableField(
                 @NotNull String name,
-                @NotNull DataBase<H> data,
+                @NotNull Identity<? extends DataBase<H>> data,
                 @NotNull Function<@NotNull T, @Nullable H> getter
         ) {
             return new Step8<>(this.builder, this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.builder.add(name, data, getter, true));
@@ -771,7 +775,7 @@ public class SimpleData<T> extends DataBase<T> {
 
         public <I> @NotNull Step9<T, A, B, C, D, E, F, G, H, I> field(
                 @NotNull String name,
-                @NotNull DataBase<I> data,
+                @NotNull Identity<? extends DataBase<I>> data,
                 @NotNull Function<@NotNull T, @NotNull I> getter
         ) {
             return new Step9<>(this.builder, this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.builder.add(name, data, getter, false));
@@ -779,7 +783,7 @@ public class SimpleData<T> extends DataBase<T> {
 
         public <I> @NotNull Step9<T, A, B, C, D, E, F, G, H, @Nullable I> nullableField(
                 @NotNull String name,
-                @NotNull DataBase<I> data,
+                @NotNull Identity<? extends DataBase<I>> data,
                 @NotNull Function<@NotNull T, @Nullable I> getter
         ) {
             return new Step9<>(this.builder, this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.builder.add(name, data, getter, true));
@@ -851,7 +855,7 @@ public class SimpleData<T> extends DataBase<T> {
 
         public <J> @NotNull Step10<T, A, B, C, D, E, F, G, H, I, J> field(
                 @NotNull String name,
-                @NotNull DataBase<J> data,
+                @NotNull Identity<? extends DataBase<J>> data,
                 @NotNull Function<@NotNull T, @NotNull J> getter
         ) {
             return new Step10<>(this.builder, this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.builder.add(name, data, getter, false));
@@ -859,7 +863,7 @@ public class SimpleData<T> extends DataBase<T> {
 
         public <J> @NotNull Step10<T, A, B, C, D, E, F, G, H, I, @Nullable J> nullableField(
                 @NotNull String name,
-                @NotNull DataBase<J> data,
+                @NotNull Identity<? extends DataBase<J>> data,
                 @NotNull Function<@NotNull T, @Nullable J> getter
         ) {
             return new Step10<>(this.builder, this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h, this.i, this.builder.add(name, data, getter, true));
@@ -936,7 +940,7 @@ public class SimpleData<T> extends DataBase<T> {
 
         public <K> @NotNull Step11<T, A, B, C, D, E, F, G, H, I, J, K> field(
                 @NotNull String name,
-                @NotNull DataBase<K> data,
+                @NotNull Identity<? extends DataBase<K>> data,
                 @NotNull Function<@NotNull T, @NotNull K> getter
         ) {
             return new Step11<>(
@@ -957,7 +961,7 @@ public class SimpleData<T> extends DataBase<T> {
 
         public <K> @NotNull Step11<T, A, B, C, D, E, F, G, H, I, J, @Nullable K> nullableField(
                 @NotNull String name,
-                @NotNull DataBase<K> data,
+                @NotNull Identity<? extends DataBase<K>> data,
                 @NotNull Function<@NotNull T, @Nullable K> getter
         ) {
             return new Step11<>(
@@ -1052,7 +1056,7 @@ public class SimpleData<T> extends DataBase<T> {
 
         public <L> @NotNull Step12<T, A, B, C, D, E, F, G, H, I, J, K, L> field(
                 @NotNull String name,
-                @NotNull DataBase<L> data,
+                @NotNull Identity<? extends DataBase<L>> data,
                 @NotNull Function<@NotNull T, @NotNull L> getter
         ) {
             return new Step12<>(
@@ -1074,7 +1078,7 @@ public class SimpleData<T> extends DataBase<T> {
 
         public <L> @NotNull Step12<T, A, B, C, D, E, F, G, H, I, J, K, @Nullable L> nullableField(
                 @NotNull String name,
-                @NotNull DataBase<L> data,
+                @NotNull Identity<? extends DataBase<L>> data,
                 @NotNull Function<@NotNull T, @Nullable L> getter
         ) {
             return new Step12<>(
@@ -1208,12 +1212,17 @@ public class SimpleData<T> extends DataBase<T> {
 
     }
 
-    protected record Entry<T, F>(@NotNull String name, @NotNull DataBase<F> data, @NotNull Function<@NotNull T, @Nullable F> getter, boolean nullable) {
+    protected record Entry<T, F>(
+            @NotNull String name,
+            @NotNull Identity<? extends DataBase<F>> data,
+            @NotNull Function<@NotNull T, @Nullable F> getter,
+            boolean nullable
+    ) {
 
         private @NotNull ByteBuffer write(@NotNull T value) {
             F fieldValue = this.getter.apply(value);
             if (!this.nullable) {
-                return this.data.write(Objects.requireNonNull(fieldValue, "Data field '" + this.name + "' cannot be null"));
+                return this.data.get().write(Objects.requireNonNull(fieldValue, "Data field '" + this.name + "' cannot be null"));
             }
             if (fieldValue == null) {
                 ByteBuffer buffer = ByteBuffer.allocate(Byte.BYTES);
@@ -1221,7 +1230,7 @@ public class SimpleData<T> extends DataBase<T> {
                 buffer.flip();
                 return buffer;
             }
-            ByteBuffer inner = this.data.write(fieldValue);
+            ByteBuffer inner = this.data.get().write(fieldValue);
             ByteBuffer buffer = ByteBuffer.allocate(Byte.BYTES + inner.remaining());
             buffer.put((byte) 1);
             buffer.put(inner);
@@ -1233,7 +1242,7 @@ public class SimpleData<T> extends DataBase<T> {
             if (this.nullable && buffer.get() == 0) {
                 return null;
             }
-            return this.data.read(buffer);
+            return this.data.get().read(buffer);
         }
 
         private @NotNull JsonElement serialize(@NotNull T value) {
@@ -1244,7 +1253,7 @@ public class SimpleData<T> extends DataBase<T> {
                 }
                 return JsonNull.INSTANCE;
             }
-            return this.data.serialize(fieldValue);
+            return this.data.get().serialize(fieldValue);
         }
 
         private @Nullable F deserialize(@NotNull JsonObject obj) {
@@ -1255,7 +1264,7 @@ public class SimpleData<T> extends DataBase<T> {
                 }
                 return null;
             }
-            return this.data.deserialize(element);
+            return this.data.get().deserialize(element);
         }
 
     }

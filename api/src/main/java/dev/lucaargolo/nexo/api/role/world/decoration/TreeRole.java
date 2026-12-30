@@ -1,17 +1,18 @@
 package dev.lucaargolo.nexo.api.role.world.decoration;
 
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.role.Role;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public record TreeRole(
-        @NotNull BlockBase trunk,
-        @NotNull BlockBase foliage,
+        @NotNull Feature.Identity<? extends BlockBase> trunk,
+        @NotNull Feature.Identity<? extends BlockBase> foliage,
         @NotNull Shape shape,
         int minHeight,
         int maxHeight,
-        @Nullable BlockBase soil
+        @Nullable Feature.Identity<? extends BlockBase> soil
 ) implements Role {
 
     public TreeRole {

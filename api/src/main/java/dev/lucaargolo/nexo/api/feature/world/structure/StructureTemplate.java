@@ -1,6 +1,8 @@
 package dev.lucaargolo.nexo.api.feature.world.structure;
 
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
+import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Orientation;
 import org.jetbrains.annotations.NotNull;
@@ -47,11 +49,15 @@ public final class StructureTemplate {
     ) {
         boolean placed = false;
         for (Entry entry : entries) {
+            BlockUnit unit = world.nexo().unit(entry.block());
+            if (unit == null) {
+                continue;
+            }
             Vector3i pos = StructureBase.offset(origin, entry.x(), entry.y(), entry.z(), orientation);
-            if (world.setBlock(pos, world.nexo().unit(entry.block()))) {
+            if (world.setBlock(pos, unit)) {
                 placed = true;
                 if (callback != null) {
-                    callback.onPlaced(world, pos, entry.block(), entry.marker(), random);
+                    callback.onPlaced(world, pos, unit.feature(), entry.marker(), random);
                 }
             }
         }
@@ -59,7 +65,7 @@ public final class StructureTemplate {
     }
 
     public static @NotNull StructureTemplate fromLayers(
-            @NotNull Map<@NotNull Character, @NotNull BlockBase> palette,
+            @NotNull Map<@NotNull Character, Feature.@NotNull Identity<? extends BlockBase>> palette,
             @NotNull List<@NotNull List<@NotNull String>> layers
     ) {
         Objects.requireNonNull(palette, "palette");
@@ -82,7 +88,7 @@ public final class StructureTemplate {
                     if (symbol == ' ' || symbol == '.') {
                         continue;
                     }
-                    BlockBase block = palette.get(symbol);
+                    Feature.Identity<? extends BlockBase> block = palette.get(symbol);
                     if (block == null) {
                         throw new IllegalArgumentException("Unmapped template symbol '" + symbol + "' at (" + x + ", " + y + ", " + z + ")");
                     }
@@ -104,7 +110,7 @@ public final class StructureTemplate {
 
     }
 
-    public record Entry(int x, int y, int z, @NotNull BlockBase block, @Nullable String marker) {
+    public record Entry(int x, int y, int z, @NotNull Feature.Identity<? extends BlockBase> block, @Nullable String marker) {
 
         public Entry {
             Objects.requireNonNull(block, "block");
@@ -121,11 +127,11 @@ public final class StructureTemplate {
             this.size = new Vector3i(Objects.requireNonNull(size, "size"));
         }
 
-        public @NotNull Builder set(int x, int y, int z, @NotNull BlockBase block) {
+        public @NotNull Builder set(int x, int y, int z, @NotNull Feature.Identity<? extends BlockBase> block) {
             return set(x, y, z, block, null);
         }
 
-        public @NotNull Builder set(int x, int y, int z, @NotNull BlockBase block, @Nullable String marker) {
+        public @NotNull Builder set(int x, int y, int z, @NotNull Feature.Identity<? extends BlockBase> block, @Nullable String marker) {
             this.entries.add(new Entry(x, y, z, block, marker));
             return this;
         }

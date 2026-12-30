@@ -40,7 +40,6 @@ import dev.lucaargolo.nexo.api.unit.loot.LootUnit;
 import dev.lucaargolo.nexo.api.unit.packet.PacketUnit;
 import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
-import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
@@ -71,19 +70,12 @@ import dev.lucaargolo.nexo.unit.item.MinecraftItemCategoryUnit;
 import dev.lucaargolo.nexo.unit.item.MinecraftItemUnit;
 import dev.lucaargolo.nexo.unit.loot.MinecraftLootUnit;
 import dev.lucaargolo.nexo.unit.packet.MinecraftPacketUnit;
-import dev.lucaargolo.nexo.unit.particle.MinecraftEmitterUnit;
-import dev.lucaargolo.nexo.unit.particle.MinecraftParticleUnit;
 import dev.lucaargolo.nexo.unit.recipe.MinecraftRecipeUnit;
 import dev.lucaargolo.nexo.unit.screen.MinecraftScreenUnit;
-import dev.lucaargolo.nexo.unit.test.MinecraftTestUnit;
 import dev.lucaargolo.nexo.unit.world.ClientMinecraftUniverse;
 import dev.lucaargolo.nexo.unit.world.MinecraftUniverse;
 import dev.lucaargolo.nexo.unit.world.MinecraftWorldUnit;
-import dev.lucaargolo.nexo.unit.world.biome.MinecraftBiomeUnit;
-import dev.lucaargolo.nexo.unit.world.decoration.MinecraftDecorationUnit;
-import dev.lucaargolo.nexo.unit.world.structure.MinecraftStructureUnit;
 import dev.lucaargolo.nexo.util.Utils;
-import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ClientPacketListener;
@@ -129,6 +121,7 @@ import java.nio.file.Path;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
@@ -160,18 +153,17 @@ public abstract class NexoMinecraft implements Nexo {
 
     private final Map<Class<?>, Map<Event.Priority, CopyOnWriteArrayList<Predicate<?>>>> listeners = new ConcurrentHashMap<>();
 
-    private final @NotNull Set<@NotNull Location> pendingKeys = ConcurrentHashMap.newKeySet();
-
     private final Map<Resource.Type<?>, Map<Location, Resource<?>>> resources = new ConcurrentHashMap<>();
     private final Map<Resource.Type<?>, Map<Location, Resource<?>>> resourceCache = new ConcurrentHashMap<>();
     private final Map<Resource.Type<?>, List<ResourceLoader<?>>> resourceLoaders = new ConcurrentHashMap<>();
 
     private final Map<ResourceKey<LootTable>, MinecraftLoot> wrappedLoots = new ConcurrentHashMap<>();
 
-    private final @NotNull MinecraftPlatform minecraftPlatform;
+    private final @NotNull MinecraftPlatformImpl minecraftPlatform;
 
     public NexoMinecraft() {
-        this.minecraftPlatform = new MinecraftPlatformImpl(this);
+        this.minecraftPlatform = Utils.loadPlatformClass(this, MinecraftPlatformImpl.class, this);
+        this.minecraftPlatform.init();
         this.builtinHandler = new NexoBuiltinHandler(this);
         this.discoveryHandler = Utils.loadPlatformClass(this, NexoModDiscoveryHandler.class, this);
         this.testHandler = Utils.loadPlatformClass(this, MinecraftTestHandler.class, this);
@@ -229,8 +221,8 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     @Override
-    public @NotNull Platform getPlatform() {
-        return new Platform(SharedConstants.getCurrentVersion().getName(), getLoader(), getLoaderVersion());
+    public @NotNull Nexo.Platform getPlatform() {
+        return this.minecraftPlatform;
     }
 
     @Override
@@ -357,32 +349,13 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     @Override
-    public boolean validate(@NotNull Nexo.Identity identity) {
-        return MinecraftFeature.validate(this, identity);
+    public boolean validate(@NotNull Nexo.Platform platform) {
+        return platform == this.minecraftPlatform;
     }
 
     @Override
-    public boolean validate(@NotNull Unit<?> unit) {
-        return unit instanceof MinecraftUnit<?>
-                || unit instanceof MinecraftBiomeUnit
-                || unit instanceof MinecraftDecorationUnit
-                || unit instanceof MinecraftStructureUnit
-                || unit instanceof MinecraftLootUnit
-                || unit instanceof MinecraftEmitterUnit
-                || unit instanceof MinecraftPacketUnit<?, ?>
-                || unit instanceof MinecraftParticleUnit
-                || unit instanceof MinecraftRecipeUnit
-                || unit instanceof MinecraftTestUnit;
-    }
-
-    @Override
-    public boolean validate(@NotNull Key<?> key) {
-        return this.pendingKeys.remove(Location.of(key.namespace(), key.path()));
-    }
-
-    @Override
-    public @Nullable <T extends Feature<T, U>, U extends Unit<T>> T getFeature(@NotNull Feature.Type<T, U> type, @NotNull Location location) {
-        return MinecraftFeature.of(type).lookup(location);
+    public @NotNull <T extends Feature<T, U>, U extends Unit<T>> Feature.Identity<T> getFeature(@NotNull Feature.Type<T, U> type, @NotNull Location location) {
+        return MinecraftFeature.of(type).identity(this, location);
     }
 
     @Override
@@ -396,13 +369,15 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     @Override
-    public @NotNull Set<Feature.@NotNull Tag> getTags(@NotNull Feature<?, ?> feature) {
-        return this.tagHandler.getTags(feature);
+    public @NotNull Set<Feature.@NotNull Tag> getTags(@NotNull Feature.Identity<?> feature) {
+        Feature<?, ?> resolved = feature.orElse(null);
+        return resolved != null ? this.tagHandler.getTags(resolved) : Set.of();
     }
 
     @Override
-    public boolean isTagged(@NotNull Feature<?, ?> feature, @NotNull Feature.Tag tag) {
-        return this.tagHandler.isTagged(feature, tag);
+    public boolean isTagged(@NotNull Feature.Identity<?> feature, @NotNull Feature.Tag tag) {
+        Feature<?, ?> resolved = feature.orElse(null);
+        return resolved != null && this.tagHandler.isTagged(resolved, tag);
     }
 
     @Override
@@ -420,25 +395,88 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     @Override
-    public @NotNull <T extends Feature<T, U>, U extends Unit<T>, F extends T> F registerFeature(@NotNull F feature, @NotNull Location location) {
-        for (Feature.Type<?, ?> type : Feature.Type.values()) {
-            MinecraftFeature.Type<?, ?> t = MinecraftFeature.of(type);
-            if (t.isInstance(feature)) {
-                t.identify(this, feature, location, false);
-                Feature<?, ?> registered = t.register(this, feature);
-                this.tagHandler.recordInitialTags(registered);
-                if (t.registryType() == MinecraftFeature.RegistryType.DIRECT) {
-                    this.registryHandler.emitFeatureRegistered(registered);
-                }
-                return feature;
-            }
+    public @NotNull <T extends Feature<?, ?>, F extends T> Feature.Identity<F> registerFeature(
+            @NotNull Feature.Type<T, ?> type,
+            @NotNull Location location,
+            @NotNull Resource.Policy policy,
+            @NotNull BiFunction<Feature.@NotNull Identity<?>, Resource.@NotNull Policy, @Nullable F> factory
+    ) {
+        Objects.requireNonNull(type, "type");
+        Objects.requireNonNull(location, "location");
+        Objects.requireNonNull(policy, "policy");
+        Objects.requireNonNull(factory, "factory");
+        MinecraftFeature.Type<?, ?> t = MinecraftFeature.of(type);
+        if (t.registered(location) != null) {
+            throw new IllegalStateException("Feature " + location + " is already registered for type " + t.featureType().identifier());
         }
-        throw new IllegalStateException(String.format("Cannot register %s", feature.getClass()));
+        MinecraftFeature.Identity<?, ?> handle = t.createIdentity(this, location, false);
+        Feature.Identity<F> typedHandle = Nexo.<Feature.Identity<F>>type(Feature.Identity.class).cast(handle);
+        F feature;
+        try {
+            feature = factory.apply(typedHandle, policy);
+        } catch (Exception exception) {
+            if (handle.orNull() == null) {
+                handle.fail(exception);
+            }
+            if (policy == Resource.Policy.STRICT) {
+                if (exception instanceof RuntimeException runtime) {
+                    throw runtime;
+                }
+                throw new IllegalStateException("Failed to build feature " + location, exception);
+            }
+            LOGGER.error("Failed to build feature {} ({})", location, t.featureType().identifier(), exception);
+            return typedHandle;
+        }
+        if (feature == null) {
+            if (policy == Resource.Policy.STRICT) {
+                IllegalStateException error = new IllegalStateException("Feature factory returned null for " + location);
+                if (handle.orNull() == null) {
+                    handle.fail(error);
+                }
+                throw error;
+            }
+            return typedHandle;
+        }
+        if (!t.isInstance(feature)) {
+            IllegalStateException error = new IllegalStateException("Feature factory built incompatible feature " + feature.getClass().getName() + " for " + location);
+            if (handle.orNull() == null) {
+                handle.fail(error);
+            }
+            throw error;
+        }
+        if (feature.identity() != handle) {
+            IllegalStateException error = new IllegalStateException("Feature factory returned feature with mismatched identity for " + location);
+            if (handle.orNull() == null) {
+                handle.fail(error);
+            }
+            throw error;
+        }
+        Feature<?, ?> registered = t.register(this, feature);
+        this.tagHandler.recordInitialTags(registered);
+        if (t.registryType() == MinecraftFeature.RegistryType.DIRECT) {
+            this.registryHandler.emitFeatureRegistered(registered);
+        }
+        return typedHandle;
     }
 
     @Override
-    public @Nullable <V> Resource<V> getResource(@NotNull Resource.Type<V> type, @NotNull Location location) {
-        return MinecraftResourceType.of(type).lookup(this, location);
+    public @Nullable <V> Resource<V> getResource(@NotNull Resource.Type<V> type, @NotNull Location location, @NotNull Resource.Policy policy) {
+        return MinecraftResourceType.of(type).lookup(this, location, policy);
+    }
+
+    @Override
+    public @NotNull <V> Resource<V> registerResource(@NotNull Resource.Type<V> type, @NotNull Location location, @NotNull Resource.Policy policy) {
+        return MinecraftResourceType.of(type).register(this, location, policy);
+    }
+
+    @Override
+    public @NotNull <V> Resource<V> registerResource(
+            @NotNull Resource.Type<V> type,
+            @NotNull Location location,
+            byte @NotNull [] data,
+            @NotNull Resource.Policy policy
+    ) {
+        return MinecraftResourceType.of(type).register(this, location, data, policy);
     }
 
     @Override
@@ -498,122 +536,131 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     @Override
-    public @NotNull BlockUnit unit(@NotNull BlockBase block) {
-        return stateToUnit(MinecraftFeature.BLOCK.convert(block).defaultBlockState());
+    public <T extends Feature<T, U>, U extends Unit<T>> @Nullable U unit(@NotNull Feature.Identity<? extends T> feature) {
+        Objects.requireNonNull(feature, "feature");
+        T resolved = feature.orElse(null);
+        if (resolved == null) {
+            return null;
+        }
+        Unit<?> unit = switch (resolved) {
+            case BlockBase block -> stateToUnit(MinecraftFeature.BLOCK.convert(block).defaultBlockState());
+            case FluidBase fluid -> {
+                Fluid minecraft = MinecraftFluid.entry(fluid) == null
+                        ? MinecraftFeature.FLUID.convert(fluid)
+                        : MinecraftFluid.craft(this, fluid);
+                yield stateToUnit(minecraft.defaultFluidState());
+            }
+            case ItemBase item -> stackToUnit(MinecraftFeature.ITEM.convert(item).getDefaultInstance());
+            case ScreenBase<?> screen -> this.createScreenUnit(screen);
+            case RecipeBase recipe -> new MinecraftRecipeUnit(this, recipe, recipe.role(), null, null);
+            case LootBase loot -> new MinecraftLootUnit(this, loot, loot.role(), null, null);
+            case SoundBase sound -> this.audioHandler.createUnit(sound, 1.0F, 1.0F);
+            case ParticleBase particle -> this.particleHandler.createUnit(particle);
+            default -> null;
+        };
+        return unit != null ? Nexo.<U>type(Unit.class).cast(unit) : null;
     }
 
     @Override
-    public @NotNull FluidUnit unit(@NotNull FluidBase fluid) {
-        Fluid minecraft = MinecraftFluid.entry(fluid) == null
-                ? MinecraftFeature.FLUID.convert(fluid)
-                : MinecraftFluid.craft(this, fluid);
-        return stateToUnit(minecraft.defaultFluidState());
+    public <T extends Feature<T, U>, U extends Unit<T>> @Nullable U unit(@NotNull Feature.Identity<? extends T> feature, @NotNull VaultProvider vaults) {
+        Objects.requireNonNull(feature, "feature");
+        Objects.requireNonNull(vaults, "vaults");
+        T resolved = feature.orElse(null);
+        if (resolved == null) {
+            return null;
+        }
+        Unit<?> unit = switch (resolved) {
+            case RecipeBase recipe -> new MinecraftRecipeUnit(this, recipe, recipe.role(), null, vaults);
+            case LootBase loot -> new MinecraftLootUnit(this, loot, loot.role(), null, vaults);
+            default -> null;
+        };
+        return unit != null ? Nexo.<U>type(Unit.class).cast(unit) : null;
     }
 
     @Override
-    public @NotNull ItemUnit unit(@NotNull ItemBase item) {
-        return stackToUnit(MinecraftFeature.ITEM.convert(item).getDefaultInstance());
-    }
-
-    @Override
-    public @NotNull ItemUnit unit(@NotNull ItemBase item, int amount) {
+    public @Nullable ItemUnit unit(@NotNull Feature.Identity<? extends ItemBase> item, int amount) {
+        Objects.requireNonNull(item, "item");
         if (amount < 0) {
             throw new IllegalArgumentException("Item amount must not be negative");
         }
-        ItemStack stack = MinecraftFeature.ITEM.convert(item).getDefaultInstance();
+        ItemBase resolved = item.orElse(null);
+        if (resolved == null) {
+            return null;
+        }
+        ItemStack stack = MinecraftFeature.ITEM.convert(resolved).getDefaultInstance();
         stack.setCount(amount);
         return stackToUnit(stack);
     }
 
     @Override
-    public @NotNull <D, R extends PacketReceiver> PacketUnit<D, R> unit(@NotNull PacketBase<D, R> packet, @NotNull D value) {
+    public <D, R extends PacketReceiver> @Nullable PacketUnit<D, R> unit(@NotNull Feature.Identity<? extends PacketBase<D, R>> packet, @NotNull D value) {
         Objects.requireNonNull(packet, "packet");
         Objects.requireNonNull(value, "value");
-        return new MinecraftPacketUnit<>(this, packet, packet.role(), value);
+        PacketBase<D, R> resolved = packet.orElse(null);
+        return resolved != null ? new MinecraftPacketUnit<>(this, resolved, resolved.role(), value) : null;
     }
 
     @Override
-    public @NotNull <D> ScreenUnit<D> unit(@NotNull ScreenBase<D> screen) {
-        if (screen instanceof MinecraftScreen minecraftScreen) {
-            return Utils.<MinecraftScreenUnit<D>>loadPlatformClass(this, MinecraftScreenUnit.class, this, screen, screen.role(), minecraftScreen.screen());
-        }
-        MinecraftScreen.ScreenCrafter<D> crafter = this.getSide().isClient() ? Nexo.<MinecraftScreen.ScreenCrafter<D>>type(MinecraftScreen.ScreenCrafter.class).cast(MinecraftScreen.crafter(screen)) : null;
-        return Utils.<MinecraftScreenUnit<D>>loadPlatformClass(this, MinecraftScreenUnit.class, this, screen, screen.role(), crafter);
-    }
-
-    @Override
-    public @NotNull RecipeUnit unit(@NotNull RecipeBase recipe) {
-        return new MinecraftRecipeUnit(this, recipe, recipe.role(), null, null);
-    }
-
-    @Override
-    public @NotNull RecipeUnit unit(@NotNull RecipeBase recipe, @NotNull VaultProvider vaults) {
-        Objects.requireNonNull(vaults, "vaults");
-        return new MinecraftRecipeUnit(this, recipe, recipe.role(), null, vaults);
-    }
-
-    @Override
-    public @NotNull LootUnit unit(@NotNull LootBase loot) {
-        Objects.requireNonNull(loot, "loot");
-        return new MinecraftLootUnit(this, loot, loot.role(), null, null);
-    }
-
-    @Override
-    public @NotNull LootUnit unit(@NotNull LootBase loot, @NotNull VaultProvider vaults) {
+    public @Nullable LootUnit unit(@NotNull Feature.Identity<? extends LootBase> loot, @NotNull VaultProvider vaults, @Nullable Role role) {
         Objects.requireNonNull(loot, "loot");
         Objects.requireNonNull(vaults, "vaults");
-        return new MinecraftLootUnit(this, loot, loot.role(), null, vaults);
+        LootBase resolved = loot.orElse(null);
+        return resolved != null ? new MinecraftLootUnit(this, resolved, role, null, vaults) : null;
     }
 
     @Override
-    public @NotNull LootUnit unit(@NotNull LootBase loot, @NotNull VaultProvider vaults, @Nullable Role role) {
-        Objects.requireNonNull(loot, "loot");
-        Objects.requireNonNull(vaults, "vaults");
-        return new MinecraftLootUnit(this, loot, role, null, vaults);
-    }
-
-    @Override
-    public @NotNull SoundUnit unit(@NotNull SoundBase sound, float volume, float pitch) {
+    public @Nullable SoundUnit unit(@NotNull Feature.Identity<? extends SoundBase> sound, float volume, float pitch) {
         Objects.requireNonNull(sound, "sound");
-        return this.audioHandler.createUnit(sound, volume, pitch);
-    }
-
-    @Override
-    public @Nullable SoundUnit playSound(@NotNull SoundBase sound, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch, boolean looping) {
-        return this.audioHandler.playLocal(sound, channel, volume, pitch, looping);
+        SoundBase resolved = sound.orElse(null);
+        return resolved != null ? this.audioHandler.createUnit(resolved, volume, pitch) : null;
     }
 
     @Override
     public @Nullable SoundUnit playSound(
-            @NotNull PacketReceiver receiver,
-            @NotNull SoundBase sound,
+            @NotNull Feature.Identity<? extends SoundBase> sound,
             @Nullable Key<Key.SoundChannel> channel,
             float volume,
             float pitch,
             boolean looping
     ) {
-        return this.audioHandler.playReceiver(receiver, sound, channel, volume, pitch, looping);
+        SoundBase resolved = sound.orElse(null);
+        return resolved != null ? this.audioHandler.playLocal(resolved, channel, volume, pitch, looping) : null;
     }
 
     @Override
-    public void stopSound(@Nullable SoundBase sound, @Nullable Key<Key.SoundChannel> channel) {
-        this.audioHandler.stopLocal(sound, channel);
+    public @Nullable SoundUnit playSound(
+            @NotNull PacketReceiver receiver,
+            @NotNull Feature.Identity<? extends SoundBase> sound,
+            @Nullable Key<Key.SoundChannel> channel,
+            float volume,
+            float pitch,
+            boolean looping
+    ) {
+        SoundBase resolved = sound.orElse(null);
+        return resolved != null ? this.audioHandler.playReceiver(receiver, resolved, channel, volume, pitch, looping) : null;
     }
 
     @Override
-    public void stopSound(@NotNull PacketReceiver receiver, @Nullable SoundBase sound, @Nullable Key<Key.SoundChannel> channel) {
-        this.audioHandler.stopReceiver(receiver, sound, channel);
+    public void stopSound(@Nullable Feature.Identity<? extends SoundBase> sound, @Nullable Key<Key.SoundChannel> channel) {
+        SoundBase resolved = sound != null ? sound.orElse(null) : null;
+        if (sound != null && resolved == null) {
+            return;
+        }
+        this.audioHandler.stopLocal(resolved, channel);
     }
 
     @Override
-    public @NotNull ParticleUnit unit(@NotNull ParticleBase particle) {
-        Objects.requireNonNull(particle, "particle");
-        return this.particleHandler.createUnit(particle);
+    public void stopSound(@NotNull PacketReceiver receiver, @Nullable Feature.Identity<? extends SoundBase> sound, @Nullable Key<Key.SoundChannel> channel) {
+        SoundBase resolved = sound != null ? sound.orElse(null) : null;
+        if (sound != null && resolved == null) {
+            return;
+        }
+        this.audioHandler.stopReceiver(receiver, resolved, channel);
     }
 
     @Override
     public @Nullable ParticleUnit spawnParticle(
-            @NotNull ParticleBase particle,
+            @NotNull Feature.Identity<? extends ParticleBase> particle,
             @NotNull Vector3d pos,
             @NotNull Vector3d velocity,
             int count,
@@ -621,13 +668,14 @@ public abstract class NexoMinecraft implements Nexo {
             boolean force,
             @Nullable Consumer<ParticleUnit> configurator
     ) {
-        return this.particleHandler.spawnLocal(particle, pos, velocity, count, spread, force, configurator);
+        ParticleBase resolved = particle.orElse(null);
+        return resolved != null ? this.particleHandler.spawnLocal(resolved, pos, velocity, count, spread, force, configurator) : null;
     }
 
     @Override
     public @Nullable ParticleUnit spawnParticle(
             @NotNull PacketReceiver receiver,
-            @NotNull ParticleBase particle,
+            @NotNull Feature.Identity<? extends ParticleBase> particle,
             @NotNull Vector3d pos,
             @NotNull Vector3d velocity,
             int count,
@@ -635,17 +683,25 @@ public abstract class NexoMinecraft implements Nexo {
             boolean force,
             @Nullable Consumer<ParticleUnit> configurator
     ) {
-        return this.particleHandler.spawnReceiver(receiver, particle, pos, velocity, count, spread, force, configurator);
+        ParticleBase resolved = particle.orElse(null);
+        return resolved != null ? this.particleHandler.spawnReceiver(receiver, resolved, pos, velocity, count, spread, force, configurator) : null;
     }
 
     @Override
-    public @Nullable EmitterUnit spawnEmitter(@NotNull EmitterBase emitter, @NotNull Vector3d pos) {
-        return this.particleHandler.spawnEmitterLocal(emitter, pos);
+    public @Nullable EmitterUnit spawnEmitter(@NotNull Feature.Identity<? extends EmitterBase> emitter, @NotNull Vector3d pos) {
+        EmitterBase resolved = emitter.orElse(null);
+        return resolved != null ? this.particleHandler.spawnEmitterLocal(resolved, pos) : null;
     }
 
     @Override
-    public @Nullable EmitterUnit spawnEmitter(@NotNull PacketReceiver receiver, @NotNull EmitterBase emitter, @NotNull Vector3d pos, boolean force) {
-        return this.particleHandler.spawnEmitterReceiver(receiver, emitter, pos, force);
+    public @Nullable EmitterUnit spawnEmitter(
+            @NotNull PacketReceiver receiver,
+            @NotNull Feature.Identity<? extends EmitterBase> emitter,
+            @NotNull Vector3d pos,
+            boolean force
+    ) {
+        EmitterBase resolved = emitter.orElse(null);
+        return resolved != null ? this.particleHandler.spawnEmitterReceiver(receiver, resolved, pos, force) : null;
     }
 
     @Override
@@ -727,13 +783,21 @@ public abstract class NexoMinecraft implements Nexo {
             this.clientUniverse.clearWorlds();
             this.clientUniverse = null;
         }
+        this.unbindDynamicFeatures();
+    }
+
+    public void unbindDynamicFeatures() {
+        MinecraftFeature.BIOME.unbindAll();
+        MinecraftFeature.WORLD.unbindAll();
+        for (MinecraftLoot loot : this.wrappedLoots.values()) {
+            MinecraftFeature.LOOT.unindex(loot.location(), loot);
+        }
+        this.wrappedLoots.clear();
     }
 
     public abstract @NotNull Side getSide();
 
     public abstract @NotNull String getLoader();
-
-    public abstract @NotNull String getLoaderVersion();
 
     public abstract String getMapping(@NotNull Class<?> ownerType, @NotNull String memberName, @NotNull Class<?> returnType, Class<?>... parameterTypes);
 
@@ -747,14 +811,6 @@ public abstract class NexoMinecraft implements Nexo {
 
     public final void handleMinecraftPacket(@NotNull MinecraftPacketPayload payload, @NotNull PacketReceiver receiver) {
         this.dispatchPacket(payload.packet(), payload.data(), receiver);
-    }
-
-    public @NotNull <V> Resource<V> registerResource(@NotNull Resource.Type<V> type, @NotNull Location location) {
-        return MinecraftResourceType.of(type).register(this, location);
-    }
-
-    public @NotNull <V> Resource<V> registerResource(@NotNull Resource.Type<V> type, @NotNull Location location, byte @NotNull [] data) {
-        return MinecraftResourceType.of(type).register(this, location, data);
     }
 
     public @NotNull BlockUnit stateToUnit(@NotNull BlockState state) {
@@ -936,13 +992,7 @@ public abstract class NexoMinecraft implements Nexo {
     }
 
     public <T> @NotNull Key<T> createKey(@NotNull String namespace, @NotNull String path) {
-        Location location = Location.of(namespace, path);
-        this.pendingKeys.add(location);
-        try {
-            return Key.create(this, namespace, path);
-        } finally {
-            this.pendingKeys.remove(location);
-        }
+        return Key.create(this.minecraftPlatform, namespace, path);
     }
 
     protected final void init() {
@@ -964,7 +1014,6 @@ public abstract class NexoMinecraft implements Nexo {
                 this.registryHandler.finish();
             }
 
-            Feature.validateAll();
             if (MinecraftTestHandler.isEnabled()) {
                 this.testHandler.runOrchestratorIfActive();
                 this.testHandler.onLoadingComplete();
@@ -972,16 +1021,36 @@ public abstract class NexoMinecraft implements Nexo {
         });
     }
 
+    private <D> @NotNull ScreenUnit<D> createScreenUnit(@NotNull ScreenBase<D> screen) {
+        if (screen instanceof MinecraftScreen minecraftScreen) {
+            return Utils.<MinecraftScreenUnit<D>>loadPlatformClass(this, MinecraftScreenUnit.class, this, screen, screen.role(), minecraftScreen.screen());
+        }
+        MinecraftScreen.ScreenCrafter<D> crafter = this.getSide().isClient()
+                ? Nexo.<MinecraftScreen.ScreenCrafter<D>>type(MinecraftScreen.ScreenCrafter.class).cast(MinecraftScreen.crafter(screen))
+                : null;
+        return Utils.<MinecraftScreenUnit<D>>loadPlatformClass(this, MinecraftScreenUnit.class, this, screen, screen.role(), crafter);
+    }
+
     private <D, R extends PacketReceiver> void dispatchPacket(@NotNull PacketBase<D, R> packet, byte @NotNull [] data, @NotNull PacketReceiver receiver) {
         D value = packet.decode(ByteBuffer.wrap(data));
-        PacketUnit<D, R> unit = this.unit(packet, value);
-        packet.dispatch(unit, receiver);
+        PacketUnit<D, R> unit = this.unit(packet.identity(), value);
+        if (unit != null) {
+            packet.dispatch(unit, receiver);
+        }
     }
 
     private @NotNull MinecraftWorldUnit createWorldUnit(@NotNull Level level, @Nullable WorldGenLevel region, @Nullable BoundingBox bounds) {
         ResourceKey<LevelStem> key = Registries.levelToLevelStem(level.dimension());
         Location location = NexoMinecraft.id(key.location());
         WorldBase world = MinecraftFeature.WORLD.lookup(location);
+        if (world == null) {
+            Holder<LevelStem> holder = level.registryAccess().registry(Registries.LEVEL_STEM)
+                    .flatMap(registry -> registry.getHolder(key))
+                    .orElse(null);
+            if (holder != null) {
+                world = MinecraftFeature.WORLD.index(this, holder);
+            }
+        }
         if (world == null) {
             throw new IllegalStateException("Couldn't find world from level " + location);
         }
@@ -1047,35 +1116,6 @@ public abstract class NexoMinecraft implements Nexo {
                 return data.read(ByteBuffer.wrap(bytes));
             }
         };
-    }
-
-    public record Platform(@NotNull String version, @NotNull String loader, @NotNull String loaderVersion) implements Nexo.Platform {
-
-        public Platform {
-            Objects.requireNonNull(version, "version");
-            Objects.requireNonNull(loader, "loader");
-            Objects.requireNonNull(loaderVersion, "loaderVersion");
-        }
-
-        @Override
-        public @NotNull String id() {
-            return "minecraft";
-        }
-
-        @Override
-        public @NotNull String name() {
-            return "Minecraft";
-        }
-
-        @Override
-        public @NotNull String toString() {
-            return name() + " " + version + " (" + loader + " " + loaderVersion + ")";
-        }
-
-        public boolean isLoader(@NotNull String loader) {
-            return this.loader.equalsIgnoreCase(loader);
-        }
-
     }
 
 }

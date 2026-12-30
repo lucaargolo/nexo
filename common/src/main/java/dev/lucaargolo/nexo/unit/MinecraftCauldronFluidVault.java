@@ -32,7 +32,7 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
         this.nexo = nexo;
         this.level = level;
         this.position = position;
-        FluidUnit water = nexo.unit(MinecraftFeature.FLUID.convert(nexo, Fluids.WATER));
+        FluidUnit water = Objects.requireNonNull(nexo.unit(MinecraftFeature.FLUID.convert(nexo, Fluids.WATER).identity()));
         this.empty = water.decrement(water.amount(), water.divisor());
     }
 
@@ -105,7 +105,7 @@ public final class MinecraftCauldronFluidVault implements Vault.Slotted<FluidUni
             }
             return this.empty();
         }
-        FluidUnit full = this.nexo.unit(MinecraftFeature.FLUID.convert(this.nexo, fluid));
+        FluidUnit full = Objects.requireNonNull(this.nexo.unit(MinecraftFeature.FLUID.convert(this.nexo, fluid).identity()));
         int level = this.currentLevel(fluid);
         int levelsPerBucket = this.levelsPerBucket(fluid);
         int amount = (int) Math.round((double) level * full.amount() / levelsPerBucket);

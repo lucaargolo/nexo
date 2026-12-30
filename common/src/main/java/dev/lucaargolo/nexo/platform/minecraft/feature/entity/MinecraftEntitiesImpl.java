@@ -6,7 +6,6 @@ import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.entity.MinecraftEntities;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 public final class MinecraftEntitiesImpl implements MinecraftEntities {
 
@@ -17,656 +16,656 @@ public final class MinecraftEntitiesImpl implements MinecraftEntities {
     }
 
     @Override
-    public @Nullable EntityBase allay() {
+    public @NotNull Feature.Identity<EntityBase> allay() {
         return get("allay");
     }
 
     @Override
-    public @Nullable EntityBase areaEffectCloud() {
+    public @NotNull Feature.Identity<EntityBase> areaEffectCloud() {
         return get("area_effect_cloud");
     }
 
     @Override
-    public @Nullable EntityBase armadillo() {
+    public @NotNull Feature.Identity<EntityBase> armadillo() {
         return get("armadillo");
     }
 
     @Override
-    public @Nullable EntityBase armorStand() {
+    public @NotNull Feature.Identity<EntityBase> armorStand() {
         return get("armor_stand");
     }
 
     @Override
-    public @Nullable EntityBase arrow() {
+    public @NotNull Feature.Identity<EntityBase> arrow() {
         return get("arrow");
     }
 
     @Override
-    public @Nullable EntityBase axolotl() {
+    public @NotNull Feature.Identity<EntityBase> axolotl() {
         return get("axolotl");
     }
 
     @Override
-    public @Nullable EntityBase bat() {
+    public @NotNull Feature.Identity<EntityBase> bat() {
         return get("bat");
     }
 
     @Override
-    public @Nullable EntityBase bee() {
+    public @NotNull Feature.Identity<EntityBase> bee() {
         return get("bee");
     }
 
     @Override
-    public @Nullable EntityBase blaze() {
+    public @NotNull Feature.Identity<EntityBase> blaze() {
         return get("blaze");
     }
 
     @Override
-    public @Nullable EntityBase blockDisplay() {
+    public @NotNull Feature.Identity<EntityBase> blockDisplay() {
         return get("block_display");
     }
 
     @Override
-    public @Nullable EntityBase boat() {
+    public @NotNull Feature.Identity<EntityBase> boat() {
         return get("boat");
     }
 
     @Override
-    public @Nullable EntityBase bogged() {
+    public @NotNull Feature.Identity<EntityBase> bogged() {
         return get("bogged");
     }
 
     @Override
-    public @Nullable EntityBase breeze() {
+    public @NotNull Feature.Identity<EntityBase> breeze() {
         return get("breeze");
     }
 
     @Override
-    public @Nullable EntityBase breezeWindCharge() {
+    public @NotNull Feature.Identity<EntityBase> breezeWindCharge() {
         return get("breeze_wind_charge");
     }
 
     @Override
-    public @Nullable EntityBase camel() {
+    public @NotNull Feature.Identity<EntityBase> camel() {
         return get("camel");
     }
 
     @Override
-    public @Nullable EntityBase cat() {
+    public @NotNull Feature.Identity<EntityBase> cat() {
         return get("cat");
     }
 
     @Override
-    public @Nullable EntityBase caveSpider() {
+    public @NotNull Feature.Identity<EntityBase> caveSpider() {
         return get("cave_spider");
     }
 
     @Override
-    public @Nullable EntityBase chestBoat() {
+    public @NotNull Feature.Identity<EntityBase> chestBoat() {
         return get("chest_boat");
     }
 
     @Override
-    public @Nullable EntityBase chestMinecart() {
+    public @NotNull Feature.Identity<EntityBase> chestMinecart() {
         return get("chest_minecart");
     }
 
     @Override
-    public @Nullable EntityBase chicken() {
+    public @NotNull Feature.Identity<EntityBase> chicken() {
         return get("chicken");
     }
 
     @Override
-    public @Nullable EntityBase cod() {
+    public @NotNull Feature.Identity<EntityBase> cod() {
         return get("cod");
     }
 
     @Override
-    public @Nullable EntityBase commandBlockMinecart() {
+    public @NotNull Feature.Identity<EntityBase> commandBlockMinecart() {
         return get("command_block_minecart");
     }
 
     @Override
-    public @Nullable EntityBase cow() {
+    public @NotNull Feature.Identity<EntityBase> cow() {
         return get("cow");
     }
 
     @Override
-    public @Nullable EntityBase creeper() {
+    public @NotNull Feature.Identity<EntityBase> creeper() {
         return get("creeper");
     }
 
     @Override
-    public @Nullable EntityBase dolphin() {
+    public @NotNull Feature.Identity<EntityBase> dolphin() {
         return get("dolphin");
     }
 
     @Override
-    public @Nullable EntityBase donkey() {
+    public @NotNull Feature.Identity<EntityBase> donkey() {
         return get("donkey");
     }
 
     @Override
-    public @Nullable EntityBase dragonFireball() {
+    public @NotNull Feature.Identity<EntityBase> dragonFireball() {
         return get("dragon_fireball");
     }
 
     @Override
-    public @Nullable EntityBase drowned() {
+    public @NotNull Feature.Identity<EntityBase> drowned() {
         return get("drowned");
     }
 
     @Override
-    public @Nullable EntityBase egg() {
+    public @NotNull Feature.Identity<EntityBase> egg() {
         return get("egg");
     }
 
     @Override
-    public @Nullable EntityBase elderGuardian() {
+    public @NotNull Feature.Identity<EntityBase> elderGuardian() {
         return get("elder_guardian");
     }
 
     @Override
-    public @Nullable EntityBase endCrystal() {
+    public @NotNull Feature.Identity<EntityBase> endCrystal() {
         return get("end_crystal");
     }
 
     @Override
-    public @Nullable EntityBase enderDragon() {
+    public @NotNull Feature.Identity<EntityBase> enderDragon() {
         return get("ender_dragon");
     }
 
     @Override
-    public @Nullable EntityBase enderPearl() {
+    public @NotNull Feature.Identity<EntityBase> enderPearl() {
         return get("ender_pearl");
     }
 
     @Override
-    public @Nullable EntityBase enderman() {
+    public @NotNull Feature.Identity<EntityBase> enderman() {
         return get("enderman");
     }
 
     @Override
-    public @Nullable EntityBase endermite() {
+    public @NotNull Feature.Identity<EntityBase> endermite() {
         return get("endermite");
     }
 
     @Override
-    public @Nullable EntityBase evoker() {
+    public @NotNull Feature.Identity<EntityBase> evoker() {
         return get("evoker");
     }
 
     @Override
-    public @Nullable EntityBase evokerFangs() {
+    public @NotNull Feature.Identity<EntityBase> evokerFangs() {
         return get("evoker_fangs");
     }
 
     @Override
-    public @Nullable EntityBase experienceBottle() {
+    public @NotNull Feature.Identity<EntityBase> experienceBottle() {
         return get("experience_bottle");
     }
 
     @Override
-    public @Nullable EntityBase experienceOrb() {
+    public @NotNull Feature.Identity<EntityBase> experienceOrb() {
         return get("experience_orb");
     }
 
     @Override
-    public @Nullable EntityBase eyeOfEnder() {
+    public @NotNull Feature.Identity<EntityBase> eyeOfEnder() {
         return get("eye_of_ender");
     }
 
     @Override
-    public @Nullable EntityBase fallingBlock() {
+    public @NotNull Feature.Identity<EntityBase> fallingBlock() {
         return get("falling_block");
     }
 
     @Override
-    public @Nullable EntityBase fireball() {
+    public @NotNull Feature.Identity<EntityBase> fireball() {
         return get("fireball");
     }
 
     @Override
-    public @Nullable EntityBase fireworkRocket() {
+    public @NotNull Feature.Identity<EntityBase> fireworkRocket() {
         return get("firework_rocket");
     }
 
     @Override
-    public @Nullable EntityBase fishingBobber() {
+    public @NotNull Feature.Identity<EntityBase> fishingBobber() {
         return get("fishing_bobber");
     }
 
     @Override
-    public @Nullable EntityBase fox() {
+    public @NotNull Feature.Identity<EntityBase> fox() {
         return get("fox");
     }
 
     @Override
-    public @Nullable EntityBase frog() {
+    public @NotNull Feature.Identity<EntityBase> frog() {
         return get("frog");
     }
 
     @Override
-    public @Nullable EntityBase furnaceMinecart() {
+    public @NotNull Feature.Identity<EntityBase> furnaceMinecart() {
         return get("furnace_minecart");
     }
 
     @Override
-    public @Nullable EntityBase ghast() {
+    public @NotNull Feature.Identity<EntityBase> ghast() {
         return get("ghast");
     }
 
     @Override
-    public @Nullable EntityBase giant() {
+    public @NotNull Feature.Identity<EntityBase> giant() {
         return get("giant");
     }
 
     @Override
-    public @Nullable EntityBase glowItemFrame() {
+    public @NotNull Feature.Identity<EntityBase> glowItemFrame() {
         return get("glow_item_frame");
     }
 
     @Override
-    public @Nullable EntityBase glowSquid() {
+    public @NotNull Feature.Identity<EntityBase> glowSquid() {
         return get("glow_squid");
     }
 
     @Override
-    public @Nullable EntityBase goat() {
+    public @NotNull Feature.Identity<EntityBase> goat() {
         return get("goat");
     }
 
     @Override
-    public @Nullable EntityBase guardian() {
+    public @NotNull Feature.Identity<EntityBase> guardian() {
         return get("guardian");
     }
 
     @Override
-    public @Nullable EntityBase hoglin() {
+    public @NotNull Feature.Identity<EntityBase> hoglin() {
         return get("hoglin");
     }
 
     @Override
-    public @Nullable EntityBase hopperMinecart() {
+    public @NotNull Feature.Identity<EntityBase> hopperMinecart() {
         return get("hopper_minecart");
     }
 
     @Override
-    public @Nullable EntityBase horse() {
+    public @NotNull Feature.Identity<EntityBase> horse() {
         return get("horse");
     }
 
     @Override
-    public @Nullable EntityBase husk() {
+    public @NotNull Feature.Identity<EntityBase> husk() {
         return get("husk");
     }
 
     @Override
-    public @Nullable EntityBase illusioner() {
+    public @NotNull Feature.Identity<EntityBase> illusioner() {
         return get("illusioner");
     }
 
     @Override
-    public @Nullable EntityBase interaction() {
+    public @NotNull Feature.Identity<EntityBase> interaction() {
         return get("interaction");
     }
 
     @Override
-    public @Nullable EntityBase ironGolem() {
+    public @NotNull Feature.Identity<EntityBase> ironGolem() {
         return get("iron_golem");
     }
 
     @Override
-    public @Nullable EntityBase item() {
+    public @NotNull Feature.Identity<EntityBase> item() {
         return get("item");
     }
 
     @Override
-    public @Nullable EntityBase itemDisplay() {
+    public @NotNull Feature.Identity<EntityBase> itemDisplay() {
         return get("item_display");
     }
 
     @Override
-    public @Nullable EntityBase itemFrame() {
+    public @NotNull Feature.Identity<EntityBase> itemFrame() {
         return get("item_frame");
     }
 
     @Override
-    public @Nullable EntityBase leashKnot() {
+    public @NotNull Feature.Identity<EntityBase> leashKnot() {
         return get("leash_knot");
     }
 
     @Override
-    public @Nullable EntityBase lightningBolt() {
+    public @NotNull Feature.Identity<EntityBase> lightningBolt() {
         return get("lightning_bolt");
     }
 
     @Override
-    public @Nullable EntityBase llama() {
+    public @NotNull Feature.Identity<EntityBase> llama() {
         return get("llama");
     }
 
     @Override
-    public @Nullable EntityBase llamaSpit() {
+    public @NotNull Feature.Identity<EntityBase> llamaSpit() {
         return get("llama_spit");
     }
 
     @Override
-    public @Nullable EntityBase magmaCube() {
+    public @NotNull Feature.Identity<EntityBase> magmaCube() {
         return get("magma_cube");
     }
 
     @Override
-    public @Nullable EntityBase marker() {
+    public @NotNull Feature.Identity<EntityBase> marker() {
         return get("marker");
     }
 
     @Override
-    public @Nullable EntityBase minecart() {
+    public @NotNull Feature.Identity<EntityBase> minecart() {
         return get("minecart");
     }
 
     @Override
-    public @Nullable EntityBase mooshroom() {
+    public @NotNull Feature.Identity<EntityBase> mooshroom() {
         return get("mooshroom");
     }
 
     @Override
-    public @Nullable EntityBase mule() {
+    public @NotNull Feature.Identity<EntityBase> mule() {
         return get("mule");
     }
 
     @Override
-    public @Nullable EntityBase ocelot() {
+    public @NotNull Feature.Identity<EntityBase> ocelot() {
         return get("ocelot");
     }
 
     @Override
-    public @Nullable EntityBase ominousItemSpawner() {
+    public @NotNull Feature.Identity<EntityBase> ominousItemSpawner() {
         return get("ominous_item_spawner");
     }
 
     @Override
-    public @Nullable EntityBase painting() {
+    public @NotNull Feature.Identity<EntityBase> painting() {
         return get("painting");
     }
 
     @Override
-    public @Nullable EntityBase panda() {
+    public @NotNull Feature.Identity<EntityBase> panda() {
         return get("panda");
     }
 
     @Override
-    public @Nullable EntityBase parrot() {
+    public @NotNull Feature.Identity<EntityBase> parrot() {
         return get("parrot");
     }
 
     @Override
-    public @Nullable EntityBase phantom() {
+    public @NotNull Feature.Identity<EntityBase> phantom() {
         return get("phantom");
     }
 
     @Override
-    public @Nullable EntityBase pig() {
+    public @NotNull Feature.Identity<EntityBase> pig() {
         return get("pig");
     }
 
     @Override
-    public @Nullable EntityBase piglin() {
+    public @NotNull Feature.Identity<EntityBase> piglin() {
         return get("piglin");
     }
 
     @Override
-    public @Nullable EntityBase piglinBrute() {
+    public @NotNull Feature.Identity<EntityBase> piglinBrute() {
         return get("piglin_brute");
     }
 
     @Override
-    public @Nullable EntityBase pillager() {
+    public @NotNull Feature.Identity<EntityBase> pillager() {
         return get("pillager");
     }
 
     @Override
-    public @Nullable EntityBase player() {
+    public @NotNull Feature.Identity<EntityBase> player() {
         return get("player");
     }
 
     @Override
-    public @Nullable EntityBase polarBear() {
+    public @NotNull Feature.Identity<EntityBase> polarBear() {
         return get("polar_bear");
     }
 
     @Override
-    public @Nullable EntityBase potion() {
+    public @NotNull Feature.Identity<EntityBase> potion() {
         return get("potion");
     }
 
     @Override
-    public @Nullable EntityBase pufferfish() {
+    public @NotNull Feature.Identity<EntityBase> pufferfish() {
         return get("pufferfish");
     }
 
     @Override
-    public @Nullable EntityBase rabbit() {
+    public @NotNull Feature.Identity<EntityBase> rabbit() {
         return get("rabbit");
     }
 
     @Override
-    public @Nullable EntityBase ravager() {
+    public @NotNull Feature.Identity<EntityBase> ravager() {
         return get("ravager");
     }
 
     @Override
-    public @Nullable EntityBase salmon() {
+    public @NotNull Feature.Identity<EntityBase> salmon() {
         return get("salmon");
     }
 
     @Override
-    public @Nullable EntityBase sheep() {
+    public @NotNull Feature.Identity<EntityBase> sheep() {
         return get("sheep");
     }
 
     @Override
-    public @Nullable EntityBase shulker() {
+    public @NotNull Feature.Identity<EntityBase> shulker() {
         return get("shulker");
     }
 
     @Override
-    public @Nullable EntityBase shulkerBullet() {
+    public @NotNull Feature.Identity<EntityBase> shulkerBullet() {
         return get("shulker_bullet");
     }
 
     @Override
-    public @Nullable EntityBase silverfish() {
+    public @NotNull Feature.Identity<EntityBase> silverfish() {
         return get("silverfish");
     }
 
     @Override
-    public @Nullable EntityBase skeleton() {
+    public @NotNull Feature.Identity<EntityBase> skeleton() {
         return get("skeleton");
     }
 
     @Override
-    public @Nullable EntityBase skeletonHorse() {
+    public @NotNull Feature.Identity<EntityBase> skeletonHorse() {
         return get("skeleton_horse");
     }
 
     @Override
-    public @Nullable EntityBase slime() {
+    public @NotNull Feature.Identity<EntityBase> slime() {
         return get("slime");
     }
 
     @Override
-    public @Nullable EntityBase smallFireball() {
+    public @NotNull Feature.Identity<EntityBase> smallFireball() {
         return get("small_fireball");
     }
 
     @Override
-    public @Nullable EntityBase sniffer() {
+    public @NotNull Feature.Identity<EntityBase> sniffer() {
         return get("sniffer");
     }
 
     @Override
-    public @Nullable EntityBase snowGolem() {
+    public @NotNull Feature.Identity<EntityBase> snowGolem() {
         return get("snow_golem");
     }
 
     @Override
-    public @Nullable EntityBase snowball() {
+    public @NotNull Feature.Identity<EntityBase> snowball() {
         return get("snowball");
     }
 
     @Override
-    public @Nullable EntityBase spawnerMinecart() {
+    public @NotNull Feature.Identity<EntityBase> spawnerMinecart() {
         return get("spawner_minecart");
     }
 
     @Override
-    public @Nullable EntityBase spectralArrow() {
+    public @NotNull Feature.Identity<EntityBase> spectralArrow() {
         return get("spectral_arrow");
     }
 
     @Override
-    public @Nullable EntityBase spider() {
+    public @NotNull Feature.Identity<EntityBase> spider() {
         return get("spider");
     }
 
     @Override
-    public @Nullable EntityBase squid() {
+    public @NotNull Feature.Identity<EntityBase> squid() {
         return get("squid");
     }
 
     @Override
-    public @Nullable EntityBase stray() {
+    public @NotNull Feature.Identity<EntityBase> stray() {
         return get("stray");
     }
 
     @Override
-    public @Nullable EntityBase strider() {
+    public @NotNull Feature.Identity<EntityBase> strider() {
         return get("strider");
     }
 
     @Override
-    public @Nullable EntityBase tadpole() {
+    public @NotNull Feature.Identity<EntityBase> tadpole() {
         return get("tadpole");
     }
 
     @Override
-    public @Nullable EntityBase textDisplay() {
+    public @NotNull Feature.Identity<EntityBase> textDisplay() {
         return get("text_display");
     }
 
     @Override
-    public @Nullable EntityBase tnt() {
+    public @NotNull Feature.Identity<EntityBase> tnt() {
         return get("tnt");
     }
 
     @Override
-    public @Nullable EntityBase tntMinecart() {
+    public @NotNull Feature.Identity<EntityBase> tntMinecart() {
         return get("tnt_minecart");
     }
 
     @Override
-    public @Nullable EntityBase traderLlama() {
+    public @NotNull Feature.Identity<EntityBase> traderLlama() {
         return get("trader_llama");
     }
 
     @Override
-    public @Nullable EntityBase trident() {
+    public @NotNull Feature.Identity<EntityBase> trident() {
         return get("trident");
     }
 
     @Override
-    public @Nullable EntityBase tropicalFish() {
+    public @NotNull Feature.Identity<EntityBase> tropicalFish() {
         return get("tropical_fish");
     }
 
     @Override
-    public @Nullable EntityBase turtle() {
+    public @NotNull Feature.Identity<EntityBase> turtle() {
         return get("turtle");
     }
 
     @Override
-    public @Nullable EntityBase vex() {
+    public @NotNull Feature.Identity<EntityBase> vex() {
         return get("vex");
     }
 
     @Override
-    public @Nullable EntityBase villager() {
+    public @NotNull Feature.Identity<EntityBase> villager() {
         return get("villager");
     }
 
     @Override
-    public @Nullable EntityBase vindicator() {
+    public @NotNull Feature.Identity<EntityBase> vindicator() {
         return get("vindicator");
     }
 
     @Override
-    public @Nullable EntityBase wanderingTrader() {
+    public @NotNull Feature.Identity<EntityBase> wanderingTrader() {
         return get("wandering_trader");
     }
 
     @Override
-    public @Nullable EntityBase warden() {
+    public @NotNull Feature.Identity<EntityBase> warden() {
         return get("warden");
     }
 
     @Override
-    public @Nullable EntityBase windCharge() {
+    public @NotNull Feature.Identity<EntityBase> windCharge() {
         return get("wind_charge");
     }
 
     @Override
-    public @Nullable EntityBase witch() {
+    public @NotNull Feature.Identity<EntityBase> witch() {
         return get("witch");
     }
 
     @Override
-    public @Nullable EntityBase wither() {
+    public @NotNull Feature.Identity<EntityBase> wither() {
         return get("wither");
     }
 
     @Override
-    public @Nullable EntityBase witherSkeleton() {
+    public @NotNull Feature.Identity<EntityBase> witherSkeleton() {
         return get("wither_skeleton");
     }
 
     @Override
-    public @Nullable EntityBase witherSkull() {
+    public @NotNull Feature.Identity<EntityBase> witherSkull() {
         return get("wither_skull");
     }
 
     @Override
-    public @Nullable EntityBase wolf() {
+    public @NotNull Feature.Identity<EntityBase> wolf() {
         return get("wolf");
     }
 
     @Override
-    public @Nullable EntityBase zoglin() {
+    public @NotNull Feature.Identity<EntityBase> zoglin() {
         return get("zoglin");
     }
 
     @Override
-    public @Nullable EntityBase zombie() {
+    public @NotNull Feature.Identity<EntityBase> zombie() {
         return get("zombie");
     }
 
     @Override
-    public @Nullable EntityBase zombieHorse() {
+    public @NotNull Feature.Identity<EntityBase> zombieHorse() {
         return get("zombie_horse");
     }
 
     @Override
-    public @Nullable EntityBase zombieVillager() {
+    public @NotNull Feature.Identity<EntityBase> zombieVillager() {
         return get("zombie_villager");
     }
 
     @Override
-    public @Nullable EntityBase zombifiedPiglin() {
+    public @NotNull Feature.Identity<EntityBase> zombifiedPiglin() {
         return get("zombified_piglin");
     }
 
-    private @Nullable EntityBase get(@NotNull String id) {
+    private @NotNull Feature.Identity<EntityBase> get(@NotNull String id) {
         return this.nexo.getFeature(Feature.Type.ENTITY, Location.of("minecraft", id));
     }
 

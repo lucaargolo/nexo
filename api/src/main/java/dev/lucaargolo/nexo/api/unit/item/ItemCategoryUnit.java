@@ -14,8 +14,8 @@ import java.util.stream.Stream;
 public abstract class ItemCategoryUnit extends Unit<ItemCategoryBase> {
 
     @ApiStatus.Internal
-    protected ItemCategoryUnit(@NotNull Nexo nexo, @NotNull ItemCategoryBase feature, @Nullable Role role) {
-        super(nexo, feature, role);
+    protected ItemCategoryUnit(@NotNull Nexo.Platform platform, @NotNull ItemCategoryBase feature, @Nullable Role role) {
+        super(platform, feature, role);
     }
 
     public abstract @NotNull Stream<@NotNull ItemUnit> stream();

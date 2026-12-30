@@ -76,12 +76,11 @@ public final class MinecraftRecipe extends RecipeBase {
     private final @NotNull List<@NotNull Tag> tags;
 
     private MinecraftRecipe(@NotNull NexoMinecraft nexo, @NotNull RecipeHolder<?> holder) {
-        super(() -> uncraftRole(holder.value()));
+        super(MinecraftFeature.RECIPE.createIdentity(nexo, NexoMinecraft.id(holder.id()), true), () -> uncraftRole(holder.value()));
         this.nexo = nexo;
         this.holder = holder;
         ResourceLocation typeId = BuiltInRegistries.RECIPE_TYPE.getKey(holder.value().getType());
         this.tags = typeId != null ? List.of(new Tag(NexoMinecraft.id(typeId))) : List.of();
-        MinecraftFeature.RECIPE.identify(nexo, this, NexoMinecraft.id(holder.id()), true);
     }
 
     public @NotNull RecipeHolder<?> holder() {
@@ -94,7 +93,7 @@ public final class MinecraftRecipe extends RecipeBase {
     }
 
     @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
+    public @NotNull List<Identity<? extends DataBase<?>>> initialData() {
         return List.of();
     }
 
@@ -273,7 +272,8 @@ public final class MinecraftRecipe extends RecipeBase {
         if (holder.value() instanceof NexoBridgedRecipe<?> bridged) {
             return bridged.nexoRecipe();
         }
-        return ((RecipeManagerMixed) manager).nexo$wrappedRecipes().computeIfAbsent(holder, h -> new MinecraftRecipe(nexo, h));
+        MinecraftRecipe wrapped = ((RecipeManagerMixed) manager).nexo$wrappedRecipes().computeIfAbsent(holder, h -> new MinecraftRecipe(nexo, h));
+        return MinecraftFeature.RECIPE.index(wrapped);
     }
 
     public static @NotNull InjectionResult inject(

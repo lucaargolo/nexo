@@ -1,6 +1,8 @@
 package dev.lucaargolo.nexo.builtin.network;
 
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.data.SimpleData;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
@@ -15,13 +17,14 @@ public record StopSoundPayload(@Nullable UUID playbackId, @Nullable Location sou
 
     public static final @NotNull StopSoundPayload INITIAL = new StopSoundPayload(null, null, null);
 
-    public static @NotNull DataBase<StopSoundPayload> data() {
+    public static @NotNull DataBase<StopSoundPayload> data(@NotNull Feature.Identity<?> identity) {
+        Nexo nexo = identity.nexo();
         return SimpleData.builder(INITIAL)
-                .nullableField("playbackId", SimpleData.UUID, StopSoundPayload::playbackId)
-                .nullableField("sound", SimpleData.LOCATION, StopSoundPayload::sound)
-                .nullableField("channel", SimpleData.LOCATION, StopSoundPayload::channel)
+                .nullableField("playbackId", SimpleData.uuid(nexo), StopSoundPayload::playbackId)
+                .nullableField("sound", SimpleData.location(nexo), StopSoundPayload::sound)
+                .nullableField("channel", SimpleData.location(nexo), StopSoundPayload::channel)
                 .apply(StopSoundPayload::new)
-                .build();
+                .build(identity);
     }
 
     public static void handle(@NotNull PacketUnit<StopSoundPayload, EntityUnit> unit, @NotNull EntityUnit receiver) {

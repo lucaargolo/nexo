@@ -17,24 +17,23 @@ public final class Key<T> extends Location {
     }
 
     @ApiStatus.Internal
-    public static <T> @NotNull Key<T> create(@NotNull Nexo nexo, @NotNull String namespace, @NotNull String path) {
-        Objects.requireNonNull(nexo, "nexo");
+    public static <T> @NotNull Key<T> create(@NotNull Nexo.Platform platform, @NotNull String namespace, @NotNull String path) {
+        Objects.requireNonNull(platform, "platform");
         Objects.requireNonNull(namespace, "namespace");
         Objects.requireNonNull(path, "path");
+        if (!platform.nexo().validate(platform)) {
+            throw new IllegalStateException("Platform " + platform + " is not valid for current Nexo instance");
+        }
         if (!Location.valid(namespace, false) || !Location.valid(path, true)) {
             throw new IllegalArgumentException("Invalid key: " + namespace + ":" + path);
         }
-        Key<T> key = new Key<>(namespace, path);
-        if (!nexo.validate(key)) {
-            throw new IllegalStateException("Key " + key + " is not valid for current platform");
-        }
-        return key;
+        return new Key<>(namespace, path);
     }
 
     @ApiStatus.Internal
-    public static <T> @NotNull Key<T> create(@NotNull Nexo nexo, @NotNull Location location) {
+    public static <T> @NotNull Key<T> create(@NotNull Nexo.Platform platform, @NotNull Location location) {
         Objects.requireNonNull(location, "location");
-        return create(nexo, location.namespace(), location.path());
+        return create(platform, location.namespace(), location.path());
     }
 
     public interface BlockShape { }

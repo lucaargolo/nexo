@@ -1,6 +1,7 @@
 package dev.lucaargolo.test.test;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.data.StringData;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
@@ -8,59 +9,63 @@ import dev.lucaargolo.nexo.api.feature.test.SimpleTest;
 import dev.lucaargolo.nexo.api.render.Graphics2D;
 import dev.lucaargolo.nexo.api.render.Material;
 import dev.lucaargolo.nexo.api.render.Program;
-import dev.lucaargolo.nexo.api.resource.shader.*;
 import dev.lucaargolo.nexo.api.resource.Resource;
-import dev.lucaargolo.nexo.api.resource.image.Image;
+import dev.lucaargolo.nexo.api.resource.shader.*;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
+import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.test.NexoTestMod;
 import dev.lucaargolo.test.util.TestAssertions;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
+
+import static dev.lucaargolo.nexo.api.resource.Resource.Type.SHADER;
 
 public final class ShaderLoaderTest {
 
     private ShaderLoaderTest() {}
 
-    public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
+    public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
         AtomicBoolean rendered = new AtomicBoolean();
         AtomicReference<Throwable> renderError = new AtomicReference<>();
 
-        ScreenBase<String> shaderScreen = nexo.registerFeature(new ScreenBase<>(StringData.STRING) {
+        Location shaderScreenId = NexoTestMod.id("shader_loader_test_screen");
+        Feature.Identity<ScreenBase<String>> shaderScreen = nexo.registerFeature(Feature.Type.<String>screen(), shaderScreenId, id -> new ScreenBase<>(id, StringData.get(nexo)) {
             @Override
             public void render(@NotNull ScreenUnit<String> unit, @NotNull Graphics2D graphics) {
                 if (rendered.get() || renderError.get() != null) {
                     return;
                 }
                 try {
-                    Resource<Shader> nexoResource = TestAssertions.assertNotNull(
-                            nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/nexo_tint")),
+                    var nexoResource = TestAssertions.assertNotNull(
+                            nexo.getResource(SHADER, NexoTestMod.id("shaders/nexo_tint")),
                             "Expected nexo_tint shader resource"
                     );
-                    Resource<Shader> mcFormat1 = TestAssertions.assertNotNull(
-                            nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format1")),
+                    var mcFormat1 = TestAssertions.assertNotNull(
+                            nexo.getResource(SHADER, NexoTestMod.id("shaders/mc_format1")),
                             "Expected mc_format1 shader resource"
                     );
-                    Resource<Shader> mcFormat2 = TestAssertions.assertNotNull(
-                            nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format2")),
+                    var mcFormat2 = TestAssertions.assertNotNull(
+                            nexo.getResource(SHADER, NexoTestMod.id("shaders/mc_format2")),
                             "Expected mc_format2 shader resource"
                     );
-                    Resource<Shader> mcFormat4 = TestAssertions.assertNotNull(
-                            nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format4")),
+                    var mcFormat4 = TestAssertions.assertNotNull(
+                            nexo.getResource(SHADER, NexoTestMod.id("shaders/mc_format4")),
                             "Expected mc_format4 shader resource"
                     );
-                    Resource<Shader> mcFormat5 = TestAssertions.assertNotNull(
-                            nexo.getResource(Resource.Type.SHADER, NexoTestMod.id("shaders/mc_format5")),
+                    var mcFormat5 = TestAssertions.assertNotNull(
+                            nexo.getResource(SHADER, NexoTestMod.id("shaders/mc_format5")),
                             "Expected mc_format5 shader resource"
                     );
-                    Resource<Shader> vanillaPortal = TestAssertions.assertNotNull(
+                    var vanillaPortal = TestAssertions.assertNotNull(
                             nexo.minecraft().shaders().rendertypeEndPortal(),
                             "Expected vanilla end portal shader resource"
                     );
-                    Resource<Image> endSky = TestAssertions.assertNotNull(nexo.minecraft().images().environmentEndSky(), "Expected end_sky image resource");
-                    Resource<Image> endPortal = TestAssertions.assertNotNull(nexo.minecraft().images().entityEndPortal(), "Expected end_portal image resource");
+                    var endSky = TestAssertions.assertNotNull(nexo.minecraft().images().environmentEndSky(), "Expected end_sky image resource");
+                    var endPortal = TestAssertions.assertNotNull(nexo.minecraft().images().entityEndPortal(), "Expected end_portal image resource");
 
                     TestAssertions.assertTrue(nexoResource.resolved(), "Expected nexo_tint shader to resolve");
                     TestAssertions.assertTrue(mcFormat1.resolved(), "Expected mc_format1 shader to resolve");
@@ -98,9 +103,10 @@ public final class ShaderLoaderTest {
                     renderError.set(throwable);
                 }
             }
-        }, NexoTestMod.id("shader_loader_test_screen"));
+        });
 
-        nexo.registerFeature(SimpleTest.multiplayer(1)
+        Location testId = NexoTestMod.id("shader_loader");
+        nexo.registerFeature(Feature.Type.TEST, testId, id -> SimpleTest.multiplayer(1)
                 .onClient(test -> {
                     rendered.set(false);
                     renderError.set(null);
@@ -115,7 +121,7 @@ public final class ShaderLoaderTest {
 
                     EntityUnit player = test.player();
                     TestAssertions.assertNotNull(player, "Expected client player for shader test");
-                    test.openScreen(nexo.unit(shaderScreen), player, "shader-test");
+                    test.openScreen(Objects.requireNonNull(nexo.unit(shaderScreen)), player, "shader-test");
                     test.waitUntil(() -> rendered.get() || renderError.get() != null);
                     test.closeScreen();
                     if (renderError.get() != null) {
@@ -125,7 +131,7 @@ public final class ShaderLoaderTest {
                     test.signal("shaders_verified");
                 })
                 .onServer(test -> test.await("shaders_verified"))
-                .build(), NexoTestMod.id("shader_loader"));
+                .build(id));
     }
 
     private static void verifyNexoShader(@NotNull Nexo nexo) {

@@ -22,28 +22,30 @@ import java.util.function.Supplier;
 
 public abstract class BlockBase extends Feature<BlockBase, BlockUnit> implements ItemProvider, LootProvider, VaultFactory<BlockUnit>, RendererProvider<Graphics3D, BlockUnit>, TickerProvider<BlockUnit>, DataInitializer {
 
-    private final @Nullable BlockBase template;
+    private final @Nullable Identity<? extends BlockBase> template;
 
-    public BlockBase() {
+    public BlockBase(@NotNull Identity<?> identity) {
+        super(identity);
         this.template = null;
     }
 
-    public BlockBase(@Nullable BlockBase template) {
+    public BlockBase(@NotNull Identity<?> identity, @Nullable Identity<? extends BlockBase> template) {
+        super(identity);
         this.template = template;
     }
 
-    public BlockBase(@NotNull Supplier<Role> role) {
-        super(role);
+    public BlockBase(@NotNull Identity<?> identity, @NotNull Supplier<Role> role) {
+        super(identity, role);
         this.template = null;
     }
 
-    public BlockBase(@NotNull Supplier<Role> role, @Nullable BlockBase template) {
-        super(role);
+    public BlockBase(@NotNull Identity<?> identity, @NotNull Supplier<Role> role, @Nullable Identity<? extends BlockBase> template) {
+        super(identity, role);
         this.template = template;
     }
 
     public @Nullable BlockBase template() {
-        return this.template;
+        return this.template != null ? this.template.orElse(null) : null;
     }
 
     @Override
@@ -70,11 +72,13 @@ public abstract class BlockBase extends Feature<BlockBase, BlockUnit> implements
     }
 
     public @Nullable SoundUnit sound(@NotNull Key<Key.BlockSound> type, @NotNull BlockUnit block) {
-        return this.template != null ? this.template.sound(type, block) : null;
+        BlockBase template = template();
+        return template != null ? template.sound(type, block) : null;
     }
 
     public @Nullable Color color(@NotNull Key<Key.BlockColor> type, @NotNull BlockUnit block) {
-        return this.template != null ? this.template.color(type, block) : null;
+        BlockBase template = template();
+        return template != null ? template.color(type, block) : null;
     }
 
     public @NotNull Light light(@NotNull BlockUnit block) {
@@ -90,40 +94,49 @@ public abstract class BlockBase extends Feature<BlockBase, BlockUnit> implements
     }
 
     public float hardness() {
-        return this.template != null ? this.template.hardness() : 0.0F;
+        BlockBase template = template();
+        return template != null ? template.hardness() : 0.0F;
     }
 
     public float resistance() {
-        return this.template != null ? this.template.resistance() : 0.0F;
+        BlockBase template = template();
+        return template != null ? template.resistance() : 0.0F;
     }
 
     public float friction() {
-        return this.template != null ? this.template.friction() : 0.4F;
+        BlockBase template = template();
+        return template != null ? template.friction() : 0.4F;
     }
 
     public float traversability() {
-        return this.template != null ? this.template.traversability() : 1.0F;
+        BlockBase template = template();
+        return template != null ? template.traversability() : 1.0F;
     }
 
     public float stickiness() {
-        return this.template != null ? this.template.stickiness() : 0.0F;
+        BlockBase template = template();
+        return template != null ? template.stickiness() : 0.0F;
     }
 
     public boolean replaceable() {
-        return this.template != null && this.template.replaceable();
+        BlockBase template = template();
+        return template != null && template.replaceable();
     }
 
     public boolean flammable() {
-        return this.template != null && this.template.flammable();
+        BlockBase template = template();
+        return template != null && template.flammable();
     }
 
     public @Nullable Key<Key.BlockMobility> mobility() {
-        return this.template != null ? this.template.mobility() : null;
+        BlockBase template = template();
+        return template != null ? template.mobility() : null;
     }
 
     public float extractability(@NotNull BlockUnit block, @Nullable EntityUnit entity, @Nullable ItemUnit item) {
-        if (this.template != null) {
-            return this.template.extractability(block, entity, item);
+        BlockBase template = template();
+        if (template != null) {
+            return template.extractability(block, entity, item);
         }
         return item != null ? item.feature().extractability(item, entity, block) : 1.0F;
     }

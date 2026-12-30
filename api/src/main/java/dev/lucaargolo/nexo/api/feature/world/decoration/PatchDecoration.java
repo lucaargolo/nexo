@@ -18,17 +18,19 @@ import java.util.random.RandomGenerator;
 public final class PatchDecoration extends DecorationBase {
 
     public PatchDecoration(
+            @NotNull Feature.Identity<?> identity,
             @NotNull Placement placement,
             @NotNull PatchRole role,
             @NotNull Set<@NotNull Location> biomes,
             @NotNull Set<@NotNull Location> worlds,
             @NotNull Set<Feature.@NotNull Tag> biomeTags
     ) {
-        super(role, Stage.VEGETATION, placement, biomes, worlds, biomeTags);
+        super(identity, role, Stage.VEGETATION, placement, biomes, worlds, biomeTags);
     }
 
-    private PatchDecoration(@NotNull Builder builder) {
+    private PatchDecoration(@NotNull Feature.Identity<?> identity, @NotNull Builder builder) {
         this(
+                identity,
                 builder.placement,
                 new PatchRole(builder.block, builder.tries, builder.spreadXZ, builder.spreadY, builder.groundTag),
                 builder.biomes,
@@ -41,6 +43,9 @@ public final class PatchDecoration extends DecorationBase {
     public boolean generate(@NotNull WorldUnit world, @NotNull Vector3i origin, @NotNull RandomGenerator random) {
         PatchRole patch = get(PatchRole.class);
         BlockUnit unit = world.nexo().unit(patch.block());
+        if (unit == null) {
+            return false;
+        }
         Vector3i pos = new Vector3i();
         Vector3i below = new Vector3i();
         boolean placed = false;
@@ -66,7 +71,7 @@ public final class PatchDecoration extends DecorationBase {
         return placed;
     }
 
-    public static @NotNull Builder builder(@NotNull BlockBase block) {
+    public static @NotNull Builder builder(@NotNull Feature.Identity<? extends BlockBase> block) {
         return new Builder(block);
     }
 
@@ -81,7 +86,7 @@ public final class PatchDecoration extends DecorationBase {
 
     public static final class Builder {
 
-        private final @NotNull BlockBase block;
+        private final @NotNull Feature.Identity<? extends BlockBase> block;
         private int tries = 32;
         private int spreadXZ = 6;
         private int spreadY = 3;
@@ -91,7 +96,7 @@ public final class PatchDecoration extends DecorationBase {
         private final @NotNull Set<@NotNull Location> worlds = new LinkedHashSet<>();
         private final @NotNull Set<Feature.@NotNull Tag> biomeTags = new LinkedHashSet<>();
 
-        private Builder(@NotNull BlockBase block) {
+        private Builder(@NotNull Feature.Identity<? extends BlockBase> block) {
             this.block = Objects.requireNonNull(block, "block");
         }
 
@@ -146,8 +151,8 @@ public final class PatchDecoration extends DecorationBase {
             return this;
         }
 
-        public @NotNull PatchDecoration build() {
-            return new PatchDecoration(this);
+        public @NotNull PatchDecoration build(@NotNull Feature.Identity<?> identity) {
+            return new PatchDecoration(identity, this);
         }
 
     }

@@ -2,17 +2,20 @@ package dev.lucaargolo.nexo.api.feature.data;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
+import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 
 import java.nio.ByteBuffer;
 
 public final class CharacterData extends DataBase<Character> {
 
-    public static final @NotNull CharacterData CHAR = new CharacterData('\0');
+    public static final @NotNull Location LOCATION = Location.of(Nexo.MOD_ID, "char");
 
     private final @NotNull Character initial;
 
-    public CharacterData(@NotNull Character initial) {
+    public CharacterData(@NotNull Identity<?> identity, @NotNull Character initial) {
+        super(identity);
         this.initial = initial;
     }
 
@@ -46,6 +49,10 @@ public final class CharacterData extends DataBase<Character> {
             throw new IllegalArgumentException("Cannot deserialize '" + value + "' into a Character");
         }
         return value.charAt(0);
+    }
+
+    public static @NotNull Identity<CharacterData> get(@NotNull Nexo nexo) {
+        return Nexo.<Identity<CharacterData>>type(Identity.class).cast(nexo.getFeature(Type.data(), LOCATION));
     }
 
 }

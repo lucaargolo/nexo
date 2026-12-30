@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.platform.minecraft.color;
 
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.platform.minecraft.color.MinecraftColor;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.item.MinecraftItems;
@@ -20,9 +21,13 @@ public final class MinecraftColorImpl implements MinecraftColor {
     private final @NotNull Color text;
     private final @NotNull Color firework;
     private final @NotNull Color map;
-    private final @NotNull Function<MinecraftItems, @Nullable ItemBase> dyeLookup;
+    private final @NotNull Function<MinecraftItems, Feature.@NotNull Identity<ItemBase>> dyeLookup;
 
-    public MinecraftColorImpl(@NotNull NexoMinecraft nexo, @NotNull DyeColor dyeColor, @NotNull Function<MinecraftItems, @Nullable ItemBase> dyeLookup) {
+    public MinecraftColorImpl(
+            @NotNull NexoMinecraft nexo,
+            @NotNull DyeColor dyeColor,
+            @NotNull Function<MinecraftItems, Feature.@NotNull Identity<ItemBase>> dyeLookup
+    ) {
         this.nexo = nexo;
         this.dyeColor = dyeColor;
         this.color = Color.ofRgb(dyeColor.getTextureDiffuseColor());
@@ -64,7 +69,7 @@ public final class MinecraftColorImpl implements MinecraftColor {
 
     @Override
     public @Nullable ItemBase dye() {
-        return this.dyeLookup.apply(this.nexo.minecraft().items());
+        return this.dyeLookup.apply(this.nexo.minecraft().items()).orElse(null);
     }
 
     @Override

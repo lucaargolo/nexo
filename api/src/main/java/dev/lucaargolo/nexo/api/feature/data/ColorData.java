@@ -3,18 +3,21 @@ package dev.lucaargolo.nexo.api.feature.data;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.util.Color;
+import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 
 import java.nio.ByteBuffer;
 
 public final class ColorData extends DataBase<Color> {
 
-    public static final @NotNull ColorData COLOR = new ColorData(Color.WHITE);
+    public static final @NotNull Location LOCATION = Location.of(Nexo.MOD_ID, "color");
 
     private final @NotNull Color initial;
 
-    public ColorData(@NotNull Color initial) {
+    public ColorData(@NotNull Identity<?> identity, @NotNull Color initial) {
+        super(identity);
         this.initial = initial;
     }
 
@@ -83,6 +86,10 @@ public final class ColorData extends DataBase<Color> {
             }
         }
         throw new IllegalArgumentException("Cannot deserialize Color from: " + element);
+    }
+
+    public static @NotNull Identity<ColorData> get(@NotNull Nexo nexo) {
+        return Nexo.<Identity<ColorData>>type(Identity.class).cast(nexo.getFeature(Type.data(), LOCATION));
     }
 
 }

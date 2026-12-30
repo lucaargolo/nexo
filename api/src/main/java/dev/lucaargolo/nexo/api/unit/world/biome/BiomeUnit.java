@@ -14,8 +14,8 @@ import org.joml.Vector3i;
 public abstract class BiomeUnit extends Unit<BiomeBase> {
 
     @ApiStatus.Internal
-    protected BiomeUnit(@NotNull Nexo nexo, @NotNull BiomeBase feature, @Nullable Role role) {
-        super(nexo, feature, role);
+    protected BiomeUnit(@NotNull Nexo.Platform platform, @NotNull BiomeBase feature, @Nullable Role role) {
+        super(platform, feature, role);
     }
 
     public abstract @Nullable WorldUnit world();

@@ -58,7 +58,7 @@ public abstract class MinecraftBlockUnit extends BlockUnit implements MinecraftU
             @Nullable BlockEntity entity,
             @Nullable Direction direction
     ) {
-        super(nexo, feature, role);
+        super(nexo.minecraft(), feature, role);
         this.nexo = nexo;
         this.world = world;
         this.level = world != null ? world.liveLevel() : null;

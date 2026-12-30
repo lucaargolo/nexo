@@ -7,6 +7,6 @@ import java.util.List;
 
 public interface DataInitializer {
 
-    @NotNull List<@NotNull DataBase<?>> initialData();
+    @NotNull List<Feature.@NotNull Identity<? extends DataBase<?>>> initialData();
 
 }

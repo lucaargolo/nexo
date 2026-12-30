@@ -22,6 +22,7 @@ public abstract class DecorationBase extends Feature<DecorationBase, DecorationU
     private final @NotNull Set<Feature.@NotNull Tag> biomeTags;
 
     protected DecorationBase(
+            @NotNull Feature.Identity<?> identity,
             @Nullable Role role,
             @NotNull Stage stage,
             @NotNull Placement placement,
@@ -29,7 +30,7 @@ public abstract class DecorationBase extends Feature<DecorationBase, DecorationU
             @NotNull Set<@NotNull Location> worlds,
             @NotNull Set<Feature.@NotNull Tag> biomeTags
     ) {
-        super(() -> role);
+        super(identity, () -> role);
         this.stage = Objects.requireNonNull(stage, "stage");
         this.placement = Objects.requireNonNull(placement, "placement");
         this.biomes = Set.copyOf(biomes);

@@ -60,18 +60,17 @@ public class MinecraftItem extends ItemBase {
     private final @NotNull NexoMinecraft nexo;
     private boolean computedCategory;
     private @Nullable ItemCategoryBase category;
-    private final @NotNull List<@NotNull DataBase<?>> initialData;
+    private final @NotNull List<Identity<? extends DataBase<?>>> initialData;
 
     private MinecraftItem(@NotNull NexoMinecraft nexo, @NotNull Holder<Item> holder) {
-        super(MinecraftRoleType.uncraft(nexo, Type.ITEM, holder));
-        MinecraftFeature.ITEM.identifyMinecraft(nexo, this, holder);
+        super(MinecraftFeature.ITEM.createMinecraftIdentity(nexo, holder), MinecraftRoleType.uncraft(nexo, Type.ITEM, holder));
         this.nexo = nexo;
         Item item = holder.value();
-        List<@NotNull DataBase<?>> initialData = new ArrayList<>();
+        List<Identity<? extends DataBase<?>>> initialData = new ArrayList<>();
         for (TypedDataComponent<?> component : item.components()) {
             DataBase<?> data = componentData(component);
             if (data != null) {
-                initialData.add(data);
+                initialData.add(data.identity());
             }
         }
         this.initialData = List.copyOf(initialData);
@@ -95,7 +94,7 @@ public class MinecraftItem extends ItemBase {
     }
 
     @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
+    public @NotNull List<Identity<? extends DataBase<?>>> initialData() {
         return this.initialData;
     }
 
@@ -256,8 +255,11 @@ public class MinecraftItem extends ItemBase {
         if (remainder != null) {
             properties.craftRemainder(MinecraftFeature.ITEM.convert(remainder));
         }
-        for (DataBase<?> data : item.initialData()) {
-            properties = setInitialComponent(properties, data);
+        for (Identity<? extends DataBase<?>> dataIdentity : item.initialData()) {
+            DataBase<?> data = dataIdentity.orElse(null);
+            if (data != null) {
+                properties = setInitialComponent(properties, data);
+            }
         }
         if (factory != null) {
             return factory.apply(properties);
@@ -298,11 +300,11 @@ public class MinecraftItem extends ItemBase {
         return properties.component(type.cast(MinecraftFeature.DATA.convert(data)), data.initial());
     }
 
-    private static @NotNull MinecraftFeature.Identity<Item> identity(@NotNull ItemBase item) {
-        if (!(item.identity() instanceof MinecraftFeature.Identity<?> identity)) {
+    private static @NotNull MinecraftFeature.Identity<ItemBase, Item> identity(@NotNull ItemBase item) {
+        if (!(item.identity() instanceof MinecraftFeature.Identity<?, ?> identity)) {
             throw new IllegalStateException("Item " + item.location() + " does not have a valid item identity");
         }
-        Class<MinecraftFeature.Identity<Item>> identityType = Nexo.type(MinecraftFeature.Identity.class);
+        Class<MinecraftFeature.Identity<ItemBase, Item>> identityType = Nexo.type(MinecraftFeature.Identity.class);
         return identityType.cast(identity);
     }
 

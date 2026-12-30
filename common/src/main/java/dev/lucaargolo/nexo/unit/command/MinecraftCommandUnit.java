@@ -22,7 +22,7 @@ public abstract class MinecraftCommandUnit<S> extends CommandUnit implements Min
             @NotNull String input,
             @NotNull Map<@NotNull String, ?> arguments
     ) {
-        super(nexo, feature, node, input, arguments);
+        super(nexo.minecraft(), feature, node, input, arguments);
         this.nexo = nexo;
         this.source = source;
     }

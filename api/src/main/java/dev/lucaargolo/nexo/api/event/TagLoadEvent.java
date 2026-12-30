@@ -46,11 +46,12 @@ public final class TagLoadEvent implements Event<Feature.Type<?, ?>> {
         this.mutator.tag(tag, Nexo.<Consumer<Feature.Tag.Builder<?>>>type(Consumer.class).cast(builder));
     }
 
-    public <T extends Feature<T, U>, U extends Unit<T>> void tag(@NotNull T feature, @NotNull Feature.Tag... tags) {
+    public <T extends Feature<T, U>, U extends Unit<T>> void tag(@NotNull Feature.Identity<? extends T> feature, @NotNull Feature.Tag... tags) {
         Objects.requireNonNull(feature, "feature");
         Objects.requireNonNull(tags, "tags");
+        Feature.Type<T, U> type = Nexo.<Feature.Type<T, U>>type(Feature.Type.class).cast(feature.type());
         for (Feature.Tag tag : tags) {
-            tag(feature.type(), tag, b -> b.add(feature));
+            tag(type, tag, b -> b.add(feature));
         }
     }
 

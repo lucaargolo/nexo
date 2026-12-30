@@ -158,6 +158,8 @@ public abstract class MinecraftRegistryHandler {
             int index = ORDER.indexOf(entry.getKey().registryKey());
             return index < 0 ? ORDER.size() : index;
         })).forEachOrdered(entry -> layer.registry(entry.getKey().registryKey()).ifPresent(registry -> entry.getValue().accept(registry, context)));
+        layer.registry(Registries.BIOME).ifPresent(registry -> registry.holders().forEach(holder -> MinecraftFeature.BIOME.index(this.nexo, holder)));
+        layer.registry(Registries.LEVEL_STEM).ifPresent(registry -> registry.holders().forEach(holder -> MinecraftFeature.WORLD.index(this.nexo, holder)));
     }
 
     protected final <T> @NotNull Registry<T> getOrCreateRegistry(@NotNull ResourceKey<Registry<T>> registryKey) {

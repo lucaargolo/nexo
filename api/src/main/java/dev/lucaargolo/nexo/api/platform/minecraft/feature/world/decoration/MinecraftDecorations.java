@@ -2,1221 +2,1223 @@ package dev.lucaargolo.nexo.api.platform.minecraft.feature.world.decoration;
 
 import dev.lucaargolo.nexo.api.feature.world.decoration.DecorationBase;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.Nullable;
+import dev.lucaargolo.nexo.api.feature.Feature;
+import dev.lucaargolo.nexo.api.util.Location;
+import org.jetbrains.annotations.NotNull;
 
 @ApiStatus.NonExtendable
 public interface MinecraftDecorations {
 
-    default @Nullable DecorationBase acacia() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> acacia() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "acacia"));
     }
 
-    default @Nullable DecorationBase acaciaChecked() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> acaciaChecked() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "acacia_checked"));
     }
 
-    default @Nullable DecorationBase amethystGeode() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> amethystGeode() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "amethyst_geode"));
     }
 
-    default @Nullable DecorationBase bamboo() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> bamboo() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "bamboo"));
     }
 
-    default @Nullable DecorationBase bambooInStructure() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> bambooInStructure() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "bamboo_in_structure"));
     }
 
-    default @Nullable DecorationBase bambooLight() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> bambooLight() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "bamboo_light"));
     }
 
-    default @Nullable DecorationBase bambooVegetation() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> bambooVegetation() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "bamboo_vegetation"));
     }
 
-    default @Nullable DecorationBase basaltBlobs() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> basaltBlobs() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "basalt_blobs"));
     }
 
-    default @Nullable DecorationBase basaltPillar() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> basaltPillar() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "basalt_pillar"));
     }
 
-    default @Nullable DecorationBase birchBees0002() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> birchBees0002() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "birch_bees0002"));
     }
 
-    default @Nullable DecorationBase birchBees0002LeafLitter() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> birchBees0002LeafLitter() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "birch_bees0002_leaf_litter"));
     }
 
-    default @Nullable DecorationBase birchBees002() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> birchBees002() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "birch_bees002"));
     }
 
-    default @Nullable DecorationBase birchChecked() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> birchChecked() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "birch_checked"));
     }
 
-    default @Nullable DecorationBase birchLeafLitter() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> birchLeafLitter() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "birch_leaf_litter"));
     }
 
-    default @Nullable DecorationBase birchTall() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> birchTall() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "birch_tall"));
     }
 
-    default @Nullable DecorationBase blackstoneBlobs() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> blackstoneBlobs() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "blackstone_blobs"));
     }
 
-    default @Nullable DecorationBase blueIce() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> blueIce() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "blue_ice"));
     }
 
-    default @Nullable DecorationBase brownMushroomDappledForest() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> brownMushroomDappledForest() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "brown_mushroom_dappled_forest"));
     }
 
-    default @Nullable DecorationBase brownMushroomNether() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> brownMushroomNether() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "brown_mushroom_nether"));
     }
 
-    default @Nullable DecorationBase brownMushroomNormal() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> brownMushroomNormal() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "brown_mushroom_normal"));
     }
 
-    default @Nullable DecorationBase brownMushroomOldGrowth() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> brownMushroomOldGrowth() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "brown_mushroom_old_growth"));
     }
 
-    default @Nullable DecorationBase brownMushroomSwamp() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> brownMushroomSwamp() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "brown_mushroom_swamp"));
     }
 
-    default @Nullable DecorationBase brownMushroomTaiga() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> brownMushroomTaiga() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "brown_mushroom_taiga"));
     }
 
-    default @Nullable DecorationBase caveVines() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> caveVines() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "cave_vines"));
     }
 
-    default @Nullable DecorationBase cherryBees005() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> cherryBees005() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "cherry_bees005"));
     }
 
-    default @Nullable DecorationBase cherryChecked() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> cherryChecked() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "cherry_checked"));
     }
 
-    default @Nullable DecorationBase chorusPlant() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> chorusPlant() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "chorus_plant"));
     }
 
-    default @Nullable DecorationBase classicVinesCaveFeature() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> classicVinesCaveFeature() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "classic_vines_cave_feature"));
     }
 
-    default @Nullable DecorationBase crimsonForestVegetation() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> crimsonForestVegetation() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "crimson_forest_vegetation"));
     }
 
-    default @Nullable DecorationBase crimsonFungi() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> crimsonFungi() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "crimson_fungi"));
     }
 
-    default @Nullable DecorationBase darkForestVegetation() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> darkForestVegetation() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "dark_forest_vegetation"));
     }
 
-    default @Nullable DecorationBase darkOakChecked() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> darkOakChecked() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "dark_oak_checked"));
     }
 
-    default @Nullable DecorationBase darkOakLeafLitter() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> darkOakLeafLitter() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "dark_oak_leaf_litter"));
     }
 
-    default @Nullable DecorationBase delta() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> delta() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "delta"));
     }
 
-    default @Nullable DecorationBase desertWell() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> desertWell() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "desert_well"));
     }
 
-    default @Nullable DecorationBase diskClay() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> diskClay() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "disk_clay"));
     }
 
-    default @Nullable DecorationBase diskGrass() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> diskGrass() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "disk_grass"));
     }
 
-    default @Nullable DecorationBase diskGravel() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> diskGravel() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "disk_gravel"));
     }
 
-    default @Nullable DecorationBase diskSand() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> diskSand() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "disk_sand"));
     }
 
-    default @Nullable DecorationBase dripstoneCluster() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> dripstoneCluster() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "dripstone_cluster"));
     }
 
-    default @Nullable DecorationBase endGatewayReturn() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> endGatewayReturn() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "end_gateway_return"));
     }
 
-    default @Nullable DecorationBase endIslandDecorated() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> endIslandDecorated() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "end_island_decorated"));
     }
 
-    default @Nullable DecorationBase endPlatform() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> endPlatform() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "end_platform"));
     }
 
-    default @Nullable DecorationBase endSpike() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> endSpike() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "end_spike"));
     }
 
-    default @Nullable DecorationBase fallenBirchTree() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> fallenBirchTree() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "fallen_birch_tree"));
     }
 
-    default @Nullable DecorationBase fallenJungleTree() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> fallenJungleTree() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "fallen_jungle_tree"));
     }
 
-    default @Nullable DecorationBase fallenOakTree() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> fallenOakTree() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "fallen_oak_tree"));
     }
 
-    default @Nullable DecorationBase fallenPoplarTree() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> fallenPoplarTree() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "fallen_poplar_tree"));
     }
 
-    default @Nullable DecorationBase fallenSpruceTree() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> fallenSpruceTree() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "fallen_spruce_tree"));
     }
 
-    default @Nullable DecorationBase fallenSuperBirchTree() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> fallenSuperBirchTree() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "fallen_super_birch_tree"));
     }
 
-    default @Nullable DecorationBase fancyOakBees() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> fancyOakBees() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "fancy_oak_bees"));
     }
 
-    default @Nullable DecorationBase fancyOakBees0002() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> fancyOakBees0002() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "fancy_oak_bees0002"));
     }
 
-    default @Nullable DecorationBase fancyOakBees0002LeafLitter() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> fancyOakBees0002LeafLitter() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "fancy_oak_bees0002_leaf_litter"));
     }
 
-    default @Nullable DecorationBase fancyOakBees002() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> fancyOakBees002() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "fancy_oak_bees002"));
     }
 
-    default @Nullable DecorationBase fancyOakChecked() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> fancyOakChecked() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "fancy_oak_checked"));
     }
 
-    default @Nullable DecorationBase fancyOakLeafLitter() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> fancyOakLeafLitter() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "fancy_oak_leaf_litter"));
     }
 
-    default @Nullable DecorationBase flowerCherry() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> flowerCherry() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "flower_cherry"));
     }
 
-    default @Nullable DecorationBase flowerDefault() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> flowerDefault() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "flower_default"));
     }
 
-    default @Nullable DecorationBase flowerFlowerForest() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> flowerFlowerForest() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "flower_flower_forest"));
     }
 
-    default @Nullable DecorationBase flowerForestFlowers() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> flowerForestFlowers() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "flower_forest_flowers"));
     }
 
-    default @Nullable DecorationBase flowerMeadow() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> flowerMeadow() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "flower_meadow"));
     }
 
-    default @Nullable DecorationBase flowerPaleGarden() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> flowerPaleGarden() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "flower_pale_garden"));
     }
 
-    default @Nullable DecorationBase flowerPlain() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> flowerPlain() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "flower_plain"));
     }
 
-    default @Nullable DecorationBase flowerPlains() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> flowerPlains() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "flower_plains"));
     }
 
-    default @Nullable DecorationBase flowerSwamp() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> flowerSwamp() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "flower_swamp"));
     }
 
-    default @Nullable DecorationBase flowerWarm() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> flowerWarm() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "flower_warm"));
     }
 
-    default @Nullable DecorationBase forestFlowers() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> forestFlowers() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "forest_flowers"));
     }
 
-    default @Nullable DecorationBase forestRock() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> forestRock() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "forest_rock"));
     }
 
-    default @Nullable DecorationBase fossilLower() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> fossilLower() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "fossil_lower"));
     }
 
-    default @Nullable DecorationBase fossilUpper() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> fossilUpper() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "fossil_upper"));
     }
 
-    default @Nullable DecorationBase freezeTopLayer() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> freezeTopLayer() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "freeze_top_layer"));
     }
 
-    default @Nullable DecorationBase glowLichen() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> glowLichen() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "glow_lichen"));
     }
 
-    default @Nullable DecorationBase glowstone() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> glowstone() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "glowstone"));
     }
 
-    default @Nullable DecorationBase glowstoneExtra() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> glowstoneExtra() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "glowstone_extra"));
     }
 
-    default @Nullable DecorationBase grassBonemeal() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> grassBonemeal() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "grass_bonemeal"));
     }
 
-    default @Nullable DecorationBase iceCaveOreAndesiteLower() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCaveOreAndesiteLower() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_cave_ore_andesite_lower"));
     }
 
-    default @Nullable DecorationBase iceCaveOreAndesiteUpper() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCaveOreAndesiteUpper() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_cave_ore_andesite_upper"));
     }
 
-    default @Nullable DecorationBase iceCaveOreCoalLower() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCaveOreCoalLower() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_cave_ore_coal_lower"));
     }
 
-    default @Nullable DecorationBase iceCaveOreCoalUpper() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCaveOreCoalUpper() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_cave_ore_coal_upper"));
     }
 
-    default @Nullable DecorationBase iceCaveOreCopper() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCaveOreCopper() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_cave_ore_copper"));
     }
 
-    default @Nullable DecorationBase iceCaveOreDiamond() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCaveOreDiamond() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_cave_ore_diamond"));
     }
 
-    default @Nullable DecorationBase iceCaveOreDiamondBuried() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCaveOreDiamondBuried() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_cave_ore_diamond_buried"));
     }
 
-    default @Nullable DecorationBase iceCaveOreDiamondLarge() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCaveOreDiamondLarge() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_cave_ore_diamond_large"));
     }
 
-    default @Nullable DecorationBase iceCaveOreDiamondMedium() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCaveOreDiamondMedium() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_cave_ore_diamond_medium"));
     }
 
-    default @Nullable DecorationBase iceCaveOreDioriteLower() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCaveOreDioriteLower() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_cave_ore_diorite_lower"));
     }
 
-    default @Nullable DecorationBase iceCaveOreDioriteUpper() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCaveOreDioriteUpper() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_cave_ore_diorite_upper"));
     }
 
-    default @Nullable DecorationBase iceCaveOreGold() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCaveOreGold() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_cave_ore_gold"));
     }
 
-    default @Nullable DecorationBase iceCaveOreGoldLower() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCaveOreGoldLower() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_cave_ore_gold_lower"));
     }
 
-    default @Nullable DecorationBase iceCaveOreGravel() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCaveOreGravel() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_cave_ore_gravel"));
     }
 
-    default @Nullable DecorationBase iceCaveOreIronMiddle() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCaveOreIronMiddle() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_cave_ore_iron_middle"));
     }
 
-    default @Nullable DecorationBase iceCaveOreIronSmall() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCaveOreIronSmall() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_cave_ore_iron_small"));
     }
 
-    default @Nullable DecorationBase iceCaveOreIronUpper() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCaveOreIronUpper() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_cave_ore_iron_upper"));
     }
 
-    default @Nullable DecorationBase iceCaveOreLapis() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCaveOreLapis() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_cave_ore_lapis"));
     }
 
-    default @Nullable DecorationBase iceCaveOreLapisBuried() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCaveOreLapisBuried() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_cave_ore_lapis_buried"));
     }
 
-    default @Nullable DecorationBase iceCaveOreRedstone() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCaveOreRedstone() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_cave_ore_redstone"));
     }
 
-    default @Nullable DecorationBase iceCaveOreRedstoneLower() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCaveOreRedstoneLower() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_cave_ore_redstone_lower"));
     }
 
-    default @Nullable DecorationBase iceCrevasse() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCrevasse() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_crevasse"));
     }
 
-    default @Nullable DecorationBase iceCrystals() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceCrystals() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_crystals"));
     }
 
-    default @Nullable DecorationBase icePatch() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> icePatch() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_patch"));
     }
 
-    default @Nullable DecorationBase iceSpike() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> iceSpike() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ice_spike"));
     }
 
-    default @Nullable DecorationBase icebergBlue() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> icebergBlue() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "iceberg_blue"));
     }
 
-    default @Nullable DecorationBase icebergPacked() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> icebergPacked() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "iceberg_packed"));
     }
 
-    default @Nullable DecorationBase icicleCluster() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> icicleCluster() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "icicle_cluster"));
     }
 
-    default @Nullable DecorationBase jungleBush() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> jungleBush() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "jungle_bush"));
     }
 
-    default @Nullable DecorationBase jungleTree() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> jungleTree() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "jungle_tree"));
     }
 
-    default @Nullable DecorationBase kelpCold() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> kelpCold() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "kelp_cold"));
     }
 
-    default @Nullable DecorationBase kelpWarm() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> kelpWarm() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "kelp_warm"));
     }
 
-    default @Nullable DecorationBase lakeLavaSurface() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> lakeLavaSurface() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "lake_lava_surface"));
     }
 
-    default @Nullable DecorationBase lakeLavaUnderground() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> lakeLavaUnderground() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "lake_lava_underground"));
     }
 
-    default @Nullable DecorationBase largeBasaltColumns() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> largeBasaltColumns() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "large_basalt_columns"));
     }
 
-    default @Nullable DecorationBase largeDripstone() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> largeDripstone() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "large_dripstone"));
     }
 
-    default @Nullable DecorationBase largeIcicle() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> largeIcicle() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "large_icicle"));
     }
 
-    default @Nullable DecorationBase lushCavesCeilingVegetation() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> lushCavesCeilingVegetation() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "lush_caves_ceiling_vegetation"));
     }
 
-    default @Nullable DecorationBase lushCavesClay() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> lushCavesClay() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "lush_caves_clay"));
     }
 
-    default @Nullable DecorationBase lushCavesVegetation() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> lushCavesVegetation() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "lush_caves_vegetation"));
     }
 
-    default @Nullable DecorationBase mangroveChecked() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> mangroveChecked() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "mangrove_checked"));
     }
 
-    default @Nullable DecorationBase megaJungleTreeChecked() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> megaJungleTreeChecked() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "mega_jungle_tree_checked"));
     }
 
-    default @Nullable DecorationBase megaPineChecked() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> megaPineChecked() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "mega_pine_checked"));
     }
 
-    default @Nullable DecorationBase megaSpruceChecked() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> megaSpruceChecked() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "mega_spruce_checked"));
     }
 
-    default @Nullable DecorationBase monsterRoom() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> monsterRoom() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "monster_room"));
     }
 
-    default @Nullable DecorationBase monsterRoomDeep() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> monsterRoomDeep() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "monster_room_deep"));
     }
 
-    default @Nullable DecorationBase mushroomIslandVegetation() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> mushroomIslandVegetation() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "mushroom_island_vegetation"));
     }
 
-    default @Nullable DecorationBase netherSprouts() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> netherSprouts() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "nether_sprouts"));
     }
 
-    default @Nullable DecorationBase oak() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oak() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "oak"));
     }
 
-    default @Nullable DecorationBase oakBees0002() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oakBees0002() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "oak_bees0002"));
     }
 
-    default @Nullable DecorationBase oakBees0002LeafLitter() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oakBees0002LeafLitter() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "oak_bees0002_leaf_litter"));
     }
 
-    default @Nullable DecorationBase oakBees002() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oakBees002() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "oak_bees002"));
     }
 
-    default @Nullable DecorationBase oakChecked() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oakChecked() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "oak_checked"));
     }
 
-    default @Nullable DecorationBase oakLeafLitter() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oakLeafLitter() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "oak_leaf_litter"));
     }
 
-    default @Nullable DecorationBase orangePoplar() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> orangePoplar() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "orange_poplar"));
     }
 
-    default @Nullable DecorationBase orangePoplarLeafLitter() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> orangePoplarLeafLitter() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "orange_poplar_leaf_litter"));
     }
 
-    default @Nullable DecorationBase oreAncientDebrisLarge() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreAncientDebrisLarge() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_ancient_debris_large"));
     }
 
-    default @Nullable DecorationBase oreAndesiteLower() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreAndesiteLower() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_andesite_lower"));
     }
 
-    default @Nullable DecorationBase oreAndesiteUpper() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreAndesiteUpper() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_andesite_upper"));
     }
 
-    default @Nullable DecorationBase oreBlackstone() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreBlackstone() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_blackstone"));
     }
 
-    default @Nullable DecorationBase oreClay() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreClay() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_clay"));
     }
 
-    default @Nullable DecorationBase oreCoalLower() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreCoalLower() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_coal_lower"));
     }
 
-    default @Nullable DecorationBase oreCoalUpper() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreCoalUpper() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_coal_upper"));
     }
 
-    default @Nullable DecorationBase oreCopper() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreCopper() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_copper"));
     }
 
-    default @Nullable DecorationBase oreCopperLarge() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreCopperLarge() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_copper_large"));
     }
 
-    default @Nullable DecorationBase oreDebrisSmall() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreDebrisSmall() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_debris_small"));
     }
 
-    default @Nullable DecorationBase oreDiamond() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreDiamond() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_diamond"));
     }
 
-    default @Nullable DecorationBase oreDiamondBuried() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreDiamondBuried() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_diamond_buried"));
     }
 
-    default @Nullable DecorationBase oreDiamondLarge() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreDiamondLarge() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_diamond_large"));
     }
 
-    default @Nullable DecorationBase oreDiamondMedium() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreDiamondMedium() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_diamond_medium"));
     }
 
-    default @Nullable DecorationBase oreDioriteLower() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreDioriteLower() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_diorite_lower"));
     }
 
-    default @Nullable DecorationBase oreDioriteUpper() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreDioriteUpper() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_diorite_upper"));
     }
 
-    default @Nullable DecorationBase oreDirt() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreDirt() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_dirt"));
     }
 
-    default @Nullable DecorationBase oreEmerald() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreEmerald() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_emerald"));
     }
 
-    default @Nullable DecorationBase oreGold() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreGold() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_gold"));
     }
 
-    default @Nullable DecorationBase oreGoldDeltas() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreGoldDeltas() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_gold_deltas"));
     }
 
-    default @Nullable DecorationBase oreGoldExtra() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreGoldExtra() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_gold_extra"));
     }
 
-    default @Nullable DecorationBase oreGoldLower() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreGoldLower() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_gold_lower"));
     }
 
-    default @Nullable DecorationBase oreGoldNether() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreGoldNether() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_gold_nether"));
     }
 
-    default @Nullable DecorationBase oreGraniteLower() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreGraniteLower() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_granite_lower"));
     }
 
-    default @Nullable DecorationBase oreGraniteUpper() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreGraniteUpper() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_granite_upper"));
     }
 
-    default @Nullable DecorationBase oreGravel() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreGravel() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_gravel"));
     }
 
-    default @Nullable DecorationBase oreGravelNether() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreGravelNether() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_gravel_nether"));
     }
 
-    default @Nullable DecorationBase oreInfested() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreInfested() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_infested"));
     }
 
-    default @Nullable DecorationBase oreIronMiddle() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreIronMiddle() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_iron_middle"));
     }
 
-    default @Nullable DecorationBase oreIronSmall() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreIronSmall() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_iron_small"));
     }
 
-    default @Nullable DecorationBase oreIronUpper() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreIronUpper() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_iron_upper"));
     }
 
-    default @Nullable DecorationBase oreLapis() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreLapis() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_lapis"));
     }
 
-    default @Nullable DecorationBase oreLapisBuried() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreLapisBuried() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_lapis_buried"));
     }
 
-    default @Nullable DecorationBase oreMagma() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreMagma() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_magma"));
     }
 
-    default @Nullable DecorationBase oreQuartzDeltas() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreQuartzDeltas() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_quartz_deltas"));
     }
 
-    default @Nullable DecorationBase oreQuartzNether() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreQuartzNether() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_quartz_nether"));
     }
 
-    default @Nullable DecorationBase oreRedstone() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreRedstone() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_redstone"));
     }
 
-    default @Nullable DecorationBase oreRedstoneLower() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreRedstoneLower() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_redstone_lower"));
     }
 
-    default @Nullable DecorationBase oreSoulSand() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreSoulSand() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_soul_sand"));
     }
 
-    default @Nullable DecorationBase oreTuff() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> oreTuff() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "ore_tuff"));
     }
 
-    default @Nullable DecorationBase paleGardenFlowers() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> paleGardenFlowers() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "pale_garden_flowers"));
     }
 
-    default @Nullable DecorationBase paleGardenVegetation() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> paleGardenVegetation() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "pale_garden_vegetation"));
     }
 
-    default @Nullable DecorationBase paleMossPatch() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> paleMossPatch() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "pale_moss_patch"));
     }
 
-    default @Nullable DecorationBase paleOakChecked() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> paleOakChecked() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "pale_oak_checked"));
     }
 
-    default @Nullable DecorationBase paleOakCreakingChecked() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> paleOakCreakingChecked() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "pale_oak_creaking_checked"));
     }
 
-    default @Nullable DecorationBase patchBerryBush() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchBerryBush() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_berry_bush"));
     }
 
-    default @Nullable DecorationBase patchBerryCommon() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchBerryCommon() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_berry_common"));
     }
 
-    default @Nullable DecorationBase patchBerryRare() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchBerryRare() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_berry_rare"));
     }
 
-    default @Nullable DecorationBase patchBush() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchBush() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_bush"));
     }
 
-    default @Nullable DecorationBase patchCactus() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchCactus() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_cactus"));
     }
 
-    default @Nullable DecorationBase patchCactusDecorated() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchCactusDecorated() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_cactus_decorated"));
     }
 
-    default @Nullable DecorationBase patchCactusDesert() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchCactusDesert() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_cactus_desert"));
     }
 
-    default @Nullable DecorationBase patchCrimsonRoots() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchCrimsonRoots() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_crimson_roots"));
     }
 
-    default @Nullable DecorationBase patchDeadBush() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchDeadBush() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_dead_bush"));
     }
 
-    default @Nullable DecorationBase patchDeadBush2() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchDeadBush2() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_dead_bush2"));
     }
 
-    default @Nullable DecorationBase patchDeadBushBadlands() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchDeadBushBadlands() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_dead_bush_badlands"));
     }
 
-    default @Nullable DecorationBase patchDryGrassBadlands() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchDryGrassBadlands() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_dry_grass_badlands"));
     }
 
-    default @Nullable DecorationBase patchDryGrassDesert() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchDryGrassDesert() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_dry_grass_desert"));
     }
 
-    default @Nullable DecorationBase patchFire() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchFire() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_fire"));
     }
 
-    default @Nullable DecorationBase patchFireflyBushNearWater() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchFireflyBushNearWater() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_firefly_bush_near_water"));
     }
 
-    default @Nullable DecorationBase patchFireflyBushNearWaterSwamp() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchFireflyBushNearWaterSwamp() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_firefly_bush_near_water_swamp"));
     }
 
-    default @Nullable DecorationBase patchFireflyBushSwamp() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchFireflyBushSwamp() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_firefly_bush_swamp"));
     }
 
-    default @Nullable DecorationBase patchGrassBadlands() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchGrassBadlands() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_grass_badlands"));
     }
 
-    default @Nullable DecorationBase patchGrassForest() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchGrassForest() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_grass_forest"));
     }
 
-    default @Nullable DecorationBase patchGrassJungle() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchGrassJungle() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_grass_jungle"));
     }
 
-    default @Nullable DecorationBase patchGrassMeadow() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchGrassMeadow() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_grass_meadow"));
     }
 
-    default @Nullable DecorationBase patchGrassNormal() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchGrassNormal() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_grass_normal"));
     }
 
-    default @Nullable DecorationBase patchGrassPlain() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchGrassPlain() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_grass_plain"));
     }
 
-    default @Nullable DecorationBase patchGrassSavanna() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchGrassSavanna() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_grass_savanna"));
     }
 
-    default @Nullable DecorationBase patchGrassTaiga() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchGrassTaiga() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_grass_taiga"));
     }
 
-    default @Nullable DecorationBase patchGrassTaiga2() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchGrassTaiga2() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_grass_taiga2"));
     }
 
-    default @Nullable DecorationBase patchLargeFern() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchLargeFern() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_large_fern"));
     }
 
-    default @Nullable DecorationBase patchLeafLitter() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchLeafLitter() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_leaf_litter"));
     }
 
-    default @Nullable DecorationBase patchMelon() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchMelon() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_melon"));
     }
 
-    default @Nullable DecorationBase patchMelonSparse() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchMelonSparse() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_melon_sparse"));
     }
 
-    default @Nullable DecorationBase patchPumpkin() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchPumpkin() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_pumpkin"));
     }
 
-    default @Nullable DecorationBase patchRedShrub() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchRedShrub() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_red_shrub"));
     }
 
-    default @Nullable DecorationBase patchSoulFire() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchSoulFire() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_soul_fire"));
     }
 
-    default @Nullable DecorationBase patchSugarCane() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchSugarCane() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_sugar_cane"));
     }
 
-    default @Nullable DecorationBase patchSugarCaneBadlands() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchSugarCaneBadlands() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_sugar_cane_badlands"));
     }
 
-    default @Nullable DecorationBase patchSugarCaneDesert() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchSugarCaneDesert() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_sugar_cane_desert"));
     }
 
-    default @Nullable DecorationBase patchSugarCaneSwamp() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchSugarCaneSwamp() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_sugar_cane_swamp"));
     }
 
-    default @Nullable DecorationBase patchSunflower() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchSunflower() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_sunflower"));
     }
 
-    default @Nullable DecorationBase patchTaigaGrass() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchTaigaGrass() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_taiga_grass"));
     }
 
-    default @Nullable DecorationBase patchTallGrass() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchTallGrass() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_tall_grass"));
     }
 
-    default @Nullable DecorationBase patchTallGrass2() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchTallGrass2() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_tall_grass2"));
     }
 
-    default @Nullable DecorationBase patchWaterlily() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> patchWaterlily() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "patch_waterlily"));
     }
 
-    default @Nullable DecorationBase pileHay() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> pileHay() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "pile_hay"));
     }
 
-    default @Nullable DecorationBase pileIce() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> pileIce() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "pile_ice"));
     }
 
-    default @Nullable DecorationBase pileMelon() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> pileMelon() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "pile_melon"));
     }
 
-    default @Nullable DecorationBase pilePumpkin() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> pilePumpkin() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "pile_pumpkin"));
     }
 
-    default @Nullable DecorationBase pileSnow() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> pileSnow() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "pile_snow"));
     }
 
-    default @Nullable DecorationBase pine() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> pine() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "pine"));
     }
 
-    default @Nullable DecorationBase pineChecked() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> pineChecked() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "pine_checked"));
     }
 
-    default @Nullable DecorationBase pineOnSnow() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> pineOnSnow() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "pine_on_snow"));
     }
 
-    default @Nullable DecorationBase pointedDripstone() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> pointedDripstone() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "pointed_dripstone"));
     }
 
-    default @Nullable DecorationBase redMushroomNether() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> redMushroomNether() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "red_mushroom_nether"));
     }
 
-    default @Nullable DecorationBase redMushroomNormal() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> redMushroomNormal() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "red_mushroom_normal"));
     }
 
-    default @Nullable DecorationBase redMushroomOldGrowth() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> redMushroomOldGrowth() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "red_mushroom_old_growth"));
     }
 
-    default @Nullable DecorationBase redMushroomSwamp() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> redMushroomSwamp() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "red_mushroom_swamp"));
     }
 
-    default @Nullable DecorationBase redMushroomTaiga() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> redMushroomTaiga() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "red_mushroom_taiga"));
     }
 
-    default @Nullable DecorationBase redPoplar() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> redPoplar() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "red_poplar"));
     }
 
-    default @Nullable DecorationBase redPoplarLeafLitter() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> redPoplarLeafLitter() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "red_poplar_leaf_litter"));
     }
 
-    default @Nullable DecorationBase rootedAzaleaTree() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> rootedAzaleaTree() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "rooted_azalea_tree"));
     }
 
-    default @Nullable DecorationBase rootedSulfurSpring() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> rootedSulfurSpring() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "rooted_sulfur_spring"));
     }
 
-    default @Nullable DecorationBase sculkPatchAncientCity() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> sculkPatchAncientCity() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "sculk_patch_ancient_city"));
     }
 
-    default @Nullable DecorationBase sculkPatchDeepDark() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> sculkPatchDeepDark() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "sculk_patch_deep_dark"));
     }
 
-    default @Nullable DecorationBase sculkVein() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> sculkVein() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "sculk_vein"));
     }
 
-    default @Nullable DecorationBase seaPickle() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> seaPickle() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "sea_pickle"));
     }
 
-    default @Nullable DecorationBase seagrassCold() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> seagrassCold() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "seagrass_cold"));
     }
 
-    default @Nullable DecorationBase seagrassDeep() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> seagrassDeep() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "seagrass_deep"));
     }
 
-    default @Nullable DecorationBase seagrassDeepCold() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> seagrassDeepCold() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "seagrass_deep_cold"));
     }
 
-    default @Nullable DecorationBase seagrassDeepWarm() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> seagrassDeepWarm() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "seagrass_deep_warm"));
     }
 
-    default @Nullable DecorationBase seagrassNormal() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> seagrassNormal() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "seagrass_normal"));
     }
 
-    default @Nullable DecorationBase seagrassRiver() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> seagrassRiver() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "seagrass_river"));
     }
 
-    default @Nullable DecorationBase seagrassSimple() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> seagrassSimple() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "seagrass_simple"));
     }
 
-    default @Nullable DecorationBase seagrassSwamp() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> seagrassSwamp() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "seagrass_swamp"));
     }
 
-    default @Nullable DecorationBase seagrassWarm() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> seagrassWarm() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "seagrass_warm"));
     }
 
-    default @Nullable DecorationBase smallBasaltColumns() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> smallBasaltColumns() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "small_basalt_columns"));
     }
 
-    default @Nullable DecorationBase snowLayers() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> snowLayers() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "snow_layers"));
     }
 
-    default @Nullable DecorationBase sporeBlossom() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> sporeBlossom() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "spore_blossom"));
     }
 
-    default @Nullable DecorationBase springClosed() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> springClosed() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "spring_closed"));
     }
 
-    default @Nullable DecorationBase springClosedDouble() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> springClosedDouble() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "spring_closed_double"));
     }
 
-    default @Nullable DecorationBase springDelta() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> springDelta() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "spring_delta"));
     }
 
-    default @Nullable DecorationBase springLava() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> springLava() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "spring_lava"));
     }
 
-    default @Nullable DecorationBase springLavaFrozen() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> springLavaFrozen() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "spring_lava_frozen"));
     }
 
-    default @Nullable DecorationBase springOpen() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> springOpen() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "spring_open"));
     }
 
-    default @Nullable DecorationBase springWater() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> springWater() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "spring_water"));
     }
 
-    default @Nullable DecorationBase spruce() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> spruce() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "spruce"));
     }
 
-    default @Nullable DecorationBase spruceChecked() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> spruceChecked() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "spruce_checked"));
     }
 
-    default @Nullable DecorationBase spruceOnSnow() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> spruceOnSnow() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "spruce_on_snow"));
     }
 
-    default @Nullable DecorationBase sulfurPool() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> sulfurPool() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "sulfur_pool"));
     }
 
-    default @Nullable DecorationBase sulfurSpike() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> sulfurSpike() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "sulfur_spike"));
     }
 
-    default @Nullable DecorationBase sulfurSpikeCluster() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> sulfurSpikeCluster() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "sulfur_spike_cluster"));
     }
 
-    default @Nullable DecorationBase superBirchBees() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> superBirchBees() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "super_birch_bees"));
     }
 
-    default @Nullable DecorationBase superBirchBees0002() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> superBirchBees0002() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "super_birch_bees0002"));
     }
 
-    default @Nullable DecorationBase tallMangroveChecked() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> tallMangroveChecked() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "tall_mangrove_checked"));
     }
 
-    default @Nullable DecorationBase treesBadlands() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesBadlands() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_badlands"));
     }
 
-    default @Nullable DecorationBase treesBirch() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesBirch() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_birch"));
     }
 
-    default @Nullable DecorationBase treesBirchAndOak() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesBirchAndOak() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_birch_and_oak"));
     }
 
-    default @Nullable DecorationBase treesBirchAndOakLeafLitter() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesBirchAndOakLeafLitter() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_birch_and_oak_leaf_litter"));
     }
 
-    default @Nullable DecorationBase treesCherry() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesCherry() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_cherry"));
     }
 
-    default @Nullable DecorationBase treesDappledForest() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesDappledForest() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_dappled_forest"));
     }
 
-    default @Nullable DecorationBase treesFlowerForest() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesFlowerForest() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_flower_forest"));
     }
 
-    default @Nullable DecorationBase treesGrove() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesGrove() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_grove"));
     }
 
-    default @Nullable DecorationBase treesJungle() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesJungle() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_jungle"));
     }
 
-    default @Nullable DecorationBase treesMangrove() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesMangrove() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_mangrove"));
     }
 
-    default @Nullable DecorationBase treesMeadow() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesMeadow() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_meadow"));
     }
 
-    default @Nullable DecorationBase treesOldGrowthPineTaiga() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesOldGrowthPineTaiga() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_old_growth_pine_taiga"));
     }
 
-    default @Nullable DecorationBase treesOldGrowthSpruceTaiga() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesOldGrowthSpruceTaiga() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_old_growth_spruce_taiga"));
     }
 
-    default @Nullable DecorationBase treesPlains() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesPlains() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_plains"));
     }
 
-    default @Nullable DecorationBase treesSavanna() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesSavanna() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_savanna"));
     }
 
-    default @Nullable DecorationBase treesSnowy() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesSnowy() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_snowy"));
     }
 
-    default @Nullable DecorationBase treesSparseJungle() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesSparseJungle() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_sparse_jungle"));
     }
 
-    default @Nullable DecorationBase treesSwamp() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesSwamp() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_swamp"));
     }
 
-    default @Nullable DecorationBase treesTaiga() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesTaiga() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_taiga"));
     }
 
-    default @Nullable DecorationBase treesWater() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesWater() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_water"));
     }
 
-    default @Nullable DecorationBase treesWindsweptForest() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesWindsweptForest() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_windswept_forest"));
     }
 
-    default @Nullable DecorationBase treesWindsweptHills() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesWindsweptHills() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_windswept_hills"));
     }
 
-    default @Nullable DecorationBase treesWindsweptSavanna() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> treesWindsweptSavanna() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "trees_windswept_savanna"));
     }
 
-    default @Nullable DecorationBase twistingVines() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> twistingVines() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "twisting_vines"));
     }
 
-    default @Nullable DecorationBase underwaterMagma() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> underwaterMagma() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "underwater_magma"));
     }
 
-    default @Nullable DecorationBase vines() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> vines() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "vines"));
     }
 
-    default @Nullable DecorationBase voidStartPlatform() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> voidStartPlatform() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "void_start_platform"));
     }
 
-    default @Nullable DecorationBase warmOceanVegetation() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> warmOceanVegetation() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "warm_ocean_vegetation"));
     }
 
-    default @Nullable DecorationBase warpedForestVegetation() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> warpedForestVegetation() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "warped_forest_vegetation"));
     }
 
-    default @Nullable DecorationBase warpedFungi() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> warpedFungi() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "warped_fungi"));
     }
 
-    default @Nullable DecorationBase weepingVines() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> weepingVines() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "weeping_vines"));
     }
 
-    default @Nullable DecorationBase wildflowersBirchForest() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> wildflowersBirchForest() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "wildflowers_birch_forest"));
     }
 
-    default @Nullable DecorationBase wildflowersMeadow() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> wildflowersMeadow() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "wildflowers_meadow"));
     }
 
-    default @Nullable DecorationBase yellowPoplar() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> yellowPoplar() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "yellow_poplar"));
     }
 
-    default @Nullable DecorationBase yellowPoplarLeafLitter() {
-        return null;
+    default @NotNull Feature.Identity<DecorationBase> yellowPoplarLeafLitter() {
+        return Feature.Identity.unbound(Feature.Type.DECORATION, Location.of("minecraft", "yellow_poplar_leaf_litter"));
     }
 
 }

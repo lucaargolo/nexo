@@ -17,10 +17,12 @@ import java.util.function.Supplier;
 
 public abstract class BiomeBase extends Feature<BiomeBase, BiomeUnit> {
 
-    public BiomeBase() {}
+    public BiomeBase(@NotNull Feature.Identity<?> identity) {
+        super(identity);
+    }
 
-    public BiomeBase(@NotNull Supplier<Role> role) {
-        super(role);
+    public BiomeBase(@NotNull Feature.Identity<?> identity, @NotNull Supplier<Role> role) {
+        super(identity, role);
     }
 
     @Override

@@ -19,8 +19,8 @@ import java.util.random.RandomGenerator;
 public abstract class LootUnit extends Unit<LootBase> implements DataProvider<LootUnit>, VaultProvider {
 
     @ApiStatus.Internal
-    protected LootUnit(@NotNull Nexo nexo, @NotNull LootBase feature, @Nullable Role role) {
-        super(nexo, feature, role);
+    protected LootUnit(@NotNull Nexo.Platform platform, @NotNull LootBase feature, @Nullable Role role) {
+        super(platform, feature, role);
     }
 
     public abstract @Nullable WorldUnit world();

@@ -21,6 +21,7 @@ public class SimpleSound extends SoundBase {
     private final @NotNull List<@NotNull Tag> tags;
 
     protected SimpleSound(
+            @NotNull Identity<?> identity,
             @NotNull Supplier<Role> role,
             @NotNull List<@NotNull Clip> clips,
             @Nullable Key<Key.SoundChannel> channel,
@@ -28,7 +29,7 @@ public class SimpleSound extends SoundBase {
             @Nullable Float fixedRange,
             @NotNull List<@NotNull Tag> tags
     ) {
-        super(role);
+        super(identity, role);
         this.clips = List.copyOf(Objects.requireNonNull(clips, "clips"));
         this.channel = channel;
         this.subtitle = subtitle;
@@ -61,16 +62,16 @@ public class SimpleSound extends SoundBase {
         return tags;
     }
 
-    public static @NotNull SimpleSound of(@NotNull Location audio) {
-        return builder().clip(audio).build();
+    public static @NotNull SimpleSound of(@NotNull Identity<?> identity, @NotNull Location audio) {
+        return builder().clip(audio).build(identity);
     }
 
-    public static @NotNull SimpleSound of(@NotNull Location audio, @Nullable Key<Key.SoundChannel> channel) {
-        return builder().clip(audio).channel(channel).build();
+    public static @NotNull SimpleSound of(@NotNull Identity<?> identity, @NotNull Location audio, @Nullable Key<Key.SoundChannel> channel) {
+        return builder().clip(audio).channel(channel).build(identity);
     }
 
-    public static @NotNull SimpleSound silent() {
-        return builder().build();
+    public static @NotNull SimpleSound silent(@NotNull Identity<?> identity) {
+        return builder().build(identity);
     }
 
     public static @NotNull Builder builder() {
@@ -138,8 +139,8 @@ public class SimpleSound extends SoundBase {
             return this;
         }
 
-        public @NotNull SimpleSound build() {
-            return new SimpleSound(role, clips, channel, subtitle, fixedRange, tags);
+        public @NotNull SimpleSound build(@NotNull Identity<?> identity) {
+            return new SimpleSound(identity, role, clips, channel, subtitle, fixedRange, tags);
         }
 
     }

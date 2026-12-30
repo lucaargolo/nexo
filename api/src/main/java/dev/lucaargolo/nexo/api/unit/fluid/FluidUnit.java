@@ -16,8 +16,8 @@ import org.joml.Vector3i;
 public abstract class FluidUnit extends Unit<FluidBase>  implements DataProvider<FluidUnit>, Stackable<FluidUnit> {
 
     @ApiStatus.Internal
-    protected FluidUnit(@NotNull Nexo nexo, @NotNull FluidBase feature, @Nullable Role role) {
-        super(nexo, feature, role);
+    protected FluidUnit(@NotNull Nexo.Platform platform, @NotNull FluidBase feature, @Nullable Role role) {
+        super(platform, feature, role);
     }
 
     public abstract @Nullable WorldUnit world();

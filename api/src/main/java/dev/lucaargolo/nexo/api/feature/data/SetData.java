@@ -10,14 +10,15 @@ import java.util.Set;
 
 public final class SetData<D> extends DataBase<@NotNull Set<@NotNull D>> {
 
-    private final @NotNull DataBase<@NotNull D> data;
+    private final @NotNull Identity<? extends DataBase<@NotNull D>> data;
 
-    public SetData(@NotNull DataBase<@NotNull D> data) {
+    public SetData(@NotNull Identity<?> identity, @NotNull Identity<? extends DataBase<@NotNull D>> data) {
+        super(identity);
         this.data = data;
     }
 
     public @NotNull DataBase<@NotNull D> data() {
-        return this.data;
+        return this.data.get();
     }
 
     @Override
@@ -31,7 +32,7 @@ public final class SetData<D> extends DataBase<@NotNull Set<@NotNull D>> {
         int bytes = Integer.BYTES;
         int index = 0;
         for (@NotNull D element : value) {
-            ByteBuffer buffer = this.data.write(element);
+            ByteBuffer buffer = this.data().write(element);
             buffers[index++] = buffer;
             bytes += buffer.remaining();
         }
@@ -49,7 +50,7 @@ public final class SetData<D> extends DataBase<@NotNull Set<@NotNull D>> {
         int size = buffer.getInt();
         Set<@NotNull D> result = new LinkedHashSet<>(size);
         for (int index = 0; index < size; index++) {
-            result.add(this.data.read(buffer));
+            result.add(this.data().read(buffer));
         }
         return Set.copyOf(result);
     }
@@ -58,7 +59,7 @@ public final class SetData<D> extends DataBase<@NotNull Set<@NotNull D>> {
     public @NotNull JsonElement serialize(@NotNull Set<@NotNull D> value) {
         JsonArray array = new JsonArray(value.size());
         for (@NotNull D element : value) {
-            array.add(this.data.serialize(element));
+            array.add(this.data().serialize(element));
         }
         return array;
     }
@@ -68,7 +69,7 @@ public final class SetData<D> extends DataBase<@NotNull Set<@NotNull D>> {
         JsonArray array = element.getAsJsonArray();
         Set<@NotNull D> values = new LinkedHashSet<>(array.size());
         for (JsonElement item : array) {
-            values.add(this.data.deserialize(item));
+            values.add(this.data().deserialize(item));
         }
         return Set.copyOf(values);
     }

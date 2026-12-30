@@ -37,7 +37,7 @@ public class FabricFluidStorageVault implements Vault<FluidUnit> {
     public FabricFluidStorageVault(@NotNull NexoMinecraft nexo, @NotNull Storage<FluidVariant> storage, @Nullable ItemStack itemStack) {
         this.nexo = nexo;
         this.storage = storage;
-        FluidUnit water = nexo.unit(MinecraftFeature.FLUID.convert(nexo, Fluids.WATER));
+        FluidUnit water = Objects.requireNonNull(nexo.unit(MinecraftFeature.FLUID.convert(nexo, Fluids.WATER).identity()));
         this.empty = water.decrement(water.amount(), water.divisor());
         this.itemStack = itemStack;
     }

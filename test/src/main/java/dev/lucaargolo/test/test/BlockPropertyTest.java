@@ -18,6 +18,7 @@ import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
+import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.test.NexoTestMod;
 import dev.lucaargolo.test.util.TestAssertions;
 import org.jetbrains.annotations.NotNull;
@@ -32,12 +33,15 @@ public final class BlockPropertyTest {
 
     private BlockPropertyTest() {}
 
-    public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
+    public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
         Key<Key.BlockMobility> blockMobility = Objects.requireNonNull(nexo.minecraft().blockMobilities().block());
-        BlockBase obsidian = Objects.requireNonNull(nexo.minecraft().blocks().obsidian());
-        BlockBase stone = Objects.requireNonNull(nexo.minecraft().blocks().stone());
-        BlockBase copiedBlock = nexo.registerFeature(new SimpleBlock(null, obsidian), NexoTestMod.id("copied_obsidian_block"));
-        BlockBase customBlock = nexo.registerFeature(new SimpleBlock(null, obsidian) {
+        Feature.Identity<BlockBase> obsidianRef = nexo.minecraft().blocks().obsidian();
+        BlockBase obsidian = obsidianRef.get();
+        BlockBase stone = nexo.minecraft().blocks().stone().get();
+        Location copiedBlockId = NexoTestMod.id("copied_obsidian_block");
+        Feature.Identity<BlockBase> copiedBlockRef = nexo.registerFeature(Feature.Type.BLOCK, copiedBlockId, id -> new SimpleBlock(id, null, obsidianRef));
+        Location customBlockId = NexoTestMod.id("custom_property_block");
+        Feature.Identity<BlockBase> customBlockRef = nexo.registerFeature(Feature.Type.BLOCK, customBlockId, id -> new SimpleBlock(id, null, obsidianRef) {
             @Override
             public float hardness() {
                 return 220.0F;
@@ -57,8 +61,9 @@ public final class BlockPropertyTest {
             public float extractability(@NotNull BlockUnit block, @Nullable EntityUnit entity, @Nullable ItemUnit item) {
                 return nexo.minecraft().tools().pickaxe().extractability(item, MinecraftTools.Tier.IRON);
             }
-        }, NexoTestMod.id("custom_property_block"));
-        ItemBase superPickaxe = nexo.registerFeature(new SimpleItem((Resource<Model>) null, category) {
+        });
+        Location superPickaxeId = NexoTestMod.id("super_pickaxe");
+        Feature.Identity<ItemBase> superPickaxe = nexo.registerFeature(Feature.Type.ITEM, superPickaxeId, id -> new SimpleItem(id, (Resource<Model>) null, category) {
             @Override
             public float extractability(@NotNull ItemUnit item, @Nullable EntityUnit entity, @NotNull BlockUnit block) {
                 if (block.feature().equals(obsidian) || block.feature().equals(stone)) {
@@ -66,9 +71,10 @@ public final class BlockPropertyTest {
                 }
                 return 0.0F;
             }
-        }, NexoTestMod.id("super_pickaxe"));
+        });
 
-        nexo.registerFeature(SimpleTest.server()
+        Location testId = NexoTestMod.id("block_property");
+        nexo.registerFeature(Feature.Type.TEST, testId, id -> SimpleTest.server()
                 .onServer(test -> {
                     WorldUnit world = TestAssertions.assertNotNull(test.world(), "overworld");
                     var blocks = nexo.minecraft().blocks();
@@ -80,15 +86,15 @@ public final class BlockPropertyTest {
                     Key<Key.BlockMobility> destroyMobility = Objects.requireNonNull(nexo.minecraft().blockMobilities().destroy());
                     Key<Key.BlockMobility> pushOnlyMobility = Objects.requireNonNull(nexo.minecraft().blockMobilities().pushOnly());
 
-                    BlockBase bedrock = Objects.requireNonNull(blocks.bedrock());
-                    BlockBase dirt = Objects.requireNonNull(blocks.dirt());
-                    BlockBase ice = Objects.requireNonNull(blocks.ice());
-                    BlockBase soulSand = Objects.requireNonNull(blocks.soulSand());
-                    BlockBase honey = Objects.requireNonNull(blocks.honeyBlock());
-                    BlockBase planks = Objects.requireNonNull(blocks.oakPlanks());
-                    BlockBase shortGrass = Objects.requireNonNull(blocks.shortGrass());
-                    BlockBase torch = Objects.requireNonNull(blocks.torch());
-                    BlockBase glazedTerracotta = Objects.requireNonNull(blocks.whiteGlazedTerracotta());
+                    BlockBase bedrock = blocks.bedrock().get();
+                    BlockBase dirt = blocks.dirt().get();
+                    BlockBase ice = blocks.ice().get();
+                    BlockBase soulSand = blocks.soulSand().get();
+                    BlockBase honey = blocks.honeyBlock().get();
+                    BlockBase planks = blocks.oakPlanks().get();
+                    BlockBase shortGrass = blocks.shortGrass().get();
+                    BlockBase torch = blocks.torch().get();
+                    BlockBase glazedTerracotta = blocks.whiteGlazedTerracotta().get();
 
                     // 1. Vanilla physical property conversions
                     assertNear(500.0F, obsidian.hardness(), "obsidian hardness (MPa)");
@@ -111,17 +117,17 @@ public final class BlockPropertyTest {
                     TestAssertions.assertTrue(shortGrass.replaceable(), "short grass should be replaceable");
 
                     // 2. Vanilla extractability
-                    ItemUnit woodenShovel = nexo.unit(Objects.requireNonNull(items.woodenShovel()));
-                    ItemUnit stonePick = nexo.unit(Objects.requireNonNull(items.stonePickaxe()));
-                    ItemUnit ironPick = nexo.unit(Objects.requireNonNull(items.ironPickaxe()));
-                    ItemUnit diamondPick = nexo.unit(Objects.requireNonNull(items.diamondPickaxe()));
-                    ItemUnit ironAxe = nexo.unit(Objects.requireNonNull(items.ironAxe()));
-                    ItemUnit superPickUnit = nexo.unit(superPickaxe);
+                    ItemUnit woodenShovel = Objects.requireNonNull(nexo.unit(items.woodenShovel()));
+                    ItemUnit stonePick = Objects.requireNonNull(nexo.unit(items.stonePickaxe()));
+                    ItemUnit ironPick = Objects.requireNonNull(nexo.unit(items.ironPickaxe()));
+                    ItemUnit diamondPick = Objects.requireNonNull(nexo.unit(items.diamondPickaxe()));
+                    ItemUnit ironAxe = Objects.requireNonNull(nexo.unit(items.ironAxe()));
+                    ItemUnit superPickUnit = Objects.requireNonNull(nexo.unit(superPickaxe));
 
-                    BlockUnit dirtUnit = nexo.unit(dirt);
-                    BlockUnit stoneUnit = nexo.unit(stone);
-                    BlockUnit obsidianUnit = nexo.unit(obsidian);
-                    BlockUnit planksUnit = nexo.unit(planks);
+                    BlockUnit dirtUnit = Objects.requireNonNull(nexo.unit(dirt.identity()));
+                    BlockUnit stoneUnit = Objects.requireNonNull(nexo.unit(stone.identity()));
+                    BlockUnit obsidianUnit = Objects.requireNonNull(nexo.unit(obsidianRef));
+                    BlockUnit planksUnit = Objects.requireNonNull(nexo.unit(planks.identity()));
 
                     assertNear(1.0F, dirt.extractability(dirtUnit, null, null), "dirt bare hand extractability");
                     assertNear(2.0F, dirt.extractability(dirtUnit, null, woodenShovel), "dirt wooden shovel extractability");
@@ -140,10 +146,12 @@ public final class BlockPropertyTest {
                     Color obsidianColor = TestAssertions.assertNotNull(obsidian.color(mapColor, obsidianUnit), "obsidian map color");
                     SoundUnit obsidianSound = TestAssertions.assertNotNull(obsidian.sound(breakSound, obsidianUnit), "obsidian break sound");
 
+                    BlockBase copiedBlock = copiedBlockRef.get();
+                    BlockBase customBlock = customBlockRef.get();
                     Vector3i copiedPos = new Vector3i(0, 70, 0);
                     Vector3i customPos = new Vector3i(2, 70, 0);
-                    world.setBlock(copiedPos, nexo.unit(copiedBlock));
-                    world.setBlock(customPos, nexo.unit(customBlock));
+                    world.setBlock(copiedPos, Objects.requireNonNull(nexo.unit(copiedBlockRef)));
+                    world.setBlock(customPos, Objects.requireNonNull(nexo.unit(customBlockRef)));
                     BlockUnit copiedUnit = TestAssertions.assertNotNull(world.getBlock(copiedPos), "copied block unit");
                     BlockUnit customUnit = TestAssertions.assertNotNull(world.getBlock(customPos), "custom block unit");
 
@@ -182,7 +190,7 @@ public final class BlockPropertyTest {
                     assertNear(1.0F, tools.shovel().extractability(null), "shovel non-required bare hand");
                     assertNear(2.0F, tools.shovel().extractability(woodenShovel), "shovel non-required wooden shovel");
                 })
-                .build(), NexoTestMod.id("block_property"));
+                .build(id));
     }
 
     private static void assertNear(float expected, float actual, @NotNull String label) {

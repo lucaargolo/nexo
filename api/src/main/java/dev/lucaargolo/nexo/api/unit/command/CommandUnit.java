@@ -1,6 +1,7 @@
 package dev.lucaargolo.nexo.api.unit.command;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.SideProvider;
 import dev.lucaargolo.nexo.api.feature.command.CommandBase;
 import dev.lucaargolo.nexo.api.feature.command.CommandBase.Node;
@@ -30,8 +31,14 @@ public abstract class CommandUnit extends Unit<CommandBase> implements SideProvi
     private final @NotNull Map<@NotNull String, @NotNull Object> arguments = new LinkedHashMap<>();
 
     @ApiStatus.Internal
-    protected CommandUnit(@NotNull Nexo nexo, @NotNull CommandBase feature, @Nullable Node node, @NotNull String input, @NotNull Map<@NotNull String, ?> arguments) {
-        super(nexo, feature, feature.role());
+    protected CommandUnit(
+            @NotNull Nexo.Platform platform,
+            @NotNull CommandBase feature,
+            @Nullable Node node,
+            @NotNull String input,
+            @NotNull Map<@NotNull String, ?> arguments
+    ) {
+        super(platform, feature, feature.role());
         this.node = node;
         this.input = Objects.requireNonNull(input, "input");
         this.arguments.putAll(Objects.requireNonNull(arguments, "arguments"));
@@ -44,12 +51,12 @@ public abstract class CommandUnit extends Unit<CommandBase> implements SideProvi
         }
     }
 
-    protected CommandUnit(@NotNull Nexo nexo, @NotNull CommandBase feature, @Nullable Node node, @NotNull String input) {
-        this(nexo, feature, node, input, Map.of());
+    protected CommandUnit(@NotNull Nexo.Platform platform, @NotNull CommandBase feature, @Nullable Node node, @NotNull String input) {
+        this(platform, feature, node, input, Map.of());
     }
 
-    protected CommandUnit(@NotNull Nexo nexo, @NotNull CommandBase feature, @NotNull String input) {
-        this(nexo, feature, null, input, Map.of());
+    protected CommandUnit(@NotNull Nexo.Platform platform, @NotNull CommandBase feature, @NotNull String input) {
+        this(platform, feature, null, input, Map.of());
     }
 
     public @Nullable Node node() {
@@ -73,15 +80,19 @@ public abstract class CommandUnit extends Unit<CommandBase> implements SideProvi
 
     public abstract @Nullable WorldUnit world();
 
-    public <T> @NotNull T argument(@NotNull String name, @NotNull DataBase<T> data) {
+    public <T> @Nullable T argument(@NotNull String name, @NotNull Feature.Identity<? extends DataBase<T>> data) {
         Objects.requireNonNull(name, "name");
         Objects.requireNonNull(data, "data");
+        DataBase<T> resolved = data.orElse(null);
+        if (resolved == null) {
+            return null;
+        }
         Object argument = arguments.get(name);
         if (argument == null) {
-            throw new IllegalArgumentException("Argument '" + name + "' is not available in this command");
+            return null;
         }
         String text = argument instanceof String string ? string : argument.toString();
-        return data.fromString(text).orElseThrow(() -> new IllegalStateException("Invalid value for argument '" + name + "': " + text));
+        return resolved.fromString(text).orElse(null);
     }
 
     public abstract void send(@NotNull Text text);

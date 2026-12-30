@@ -10,10 +10,12 @@ import java.util.function.Supplier;
 
 public abstract class EntityBase extends Feature<EntityBase, EntityUnit> implements LootProvider, VaultFactory<EntityUnit>, RendererProvider<Graphics3D, EntityUnit>, TickerProvider<EntityUnit>, DataInitializer {
 
-    public EntityBase() {}
+    public EntityBase(@NotNull Identity<?> identity) {
+        super(identity);
+    }
 
-    public EntityBase(@NotNull Supplier<Role> role) {
-        super(role);
+    public EntityBase(@NotNull Identity<?> identity, @NotNull Supplier<Role> role) {
+        super(identity, role);
     }
 
     @Override

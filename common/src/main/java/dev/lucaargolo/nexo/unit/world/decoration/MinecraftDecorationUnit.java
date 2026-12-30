@@ -34,7 +34,7 @@ public final class MinecraftDecorationUnit extends DecorationUnit {
             @Nullable WorldUnit world,
             @Nullable Vector3i position
     ) {
-        super(nexo, feature, role);
+        super(nexo.minecraft(), feature, role);
         this.nexo = nexo;
         this.world = world;
         this.position = position != null ? new Vector3i(position) : null;

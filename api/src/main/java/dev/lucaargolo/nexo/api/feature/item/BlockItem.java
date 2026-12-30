@@ -16,31 +16,46 @@ import java.util.Map;
 
 public class BlockItem extends ItemBase {
 
-    private final @Nullable ItemCategoryBase category;
-    private final @Nullable Renderer<Graphics3D, ItemUnit> renderer;
+    private final @NotNull Identity<? extends BlockBase> block;
+    private final @Nullable Identity<? extends ItemCategoryBase> category;
+    private @Nullable BlockBase resolvedBlock;
+    private @Nullable Renderer<Graphics3D, ItemUnit> renderer;
 
-    public BlockItem(@NotNull BlockBase block, @Nullable ItemCategoryBase category) {
-        this(block, category, null);
+    public BlockItem(@NotNull Identity<?> identity, @NotNull Identity<? extends BlockBase> block, @Nullable Identity<? extends ItemCategoryBase> category) {
+        this(identity, block, category, null);
     }
 
-    public BlockItem(@NotNull BlockBase block, @Nullable ItemCategoryBase category, @Nullable ItemBase template) {
-        super(() -> new BlockItemRole(block), template);
-        this.renderer = renderer(block.renderer());
+    public BlockItem(
+            @NotNull Identity<?> identity,
+            @NotNull Identity<? extends BlockBase> block,
+            @Nullable Identity<? extends ItemCategoryBase> category,
+            @Nullable Identity<? extends ItemBase> template
+    ) {
+        super(identity, () -> {
+            BlockBase resolved = block.orElse(null);
+            return resolved != null ? new BlockItemRole(resolved) : null;
+        }, template);
+        this.block = block;
         this.category = category;
     }
 
     @Override
     public @Nullable ItemCategoryBase category() {
-        return category;
+        return category != null ? category.orElse(null) : null;
     }
 
     @Override
     public @Nullable Renderer<Graphics3D, ItemUnit> renderer() {
-        return renderer;
+        BlockBase current = this.block.orElse(null);
+        if (current != this.resolvedBlock) {
+            this.resolvedBlock = current;
+            this.renderer = current != null ? renderer(current.renderer()) : null;
+        }
+        return this.renderer;
     }
 
     @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
+    public @NotNull List<@NotNull Identity<? extends DataBase<?>>> initialData() {
         return List.of();
     }
 
@@ -97,7 +112,7 @@ public class BlockItem extends ItemBase {
         }
 
         protected static @Nullable BlockUnit block(@NotNull ItemUnit unit) {
-            return unit.role() instanceof BlockItemRole(BlockBase block) ? unit.nexo().unit(block) : null;
+            return unit.role() instanceof BlockItemRole(BlockBase block) ? unit.nexo().unit(block.identity()) : null;
         }
     }
 

@@ -2,6 +2,8 @@ package dev.lucaargolo.nexo.api.feature.data;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonPrimitive;
+import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
 
 import java.nio.ByteBuffer;
@@ -11,11 +13,12 @@ import java.util.Optional;
 
 public final class BooleanData extends DataBase.Constrained<Boolean> {
 
-    public static final @NotNull BooleanData BOOLEAN = new BooleanData(false);
+    public static final @NotNull Location LOCATION = Location.of(Nexo.MOD_ID, "boolean");
 
     private final @NotNull Boolean initial;
 
-    public BooleanData(@NotNull Boolean initial) {
+    public BooleanData(@NotNull Identity<?> identity, @NotNull Boolean initial) {
+        super(identity);
         this.initial = initial;
     }
 
@@ -69,6 +72,10 @@ public final class BooleanData extends DataBase.Constrained<Boolean> {
             case "false" -> Optional.of(Boolean.FALSE);
             default -> Optional.empty();
         };
+    }
+
+    public static @NotNull Identity<BooleanData> get(@NotNull Nexo nexo) {
+        return Nexo.<Identity<BooleanData>>type(Identity.class).cast(nexo.getFeature(Type.data(), LOCATION));
     }
 
 }

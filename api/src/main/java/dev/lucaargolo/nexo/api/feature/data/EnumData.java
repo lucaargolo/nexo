@@ -17,11 +17,12 @@ public final class EnumData<E extends Enum<E>> extends DataBase.Constrained<E> {
     private final @NotNull E initial;
     private final @NotNull List<E> values;
 
-    public EnumData(@NotNull Class<E> enumType) {
-        this(enumType, firstConstant(enumType));
+    public EnumData(@NotNull Identity<?> identity, @NotNull Class<E> enumType) {
+        this(identity, enumType, firstConstant(enumType));
     }
 
-    public EnumData(@NotNull Class<E> enumType, @NotNull E initial) {
+    public EnumData(@NotNull Identity<?> identity, @NotNull Class<E> enumType, @NotNull E initial) {
+        super(identity);
         this.enumType = Objects.requireNonNull(enumType, "enumType");
         E[] constants = enumType.getEnumConstants();
         if (constants == null || constants.length == 0) {

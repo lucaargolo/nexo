@@ -13,6 +13,7 @@ import dev.lucaargolo.nexo.api.feature.entity.EntityBase;
 import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
+import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.event.AtlasStitchedEvent;
 import dev.lucaargolo.nexo.event.InjectOnAtlasStitchEvent;
@@ -179,7 +180,7 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
         if (entry == null) {
             return;
         }
-        FluidBase fluid = this.nexo.getFeature(Feature.Type.FLUID, block.location());
+        FluidBase fluid = this.nexo.getFeature(Feature.Type.FLUID, block.location()).orElse(null);
         NeoForgeMinecraftRegistryHandler registryHandler = (NeoForgeMinecraftRegistryHandler) this.nexo.getRegistryHandler();
         this.fluidTypesToRegister.add(event -> event.registerFluidType(createFluidExtensions(fluid), registryHandler.getFluidType(entry)));
         this.blockModels.put(NexoMinecraft.rl(block.location()), () -> BlockModel.fromString("{\"textures\":{\"particle\":\"minecraft:block/water_still\"}}"));
@@ -257,13 +258,17 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
 
             @Override
             public int getTintColor() {
-                return (fluid != null ? fluid.color(NeoForgeMinecraftRenderingHandler.this.nexo.unit(fluid)) : DEFAULT_WATER_TINT).argb();
+                FluidUnit unit = fluid != null ? NeoForgeMinecraftRenderingHandler.this.nexo.unit(fluid.identity()) : null;
+                return (fluid != null && unit != null ? fluid.color(unit) : DEFAULT_WATER_TINT).argb();
             }
 
             @Override
             public int getTintColor(@NotNull FluidState state, @NotNull BlockAndTintGetter getter, @NotNull BlockPos pos) {
                 if (fluid != null) {
-                    return fluid.color(NeoForgeMinecraftRenderingHandler.this.nexo.unit(fluid)).argb();
+                    FluidUnit unit = NeoForgeMinecraftRenderingHandler.this.nexo.unit(fluid.identity());
+                    if (unit != null) {
+                        return fluid.color(unit).argb();
+                    }
                 }
                 return BiomeColors.getAverageWaterColor(getter, pos);
             }

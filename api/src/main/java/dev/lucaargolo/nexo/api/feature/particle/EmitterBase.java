@@ -15,10 +15,12 @@ import java.util.random.RandomGenerator;
 
 public abstract class EmitterBase extends Feature<EmitterBase, EmitterUnit> {
 
-    public EmitterBase() {}
+    public EmitterBase(@NotNull Feature.Identity<?> identity) {
+        super(identity);
+    }
 
-    public EmitterBase(@NotNull Supplier<Role> role) {
-        super(role);
+    public EmitterBase(@NotNull Feature.Identity<?> identity, @NotNull Supplier<Role> role) {
+        super(identity, role);
     }
 
     @Override
@@ -68,7 +70,7 @@ public abstract class EmitterBase extends Feature<EmitterBase, EmitterUnit> {
         return List.of();
     }
 
-    public @NotNull List<@NotNull EmitterBase> children() {
+    public @NotNull List<Feature.@NotNull Identity<? extends EmitterBase>> children() {
         return List.of();
     }
 

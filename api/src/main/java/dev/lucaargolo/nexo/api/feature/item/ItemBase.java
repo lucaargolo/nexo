@@ -19,28 +19,30 @@ import java.util.function.Supplier;
 
 public abstract class ItemBase extends Feature<ItemBase, ItemUnit> implements ItemProvider, VaultFactory<ItemUnit>, RendererProvider<Graphics3D, ItemUnit>, TickerProvider<ItemUnit>, DataInitializer {
 
-    private final @Nullable ItemBase template;
+    private final @Nullable Identity<? extends ItemBase> template;
 
-    public ItemBase() {
+    public ItemBase(@NotNull Identity<?> identity) {
+        super(identity);
         this.template = null;
     }
 
-    public ItemBase(@Nullable ItemBase template) {
+    public ItemBase(@NotNull Identity<?> identity, @Nullable Identity<? extends ItemBase> template) {
+        super(identity);
         this.template = template;
     }
 
-    public ItemBase(@NotNull Supplier<Role> role) {
-        super(role);
+    public ItemBase(@NotNull Identity<?> identity, @NotNull Supplier<Role> role) {
+        super(identity, role);
         this.template = null;
     }
 
-    public ItemBase(@NotNull Supplier<Role> role, @Nullable ItemBase template) {
-        super(role);
+    public ItemBase(@NotNull Identity<?> identity, @NotNull Supplier<Role> role, @Nullable Identity<? extends ItemBase> template) {
+        super(identity, role);
         this.template = template;
     }
 
     public @Nullable ItemBase template() {
-        return this.template;
+        return this.template != null ? this.template.orElse(null) : null;
     }
 
     @Override
@@ -68,27 +70,33 @@ public abstract class ItemBase extends Feature<ItemBase, ItemUnit> implements It
     public void appendTooltip(@NotNull ItemUnit item, @NotNull List<@NotNull Text> tooltip) {}
 
     public int maxAmount() {
-        return this.template != null ? this.template.maxAmount() : 64;
+        ItemBase template = template();
+        return template != null ? template.maxAmount() : 64;
     }
 
     public int durability() {
-        return this.template != null ? this.template.durability() : 0;
+        ItemBase template = template();
+        return template != null ? template.durability() : 0;
     }
 
     public @Nullable Key<Key.ItemRarity> rarity() {
-        return this.template != null ? this.template.rarity() : null;
+        ItemBase template = template();
+        return template != null ? template.rarity() : null;
     }
 
     public boolean fireproof() {
-        return this.template != null && this.template.fireproof();
+        ItemBase template = template();
+        return template != null && template.fireproof();
     }
 
     public @Nullable ItemBase remainder() {
-        return this.template != null ? this.template.remainder() : null;
+        ItemBase template = template();
+        return template != null ? template.remainder() : null;
     }
 
     public float extractability(@NotNull ItemUnit item, @Nullable EntityUnit entity, @NotNull BlockUnit block) {
-        return this.template != null ? this.template.extractability(item, entity, block) : 1.0F;
+        ItemBase template = template();
+        return template != null ? template.extractability(item, entity, block) : 1.0F;
     }
 
 }

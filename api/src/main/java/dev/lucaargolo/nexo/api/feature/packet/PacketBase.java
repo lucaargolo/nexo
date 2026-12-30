@@ -12,22 +12,28 @@ import java.util.function.Supplier;
 
 public abstract class PacketBase<D, R extends PacketReceiver> extends Feature<PacketBase<D, R>, PacketUnit<D, R>> {
 
-    private final @NotNull DataBase<D> data;
+    private final @NotNull Feature.Identity<? extends DataBase<D>> data;
     private final @NotNull Class<R> receiverType;
 
-    protected PacketBase(@NotNull DataBase<D> data, @NotNull Class<R> receiverType) {
+    protected PacketBase(@NotNull Feature.Identity<?> identity, @NotNull Feature.Identity<? extends DataBase<D>> data, @NotNull Class<R> receiverType) {
+        super(identity);
         this.data = data;
         this.receiverType = receiverType;
     }
 
-    protected PacketBase(@NotNull Supplier<Role> role, @NotNull DataBase<D> data, @NotNull Class<R> receiverType) {
-        super(role);
+    protected PacketBase(
+            @NotNull Feature.Identity<?> identity,
+            @NotNull Supplier<Role> role,
+            @NotNull Feature.Identity<? extends DataBase<D>> data,
+            @NotNull Class<R> receiverType
+    ) {
+        super(identity, role);
         this.data = data;
         this.receiverType = receiverType;
     }
 
     public final @NotNull DataBase<D> data() {
-        return data;
+        return data.get();
     }
 
     public final @NotNull Class<R> receiverType() {
@@ -39,16 +45,20 @@ public abstract class PacketBase<D, R extends PacketReceiver> extends Feature<Pa
         return Type.packet();
     }
 
+    public final @NotNull Feature.Identity<? extends DataBase<D>> dataIdentity() {
+        return data;
+    }
+
     public abstract void handle(@NotNull PacketUnit<D, R> unit, @NotNull R receiver);
 
     @ApiStatus.Internal
     public final @NotNull ByteBuffer encode(@NotNull D value) {
-        return data.write(value);
+        return this.data().write(value);
     }
 
     @ApiStatus.Internal
     public final @NotNull D decode(@NotNull ByteBuffer encoded) {
-        return data.read(encoded);
+        return this.data().read(encoded);
     }
 
     @ApiStatus.Internal

@@ -15,8 +15,8 @@ import org.jetbrains.annotations.Nullable;
 public abstract class RecipeUnit extends Unit<RecipeBase> implements DataProvider<RecipeUnit>, VaultProvider {
 
     @ApiStatus.Internal
-    protected RecipeUnit(@NotNull Nexo nexo, @NotNull RecipeBase feature, @Nullable Role role) {
-        super(nexo, feature, role);
+    protected RecipeUnit(@NotNull Nexo.Platform platform, @NotNull RecipeBase feature, @Nullable Role role) {
+        super(platform, feature, role);
     }
 
     public abstract @Nullable WorldUnit world();

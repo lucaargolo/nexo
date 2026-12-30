@@ -25,21 +25,22 @@ public class SimpleRecipe extends RecipeBase {
 
     private final @NotNull Map<@NotNull Class<? extends Unit<?>>, @NotNull Map<@NotNull String, @NotNull Function<RecipeUnit, Vault.Slotted<?>>>> vaults;
     private final @NotNull List<@NotNull Tag> tags;
-    private final @NotNull List<@NotNull DataBase<?>> initialData;
+    private final @NotNull List<@NotNull Identity<? extends DataBase<?>>> initialData;
     private final @Nullable Ticker<RecipeUnit> ticker;
     private final @NotNull BiPredicate<@NotNull RecipeUnit, @Nullable WorldUnit> matcher;
     private final @NotNull CraftAction crafter;
 
     protected SimpleRecipe(
+            @NotNull Identity<?> identity,
             @NotNull Supplier<Role> role,
             @NotNull Map<@NotNull Class<? extends Unit<?>>, @NotNull Map<@NotNull String, @NotNull Function<RecipeUnit, Vault.Slotted<?>>>> vaults,
             @NotNull List<@NotNull Tag> tags,
-            @NotNull List<@NotNull DataBase<?>> initialData,
+            @NotNull List<@NotNull Identity<? extends DataBase<?>>> initialData,
             @Nullable Ticker<RecipeUnit> ticker,
             @NotNull BiPredicate<@NotNull RecipeUnit, @Nullable WorldUnit> matcher,
             @NotNull CraftAction crafter
     ) {
-        super(role);
+        super(identity, role);
         this.vaults = vaults;
         this.tags = List.copyOf(tags);
         this.initialData = List.copyOf(initialData);
@@ -58,7 +59,7 @@ public class SimpleRecipe extends RecipeBase {
     }
 
     @Override
-    public @NotNull List<@NotNull DataBase<?>> initialData() {
+    public @NotNull List<@NotNull Identity<? extends DataBase<?>>> initialData() {
         return this.initialData;
     }
 
@@ -102,7 +103,7 @@ public class SimpleRecipe extends RecipeBase {
         private final @NotNull Supplier<Role> role;
         private final @NotNull Map<@NotNull Class<? extends Unit<?>>, @NotNull Map<@NotNull String, @NotNull Function<RecipeUnit, Vault.Slotted<?>>>> vaults = new LinkedHashMap<>();
         private final @NotNull List<@NotNull Tag> tags = new ArrayList<>();
-        private final @NotNull List<@NotNull DataBase<?>> initialData = new ArrayList<>();
+        private final @NotNull List<@NotNull Identity<? extends DataBase<?>>> initialData = new ArrayList<>();
         private @Nullable Ticker<RecipeUnit> ticker;
         private @Nullable BiPredicate<@NotNull RecipeUnit, @Nullable WorldUnit> matcher;
         private @Nullable CraftAction crafter;
@@ -133,7 +134,7 @@ public class SimpleRecipe extends RecipeBase {
             return this;
         }
 
-        public @NotNull Builder data(@NotNull DataBase<?> data) {
+        public @NotNull Builder data(@NotNull Identity<? extends DataBase<?>> data) {
             this.initialData.add(Objects.requireNonNull(data, "data"));
             return this;
         }
@@ -148,7 +149,7 @@ public class SimpleRecipe extends RecipeBase {
             return this;
         }
 
-        public @NotNull SimpleRecipe build() {
+        public @NotNull SimpleRecipe build(@NotNull Identity<?> identity) {
             if (this.matcher == null) {
                 throw new IllegalStateException("Recipe matcher must be configured");
             }
@@ -157,7 +158,7 @@ public class SimpleRecipe extends RecipeBase {
             }
             Map<Class<? extends Unit<?>>, Map<String, Function<RecipeUnit, Vault.Slotted<?>>>> frozenVaults = new LinkedHashMap<>();
             this.vaults.forEach((type, map) -> frozenVaults.put(type, Collections.unmodifiableMap(new LinkedHashMap<>(map))));
-            return new SimpleRecipe(this.role, Collections.unmodifiableMap(frozenVaults), this.tags, this.initialData, this.ticker, this.matcher, this.crafter);
+            return new SimpleRecipe(identity, this.role, Collections.unmodifiableMap(frozenVaults), this.tags, this.initialData, this.ticker, this.matcher, this.crafter);
         }
 
     }

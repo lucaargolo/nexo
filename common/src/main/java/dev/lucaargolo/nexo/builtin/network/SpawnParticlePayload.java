@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.builtin.network;
 
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.data.BooleanData;
@@ -43,20 +44,21 @@ public record SpawnParticlePayload(
             0L
     );
 
-    public static @NotNull DataBase<SpawnParticlePayload> data() {
+    public static @NotNull DataBase<SpawnParticlePayload> data(@NotNull Feature.Identity<?> identity) {
+        Nexo nexo = identity.nexo();
         return SimpleData.builder(INITIAL)
-                .field("particle", SimpleData.LOCATION, SpawnParticlePayload::particle)
-                .field("pos", SimpleData.VECTOR3D, SpawnParticlePayload::pos)
-                .field("velocity", SimpleData.VECTOR3D, SpawnParticlePayload::velocity)
-                .field("count", IntegerData.INT, SpawnParticlePayload::count)
-                .field("spread", SimpleData.VECTOR3D, SpawnParticlePayload::spread)
-                .field("force", BooleanData.BOOLEAN, SpawnParticlePayload::force)
-                .field("color", ColorData.COLOR, SpawnParticlePayload::color)
-                .field("scale", SimpleData.VECTOR3F, SpawnParticlePayload::scale)
-                .field("lifetime", IntegerData.INT, SpawnParticlePayload::lifetime)
-                .field("seed", LongData.LONG, SpawnParticlePayload::seed)
+                .field("particle", SimpleData.location(nexo), SpawnParticlePayload::particle)
+                .field("pos", SimpleData.vector3d(nexo), SpawnParticlePayload::pos)
+                .field("velocity", SimpleData.vector3d(nexo), SpawnParticlePayload::velocity)
+                .field("count", IntegerData.get(nexo), SpawnParticlePayload::count)
+                .field("spread", SimpleData.vector3d(nexo), SpawnParticlePayload::spread)
+                .field("force", BooleanData.get(nexo), SpawnParticlePayload::force)
+                .field("color", ColorData.get(nexo), SpawnParticlePayload::color)
+                .field("scale", SimpleData.vector3f(nexo), SpawnParticlePayload::scale)
+                .field("lifetime", IntegerData.get(nexo), SpawnParticlePayload::lifetime)
+                .field("seed", LongData.get(nexo), SpawnParticlePayload::seed)
                 .apply(SpawnParticlePayload::new)
-                .build();
+                .build(identity);
     }
 
     public static @NotNull SpawnParticlePayload from(@NotNull MinecraftParticleUnit unit, int count, @NotNull Vector3d spread, boolean force) {

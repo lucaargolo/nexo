@@ -1,5 +1,6 @@
 package dev.lucaargolo.nexo.builtin.network;
 
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.NexoMinecraft;
 import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.data.BooleanData;
@@ -24,15 +25,16 @@ public record SpawnEmitterPayload(@NotNull UUID id, @NotNull Location emitter, @
             false
     );
 
-    public static @NotNull DataBase<SpawnEmitterPayload> data() {
+    public static @NotNull DataBase<SpawnEmitterPayload> data(@NotNull Feature.Identity<?> identity) {
+        Nexo nexo = identity.nexo();
         return SimpleData.builder(INITIAL)
-                .field("id", SimpleData.UUID, SpawnEmitterPayload::id)
-                .field("emitter", SimpleData.LOCATION, SpawnEmitterPayload::emitter)
-                .field("pos", SimpleData.VECTOR3D, SpawnEmitterPayload::pos)
-                .field("attachedEntityId", IntegerData.INT, SpawnEmitterPayload::attachedEntityId)
-                .field("force", BooleanData.BOOLEAN, SpawnEmitterPayload::force)
+                .field("id", SimpleData.uuid(nexo), SpawnEmitterPayload::id)
+                .field("emitter", SimpleData.location(nexo), SpawnEmitterPayload::emitter)
+                .field("pos", SimpleData.vector3d(nexo), SpawnEmitterPayload::pos)
+                .field("attachedEntityId", IntegerData.get(nexo), SpawnEmitterPayload::attachedEntityId)
+                .field("force", BooleanData.get(nexo), SpawnEmitterPayload::force)
                 .apply(SpawnEmitterPayload::new)
-                .build();
+                .build(identity);
     }
 
     public static void handle(@NotNull PacketUnit<SpawnEmitterPayload, EntityUnit> unit, @NotNull EntityUnit receiver) {

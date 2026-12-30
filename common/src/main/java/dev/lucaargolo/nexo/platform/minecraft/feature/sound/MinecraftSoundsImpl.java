@@ -6,7 +6,6 @@ import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.sound.MinecraftSounds;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 public final class MinecraftSoundsImpl implements MinecraftSounds {
 
@@ -17,8061 +16,8061 @@ public final class MinecraftSoundsImpl implements MinecraftSounds {
     }
 
     @Override
-    public @Nullable SoundBase ambientBasaltDeltasAdditions() {
+    public @NotNull Feature.Identity<SoundBase> ambientBasaltDeltasAdditions() {
         return get("ambient.basalt_deltas.additions");
     }
 
     @Override
-    public @Nullable SoundBase ambientBasaltDeltasLoop() {
+    public @NotNull Feature.Identity<SoundBase> ambientBasaltDeltasLoop() {
         return get("ambient.basalt_deltas.loop");
     }
 
     @Override
-    public @Nullable SoundBase ambientBasaltDeltasMood() {
+    public @NotNull Feature.Identity<SoundBase> ambientBasaltDeltasMood() {
         return get("ambient.basalt_deltas.mood");
     }
 
     @Override
-    public @Nullable SoundBase ambientCave() {
+    public @NotNull Feature.Identity<SoundBase> ambientCave() {
         return get("ambient.cave");
     }
 
     @Override
-    public @Nullable SoundBase ambientCrimsonForestAdditions() {
+    public @NotNull Feature.Identity<SoundBase> ambientCrimsonForestAdditions() {
         return get("ambient.crimson_forest.additions");
     }
 
     @Override
-    public @Nullable SoundBase ambientCrimsonForestLoop() {
+    public @NotNull Feature.Identity<SoundBase> ambientCrimsonForestLoop() {
         return get("ambient.crimson_forest.loop");
     }
 
     @Override
-    public @Nullable SoundBase ambientCrimsonForestMood() {
+    public @NotNull Feature.Identity<SoundBase> ambientCrimsonForestMood() {
         return get("ambient.crimson_forest.mood");
     }
 
     @Override
-    public @Nullable SoundBase ambientNetherWastesAdditions() {
+    public @NotNull Feature.Identity<SoundBase> ambientNetherWastesAdditions() {
         return get("ambient.nether_wastes.additions");
     }
 
     @Override
-    public @Nullable SoundBase ambientNetherWastesLoop() {
+    public @NotNull Feature.Identity<SoundBase> ambientNetherWastesLoop() {
         return get("ambient.nether_wastes.loop");
     }
 
     @Override
-    public @Nullable SoundBase ambientNetherWastesMood() {
+    public @NotNull Feature.Identity<SoundBase> ambientNetherWastesMood() {
         return get("ambient.nether_wastes.mood");
     }
 
     @Override
-    public @Nullable SoundBase ambientSoulSandValleyAdditions() {
+    public @NotNull Feature.Identity<SoundBase> ambientSoulSandValleyAdditions() {
         return get("ambient.soul_sand_valley.additions");
     }
 
     @Override
-    public @Nullable SoundBase ambientSoulSandValleyLoop() {
+    public @NotNull Feature.Identity<SoundBase> ambientSoulSandValleyLoop() {
         return get("ambient.soul_sand_valley.loop");
     }
 
     @Override
-    public @Nullable SoundBase ambientSoulSandValleyMood() {
+    public @NotNull Feature.Identity<SoundBase> ambientSoulSandValleyMood() {
         return get("ambient.soul_sand_valley.mood");
     }
 
     @Override
-    public @Nullable SoundBase ambientUnderwaterEnter() {
+    public @NotNull Feature.Identity<SoundBase> ambientUnderwaterEnter() {
         return get("ambient.underwater.enter");
     }
 
     @Override
-    public @Nullable SoundBase ambientUnderwaterExit() {
+    public @NotNull Feature.Identity<SoundBase> ambientUnderwaterExit() {
         return get("ambient.underwater.exit");
     }
 
     @Override
-    public @Nullable SoundBase ambientUnderwaterLoop() {
+    public @NotNull Feature.Identity<SoundBase> ambientUnderwaterLoop() {
         return get("ambient.underwater.loop");
     }
 
     @Override
-    public @Nullable SoundBase ambientUnderwaterLoopAdditions() {
+    public @NotNull Feature.Identity<SoundBase> ambientUnderwaterLoopAdditions() {
         return get("ambient.underwater.loop.additions");
     }
 
     @Override
-    public @Nullable SoundBase ambientUnderwaterLoopAdditionsRare() {
+    public @NotNull Feature.Identity<SoundBase> ambientUnderwaterLoopAdditionsRare() {
         return get("ambient.underwater.loop.additions.rare");
     }
 
     @Override
-    public @Nullable SoundBase ambientUnderwaterLoopAdditionsUltraRare() {
+    public @NotNull Feature.Identity<SoundBase> ambientUnderwaterLoopAdditionsUltraRare() {
         return get("ambient.underwater.loop.additions.ultra_rare");
     }
 
     @Override
-    public @Nullable SoundBase ambientWarpedForestAdditions() {
+    public @NotNull Feature.Identity<SoundBase> ambientWarpedForestAdditions() {
         return get("ambient.warped_forest.additions");
     }
 
     @Override
-    public @Nullable SoundBase ambientWarpedForestLoop() {
+    public @NotNull Feature.Identity<SoundBase> ambientWarpedForestLoop() {
         return get("ambient.warped_forest.loop");
     }
 
     @Override
-    public @Nullable SoundBase ambientWarpedForestMood() {
+    public @NotNull Feature.Identity<SoundBase> ambientWarpedForestMood() {
         return get("ambient.warped_forest.mood");
     }
 
     @Override
-    public @Nullable SoundBase blockAmethystBlockBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockAmethystBlockBreak() {
         return get("block.amethyst_block.break");
     }
 
     @Override
-    public @Nullable SoundBase blockAmethystBlockChime() {
+    public @NotNull Feature.Identity<SoundBase> blockAmethystBlockChime() {
         return get("block.amethyst_block.chime");
     }
 
     @Override
-    public @Nullable SoundBase blockAmethystBlockFall() {
+    public @NotNull Feature.Identity<SoundBase> blockAmethystBlockFall() {
         return get("block.amethyst_block.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockAmethystBlockHit() {
+    public @NotNull Feature.Identity<SoundBase> blockAmethystBlockHit() {
         return get("block.amethyst_block.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockAmethystBlockPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockAmethystBlockPlace() {
         return get("block.amethyst_block.place");
     }
 
     @Override
-    public @Nullable SoundBase blockAmethystBlockResonate() {
+    public @NotNull Feature.Identity<SoundBase> blockAmethystBlockResonate() {
         return get("block.amethyst_block.resonate");
     }
 
     @Override
-    public @Nullable SoundBase blockAmethystBlockStep() {
+    public @NotNull Feature.Identity<SoundBase> blockAmethystBlockStep() {
         return get("block.amethyst_block.step");
     }
 
     @Override
-    public @Nullable SoundBase blockAmethystClusterBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockAmethystClusterBreak() {
         return get("block.amethyst_cluster.break");
     }
 
     @Override
-    public @Nullable SoundBase blockAmethystClusterFall() {
+    public @NotNull Feature.Identity<SoundBase> blockAmethystClusterFall() {
         return get("block.amethyst_cluster.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockAmethystClusterHit() {
+    public @NotNull Feature.Identity<SoundBase> blockAmethystClusterHit() {
         return get("block.amethyst_cluster.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockAmethystClusterPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockAmethystClusterPlace() {
         return get("block.amethyst_cluster.place");
     }
 
     @Override
-    public @Nullable SoundBase blockAmethystClusterStep() {
+    public @NotNull Feature.Identity<SoundBase> blockAmethystClusterStep() {
         return get("block.amethyst_cluster.step");
     }
 
     @Override
-    public @Nullable SoundBase blockAncientDebrisBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockAncientDebrisBreak() {
         return get("block.ancient_debris.break");
     }
 
     @Override
-    public @Nullable SoundBase blockAncientDebrisFall() {
+    public @NotNull Feature.Identity<SoundBase> blockAncientDebrisFall() {
         return get("block.ancient_debris.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockAncientDebrisHit() {
+    public @NotNull Feature.Identity<SoundBase> blockAncientDebrisHit() {
         return get("block.ancient_debris.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockAncientDebrisPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockAncientDebrisPlace() {
         return get("block.ancient_debris.place");
     }
 
     @Override
-    public @Nullable SoundBase blockAncientDebrisStep() {
+    public @NotNull Feature.Identity<SoundBase> blockAncientDebrisStep() {
         return get("block.ancient_debris.step");
     }
 
     @Override
-    public @Nullable SoundBase blockAnvilBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockAnvilBreak() {
         return get("block.anvil.break");
     }
 
     @Override
-    public @Nullable SoundBase blockAnvilDestroy() {
+    public @NotNull Feature.Identity<SoundBase> blockAnvilDestroy() {
         return get("block.anvil.destroy");
     }
 
     @Override
-    public @Nullable SoundBase blockAnvilFall() {
+    public @NotNull Feature.Identity<SoundBase> blockAnvilFall() {
         return get("block.anvil.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockAnvilHit() {
+    public @NotNull Feature.Identity<SoundBase> blockAnvilHit() {
         return get("block.anvil.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockAnvilLand() {
+    public @NotNull Feature.Identity<SoundBase> blockAnvilLand() {
         return get("block.anvil.land");
     }
 
     @Override
-    public @Nullable SoundBase blockAnvilPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockAnvilPlace() {
         return get("block.anvil.place");
     }
 
     @Override
-    public @Nullable SoundBase blockAnvilStep() {
+    public @NotNull Feature.Identity<SoundBase> blockAnvilStep() {
         return get("block.anvil.step");
     }
 
     @Override
-    public @Nullable SoundBase blockAnvilUse() {
+    public @NotNull Feature.Identity<SoundBase> blockAnvilUse() {
         return get("block.anvil.use");
     }
 
     @Override
-    public @Nullable SoundBase blockAzaleaBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockAzaleaBreak() {
         return get("block.azalea.break");
     }
 
     @Override
-    public @Nullable SoundBase blockAzaleaFall() {
+    public @NotNull Feature.Identity<SoundBase> blockAzaleaFall() {
         return get("block.azalea.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockAzaleaHit() {
+    public @NotNull Feature.Identity<SoundBase> blockAzaleaHit() {
         return get("block.azalea.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockAzaleaPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockAzaleaPlace() {
         return get("block.azalea.place");
     }
 
     @Override
-    public @Nullable SoundBase blockAzaleaStep() {
+    public @NotNull Feature.Identity<SoundBase> blockAzaleaStep() {
         return get("block.azalea.step");
     }
 
     @Override
-    public @Nullable SoundBase blockAzaleaLeavesBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockAzaleaLeavesBreak() {
         return get("block.azalea_leaves.break");
     }
 
     @Override
-    public @Nullable SoundBase blockAzaleaLeavesFall() {
+    public @NotNull Feature.Identity<SoundBase> blockAzaleaLeavesFall() {
         return get("block.azalea_leaves.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockAzaleaLeavesHit() {
+    public @NotNull Feature.Identity<SoundBase> blockAzaleaLeavesHit() {
         return get("block.azalea_leaves.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockAzaleaLeavesPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockAzaleaLeavesPlace() {
         return get("block.azalea_leaves.place");
     }
 
     @Override
-    public @Nullable SoundBase blockAzaleaLeavesStep() {
+    public @NotNull Feature.Identity<SoundBase> blockAzaleaLeavesStep() {
         return get("block.azalea_leaves.step");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooBreak() {
         return get("block.bamboo.break");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooFall() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooFall() {
         return get("block.bamboo.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooHit() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooHit() {
         return get("block.bamboo.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooPlace() {
         return get("block.bamboo.place");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooStep() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooStep() {
         return get("block.bamboo.step");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooSaplingBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooSaplingBreak() {
         return get("block.bamboo_sapling.break");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooSaplingHit() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooSaplingHit() {
         return get("block.bamboo_sapling.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooSaplingPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooSaplingPlace() {
         return get("block.bamboo_sapling.place");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooWoodBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooWoodBreak() {
         return get("block.bamboo_wood.break");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooWoodFall() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooWoodFall() {
         return get("block.bamboo_wood.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooWoodHit() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooWoodHit() {
         return get("block.bamboo_wood.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooWoodPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooWoodPlace() {
         return get("block.bamboo_wood.place");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooWoodStep() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooWoodStep() {
         return get("block.bamboo_wood.step");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooWoodButtonClickOff() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooWoodButtonClickOff() {
         return get("block.bamboo_wood_button.click_off");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooWoodButtonClickOn() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooWoodButtonClickOn() {
         return get("block.bamboo_wood_button.click_on");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooWoodDoorClose() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooWoodDoorClose() {
         return get("block.bamboo_wood_door.close");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooWoodDoorOpen() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooWoodDoorOpen() {
         return get("block.bamboo_wood_door.open");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooWoodFenceGateClose() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooWoodFenceGateClose() {
         return get("block.bamboo_wood_fence_gate.close");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooWoodFenceGateOpen() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooWoodFenceGateOpen() {
         return get("block.bamboo_wood_fence_gate.open");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooWoodHangingSignBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooWoodHangingSignBreak() {
         return get("block.bamboo_wood_hanging_sign.break");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooWoodHangingSignFall() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooWoodHangingSignFall() {
         return get("block.bamboo_wood_hanging_sign.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooWoodHangingSignHit() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooWoodHangingSignHit() {
         return get("block.bamboo_wood_hanging_sign.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooWoodHangingSignPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooWoodHangingSignPlace() {
         return get("block.bamboo_wood_hanging_sign.place");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooWoodHangingSignStep() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooWoodHangingSignStep() {
         return get("block.bamboo_wood_hanging_sign.step");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooWoodPressurePlateClickOff() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooWoodPressurePlateClickOff() {
         return get("block.bamboo_wood_pressure_plate.click_off");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooWoodPressurePlateClickOn() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooWoodPressurePlateClickOn() {
         return get("block.bamboo_wood_pressure_plate.click_on");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooWoodTrapdoorClose() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooWoodTrapdoorClose() {
         return get("block.bamboo_wood_trapdoor.close");
     }
 
     @Override
-    public @Nullable SoundBase blockBambooWoodTrapdoorOpen() {
+    public @NotNull Feature.Identity<SoundBase> blockBambooWoodTrapdoorOpen() {
         return get("block.bamboo_wood_trapdoor.open");
     }
 
     @Override
-    public @Nullable SoundBase blockBarrelClose() {
+    public @NotNull Feature.Identity<SoundBase> blockBarrelClose() {
         return get("block.barrel.close");
     }
 
     @Override
-    public @Nullable SoundBase blockBarrelOpen() {
+    public @NotNull Feature.Identity<SoundBase> blockBarrelOpen() {
         return get("block.barrel.open");
     }
 
     @Override
-    public @Nullable SoundBase blockBasaltBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockBasaltBreak() {
         return get("block.basalt.break");
     }
 
     @Override
-    public @Nullable SoundBase blockBasaltFall() {
+    public @NotNull Feature.Identity<SoundBase> blockBasaltFall() {
         return get("block.basalt.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockBasaltHit() {
+    public @NotNull Feature.Identity<SoundBase> blockBasaltHit() {
         return get("block.basalt.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockBasaltPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockBasaltPlace() {
         return get("block.basalt.place");
     }
 
     @Override
-    public @Nullable SoundBase blockBasaltStep() {
+    public @NotNull Feature.Identity<SoundBase> blockBasaltStep() {
         return get("block.basalt.step");
     }
 
     @Override
-    public @Nullable SoundBase blockBeaconActivate() {
+    public @NotNull Feature.Identity<SoundBase> blockBeaconActivate() {
         return get("block.beacon.activate");
     }
 
     @Override
-    public @Nullable SoundBase blockBeaconAmbient() {
+    public @NotNull Feature.Identity<SoundBase> blockBeaconAmbient() {
         return get("block.beacon.ambient");
     }
 
     @Override
-    public @Nullable SoundBase blockBeaconDeactivate() {
+    public @NotNull Feature.Identity<SoundBase> blockBeaconDeactivate() {
         return get("block.beacon.deactivate");
     }
 
     @Override
-    public @Nullable SoundBase blockBeaconPowerSelect() {
+    public @NotNull Feature.Identity<SoundBase> blockBeaconPowerSelect() {
         return get("block.beacon.power_select");
     }
 
     @Override
-    public @Nullable SoundBase blockBeehiveDrip() {
+    public @NotNull Feature.Identity<SoundBase> blockBeehiveDrip() {
         return get("block.beehive.drip");
     }
 
     @Override
-    public @Nullable SoundBase blockBeehiveEnter() {
+    public @NotNull Feature.Identity<SoundBase> blockBeehiveEnter() {
         return get("block.beehive.enter");
     }
 
     @Override
-    public @Nullable SoundBase blockBeehiveExit() {
+    public @NotNull Feature.Identity<SoundBase> blockBeehiveExit() {
         return get("block.beehive.exit");
     }
 
     @Override
-    public @Nullable SoundBase blockBeehiveShear() {
+    public @NotNull Feature.Identity<SoundBase> blockBeehiveShear() {
         return get("block.beehive.shear");
     }
 
     @Override
-    public @Nullable SoundBase blockBeehiveWork() {
+    public @NotNull Feature.Identity<SoundBase> blockBeehiveWork() {
         return get("block.beehive.work");
     }
 
     @Override
-    public @Nullable SoundBase blockBellResonate() {
+    public @NotNull Feature.Identity<SoundBase> blockBellResonate() {
         return get("block.bell.resonate");
     }
 
     @Override
-    public @Nullable SoundBase blockBellUse() {
+    public @NotNull Feature.Identity<SoundBase> blockBellUse() {
         return get("block.bell.use");
     }
 
     @Override
-    public @Nullable SoundBase blockBigDripleafBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockBigDripleafBreak() {
         return get("block.big_dripleaf.break");
     }
 
     @Override
-    public @Nullable SoundBase blockBigDripleafFall() {
+    public @NotNull Feature.Identity<SoundBase> blockBigDripleafFall() {
         return get("block.big_dripleaf.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockBigDripleafHit() {
+    public @NotNull Feature.Identity<SoundBase> blockBigDripleafHit() {
         return get("block.big_dripleaf.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockBigDripleafPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockBigDripleafPlace() {
         return get("block.big_dripleaf.place");
     }
 
     @Override
-    public @Nullable SoundBase blockBigDripleafStep() {
+    public @NotNull Feature.Identity<SoundBase> blockBigDripleafStep() {
         return get("block.big_dripleaf.step");
     }
 
     @Override
-    public @Nullable SoundBase blockBigDripleafTiltDown() {
+    public @NotNull Feature.Identity<SoundBase> blockBigDripleafTiltDown() {
         return get("block.big_dripleaf.tilt_down");
     }
 
     @Override
-    public @Nullable SoundBase blockBigDripleafTiltUp() {
+    public @NotNull Feature.Identity<SoundBase> blockBigDripleafTiltUp() {
         return get("block.big_dripleaf.tilt_up");
     }
 
     @Override
-    public @Nullable SoundBase blockBlastfurnaceFireCrackle() {
+    public @NotNull Feature.Identity<SoundBase> blockBlastfurnaceFireCrackle() {
         return get("block.blastfurnace.fire_crackle");
     }
 
     @Override
-    public @Nullable SoundBase blockBoneBlockBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockBoneBlockBreak() {
         return get("block.bone_block.break");
     }
 
     @Override
-    public @Nullable SoundBase blockBoneBlockFall() {
+    public @NotNull Feature.Identity<SoundBase> blockBoneBlockFall() {
         return get("block.bone_block.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockBoneBlockHit() {
+    public @NotNull Feature.Identity<SoundBase> blockBoneBlockHit() {
         return get("block.bone_block.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockBoneBlockPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockBoneBlockPlace() {
         return get("block.bone_block.place");
     }
 
     @Override
-    public @Nullable SoundBase blockBoneBlockStep() {
+    public @NotNull Feature.Identity<SoundBase> blockBoneBlockStep() {
         return get("block.bone_block.step");
     }
 
     @Override
-    public @Nullable SoundBase blockBrewingStandBrew() {
+    public @NotNull Feature.Identity<SoundBase> blockBrewingStandBrew() {
         return get("block.brewing_stand.brew");
     }
 
     @Override
-    public @Nullable SoundBase blockBubbleColumnBubblePop() {
+    public @NotNull Feature.Identity<SoundBase> blockBubbleColumnBubblePop() {
         return get("block.bubble_column.bubble_pop");
     }
 
     @Override
-    public @Nullable SoundBase blockBubbleColumnUpwardsAmbient() {
+    public @NotNull Feature.Identity<SoundBase> blockBubbleColumnUpwardsAmbient() {
         return get("block.bubble_column.upwards_ambient");
     }
 
     @Override
-    public @Nullable SoundBase blockBubbleColumnUpwardsInside() {
+    public @NotNull Feature.Identity<SoundBase> blockBubbleColumnUpwardsInside() {
         return get("block.bubble_column.upwards_inside");
     }
 
     @Override
-    public @Nullable SoundBase blockBubbleColumnWhirlpoolAmbient() {
+    public @NotNull Feature.Identity<SoundBase> blockBubbleColumnWhirlpoolAmbient() {
         return get("block.bubble_column.whirlpool_ambient");
     }
 
     @Override
-    public @Nullable SoundBase blockBubbleColumnWhirlpoolInside() {
+    public @NotNull Feature.Identity<SoundBase> blockBubbleColumnWhirlpoolInside() {
         return get("block.bubble_column.whirlpool_inside");
     }
 
     @Override
-    public @Nullable SoundBase blockCakeAddCandle() {
+    public @NotNull Feature.Identity<SoundBase> blockCakeAddCandle() {
         return get("block.cake.add_candle");
     }
 
     @Override
-    public @Nullable SoundBase blockCalciteBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockCalciteBreak() {
         return get("block.calcite.break");
     }
 
     @Override
-    public @Nullable SoundBase blockCalciteFall() {
+    public @NotNull Feature.Identity<SoundBase> blockCalciteFall() {
         return get("block.calcite.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockCalciteHit() {
+    public @NotNull Feature.Identity<SoundBase> blockCalciteHit() {
         return get("block.calcite.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockCalcitePlace() {
+    public @NotNull Feature.Identity<SoundBase> blockCalcitePlace() {
         return get("block.calcite.place");
     }
 
     @Override
-    public @Nullable SoundBase blockCalciteStep() {
+    public @NotNull Feature.Identity<SoundBase> blockCalciteStep() {
         return get("block.calcite.step");
     }
 
     @Override
-    public @Nullable SoundBase blockCampfireCrackle() {
+    public @NotNull Feature.Identity<SoundBase> blockCampfireCrackle() {
         return get("block.campfire.crackle");
     }
 
     @Override
-    public @Nullable SoundBase blockCandleAmbient() {
+    public @NotNull Feature.Identity<SoundBase> blockCandleAmbient() {
         return get("block.candle.ambient");
     }
 
     @Override
-    public @Nullable SoundBase blockCandleBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockCandleBreak() {
         return get("block.candle.break");
     }
 
     @Override
-    public @Nullable SoundBase blockCandleExtinguish() {
+    public @NotNull Feature.Identity<SoundBase> blockCandleExtinguish() {
         return get("block.candle.extinguish");
     }
 
     @Override
-    public @Nullable SoundBase blockCandleFall() {
+    public @NotNull Feature.Identity<SoundBase> blockCandleFall() {
         return get("block.candle.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockCandleHit() {
+    public @NotNull Feature.Identity<SoundBase> blockCandleHit() {
         return get("block.candle.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockCandlePlace() {
+    public @NotNull Feature.Identity<SoundBase> blockCandlePlace() {
         return get("block.candle.place");
     }
 
     @Override
-    public @Nullable SoundBase blockCandleStep() {
+    public @NotNull Feature.Identity<SoundBase> blockCandleStep() {
         return get("block.candle.step");
     }
 
     @Override
-    public @Nullable SoundBase blockCaveVinesBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockCaveVinesBreak() {
         return get("block.cave_vines.break");
     }
 
     @Override
-    public @Nullable SoundBase blockCaveVinesFall() {
+    public @NotNull Feature.Identity<SoundBase> blockCaveVinesFall() {
         return get("block.cave_vines.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockCaveVinesHit() {
+    public @NotNull Feature.Identity<SoundBase> blockCaveVinesHit() {
         return get("block.cave_vines.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockCaveVinesPickBerries() {
+    public @NotNull Feature.Identity<SoundBase> blockCaveVinesPickBerries() {
         return get("block.cave_vines.pick_berries");
     }
 
     @Override
-    public @Nullable SoundBase blockCaveVinesPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockCaveVinesPlace() {
         return get("block.cave_vines.place");
     }
 
     @Override
-    public @Nullable SoundBase blockCaveVinesStep() {
+    public @NotNull Feature.Identity<SoundBase> blockCaveVinesStep() {
         return get("block.cave_vines.step");
     }
 
     @Override
-    public @Nullable SoundBase blockChainBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockChainBreak() {
         return get("block.chain.break");
     }
 
     @Override
-    public @Nullable SoundBase blockChainFall() {
+    public @NotNull Feature.Identity<SoundBase> blockChainFall() {
         return get("block.chain.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockChainHit() {
+    public @NotNull Feature.Identity<SoundBase> blockChainHit() {
         return get("block.chain.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockChainPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockChainPlace() {
         return get("block.chain.place");
     }
 
     @Override
-    public @Nullable SoundBase blockChainStep() {
+    public @NotNull Feature.Identity<SoundBase> blockChainStep() {
         return get("block.chain.step");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryLeavesBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryLeavesBreak() {
         return get("block.cherry_leaves.break");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryLeavesFall() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryLeavesFall() {
         return get("block.cherry_leaves.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryLeavesHit() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryLeavesHit() {
         return get("block.cherry_leaves.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryLeavesPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryLeavesPlace() {
         return get("block.cherry_leaves.place");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryLeavesStep() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryLeavesStep() {
         return get("block.cherry_leaves.step");
     }
 
     @Override
-    public @Nullable SoundBase blockCherrySaplingBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockCherrySaplingBreak() {
         return get("block.cherry_sapling.break");
     }
 
     @Override
-    public @Nullable SoundBase blockCherrySaplingFall() {
+    public @NotNull Feature.Identity<SoundBase> blockCherrySaplingFall() {
         return get("block.cherry_sapling.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockCherrySaplingHit() {
+    public @NotNull Feature.Identity<SoundBase> blockCherrySaplingHit() {
         return get("block.cherry_sapling.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockCherrySaplingPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockCherrySaplingPlace() {
         return get("block.cherry_sapling.place");
     }
 
     @Override
-    public @Nullable SoundBase blockCherrySaplingStep() {
+    public @NotNull Feature.Identity<SoundBase> blockCherrySaplingStep() {
         return get("block.cherry_sapling.step");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryWoodBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryWoodBreak() {
         return get("block.cherry_wood.break");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryWoodFall() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryWoodFall() {
         return get("block.cherry_wood.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryWoodHit() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryWoodHit() {
         return get("block.cherry_wood.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryWoodPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryWoodPlace() {
         return get("block.cherry_wood.place");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryWoodStep() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryWoodStep() {
         return get("block.cherry_wood.step");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryWoodButtonClickOff() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryWoodButtonClickOff() {
         return get("block.cherry_wood_button.click_off");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryWoodButtonClickOn() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryWoodButtonClickOn() {
         return get("block.cherry_wood_button.click_on");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryWoodDoorClose() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryWoodDoorClose() {
         return get("block.cherry_wood_door.close");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryWoodDoorOpen() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryWoodDoorOpen() {
         return get("block.cherry_wood_door.open");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryWoodFenceGateClose() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryWoodFenceGateClose() {
         return get("block.cherry_wood_fence_gate.close");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryWoodFenceGateOpen() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryWoodFenceGateOpen() {
         return get("block.cherry_wood_fence_gate.open");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryWoodHangingSignBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryWoodHangingSignBreak() {
         return get("block.cherry_wood_hanging_sign.break");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryWoodHangingSignFall() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryWoodHangingSignFall() {
         return get("block.cherry_wood_hanging_sign.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryWoodHangingSignHit() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryWoodHangingSignHit() {
         return get("block.cherry_wood_hanging_sign.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryWoodHangingSignPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryWoodHangingSignPlace() {
         return get("block.cherry_wood_hanging_sign.place");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryWoodHangingSignStep() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryWoodHangingSignStep() {
         return get("block.cherry_wood_hanging_sign.step");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryWoodPressurePlateClickOff() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryWoodPressurePlateClickOff() {
         return get("block.cherry_wood_pressure_plate.click_off");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryWoodPressurePlateClickOn() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryWoodPressurePlateClickOn() {
         return get("block.cherry_wood_pressure_plate.click_on");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryWoodTrapdoorClose() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryWoodTrapdoorClose() {
         return get("block.cherry_wood_trapdoor.close");
     }
 
     @Override
-    public @Nullable SoundBase blockCherryWoodTrapdoorOpen() {
+    public @NotNull Feature.Identity<SoundBase> blockCherryWoodTrapdoorOpen() {
         return get("block.cherry_wood_trapdoor.open");
     }
 
     @Override
-    public @Nullable SoundBase blockChestClose() {
+    public @NotNull Feature.Identity<SoundBase> blockChestClose() {
         return get("block.chest.close");
     }
 
     @Override
-    public @Nullable SoundBase blockChestLocked() {
+    public @NotNull Feature.Identity<SoundBase> blockChestLocked() {
         return get("block.chest.locked");
     }
 
     @Override
-    public @Nullable SoundBase blockChestOpen() {
+    public @NotNull Feature.Identity<SoundBase> blockChestOpen() {
         return get("block.chest.open");
     }
 
     @Override
-    public @Nullable SoundBase blockChiseledBookshelfBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfBreak() {
         return get("block.chiseled_bookshelf.break");
     }
 
     @Override
-    public @Nullable SoundBase blockChiseledBookshelfFall() {
+    public @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfFall() {
         return get("block.chiseled_bookshelf.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockChiseledBookshelfHit() {
+    public @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfHit() {
         return get("block.chiseled_bookshelf.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockChiseledBookshelfInsert() {
+    public @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfInsert() {
         return get("block.chiseled_bookshelf.insert");
     }
 
     @Override
-    public @Nullable SoundBase blockChiseledBookshelfInsertEnchanted() {
+    public @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfInsertEnchanted() {
         return get("block.chiseled_bookshelf.insert.enchanted");
     }
 
     @Override
-    public @Nullable SoundBase blockChiseledBookshelfPickup() {
+    public @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfPickup() {
         return get("block.chiseled_bookshelf.pickup");
     }
 
     @Override
-    public @Nullable SoundBase blockChiseledBookshelfPickupEnchanted() {
+    public @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfPickupEnchanted() {
         return get("block.chiseled_bookshelf.pickup.enchanted");
     }
 
     @Override
-    public @Nullable SoundBase blockChiseledBookshelfPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfPlace() {
         return get("block.chiseled_bookshelf.place");
     }
 
     @Override
-    public @Nullable SoundBase blockChiseledBookshelfStep() {
+    public @NotNull Feature.Identity<SoundBase> blockChiseledBookshelfStep() {
         return get("block.chiseled_bookshelf.step");
     }
 
     @Override
-    public @Nullable SoundBase blockChorusFlowerDeath() {
+    public @NotNull Feature.Identity<SoundBase> blockChorusFlowerDeath() {
         return get("block.chorus_flower.death");
     }
 
     @Override
-    public @Nullable SoundBase blockChorusFlowerGrow() {
+    public @NotNull Feature.Identity<SoundBase> blockChorusFlowerGrow() {
         return get("block.chorus_flower.grow");
     }
 
     @Override
-    public @Nullable SoundBase blockCobwebBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockCobwebBreak() {
         return get("block.cobweb.break");
     }
 
     @Override
-    public @Nullable SoundBase blockCobwebFall() {
+    public @NotNull Feature.Identity<SoundBase> blockCobwebFall() {
         return get("block.cobweb.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockCobwebHit() {
+    public @NotNull Feature.Identity<SoundBase> blockCobwebHit() {
         return get("block.cobweb.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockCobwebPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockCobwebPlace() {
         return get("block.cobweb.place");
     }
 
     @Override
-    public @Nullable SoundBase blockCobwebStep() {
+    public @NotNull Feature.Identity<SoundBase> blockCobwebStep() {
         return get("block.cobweb.step");
     }
 
     @Override
-    public @Nullable SoundBase blockComparatorClick() {
+    public @NotNull Feature.Identity<SoundBase> blockComparatorClick() {
         return get("block.comparator.click");
     }
 
     @Override
-    public @Nullable SoundBase blockComposterEmpty() {
+    public @NotNull Feature.Identity<SoundBase> blockComposterEmpty() {
         return get("block.composter.empty");
     }
 
     @Override
-    public @Nullable SoundBase blockComposterFill() {
+    public @NotNull Feature.Identity<SoundBase> blockComposterFill() {
         return get("block.composter.fill");
     }
 
     @Override
-    public @Nullable SoundBase blockComposterFillSuccess() {
+    public @NotNull Feature.Identity<SoundBase> blockComposterFillSuccess() {
         return get("block.composter.fill_success");
     }
 
     @Override
-    public @Nullable SoundBase blockComposterReady() {
+    public @NotNull Feature.Identity<SoundBase> blockComposterReady() {
         return get("block.composter.ready");
     }
 
     @Override
-    public @Nullable SoundBase blockConduitActivate() {
+    public @NotNull Feature.Identity<SoundBase> blockConduitActivate() {
         return get("block.conduit.activate");
     }
 
     @Override
-    public @Nullable SoundBase blockConduitAmbient() {
+    public @NotNull Feature.Identity<SoundBase> blockConduitAmbient() {
         return get("block.conduit.ambient");
     }
 
     @Override
-    public @Nullable SoundBase blockConduitAmbientShort() {
+    public @NotNull Feature.Identity<SoundBase> blockConduitAmbientShort() {
         return get("block.conduit.ambient.short");
     }
 
     @Override
-    public @Nullable SoundBase blockConduitAttackTarget() {
+    public @NotNull Feature.Identity<SoundBase> blockConduitAttackTarget() {
         return get("block.conduit.attack.target");
     }
 
     @Override
-    public @Nullable SoundBase blockConduitDeactivate() {
+    public @NotNull Feature.Identity<SoundBase> blockConduitDeactivate() {
         return get("block.conduit.deactivate");
     }
 
     @Override
-    public @Nullable SoundBase blockCopperBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockCopperBreak() {
         return get("block.copper.break");
     }
 
     @Override
-    public @Nullable SoundBase blockCopperFall() {
+    public @NotNull Feature.Identity<SoundBase> blockCopperFall() {
         return get("block.copper.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockCopperHit() {
+    public @NotNull Feature.Identity<SoundBase> blockCopperHit() {
         return get("block.copper.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockCopperPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockCopperPlace() {
         return get("block.copper.place");
     }
 
     @Override
-    public @Nullable SoundBase blockCopperStep() {
+    public @NotNull Feature.Identity<SoundBase> blockCopperStep() {
         return get("block.copper.step");
     }
 
     @Override
-    public @Nullable SoundBase blockCopperBulbBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockCopperBulbBreak() {
         return get("block.copper_bulb.break");
     }
 
     @Override
-    public @Nullable SoundBase blockCopperBulbFall() {
+    public @NotNull Feature.Identity<SoundBase> blockCopperBulbFall() {
         return get("block.copper_bulb.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockCopperBulbHit() {
+    public @NotNull Feature.Identity<SoundBase> blockCopperBulbHit() {
         return get("block.copper_bulb.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockCopperBulbPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockCopperBulbPlace() {
         return get("block.copper_bulb.place");
     }
 
     @Override
-    public @Nullable SoundBase blockCopperBulbStep() {
+    public @NotNull Feature.Identity<SoundBase> blockCopperBulbStep() {
         return get("block.copper_bulb.step");
     }
 
     @Override
-    public @Nullable SoundBase blockCopperBulbTurnOff() {
+    public @NotNull Feature.Identity<SoundBase> blockCopperBulbTurnOff() {
         return get("block.copper_bulb.turn_off");
     }
 
     @Override
-    public @Nullable SoundBase blockCopperBulbTurnOn() {
+    public @NotNull Feature.Identity<SoundBase> blockCopperBulbTurnOn() {
         return get("block.copper_bulb.turn_on");
     }
 
     @Override
-    public @Nullable SoundBase blockCopperDoorClose() {
+    public @NotNull Feature.Identity<SoundBase> blockCopperDoorClose() {
         return get("block.copper_door.close");
     }
 
     @Override
-    public @Nullable SoundBase blockCopperDoorOpen() {
+    public @NotNull Feature.Identity<SoundBase> blockCopperDoorOpen() {
         return get("block.copper_door.open");
     }
 
     @Override
-    public @Nullable SoundBase blockCopperGrateBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockCopperGrateBreak() {
         return get("block.copper_grate.break");
     }
 
     @Override
-    public @Nullable SoundBase blockCopperGrateFall() {
+    public @NotNull Feature.Identity<SoundBase> blockCopperGrateFall() {
         return get("block.copper_grate.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockCopperGrateHit() {
+    public @NotNull Feature.Identity<SoundBase> blockCopperGrateHit() {
         return get("block.copper_grate.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockCopperGratePlace() {
+    public @NotNull Feature.Identity<SoundBase> blockCopperGratePlace() {
         return get("block.copper_grate.place");
     }
 
     @Override
-    public @Nullable SoundBase blockCopperGrateStep() {
+    public @NotNull Feature.Identity<SoundBase> blockCopperGrateStep() {
         return get("block.copper_grate.step");
     }
 
     @Override
-    public @Nullable SoundBase blockCopperTrapdoorClose() {
+    public @NotNull Feature.Identity<SoundBase> blockCopperTrapdoorClose() {
         return get("block.copper_trapdoor.close");
     }
 
     @Override
-    public @Nullable SoundBase blockCopperTrapdoorOpen() {
+    public @NotNull Feature.Identity<SoundBase> blockCopperTrapdoorOpen() {
         return get("block.copper_trapdoor.open");
     }
 
     @Override
-    public @Nullable SoundBase blockCoralBlockBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockCoralBlockBreak() {
         return get("block.coral_block.break");
     }
 
     @Override
-    public @Nullable SoundBase blockCoralBlockFall() {
+    public @NotNull Feature.Identity<SoundBase> blockCoralBlockFall() {
         return get("block.coral_block.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockCoralBlockHit() {
+    public @NotNull Feature.Identity<SoundBase> blockCoralBlockHit() {
         return get("block.coral_block.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockCoralBlockPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockCoralBlockPlace() {
         return get("block.coral_block.place");
     }
 
     @Override
-    public @Nullable SoundBase blockCoralBlockStep() {
+    public @NotNull Feature.Identity<SoundBase> blockCoralBlockStep() {
         return get("block.coral_block.step");
     }
 
     @Override
-    public @Nullable SoundBase blockCrafterCraft() {
+    public @NotNull Feature.Identity<SoundBase> blockCrafterCraft() {
         return get("block.crafter.craft");
     }
 
     @Override
-    public @Nullable SoundBase blockCrafterFail() {
+    public @NotNull Feature.Identity<SoundBase> blockCrafterFail() {
         return get("block.crafter.fail");
     }
 
     @Override
-    public @Nullable SoundBase blockCropBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockCropBreak() {
         return get("block.crop.break");
     }
 
     @Override
-    public @Nullable SoundBase blockDecoratedPotBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockDecoratedPotBreak() {
         return get("block.decorated_pot.break");
     }
 
     @Override
-    public @Nullable SoundBase blockDecoratedPotFall() {
+    public @NotNull Feature.Identity<SoundBase> blockDecoratedPotFall() {
         return get("block.decorated_pot.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockDecoratedPotHit() {
+    public @NotNull Feature.Identity<SoundBase> blockDecoratedPotHit() {
         return get("block.decorated_pot.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockDecoratedPotInsert() {
+    public @NotNull Feature.Identity<SoundBase> blockDecoratedPotInsert() {
         return get("block.decorated_pot.insert");
     }
 
     @Override
-    public @Nullable SoundBase blockDecoratedPotInsertFail() {
+    public @NotNull Feature.Identity<SoundBase> blockDecoratedPotInsertFail() {
         return get("block.decorated_pot.insert_fail");
     }
 
     @Override
-    public @Nullable SoundBase blockDecoratedPotPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockDecoratedPotPlace() {
         return get("block.decorated_pot.place");
     }
 
     @Override
-    public @Nullable SoundBase blockDecoratedPotShatter() {
+    public @NotNull Feature.Identity<SoundBase> blockDecoratedPotShatter() {
         return get("block.decorated_pot.shatter");
     }
 
     @Override
-    public @Nullable SoundBase blockDecoratedPotStep() {
+    public @NotNull Feature.Identity<SoundBase> blockDecoratedPotStep() {
         return get("block.decorated_pot.step");
     }
 
     @Override
-    public @Nullable SoundBase blockDeepslateBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockDeepslateBreak() {
         return get("block.deepslate.break");
     }
 
     @Override
-    public @Nullable SoundBase blockDeepslateFall() {
+    public @NotNull Feature.Identity<SoundBase> blockDeepslateFall() {
         return get("block.deepslate.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockDeepslateHit() {
+    public @NotNull Feature.Identity<SoundBase> blockDeepslateHit() {
         return get("block.deepslate.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockDeepslatePlace() {
+    public @NotNull Feature.Identity<SoundBase> blockDeepslatePlace() {
         return get("block.deepslate.place");
     }
 
     @Override
-    public @Nullable SoundBase blockDeepslateStep() {
+    public @NotNull Feature.Identity<SoundBase> blockDeepslateStep() {
         return get("block.deepslate.step");
     }
 
     @Override
-    public @Nullable SoundBase blockDeepslateBricksBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockDeepslateBricksBreak() {
         return get("block.deepslate_bricks.break");
     }
 
     @Override
-    public @Nullable SoundBase blockDeepslateBricksFall() {
+    public @NotNull Feature.Identity<SoundBase> blockDeepslateBricksFall() {
         return get("block.deepslate_bricks.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockDeepslateBricksHit() {
+    public @NotNull Feature.Identity<SoundBase> blockDeepslateBricksHit() {
         return get("block.deepslate_bricks.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockDeepslateBricksPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockDeepslateBricksPlace() {
         return get("block.deepslate_bricks.place");
     }
 
     @Override
-    public @Nullable SoundBase blockDeepslateBricksStep() {
+    public @NotNull Feature.Identity<SoundBase> blockDeepslateBricksStep() {
         return get("block.deepslate_bricks.step");
     }
 
     @Override
-    public @Nullable SoundBase blockDeepslateTilesBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockDeepslateTilesBreak() {
         return get("block.deepslate_tiles.break");
     }
 
     @Override
-    public @Nullable SoundBase blockDeepslateTilesFall() {
+    public @NotNull Feature.Identity<SoundBase> blockDeepslateTilesFall() {
         return get("block.deepslate_tiles.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockDeepslateTilesHit() {
+    public @NotNull Feature.Identity<SoundBase> blockDeepslateTilesHit() {
         return get("block.deepslate_tiles.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockDeepslateTilesPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockDeepslateTilesPlace() {
         return get("block.deepslate_tiles.place");
     }
 
     @Override
-    public @Nullable SoundBase blockDeepslateTilesStep() {
+    public @NotNull Feature.Identity<SoundBase> blockDeepslateTilesStep() {
         return get("block.deepslate_tiles.step");
     }
 
     @Override
-    public @Nullable SoundBase blockDispenserDispense() {
+    public @NotNull Feature.Identity<SoundBase> blockDispenserDispense() {
         return get("block.dispenser.dispense");
     }
 
     @Override
-    public @Nullable SoundBase blockDispenserFail() {
+    public @NotNull Feature.Identity<SoundBase> blockDispenserFail() {
         return get("block.dispenser.fail");
     }
 
     @Override
-    public @Nullable SoundBase blockDispenserLaunch() {
+    public @NotNull Feature.Identity<SoundBase> blockDispenserLaunch() {
         return get("block.dispenser.launch");
     }
 
     @Override
-    public @Nullable SoundBase blockDripstoneBlockBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockDripstoneBlockBreak() {
         return get("block.dripstone_block.break");
     }
 
     @Override
-    public @Nullable SoundBase blockDripstoneBlockFall() {
+    public @NotNull Feature.Identity<SoundBase> blockDripstoneBlockFall() {
         return get("block.dripstone_block.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockDripstoneBlockHit() {
+    public @NotNull Feature.Identity<SoundBase> blockDripstoneBlockHit() {
         return get("block.dripstone_block.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockDripstoneBlockPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockDripstoneBlockPlace() {
         return get("block.dripstone_block.place");
     }
 
     @Override
-    public @Nullable SoundBase blockDripstoneBlockStep() {
+    public @NotNull Feature.Identity<SoundBase> blockDripstoneBlockStep() {
         return get("block.dripstone_block.step");
     }
 
     @Override
-    public @Nullable SoundBase blockEnchantmentTableUse() {
+    public @NotNull Feature.Identity<SoundBase> blockEnchantmentTableUse() {
         return get("block.enchantment_table.use");
     }
 
     @Override
-    public @Nullable SoundBase blockEndGatewaySpawn() {
+    public @NotNull Feature.Identity<SoundBase> blockEndGatewaySpawn() {
         return get("block.end_gateway.spawn");
     }
 
     @Override
-    public @Nullable SoundBase blockEndPortalSpawn() {
+    public @NotNull Feature.Identity<SoundBase> blockEndPortalSpawn() {
         return get("block.end_portal.spawn");
     }
 
     @Override
-    public @Nullable SoundBase blockEndPortalFrameFill() {
+    public @NotNull Feature.Identity<SoundBase> blockEndPortalFrameFill() {
         return get("block.end_portal_frame.fill");
     }
 
     @Override
-    public @Nullable SoundBase blockEnderChestClose() {
+    public @NotNull Feature.Identity<SoundBase> blockEnderChestClose() {
         return get("block.ender_chest.close");
     }
 
     @Override
-    public @Nullable SoundBase blockEnderChestOpen() {
+    public @NotNull Feature.Identity<SoundBase> blockEnderChestOpen() {
         return get("block.ender_chest.open");
     }
 
     @Override
-    public @Nullable SoundBase blockFenceGateClose() {
+    public @NotNull Feature.Identity<SoundBase> blockFenceGateClose() {
         return get("block.fence_gate.close");
     }
 
     @Override
-    public @Nullable SoundBase blockFenceGateOpen() {
+    public @NotNull Feature.Identity<SoundBase> blockFenceGateOpen() {
         return get("block.fence_gate.open");
     }
 
     @Override
-    public @Nullable SoundBase blockFireAmbient() {
+    public @NotNull Feature.Identity<SoundBase> blockFireAmbient() {
         return get("block.fire.ambient");
     }
 
     @Override
-    public @Nullable SoundBase blockFireExtinguish() {
+    public @NotNull Feature.Identity<SoundBase> blockFireExtinguish() {
         return get("block.fire.extinguish");
     }
 
     @Override
-    public @Nullable SoundBase blockFloweringAzaleaBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockFloweringAzaleaBreak() {
         return get("block.flowering_azalea.break");
     }
 
     @Override
-    public @Nullable SoundBase blockFloweringAzaleaFall() {
+    public @NotNull Feature.Identity<SoundBase> blockFloweringAzaleaFall() {
         return get("block.flowering_azalea.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockFloweringAzaleaHit() {
+    public @NotNull Feature.Identity<SoundBase> blockFloweringAzaleaHit() {
         return get("block.flowering_azalea.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockFloweringAzaleaPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockFloweringAzaleaPlace() {
         return get("block.flowering_azalea.place");
     }
 
     @Override
-    public @Nullable SoundBase blockFloweringAzaleaStep() {
+    public @NotNull Feature.Identity<SoundBase> blockFloweringAzaleaStep() {
         return get("block.flowering_azalea.step");
     }
 
     @Override
-    public @Nullable SoundBase blockFroglightBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockFroglightBreak() {
         return get("block.froglight.break");
     }
 
     @Override
-    public @Nullable SoundBase blockFroglightFall() {
+    public @NotNull Feature.Identity<SoundBase> blockFroglightFall() {
         return get("block.froglight.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockFroglightHit() {
+    public @NotNull Feature.Identity<SoundBase> blockFroglightHit() {
         return get("block.froglight.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockFroglightPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockFroglightPlace() {
         return get("block.froglight.place");
     }
 
     @Override
-    public @Nullable SoundBase blockFroglightStep() {
+    public @NotNull Feature.Identity<SoundBase> blockFroglightStep() {
         return get("block.froglight.step");
     }
 
     @Override
-    public @Nullable SoundBase blockFrogspawnBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockFrogspawnBreak() {
         return get("block.frogspawn.break");
     }
 
     @Override
-    public @Nullable SoundBase blockFrogspawnFall() {
+    public @NotNull Feature.Identity<SoundBase> blockFrogspawnFall() {
         return get("block.frogspawn.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockFrogspawnHatch() {
+    public @NotNull Feature.Identity<SoundBase> blockFrogspawnHatch() {
         return get("block.frogspawn.hatch");
     }
 
     @Override
-    public @Nullable SoundBase blockFrogspawnHit() {
+    public @NotNull Feature.Identity<SoundBase> blockFrogspawnHit() {
         return get("block.frogspawn.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockFrogspawnPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockFrogspawnPlace() {
         return get("block.frogspawn.place");
     }
 
     @Override
-    public @Nullable SoundBase blockFrogspawnStep() {
+    public @NotNull Feature.Identity<SoundBase> blockFrogspawnStep() {
         return get("block.frogspawn.step");
     }
 
     @Override
-    public @Nullable SoundBase blockFungusBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockFungusBreak() {
         return get("block.fungus.break");
     }
 
     @Override
-    public @Nullable SoundBase blockFungusFall() {
+    public @NotNull Feature.Identity<SoundBase> blockFungusFall() {
         return get("block.fungus.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockFungusHit() {
+    public @NotNull Feature.Identity<SoundBase> blockFungusHit() {
         return get("block.fungus.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockFungusPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockFungusPlace() {
         return get("block.fungus.place");
     }
 
     @Override
-    public @Nullable SoundBase blockFungusStep() {
+    public @NotNull Feature.Identity<SoundBase> blockFungusStep() {
         return get("block.fungus.step");
     }
 
     @Override
-    public @Nullable SoundBase blockFurnaceFireCrackle() {
+    public @NotNull Feature.Identity<SoundBase> blockFurnaceFireCrackle() {
         return get("block.furnace.fire_crackle");
     }
 
     @Override
-    public @Nullable SoundBase blockGildedBlackstoneBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockGildedBlackstoneBreak() {
         return get("block.gilded_blackstone.break");
     }
 
     @Override
-    public @Nullable SoundBase blockGildedBlackstoneFall() {
+    public @NotNull Feature.Identity<SoundBase> blockGildedBlackstoneFall() {
         return get("block.gilded_blackstone.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockGildedBlackstoneHit() {
+    public @NotNull Feature.Identity<SoundBase> blockGildedBlackstoneHit() {
         return get("block.gilded_blackstone.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockGildedBlackstonePlace() {
+    public @NotNull Feature.Identity<SoundBase> blockGildedBlackstonePlace() {
         return get("block.gilded_blackstone.place");
     }
 
     @Override
-    public @Nullable SoundBase blockGildedBlackstoneStep() {
+    public @NotNull Feature.Identity<SoundBase> blockGildedBlackstoneStep() {
         return get("block.gilded_blackstone.step");
     }
 
     @Override
-    public @Nullable SoundBase blockGlassBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockGlassBreak() {
         return get("block.glass.break");
     }
 
     @Override
-    public @Nullable SoundBase blockGlassFall() {
+    public @NotNull Feature.Identity<SoundBase> blockGlassFall() {
         return get("block.glass.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockGlassHit() {
+    public @NotNull Feature.Identity<SoundBase> blockGlassHit() {
         return get("block.glass.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockGlassPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockGlassPlace() {
         return get("block.glass.place");
     }
 
     @Override
-    public @Nullable SoundBase blockGlassStep() {
+    public @NotNull Feature.Identity<SoundBase> blockGlassStep() {
         return get("block.glass.step");
     }
 
     @Override
-    public @Nullable SoundBase blockGrassBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockGrassBreak() {
         return get("block.grass.break");
     }
 
     @Override
-    public @Nullable SoundBase blockGrassFall() {
+    public @NotNull Feature.Identity<SoundBase> blockGrassFall() {
         return get("block.grass.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockGrassHit() {
+    public @NotNull Feature.Identity<SoundBase> blockGrassHit() {
         return get("block.grass.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockGrassPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockGrassPlace() {
         return get("block.grass.place");
     }
 
     @Override
-    public @Nullable SoundBase blockGrassStep() {
+    public @NotNull Feature.Identity<SoundBase> blockGrassStep() {
         return get("block.grass.step");
     }
 
     @Override
-    public @Nullable SoundBase blockGravelBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockGravelBreak() {
         return get("block.gravel.break");
     }
 
     @Override
-    public @Nullable SoundBase blockGravelFall() {
+    public @NotNull Feature.Identity<SoundBase> blockGravelFall() {
         return get("block.gravel.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockGravelHit() {
+    public @NotNull Feature.Identity<SoundBase> blockGravelHit() {
         return get("block.gravel.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockGravelPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockGravelPlace() {
         return get("block.gravel.place");
     }
 
     @Override
-    public @Nullable SoundBase blockGravelStep() {
+    public @NotNull Feature.Identity<SoundBase> blockGravelStep() {
         return get("block.gravel.step");
     }
 
     @Override
-    public @Nullable SoundBase blockGrindstoneUse() {
+    public @NotNull Feature.Identity<SoundBase> blockGrindstoneUse() {
         return get("block.grindstone.use");
     }
 
     @Override
-    public @Nullable SoundBase blockGrowingPlantCrop() {
+    public @NotNull Feature.Identity<SoundBase> blockGrowingPlantCrop() {
         return get("block.growing_plant.crop");
     }
 
     @Override
-    public @Nullable SoundBase blockHangingRootsBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockHangingRootsBreak() {
         return get("block.hanging_roots.break");
     }
 
     @Override
-    public @Nullable SoundBase blockHangingRootsFall() {
+    public @NotNull Feature.Identity<SoundBase> blockHangingRootsFall() {
         return get("block.hanging_roots.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockHangingRootsHit() {
+    public @NotNull Feature.Identity<SoundBase> blockHangingRootsHit() {
         return get("block.hanging_roots.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockHangingRootsPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockHangingRootsPlace() {
         return get("block.hanging_roots.place");
     }
 
     @Override
-    public @Nullable SoundBase blockHangingRootsStep() {
+    public @NotNull Feature.Identity<SoundBase> blockHangingRootsStep() {
         return get("block.hanging_roots.step");
     }
 
     @Override
-    public @Nullable SoundBase blockHangingSignBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockHangingSignBreak() {
         return get("block.hanging_sign.break");
     }
 
     @Override
-    public @Nullable SoundBase blockHangingSignFall() {
+    public @NotNull Feature.Identity<SoundBase> blockHangingSignFall() {
         return get("block.hanging_sign.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockHangingSignHit() {
+    public @NotNull Feature.Identity<SoundBase> blockHangingSignHit() {
         return get("block.hanging_sign.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockHangingSignPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockHangingSignPlace() {
         return get("block.hanging_sign.place");
     }
 
     @Override
-    public @Nullable SoundBase blockHangingSignStep() {
+    public @NotNull Feature.Identity<SoundBase> blockHangingSignStep() {
         return get("block.hanging_sign.step");
     }
 
     @Override
-    public @Nullable SoundBase blockHangingSignWaxedInteractFail() {
+    public @NotNull Feature.Identity<SoundBase> blockHangingSignWaxedInteractFail() {
         return get("block.hanging_sign.waxed_interact_fail");
     }
 
     @Override
-    public @Nullable SoundBase blockHeavyCoreBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockHeavyCoreBreak() {
         return get("block.heavy_core.break");
     }
 
     @Override
-    public @Nullable SoundBase blockHeavyCoreFall() {
+    public @NotNull Feature.Identity<SoundBase> blockHeavyCoreFall() {
         return get("block.heavy_core.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockHeavyCoreHit() {
+    public @NotNull Feature.Identity<SoundBase> blockHeavyCoreHit() {
         return get("block.heavy_core.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockHeavyCorePlace() {
+    public @NotNull Feature.Identity<SoundBase> blockHeavyCorePlace() {
         return get("block.heavy_core.place");
     }
 
     @Override
-    public @Nullable SoundBase blockHeavyCoreStep() {
+    public @NotNull Feature.Identity<SoundBase> blockHeavyCoreStep() {
         return get("block.heavy_core.step");
     }
 
     @Override
-    public @Nullable SoundBase blockHoneyBlockBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockHoneyBlockBreak() {
         return get("block.honey_block.break");
     }
 
     @Override
-    public @Nullable SoundBase blockHoneyBlockFall() {
+    public @NotNull Feature.Identity<SoundBase> blockHoneyBlockFall() {
         return get("block.honey_block.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockHoneyBlockHit() {
+    public @NotNull Feature.Identity<SoundBase> blockHoneyBlockHit() {
         return get("block.honey_block.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockHoneyBlockPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockHoneyBlockPlace() {
         return get("block.honey_block.place");
     }
 
     @Override
-    public @Nullable SoundBase blockHoneyBlockSlide() {
+    public @NotNull Feature.Identity<SoundBase> blockHoneyBlockSlide() {
         return get("block.honey_block.slide");
     }
 
     @Override
-    public @Nullable SoundBase blockHoneyBlockStep() {
+    public @NotNull Feature.Identity<SoundBase> blockHoneyBlockStep() {
         return get("block.honey_block.step");
     }
 
     @Override
-    public @Nullable SoundBase blockIronDoorClose() {
+    public @NotNull Feature.Identity<SoundBase> blockIronDoorClose() {
         return get("block.iron_door.close");
     }
 
     @Override
-    public @Nullable SoundBase blockIronDoorOpen() {
+    public @NotNull Feature.Identity<SoundBase> blockIronDoorOpen() {
         return get("block.iron_door.open");
     }
 
     @Override
-    public @Nullable SoundBase blockIronTrapdoorClose() {
+    public @NotNull Feature.Identity<SoundBase> blockIronTrapdoorClose() {
         return get("block.iron_trapdoor.close");
     }
 
     @Override
-    public @Nullable SoundBase blockIronTrapdoorOpen() {
+    public @NotNull Feature.Identity<SoundBase> blockIronTrapdoorOpen() {
         return get("block.iron_trapdoor.open");
     }
 
     @Override
-    public @Nullable SoundBase blockLadderBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockLadderBreak() {
         return get("block.ladder.break");
     }
 
     @Override
-    public @Nullable SoundBase blockLadderFall() {
+    public @NotNull Feature.Identity<SoundBase> blockLadderFall() {
         return get("block.ladder.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockLadderHit() {
+    public @NotNull Feature.Identity<SoundBase> blockLadderHit() {
         return get("block.ladder.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockLadderPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockLadderPlace() {
         return get("block.ladder.place");
     }
 
     @Override
-    public @Nullable SoundBase blockLadderStep() {
+    public @NotNull Feature.Identity<SoundBase> blockLadderStep() {
         return get("block.ladder.step");
     }
 
     @Override
-    public @Nullable SoundBase blockLanternBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockLanternBreak() {
         return get("block.lantern.break");
     }
 
     @Override
-    public @Nullable SoundBase blockLanternFall() {
+    public @NotNull Feature.Identity<SoundBase> blockLanternFall() {
         return get("block.lantern.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockLanternHit() {
+    public @NotNull Feature.Identity<SoundBase> blockLanternHit() {
         return get("block.lantern.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockLanternPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockLanternPlace() {
         return get("block.lantern.place");
     }
 
     @Override
-    public @Nullable SoundBase blockLanternStep() {
+    public @NotNull Feature.Identity<SoundBase> blockLanternStep() {
         return get("block.lantern.step");
     }
 
     @Override
-    public @Nullable SoundBase blockLargeAmethystBudBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockLargeAmethystBudBreak() {
         return get("block.large_amethyst_bud.break");
     }
 
     @Override
-    public @Nullable SoundBase blockLargeAmethystBudPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockLargeAmethystBudPlace() {
         return get("block.large_amethyst_bud.place");
     }
 
     @Override
-    public @Nullable SoundBase blockLavaAmbient() {
+    public @NotNull Feature.Identity<SoundBase> blockLavaAmbient() {
         return get("block.lava.ambient");
     }
 
     @Override
-    public @Nullable SoundBase blockLavaExtinguish() {
+    public @NotNull Feature.Identity<SoundBase> blockLavaExtinguish() {
         return get("block.lava.extinguish");
     }
 
     @Override
-    public @Nullable SoundBase blockLavaPop() {
+    public @NotNull Feature.Identity<SoundBase> blockLavaPop() {
         return get("block.lava.pop");
     }
 
     @Override
-    public @Nullable SoundBase blockLeverClick() {
+    public @NotNull Feature.Identity<SoundBase> blockLeverClick() {
         return get("block.lever.click");
     }
 
     @Override
-    public @Nullable SoundBase blockLilyPadPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockLilyPadPlace() {
         return get("block.lily_pad.place");
     }
 
     @Override
-    public @Nullable SoundBase blockLodestoneBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockLodestoneBreak() {
         return get("block.lodestone.break");
     }
 
     @Override
-    public @Nullable SoundBase blockLodestoneFall() {
+    public @NotNull Feature.Identity<SoundBase> blockLodestoneFall() {
         return get("block.lodestone.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockLodestoneHit() {
+    public @NotNull Feature.Identity<SoundBase> blockLodestoneHit() {
         return get("block.lodestone.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockLodestonePlace() {
+    public @NotNull Feature.Identity<SoundBase> blockLodestonePlace() {
         return get("block.lodestone.place");
     }
 
     @Override
-    public @Nullable SoundBase blockLodestoneStep() {
+    public @NotNull Feature.Identity<SoundBase> blockLodestoneStep() {
         return get("block.lodestone.step");
     }
 
     @Override
-    public @Nullable SoundBase blockMangroveRootsBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockMangroveRootsBreak() {
         return get("block.mangrove_roots.break");
     }
 
     @Override
-    public @Nullable SoundBase blockMangroveRootsFall() {
+    public @NotNull Feature.Identity<SoundBase> blockMangroveRootsFall() {
         return get("block.mangrove_roots.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockMangroveRootsHit() {
+    public @NotNull Feature.Identity<SoundBase> blockMangroveRootsHit() {
         return get("block.mangrove_roots.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockMangroveRootsPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockMangroveRootsPlace() {
         return get("block.mangrove_roots.place");
     }
 
     @Override
-    public @Nullable SoundBase blockMangroveRootsStep() {
+    public @NotNull Feature.Identity<SoundBase> blockMangroveRootsStep() {
         return get("block.mangrove_roots.step");
     }
 
     @Override
-    public @Nullable SoundBase blockMediumAmethystBudBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockMediumAmethystBudBreak() {
         return get("block.medium_amethyst_bud.break");
     }
 
     @Override
-    public @Nullable SoundBase blockMediumAmethystBudPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockMediumAmethystBudPlace() {
         return get("block.medium_amethyst_bud.place");
     }
 
     @Override
-    public @Nullable SoundBase blockMetalBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockMetalBreak() {
         return get("block.metal.break");
     }
 
     @Override
-    public @Nullable SoundBase blockMetalFall() {
+    public @NotNull Feature.Identity<SoundBase> blockMetalFall() {
         return get("block.metal.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockMetalHit() {
+    public @NotNull Feature.Identity<SoundBase> blockMetalHit() {
         return get("block.metal.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockMetalPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockMetalPlace() {
         return get("block.metal.place");
     }
 
     @Override
-    public @Nullable SoundBase blockMetalStep() {
+    public @NotNull Feature.Identity<SoundBase> blockMetalStep() {
         return get("block.metal.step");
     }
 
     @Override
-    public @Nullable SoundBase blockMetalPressurePlateClickOff() {
+    public @NotNull Feature.Identity<SoundBase> blockMetalPressurePlateClickOff() {
         return get("block.metal_pressure_plate.click_off");
     }
 
     @Override
-    public @Nullable SoundBase blockMetalPressurePlateClickOn() {
+    public @NotNull Feature.Identity<SoundBase> blockMetalPressurePlateClickOn() {
         return get("block.metal_pressure_plate.click_on");
     }
 
     @Override
-    public @Nullable SoundBase blockMossBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockMossBreak() {
         return get("block.moss.break");
     }
 
     @Override
-    public @Nullable SoundBase blockMossFall() {
+    public @NotNull Feature.Identity<SoundBase> blockMossFall() {
         return get("block.moss.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockMossHit() {
+    public @NotNull Feature.Identity<SoundBase> blockMossHit() {
         return get("block.moss.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockMossPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockMossPlace() {
         return get("block.moss.place");
     }
 
     @Override
-    public @Nullable SoundBase blockMossStep() {
+    public @NotNull Feature.Identity<SoundBase> blockMossStep() {
         return get("block.moss.step");
     }
 
     @Override
-    public @Nullable SoundBase blockMossCarpetBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockMossCarpetBreak() {
         return get("block.moss_carpet.break");
     }
 
     @Override
-    public @Nullable SoundBase blockMossCarpetFall() {
+    public @NotNull Feature.Identity<SoundBase> blockMossCarpetFall() {
         return get("block.moss_carpet.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockMossCarpetHit() {
+    public @NotNull Feature.Identity<SoundBase> blockMossCarpetHit() {
         return get("block.moss_carpet.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockMossCarpetPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockMossCarpetPlace() {
         return get("block.moss_carpet.place");
     }
 
     @Override
-    public @Nullable SoundBase blockMossCarpetStep() {
+    public @NotNull Feature.Identity<SoundBase> blockMossCarpetStep() {
         return get("block.moss_carpet.step");
     }
 
     @Override
-    public @Nullable SoundBase blockMudBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockMudBreak() {
         return get("block.mud.break");
     }
 
     @Override
-    public @Nullable SoundBase blockMudFall() {
+    public @NotNull Feature.Identity<SoundBase> blockMudFall() {
         return get("block.mud.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockMudHit() {
+    public @NotNull Feature.Identity<SoundBase> blockMudHit() {
         return get("block.mud.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockMudPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockMudPlace() {
         return get("block.mud.place");
     }
 
     @Override
-    public @Nullable SoundBase blockMudStep() {
+    public @NotNull Feature.Identity<SoundBase> blockMudStep() {
         return get("block.mud.step");
     }
 
     @Override
-    public @Nullable SoundBase blockMudBricksBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockMudBricksBreak() {
         return get("block.mud_bricks.break");
     }
 
     @Override
-    public @Nullable SoundBase blockMudBricksFall() {
+    public @NotNull Feature.Identity<SoundBase> blockMudBricksFall() {
         return get("block.mud_bricks.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockMudBricksHit() {
+    public @NotNull Feature.Identity<SoundBase> blockMudBricksHit() {
         return get("block.mud_bricks.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockMudBricksPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockMudBricksPlace() {
         return get("block.mud_bricks.place");
     }
 
     @Override
-    public @Nullable SoundBase blockMudBricksStep() {
+    public @NotNull Feature.Identity<SoundBase> blockMudBricksStep() {
         return get("block.mud_bricks.step");
     }
 
     @Override
-    public @Nullable SoundBase blockMuddyMangroveRootsBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockMuddyMangroveRootsBreak() {
         return get("block.muddy_mangrove_roots.break");
     }
 
     @Override
-    public @Nullable SoundBase blockMuddyMangroveRootsFall() {
+    public @NotNull Feature.Identity<SoundBase> blockMuddyMangroveRootsFall() {
         return get("block.muddy_mangrove_roots.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockMuddyMangroveRootsHit() {
+    public @NotNull Feature.Identity<SoundBase> blockMuddyMangroveRootsHit() {
         return get("block.muddy_mangrove_roots.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockMuddyMangroveRootsPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockMuddyMangroveRootsPlace() {
         return get("block.muddy_mangrove_roots.place");
     }
 
     @Override
-    public @Nullable SoundBase blockMuddyMangroveRootsStep() {
+    public @NotNull Feature.Identity<SoundBase> blockMuddyMangroveRootsStep() {
         return get("block.muddy_mangrove_roots.step");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherBricksBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherBricksBreak() {
         return get("block.nether_bricks.break");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherBricksFall() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherBricksFall() {
         return get("block.nether_bricks.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherBricksHit() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherBricksHit() {
         return get("block.nether_bricks.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherBricksPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherBricksPlace() {
         return get("block.nether_bricks.place");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherBricksStep() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherBricksStep() {
         return get("block.nether_bricks.step");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherGoldOreBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherGoldOreBreak() {
         return get("block.nether_gold_ore.break");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherGoldOreFall() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherGoldOreFall() {
         return get("block.nether_gold_ore.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherGoldOreHit() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherGoldOreHit() {
         return get("block.nether_gold_ore.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherGoldOrePlace() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherGoldOrePlace() {
         return get("block.nether_gold_ore.place");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherGoldOreStep() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherGoldOreStep() {
         return get("block.nether_gold_ore.step");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherOreBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherOreBreak() {
         return get("block.nether_ore.break");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherOreFall() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherOreFall() {
         return get("block.nether_ore.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherOreHit() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherOreHit() {
         return get("block.nether_ore.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherOrePlace() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherOrePlace() {
         return get("block.nether_ore.place");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherOreStep() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherOreStep() {
         return get("block.nether_ore.step");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherSproutsBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherSproutsBreak() {
         return get("block.nether_sprouts.break");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherSproutsFall() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherSproutsFall() {
         return get("block.nether_sprouts.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherSproutsHit() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherSproutsHit() {
         return get("block.nether_sprouts.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherSproutsPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherSproutsPlace() {
         return get("block.nether_sprouts.place");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherSproutsStep() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherSproutsStep() {
         return get("block.nether_sprouts.step");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherWartBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherWartBreak() {
         return get("block.nether_wart.break");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherWoodBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherWoodBreak() {
         return get("block.nether_wood.break");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherWoodFall() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherWoodFall() {
         return get("block.nether_wood.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherWoodHit() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherWoodHit() {
         return get("block.nether_wood.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherWoodPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherWoodPlace() {
         return get("block.nether_wood.place");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherWoodStep() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherWoodStep() {
         return get("block.nether_wood.step");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherWoodButtonClickOff() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherWoodButtonClickOff() {
         return get("block.nether_wood_button.click_off");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherWoodButtonClickOn() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherWoodButtonClickOn() {
         return get("block.nether_wood_button.click_on");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherWoodDoorClose() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherWoodDoorClose() {
         return get("block.nether_wood_door.close");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherWoodDoorOpen() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherWoodDoorOpen() {
         return get("block.nether_wood_door.open");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherWoodFenceGateClose() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherWoodFenceGateClose() {
         return get("block.nether_wood_fence_gate.close");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherWoodFenceGateOpen() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherWoodFenceGateOpen() {
         return get("block.nether_wood_fence_gate.open");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherWoodHangingSignBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherWoodHangingSignBreak() {
         return get("block.nether_wood_hanging_sign.break");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherWoodHangingSignFall() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherWoodHangingSignFall() {
         return get("block.nether_wood_hanging_sign.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherWoodHangingSignHit() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherWoodHangingSignHit() {
         return get("block.nether_wood_hanging_sign.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherWoodHangingSignPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherWoodHangingSignPlace() {
         return get("block.nether_wood_hanging_sign.place");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherWoodHangingSignStep() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherWoodHangingSignStep() {
         return get("block.nether_wood_hanging_sign.step");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherWoodPressurePlateClickOff() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherWoodPressurePlateClickOff() {
         return get("block.nether_wood_pressure_plate.click_off");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherWoodPressurePlateClickOn() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherWoodPressurePlateClickOn() {
         return get("block.nether_wood_pressure_plate.click_on");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherWoodTrapdoorClose() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherWoodTrapdoorClose() {
         return get("block.nether_wood_trapdoor.close");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherWoodTrapdoorOpen() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherWoodTrapdoorOpen() {
         return get("block.nether_wood_trapdoor.open");
     }
 
     @Override
-    public @Nullable SoundBase blockNetheriteBlockBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockNetheriteBlockBreak() {
         return get("block.netherite_block.break");
     }
 
     @Override
-    public @Nullable SoundBase blockNetheriteBlockFall() {
+    public @NotNull Feature.Identity<SoundBase> blockNetheriteBlockFall() {
         return get("block.netherite_block.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockNetheriteBlockHit() {
+    public @NotNull Feature.Identity<SoundBase> blockNetheriteBlockHit() {
         return get("block.netherite_block.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockNetheriteBlockPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockNetheriteBlockPlace() {
         return get("block.netherite_block.place");
     }
 
     @Override
-    public @Nullable SoundBase blockNetheriteBlockStep() {
+    public @NotNull Feature.Identity<SoundBase> blockNetheriteBlockStep() {
         return get("block.netherite_block.step");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherrackBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherrackBreak() {
         return get("block.netherrack.break");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherrackFall() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherrackFall() {
         return get("block.netherrack.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherrackHit() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherrackHit() {
         return get("block.netherrack.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherrackPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherrackPlace() {
         return get("block.netherrack.place");
     }
 
     @Override
-    public @Nullable SoundBase blockNetherrackStep() {
+    public @NotNull Feature.Identity<SoundBase> blockNetherrackStep() {
         return get("block.netherrack.step");
     }
 
     @Override
-    public @Nullable SoundBase blockNoteBlockBanjo() {
+    public @NotNull Feature.Identity<SoundBase> blockNoteBlockBanjo() {
         return get("block.note_block.banjo");
     }
 
     @Override
-    public @Nullable SoundBase blockNoteBlockBasedrum() {
+    public @NotNull Feature.Identity<SoundBase> blockNoteBlockBasedrum() {
         return get("block.note_block.basedrum");
     }
 
     @Override
-    public @Nullable SoundBase blockNoteBlockBass() {
+    public @NotNull Feature.Identity<SoundBase> blockNoteBlockBass() {
         return get("block.note_block.bass");
     }
 
     @Override
-    public @Nullable SoundBase blockNoteBlockBell() {
+    public @NotNull Feature.Identity<SoundBase> blockNoteBlockBell() {
         return get("block.note_block.bell");
     }
 
     @Override
-    public @Nullable SoundBase blockNoteBlockBit() {
+    public @NotNull Feature.Identity<SoundBase> blockNoteBlockBit() {
         return get("block.note_block.bit");
     }
 
     @Override
-    public @Nullable SoundBase blockNoteBlockChime() {
+    public @NotNull Feature.Identity<SoundBase> blockNoteBlockChime() {
         return get("block.note_block.chime");
     }
 
     @Override
-    public @Nullable SoundBase blockNoteBlockCowBell() {
+    public @NotNull Feature.Identity<SoundBase> blockNoteBlockCowBell() {
         return get("block.note_block.cow_bell");
     }
 
     @Override
-    public @Nullable SoundBase blockNoteBlockDidgeridoo() {
+    public @NotNull Feature.Identity<SoundBase> blockNoteBlockDidgeridoo() {
         return get("block.note_block.didgeridoo");
     }
 
     @Override
-    public @Nullable SoundBase blockNoteBlockFlute() {
+    public @NotNull Feature.Identity<SoundBase> blockNoteBlockFlute() {
         return get("block.note_block.flute");
     }
 
     @Override
-    public @Nullable SoundBase blockNoteBlockGuitar() {
+    public @NotNull Feature.Identity<SoundBase> blockNoteBlockGuitar() {
         return get("block.note_block.guitar");
     }
 
     @Override
-    public @Nullable SoundBase blockNoteBlockHarp() {
+    public @NotNull Feature.Identity<SoundBase> blockNoteBlockHarp() {
         return get("block.note_block.harp");
     }
 
     @Override
-    public @Nullable SoundBase blockNoteBlockHat() {
+    public @NotNull Feature.Identity<SoundBase> blockNoteBlockHat() {
         return get("block.note_block.hat");
     }
 
     @Override
-    public @Nullable SoundBase blockNoteBlockImitateCreeper() {
+    public @NotNull Feature.Identity<SoundBase> blockNoteBlockImitateCreeper() {
         return get("block.note_block.imitate.creeper");
     }
 
     @Override
-    public @Nullable SoundBase blockNoteBlockImitateEnderDragon() {
+    public @NotNull Feature.Identity<SoundBase> blockNoteBlockImitateEnderDragon() {
         return get("block.note_block.imitate.ender_dragon");
     }
 
     @Override
-    public @Nullable SoundBase blockNoteBlockImitatePiglin() {
+    public @NotNull Feature.Identity<SoundBase> blockNoteBlockImitatePiglin() {
         return get("block.note_block.imitate.piglin");
     }
 
     @Override
-    public @Nullable SoundBase blockNoteBlockImitateSkeleton() {
+    public @NotNull Feature.Identity<SoundBase> blockNoteBlockImitateSkeleton() {
         return get("block.note_block.imitate.skeleton");
     }
 
     @Override
-    public @Nullable SoundBase blockNoteBlockImitateWitherSkeleton() {
+    public @NotNull Feature.Identity<SoundBase> blockNoteBlockImitateWitherSkeleton() {
         return get("block.note_block.imitate.wither_skeleton");
     }
 
     @Override
-    public @Nullable SoundBase blockNoteBlockImitateZombie() {
+    public @NotNull Feature.Identity<SoundBase> blockNoteBlockImitateZombie() {
         return get("block.note_block.imitate.zombie");
     }
 
     @Override
-    public @Nullable SoundBase blockNoteBlockIronXylophone() {
+    public @NotNull Feature.Identity<SoundBase> blockNoteBlockIronXylophone() {
         return get("block.note_block.iron_xylophone");
     }
 
     @Override
-    public @Nullable SoundBase blockNoteBlockPling() {
+    public @NotNull Feature.Identity<SoundBase> blockNoteBlockPling() {
         return get("block.note_block.pling");
     }
 
     @Override
-    public @Nullable SoundBase blockNoteBlockSnare() {
+    public @NotNull Feature.Identity<SoundBase> blockNoteBlockSnare() {
         return get("block.note_block.snare");
     }
 
     @Override
-    public @Nullable SoundBase blockNoteBlockXylophone() {
+    public @NotNull Feature.Identity<SoundBase> blockNoteBlockXylophone() {
         return get("block.note_block.xylophone");
     }
 
     @Override
-    public @Nullable SoundBase blockNyliumBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockNyliumBreak() {
         return get("block.nylium.break");
     }
 
     @Override
-    public @Nullable SoundBase blockNyliumFall() {
+    public @NotNull Feature.Identity<SoundBase> blockNyliumFall() {
         return get("block.nylium.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockNyliumHit() {
+    public @NotNull Feature.Identity<SoundBase> blockNyliumHit() {
         return get("block.nylium.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockNyliumPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockNyliumPlace() {
         return get("block.nylium.place");
     }
 
     @Override
-    public @Nullable SoundBase blockNyliumStep() {
+    public @NotNull Feature.Identity<SoundBase> blockNyliumStep() {
         return get("block.nylium.step");
     }
 
     @Override
-    public @Nullable SoundBase blockPackedMudBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockPackedMudBreak() {
         return get("block.packed_mud.break");
     }
 
     @Override
-    public @Nullable SoundBase blockPackedMudFall() {
+    public @NotNull Feature.Identity<SoundBase> blockPackedMudFall() {
         return get("block.packed_mud.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockPackedMudHit() {
+    public @NotNull Feature.Identity<SoundBase> blockPackedMudHit() {
         return get("block.packed_mud.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockPackedMudPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockPackedMudPlace() {
         return get("block.packed_mud.place");
     }
 
     @Override
-    public @Nullable SoundBase blockPackedMudStep() {
+    public @NotNull Feature.Identity<SoundBase> blockPackedMudStep() {
         return get("block.packed_mud.step");
     }
 
     @Override
-    public @Nullable SoundBase blockPinkPetalsBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockPinkPetalsBreak() {
         return get("block.pink_petals.break");
     }
 
     @Override
-    public @Nullable SoundBase blockPinkPetalsFall() {
+    public @NotNull Feature.Identity<SoundBase> blockPinkPetalsFall() {
         return get("block.pink_petals.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockPinkPetalsHit() {
+    public @NotNull Feature.Identity<SoundBase> blockPinkPetalsHit() {
         return get("block.pink_petals.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockPinkPetalsPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockPinkPetalsPlace() {
         return get("block.pink_petals.place");
     }
 
     @Override
-    public @Nullable SoundBase blockPinkPetalsStep() {
+    public @NotNull Feature.Identity<SoundBase> blockPinkPetalsStep() {
         return get("block.pink_petals.step");
     }
 
     @Override
-    public @Nullable SoundBase blockPistonContract() {
+    public @NotNull Feature.Identity<SoundBase> blockPistonContract() {
         return get("block.piston.contract");
     }
 
     @Override
-    public @Nullable SoundBase blockPistonExtend() {
+    public @NotNull Feature.Identity<SoundBase> blockPistonExtend() {
         return get("block.piston.extend");
     }
 
     @Override
-    public @Nullable SoundBase blockPointedDripstoneBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockPointedDripstoneBreak() {
         return get("block.pointed_dripstone.break");
     }
 
     @Override
-    public @Nullable SoundBase blockPointedDripstoneDripLava() {
+    public @NotNull Feature.Identity<SoundBase> blockPointedDripstoneDripLava() {
         return get("block.pointed_dripstone.drip_lava");
     }
 
     @Override
-    public @Nullable SoundBase blockPointedDripstoneDripLavaIntoCauldron() {
+    public @NotNull Feature.Identity<SoundBase> blockPointedDripstoneDripLavaIntoCauldron() {
         return get("block.pointed_dripstone.drip_lava_into_cauldron");
     }
 
     @Override
-    public @Nullable SoundBase blockPointedDripstoneDripWater() {
+    public @NotNull Feature.Identity<SoundBase> blockPointedDripstoneDripWater() {
         return get("block.pointed_dripstone.drip_water");
     }
 
     @Override
-    public @Nullable SoundBase blockPointedDripstoneDripWaterIntoCauldron() {
+    public @NotNull Feature.Identity<SoundBase> blockPointedDripstoneDripWaterIntoCauldron() {
         return get("block.pointed_dripstone.drip_water_into_cauldron");
     }
 
     @Override
-    public @Nullable SoundBase blockPointedDripstoneFall() {
+    public @NotNull Feature.Identity<SoundBase> blockPointedDripstoneFall() {
         return get("block.pointed_dripstone.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockPointedDripstoneHit() {
+    public @NotNull Feature.Identity<SoundBase> blockPointedDripstoneHit() {
         return get("block.pointed_dripstone.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockPointedDripstoneLand() {
+    public @NotNull Feature.Identity<SoundBase> blockPointedDripstoneLand() {
         return get("block.pointed_dripstone.land");
     }
 
     @Override
-    public @Nullable SoundBase blockPointedDripstonePlace() {
+    public @NotNull Feature.Identity<SoundBase> blockPointedDripstonePlace() {
         return get("block.pointed_dripstone.place");
     }
 
     @Override
-    public @Nullable SoundBase blockPointedDripstoneStep() {
+    public @NotNull Feature.Identity<SoundBase> blockPointedDripstoneStep() {
         return get("block.pointed_dripstone.step");
     }
 
     @Override
-    public @Nullable SoundBase blockPolishedDeepslateBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockPolishedDeepslateBreak() {
         return get("block.polished_deepslate.break");
     }
 
     @Override
-    public @Nullable SoundBase blockPolishedDeepslateFall() {
+    public @NotNull Feature.Identity<SoundBase> blockPolishedDeepslateFall() {
         return get("block.polished_deepslate.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockPolishedDeepslateHit() {
+    public @NotNull Feature.Identity<SoundBase> blockPolishedDeepslateHit() {
         return get("block.polished_deepslate.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockPolishedDeepslatePlace() {
+    public @NotNull Feature.Identity<SoundBase> blockPolishedDeepslatePlace() {
         return get("block.polished_deepslate.place");
     }
 
     @Override
-    public @Nullable SoundBase blockPolishedDeepslateStep() {
+    public @NotNull Feature.Identity<SoundBase> blockPolishedDeepslateStep() {
         return get("block.polished_deepslate.step");
     }
 
     @Override
-    public @Nullable SoundBase blockPolishedTuffBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockPolishedTuffBreak() {
         return get("block.polished_tuff.break");
     }
 
     @Override
-    public @Nullable SoundBase blockPolishedTuffFall() {
+    public @NotNull Feature.Identity<SoundBase> blockPolishedTuffFall() {
         return get("block.polished_tuff.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockPolishedTuffHit() {
+    public @NotNull Feature.Identity<SoundBase> blockPolishedTuffHit() {
         return get("block.polished_tuff.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockPolishedTuffPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockPolishedTuffPlace() {
         return get("block.polished_tuff.place");
     }
 
     @Override
-    public @Nullable SoundBase blockPolishedTuffStep() {
+    public @NotNull Feature.Identity<SoundBase> blockPolishedTuffStep() {
         return get("block.polished_tuff.step");
     }
 
     @Override
-    public @Nullable SoundBase blockPortalAmbient() {
+    public @NotNull Feature.Identity<SoundBase> blockPortalAmbient() {
         return get("block.portal.ambient");
     }
 
     @Override
-    public @Nullable SoundBase blockPortalTravel() {
+    public @NotNull Feature.Identity<SoundBase> blockPortalTravel() {
         return get("block.portal.travel");
     }
 
     @Override
-    public @Nullable SoundBase blockPortalTrigger() {
+    public @NotNull Feature.Identity<SoundBase> blockPortalTrigger() {
         return get("block.portal.trigger");
     }
 
     @Override
-    public @Nullable SoundBase blockPowderSnowBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockPowderSnowBreak() {
         return get("block.powder_snow.break");
     }
 
     @Override
-    public @Nullable SoundBase blockPowderSnowFall() {
+    public @NotNull Feature.Identity<SoundBase> blockPowderSnowFall() {
         return get("block.powder_snow.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockPowderSnowHit() {
+    public @NotNull Feature.Identity<SoundBase> blockPowderSnowHit() {
         return get("block.powder_snow.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockPowderSnowPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockPowderSnowPlace() {
         return get("block.powder_snow.place");
     }
 
     @Override
-    public @Nullable SoundBase blockPowderSnowStep() {
+    public @NotNull Feature.Identity<SoundBase> blockPowderSnowStep() {
         return get("block.powder_snow.step");
     }
 
     @Override
-    public @Nullable SoundBase blockPumpkinCarve() {
+    public @NotNull Feature.Identity<SoundBase> blockPumpkinCarve() {
         return get("block.pumpkin.carve");
     }
 
     @Override
-    public @Nullable SoundBase blockRedstoneTorchBurnout() {
+    public @NotNull Feature.Identity<SoundBase> blockRedstoneTorchBurnout() {
         return get("block.redstone_torch.burnout");
     }
 
     @Override
-    public @Nullable SoundBase blockRespawnAnchorAmbient() {
+    public @NotNull Feature.Identity<SoundBase> blockRespawnAnchorAmbient() {
         return get("block.respawn_anchor.ambient");
     }
 
     @Override
-    public @Nullable SoundBase blockRespawnAnchorCharge() {
+    public @NotNull Feature.Identity<SoundBase> blockRespawnAnchorCharge() {
         return get("block.respawn_anchor.charge");
     }
 
     @Override
-    public @Nullable SoundBase blockRespawnAnchorDeplete() {
+    public @NotNull Feature.Identity<SoundBase> blockRespawnAnchorDeplete() {
         return get("block.respawn_anchor.deplete");
     }
 
     @Override
-    public @Nullable SoundBase blockRespawnAnchorSetSpawn() {
+    public @NotNull Feature.Identity<SoundBase> blockRespawnAnchorSetSpawn() {
         return get("block.respawn_anchor.set_spawn");
     }
 
     @Override
-    public @Nullable SoundBase blockRootedDirtBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockRootedDirtBreak() {
         return get("block.rooted_dirt.break");
     }
 
     @Override
-    public @Nullable SoundBase blockRootedDirtFall() {
+    public @NotNull Feature.Identity<SoundBase> blockRootedDirtFall() {
         return get("block.rooted_dirt.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockRootedDirtHit() {
+    public @NotNull Feature.Identity<SoundBase> blockRootedDirtHit() {
         return get("block.rooted_dirt.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockRootedDirtPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockRootedDirtPlace() {
         return get("block.rooted_dirt.place");
     }
 
     @Override
-    public @Nullable SoundBase blockRootedDirtStep() {
+    public @NotNull Feature.Identity<SoundBase> blockRootedDirtStep() {
         return get("block.rooted_dirt.step");
     }
 
     @Override
-    public @Nullable SoundBase blockRootsBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockRootsBreak() {
         return get("block.roots.break");
     }
 
     @Override
-    public @Nullable SoundBase blockRootsFall() {
+    public @NotNull Feature.Identity<SoundBase> blockRootsFall() {
         return get("block.roots.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockRootsHit() {
+    public @NotNull Feature.Identity<SoundBase> blockRootsHit() {
         return get("block.roots.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockRootsPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockRootsPlace() {
         return get("block.roots.place");
     }
 
     @Override
-    public @Nullable SoundBase blockRootsStep() {
+    public @NotNull Feature.Identity<SoundBase> blockRootsStep() {
         return get("block.roots.step");
     }
 
     @Override
-    public @Nullable SoundBase blockSandBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockSandBreak() {
         return get("block.sand.break");
     }
 
     @Override
-    public @Nullable SoundBase blockSandFall() {
+    public @NotNull Feature.Identity<SoundBase> blockSandFall() {
         return get("block.sand.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockSandHit() {
+    public @NotNull Feature.Identity<SoundBase> blockSandHit() {
         return get("block.sand.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockSandPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockSandPlace() {
         return get("block.sand.place");
     }
 
     @Override
-    public @Nullable SoundBase blockSandStep() {
+    public @NotNull Feature.Identity<SoundBase> blockSandStep() {
         return get("block.sand.step");
     }
 
     @Override
-    public @Nullable SoundBase blockScaffoldingBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockScaffoldingBreak() {
         return get("block.scaffolding.break");
     }
 
     @Override
-    public @Nullable SoundBase blockScaffoldingFall() {
+    public @NotNull Feature.Identity<SoundBase> blockScaffoldingFall() {
         return get("block.scaffolding.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockScaffoldingHit() {
+    public @NotNull Feature.Identity<SoundBase> blockScaffoldingHit() {
         return get("block.scaffolding.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockScaffoldingPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockScaffoldingPlace() {
         return get("block.scaffolding.place");
     }
 
     @Override
-    public @Nullable SoundBase blockScaffoldingStep() {
+    public @NotNull Feature.Identity<SoundBase> blockScaffoldingStep() {
         return get("block.scaffolding.step");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkBreak() {
         return get("block.sculk.break");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkCharge() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkCharge() {
         return get("block.sculk.charge");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkFall() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkFall() {
         return get("block.sculk.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkHit() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkHit() {
         return get("block.sculk.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkPlace() {
         return get("block.sculk.place");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkSpread() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkSpread() {
         return get("block.sculk.spread");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkStep() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkStep() {
         return get("block.sculk.step");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkCatalystBloom() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkCatalystBloom() {
         return get("block.sculk_catalyst.bloom");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkCatalystBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkCatalystBreak() {
         return get("block.sculk_catalyst.break");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkCatalystFall() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkCatalystFall() {
         return get("block.sculk_catalyst.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkCatalystHit() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkCatalystHit() {
         return get("block.sculk_catalyst.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkCatalystPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkCatalystPlace() {
         return get("block.sculk_catalyst.place");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkCatalystStep() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkCatalystStep() {
         return get("block.sculk_catalyst.step");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkSensorBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkSensorBreak() {
         return get("block.sculk_sensor.break");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkSensorClicking() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkSensorClicking() {
         return get("block.sculk_sensor.clicking");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkSensorClickingStop() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkSensorClickingStop() {
         return get("block.sculk_sensor.clicking_stop");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkSensorFall() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkSensorFall() {
         return get("block.sculk_sensor.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkSensorHit() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkSensorHit() {
         return get("block.sculk_sensor.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkSensorPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkSensorPlace() {
         return get("block.sculk_sensor.place");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkSensorStep() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkSensorStep() {
         return get("block.sculk_sensor.step");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkShriekerBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkShriekerBreak() {
         return get("block.sculk_shrieker.break");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkShriekerFall() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkShriekerFall() {
         return get("block.sculk_shrieker.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkShriekerHit() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkShriekerHit() {
         return get("block.sculk_shrieker.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkShriekerPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkShriekerPlace() {
         return get("block.sculk_shrieker.place");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkShriekerShriek() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkShriekerShriek() {
         return get("block.sculk_shrieker.shriek");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkShriekerStep() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkShriekerStep() {
         return get("block.sculk_shrieker.step");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkVeinBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkVeinBreak() {
         return get("block.sculk_vein.break");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkVeinFall() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkVeinFall() {
         return get("block.sculk_vein.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkVeinHit() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkVeinHit() {
         return get("block.sculk_vein.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkVeinPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkVeinPlace() {
         return get("block.sculk_vein.place");
     }
 
     @Override
-    public @Nullable SoundBase blockSculkVeinStep() {
+    public @NotNull Feature.Identity<SoundBase> blockSculkVeinStep() {
         return get("block.sculk_vein.step");
     }
 
     @Override
-    public @Nullable SoundBase blockShroomlightBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockShroomlightBreak() {
         return get("block.shroomlight.break");
     }
 
     @Override
-    public @Nullable SoundBase blockShroomlightFall() {
+    public @NotNull Feature.Identity<SoundBase> blockShroomlightFall() {
         return get("block.shroomlight.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockShroomlightHit() {
+    public @NotNull Feature.Identity<SoundBase> blockShroomlightHit() {
         return get("block.shroomlight.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockShroomlightPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockShroomlightPlace() {
         return get("block.shroomlight.place");
     }
 
     @Override
-    public @Nullable SoundBase blockShroomlightStep() {
+    public @NotNull Feature.Identity<SoundBase> blockShroomlightStep() {
         return get("block.shroomlight.step");
     }
 
     @Override
-    public @Nullable SoundBase blockShulkerBoxClose() {
+    public @NotNull Feature.Identity<SoundBase> blockShulkerBoxClose() {
         return get("block.shulker_box.close");
     }
 
     @Override
-    public @Nullable SoundBase blockShulkerBoxOpen() {
+    public @NotNull Feature.Identity<SoundBase> blockShulkerBoxOpen() {
         return get("block.shulker_box.open");
     }
 
     @Override
-    public @Nullable SoundBase blockSignWaxedInteractFail() {
+    public @NotNull Feature.Identity<SoundBase> blockSignWaxedInteractFail() {
         return get("block.sign.waxed_interact_fail");
     }
 
     @Override
-    public @Nullable SoundBase blockSlimeBlockBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockSlimeBlockBreak() {
         return get("block.slime_block.break");
     }
 
     @Override
-    public @Nullable SoundBase blockSlimeBlockFall() {
+    public @NotNull Feature.Identity<SoundBase> blockSlimeBlockFall() {
         return get("block.slime_block.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockSlimeBlockHit() {
+    public @NotNull Feature.Identity<SoundBase> blockSlimeBlockHit() {
         return get("block.slime_block.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockSlimeBlockPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockSlimeBlockPlace() {
         return get("block.slime_block.place");
     }
 
     @Override
-    public @Nullable SoundBase blockSlimeBlockStep() {
+    public @NotNull Feature.Identity<SoundBase> blockSlimeBlockStep() {
         return get("block.slime_block.step");
     }
 
     @Override
-    public @Nullable SoundBase blockSmallAmethystBudBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockSmallAmethystBudBreak() {
         return get("block.small_amethyst_bud.break");
     }
 
     @Override
-    public @Nullable SoundBase blockSmallAmethystBudPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockSmallAmethystBudPlace() {
         return get("block.small_amethyst_bud.place");
     }
 
     @Override
-    public @Nullable SoundBase blockSmallDripleafBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockSmallDripleafBreak() {
         return get("block.small_dripleaf.break");
     }
 
     @Override
-    public @Nullable SoundBase blockSmallDripleafFall() {
+    public @NotNull Feature.Identity<SoundBase> blockSmallDripleafFall() {
         return get("block.small_dripleaf.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockSmallDripleafHit() {
+    public @NotNull Feature.Identity<SoundBase> blockSmallDripleafHit() {
         return get("block.small_dripleaf.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockSmallDripleafPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockSmallDripleafPlace() {
         return get("block.small_dripleaf.place");
     }
 
     @Override
-    public @Nullable SoundBase blockSmallDripleafStep() {
+    public @NotNull Feature.Identity<SoundBase> blockSmallDripleafStep() {
         return get("block.small_dripleaf.step");
     }
 
     @Override
-    public @Nullable SoundBase blockSmithingTableUse() {
+    public @NotNull Feature.Identity<SoundBase> blockSmithingTableUse() {
         return get("block.smithing_table.use");
     }
 
     @Override
-    public @Nullable SoundBase blockSmokerSmoke() {
+    public @NotNull Feature.Identity<SoundBase> blockSmokerSmoke() {
         return get("block.smoker.smoke");
     }
 
     @Override
-    public @Nullable SoundBase blockSnifferEggCrack() {
+    public @NotNull Feature.Identity<SoundBase> blockSnifferEggCrack() {
         return get("block.sniffer_egg.crack");
     }
 
     @Override
-    public @Nullable SoundBase blockSnifferEggHatch() {
+    public @NotNull Feature.Identity<SoundBase> blockSnifferEggHatch() {
         return get("block.sniffer_egg.hatch");
     }
 
     @Override
-    public @Nullable SoundBase blockSnifferEggPlop() {
+    public @NotNull Feature.Identity<SoundBase> blockSnifferEggPlop() {
         return get("block.sniffer_egg.plop");
     }
 
     @Override
-    public @Nullable SoundBase blockSnowBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockSnowBreak() {
         return get("block.snow.break");
     }
 
     @Override
-    public @Nullable SoundBase blockSnowFall() {
+    public @NotNull Feature.Identity<SoundBase> blockSnowFall() {
         return get("block.snow.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockSnowHit() {
+    public @NotNull Feature.Identity<SoundBase> blockSnowHit() {
         return get("block.snow.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockSnowPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockSnowPlace() {
         return get("block.snow.place");
     }
 
     @Override
-    public @Nullable SoundBase blockSnowStep() {
+    public @NotNull Feature.Identity<SoundBase> blockSnowStep() {
         return get("block.snow.step");
     }
 
     @Override
-    public @Nullable SoundBase blockSoulSandBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockSoulSandBreak() {
         return get("block.soul_sand.break");
     }
 
     @Override
-    public @Nullable SoundBase blockSoulSandFall() {
+    public @NotNull Feature.Identity<SoundBase> blockSoulSandFall() {
         return get("block.soul_sand.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockSoulSandHit() {
+    public @NotNull Feature.Identity<SoundBase> blockSoulSandHit() {
         return get("block.soul_sand.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockSoulSandPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockSoulSandPlace() {
         return get("block.soul_sand.place");
     }
 
     @Override
-    public @Nullable SoundBase blockSoulSandStep() {
+    public @NotNull Feature.Identity<SoundBase> blockSoulSandStep() {
         return get("block.soul_sand.step");
     }
 
     @Override
-    public @Nullable SoundBase blockSoulSoilBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockSoulSoilBreak() {
         return get("block.soul_soil.break");
     }
 
     @Override
-    public @Nullable SoundBase blockSoulSoilFall() {
+    public @NotNull Feature.Identity<SoundBase> blockSoulSoilFall() {
         return get("block.soul_soil.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockSoulSoilHit() {
+    public @NotNull Feature.Identity<SoundBase> blockSoulSoilHit() {
         return get("block.soul_soil.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockSoulSoilPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockSoulSoilPlace() {
         return get("block.soul_soil.place");
     }
 
     @Override
-    public @Nullable SoundBase blockSoulSoilStep() {
+    public @NotNull Feature.Identity<SoundBase> blockSoulSoilStep() {
         return get("block.soul_soil.step");
     }
 
     @Override
-    public @Nullable SoundBase blockSpongeAbsorb() {
+    public @NotNull Feature.Identity<SoundBase> blockSpongeAbsorb() {
         return get("block.sponge.absorb");
     }
 
     @Override
-    public @Nullable SoundBase blockSpongeBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockSpongeBreak() {
         return get("block.sponge.break");
     }
 
     @Override
-    public @Nullable SoundBase blockSpongeFall() {
+    public @NotNull Feature.Identity<SoundBase> blockSpongeFall() {
         return get("block.sponge.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockSpongeHit() {
+    public @NotNull Feature.Identity<SoundBase> blockSpongeHit() {
         return get("block.sponge.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockSpongePlace() {
+    public @NotNull Feature.Identity<SoundBase> blockSpongePlace() {
         return get("block.sponge.place");
     }
 
     @Override
-    public @Nullable SoundBase blockSpongeStep() {
+    public @NotNull Feature.Identity<SoundBase> blockSpongeStep() {
         return get("block.sponge.step");
     }
 
     @Override
-    public @Nullable SoundBase blockSporeBlossomBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockSporeBlossomBreak() {
         return get("block.spore_blossom.break");
     }
 
     @Override
-    public @Nullable SoundBase blockSporeBlossomFall() {
+    public @NotNull Feature.Identity<SoundBase> blockSporeBlossomFall() {
         return get("block.spore_blossom.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockSporeBlossomHit() {
+    public @NotNull Feature.Identity<SoundBase> blockSporeBlossomHit() {
         return get("block.spore_blossom.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockSporeBlossomPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockSporeBlossomPlace() {
         return get("block.spore_blossom.place");
     }
 
     @Override
-    public @Nullable SoundBase blockSporeBlossomStep() {
+    public @NotNull Feature.Identity<SoundBase> blockSporeBlossomStep() {
         return get("block.spore_blossom.step");
     }
 
     @Override
-    public @Nullable SoundBase blockStemBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockStemBreak() {
         return get("block.stem.break");
     }
 
     @Override
-    public @Nullable SoundBase blockStemFall() {
+    public @NotNull Feature.Identity<SoundBase> blockStemFall() {
         return get("block.stem.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockStemHit() {
+    public @NotNull Feature.Identity<SoundBase> blockStemHit() {
         return get("block.stem.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockStemPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockStemPlace() {
         return get("block.stem.place");
     }
 
     @Override
-    public @Nullable SoundBase blockStemStep() {
+    public @NotNull Feature.Identity<SoundBase> blockStemStep() {
         return get("block.stem.step");
     }
 
     @Override
-    public @Nullable SoundBase blockStoneBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockStoneBreak() {
         return get("block.stone.break");
     }
 
     @Override
-    public @Nullable SoundBase blockStoneFall() {
+    public @NotNull Feature.Identity<SoundBase> blockStoneFall() {
         return get("block.stone.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockStoneHit() {
+    public @NotNull Feature.Identity<SoundBase> blockStoneHit() {
         return get("block.stone.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockStonePlace() {
+    public @NotNull Feature.Identity<SoundBase> blockStonePlace() {
         return get("block.stone.place");
     }
 
     @Override
-    public @Nullable SoundBase blockStoneStep() {
+    public @NotNull Feature.Identity<SoundBase> blockStoneStep() {
         return get("block.stone.step");
     }
 
     @Override
-    public @Nullable SoundBase blockStoneButtonClickOff() {
+    public @NotNull Feature.Identity<SoundBase> blockStoneButtonClickOff() {
         return get("block.stone_button.click_off");
     }
 
     @Override
-    public @Nullable SoundBase blockStoneButtonClickOn() {
+    public @NotNull Feature.Identity<SoundBase> blockStoneButtonClickOn() {
         return get("block.stone_button.click_on");
     }
 
     @Override
-    public @Nullable SoundBase blockStonePressurePlateClickOff() {
+    public @NotNull Feature.Identity<SoundBase> blockStonePressurePlateClickOff() {
         return get("block.stone_pressure_plate.click_off");
     }
 
     @Override
-    public @Nullable SoundBase blockStonePressurePlateClickOn() {
+    public @NotNull Feature.Identity<SoundBase> blockStonePressurePlateClickOn() {
         return get("block.stone_pressure_plate.click_on");
     }
 
     @Override
-    public @Nullable SoundBase blockSuspiciousGravelBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockSuspiciousGravelBreak() {
         return get("block.suspicious_gravel.break");
     }
 
     @Override
-    public @Nullable SoundBase blockSuspiciousGravelFall() {
+    public @NotNull Feature.Identity<SoundBase> blockSuspiciousGravelFall() {
         return get("block.suspicious_gravel.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockSuspiciousGravelHit() {
+    public @NotNull Feature.Identity<SoundBase> blockSuspiciousGravelHit() {
         return get("block.suspicious_gravel.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockSuspiciousGravelPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockSuspiciousGravelPlace() {
         return get("block.suspicious_gravel.place");
     }
 
     @Override
-    public @Nullable SoundBase blockSuspiciousGravelStep() {
+    public @NotNull Feature.Identity<SoundBase> blockSuspiciousGravelStep() {
         return get("block.suspicious_gravel.step");
     }
 
     @Override
-    public @Nullable SoundBase blockSuspiciousSandBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockSuspiciousSandBreak() {
         return get("block.suspicious_sand.break");
     }
 
     @Override
-    public @Nullable SoundBase blockSuspiciousSandFall() {
+    public @NotNull Feature.Identity<SoundBase> blockSuspiciousSandFall() {
         return get("block.suspicious_sand.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockSuspiciousSandHit() {
+    public @NotNull Feature.Identity<SoundBase> blockSuspiciousSandHit() {
         return get("block.suspicious_sand.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockSuspiciousSandPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockSuspiciousSandPlace() {
         return get("block.suspicious_sand.place");
     }
 
     @Override
-    public @Nullable SoundBase blockSuspiciousSandStep() {
+    public @NotNull Feature.Identity<SoundBase> blockSuspiciousSandStep() {
         return get("block.suspicious_sand.step");
     }
 
     @Override
-    public @Nullable SoundBase blockSweetBerryBushBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockSweetBerryBushBreak() {
         return get("block.sweet_berry_bush.break");
     }
 
     @Override
-    public @Nullable SoundBase blockSweetBerryBushPickBerries() {
+    public @NotNull Feature.Identity<SoundBase> blockSweetBerryBushPickBerries() {
         return get("block.sweet_berry_bush.pick_berries");
     }
 
     @Override
-    public @Nullable SoundBase blockSweetBerryBushPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockSweetBerryBushPlace() {
         return get("block.sweet_berry_bush.place");
     }
 
     @Override
-    public @Nullable SoundBase blockTrialSpawnerAboutToSpawnItem() {
+    public @NotNull Feature.Identity<SoundBase> blockTrialSpawnerAboutToSpawnItem() {
         return get("block.trial_spawner.about_to_spawn_item");
     }
 
     @Override
-    public @Nullable SoundBase blockTrialSpawnerAmbient() {
+    public @NotNull Feature.Identity<SoundBase> blockTrialSpawnerAmbient() {
         return get("block.trial_spawner.ambient");
     }
 
     @Override
-    public @Nullable SoundBase blockTrialSpawnerAmbientOminous() {
+    public @NotNull Feature.Identity<SoundBase> blockTrialSpawnerAmbientOminous() {
         return get("block.trial_spawner.ambient_ominous");
     }
 
     @Override
-    public @Nullable SoundBase blockTrialSpawnerBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockTrialSpawnerBreak() {
         return get("block.trial_spawner.break");
     }
 
     @Override
-    public @Nullable SoundBase blockTrialSpawnerCloseShutter() {
+    public @NotNull Feature.Identity<SoundBase> blockTrialSpawnerCloseShutter() {
         return get("block.trial_spawner.close_shutter");
     }
 
     @Override
-    public @Nullable SoundBase blockTrialSpawnerDetectPlayer() {
+    public @NotNull Feature.Identity<SoundBase> blockTrialSpawnerDetectPlayer() {
         return get("block.trial_spawner.detect_player");
     }
 
     @Override
-    public @Nullable SoundBase blockTrialSpawnerEjectItem() {
+    public @NotNull Feature.Identity<SoundBase> blockTrialSpawnerEjectItem() {
         return get("block.trial_spawner.eject_item");
     }
 
     @Override
-    public @Nullable SoundBase blockTrialSpawnerFall() {
+    public @NotNull Feature.Identity<SoundBase> blockTrialSpawnerFall() {
         return get("block.trial_spawner.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockTrialSpawnerHit() {
+    public @NotNull Feature.Identity<SoundBase> blockTrialSpawnerHit() {
         return get("block.trial_spawner.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockTrialSpawnerOminousActivate() {
+    public @NotNull Feature.Identity<SoundBase> blockTrialSpawnerOminousActivate() {
         return get("block.trial_spawner.ominous_activate");
     }
 
     @Override
-    public @Nullable SoundBase blockTrialSpawnerOpenShutter() {
+    public @NotNull Feature.Identity<SoundBase> blockTrialSpawnerOpenShutter() {
         return get("block.trial_spawner.open_shutter");
     }
 
     @Override
-    public @Nullable SoundBase blockTrialSpawnerPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockTrialSpawnerPlace() {
         return get("block.trial_spawner.place");
     }
 
     @Override
-    public @Nullable SoundBase blockTrialSpawnerSpawnItem() {
+    public @NotNull Feature.Identity<SoundBase> blockTrialSpawnerSpawnItem() {
         return get("block.trial_spawner.spawn_item");
     }
 
     @Override
-    public @Nullable SoundBase blockTrialSpawnerSpawnItemBegin() {
+    public @NotNull Feature.Identity<SoundBase> blockTrialSpawnerSpawnItemBegin() {
         return get("block.trial_spawner.spawn_item_begin");
     }
 
     @Override
-    public @Nullable SoundBase blockTrialSpawnerSpawnMob() {
+    public @NotNull Feature.Identity<SoundBase> blockTrialSpawnerSpawnMob() {
         return get("block.trial_spawner.spawn_mob");
     }
 
     @Override
-    public @Nullable SoundBase blockTrialSpawnerStep() {
+    public @NotNull Feature.Identity<SoundBase> blockTrialSpawnerStep() {
         return get("block.trial_spawner.step");
     }
 
     @Override
-    public @Nullable SoundBase blockTripwireAttach() {
+    public @NotNull Feature.Identity<SoundBase> blockTripwireAttach() {
         return get("block.tripwire.attach");
     }
 
     @Override
-    public @Nullable SoundBase blockTripwireClickOff() {
+    public @NotNull Feature.Identity<SoundBase> blockTripwireClickOff() {
         return get("block.tripwire.click_off");
     }
 
     @Override
-    public @Nullable SoundBase blockTripwireClickOn() {
+    public @NotNull Feature.Identity<SoundBase> blockTripwireClickOn() {
         return get("block.tripwire.click_on");
     }
 
     @Override
-    public @Nullable SoundBase blockTripwireDetach() {
+    public @NotNull Feature.Identity<SoundBase> blockTripwireDetach() {
         return get("block.tripwire.detach");
     }
 
     @Override
-    public @Nullable SoundBase blockTuffBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockTuffBreak() {
         return get("block.tuff.break");
     }
 
     @Override
-    public @Nullable SoundBase blockTuffFall() {
+    public @NotNull Feature.Identity<SoundBase> blockTuffFall() {
         return get("block.tuff.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockTuffHit() {
+    public @NotNull Feature.Identity<SoundBase> blockTuffHit() {
         return get("block.tuff.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockTuffPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockTuffPlace() {
         return get("block.tuff.place");
     }
 
     @Override
-    public @Nullable SoundBase blockTuffStep() {
+    public @NotNull Feature.Identity<SoundBase> blockTuffStep() {
         return get("block.tuff.step");
     }
 
     @Override
-    public @Nullable SoundBase blockTuffBricksBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockTuffBricksBreak() {
         return get("block.tuff_bricks.break");
     }
 
     @Override
-    public @Nullable SoundBase blockTuffBricksFall() {
+    public @NotNull Feature.Identity<SoundBase> blockTuffBricksFall() {
         return get("block.tuff_bricks.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockTuffBricksHit() {
+    public @NotNull Feature.Identity<SoundBase> blockTuffBricksHit() {
         return get("block.tuff_bricks.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockTuffBricksPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockTuffBricksPlace() {
         return get("block.tuff_bricks.place");
     }
 
     @Override
-    public @Nullable SoundBase blockTuffBricksStep() {
+    public @NotNull Feature.Identity<SoundBase> blockTuffBricksStep() {
         return get("block.tuff_bricks.step");
     }
 
     @Override
-    public @Nullable SoundBase blockVaultActivate() {
+    public @NotNull Feature.Identity<SoundBase> blockVaultActivate() {
         return get("block.vault.activate");
     }
 
     @Override
-    public @Nullable SoundBase blockVaultAmbient() {
+    public @NotNull Feature.Identity<SoundBase> blockVaultAmbient() {
         return get("block.vault.ambient");
     }
 
     @Override
-    public @Nullable SoundBase blockVaultBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockVaultBreak() {
         return get("block.vault.break");
     }
 
     @Override
-    public @Nullable SoundBase blockVaultCloseShutter() {
+    public @NotNull Feature.Identity<SoundBase> blockVaultCloseShutter() {
         return get("block.vault.close_shutter");
     }
 
     @Override
-    public @Nullable SoundBase blockVaultDeactivate() {
+    public @NotNull Feature.Identity<SoundBase> blockVaultDeactivate() {
         return get("block.vault.deactivate");
     }
 
     @Override
-    public @Nullable SoundBase blockVaultEjectItem() {
+    public @NotNull Feature.Identity<SoundBase> blockVaultEjectItem() {
         return get("block.vault.eject_item");
     }
 
     @Override
-    public @Nullable SoundBase blockVaultFall() {
+    public @NotNull Feature.Identity<SoundBase> blockVaultFall() {
         return get("block.vault.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockVaultHit() {
+    public @NotNull Feature.Identity<SoundBase> blockVaultHit() {
         return get("block.vault.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockVaultInsertItem() {
+    public @NotNull Feature.Identity<SoundBase> blockVaultInsertItem() {
         return get("block.vault.insert_item");
     }
 
     @Override
-    public @Nullable SoundBase blockVaultInsertItemFail() {
+    public @NotNull Feature.Identity<SoundBase> blockVaultInsertItemFail() {
         return get("block.vault.insert_item_fail");
     }
 
     @Override
-    public @Nullable SoundBase blockVaultOpenShutter() {
+    public @NotNull Feature.Identity<SoundBase> blockVaultOpenShutter() {
         return get("block.vault.open_shutter");
     }
 
     @Override
-    public @Nullable SoundBase blockVaultPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockVaultPlace() {
         return get("block.vault.place");
     }
 
     @Override
-    public @Nullable SoundBase blockVaultRejectRewardedPlayer() {
+    public @NotNull Feature.Identity<SoundBase> blockVaultRejectRewardedPlayer() {
         return get("block.vault.reject_rewarded_player");
     }
 
     @Override
-    public @Nullable SoundBase blockVaultStep() {
+    public @NotNull Feature.Identity<SoundBase> blockVaultStep() {
         return get("block.vault.step");
     }
 
     @Override
-    public @Nullable SoundBase blockVineBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockVineBreak() {
         return get("block.vine.break");
     }
 
     @Override
-    public @Nullable SoundBase blockVineFall() {
+    public @NotNull Feature.Identity<SoundBase> blockVineFall() {
         return get("block.vine.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockVineHit() {
+    public @NotNull Feature.Identity<SoundBase> blockVineHit() {
         return get("block.vine.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockVinePlace() {
+    public @NotNull Feature.Identity<SoundBase> blockVinePlace() {
         return get("block.vine.place");
     }
 
     @Override
-    public @Nullable SoundBase blockVineStep() {
+    public @NotNull Feature.Identity<SoundBase> blockVineStep() {
         return get("block.vine.step");
     }
 
     @Override
-    public @Nullable SoundBase blockWartBlockBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockWartBlockBreak() {
         return get("block.wart_block.break");
     }
 
     @Override
-    public @Nullable SoundBase blockWartBlockFall() {
+    public @NotNull Feature.Identity<SoundBase> blockWartBlockFall() {
         return get("block.wart_block.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockWartBlockHit() {
+    public @NotNull Feature.Identity<SoundBase> blockWartBlockHit() {
         return get("block.wart_block.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockWartBlockPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockWartBlockPlace() {
         return get("block.wart_block.place");
     }
 
     @Override
-    public @Nullable SoundBase blockWartBlockStep() {
+    public @NotNull Feature.Identity<SoundBase> blockWartBlockStep() {
         return get("block.wart_block.step");
     }
 
     @Override
-    public @Nullable SoundBase blockWaterAmbient() {
+    public @NotNull Feature.Identity<SoundBase> blockWaterAmbient() {
         return get("block.water.ambient");
     }
 
     @Override
-    public @Nullable SoundBase blockWeepingVinesBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockWeepingVinesBreak() {
         return get("block.weeping_vines.break");
     }
 
     @Override
-    public @Nullable SoundBase blockWeepingVinesFall() {
+    public @NotNull Feature.Identity<SoundBase> blockWeepingVinesFall() {
         return get("block.weeping_vines.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockWeepingVinesHit() {
+    public @NotNull Feature.Identity<SoundBase> blockWeepingVinesHit() {
         return get("block.weeping_vines.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockWeepingVinesPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockWeepingVinesPlace() {
         return get("block.weeping_vines.place");
     }
 
     @Override
-    public @Nullable SoundBase blockWeepingVinesStep() {
+    public @NotNull Feature.Identity<SoundBase> blockWeepingVinesStep() {
         return get("block.weeping_vines.step");
     }
 
     @Override
-    public @Nullable SoundBase blockWetGrassBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockWetGrassBreak() {
         return get("block.wet_grass.break");
     }
 
     @Override
-    public @Nullable SoundBase blockWetGrassFall() {
+    public @NotNull Feature.Identity<SoundBase> blockWetGrassFall() {
         return get("block.wet_grass.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockWetGrassHit() {
+    public @NotNull Feature.Identity<SoundBase> blockWetGrassHit() {
         return get("block.wet_grass.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockWetGrassPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockWetGrassPlace() {
         return get("block.wet_grass.place");
     }
 
     @Override
-    public @Nullable SoundBase blockWetGrassStep() {
+    public @NotNull Feature.Identity<SoundBase> blockWetGrassStep() {
         return get("block.wet_grass.step");
     }
 
     @Override
-    public @Nullable SoundBase blockWetSpongeBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockWetSpongeBreak() {
         return get("block.wet_sponge.break");
     }
 
     @Override
-    public @Nullable SoundBase blockWetSpongeDries() {
+    public @NotNull Feature.Identity<SoundBase> blockWetSpongeDries() {
         return get("block.wet_sponge.dries");
     }
 
     @Override
-    public @Nullable SoundBase blockWetSpongeFall() {
+    public @NotNull Feature.Identity<SoundBase> blockWetSpongeFall() {
         return get("block.wet_sponge.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockWetSpongeHit() {
+    public @NotNull Feature.Identity<SoundBase> blockWetSpongeHit() {
         return get("block.wet_sponge.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockWetSpongePlace() {
+    public @NotNull Feature.Identity<SoundBase> blockWetSpongePlace() {
         return get("block.wet_sponge.place");
     }
 
     @Override
-    public @Nullable SoundBase blockWetSpongeStep() {
+    public @NotNull Feature.Identity<SoundBase> blockWetSpongeStep() {
         return get("block.wet_sponge.step");
     }
 
     @Override
-    public @Nullable SoundBase blockWoodBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockWoodBreak() {
         return get("block.wood.break");
     }
 
     @Override
-    public @Nullable SoundBase blockWoodFall() {
+    public @NotNull Feature.Identity<SoundBase> blockWoodFall() {
         return get("block.wood.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockWoodHit() {
+    public @NotNull Feature.Identity<SoundBase> blockWoodHit() {
         return get("block.wood.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockWoodPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockWoodPlace() {
         return get("block.wood.place");
     }
 
     @Override
-    public @Nullable SoundBase blockWoodStep() {
+    public @NotNull Feature.Identity<SoundBase> blockWoodStep() {
         return get("block.wood.step");
     }
 
     @Override
-    public @Nullable SoundBase blockWoodenButtonClickOff() {
+    public @NotNull Feature.Identity<SoundBase> blockWoodenButtonClickOff() {
         return get("block.wooden_button.click_off");
     }
 
     @Override
-    public @Nullable SoundBase blockWoodenButtonClickOn() {
+    public @NotNull Feature.Identity<SoundBase> blockWoodenButtonClickOn() {
         return get("block.wooden_button.click_on");
     }
 
     @Override
-    public @Nullable SoundBase blockWoodenDoorClose() {
+    public @NotNull Feature.Identity<SoundBase> blockWoodenDoorClose() {
         return get("block.wooden_door.close");
     }
 
     @Override
-    public @Nullable SoundBase blockWoodenDoorOpen() {
+    public @NotNull Feature.Identity<SoundBase> blockWoodenDoorOpen() {
         return get("block.wooden_door.open");
     }
 
     @Override
-    public @Nullable SoundBase blockWoodenPressurePlateClickOff() {
+    public @NotNull Feature.Identity<SoundBase> blockWoodenPressurePlateClickOff() {
         return get("block.wooden_pressure_plate.click_off");
     }
 
     @Override
-    public @Nullable SoundBase blockWoodenPressurePlateClickOn() {
+    public @NotNull Feature.Identity<SoundBase> blockWoodenPressurePlateClickOn() {
         return get("block.wooden_pressure_plate.click_on");
     }
 
     @Override
-    public @Nullable SoundBase blockWoodenTrapdoorClose() {
+    public @NotNull Feature.Identity<SoundBase> blockWoodenTrapdoorClose() {
         return get("block.wooden_trapdoor.close");
     }
 
     @Override
-    public @Nullable SoundBase blockWoodenTrapdoorOpen() {
+    public @NotNull Feature.Identity<SoundBase> blockWoodenTrapdoorOpen() {
         return get("block.wooden_trapdoor.open");
     }
 
     @Override
-    public @Nullable SoundBase blockWoolBreak() {
+    public @NotNull Feature.Identity<SoundBase> blockWoolBreak() {
         return get("block.wool.break");
     }
 
     @Override
-    public @Nullable SoundBase blockWoolFall() {
+    public @NotNull Feature.Identity<SoundBase> blockWoolFall() {
         return get("block.wool.fall");
     }
 
     @Override
-    public @Nullable SoundBase blockWoolHit() {
+    public @NotNull Feature.Identity<SoundBase> blockWoolHit() {
         return get("block.wool.hit");
     }
 
     @Override
-    public @Nullable SoundBase blockWoolPlace() {
+    public @NotNull Feature.Identity<SoundBase> blockWoolPlace() {
         return get("block.wool.place");
     }
 
     @Override
-    public @Nullable SoundBase blockWoolStep() {
+    public @NotNull Feature.Identity<SoundBase> blockWoolStep() {
         return get("block.wool.step");
     }
 
     @Override
-    public @Nullable SoundBase enchantThornsHit() {
+    public @NotNull Feature.Identity<SoundBase> enchantThornsHit() {
         return get("enchant.thorns.hit");
     }
 
     @Override
-    public @Nullable SoundBase entityAllayAmbientWithItem() {
+    public @NotNull Feature.Identity<SoundBase> entityAllayAmbientWithItem() {
         return get("entity.allay.ambient_with_item");
     }
 
     @Override
-    public @Nullable SoundBase entityAllayAmbientWithoutItem() {
+    public @NotNull Feature.Identity<SoundBase> entityAllayAmbientWithoutItem() {
         return get("entity.allay.ambient_without_item");
     }
 
     @Override
-    public @Nullable SoundBase entityAllayDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityAllayDeath() {
         return get("entity.allay.death");
     }
 
     @Override
-    public @Nullable SoundBase entityAllayHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityAllayHurt() {
         return get("entity.allay.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityAllayItemGiven() {
+    public @NotNull Feature.Identity<SoundBase> entityAllayItemGiven() {
         return get("entity.allay.item_given");
     }
 
     @Override
-    public @Nullable SoundBase entityAllayItemTaken() {
+    public @NotNull Feature.Identity<SoundBase> entityAllayItemTaken() {
         return get("entity.allay.item_taken");
     }
 
     @Override
-    public @Nullable SoundBase entityAllayItemThrown() {
+    public @NotNull Feature.Identity<SoundBase> entityAllayItemThrown() {
         return get("entity.allay.item_thrown");
     }
 
     @Override
-    public @Nullable SoundBase entityArmadilloAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityArmadilloAmbient() {
         return get("entity.armadillo.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityArmadilloBrush() {
+    public @NotNull Feature.Identity<SoundBase> entityArmadilloBrush() {
         return get("entity.armadillo.brush");
     }
 
     @Override
-    public @Nullable SoundBase entityArmadilloDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityArmadilloDeath() {
         return get("entity.armadillo.death");
     }
 
     @Override
-    public @Nullable SoundBase entityArmadilloEat() {
+    public @NotNull Feature.Identity<SoundBase> entityArmadilloEat() {
         return get("entity.armadillo.eat");
     }
 
     @Override
-    public @Nullable SoundBase entityArmadilloHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityArmadilloHurt() {
         return get("entity.armadillo.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityArmadilloHurtReduced() {
+    public @NotNull Feature.Identity<SoundBase> entityArmadilloHurtReduced() {
         return get("entity.armadillo.hurt_reduced");
     }
 
     @Override
-    public @Nullable SoundBase entityArmadilloLand() {
+    public @NotNull Feature.Identity<SoundBase> entityArmadilloLand() {
         return get("entity.armadillo.land");
     }
 
     @Override
-    public @Nullable SoundBase entityArmadilloPeek() {
+    public @NotNull Feature.Identity<SoundBase> entityArmadilloPeek() {
         return get("entity.armadillo.peek");
     }
 
     @Override
-    public @Nullable SoundBase entityArmadilloRoll() {
+    public @NotNull Feature.Identity<SoundBase> entityArmadilloRoll() {
         return get("entity.armadillo.roll");
     }
 
     @Override
-    public @Nullable SoundBase entityArmadilloScuteDrop() {
+    public @NotNull Feature.Identity<SoundBase> entityArmadilloScuteDrop() {
         return get("entity.armadillo.scute_drop");
     }
 
     @Override
-    public @Nullable SoundBase entityArmadilloStep() {
+    public @NotNull Feature.Identity<SoundBase> entityArmadilloStep() {
         return get("entity.armadillo.step");
     }
 
     @Override
-    public @Nullable SoundBase entityArmadilloUnrollFinish() {
+    public @NotNull Feature.Identity<SoundBase> entityArmadilloUnrollFinish() {
         return get("entity.armadillo.unroll_finish");
     }
 
     @Override
-    public @Nullable SoundBase entityArmadilloUnrollStart() {
+    public @NotNull Feature.Identity<SoundBase> entityArmadilloUnrollStart() {
         return get("entity.armadillo.unroll_start");
     }
 
     @Override
-    public @Nullable SoundBase entityArmorStandBreak() {
+    public @NotNull Feature.Identity<SoundBase> entityArmorStandBreak() {
         return get("entity.armor_stand.break");
     }
 
     @Override
-    public @Nullable SoundBase entityArmorStandFall() {
+    public @NotNull Feature.Identity<SoundBase> entityArmorStandFall() {
         return get("entity.armor_stand.fall");
     }
 
     @Override
-    public @Nullable SoundBase entityArmorStandHit() {
+    public @NotNull Feature.Identity<SoundBase> entityArmorStandHit() {
         return get("entity.armor_stand.hit");
     }
 
     @Override
-    public @Nullable SoundBase entityArmorStandPlace() {
+    public @NotNull Feature.Identity<SoundBase> entityArmorStandPlace() {
         return get("entity.armor_stand.place");
     }
 
     @Override
-    public @Nullable SoundBase entityArrowHit() {
+    public @NotNull Feature.Identity<SoundBase> entityArrowHit() {
         return get("entity.arrow.hit");
     }
 
     @Override
-    public @Nullable SoundBase entityArrowHitPlayer() {
+    public @NotNull Feature.Identity<SoundBase> entityArrowHitPlayer() {
         return get("entity.arrow.hit_player");
     }
 
     @Override
-    public @Nullable SoundBase entityArrowShoot() {
+    public @NotNull Feature.Identity<SoundBase> entityArrowShoot() {
         return get("entity.arrow.shoot");
     }
 
     @Override
-    public @Nullable SoundBase entityAxolotlAttack() {
+    public @NotNull Feature.Identity<SoundBase> entityAxolotlAttack() {
         return get("entity.axolotl.attack");
     }
 
     @Override
-    public @Nullable SoundBase entityAxolotlDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityAxolotlDeath() {
         return get("entity.axolotl.death");
     }
 
     @Override
-    public @Nullable SoundBase entityAxolotlHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityAxolotlHurt() {
         return get("entity.axolotl.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityAxolotlIdleAir() {
+    public @NotNull Feature.Identity<SoundBase> entityAxolotlIdleAir() {
         return get("entity.axolotl.idle_air");
     }
 
     @Override
-    public @Nullable SoundBase entityAxolotlIdleWater() {
+    public @NotNull Feature.Identity<SoundBase> entityAxolotlIdleWater() {
         return get("entity.axolotl.idle_water");
     }
 
     @Override
-    public @Nullable SoundBase entityAxolotlSplash() {
+    public @NotNull Feature.Identity<SoundBase> entityAxolotlSplash() {
         return get("entity.axolotl.splash");
     }
 
     @Override
-    public @Nullable SoundBase entityAxolotlSwim() {
+    public @NotNull Feature.Identity<SoundBase> entityAxolotlSwim() {
         return get("entity.axolotl.swim");
     }
 
     @Override
-    public @Nullable SoundBase entityBatAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityBatAmbient() {
         return get("entity.bat.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityBatDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityBatDeath() {
         return get("entity.bat.death");
     }
 
     @Override
-    public @Nullable SoundBase entityBatHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityBatHurt() {
         return get("entity.bat.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityBatLoop() {
+    public @NotNull Feature.Identity<SoundBase> entityBatLoop() {
         return get("entity.bat.loop");
     }
 
     @Override
-    public @Nullable SoundBase entityBatTakeoff() {
+    public @NotNull Feature.Identity<SoundBase> entityBatTakeoff() {
         return get("entity.bat.takeoff");
     }
 
     @Override
-    public @Nullable SoundBase entityBeeDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityBeeDeath() {
         return get("entity.bee.death");
     }
 
     @Override
-    public @Nullable SoundBase entityBeeHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityBeeHurt() {
         return get("entity.bee.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityBeeLoop() {
+    public @NotNull Feature.Identity<SoundBase> entityBeeLoop() {
         return get("entity.bee.loop");
     }
 
     @Override
-    public @Nullable SoundBase entityBeeLoopAggressive() {
+    public @NotNull Feature.Identity<SoundBase> entityBeeLoopAggressive() {
         return get("entity.bee.loop_aggressive");
     }
 
     @Override
-    public @Nullable SoundBase entityBeePollinate() {
+    public @NotNull Feature.Identity<SoundBase> entityBeePollinate() {
         return get("entity.bee.pollinate");
     }
 
     @Override
-    public @Nullable SoundBase entityBeeSting() {
+    public @NotNull Feature.Identity<SoundBase> entityBeeSting() {
         return get("entity.bee.sting");
     }
 
     @Override
-    public @Nullable SoundBase entityBlazeAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityBlazeAmbient() {
         return get("entity.blaze.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityBlazeBurn() {
+    public @NotNull Feature.Identity<SoundBase> entityBlazeBurn() {
         return get("entity.blaze.burn");
     }
 
     @Override
-    public @Nullable SoundBase entityBlazeDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityBlazeDeath() {
         return get("entity.blaze.death");
     }
 
     @Override
-    public @Nullable SoundBase entityBlazeHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityBlazeHurt() {
         return get("entity.blaze.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityBlazeShoot() {
+    public @NotNull Feature.Identity<SoundBase> entityBlazeShoot() {
         return get("entity.blaze.shoot");
     }
 
     @Override
-    public @Nullable SoundBase entityBoatPaddleLand() {
+    public @NotNull Feature.Identity<SoundBase> entityBoatPaddleLand() {
         return get("entity.boat.paddle_land");
     }
 
     @Override
-    public @Nullable SoundBase entityBoatPaddleWater() {
+    public @NotNull Feature.Identity<SoundBase> entityBoatPaddleWater() {
         return get("entity.boat.paddle_water");
     }
 
     @Override
-    public @Nullable SoundBase entityBoggedAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityBoggedAmbient() {
         return get("entity.bogged.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityBoggedDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityBoggedDeath() {
         return get("entity.bogged.death");
     }
 
     @Override
-    public @Nullable SoundBase entityBoggedHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityBoggedHurt() {
         return get("entity.bogged.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityBoggedShear() {
+    public @NotNull Feature.Identity<SoundBase> entityBoggedShear() {
         return get("entity.bogged.shear");
     }
 
     @Override
-    public @Nullable SoundBase entityBoggedStep() {
+    public @NotNull Feature.Identity<SoundBase> entityBoggedStep() {
         return get("entity.bogged.step");
     }
 
     @Override
-    public @Nullable SoundBase entityBreezeCharge() {
+    public @NotNull Feature.Identity<SoundBase> entityBreezeCharge() {
         return get("entity.breeze.charge");
     }
 
     @Override
-    public @Nullable SoundBase entityBreezeDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityBreezeDeath() {
         return get("entity.breeze.death");
     }
 
     @Override
-    public @Nullable SoundBase entityBreezeDeflect() {
+    public @NotNull Feature.Identity<SoundBase> entityBreezeDeflect() {
         return get("entity.breeze.deflect");
     }
 
     @Override
-    public @Nullable SoundBase entityBreezeHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityBreezeHurt() {
         return get("entity.breeze.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityBreezeIdleAir() {
+    public @NotNull Feature.Identity<SoundBase> entityBreezeIdleAir() {
         return get("entity.breeze.idle_air");
     }
 
     @Override
-    public @Nullable SoundBase entityBreezeIdleGround() {
+    public @NotNull Feature.Identity<SoundBase> entityBreezeIdleGround() {
         return get("entity.breeze.idle_ground");
     }
 
     @Override
-    public @Nullable SoundBase entityBreezeInhale() {
+    public @NotNull Feature.Identity<SoundBase> entityBreezeInhale() {
         return get("entity.breeze.inhale");
     }
 
     @Override
-    public @Nullable SoundBase entityBreezeJump() {
+    public @NotNull Feature.Identity<SoundBase> entityBreezeJump() {
         return get("entity.breeze.jump");
     }
 
     @Override
-    public @Nullable SoundBase entityBreezeLand() {
+    public @NotNull Feature.Identity<SoundBase> entityBreezeLand() {
         return get("entity.breeze.land");
     }
 
     @Override
-    public @Nullable SoundBase entityBreezeShoot() {
+    public @NotNull Feature.Identity<SoundBase> entityBreezeShoot() {
         return get("entity.breeze.shoot");
     }
 
     @Override
-    public @Nullable SoundBase entityBreezeSlide() {
+    public @NotNull Feature.Identity<SoundBase> entityBreezeSlide() {
         return get("entity.breeze.slide");
     }
 
     @Override
-    public @Nullable SoundBase entityBreezeWhirl() {
+    public @NotNull Feature.Identity<SoundBase> entityBreezeWhirl() {
         return get("entity.breeze.whirl");
     }
 
     @Override
-    public @Nullable SoundBase entityBreezeWindBurst() {
+    public @NotNull Feature.Identity<SoundBase> entityBreezeWindBurst() {
         return get("entity.breeze.wind_burst");
     }
 
     @Override
-    public @Nullable SoundBase entityCamelAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityCamelAmbient() {
         return get("entity.camel.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityCamelDash() {
+    public @NotNull Feature.Identity<SoundBase> entityCamelDash() {
         return get("entity.camel.dash");
     }
 
     @Override
-    public @Nullable SoundBase entityCamelDashReady() {
+    public @NotNull Feature.Identity<SoundBase> entityCamelDashReady() {
         return get("entity.camel.dash_ready");
     }
 
     @Override
-    public @Nullable SoundBase entityCamelDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityCamelDeath() {
         return get("entity.camel.death");
     }
 
     @Override
-    public @Nullable SoundBase entityCamelEat() {
+    public @NotNull Feature.Identity<SoundBase> entityCamelEat() {
         return get("entity.camel.eat");
     }
 
     @Override
-    public @Nullable SoundBase entityCamelHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityCamelHurt() {
         return get("entity.camel.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityCamelSaddle() {
+    public @NotNull Feature.Identity<SoundBase> entityCamelSaddle() {
         return get("entity.camel.saddle");
     }
 
     @Override
-    public @Nullable SoundBase entityCamelSit() {
+    public @NotNull Feature.Identity<SoundBase> entityCamelSit() {
         return get("entity.camel.sit");
     }
 
     @Override
-    public @Nullable SoundBase entityCamelStand() {
+    public @NotNull Feature.Identity<SoundBase> entityCamelStand() {
         return get("entity.camel.stand");
     }
 
     @Override
-    public @Nullable SoundBase entityCamelStep() {
+    public @NotNull Feature.Identity<SoundBase> entityCamelStep() {
         return get("entity.camel.step");
     }
 
     @Override
-    public @Nullable SoundBase entityCamelStepSand() {
+    public @NotNull Feature.Identity<SoundBase> entityCamelStepSand() {
         return get("entity.camel.step_sand");
     }
 
     @Override
-    public @Nullable SoundBase entityCatAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityCatAmbient() {
         return get("entity.cat.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityCatBegForFood() {
+    public @NotNull Feature.Identity<SoundBase> entityCatBegForFood() {
         return get("entity.cat.beg_for_food");
     }
 
     @Override
-    public @Nullable SoundBase entityCatDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityCatDeath() {
         return get("entity.cat.death");
     }
 
     @Override
-    public @Nullable SoundBase entityCatEat() {
+    public @NotNull Feature.Identity<SoundBase> entityCatEat() {
         return get("entity.cat.eat");
     }
 
     @Override
-    public @Nullable SoundBase entityCatHiss() {
+    public @NotNull Feature.Identity<SoundBase> entityCatHiss() {
         return get("entity.cat.hiss");
     }
 
     @Override
-    public @Nullable SoundBase entityCatHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityCatHurt() {
         return get("entity.cat.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityCatPurr() {
+    public @NotNull Feature.Identity<SoundBase> entityCatPurr() {
         return get("entity.cat.purr");
     }
 
     @Override
-    public @Nullable SoundBase entityCatPurreow() {
+    public @NotNull Feature.Identity<SoundBase> entityCatPurreow() {
         return get("entity.cat.purreow");
     }
 
     @Override
-    public @Nullable SoundBase entityCatStrayAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityCatStrayAmbient() {
         return get("entity.cat.stray_ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityChickenAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityChickenAmbient() {
         return get("entity.chicken.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityChickenDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityChickenDeath() {
         return get("entity.chicken.death");
     }
 
     @Override
-    public @Nullable SoundBase entityChickenEgg() {
+    public @NotNull Feature.Identity<SoundBase> entityChickenEgg() {
         return get("entity.chicken.egg");
     }
 
     @Override
-    public @Nullable SoundBase entityChickenHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityChickenHurt() {
         return get("entity.chicken.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityChickenStep() {
+    public @NotNull Feature.Identity<SoundBase> entityChickenStep() {
         return get("entity.chicken.step");
     }
 
     @Override
-    public @Nullable SoundBase entityCodAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityCodAmbient() {
         return get("entity.cod.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityCodDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityCodDeath() {
         return get("entity.cod.death");
     }
 
     @Override
-    public @Nullable SoundBase entityCodFlop() {
+    public @NotNull Feature.Identity<SoundBase> entityCodFlop() {
         return get("entity.cod.flop");
     }
 
     @Override
-    public @Nullable SoundBase entityCodHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityCodHurt() {
         return get("entity.cod.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityCowAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityCowAmbient() {
         return get("entity.cow.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityCowDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityCowDeath() {
         return get("entity.cow.death");
     }
 
     @Override
-    public @Nullable SoundBase entityCowHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityCowHurt() {
         return get("entity.cow.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityCowMilk() {
+    public @NotNull Feature.Identity<SoundBase> entityCowMilk() {
         return get("entity.cow.milk");
     }
 
     @Override
-    public @Nullable SoundBase entityCowStep() {
+    public @NotNull Feature.Identity<SoundBase> entityCowStep() {
         return get("entity.cow.step");
     }
 
     @Override
-    public @Nullable SoundBase entityCreeperDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityCreeperDeath() {
         return get("entity.creeper.death");
     }
 
     @Override
-    public @Nullable SoundBase entityCreeperHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityCreeperHurt() {
         return get("entity.creeper.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityCreeperPrimed() {
+    public @NotNull Feature.Identity<SoundBase> entityCreeperPrimed() {
         return get("entity.creeper.primed");
     }
 
     @Override
-    public @Nullable SoundBase entityDolphinAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityDolphinAmbient() {
         return get("entity.dolphin.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityDolphinAmbientWater() {
+    public @NotNull Feature.Identity<SoundBase> entityDolphinAmbientWater() {
         return get("entity.dolphin.ambient_water");
     }
 
     @Override
-    public @Nullable SoundBase entityDolphinAttack() {
+    public @NotNull Feature.Identity<SoundBase> entityDolphinAttack() {
         return get("entity.dolphin.attack");
     }
 
     @Override
-    public @Nullable SoundBase entityDolphinDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityDolphinDeath() {
         return get("entity.dolphin.death");
     }
 
     @Override
-    public @Nullable SoundBase entityDolphinEat() {
+    public @NotNull Feature.Identity<SoundBase> entityDolphinEat() {
         return get("entity.dolphin.eat");
     }
 
     @Override
-    public @Nullable SoundBase entityDolphinHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityDolphinHurt() {
         return get("entity.dolphin.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityDolphinJump() {
+    public @NotNull Feature.Identity<SoundBase> entityDolphinJump() {
         return get("entity.dolphin.jump");
     }
 
     @Override
-    public @Nullable SoundBase entityDolphinPlay() {
+    public @NotNull Feature.Identity<SoundBase> entityDolphinPlay() {
         return get("entity.dolphin.play");
     }
 
     @Override
-    public @Nullable SoundBase entityDolphinSplash() {
+    public @NotNull Feature.Identity<SoundBase> entityDolphinSplash() {
         return get("entity.dolphin.splash");
     }
 
     @Override
-    public @Nullable SoundBase entityDolphinSwim() {
+    public @NotNull Feature.Identity<SoundBase> entityDolphinSwim() {
         return get("entity.dolphin.swim");
     }
 
     @Override
-    public @Nullable SoundBase entityDonkeyAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityDonkeyAmbient() {
         return get("entity.donkey.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityDonkeyAngry() {
+    public @NotNull Feature.Identity<SoundBase> entityDonkeyAngry() {
         return get("entity.donkey.angry");
     }
 
     @Override
-    public @Nullable SoundBase entityDonkeyChest() {
+    public @NotNull Feature.Identity<SoundBase> entityDonkeyChest() {
         return get("entity.donkey.chest");
     }
 
     @Override
-    public @Nullable SoundBase entityDonkeyDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityDonkeyDeath() {
         return get("entity.donkey.death");
     }
 
     @Override
-    public @Nullable SoundBase entityDonkeyEat() {
+    public @NotNull Feature.Identity<SoundBase> entityDonkeyEat() {
         return get("entity.donkey.eat");
     }
 
     @Override
-    public @Nullable SoundBase entityDonkeyHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityDonkeyHurt() {
         return get("entity.donkey.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityDonkeyJump() {
+    public @NotNull Feature.Identity<SoundBase> entityDonkeyJump() {
         return get("entity.donkey.jump");
     }
 
     @Override
-    public @Nullable SoundBase entityDragonFireballExplode() {
+    public @NotNull Feature.Identity<SoundBase> entityDragonFireballExplode() {
         return get("entity.dragon_fireball.explode");
     }
 
     @Override
-    public @Nullable SoundBase entityDrownedAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityDrownedAmbient() {
         return get("entity.drowned.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityDrownedAmbientWater() {
+    public @NotNull Feature.Identity<SoundBase> entityDrownedAmbientWater() {
         return get("entity.drowned.ambient_water");
     }
 
     @Override
-    public @Nullable SoundBase entityDrownedDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityDrownedDeath() {
         return get("entity.drowned.death");
     }
 
     @Override
-    public @Nullable SoundBase entityDrownedDeathWater() {
+    public @NotNull Feature.Identity<SoundBase> entityDrownedDeathWater() {
         return get("entity.drowned.death_water");
     }
 
     @Override
-    public @Nullable SoundBase entityDrownedHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityDrownedHurt() {
         return get("entity.drowned.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityDrownedHurtWater() {
+    public @NotNull Feature.Identity<SoundBase> entityDrownedHurtWater() {
         return get("entity.drowned.hurt_water");
     }
 
     @Override
-    public @Nullable SoundBase entityDrownedShoot() {
+    public @NotNull Feature.Identity<SoundBase> entityDrownedShoot() {
         return get("entity.drowned.shoot");
     }
 
     @Override
-    public @Nullable SoundBase entityDrownedStep() {
+    public @NotNull Feature.Identity<SoundBase> entityDrownedStep() {
         return get("entity.drowned.step");
     }
 
     @Override
-    public @Nullable SoundBase entityDrownedSwim() {
+    public @NotNull Feature.Identity<SoundBase> entityDrownedSwim() {
         return get("entity.drowned.swim");
     }
 
     @Override
-    public @Nullable SoundBase entityEggThrow() {
+    public @NotNull Feature.Identity<SoundBase> entityEggThrow() {
         return get("entity.egg.throw");
     }
 
     @Override
-    public @Nullable SoundBase entityElderGuardianAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityElderGuardianAmbient() {
         return get("entity.elder_guardian.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityElderGuardianAmbientLand() {
+    public @NotNull Feature.Identity<SoundBase> entityElderGuardianAmbientLand() {
         return get("entity.elder_guardian.ambient_land");
     }
 
     @Override
-    public @Nullable SoundBase entityElderGuardianCurse() {
+    public @NotNull Feature.Identity<SoundBase> entityElderGuardianCurse() {
         return get("entity.elder_guardian.curse");
     }
 
     @Override
-    public @Nullable SoundBase entityElderGuardianDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityElderGuardianDeath() {
         return get("entity.elder_guardian.death");
     }
 
     @Override
-    public @Nullable SoundBase entityElderGuardianDeathLand() {
+    public @NotNull Feature.Identity<SoundBase> entityElderGuardianDeathLand() {
         return get("entity.elder_guardian.death_land");
     }
 
     @Override
-    public @Nullable SoundBase entityElderGuardianFlop() {
+    public @NotNull Feature.Identity<SoundBase> entityElderGuardianFlop() {
         return get("entity.elder_guardian.flop");
     }
 
     @Override
-    public @Nullable SoundBase entityElderGuardianHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityElderGuardianHurt() {
         return get("entity.elder_guardian.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityElderGuardianHurtLand() {
+    public @NotNull Feature.Identity<SoundBase> entityElderGuardianHurtLand() {
         return get("entity.elder_guardian.hurt_land");
     }
 
     @Override
-    public @Nullable SoundBase entityEnderDragonAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityEnderDragonAmbient() {
         return get("entity.ender_dragon.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityEnderDragonDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityEnderDragonDeath() {
         return get("entity.ender_dragon.death");
     }
 
     @Override
-    public @Nullable SoundBase entityEnderDragonFlap() {
+    public @NotNull Feature.Identity<SoundBase> entityEnderDragonFlap() {
         return get("entity.ender_dragon.flap");
     }
 
     @Override
-    public @Nullable SoundBase entityEnderDragonGrowl() {
+    public @NotNull Feature.Identity<SoundBase> entityEnderDragonGrowl() {
         return get("entity.ender_dragon.growl");
     }
 
     @Override
-    public @Nullable SoundBase entityEnderDragonHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityEnderDragonHurt() {
         return get("entity.ender_dragon.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityEnderDragonShoot() {
+    public @NotNull Feature.Identity<SoundBase> entityEnderDragonShoot() {
         return get("entity.ender_dragon.shoot");
     }
 
     @Override
-    public @Nullable SoundBase entityEnderEyeDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityEnderEyeDeath() {
         return get("entity.ender_eye.death");
     }
 
     @Override
-    public @Nullable SoundBase entityEnderEyeLaunch() {
+    public @NotNull Feature.Identity<SoundBase> entityEnderEyeLaunch() {
         return get("entity.ender_eye.launch");
     }
 
     @Override
-    public @Nullable SoundBase entityEnderPearlThrow() {
+    public @NotNull Feature.Identity<SoundBase> entityEnderPearlThrow() {
         return get("entity.ender_pearl.throw");
     }
 
     @Override
-    public @Nullable SoundBase entityEndermanAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityEndermanAmbient() {
         return get("entity.enderman.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityEndermanDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityEndermanDeath() {
         return get("entity.enderman.death");
     }
 
     @Override
-    public @Nullable SoundBase entityEndermanHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityEndermanHurt() {
         return get("entity.enderman.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityEndermanScream() {
+    public @NotNull Feature.Identity<SoundBase> entityEndermanScream() {
         return get("entity.enderman.scream");
     }
 
     @Override
-    public @Nullable SoundBase entityEndermanStare() {
+    public @NotNull Feature.Identity<SoundBase> entityEndermanStare() {
         return get("entity.enderman.stare");
     }
 
     @Override
-    public @Nullable SoundBase entityEndermanTeleport() {
+    public @NotNull Feature.Identity<SoundBase> entityEndermanTeleport() {
         return get("entity.enderman.teleport");
     }
 
     @Override
-    public @Nullable SoundBase entityEndermiteAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityEndermiteAmbient() {
         return get("entity.endermite.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityEndermiteDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityEndermiteDeath() {
         return get("entity.endermite.death");
     }
 
     @Override
-    public @Nullable SoundBase entityEndermiteHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityEndermiteHurt() {
         return get("entity.endermite.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityEndermiteStep() {
+    public @NotNull Feature.Identity<SoundBase> entityEndermiteStep() {
         return get("entity.endermite.step");
     }
 
     @Override
-    public @Nullable SoundBase entityEvokerAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityEvokerAmbient() {
         return get("entity.evoker.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityEvokerCastSpell() {
+    public @NotNull Feature.Identity<SoundBase> entityEvokerCastSpell() {
         return get("entity.evoker.cast_spell");
     }
 
     @Override
-    public @Nullable SoundBase entityEvokerCelebrate() {
+    public @NotNull Feature.Identity<SoundBase> entityEvokerCelebrate() {
         return get("entity.evoker.celebrate");
     }
 
     @Override
-    public @Nullable SoundBase entityEvokerDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityEvokerDeath() {
         return get("entity.evoker.death");
     }
 
     @Override
-    public @Nullable SoundBase entityEvokerHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityEvokerHurt() {
         return get("entity.evoker.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityEvokerPrepareAttack() {
+    public @NotNull Feature.Identity<SoundBase> entityEvokerPrepareAttack() {
         return get("entity.evoker.prepare_attack");
     }
 
     @Override
-    public @Nullable SoundBase entityEvokerPrepareSummon() {
+    public @NotNull Feature.Identity<SoundBase> entityEvokerPrepareSummon() {
         return get("entity.evoker.prepare_summon");
     }
 
     @Override
-    public @Nullable SoundBase entityEvokerPrepareWololo() {
+    public @NotNull Feature.Identity<SoundBase> entityEvokerPrepareWololo() {
         return get("entity.evoker.prepare_wololo");
     }
 
     @Override
-    public @Nullable SoundBase entityEvokerFangsAttack() {
+    public @NotNull Feature.Identity<SoundBase> entityEvokerFangsAttack() {
         return get("entity.evoker_fangs.attack");
     }
 
     @Override
-    public @Nullable SoundBase entityExperienceBottleThrow() {
+    public @NotNull Feature.Identity<SoundBase> entityExperienceBottleThrow() {
         return get("entity.experience_bottle.throw");
     }
 
     @Override
-    public @Nullable SoundBase entityExperienceOrbPickup() {
+    public @NotNull Feature.Identity<SoundBase> entityExperienceOrbPickup() {
         return get("entity.experience_orb.pickup");
     }
 
     @Override
-    public @Nullable SoundBase entityFireworkRocketBlast() {
+    public @NotNull Feature.Identity<SoundBase> entityFireworkRocketBlast() {
         return get("entity.firework_rocket.blast");
     }
 
     @Override
-    public @Nullable SoundBase entityFireworkRocketBlastFar() {
+    public @NotNull Feature.Identity<SoundBase> entityFireworkRocketBlastFar() {
         return get("entity.firework_rocket.blast_far");
     }
 
     @Override
-    public @Nullable SoundBase entityFireworkRocketLargeBlast() {
+    public @NotNull Feature.Identity<SoundBase> entityFireworkRocketLargeBlast() {
         return get("entity.firework_rocket.large_blast");
     }
 
     @Override
-    public @Nullable SoundBase entityFireworkRocketLargeBlastFar() {
+    public @NotNull Feature.Identity<SoundBase> entityFireworkRocketLargeBlastFar() {
         return get("entity.firework_rocket.large_blast_far");
     }
 
     @Override
-    public @Nullable SoundBase entityFireworkRocketLaunch() {
+    public @NotNull Feature.Identity<SoundBase> entityFireworkRocketLaunch() {
         return get("entity.firework_rocket.launch");
     }
 
     @Override
-    public @Nullable SoundBase entityFireworkRocketShoot() {
+    public @NotNull Feature.Identity<SoundBase> entityFireworkRocketShoot() {
         return get("entity.firework_rocket.shoot");
     }
 
     @Override
-    public @Nullable SoundBase entityFireworkRocketTwinkle() {
+    public @NotNull Feature.Identity<SoundBase> entityFireworkRocketTwinkle() {
         return get("entity.firework_rocket.twinkle");
     }
 
     @Override
-    public @Nullable SoundBase entityFireworkRocketTwinkleFar() {
+    public @NotNull Feature.Identity<SoundBase> entityFireworkRocketTwinkleFar() {
         return get("entity.firework_rocket.twinkle_far");
     }
 
     @Override
-    public @Nullable SoundBase entityFishSwim() {
+    public @NotNull Feature.Identity<SoundBase> entityFishSwim() {
         return get("entity.fish.swim");
     }
 
     @Override
-    public @Nullable SoundBase entityFishingBobberRetrieve() {
+    public @NotNull Feature.Identity<SoundBase> entityFishingBobberRetrieve() {
         return get("entity.fishing_bobber.retrieve");
     }
 
     @Override
-    public @Nullable SoundBase entityFishingBobberSplash() {
+    public @NotNull Feature.Identity<SoundBase> entityFishingBobberSplash() {
         return get("entity.fishing_bobber.splash");
     }
 
     @Override
-    public @Nullable SoundBase entityFishingBobberThrow() {
+    public @NotNull Feature.Identity<SoundBase> entityFishingBobberThrow() {
         return get("entity.fishing_bobber.throw");
     }
 
     @Override
-    public @Nullable SoundBase entityFoxAggro() {
+    public @NotNull Feature.Identity<SoundBase> entityFoxAggro() {
         return get("entity.fox.aggro");
     }
 
     @Override
-    public @Nullable SoundBase entityFoxAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityFoxAmbient() {
         return get("entity.fox.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityFoxBite() {
+    public @NotNull Feature.Identity<SoundBase> entityFoxBite() {
         return get("entity.fox.bite");
     }
 
     @Override
-    public @Nullable SoundBase entityFoxDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityFoxDeath() {
         return get("entity.fox.death");
     }
 
     @Override
-    public @Nullable SoundBase entityFoxEat() {
+    public @NotNull Feature.Identity<SoundBase> entityFoxEat() {
         return get("entity.fox.eat");
     }
 
     @Override
-    public @Nullable SoundBase entityFoxHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityFoxHurt() {
         return get("entity.fox.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityFoxScreech() {
+    public @NotNull Feature.Identity<SoundBase> entityFoxScreech() {
         return get("entity.fox.screech");
     }
 
     @Override
-    public @Nullable SoundBase entityFoxSleep() {
+    public @NotNull Feature.Identity<SoundBase> entityFoxSleep() {
         return get("entity.fox.sleep");
     }
 
     @Override
-    public @Nullable SoundBase entityFoxSniff() {
+    public @NotNull Feature.Identity<SoundBase> entityFoxSniff() {
         return get("entity.fox.sniff");
     }
 
     @Override
-    public @Nullable SoundBase entityFoxSpit() {
+    public @NotNull Feature.Identity<SoundBase> entityFoxSpit() {
         return get("entity.fox.spit");
     }
 
     @Override
-    public @Nullable SoundBase entityFoxTeleport() {
+    public @NotNull Feature.Identity<SoundBase> entityFoxTeleport() {
         return get("entity.fox.teleport");
     }
 
     @Override
-    public @Nullable SoundBase entityFrogAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityFrogAmbient() {
         return get("entity.frog.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityFrogDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityFrogDeath() {
         return get("entity.frog.death");
     }
 
     @Override
-    public @Nullable SoundBase entityFrogEat() {
+    public @NotNull Feature.Identity<SoundBase> entityFrogEat() {
         return get("entity.frog.eat");
     }
 
     @Override
-    public @Nullable SoundBase entityFrogHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityFrogHurt() {
         return get("entity.frog.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityFrogLaySpawn() {
+    public @NotNull Feature.Identity<SoundBase> entityFrogLaySpawn() {
         return get("entity.frog.lay_spawn");
     }
 
     @Override
-    public @Nullable SoundBase entityFrogLongJump() {
+    public @NotNull Feature.Identity<SoundBase> entityFrogLongJump() {
         return get("entity.frog.long_jump");
     }
 
     @Override
-    public @Nullable SoundBase entityFrogStep() {
+    public @NotNull Feature.Identity<SoundBase> entityFrogStep() {
         return get("entity.frog.step");
     }
 
     @Override
-    public @Nullable SoundBase entityFrogTongue() {
+    public @NotNull Feature.Identity<SoundBase> entityFrogTongue() {
         return get("entity.frog.tongue");
     }
 
     @Override
-    public @Nullable SoundBase entityGenericBigFall() {
+    public @NotNull Feature.Identity<SoundBase> entityGenericBigFall() {
         return get("entity.generic.big_fall");
     }
 
     @Override
-    public @Nullable SoundBase entityGenericBurn() {
+    public @NotNull Feature.Identity<SoundBase> entityGenericBurn() {
         return get("entity.generic.burn");
     }
 
     @Override
-    public @Nullable SoundBase entityGenericDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityGenericDeath() {
         return get("entity.generic.death");
     }
 
     @Override
-    public @Nullable SoundBase entityGenericDrink() {
+    public @NotNull Feature.Identity<SoundBase> entityGenericDrink() {
         return get("entity.generic.drink");
     }
 
     @Override
-    public @Nullable SoundBase entityGenericEat() {
+    public @NotNull Feature.Identity<SoundBase> entityGenericEat() {
         return get("entity.generic.eat");
     }
 
     @Override
-    public @Nullable SoundBase entityGenericExplode() {
+    public @NotNull Feature.Identity<SoundBase> entityGenericExplode() {
         return get("entity.generic.explode");
     }
 
     @Override
-    public @Nullable SoundBase entityGenericExtinguishFire() {
+    public @NotNull Feature.Identity<SoundBase> entityGenericExtinguishFire() {
         return get("entity.generic.extinguish_fire");
     }
 
     @Override
-    public @Nullable SoundBase entityGenericHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityGenericHurt() {
         return get("entity.generic.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityGenericSmallFall() {
+    public @NotNull Feature.Identity<SoundBase> entityGenericSmallFall() {
         return get("entity.generic.small_fall");
     }
 
     @Override
-    public @Nullable SoundBase entityGenericSplash() {
+    public @NotNull Feature.Identity<SoundBase> entityGenericSplash() {
         return get("entity.generic.splash");
     }
 
     @Override
-    public @Nullable SoundBase entityGenericSwim() {
+    public @NotNull Feature.Identity<SoundBase> entityGenericSwim() {
         return get("entity.generic.swim");
     }
 
     @Override
-    public @Nullable SoundBase entityGhastAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityGhastAmbient() {
         return get("entity.ghast.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityGhastDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityGhastDeath() {
         return get("entity.ghast.death");
     }
 
     @Override
-    public @Nullable SoundBase entityGhastHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityGhastHurt() {
         return get("entity.ghast.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityGhastScream() {
+    public @NotNull Feature.Identity<SoundBase> entityGhastScream() {
         return get("entity.ghast.scream");
     }
 
     @Override
-    public @Nullable SoundBase entityGhastShoot() {
+    public @NotNull Feature.Identity<SoundBase> entityGhastShoot() {
         return get("entity.ghast.shoot");
     }
 
     @Override
-    public @Nullable SoundBase entityGhastWarn() {
+    public @NotNull Feature.Identity<SoundBase> entityGhastWarn() {
         return get("entity.ghast.warn");
     }
 
     @Override
-    public @Nullable SoundBase entityGlowItemFrameAddItem() {
+    public @NotNull Feature.Identity<SoundBase> entityGlowItemFrameAddItem() {
         return get("entity.glow_item_frame.add_item");
     }
 
     @Override
-    public @Nullable SoundBase entityGlowItemFrameBreak() {
+    public @NotNull Feature.Identity<SoundBase> entityGlowItemFrameBreak() {
         return get("entity.glow_item_frame.break");
     }
 
     @Override
-    public @Nullable SoundBase entityGlowItemFramePlace() {
+    public @NotNull Feature.Identity<SoundBase> entityGlowItemFramePlace() {
         return get("entity.glow_item_frame.place");
     }
 
     @Override
-    public @Nullable SoundBase entityGlowItemFrameRemoveItem() {
+    public @NotNull Feature.Identity<SoundBase> entityGlowItemFrameRemoveItem() {
         return get("entity.glow_item_frame.remove_item");
     }
 
     @Override
-    public @Nullable SoundBase entityGlowItemFrameRotateItem() {
+    public @NotNull Feature.Identity<SoundBase> entityGlowItemFrameRotateItem() {
         return get("entity.glow_item_frame.rotate_item");
     }
 
     @Override
-    public @Nullable SoundBase entityGlowSquidAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityGlowSquidAmbient() {
         return get("entity.glow_squid.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityGlowSquidDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityGlowSquidDeath() {
         return get("entity.glow_squid.death");
     }
 
     @Override
-    public @Nullable SoundBase entityGlowSquidHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityGlowSquidHurt() {
         return get("entity.glow_squid.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityGlowSquidSquirt() {
+    public @NotNull Feature.Identity<SoundBase> entityGlowSquidSquirt() {
         return get("entity.glow_squid.squirt");
     }
 
     @Override
-    public @Nullable SoundBase entityGoatAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityGoatAmbient() {
         return get("entity.goat.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityGoatDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityGoatDeath() {
         return get("entity.goat.death");
     }
 
     @Override
-    public @Nullable SoundBase entityGoatEat() {
+    public @NotNull Feature.Identity<SoundBase> entityGoatEat() {
         return get("entity.goat.eat");
     }
 
     @Override
-    public @Nullable SoundBase entityGoatHornBreak() {
+    public @NotNull Feature.Identity<SoundBase> entityGoatHornBreak() {
         return get("entity.goat.horn_break");
     }
 
     @Override
-    public @Nullable SoundBase entityGoatHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityGoatHurt() {
         return get("entity.goat.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityGoatLongJump() {
+    public @NotNull Feature.Identity<SoundBase> entityGoatLongJump() {
         return get("entity.goat.long_jump");
     }
 
     @Override
-    public @Nullable SoundBase entityGoatMilk() {
+    public @NotNull Feature.Identity<SoundBase> entityGoatMilk() {
         return get("entity.goat.milk");
     }
 
     @Override
-    public @Nullable SoundBase entityGoatPrepareRam() {
+    public @NotNull Feature.Identity<SoundBase> entityGoatPrepareRam() {
         return get("entity.goat.prepare_ram");
     }
 
     @Override
-    public @Nullable SoundBase entityGoatRamImpact() {
+    public @NotNull Feature.Identity<SoundBase> entityGoatRamImpact() {
         return get("entity.goat.ram_impact");
     }
 
     @Override
-    public @Nullable SoundBase entityGoatScreamingAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityGoatScreamingAmbient() {
         return get("entity.goat.screaming.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityGoatScreamingDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityGoatScreamingDeath() {
         return get("entity.goat.screaming.death");
     }
 
     @Override
-    public @Nullable SoundBase entityGoatScreamingEat() {
+    public @NotNull Feature.Identity<SoundBase> entityGoatScreamingEat() {
         return get("entity.goat.screaming.eat");
     }
 
     @Override
-    public @Nullable SoundBase entityGoatScreamingHornBreak() {
+    public @NotNull Feature.Identity<SoundBase> entityGoatScreamingHornBreak() {
         return get("entity.goat.screaming.horn_break");
     }
 
     @Override
-    public @Nullable SoundBase entityGoatScreamingHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityGoatScreamingHurt() {
         return get("entity.goat.screaming.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityGoatScreamingLongJump() {
+    public @NotNull Feature.Identity<SoundBase> entityGoatScreamingLongJump() {
         return get("entity.goat.screaming.long_jump");
     }
 
     @Override
-    public @Nullable SoundBase entityGoatScreamingMilk() {
+    public @NotNull Feature.Identity<SoundBase> entityGoatScreamingMilk() {
         return get("entity.goat.screaming.milk");
     }
 
     @Override
-    public @Nullable SoundBase entityGoatScreamingPrepareRam() {
+    public @NotNull Feature.Identity<SoundBase> entityGoatScreamingPrepareRam() {
         return get("entity.goat.screaming.prepare_ram");
     }
 
     @Override
-    public @Nullable SoundBase entityGoatScreamingRamImpact() {
+    public @NotNull Feature.Identity<SoundBase> entityGoatScreamingRamImpact() {
         return get("entity.goat.screaming.ram_impact");
     }
 
     @Override
-    public @Nullable SoundBase entityGoatStep() {
+    public @NotNull Feature.Identity<SoundBase> entityGoatStep() {
         return get("entity.goat.step");
     }
 
     @Override
-    public @Nullable SoundBase entityGuardianAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityGuardianAmbient() {
         return get("entity.guardian.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityGuardianAmbientLand() {
+    public @NotNull Feature.Identity<SoundBase> entityGuardianAmbientLand() {
         return get("entity.guardian.ambient_land");
     }
 
     @Override
-    public @Nullable SoundBase entityGuardianAttack() {
+    public @NotNull Feature.Identity<SoundBase> entityGuardianAttack() {
         return get("entity.guardian.attack");
     }
 
     @Override
-    public @Nullable SoundBase entityGuardianDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityGuardianDeath() {
         return get("entity.guardian.death");
     }
 
     @Override
-    public @Nullable SoundBase entityGuardianDeathLand() {
+    public @NotNull Feature.Identity<SoundBase> entityGuardianDeathLand() {
         return get("entity.guardian.death_land");
     }
 
     @Override
-    public @Nullable SoundBase entityGuardianFlop() {
+    public @NotNull Feature.Identity<SoundBase> entityGuardianFlop() {
         return get("entity.guardian.flop");
     }
 
     @Override
-    public @Nullable SoundBase entityGuardianHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityGuardianHurt() {
         return get("entity.guardian.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityGuardianHurtLand() {
+    public @NotNull Feature.Identity<SoundBase> entityGuardianHurtLand() {
         return get("entity.guardian.hurt_land");
     }
 
     @Override
-    public @Nullable SoundBase entityHoglinAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityHoglinAmbient() {
         return get("entity.hoglin.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityHoglinAngry() {
+    public @NotNull Feature.Identity<SoundBase> entityHoglinAngry() {
         return get("entity.hoglin.angry");
     }
 
     @Override
-    public @Nullable SoundBase entityHoglinAttack() {
+    public @NotNull Feature.Identity<SoundBase> entityHoglinAttack() {
         return get("entity.hoglin.attack");
     }
 
     @Override
-    public @Nullable SoundBase entityHoglinConvertedToZombified() {
+    public @NotNull Feature.Identity<SoundBase> entityHoglinConvertedToZombified() {
         return get("entity.hoglin.converted_to_zombified");
     }
 
     @Override
-    public @Nullable SoundBase entityHoglinDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityHoglinDeath() {
         return get("entity.hoglin.death");
     }
 
     @Override
-    public @Nullable SoundBase entityHoglinHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityHoglinHurt() {
         return get("entity.hoglin.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityHoglinRetreat() {
+    public @NotNull Feature.Identity<SoundBase> entityHoglinRetreat() {
         return get("entity.hoglin.retreat");
     }
 
     @Override
-    public @Nullable SoundBase entityHoglinStep() {
+    public @NotNull Feature.Identity<SoundBase> entityHoglinStep() {
         return get("entity.hoglin.step");
     }
 
     @Override
-    public @Nullable SoundBase entityHorseAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityHorseAmbient() {
         return get("entity.horse.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityHorseAngry() {
+    public @NotNull Feature.Identity<SoundBase> entityHorseAngry() {
         return get("entity.horse.angry");
     }
 
     @Override
-    public @Nullable SoundBase entityHorseArmor() {
+    public @NotNull Feature.Identity<SoundBase> entityHorseArmor() {
         return get("entity.horse.armor");
     }
 
     @Override
-    public @Nullable SoundBase entityHorseBreathe() {
+    public @NotNull Feature.Identity<SoundBase> entityHorseBreathe() {
         return get("entity.horse.breathe");
     }
 
     @Override
-    public @Nullable SoundBase entityHorseDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityHorseDeath() {
         return get("entity.horse.death");
     }
 
     @Override
-    public @Nullable SoundBase entityHorseEat() {
+    public @NotNull Feature.Identity<SoundBase> entityHorseEat() {
         return get("entity.horse.eat");
     }
 
     @Override
-    public @Nullable SoundBase entityHorseGallop() {
+    public @NotNull Feature.Identity<SoundBase> entityHorseGallop() {
         return get("entity.horse.gallop");
     }
 
     @Override
-    public @Nullable SoundBase entityHorseHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityHorseHurt() {
         return get("entity.horse.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityHorseJump() {
+    public @NotNull Feature.Identity<SoundBase> entityHorseJump() {
         return get("entity.horse.jump");
     }
 
     @Override
-    public @Nullable SoundBase entityHorseLand() {
+    public @NotNull Feature.Identity<SoundBase> entityHorseLand() {
         return get("entity.horse.land");
     }
 
     @Override
-    public @Nullable SoundBase entityHorseSaddle() {
+    public @NotNull Feature.Identity<SoundBase> entityHorseSaddle() {
         return get("entity.horse.saddle");
     }
 
     @Override
-    public @Nullable SoundBase entityHorseStep() {
+    public @NotNull Feature.Identity<SoundBase> entityHorseStep() {
         return get("entity.horse.step");
     }
 
     @Override
-    public @Nullable SoundBase entityHorseStepWood() {
+    public @NotNull Feature.Identity<SoundBase> entityHorseStepWood() {
         return get("entity.horse.step_wood");
     }
 
     @Override
-    public @Nullable SoundBase entityHostileBigFall() {
+    public @NotNull Feature.Identity<SoundBase> entityHostileBigFall() {
         return get("entity.hostile.big_fall");
     }
 
     @Override
-    public @Nullable SoundBase entityHostileDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityHostileDeath() {
         return get("entity.hostile.death");
     }
 
     @Override
-    public @Nullable SoundBase entityHostileHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityHostileHurt() {
         return get("entity.hostile.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityHostileSmallFall() {
+    public @NotNull Feature.Identity<SoundBase> entityHostileSmallFall() {
         return get("entity.hostile.small_fall");
     }
 
     @Override
-    public @Nullable SoundBase entityHostileSplash() {
+    public @NotNull Feature.Identity<SoundBase> entityHostileSplash() {
         return get("entity.hostile.splash");
     }
 
     @Override
-    public @Nullable SoundBase entityHostileSwim() {
+    public @NotNull Feature.Identity<SoundBase> entityHostileSwim() {
         return get("entity.hostile.swim");
     }
 
     @Override
-    public @Nullable SoundBase entityHuskAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityHuskAmbient() {
         return get("entity.husk.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityHuskConvertedToZombie() {
+    public @NotNull Feature.Identity<SoundBase> entityHuskConvertedToZombie() {
         return get("entity.husk.converted_to_zombie");
     }
 
     @Override
-    public @Nullable SoundBase entityHuskDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityHuskDeath() {
         return get("entity.husk.death");
     }
 
     @Override
-    public @Nullable SoundBase entityHuskHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityHuskHurt() {
         return get("entity.husk.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityHuskStep() {
+    public @NotNull Feature.Identity<SoundBase> entityHuskStep() {
         return get("entity.husk.step");
     }
 
     @Override
-    public @Nullable SoundBase entityIllusionerAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityIllusionerAmbient() {
         return get("entity.illusioner.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityIllusionerCastSpell() {
+    public @NotNull Feature.Identity<SoundBase> entityIllusionerCastSpell() {
         return get("entity.illusioner.cast_spell");
     }
 
     @Override
-    public @Nullable SoundBase entityIllusionerDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityIllusionerDeath() {
         return get("entity.illusioner.death");
     }
 
     @Override
-    public @Nullable SoundBase entityIllusionerHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityIllusionerHurt() {
         return get("entity.illusioner.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityIllusionerMirrorMove() {
+    public @NotNull Feature.Identity<SoundBase> entityIllusionerMirrorMove() {
         return get("entity.illusioner.mirror_move");
     }
 
     @Override
-    public @Nullable SoundBase entityIllusionerPrepareBlindness() {
+    public @NotNull Feature.Identity<SoundBase> entityIllusionerPrepareBlindness() {
         return get("entity.illusioner.prepare_blindness");
     }
 
     @Override
-    public @Nullable SoundBase entityIllusionerPrepareMirror() {
+    public @NotNull Feature.Identity<SoundBase> entityIllusionerPrepareMirror() {
         return get("entity.illusioner.prepare_mirror");
     }
 
     @Override
-    public @Nullable SoundBase entityIronGolemAttack() {
+    public @NotNull Feature.Identity<SoundBase> entityIronGolemAttack() {
         return get("entity.iron_golem.attack");
     }
 
     @Override
-    public @Nullable SoundBase entityIronGolemDamage() {
+    public @NotNull Feature.Identity<SoundBase> entityIronGolemDamage() {
         return get("entity.iron_golem.damage");
     }
 
     @Override
-    public @Nullable SoundBase entityIronGolemDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityIronGolemDeath() {
         return get("entity.iron_golem.death");
     }
 
     @Override
-    public @Nullable SoundBase entityIronGolemHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityIronGolemHurt() {
         return get("entity.iron_golem.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityIronGolemRepair() {
+    public @NotNull Feature.Identity<SoundBase> entityIronGolemRepair() {
         return get("entity.iron_golem.repair");
     }
 
     @Override
-    public @Nullable SoundBase entityIronGolemStep() {
+    public @NotNull Feature.Identity<SoundBase> entityIronGolemStep() {
         return get("entity.iron_golem.step");
     }
 
     @Override
-    public @Nullable SoundBase entityItemBreak() {
+    public @NotNull Feature.Identity<SoundBase> entityItemBreak() {
         return get("entity.item.break");
     }
 
     @Override
-    public @Nullable SoundBase entityItemPickup() {
+    public @NotNull Feature.Identity<SoundBase> entityItemPickup() {
         return get("entity.item.pickup");
     }
 
     @Override
-    public @Nullable SoundBase entityItemFrameAddItem() {
+    public @NotNull Feature.Identity<SoundBase> entityItemFrameAddItem() {
         return get("entity.item_frame.add_item");
     }
 
     @Override
-    public @Nullable SoundBase entityItemFrameBreak() {
+    public @NotNull Feature.Identity<SoundBase> entityItemFrameBreak() {
         return get("entity.item_frame.break");
     }
 
     @Override
-    public @Nullable SoundBase entityItemFramePlace() {
+    public @NotNull Feature.Identity<SoundBase> entityItemFramePlace() {
         return get("entity.item_frame.place");
     }
 
     @Override
-    public @Nullable SoundBase entityItemFrameRemoveItem() {
+    public @NotNull Feature.Identity<SoundBase> entityItemFrameRemoveItem() {
         return get("entity.item_frame.remove_item");
     }
 
     @Override
-    public @Nullable SoundBase entityItemFrameRotateItem() {
+    public @NotNull Feature.Identity<SoundBase> entityItemFrameRotateItem() {
         return get("entity.item_frame.rotate_item");
     }
 
     @Override
-    public @Nullable SoundBase entityLeashKnotBreak() {
+    public @NotNull Feature.Identity<SoundBase> entityLeashKnotBreak() {
         return get("entity.leash_knot.break");
     }
 
     @Override
-    public @Nullable SoundBase entityLeashKnotPlace() {
+    public @NotNull Feature.Identity<SoundBase> entityLeashKnotPlace() {
         return get("entity.leash_knot.place");
     }
 
     @Override
-    public @Nullable SoundBase entityLightningBoltImpact() {
+    public @NotNull Feature.Identity<SoundBase> entityLightningBoltImpact() {
         return get("entity.lightning_bolt.impact");
     }
 
     @Override
-    public @Nullable SoundBase entityLightningBoltThunder() {
+    public @NotNull Feature.Identity<SoundBase> entityLightningBoltThunder() {
         return get("entity.lightning_bolt.thunder");
     }
 
     @Override
-    public @Nullable SoundBase entityLingeringPotionThrow() {
+    public @NotNull Feature.Identity<SoundBase> entityLingeringPotionThrow() {
         return get("entity.lingering_potion.throw");
     }
 
     @Override
-    public @Nullable SoundBase entityLlamaAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityLlamaAmbient() {
         return get("entity.llama.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityLlamaAngry() {
+    public @NotNull Feature.Identity<SoundBase> entityLlamaAngry() {
         return get("entity.llama.angry");
     }
 
     @Override
-    public @Nullable SoundBase entityLlamaChest() {
+    public @NotNull Feature.Identity<SoundBase> entityLlamaChest() {
         return get("entity.llama.chest");
     }
 
     @Override
-    public @Nullable SoundBase entityLlamaDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityLlamaDeath() {
         return get("entity.llama.death");
     }
 
     @Override
-    public @Nullable SoundBase entityLlamaEat() {
+    public @NotNull Feature.Identity<SoundBase> entityLlamaEat() {
         return get("entity.llama.eat");
     }
 
     @Override
-    public @Nullable SoundBase entityLlamaHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityLlamaHurt() {
         return get("entity.llama.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityLlamaSpit() {
+    public @NotNull Feature.Identity<SoundBase> entityLlamaSpit() {
         return get("entity.llama.spit");
     }
 
     @Override
-    public @Nullable SoundBase entityLlamaStep() {
+    public @NotNull Feature.Identity<SoundBase> entityLlamaStep() {
         return get("entity.llama.step");
     }
 
     @Override
-    public @Nullable SoundBase entityLlamaSwag() {
+    public @NotNull Feature.Identity<SoundBase> entityLlamaSwag() {
         return get("entity.llama.swag");
     }
 
     @Override
-    public @Nullable SoundBase entityMagmaCubeDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityMagmaCubeDeath() {
         return get("entity.magma_cube.death");
     }
 
     @Override
-    public @Nullable SoundBase entityMagmaCubeDeathSmall() {
+    public @NotNull Feature.Identity<SoundBase> entityMagmaCubeDeathSmall() {
         return get("entity.magma_cube.death_small");
     }
 
     @Override
-    public @Nullable SoundBase entityMagmaCubeHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityMagmaCubeHurt() {
         return get("entity.magma_cube.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityMagmaCubeHurtSmall() {
+    public @NotNull Feature.Identity<SoundBase> entityMagmaCubeHurtSmall() {
         return get("entity.magma_cube.hurt_small");
     }
 
     @Override
-    public @Nullable SoundBase entityMagmaCubeJump() {
+    public @NotNull Feature.Identity<SoundBase> entityMagmaCubeJump() {
         return get("entity.magma_cube.jump");
     }
 
     @Override
-    public @Nullable SoundBase entityMagmaCubeSquish() {
+    public @NotNull Feature.Identity<SoundBase> entityMagmaCubeSquish() {
         return get("entity.magma_cube.squish");
     }
 
     @Override
-    public @Nullable SoundBase entityMagmaCubeSquishSmall() {
+    public @NotNull Feature.Identity<SoundBase> entityMagmaCubeSquishSmall() {
         return get("entity.magma_cube.squish_small");
     }
 
     @Override
-    public @Nullable SoundBase entityMinecartInside() {
+    public @NotNull Feature.Identity<SoundBase> entityMinecartInside() {
         return get("entity.minecart.inside");
     }
 
     @Override
-    public @Nullable SoundBase entityMinecartInsideUnderwater() {
+    public @NotNull Feature.Identity<SoundBase> entityMinecartInsideUnderwater() {
         return get("entity.minecart.inside.underwater");
     }
 
     @Override
-    public @Nullable SoundBase entityMinecartRiding() {
+    public @NotNull Feature.Identity<SoundBase> entityMinecartRiding() {
         return get("entity.minecart.riding");
     }
 
     @Override
-    public @Nullable SoundBase entityMooshroomConvert() {
+    public @NotNull Feature.Identity<SoundBase> entityMooshroomConvert() {
         return get("entity.mooshroom.convert");
     }
 
     @Override
-    public @Nullable SoundBase entityMooshroomEat() {
+    public @NotNull Feature.Identity<SoundBase> entityMooshroomEat() {
         return get("entity.mooshroom.eat");
     }
 
     @Override
-    public @Nullable SoundBase entityMooshroomMilk() {
+    public @NotNull Feature.Identity<SoundBase> entityMooshroomMilk() {
         return get("entity.mooshroom.milk");
     }
 
     @Override
-    public @Nullable SoundBase entityMooshroomShear() {
+    public @NotNull Feature.Identity<SoundBase> entityMooshroomShear() {
         return get("entity.mooshroom.shear");
     }
 
     @Override
-    public @Nullable SoundBase entityMooshroomSuspiciousMilk() {
+    public @NotNull Feature.Identity<SoundBase> entityMooshroomSuspiciousMilk() {
         return get("entity.mooshroom.suspicious_milk");
     }
 
     @Override
-    public @Nullable SoundBase entityMuleAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityMuleAmbient() {
         return get("entity.mule.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityMuleAngry() {
+    public @NotNull Feature.Identity<SoundBase> entityMuleAngry() {
         return get("entity.mule.angry");
     }
 
     @Override
-    public @Nullable SoundBase entityMuleChest() {
+    public @NotNull Feature.Identity<SoundBase> entityMuleChest() {
         return get("entity.mule.chest");
     }
 
     @Override
-    public @Nullable SoundBase entityMuleDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityMuleDeath() {
         return get("entity.mule.death");
     }
 
     @Override
-    public @Nullable SoundBase entityMuleEat() {
+    public @NotNull Feature.Identity<SoundBase> entityMuleEat() {
         return get("entity.mule.eat");
     }
 
     @Override
-    public @Nullable SoundBase entityMuleHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityMuleHurt() {
         return get("entity.mule.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityMuleJump() {
+    public @NotNull Feature.Identity<SoundBase> entityMuleJump() {
         return get("entity.mule.jump");
     }
 
     @Override
-    public @Nullable SoundBase entityOcelotAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityOcelotAmbient() {
         return get("entity.ocelot.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityOcelotDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityOcelotDeath() {
         return get("entity.ocelot.death");
     }
 
     @Override
-    public @Nullable SoundBase entityOcelotHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityOcelotHurt() {
         return get("entity.ocelot.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityPaintingBreak() {
+    public @NotNull Feature.Identity<SoundBase> entityPaintingBreak() {
         return get("entity.painting.break");
     }
 
     @Override
-    public @Nullable SoundBase entityPaintingPlace() {
+    public @NotNull Feature.Identity<SoundBase> entityPaintingPlace() {
         return get("entity.painting.place");
     }
 
     @Override
-    public @Nullable SoundBase entityPandaAggressiveAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityPandaAggressiveAmbient() {
         return get("entity.panda.aggressive_ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityPandaAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityPandaAmbient() {
         return get("entity.panda.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityPandaBite() {
+    public @NotNull Feature.Identity<SoundBase> entityPandaBite() {
         return get("entity.panda.bite");
     }
 
     @Override
-    public @Nullable SoundBase entityPandaCantBreed() {
+    public @NotNull Feature.Identity<SoundBase> entityPandaCantBreed() {
         return get("entity.panda.cant_breed");
     }
 
     @Override
-    public @Nullable SoundBase entityPandaDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityPandaDeath() {
         return get("entity.panda.death");
     }
 
     @Override
-    public @Nullable SoundBase entityPandaEat() {
+    public @NotNull Feature.Identity<SoundBase> entityPandaEat() {
         return get("entity.panda.eat");
     }
 
     @Override
-    public @Nullable SoundBase entityPandaHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityPandaHurt() {
         return get("entity.panda.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityPandaPreSneeze() {
+    public @NotNull Feature.Identity<SoundBase> entityPandaPreSneeze() {
         return get("entity.panda.pre_sneeze");
     }
 
     @Override
-    public @Nullable SoundBase entityPandaSneeze() {
+    public @NotNull Feature.Identity<SoundBase> entityPandaSneeze() {
         return get("entity.panda.sneeze");
     }
 
     @Override
-    public @Nullable SoundBase entityPandaStep() {
+    public @NotNull Feature.Identity<SoundBase> entityPandaStep() {
         return get("entity.panda.step");
     }
 
     @Override
-    public @Nullable SoundBase entityPandaWorriedAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityPandaWorriedAmbient() {
         return get("entity.panda.worried_ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotAmbient() {
         return get("entity.parrot.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotDeath() {
         return get("entity.parrot.death");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotEat() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotEat() {
         return get("entity.parrot.eat");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotFly() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotFly() {
         return get("entity.parrot.fly");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotHurt() {
         return get("entity.parrot.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateBlaze() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateBlaze() {
         return get("entity.parrot.imitate.blaze");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateBogged() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateBogged() {
         return get("entity.parrot.imitate.bogged");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateBreeze() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateBreeze() {
         return get("entity.parrot.imitate.breeze");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateCreeper() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateCreeper() {
         return get("entity.parrot.imitate.creeper");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateDrowned() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateDrowned() {
         return get("entity.parrot.imitate.drowned");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateElderGuardian() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateElderGuardian() {
         return get("entity.parrot.imitate.elder_guardian");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateEnderDragon() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateEnderDragon() {
         return get("entity.parrot.imitate.ender_dragon");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateEndermite() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateEndermite() {
         return get("entity.parrot.imitate.endermite");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateEvoker() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateEvoker() {
         return get("entity.parrot.imitate.evoker");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateGhast() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateGhast() {
         return get("entity.parrot.imitate.ghast");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateGuardian() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateGuardian() {
         return get("entity.parrot.imitate.guardian");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateHoglin() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateHoglin() {
         return get("entity.parrot.imitate.hoglin");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateHusk() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateHusk() {
         return get("entity.parrot.imitate.husk");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateIllusioner() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateIllusioner() {
         return get("entity.parrot.imitate.illusioner");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateMagmaCube() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateMagmaCube() {
         return get("entity.parrot.imitate.magma_cube");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitatePhantom() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitatePhantom() {
         return get("entity.parrot.imitate.phantom");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitatePiglin() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitatePiglin() {
         return get("entity.parrot.imitate.piglin");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitatePiglinBrute() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitatePiglinBrute() {
         return get("entity.parrot.imitate.piglin_brute");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitatePillager() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitatePillager() {
         return get("entity.parrot.imitate.pillager");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateRavager() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateRavager() {
         return get("entity.parrot.imitate.ravager");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateShulker() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateShulker() {
         return get("entity.parrot.imitate.shulker");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateSilverfish() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateSilverfish() {
         return get("entity.parrot.imitate.silverfish");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateSkeleton() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateSkeleton() {
         return get("entity.parrot.imitate.skeleton");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateSlime() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateSlime() {
         return get("entity.parrot.imitate.slime");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateSpider() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateSpider() {
         return get("entity.parrot.imitate.spider");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateStray() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateStray() {
         return get("entity.parrot.imitate.stray");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateVex() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateVex() {
         return get("entity.parrot.imitate.vex");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateVindicator() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateVindicator() {
         return get("entity.parrot.imitate.vindicator");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateWarden() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateWarden() {
         return get("entity.parrot.imitate.warden");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateWitch() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateWitch() {
         return get("entity.parrot.imitate.witch");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateWither() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateWither() {
         return get("entity.parrot.imitate.wither");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateWitherSkeleton() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateWitherSkeleton() {
         return get("entity.parrot.imitate.wither_skeleton");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateZoglin() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateZoglin() {
         return get("entity.parrot.imitate.zoglin");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateZombie() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateZombie() {
         return get("entity.parrot.imitate.zombie");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotImitateZombieVillager() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotImitateZombieVillager() {
         return get("entity.parrot.imitate.zombie_villager");
     }
 
     @Override
-    public @Nullable SoundBase entityParrotStep() {
+    public @NotNull Feature.Identity<SoundBase> entityParrotStep() {
         return get("entity.parrot.step");
     }
 
     @Override
-    public @Nullable SoundBase entityPhantomAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityPhantomAmbient() {
         return get("entity.phantom.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityPhantomBite() {
+    public @NotNull Feature.Identity<SoundBase> entityPhantomBite() {
         return get("entity.phantom.bite");
     }
 
     @Override
-    public @Nullable SoundBase entityPhantomDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityPhantomDeath() {
         return get("entity.phantom.death");
     }
 
     @Override
-    public @Nullable SoundBase entityPhantomFlap() {
+    public @NotNull Feature.Identity<SoundBase> entityPhantomFlap() {
         return get("entity.phantom.flap");
     }
 
     @Override
-    public @Nullable SoundBase entityPhantomHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityPhantomHurt() {
         return get("entity.phantom.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityPhantomSwoop() {
+    public @NotNull Feature.Identity<SoundBase> entityPhantomSwoop() {
         return get("entity.phantom.swoop");
     }
 
     @Override
-    public @Nullable SoundBase entityPigAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityPigAmbient() {
         return get("entity.pig.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityPigDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityPigDeath() {
         return get("entity.pig.death");
     }
 
     @Override
-    public @Nullable SoundBase entityPigHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityPigHurt() {
         return get("entity.pig.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityPigSaddle() {
+    public @NotNull Feature.Identity<SoundBase> entityPigSaddle() {
         return get("entity.pig.saddle");
     }
 
     @Override
-    public @Nullable SoundBase entityPigStep() {
+    public @NotNull Feature.Identity<SoundBase> entityPigStep() {
         return get("entity.pig.step");
     }
 
     @Override
-    public @Nullable SoundBase entityPiglinAdmiringItem() {
+    public @NotNull Feature.Identity<SoundBase> entityPiglinAdmiringItem() {
         return get("entity.piglin.admiring_item");
     }
 
     @Override
-    public @Nullable SoundBase entityPiglinAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityPiglinAmbient() {
         return get("entity.piglin.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityPiglinAngry() {
+    public @NotNull Feature.Identity<SoundBase> entityPiglinAngry() {
         return get("entity.piglin.angry");
     }
 
     @Override
-    public @Nullable SoundBase entityPiglinCelebrate() {
+    public @NotNull Feature.Identity<SoundBase> entityPiglinCelebrate() {
         return get("entity.piglin.celebrate");
     }
 
     @Override
-    public @Nullable SoundBase entityPiglinConvertedToZombified() {
+    public @NotNull Feature.Identity<SoundBase> entityPiglinConvertedToZombified() {
         return get("entity.piglin.converted_to_zombified");
     }
 
     @Override
-    public @Nullable SoundBase entityPiglinDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityPiglinDeath() {
         return get("entity.piglin.death");
     }
 
     @Override
-    public @Nullable SoundBase entityPiglinHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityPiglinHurt() {
         return get("entity.piglin.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityPiglinJealous() {
+    public @NotNull Feature.Identity<SoundBase> entityPiglinJealous() {
         return get("entity.piglin.jealous");
     }
 
     @Override
-    public @Nullable SoundBase entityPiglinRetreat() {
+    public @NotNull Feature.Identity<SoundBase> entityPiglinRetreat() {
         return get("entity.piglin.retreat");
     }
 
     @Override
-    public @Nullable SoundBase entityPiglinStep() {
+    public @NotNull Feature.Identity<SoundBase> entityPiglinStep() {
         return get("entity.piglin.step");
     }
 
     @Override
-    public @Nullable SoundBase entityPiglinBruteAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityPiglinBruteAmbient() {
         return get("entity.piglin_brute.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityPiglinBruteAngry() {
+    public @NotNull Feature.Identity<SoundBase> entityPiglinBruteAngry() {
         return get("entity.piglin_brute.angry");
     }
 
     @Override
-    public @Nullable SoundBase entityPiglinBruteConvertedToZombified() {
+    public @NotNull Feature.Identity<SoundBase> entityPiglinBruteConvertedToZombified() {
         return get("entity.piglin_brute.converted_to_zombified");
     }
 
     @Override
-    public @Nullable SoundBase entityPiglinBruteDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityPiglinBruteDeath() {
         return get("entity.piglin_brute.death");
     }
 
     @Override
-    public @Nullable SoundBase entityPiglinBruteHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityPiglinBruteHurt() {
         return get("entity.piglin_brute.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityPiglinBruteStep() {
+    public @NotNull Feature.Identity<SoundBase> entityPiglinBruteStep() {
         return get("entity.piglin_brute.step");
     }
 
     @Override
-    public @Nullable SoundBase entityPillagerAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityPillagerAmbient() {
         return get("entity.pillager.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityPillagerCelebrate() {
+    public @NotNull Feature.Identity<SoundBase> entityPillagerCelebrate() {
         return get("entity.pillager.celebrate");
     }
 
     @Override
-    public @Nullable SoundBase entityPillagerDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityPillagerDeath() {
         return get("entity.pillager.death");
     }
 
     @Override
-    public @Nullable SoundBase entityPillagerHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityPillagerHurt() {
         return get("entity.pillager.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityPlayerAttackCrit() {
+    public @NotNull Feature.Identity<SoundBase> entityPlayerAttackCrit() {
         return get("entity.player.attack.crit");
     }
 
     @Override
-    public @Nullable SoundBase entityPlayerAttackKnockback() {
+    public @NotNull Feature.Identity<SoundBase> entityPlayerAttackKnockback() {
         return get("entity.player.attack.knockback");
     }
 
     @Override
-    public @Nullable SoundBase entityPlayerAttackNodamage() {
+    public @NotNull Feature.Identity<SoundBase> entityPlayerAttackNodamage() {
         return get("entity.player.attack.nodamage");
     }
 
     @Override
-    public @Nullable SoundBase entityPlayerAttackStrong() {
+    public @NotNull Feature.Identity<SoundBase> entityPlayerAttackStrong() {
         return get("entity.player.attack.strong");
     }
 
     @Override
-    public @Nullable SoundBase entityPlayerAttackSweep() {
+    public @NotNull Feature.Identity<SoundBase> entityPlayerAttackSweep() {
         return get("entity.player.attack.sweep");
     }
 
     @Override
-    public @Nullable SoundBase entityPlayerAttackWeak() {
+    public @NotNull Feature.Identity<SoundBase> entityPlayerAttackWeak() {
         return get("entity.player.attack.weak");
     }
 
     @Override
-    public @Nullable SoundBase entityPlayerBigFall() {
+    public @NotNull Feature.Identity<SoundBase> entityPlayerBigFall() {
         return get("entity.player.big_fall");
     }
 
     @Override
-    public @Nullable SoundBase entityPlayerBreath() {
+    public @NotNull Feature.Identity<SoundBase> entityPlayerBreath() {
         return get("entity.player.breath");
     }
 
     @Override
-    public @Nullable SoundBase entityPlayerBurp() {
+    public @NotNull Feature.Identity<SoundBase> entityPlayerBurp() {
         return get("entity.player.burp");
     }
 
     @Override
-    public @Nullable SoundBase entityPlayerDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityPlayerDeath() {
         return get("entity.player.death");
     }
 
     @Override
-    public @Nullable SoundBase entityPlayerHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityPlayerHurt() {
         return get("entity.player.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityPlayerHurtDrown() {
+    public @NotNull Feature.Identity<SoundBase> entityPlayerHurtDrown() {
         return get("entity.player.hurt_drown");
     }
 
     @Override
-    public @Nullable SoundBase entityPlayerHurtFreeze() {
+    public @NotNull Feature.Identity<SoundBase> entityPlayerHurtFreeze() {
         return get("entity.player.hurt_freeze");
     }
 
     @Override
-    public @Nullable SoundBase entityPlayerHurtOnFire() {
+    public @NotNull Feature.Identity<SoundBase> entityPlayerHurtOnFire() {
         return get("entity.player.hurt_on_fire");
     }
 
     @Override
-    public @Nullable SoundBase entityPlayerHurtSweetBerryBush() {
+    public @NotNull Feature.Identity<SoundBase> entityPlayerHurtSweetBerryBush() {
         return get("entity.player.hurt_sweet_berry_bush");
     }
 
     @Override
-    public @Nullable SoundBase entityPlayerLevelup() {
+    public @NotNull Feature.Identity<SoundBase> entityPlayerLevelup() {
         return get("entity.player.levelup");
     }
 
     @Override
-    public @Nullable SoundBase entityPlayerSmallFall() {
+    public @NotNull Feature.Identity<SoundBase> entityPlayerSmallFall() {
         return get("entity.player.small_fall");
     }
 
     @Override
-    public @Nullable SoundBase entityPlayerSplash() {
+    public @NotNull Feature.Identity<SoundBase> entityPlayerSplash() {
         return get("entity.player.splash");
     }
 
     @Override
-    public @Nullable SoundBase entityPlayerSplashHighSpeed() {
+    public @NotNull Feature.Identity<SoundBase> entityPlayerSplashHighSpeed() {
         return get("entity.player.splash.high_speed");
     }
 
     @Override
-    public @Nullable SoundBase entityPlayerSwim() {
+    public @NotNull Feature.Identity<SoundBase> entityPlayerSwim() {
         return get("entity.player.swim");
     }
 
     @Override
-    public @Nullable SoundBase entityPlayerTeleport() {
+    public @NotNull Feature.Identity<SoundBase> entityPlayerTeleport() {
         return get("entity.player.teleport");
     }
 
     @Override
-    public @Nullable SoundBase entityPolarBearAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityPolarBearAmbient() {
         return get("entity.polar_bear.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityPolarBearAmbientBaby() {
+    public @NotNull Feature.Identity<SoundBase> entityPolarBearAmbientBaby() {
         return get("entity.polar_bear.ambient_baby");
     }
 
     @Override
-    public @Nullable SoundBase entityPolarBearDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityPolarBearDeath() {
         return get("entity.polar_bear.death");
     }
 
     @Override
-    public @Nullable SoundBase entityPolarBearHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityPolarBearHurt() {
         return get("entity.polar_bear.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityPolarBearStep() {
+    public @NotNull Feature.Identity<SoundBase> entityPolarBearStep() {
         return get("entity.polar_bear.step");
     }
 
     @Override
-    public @Nullable SoundBase entityPolarBearWarning() {
+    public @NotNull Feature.Identity<SoundBase> entityPolarBearWarning() {
         return get("entity.polar_bear.warning");
     }
 
     @Override
-    public @Nullable SoundBase entityPufferFishAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityPufferFishAmbient() {
         return get("entity.puffer_fish.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityPufferFishBlowOut() {
+    public @NotNull Feature.Identity<SoundBase> entityPufferFishBlowOut() {
         return get("entity.puffer_fish.blow_out");
     }
 
     @Override
-    public @Nullable SoundBase entityPufferFishBlowUp() {
+    public @NotNull Feature.Identity<SoundBase> entityPufferFishBlowUp() {
         return get("entity.puffer_fish.blow_up");
     }
 
     @Override
-    public @Nullable SoundBase entityPufferFishDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityPufferFishDeath() {
         return get("entity.puffer_fish.death");
     }
 
     @Override
-    public @Nullable SoundBase entityPufferFishFlop() {
+    public @NotNull Feature.Identity<SoundBase> entityPufferFishFlop() {
         return get("entity.puffer_fish.flop");
     }
 
     @Override
-    public @Nullable SoundBase entityPufferFishHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityPufferFishHurt() {
         return get("entity.puffer_fish.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityPufferFishSting() {
+    public @NotNull Feature.Identity<SoundBase> entityPufferFishSting() {
         return get("entity.puffer_fish.sting");
     }
 
     @Override
-    public @Nullable SoundBase entityRabbitAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityRabbitAmbient() {
         return get("entity.rabbit.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityRabbitAttack() {
+    public @NotNull Feature.Identity<SoundBase> entityRabbitAttack() {
         return get("entity.rabbit.attack");
     }
 
     @Override
-    public @Nullable SoundBase entityRabbitDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityRabbitDeath() {
         return get("entity.rabbit.death");
     }
 
     @Override
-    public @Nullable SoundBase entityRabbitHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityRabbitHurt() {
         return get("entity.rabbit.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityRabbitJump() {
+    public @NotNull Feature.Identity<SoundBase> entityRabbitJump() {
         return get("entity.rabbit.jump");
     }
 
     @Override
-    public @Nullable SoundBase entityRavagerAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityRavagerAmbient() {
         return get("entity.ravager.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityRavagerAttack() {
+    public @NotNull Feature.Identity<SoundBase> entityRavagerAttack() {
         return get("entity.ravager.attack");
     }
 
     @Override
-    public @Nullable SoundBase entityRavagerCelebrate() {
+    public @NotNull Feature.Identity<SoundBase> entityRavagerCelebrate() {
         return get("entity.ravager.celebrate");
     }
 
     @Override
-    public @Nullable SoundBase entityRavagerDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityRavagerDeath() {
         return get("entity.ravager.death");
     }
 
     @Override
-    public @Nullable SoundBase entityRavagerHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityRavagerHurt() {
         return get("entity.ravager.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityRavagerRoar() {
+    public @NotNull Feature.Identity<SoundBase> entityRavagerRoar() {
         return get("entity.ravager.roar");
     }
 
     @Override
-    public @Nullable SoundBase entityRavagerStep() {
+    public @NotNull Feature.Identity<SoundBase> entityRavagerStep() {
         return get("entity.ravager.step");
     }
 
     @Override
-    public @Nullable SoundBase entityRavagerStunned() {
+    public @NotNull Feature.Identity<SoundBase> entityRavagerStunned() {
         return get("entity.ravager.stunned");
     }
 
     @Override
-    public @Nullable SoundBase entitySalmonAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entitySalmonAmbient() {
         return get("entity.salmon.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entitySalmonDeath() {
+    public @NotNull Feature.Identity<SoundBase> entitySalmonDeath() {
         return get("entity.salmon.death");
     }
 
     @Override
-    public @Nullable SoundBase entitySalmonFlop() {
+    public @NotNull Feature.Identity<SoundBase> entitySalmonFlop() {
         return get("entity.salmon.flop");
     }
 
     @Override
-    public @Nullable SoundBase entitySalmonHurt() {
+    public @NotNull Feature.Identity<SoundBase> entitySalmonHurt() {
         return get("entity.salmon.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entitySheepAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entitySheepAmbient() {
         return get("entity.sheep.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entitySheepDeath() {
+    public @NotNull Feature.Identity<SoundBase> entitySheepDeath() {
         return get("entity.sheep.death");
     }
 
     @Override
-    public @Nullable SoundBase entitySheepHurt() {
+    public @NotNull Feature.Identity<SoundBase> entitySheepHurt() {
         return get("entity.sheep.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entitySheepShear() {
+    public @NotNull Feature.Identity<SoundBase> entitySheepShear() {
         return get("entity.sheep.shear");
     }
 
     @Override
-    public @Nullable SoundBase entitySheepStep() {
+    public @NotNull Feature.Identity<SoundBase> entitySheepStep() {
         return get("entity.sheep.step");
     }
 
     @Override
-    public @Nullable SoundBase entityShulkerAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityShulkerAmbient() {
         return get("entity.shulker.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityShulkerClose() {
+    public @NotNull Feature.Identity<SoundBase> entityShulkerClose() {
         return get("entity.shulker.close");
     }
 
     @Override
-    public @Nullable SoundBase entityShulkerDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityShulkerDeath() {
         return get("entity.shulker.death");
     }
 
     @Override
-    public @Nullable SoundBase entityShulkerHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityShulkerHurt() {
         return get("entity.shulker.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityShulkerHurtClosed() {
+    public @NotNull Feature.Identity<SoundBase> entityShulkerHurtClosed() {
         return get("entity.shulker.hurt_closed");
     }
 
     @Override
-    public @Nullable SoundBase entityShulkerOpen() {
+    public @NotNull Feature.Identity<SoundBase> entityShulkerOpen() {
         return get("entity.shulker.open");
     }
 
     @Override
-    public @Nullable SoundBase entityShulkerShoot() {
+    public @NotNull Feature.Identity<SoundBase> entityShulkerShoot() {
         return get("entity.shulker.shoot");
     }
 
     @Override
-    public @Nullable SoundBase entityShulkerTeleport() {
+    public @NotNull Feature.Identity<SoundBase> entityShulkerTeleport() {
         return get("entity.shulker.teleport");
     }
 
     @Override
-    public @Nullable SoundBase entityShulkerBulletHit() {
+    public @NotNull Feature.Identity<SoundBase> entityShulkerBulletHit() {
         return get("entity.shulker_bullet.hit");
     }
 
     @Override
-    public @Nullable SoundBase entityShulkerBulletHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityShulkerBulletHurt() {
         return get("entity.shulker_bullet.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entitySilverfishAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entitySilverfishAmbient() {
         return get("entity.silverfish.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entitySilverfishDeath() {
+    public @NotNull Feature.Identity<SoundBase> entitySilverfishDeath() {
         return get("entity.silverfish.death");
     }
 
     @Override
-    public @Nullable SoundBase entitySilverfishHurt() {
+    public @NotNull Feature.Identity<SoundBase> entitySilverfishHurt() {
         return get("entity.silverfish.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entitySilverfishStep() {
+    public @NotNull Feature.Identity<SoundBase> entitySilverfishStep() {
         return get("entity.silverfish.step");
     }
 
     @Override
-    public @Nullable SoundBase entitySkeletonAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entitySkeletonAmbient() {
         return get("entity.skeleton.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entitySkeletonConvertedToStray() {
+    public @NotNull Feature.Identity<SoundBase> entitySkeletonConvertedToStray() {
         return get("entity.skeleton.converted_to_stray");
     }
 
     @Override
-    public @Nullable SoundBase entitySkeletonDeath() {
+    public @NotNull Feature.Identity<SoundBase> entitySkeletonDeath() {
         return get("entity.skeleton.death");
     }
 
     @Override
-    public @Nullable SoundBase entitySkeletonHurt() {
+    public @NotNull Feature.Identity<SoundBase> entitySkeletonHurt() {
         return get("entity.skeleton.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entitySkeletonShoot() {
+    public @NotNull Feature.Identity<SoundBase> entitySkeletonShoot() {
         return get("entity.skeleton.shoot");
     }
 
     @Override
-    public @Nullable SoundBase entitySkeletonStep() {
+    public @NotNull Feature.Identity<SoundBase> entitySkeletonStep() {
         return get("entity.skeleton.step");
     }
 
     @Override
-    public @Nullable SoundBase entitySkeletonHorseAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entitySkeletonHorseAmbient() {
         return get("entity.skeleton_horse.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entitySkeletonHorseAmbientWater() {
+    public @NotNull Feature.Identity<SoundBase> entitySkeletonHorseAmbientWater() {
         return get("entity.skeleton_horse.ambient_water");
     }
 
     @Override
-    public @Nullable SoundBase entitySkeletonHorseDeath() {
+    public @NotNull Feature.Identity<SoundBase> entitySkeletonHorseDeath() {
         return get("entity.skeleton_horse.death");
     }
 
     @Override
-    public @Nullable SoundBase entitySkeletonHorseGallopWater() {
+    public @NotNull Feature.Identity<SoundBase> entitySkeletonHorseGallopWater() {
         return get("entity.skeleton_horse.gallop_water");
     }
 
     @Override
-    public @Nullable SoundBase entitySkeletonHorseHurt() {
+    public @NotNull Feature.Identity<SoundBase> entitySkeletonHorseHurt() {
         return get("entity.skeleton_horse.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entitySkeletonHorseJumpWater() {
+    public @NotNull Feature.Identity<SoundBase> entitySkeletonHorseJumpWater() {
         return get("entity.skeleton_horse.jump_water");
     }
 
     @Override
-    public @Nullable SoundBase entitySkeletonHorseStepWater() {
+    public @NotNull Feature.Identity<SoundBase> entitySkeletonHorseStepWater() {
         return get("entity.skeleton_horse.step_water");
     }
 
     @Override
-    public @Nullable SoundBase entitySkeletonHorseSwim() {
+    public @NotNull Feature.Identity<SoundBase> entitySkeletonHorseSwim() {
         return get("entity.skeleton_horse.swim");
     }
 
     @Override
-    public @Nullable SoundBase entitySlimeAttack() {
+    public @NotNull Feature.Identity<SoundBase> entitySlimeAttack() {
         return get("entity.slime.attack");
     }
 
     @Override
-    public @Nullable SoundBase entitySlimeDeath() {
+    public @NotNull Feature.Identity<SoundBase> entitySlimeDeath() {
         return get("entity.slime.death");
     }
 
     @Override
-    public @Nullable SoundBase entitySlimeDeathSmall() {
+    public @NotNull Feature.Identity<SoundBase> entitySlimeDeathSmall() {
         return get("entity.slime.death_small");
     }
 
     @Override
-    public @Nullable SoundBase entitySlimeHurt() {
+    public @NotNull Feature.Identity<SoundBase> entitySlimeHurt() {
         return get("entity.slime.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entitySlimeHurtSmall() {
+    public @NotNull Feature.Identity<SoundBase> entitySlimeHurtSmall() {
         return get("entity.slime.hurt_small");
     }
 
     @Override
-    public @Nullable SoundBase entitySlimeJump() {
+    public @NotNull Feature.Identity<SoundBase> entitySlimeJump() {
         return get("entity.slime.jump");
     }
 
     @Override
-    public @Nullable SoundBase entitySlimeJumpSmall() {
+    public @NotNull Feature.Identity<SoundBase> entitySlimeJumpSmall() {
         return get("entity.slime.jump_small");
     }
 
     @Override
-    public @Nullable SoundBase entitySlimeSquish() {
+    public @NotNull Feature.Identity<SoundBase> entitySlimeSquish() {
         return get("entity.slime.squish");
     }
 
     @Override
-    public @Nullable SoundBase entitySlimeSquishSmall() {
+    public @NotNull Feature.Identity<SoundBase> entitySlimeSquishSmall() {
         return get("entity.slime.squish_small");
     }
 
     @Override
-    public @Nullable SoundBase entitySnifferDeath() {
+    public @NotNull Feature.Identity<SoundBase> entitySnifferDeath() {
         return get("entity.sniffer.death");
     }
 
     @Override
-    public @Nullable SoundBase entitySnifferDigging() {
+    public @NotNull Feature.Identity<SoundBase> entitySnifferDigging() {
         return get("entity.sniffer.digging");
     }
 
     @Override
-    public @Nullable SoundBase entitySnifferDiggingStop() {
+    public @NotNull Feature.Identity<SoundBase> entitySnifferDiggingStop() {
         return get("entity.sniffer.digging_stop");
     }
 
     @Override
-    public @Nullable SoundBase entitySnifferDropSeed() {
+    public @NotNull Feature.Identity<SoundBase> entitySnifferDropSeed() {
         return get("entity.sniffer.drop_seed");
     }
 
     @Override
-    public @Nullable SoundBase entitySnifferEat() {
+    public @NotNull Feature.Identity<SoundBase> entitySnifferEat() {
         return get("entity.sniffer.eat");
     }
 
     @Override
-    public @Nullable SoundBase entitySnifferHappy() {
+    public @NotNull Feature.Identity<SoundBase> entitySnifferHappy() {
         return get("entity.sniffer.happy");
     }
 
     @Override
-    public @Nullable SoundBase entitySnifferHurt() {
+    public @NotNull Feature.Identity<SoundBase> entitySnifferHurt() {
         return get("entity.sniffer.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entitySnifferIdle() {
+    public @NotNull Feature.Identity<SoundBase> entitySnifferIdle() {
         return get("entity.sniffer.idle");
     }
 
     @Override
-    public @Nullable SoundBase entitySnifferScenting() {
+    public @NotNull Feature.Identity<SoundBase> entitySnifferScenting() {
         return get("entity.sniffer.scenting");
     }
 
     @Override
-    public @Nullable SoundBase entitySnifferSearching() {
+    public @NotNull Feature.Identity<SoundBase> entitySnifferSearching() {
         return get("entity.sniffer.searching");
     }
 
     @Override
-    public @Nullable SoundBase entitySnifferSniffing() {
+    public @NotNull Feature.Identity<SoundBase> entitySnifferSniffing() {
         return get("entity.sniffer.sniffing");
     }
 
     @Override
-    public @Nullable SoundBase entitySnifferStep() {
+    public @NotNull Feature.Identity<SoundBase> entitySnifferStep() {
         return get("entity.sniffer.step");
     }
 
     @Override
-    public @Nullable SoundBase entitySnowGolemAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entitySnowGolemAmbient() {
         return get("entity.snow_golem.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entitySnowGolemDeath() {
+    public @NotNull Feature.Identity<SoundBase> entitySnowGolemDeath() {
         return get("entity.snow_golem.death");
     }
 
     @Override
-    public @Nullable SoundBase entitySnowGolemHurt() {
+    public @NotNull Feature.Identity<SoundBase> entitySnowGolemHurt() {
         return get("entity.snow_golem.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entitySnowGolemShear() {
+    public @NotNull Feature.Identity<SoundBase> entitySnowGolemShear() {
         return get("entity.snow_golem.shear");
     }
 
     @Override
-    public @Nullable SoundBase entitySnowGolemShoot() {
+    public @NotNull Feature.Identity<SoundBase> entitySnowGolemShoot() {
         return get("entity.snow_golem.shoot");
     }
 
     @Override
-    public @Nullable SoundBase entitySnowballThrow() {
+    public @NotNull Feature.Identity<SoundBase> entitySnowballThrow() {
         return get("entity.snowball.throw");
     }
 
     @Override
-    public @Nullable SoundBase entitySpiderAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entitySpiderAmbient() {
         return get("entity.spider.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entitySpiderDeath() {
+    public @NotNull Feature.Identity<SoundBase> entitySpiderDeath() {
         return get("entity.spider.death");
     }
 
     @Override
-    public @Nullable SoundBase entitySpiderHurt() {
+    public @NotNull Feature.Identity<SoundBase> entitySpiderHurt() {
         return get("entity.spider.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entitySpiderStep() {
+    public @NotNull Feature.Identity<SoundBase> entitySpiderStep() {
         return get("entity.spider.step");
     }
 
     @Override
-    public @Nullable SoundBase entitySplashPotionBreak() {
+    public @NotNull Feature.Identity<SoundBase> entitySplashPotionBreak() {
         return get("entity.splash_potion.break");
     }
 
     @Override
-    public @Nullable SoundBase entitySplashPotionThrow() {
+    public @NotNull Feature.Identity<SoundBase> entitySplashPotionThrow() {
         return get("entity.splash_potion.throw");
     }
 
     @Override
-    public @Nullable SoundBase entitySquidAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entitySquidAmbient() {
         return get("entity.squid.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entitySquidDeath() {
+    public @NotNull Feature.Identity<SoundBase> entitySquidDeath() {
         return get("entity.squid.death");
     }
 
     @Override
-    public @Nullable SoundBase entitySquidHurt() {
+    public @NotNull Feature.Identity<SoundBase> entitySquidHurt() {
         return get("entity.squid.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entitySquidSquirt() {
+    public @NotNull Feature.Identity<SoundBase> entitySquidSquirt() {
         return get("entity.squid.squirt");
     }
 
     @Override
-    public @Nullable SoundBase entityStrayAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityStrayAmbient() {
         return get("entity.stray.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityStrayDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityStrayDeath() {
         return get("entity.stray.death");
     }
 
     @Override
-    public @Nullable SoundBase entityStrayHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityStrayHurt() {
         return get("entity.stray.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityStrayStep() {
+    public @NotNull Feature.Identity<SoundBase> entityStrayStep() {
         return get("entity.stray.step");
     }
 
     @Override
-    public @Nullable SoundBase entityStriderAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityStriderAmbient() {
         return get("entity.strider.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityStriderDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityStriderDeath() {
         return get("entity.strider.death");
     }
 
     @Override
-    public @Nullable SoundBase entityStriderEat() {
+    public @NotNull Feature.Identity<SoundBase> entityStriderEat() {
         return get("entity.strider.eat");
     }
 
     @Override
-    public @Nullable SoundBase entityStriderHappy() {
+    public @NotNull Feature.Identity<SoundBase> entityStriderHappy() {
         return get("entity.strider.happy");
     }
 
     @Override
-    public @Nullable SoundBase entityStriderHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityStriderHurt() {
         return get("entity.strider.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityStriderRetreat() {
+    public @NotNull Feature.Identity<SoundBase> entityStriderRetreat() {
         return get("entity.strider.retreat");
     }
 
     @Override
-    public @Nullable SoundBase entityStriderSaddle() {
+    public @NotNull Feature.Identity<SoundBase> entityStriderSaddle() {
         return get("entity.strider.saddle");
     }
 
     @Override
-    public @Nullable SoundBase entityStriderStep() {
+    public @NotNull Feature.Identity<SoundBase> entityStriderStep() {
         return get("entity.strider.step");
     }
 
     @Override
-    public @Nullable SoundBase entityStriderStepLava() {
+    public @NotNull Feature.Identity<SoundBase> entityStriderStepLava() {
         return get("entity.strider.step_lava");
     }
 
     @Override
-    public @Nullable SoundBase entityTadpoleDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityTadpoleDeath() {
         return get("entity.tadpole.death");
     }
 
     @Override
-    public @Nullable SoundBase entityTadpoleFlop() {
+    public @NotNull Feature.Identity<SoundBase> entityTadpoleFlop() {
         return get("entity.tadpole.flop");
     }
 
     @Override
-    public @Nullable SoundBase entityTadpoleGrowUp() {
+    public @NotNull Feature.Identity<SoundBase> entityTadpoleGrowUp() {
         return get("entity.tadpole.grow_up");
     }
 
     @Override
-    public @Nullable SoundBase entityTadpoleHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityTadpoleHurt() {
         return get("entity.tadpole.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityTntPrimed() {
+    public @NotNull Feature.Identity<SoundBase> entityTntPrimed() {
         return get("entity.tnt.primed");
     }
 
     @Override
-    public @Nullable SoundBase entityTropicalFishAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityTropicalFishAmbient() {
         return get("entity.tropical_fish.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityTropicalFishDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityTropicalFishDeath() {
         return get("entity.tropical_fish.death");
     }
 
     @Override
-    public @Nullable SoundBase entityTropicalFishFlop() {
+    public @NotNull Feature.Identity<SoundBase> entityTropicalFishFlop() {
         return get("entity.tropical_fish.flop");
     }
 
     @Override
-    public @Nullable SoundBase entityTropicalFishHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityTropicalFishHurt() {
         return get("entity.tropical_fish.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityTurtleAmbientLand() {
+    public @NotNull Feature.Identity<SoundBase> entityTurtleAmbientLand() {
         return get("entity.turtle.ambient_land");
     }
 
     @Override
-    public @Nullable SoundBase entityTurtleDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityTurtleDeath() {
         return get("entity.turtle.death");
     }
 
     @Override
-    public @Nullable SoundBase entityTurtleDeathBaby() {
+    public @NotNull Feature.Identity<SoundBase> entityTurtleDeathBaby() {
         return get("entity.turtle.death_baby");
     }
 
     @Override
-    public @Nullable SoundBase entityTurtleEggBreak() {
+    public @NotNull Feature.Identity<SoundBase> entityTurtleEggBreak() {
         return get("entity.turtle.egg_break");
     }
 
     @Override
-    public @Nullable SoundBase entityTurtleEggCrack() {
+    public @NotNull Feature.Identity<SoundBase> entityTurtleEggCrack() {
         return get("entity.turtle.egg_crack");
     }
 
     @Override
-    public @Nullable SoundBase entityTurtleEggHatch() {
+    public @NotNull Feature.Identity<SoundBase> entityTurtleEggHatch() {
         return get("entity.turtle.egg_hatch");
     }
 
     @Override
-    public @Nullable SoundBase entityTurtleHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityTurtleHurt() {
         return get("entity.turtle.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityTurtleHurtBaby() {
+    public @NotNull Feature.Identity<SoundBase> entityTurtleHurtBaby() {
         return get("entity.turtle.hurt_baby");
     }
 
     @Override
-    public @Nullable SoundBase entityTurtleLayEgg() {
+    public @NotNull Feature.Identity<SoundBase> entityTurtleLayEgg() {
         return get("entity.turtle.lay_egg");
     }
 
     @Override
-    public @Nullable SoundBase entityTurtleShamble() {
+    public @NotNull Feature.Identity<SoundBase> entityTurtleShamble() {
         return get("entity.turtle.shamble");
     }
 
     @Override
-    public @Nullable SoundBase entityTurtleShambleBaby() {
+    public @NotNull Feature.Identity<SoundBase> entityTurtleShambleBaby() {
         return get("entity.turtle.shamble_baby");
     }
 
     @Override
-    public @Nullable SoundBase entityTurtleSwim() {
+    public @NotNull Feature.Identity<SoundBase> entityTurtleSwim() {
         return get("entity.turtle.swim");
     }
 
     @Override
-    public @Nullable SoundBase entityVexAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityVexAmbient() {
         return get("entity.vex.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityVexCharge() {
+    public @NotNull Feature.Identity<SoundBase> entityVexCharge() {
         return get("entity.vex.charge");
     }
 
     @Override
-    public @Nullable SoundBase entityVexDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityVexDeath() {
         return get("entity.vex.death");
     }
 
     @Override
-    public @Nullable SoundBase entityVexHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityVexHurt() {
         return get("entity.vex.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityVillagerAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityVillagerAmbient() {
         return get("entity.villager.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityVillagerCelebrate() {
+    public @NotNull Feature.Identity<SoundBase> entityVillagerCelebrate() {
         return get("entity.villager.celebrate");
     }
 
     @Override
-    public @Nullable SoundBase entityVillagerDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityVillagerDeath() {
         return get("entity.villager.death");
     }
 
     @Override
-    public @Nullable SoundBase entityVillagerHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityVillagerHurt() {
         return get("entity.villager.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityVillagerNo() {
+    public @NotNull Feature.Identity<SoundBase> entityVillagerNo() {
         return get("entity.villager.no");
     }
 
     @Override
-    public @Nullable SoundBase entityVillagerTrade() {
+    public @NotNull Feature.Identity<SoundBase> entityVillagerTrade() {
         return get("entity.villager.trade");
     }
 
     @Override
-    public @Nullable SoundBase entityVillagerWorkArmorer() {
+    public @NotNull Feature.Identity<SoundBase> entityVillagerWorkArmorer() {
         return get("entity.villager.work_armorer");
     }
 
     @Override
-    public @Nullable SoundBase entityVillagerWorkButcher() {
+    public @NotNull Feature.Identity<SoundBase> entityVillagerWorkButcher() {
         return get("entity.villager.work_butcher");
     }
 
     @Override
-    public @Nullable SoundBase entityVillagerWorkCartographer() {
+    public @NotNull Feature.Identity<SoundBase> entityVillagerWorkCartographer() {
         return get("entity.villager.work_cartographer");
     }
 
     @Override
-    public @Nullable SoundBase entityVillagerWorkCleric() {
+    public @NotNull Feature.Identity<SoundBase> entityVillagerWorkCleric() {
         return get("entity.villager.work_cleric");
     }
 
     @Override
-    public @Nullable SoundBase entityVillagerWorkFarmer() {
+    public @NotNull Feature.Identity<SoundBase> entityVillagerWorkFarmer() {
         return get("entity.villager.work_farmer");
     }
 
     @Override
-    public @Nullable SoundBase entityVillagerWorkFisherman() {
+    public @NotNull Feature.Identity<SoundBase> entityVillagerWorkFisherman() {
         return get("entity.villager.work_fisherman");
     }
 
     @Override
-    public @Nullable SoundBase entityVillagerWorkFletcher() {
+    public @NotNull Feature.Identity<SoundBase> entityVillagerWorkFletcher() {
         return get("entity.villager.work_fletcher");
     }
 
     @Override
-    public @Nullable SoundBase entityVillagerWorkLeatherworker() {
+    public @NotNull Feature.Identity<SoundBase> entityVillagerWorkLeatherworker() {
         return get("entity.villager.work_leatherworker");
     }
 
     @Override
-    public @Nullable SoundBase entityVillagerWorkLibrarian() {
+    public @NotNull Feature.Identity<SoundBase> entityVillagerWorkLibrarian() {
         return get("entity.villager.work_librarian");
     }
 
     @Override
-    public @Nullable SoundBase entityVillagerWorkMason() {
+    public @NotNull Feature.Identity<SoundBase> entityVillagerWorkMason() {
         return get("entity.villager.work_mason");
     }
 
     @Override
-    public @Nullable SoundBase entityVillagerWorkShepherd() {
+    public @NotNull Feature.Identity<SoundBase> entityVillagerWorkShepherd() {
         return get("entity.villager.work_shepherd");
     }
 
     @Override
-    public @Nullable SoundBase entityVillagerWorkToolsmith() {
+    public @NotNull Feature.Identity<SoundBase> entityVillagerWorkToolsmith() {
         return get("entity.villager.work_toolsmith");
     }
 
     @Override
-    public @Nullable SoundBase entityVillagerWorkWeaponsmith() {
+    public @NotNull Feature.Identity<SoundBase> entityVillagerWorkWeaponsmith() {
         return get("entity.villager.work_weaponsmith");
     }
 
     @Override
-    public @Nullable SoundBase entityVillagerYes() {
+    public @NotNull Feature.Identity<SoundBase> entityVillagerYes() {
         return get("entity.villager.yes");
     }
 
     @Override
-    public @Nullable SoundBase entityVindicatorAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityVindicatorAmbient() {
         return get("entity.vindicator.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityVindicatorCelebrate() {
+    public @NotNull Feature.Identity<SoundBase> entityVindicatorCelebrate() {
         return get("entity.vindicator.celebrate");
     }
 
     @Override
-    public @Nullable SoundBase entityVindicatorDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityVindicatorDeath() {
         return get("entity.vindicator.death");
     }
 
     @Override
-    public @Nullable SoundBase entityVindicatorHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityVindicatorHurt() {
         return get("entity.vindicator.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityWanderingTraderAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityWanderingTraderAmbient() {
         return get("entity.wandering_trader.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityWanderingTraderDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityWanderingTraderDeath() {
         return get("entity.wandering_trader.death");
     }
 
     @Override
-    public @Nullable SoundBase entityWanderingTraderDisappeared() {
+    public @NotNull Feature.Identity<SoundBase> entityWanderingTraderDisappeared() {
         return get("entity.wandering_trader.disappeared");
     }
 
     @Override
-    public @Nullable SoundBase entityWanderingTraderDrinkMilk() {
+    public @NotNull Feature.Identity<SoundBase> entityWanderingTraderDrinkMilk() {
         return get("entity.wandering_trader.drink_milk");
     }
 
     @Override
-    public @Nullable SoundBase entityWanderingTraderDrinkPotion() {
+    public @NotNull Feature.Identity<SoundBase> entityWanderingTraderDrinkPotion() {
         return get("entity.wandering_trader.drink_potion");
     }
 
     @Override
-    public @Nullable SoundBase entityWanderingTraderHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityWanderingTraderHurt() {
         return get("entity.wandering_trader.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityWanderingTraderNo() {
+    public @NotNull Feature.Identity<SoundBase> entityWanderingTraderNo() {
         return get("entity.wandering_trader.no");
     }
 
     @Override
-    public @Nullable SoundBase entityWanderingTraderReappeared() {
+    public @NotNull Feature.Identity<SoundBase> entityWanderingTraderReappeared() {
         return get("entity.wandering_trader.reappeared");
     }
 
     @Override
-    public @Nullable SoundBase entityWanderingTraderTrade() {
+    public @NotNull Feature.Identity<SoundBase> entityWanderingTraderTrade() {
         return get("entity.wandering_trader.trade");
     }
 
     @Override
-    public @Nullable SoundBase entityWanderingTraderYes() {
+    public @NotNull Feature.Identity<SoundBase> entityWanderingTraderYes() {
         return get("entity.wandering_trader.yes");
     }
 
     @Override
-    public @Nullable SoundBase entityWardenAgitated() {
+    public @NotNull Feature.Identity<SoundBase> entityWardenAgitated() {
         return get("entity.warden.agitated");
     }
 
     @Override
-    public @Nullable SoundBase entityWardenAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityWardenAmbient() {
         return get("entity.warden.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityWardenAngry() {
+    public @NotNull Feature.Identity<SoundBase> entityWardenAngry() {
         return get("entity.warden.angry");
     }
 
     @Override
-    public @Nullable SoundBase entityWardenAttackImpact() {
+    public @NotNull Feature.Identity<SoundBase> entityWardenAttackImpact() {
         return get("entity.warden.attack_impact");
     }
 
     @Override
-    public @Nullable SoundBase entityWardenDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityWardenDeath() {
         return get("entity.warden.death");
     }
 
     @Override
-    public @Nullable SoundBase entityWardenDig() {
+    public @NotNull Feature.Identity<SoundBase> entityWardenDig() {
         return get("entity.warden.dig");
     }
 
     @Override
-    public @Nullable SoundBase entityWardenEmerge() {
+    public @NotNull Feature.Identity<SoundBase> entityWardenEmerge() {
         return get("entity.warden.emerge");
     }
 
     @Override
-    public @Nullable SoundBase entityWardenHeartbeat() {
+    public @NotNull Feature.Identity<SoundBase> entityWardenHeartbeat() {
         return get("entity.warden.heartbeat");
     }
 
     @Override
-    public @Nullable SoundBase entityWardenHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityWardenHurt() {
         return get("entity.warden.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityWardenListening() {
+    public @NotNull Feature.Identity<SoundBase> entityWardenListening() {
         return get("entity.warden.listening");
     }
 
     @Override
-    public @Nullable SoundBase entityWardenListeningAngry() {
+    public @NotNull Feature.Identity<SoundBase> entityWardenListeningAngry() {
         return get("entity.warden.listening_angry");
     }
 
     @Override
-    public @Nullable SoundBase entityWardenNearbyClose() {
+    public @NotNull Feature.Identity<SoundBase> entityWardenNearbyClose() {
         return get("entity.warden.nearby_close");
     }
 
     @Override
-    public @Nullable SoundBase entityWardenNearbyCloser() {
+    public @NotNull Feature.Identity<SoundBase> entityWardenNearbyCloser() {
         return get("entity.warden.nearby_closer");
     }
 
     @Override
-    public @Nullable SoundBase entityWardenNearbyClosest() {
+    public @NotNull Feature.Identity<SoundBase> entityWardenNearbyClosest() {
         return get("entity.warden.nearby_closest");
     }
 
     @Override
-    public @Nullable SoundBase entityWardenRoar() {
+    public @NotNull Feature.Identity<SoundBase> entityWardenRoar() {
         return get("entity.warden.roar");
     }
 
     @Override
-    public @Nullable SoundBase entityWardenSniff() {
+    public @NotNull Feature.Identity<SoundBase> entityWardenSniff() {
         return get("entity.warden.sniff");
     }
 
     @Override
-    public @Nullable SoundBase entityWardenSonicBoom() {
+    public @NotNull Feature.Identity<SoundBase> entityWardenSonicBoom() {
         return get("entity.warden.sonic_boom");
     }
 
     @Override
-    public @Nullable SoundBase entityWardenSonicCharge() {
+    public @NotNull Feature.Identity<SoundBase> entityWardenSonicCharge() {
         return get("entity.warden.sonic_charge");
     }
 
     @Override
-    public @Nullable SoundBase entityWardenStep() {
+    public @NotNull Feature.Identity<SoundBase> entityWardenStep() {
         return get("entity.warden.step");
     }
 
     @Override
-    public @Nullable SoundBase entityWardenTendrilClicks() {
+    public @NotNull Feature.Identity<SoundBase> entityWardenTendrilClicks() {
         return get("entity.warden.tendril_clicks");
     }
 
     @Override
-    public @Nullable SoundBase entityWindChargeThrow() {
+    public @NotNull Feature.Identity<SoundBase> entityWindChargeThrow() {
         return get("entity.wind_charge.throw");
     }
 
     @Override
-    public @Nullable SoundBase entityWindChargeWindBurst() {
+    public @NotNull Feature.Identity<SoundBase> entityWindChargeWindBurst() {
         return get("entity.wind_charge.wind_burst");
     }
 
     @Override
-    public @Nullable SoundBase entityWitchAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityWitchAmbient() {
         return get("entity.witch.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityWitchCelebrate() {
+    public @NotNull Feature.Identity<SoundBase> entityWitchCelebrate() {
         return get("entity.witch.celebrate");
     }
 
     @Override
-    public @Nullable SoundBase entityWitchDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityWitchDeath() {
         return get("entity.witch.death");
     }
 
     @Override
-    public @Nullable SoundBase entityWitchDrink() {
+    public @NotNull Feature.Identity<SoundBase> entityWitchDrink() {
         return get("entity.witch.drink");
     }
 
     @Override
-    public @Nullable SoundBase entityWitchHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityWitchHurt() {
         return get("entity.witch.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityWitchThrow() {
+    public @NotNull Feature.Identity<SoundBase> entityWitchThrow() {
         return get("entity.witch.throw");
     }
 
     @Override
-    public @Nullable SoundBase entityWitherAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityWitherAmbient() {
         return get("entity.wither.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityWitherBreakBlock() {
+    public @NotNull Feature.Identity<SoundBase> entityWitherBreakBlock() {
         return get("entity.wither.break_block");
     }
 
     @Override
-    public @Nullable SoundBase entityWitherDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityWitherDeath() {
         return get("entity.wither.death");
     }
 
     @Override
-    public @Nullable SoundBase entityWitherHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityWitherHurt() {
         return get("entity.wither.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityWitherShoot() {
+    public @NotNull Feature.Identity<SoundBase> entityWitherShoot() {
         return get("entity.wither.shoot");
     }
 
     @Override
-    public @Nullable SoundBase entityWitherSpawn() {
+    public @NotNull Feature.Identity<SoundBase> entityWitherSpawn() {
         return get("entity.wither.spawn");
     }
 
     @Override
-    public @Nullable SoundBase entityWitherSkeletonAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityWitherSkeletonAmbient() {
         return get("entity.wither_skeleton.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityWitherSkeletonDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityWitherSkeletonDeath() {
         return get("entity.wither_skeleton.death");
     }
 
     @Override
-    public @Nullable SoundBase entityWitherSkeletonHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityWitherSkeletonHurt() {
         return get("entity.wither_skeleton.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityWitherSkeletonStep() {
+    public @NotNull Feature.Identity<SoundBase> entityWitherSkeletonStep() {
         return get("entity.wither_skeleton.step");
     }
 
     @Override
-    public @Nullable SoundBase entityWolfAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityWolfAmbient() {
         return get("entity.wolf.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityWolfDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityWolfDeath() {
         return get("entity.wolf.death");
     }
 
     @Override
-    public @Nullable SoundBase entityWolfGrowl() {
+    public @NotNull Feature.Identity<SoundBase> entityWolfGrowl() {
         return get("entity.wolf.growl");
     }
 
     @Override
-    public @Nullable SoundBase entityWolfHowl() {
+    public @NotNull Feature.Identity<SoundBase> entityWolfHowl() {
         return get("entity.wolf.howl");
     }
 
     @Override
-    public @Nullable SoundBase entityWolfHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityWolfHurt() {
         return get("entity.wolf.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityWolfPant() {
+    public @NotNull Feature.Identity<SoundBase> entityWolfPant() {
         return get("entity.wolf.pant");
     }
 
     @Override
-    public @Nullable SoundBase entityWolfShake() {
+    public @NotNull Feature.Identity<SoundBase> entityWolfShake() {
         return get("entity.wolf.shake");
     }
 
     @Override
-    public @Nullable SoundBase entityWolfStep() {
+    public @NotNull Feature.Identity<SoundBase> entityWolfStep() {
         return get("entity.wolf.step");
     }
 
     @Override
-    public @Nullable SoundBase entityWolfWhine() {
+    public @NotNull Feature.Identity<SoundBase> entityWolfWhine() {
         return get("entity.wolf.whine");
     }
 
     @Override
-    public @Nullable SoundBase entityZoglinAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityZoglinAmbient() {
         return get("entity.zoglin.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityZoglinAngry() {
+    public @NotNull Feature.Identity<SoundBase> entityZoglinAngry() {
         return get("entity.zoglin.angry");
     }
 
     @Override
-    public @Nullable SoundBase entityZoglinAttack() {
+    public @NotNull Feature.Identity<SoundBase> entityZoglinAttack() {
         return get("entity.zoglin.attack");
     }
 
     @Override
-    public @Nullable SoundBase entityZoglinDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityZoglinDeath() {
         return get("entity.zoglin.death");
     }
 
     @Override
-    public @Nullable SoundBase entityZoglinHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityZoglinHurt() {
         return get("entity.zoglin.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityZoglinStep() {
+    public @NotNull Feature.Identity<SoundBase> entityZoglinStep() {
         return get("entity.zoglin.step");
     }
 
     @Override
-    public @Nullable SoundBase entityZombieAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityZombieAmbient() {
         return get("entity.zombie.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityZombieAttackIronDoor() {
+    public @NotNull Feature.Identity<SoundBase> entityZombieAttackIronDoor() {
         return get("entity.zombie.attack_iron_door");
     }
 
     @Override
-    public @Nullable SoundBase entityZombieAttackWoodenDoor() {
+    public @NotNull Feature.Identity<SoundBase> entityZombieAttackWoodenDoor() {
         return get("entity.zombie.attack_wooden_door");
     }
 
     @Override
-    public @Nullable SoundBase entityZombieBreakWoodenDoor() {
+    public @NotNull Feature.Identity<SoundBase> entityZombieBreakWoodenDoor() {
         return get("entity.zombie.break_wooden_door");
     }
 
     @Override
-    public @Nullable SoundBase entityZombieConvertedToDrowned() {
+    public @NotNull Feature.Identity<SoundBase> entityZombieConvertedToDrowned() {
         return get("entity.zombie.converted_to_drowned");
     }
 
     @Override
-    public @Nullable SoundBase entityZombieDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityZombieDeath() {
         return get("entity.zombie.death");
     }
 
     @Override
-    public @Nullable SoundBase entityZombieDestroyEgg() {
+    public @NotNull Feature.Identity<SoundBase> entityZombieDestroyEgg() {
         return get("entity.zombie.destroy_egg");
     }
 
     @Override
-    public @Nullable SoundBase entityZombieHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityZombieHurt() {
         return get("entity.zombie.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityZombieInfect() {
+    public @NotNull Feature.Identity<SoundBase> entityZombieInfect() {
         return get("entity.zombie.infect");
     }
 
     @Override
-    public @Nullable SoundBase entityZombieStep() {
+    public @NotNull Feature.Identity<SoundBase> entityZombieStep() {
         return get("entity.zombie.step");
     }
 
     @Override
-    public @Nullable SoundBase entityZombieHorseAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityZombieHorseAmbient() {
         return get("entity.zombie_horse.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityZombieHorseDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityZombieHorseDeath() {
         return get("entity.zombie_horse.death");
     }
 
     @Override
-    public @Nullable SoundBase entityZombieHorseHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityZombieHorseHurt() {
         return get("entity.zombie_horse.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityZombieVillagerAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityZombieVillagerAmbient() {
         return get("entity.zombie_villager.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityZombieVillagerConverted() {
+    public @NotNull Feature.Identity<SoundBase> entityZombieVillagerConverted() {
         return get("entity.zombie_villager.converted");
     }
 
     @Override
-    public @Nullable SoundBase entityZombieVillagerCure() {
+    public @NotNull Feature.Identity<SoundBase> entityZombieVillagerCure() {
         return get("entity.zombie_villager.cure");
     }
 
     @Override
-    public @Nullable SoundBase entityZombieVillagerDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityZombieVillagerDeath() {
         return get("entity.zombie_villager.death");
     }
 
     @Override
-    public @Nullable SoundBase entityZombieVillagerHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityZombieVillagerHurt() {
         return get("entity.zombie_villager.hurt");
     }
 
     @Override
-    public @Nullable SoundBase entityZombieVillagerStep() {
+    public @NotNull Feature.Identity<SoundBase> entityZombieVillagerStep() {
         return get("entity.zombie_villager.step");
     }
 
     @Override
-    public @Nullable SoundBase entityZombifiedPiglinAmbient() {
+    public @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinAmbient() {
         return get("entity.zombified_piglin.ambient");
     }
 
     @Override
-    public @Nullable SoundBase entityZombifiedPiglinAngry() {
+    public @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinAngry() {
         return get("entity.zombified_piglin.angry");
     }
 
     @Override
-    public @Nullable SoundBase entityZombifiedPiglinDeath() {
+    public @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinDeath() {
         return get("entity.zombified_piglin.death");
     }
 
     @Override
-    public @Nullable SoundBase entityZombifiedPiglinHurt() {
+    public @NotNull Feature.Identity<SoundBase> entityZombifiedPiglinHurt() {
         return get("entity.zombified_piglin.hurt");
     }
 
     @Override
-    public @Nullable SoundBase eventMobEffectBadOmen() {
+    public @NotNull Feature.Identity<SoundBase> eventMobEffectBadOmen() {
         return get("event.mob_effect.bad_omen");
     }
 
     @Override
-    public @Nullable SoundBase eventMobEffectRaidOmen() {
+    public @NotNull Feature.Identity<SoundBase> eventMobEffectRaidOmen() {
         return get("event.mob_effect.raid_omen");
     }
 
     @Override
-    public @Nullable SoundBase eventMobEffectTrialOmen() {
+    public @NotNull Feature.Identity<SoundBase> eventMobEffectTrialOmen() {
         return get("event.mob_effect.trial_omen");
     }
 
     @Override
-    public @Nullable SoundBase eventRaidHorn() {
+    public @NotNull Feature.Identity<SoundBase> eventRaidHorn() {
         return get("event.raid.horn");
     }
 
     @Override
-    public @Nullable SoundBase intentionallyEmpty() {
+    public @NotNull Feature.Identity<SoundBase> intentionallyEmpty() {
         return get("intentionally_empty");
     }
 
     @Override
-    public @Nullable SoundBase itemArmorEquipChain() {
+    public @NotNull Feature.Identity<SoundBase> itemArmorEquipChain() {
         return get("item.armor.equip_chain");
     }
 
     @Override
-    public @Nullable SoundBase itemArmorEquipDiamond() {
+    public @NotNull Feature.Identity<SoundBase> itemArmorEquipDiamond() {
         return get("item.armor.equip_diamond");
     }
 
     @Override
-    public @Nullable SoundBase itemArmorEquipElytra() {
+    public @NotNull Feature.Identity<SoundBase> itemArmorEquipElytra() {
         return get("item.armor.equip_elytra");
     }
 
     @Override
-    public @Nullable SoundBase itemArmorEquipGeneric() {
+    public @NotNull Feature.Identity<SoundBase> itemArmorEquipGeneric() {
         return get("item.armor.equip_generic");
     }
 
     @Override
-    public @Nullable SoundBase itemArmorEquipGold() {
+    public @NotNull Feature.Identity<SoundBase> itemArmorEquipGold() {
         return get("item.armor.equip_gold");
     }
 
     @Override
-    public @Nullable SoundBase itemArmorEquipIron() {
+    public @NotNull Feature.Identity<SoundBase> itemArmorEquipIron() {
         return get("item.armor.equip_iron");
     }
 
     @Override
-    public @Nullable SoundBase itemArmorEquipLeather() {
+    public @NotNull Feature.Identity<SoundBase> itemArmorEquipLeather() {
         return get("item.armor.equip_leather");
     }
 
     @Override
-    public @Nullable SoundBase itemArmorEquipNetherite() {
+    public @NotNull Feature.Identity<SoundBase> itemArmorEquipNetherite() {
         return get("item.armor.equip_netherite");
     }
 
     @Override
-    public @Nullable SoundBase itemArmorEquipTurtle() {
+    public @NotNull Feature.Identity<SoundBase> itemArmorEquipTurtle() {
         return get("item.armor.equip_turtle");
     }
 
     @Override
-    public @Nullable SoundBase itemArmorEquipWolf() {
+    public @NotNull Feature.Identity<SoundBase> itemArmorEquipWolf() {
         return get("item.armor.equip_wolf");
     }
 
     @Override
-    public @Nullable SoundBase itemArmorUnequipWolf() {
+    public @NotNull Feature.Identity<SoundBase> itemArmorUnequipWolf() {
         return get("item.armor.unequip_wolf");
     }
 
     @Override
-    public @Nullable SoundBase itemAxeScrape() {
+    public @NotNull Feature.Identity<SoundBase> itemAxeScrape() {
         return get("item.axe.scrape");
     }
 
     @Override
-    public @Nullable SoundBase itemAxeStrip() {
+    public @NotNull Feature.Identity<SoundBase> itemAxeStrip() {
         return get("item.axe.strip");
     }
 
     @Override
-    public @Nullable SoundBase itemAxeWaxOff() {
+    public @NotNull Feature.Identity<SoundBase> itemAxeWaxOff() {
         return get("item.axe.wax_off");
     }
 
     @Override
-    public @Nullable SoundBase itemBoneMealUse() {
+    public @NotNull Feature.Identity<SoundBase> itemBoneMealUse() {
         return get("item.bone_meal.use");
     }
 
     @Override
-    public @Nullable SoundBase itemBookPageTurn() {
+    public @NotNull Feature.Identity<SoundBase> itemBookPageTurn() {
         return get("item.book.page_turn");
     }
 
     @Override
-    public @Nullable SoundBase itemBookPut() {
+    public @NotNull Feature.Identity<SoundBase> itemBookPut() {
         return get("item.book.put");
     }
 
     @Override
-    public @Nullable SoundBase itemBottleEmpty() {
+    public @NotNull Feature.Identity<SoundBase> itemBottleEmpty() {
         return get("item.bottle.empty");
     }
 
     @Override
-    public @Nullable SoundBase itemBottleFill() {
+    public @NotNull Feature.Identity<SoundBase> itemBottleFill() {
         return get("item.bottle.fill");
     }
 
     @Override
-    public @Nullable SoundBase itemBottleFillDragonbreath() {
+    public @NotNull Feature.Identity<SoundBase> itemBottleFillDragonbreath() {
         return get("item.bottle.fill_dragonbreath");
     }
 
     @Override
-    public @Nullable SoundBase itemBrushBrushingGeneric() {
+    public @NotNull Feature.Identity<SoundBase> itemBrushBrushingGeneric() {
         return get("item.brush.brushing.generic");
     }
 
     @Override
-    public @Nullable SoundBase itemBrushBrushingGravel() {
+    public @NotNull Feature.Identity<SoundBase> itemBrushBrushingGravel() {
         return get("item.brush.brushing.gravel");
     }
 
     @Override
-    public @Nullable SoundBase itemBrushBrushingGravelComplete() {
+    public @NotNull Feature.Identity<SoundBase> itemBrushBrushingGravelComplete() {
         return get("item.brush.brushing.gravel.complete");
     }
 
     @Override
-    public @Nullable SoundBase itemBrushBrushingSand() {
+    public @NotNull Feature.Identity<SoundBase> itemBrushBrushingSand() {
         return get("item.brush.brushing.sand");
     }
 
     @Override
-    public @Nullable SoundBase itemBrushBrushingSandComplete() {
+    public @NotNull Feature.Identity<SoundBase> itemBrushBrushingSandComplete() {
         return get("item.brush.brushing.sand.complete");
     }
 
     @Override
-    public @Nullable SoundBase itemBucketEmpty() {
+    public @NotNull Feature.Identity<SoundBase> itemBucketEmpty() {
         return get("item.bucket.empty");
     }
 
     @Override
-    public @Nullable SoundBase itemBucketEmptyAxolotl() {
+    public @NotNull Feature.Identity<SoundBase> itemBucketEmptyAxolotl() {
         return get("item.bucket.empty_axolotl");
     }
 
     @Override
-    public @Nullable SoundBase itemBucketEmptyFish() {
+    public @NotNull Feature.Identity<SoundBase> itemBucketEmptyFish() {
         return get("item.bucket.empty_fish");
     }
 
     @Override
-    public @Nullable SoundBase itemBucketEmptyLava() {
+    public @NotNull Feature.Identity<SoundBase> itemBucketEmptyLava() {
         return get("item.bucket.empty_lava");
     }
 
     @Override
-    public @Nullable SoundBase itemBucketEmptyPowderSnow() {
+    public @NotNull Feature.Identity<SoundBase> itemBucketEmptyPowderSnow() {
         return get("item.bucket.empty_powder_snow");
     }
 
     @Override
-    public @Nullable SoundBase itemBucketEmptyTadpole() {
+    public @NotNull Feature.Identity<SoundBase> itemBucketEmptyTadpole() {
         return get("item.bucket.empty_tadpole");
     }
 
     @Override
-    public @Nullable SoundBase itemBucketFill() {
+    public @NotNull Feature.Identity<SoundBase> itemBucketFill() {
         return get("item.bucket.fill");
     }
 
     @Override
-    public @Nullable SoundBase itemBucketFillAxolotl() {
+    public @NotNull Feature.Identity<SoundBase> itemBucketFillAxolotl() {
         return get("item.bucket.fill_axolotl");
     }
 
     @Override
-    public @Nullable SoundBase itemBucketFillFish() {
+    public @NotNull Feature.Identity<SoundBase> itemBucketFillFish() {
         return get("item.bucket.fill_fish");
     }
 
     @Override
-    public @Nullable SoundBase itemBucketFillLava() {
+    public @NotNull Feature.Identity<SoundBase> itemBucketFillLava() {
         return get("item.bucket.fill_lava");
     }
 
     @Override
-    public @Nullable SoundBase itemBucketFillPowderSnow() {
+    public @NotNull Feature.Identity<SoundBase> itemBucketFillPowderSnow() {
         return get("item.bucket.fill_powder_snow");
     }
 
     @Override
-    public @Nullable SoundBase itemBucketFillTadpole() {
+    public @NotNull Feature.Identity<SoundBase> itemBucketFillTadpole() {
         return get("item.bucket.fill_tadpole");
     }
 
     @Override
-    public @Nullable SoundBase itemBundleDropContents() {
+    public @NotNull Feature.Identity<SoundBase> itemBundleDropContents() {
         return get("item.bundle.drop_contents");
     }
 
     @Override
-    public @Nullable SoundBase itemBundleInsert() {
+    public @NotNull Feature.Identity<SoundBase> itemBundleInsert() {
         return get("item.bundle.insert");
     }
 
     @Override
-    public @Nullable SoundBase itemBundleRemoveOne() {
+    public @NotNull Feature.Identity<SoundBase> itemBundleRemoveOne() {
         return get("item.bundle.remove_one");
     }
 
     @Override
-    public @Nullable SoundBase itemChorusFruitTeleport() {
+    public @NotNull Feature.Identity<SoundBase> itemChorusFruitTeleport() {
         return get("item.chorus_fruit.teleport");
     }
 
     @Override
-    public @Nullable SoundBase itemCropPlant() {
+    public @NotNull Feature.Identity<SoundBase> itemCropPlant() {
         return get("item.crop.plant");
     }
 
     @Override
-    public @Nullable SoundBase itemCrossbowHit() {
+    public @NotNull Feature.Identity<SoundBase> itemCrossbowHit() {
         return get("item.crossbow.hit");
     }
 
     @Override
-    public @Nullable SoundBase itemCrossbowLoadingEnd() {
+    public @NotNull Feature.Identity<SoundBase> itemCrossbowLoadingEnd() {
         return get("item.crossbow.loading_end");
     }
 
     @Override
-    public @Nullable SoundBase itemCrossbowLoadingMiddle() {
+    public @NotNull Feature.Identity<SoundBase> itemCrossbowLoadingMiddle() {
         return get("item.crossbow.loading_middle");
     }
 
     @Override
-    public @Nullable SoundBase itemCrossbowLoadingStart() {
+    public @NotNull Feature.Identity<SoundBase> itemCrossbowLoadingStart() {
         return get("item.crossbow.loading_start");
     }
 
     @Override
-    public @Nullable SoundBase itemCrossbowQuickCharge1() {
+    public @NotNull Feature.Identity<SoundBase> itemCrossbowQuickCharge1() {
         return get("item.crossbow.quick_charge_1");
     }
 
     @Override
-    public @Nullable SoundBase itemCrossbowQuickCharge2() {
+    public @NotNull Feature.Identity<SoundBase> itemCrossbowQuickCharge2() {
         return get("item.crossbow.quick_charge_2");
     }
 
     @Override
-    public @Nullable SoundBase itemCrossbowQuickCharge3() {
+    public @NotNull Feature.Identity<SoundBase> itemCrossbowQuickCharge3() {
         return get("item.crossbow.quick_charge_3");
     }
 
     @Override
-    public @Nullable SoundBase itemCrossbowShoot() {
+    public @NotNull Feature.Identity<SoundBase> itemCrossbowShoot() {
         return get("item.crossbow.shoot");
     }
 
     @Override
-    public @Nullable SoundBase itemDyeUse() {
+    public @NotNull Feature.Identity<SoundBase> itemDyeUse() {
         return get("item.dye.use");
     }
 
     @Override
-    public @Nullable SoundBase itemElytraFlying() {
+    public @NotNull Feature.Identity<SoundBase> itemElytraFlying() {
         return get("item.elytra.flying");
     }
 
     @Override
-    public @Nullable SoundBase itemFirechargeUse() {
+    public @NotNull Feature.Identity<SoundBase> itemFirechargeUse() {
         return get("item.firecharge.use");
     }
 
     @Override
-    public @Nullable SoundBase itemFlintandsteelUse() {
+    public @NotNull Feature.Identity<SoundBase> itemFlintandsteelUse() {
         return get("item.flintandsteel.use");
     }
 
     @Override
-    public @Nullable SoundBase itemGlowInkSacUse() {
+    public @NotNull Feature.Identity<SoundBase> itemGlowInkSacUse() {
         return get("item.glow_ink_sac.use");
     }
 
     @Override
-    public @Nullable SoundBase itemGoatHornPlay() {
+    public @NotNull Feature.Identity<SoundBase> itemGoatHornPlay() {
         return get("item.goat_horn.play");
     }
 
     @Override
-    public @Nullable SoundBase itemGoatHornSound0() {
+    public @NotNull Feature.Identity<SoundBase> itemGoatHornSound0() {
         return get("item.goat_horn.sound.0");
     }
 
     @Override
-    public @Nullable SoundBase itemGoatHornSound1() {
+    public @NotNull Feature.Identity<SoundBase> itemGoatHornSound1() {
         return get("item.goat_horn.sound.1");
     }
 
     @Override
-    public @Nullable SoundBase itemGoatHornSound2() {
+    public @NotNull Feature.Identity<SoundBase> itemGoatHornSound2() {
         return get("item.goat_horn.sound.2");
     }
 
     @Override
-    public @Nullable SoundBase itemGoatHornSound3() {
+    public @NotNull Feature.Identity<SoundBase> itemGoatHornSound3() {
         return get("item.goat_horn.sound.3");
     }
 
     @Override
-    public @Nullable SoundBase itemGoatHornSound4() {
+    public @NotNull Feature.Identity<SoundBase> itemGoatHornSound4() {
         return get("item.goat_horn.sound.4");
     }
 
     @Override
-    public @Nullable SoundBase itemGoatHornSound5() {
+    public @NotNull Feature.Identity<SoundBase> itemGoatHornSound5() {
         return get("item.goat_horn.sound.5");
     }
 
     @Override
-    public @Nullable SoundBase itemGoatHornSound6() {
+    public @NotNull Feature.Identity<SoundBase> itemGoatHornSound6() {
         return get("item.goat_horn.sound.6");
     }
 
     @Override
-    public @Nullable SoundBase itemGoatHornSound7() {
+    public @NotNull Feature.Identity<SoundBase> itemGoatHornSound7() {
         return get("item.goat_horn.sound.7");
     }
 
     @Override
-    public @Nullable SoundBase itemHoeTill() {
+    public @NotNull Feature.Identity<SoundBase> itemHoeTill() {
         return get("item.hoe.till");
     }
 
     @Override
-    public @Nullable SoundBase itemHoneyBottleDrink() {
+    public @NotNull Feature.Identity<SoundBase> itemHoneyBottleDrink() {
         return get("item.honey_bottle.drink");
     }
 
     @Override
-    public @Nullable SoundBase itemHoneycombWaxOn() {
+    public @NotNull Feature.Identity<SoundBase> itemHoneycombWaxOn() {
         return get("item.honeycomb.wax_on");
     }
 
     @Override
-    public @Nullable SoundBase itemInkSacUse() {
+    public @NotNull Feature.Identity<SoundBase> itemInkSacUse() {
         return get("item.ink_sac.use");
     }
 
     @Override
-    public @Nullable SoundBase itemLodestoneCompassLock() {
+    public @NotNull Feature.Identity<SoundBase> itemLodestoneCompassLock() {
         return get("item.lodestone_compass.lock");
     }
 
     @Override
-    public @Nullable SoundBase itemMaceSmashAir() {
+    public @NotNull Feature.Identity<SoundBase> itemMaceSmashAir() {
         return get("item.mace.smash_air");
     }
 
     @Override
-    public @Nullable SoundBase itemMaceSmashGround() {
+    public @NotNull Feature.Identity<SoundBase> itemMaceSmashGround() {
         return get("item.mace.smash_ground");
     }
 
     @Override
-    public @Nullable SoundBase itemMaceSmashGroundHeavy() {
+    public @NotNull Feature.Identity<SoundBase> itemMaceSmashGroundHeavy() {
         return get("item.mace.smash_ground_heavy");
     }
 
     @Override
-    public @Nullable SoundBase itemNetherWartPlant() {
+    public @NotNull Feature.Identity<SoundBase> itemNetherWartPlant() {
         return get("item.nether_wart.plant");
     }
 
     @Override
-    public @Nullable SoundBase itemOminousBottleDispose() {
+    public @NotNull Feature.Identity<SoundBase> itemOminousBottleDispose() {
         return get("item.ominous_bottle.dispose");
     }
 
     @Override
-    public @Nullable SoundBase itemShieldBlock() {
+    public @NotNull Feature.Identity<SoundBase> itemShieldBlock() {
         return get("item.shield.block");
     }
 
     @Override
-    public @Nullable SoundBase itemShieldBreak() {
+    public @NotNull Feature.Identity<SoundBase> itemShieldBreak() {
         return get("item.shield.break");
     }
 
     @Override
-    public @Nullable SoundBase itemShovelFlatten() {
+    public @NotNull Feature.Identity<SoundBase> itemShovelFlatten() {
         return get("item.shovel.flatten");
     }
 
     @Override
-    public @Nullable SoundBase itemSpyglassStopUsing() {
+    public @NotNull Feature.Identity<SoundBase> itemSpyglassStopUsing() {
         return get("item.spyglass.stop_using");
     }
 
     @Override
-    public @Nullable SoundBase itemSpyglassUse() {
+    public @NotNull Feature.Identity<SoundBase> itemSpyglassUse() {
         return get("item.spyglass.use");
     }
 
     @Override
-    public @Nullable SoundBase itemTotemUse() {
+    public @NotNull Feature.Identity<SoundBase> itemTotemUse() {
         return get("item.totem.use");
     }
 
     @Override
-    public @Nullable SoundBase itemTridentHit() {
+    public @NotNull Feature.Identity<SoundBase> itemTridentHit() {
         return get("item.trident.hit");
     }
 
     @Override
-    public @Nullable SoundBase itemTridentHitGround() {
+    public @NotNull Feature.Identity<SoundBase> itemTridentHitGround() {
         return get("item.trident.hit_ground");
     }
 
     @Override
-    public @Nullable SoundBase itemTridentReturn() {
+    public @NotNull Feature.Identity<SoundBase> itemTridentReturn() {
         return get("item.trident.return");
     }
 
     @Override
-    public @Nullable SoundBase itemTridentRiptide1() {
+    public @NotNull Feature.Identity<SoundBase> itemTridentRiptide1() {
         return get("item.trident.riptide_1");
     }
 
     @Override
-    public @Nullable SoundBase itemTridentRiptide2() {
+    public @NotNull Feature.Identity<SoundBase> itemTridentRiptide2() {
         return get("item.trident.riptide_2");
     }
 
     @Override
-    public @Nullable SoundBase itemTridentRiptide3() {
+    public @NotNull Feature.Identity<SoundBase> itemTridentRiptide3() {
         return get("item.trident.riptide_3");
     }
 
     @Override
-    public @Nullable SoundBase itemTridentThrow() {
+    public @NotNull Feature.Identity<SoundBase> itemTridentThrow() {
         return get("item.trident.throw");
     }
 
     @Override
-    public @Nullable SoundBase itemTridentThunder() {
+    public @NotNull Feature.Identity<SoundBase> itemTridentThunder() {
         return get("item.trident.thunder");
     }
 
     @Override
-    public @Nullable SoundBase itemWolfArmorBreak() {
+    public @NotNull Feature.Identity<SoundBase> itemWolfArmorBreak() {
         return get("item.wolf_armor.break");
     }
 
     @Override
-    public @Nullable SoundBase itemWolfArmorCrack() {
+    public @NotNull Feature.Identity<SoundBase> itemWolfArmorCrack() {
         return get("item.wolf_armor.crack");
     }
 
     @Override
-    public @Nullable SoundBase itemWolfArmorDamage() {
+    public @NotNull Feature.Identity<SoundBase> itemWolfArmorDamage() {
         return get("item.wolf_armor.damage");
     }
 
     @Override
-    public @Nullable SoundBase itemWolfArmorRepair() {
+    public @NotNull Feature.Identity<SoundBase> itemWolfArmorRepair() {
         return get("item.wolf_armor.repair");
     }
 
     @Override
-    public @Nullable SoundBase musicCreative() {
+    public @NotNull Feature.Identity<SoundBase> musicCreative() {
         return get("music.creative");
     }
 
     @Override
-    public @Nullable SoundBase musicCredits() {
+    public @NotNull Feature.Identity<SoundBase> musicCredits() {
         return get("music.credits");
     }
 
     @Override
-    public @Nullable SoundBase musicDragon() {
+    public @NotNull Feature.Identity<SoundBase> musicDragon() {
         return get("music.dragon");
     }
 
     @Override
-    public @Nullable SoundBase musicEnd() {
+    public @NotNull Feature.Identity<SoundBase> musicEnd() {
         return get("music.end");
     }
 
     @Override
-    public @Nullable SoundBase musicGame() {
+    public @NotNull Feature.Identity<SoundBase> musicGame() {
         return get("music.game");
     }
 
     @Override
-    public @Nullable SoundBase musicMenu() {
+    public @NotNull Feature.Identity<SoundBase> musicMenu() {
         return get("music.menu");
     }
 
     @Override
-    public @Nullable SoundBase musicNetherBasaltDeltas() {
+    public @NotNull Feature.Identity<SoundBase> musicNetherBasaltDeltas() {
         return get("music.nether.basalt_deltas");
     }
 
     @Override
-    public @Nullable SoundBase musicNetherCrimsonForest() {
+    public @NotNull Feature.Identity<SoundBase> musicNetherCrimsonForest() {
         return get("music.nether.crimson_forest");
     }
 
     @Override
-    public @Nullable SoundBase musicNetherNetherWastes() {
+    public @NotNull Feature.Identity<SoundBase> musicNetherNetherWastes() {
         return get("music.nether.nether_wastes");
     }
 
     @Override
-    public @Nullable SoundBase musicNetherSoulSandValley() {
+    public @NotNull Feature.Identity<SoundBase> musicNetherSoulSandValley() {
         return get("music.nether.soul_sand_valley");
     }
 
     @Override
-    public @Nullable SoundBase musicNetherWarpedForest() {
+    public @NotNull Feature.Identity<SoundBase> musicNetherWarpedForest() {
         return get("music.nether.warped_forest");
     }
 
     @Override
-    public @Nullable SoundBase musicOverworldBadlands() {
+    public @NotNull Feature.Identity<SoundBase> musicOverworldBadlands() {
         return get("music.overworld.badlands");
     }
 
     @Override
-    public @Nullable SoundBase musicOverworldBambooJungle() {
+    public @NotNull Feature.Identity<SoundBase> musicOverworldBambooJungle() {
         return get("music.overworld.bamboo_jungle");
     }
 
     @Override
-    public @Nullable SoundBase musicOverworldCherryGrove() {
+    public @NotNull Feature.Identity<SoundBase> musicOverworldCherryGrove() {
         return get("music.overworld.cherry_grove");
     }
 
     @Override
-    public @Nullable SoundBase musicOverworldDeepDark() {
+    public @NotNull Feature.Identity<SoundBase> musicOverworldDeepDark() {
         return get("music.overworld.deep_dark");
     }
 
     @Override
-    public @Nullable SoundBase musicOverworldDesert() {
+    public @NotNull Feature.Identity<SoundBase> musicOverworldDesert() {
         return get("music.overworld.desert");
     }
 
     @Override
-    public @Nullable SoundBase musicOverworldDripstoneCaves() {
+    public @NotNull Feature.Identity<SoundBase> musicOverworldDripstoneCaves() {
         return get("music.overworld.dripstone_caves");
     }
 
     @Override
-    public @Nullable SoundBase musicOverworldFlowerForest() {
+    public @NotNull Feature.Identity<SoundBase> musicOverworldFlowerForest() {
         return get("music.overworld.flower_forest");
     }
 
     @Override
-    public @Nullable SoundBase musicOverworldForest() {
+    public @NotNull Feature.Identity<SoundBase> musicOverworldForest() {
         return get("music.overworld.forest");
     }
 
     @Override
-    public @Nullable SoundBase musicOverworldFrozenPeaks() {
+    public @NotNull Feature.Identity<SoundBase> musicOverworldFrozenPeaks() {
         return get("music.overworld.frozen_peaks");
     }
 
     @Override
-    public @Nullable SoundBase musicOverworldGrove() {
+    public @NotNull Feature.Identity<SoundBase> musicOverworldGrove() {
         return get("music.overworld.grove");
     }
 
     @Override
-    public @Nullable SoundBase musicOverworldJaggedPeaks() {
+    public @NotNull Feature.Identity<SoundBase> musicOverworldJaggedPeaks() {
         return get("music.overworld.jagged_peaks");
     }
 
     @Override
-    public @Nullable SoundBase musicOverworldJungle() {
+    public @NotNull Feature.Identity<SoundBase> musicOverworldJungle() {
         return get("music.overworld.jungle");
     }
 
     @Override
-    public @Nullable SoundBase musicOverworldLushCaves() {
+    public @NotNull Feature.Identity<SoundBase> musicOverworldLushCaves() {
         return get("music.overworld.lush_caves");
     }
 
     @Override
-    public @Nullable SoundBase musicOverworldMeadow() {
+    public @NotNull Feature.Identity<SoundBase> musicOverworldMeadow() {
         return get("music.overworld.meadow");
     }
 
     @Override
-    public @Nullable SoundBase musicOverworldOldGrowthTaiga() {
+    public @NotNull Feature.Identity<SoundBase> musicOverworldOldGrowthTaiga() {
         return get("music.overworld.old_growth_taiga");
     }
 
     @Override
-    public @Nullable SoundBase musicOverworldSnowySlopes() {
+    public @NotNull Feature.Identity<SoundBase> musicOverworldSnowySlopes() {
         return get("music.overworld.snowy_slopes");
     }
 
     @Override
-    public @Nullable SoundBase musicOverworldSparseJungle() {
+    public @NotNull Feature.Identity<SoundBase> musicOverworldSparseJungle() {
         return get("music.overworld.sparse_jungle");
     }
 
     @Override
-    public @Nullable SoundBase musicOverworldStonyPeaks() {
+    public @NotNull Feature.Identity<SoundBase> musicOverworldStonyPeaks() {
         return get("music.overworld.stony_peaks");
     }
 
     @Override
-    public @Nullable SoundBase musicOverworldSwamp() {
+    public @NotNull Feature.Identity<SoundBase> musicOverworldSwamp() {
         return get("music.overworld.swamp");
     }
 
     @Override
-    public @Nullable SoundBase musicUnderWater() {
+    public @NotNull Feature.Identity<SoundBase> musicUnderWater() {
         return get("music.under_water");
     }
 
     @Override
-    public @Nullable SoundBase musicDisc11() {
+    public @NotNull Feature.Identity<SoundBase> musicDisc11() {
         return get("music_disc.11");
     }
 
     @Override
-    public @Nullable SoundBase musicDisc13() {
+    public @NotNull Feature.Identity<SoundBase> musicDisc13() {
         return get("music_disc.13");
     }
 
     @Override
-    public @Nullable SoundBase musicDisc5() {
+    public @NotNull Feature.Identity<SoundBase> musicDisc5() {
         return get("music_disc.5");
     }
 
     @Override
-    public @Nullable SoundBase musicDiscBlocks() {
+    public @NotNull Feature.Identity<SoundBase> musicDiscBlocks() {
         return get("music_disc.blocks");
     }
 
     @Override
-    public @Nullable SoundBase musicDiscCat() {
+    public @NotNull Feature.Identity<SoundBase> musicDiscCat() {
         return get("music_disc.cat");
     }
 
     @Override
-    public @Nullable SoundBase musicDiscChirp() {
+    public @NotNull Feature.Identity<SoundBase> musicDiscChirp() {
         return get("music_disc.chirp");
     }
 
     @Override
-    public @Nullable SoundBase musicDiscCreator() {
+    public @NotNull Feature.Identity<SoundBase> musicDiscCreator() {
         return get("music_disc.creator");
     }
 
     @Override
-    public @Nullable SoundBase musicDiscCreatorMusicBox() {
+    public @NotNull Feature.Identity<SoundBase> musicDiscCreatorMusicBox() {
         return get("music_disc.creator_music_box");
     }
 
     @Override
-    public @Nullable SoundBase musicDiscFar() {
+    public @NotNull Feature.Identity<SoundBase> musicDiscFar() {
         return get("music_disc.far");
     }
 
     @Override
-    public @Nullable SoundBase musicDiscMall() {
+    public @NotNull Feature.Identity<SoundBase> musicDiscMall() {
         return get("music_disc.mall");
     }
 
     @Override
-    public @Nullable SoundBase musicDiscMellohi() {
+    public @NotNull Feature.Identity<SoundBase> musicDiscMellohi() {
         return get("music_disc.mellohi");
     }
 
     @Override
-    public @Nullable SoundBase musicDiscOtherside() {
+    public @NotNull Feature.Identity<SoundBase> musicDiscOtherside() {
         return get("music_disc.otherside");
     }
 
     @Override
-    public @Nullable SoundBase musicDiscPigstep() {
+    public @NotNull Feature.Identity<SoundBase> musicDiscPigstep() {
         return get("music_disc.pigstep");
     }
 
     @Override
-    public @Nullable SoundBase musicDiscPrecipice() {
+    public @NotNull Feature.Identity<SoundBase> musicDiscPrecipice() {
         return get("music_disc.precipice");
     }
 
     @Override
-    public @Nullable SoundBase musicDiscRelic() {
+    public @NotNull Feature.Identity<SoundBase> musicDiscRelic() {
         return get("music_disc.relic");
     }
 
     @Override
-    public @Nullable SoundBase musicDiscStal() {
+    public @NotNull Feature.Identity<SoundBase> musicDiscStal() {
         return get("music_disc.stal");
     }
 
     @Override
-    public @Nullable SoundBase musicDiscStrad() {
+    public @NotNull Feature.Identity<SoundBase> musicDiscStrad() {
         return get("music_disc.strad");
     }
 
     @Override
-    public @Nullable SoundBase musicDiscWait() {
+    public @NotNull Feature.Identity<SoundBase> musicDiscWait() {
         return get("music_disc.wait");
     }
 
     @Override
-    public @Nullable SoundBase musicDiscWard() {
+    public @NotNull Feature.Identity<SoundBase> musicDiscWard() {
         return get("music_disc.ward");
     }
 
     @Override
-    public @Nullable SoundBase particleSoulEscape() {
+    public @NotNull Feature.Identity<SoundBase> particleSoulEscape() {
         return get("particle.soul_escape");
     }
 
     @Override
-    public @Nullable SoundBase uiButtonClick() {
+    public @NotNull Feature.Identity<SoundBase> uiButtonClick() {
         return get("ui.button.click");
     }
 
     @Override
-    public @Nullable SoundBase uiCartographyTableTakeResult() {
+    public @NotNull Feature.Identity<SoundBase> uiCartographyTableTakeResult() {
         return get("ui.cartography_table.take_result");
     }
 
     @Override
-    public @Nullable SoundBase uiLoomSelectPattern() {
+    public @NotNull Feature.Identity<SoundBase> uiLoomSelectPattern() {
         return get("ui.loom.select_pattern");
     }
 
     @Override
-    public @Nullable SoundBase uiLoomTakeResult() {
+    public @NotNull Feature.Identity<SoundBase> uiLoomTakeResult() {
         return get("ui.loom.take_result");
     }
 
     @Override
-    public @Nullable SoundBase uiStonecutterSelectRecipe() {
+    public @NotNull Feature.Identity<SoundBase> uiStonecutterSelectRecipe() {
         return get("ui.stonecutter.select_recipe");
     }
 
     @Override
-    public @Nullable SoundBase uiStonecutterTakeResult() {
+    public @NotNull Feature.Identity<SoundBase> uiStonecutterTakeResult() {
         return get("ui.stonecutter.take_result");
     }
 
     @Override
-    public @Nullable SoundBase uiToastChallengeComplete() {
+    public @NotNull Feature.Identity<SoundBase> uiToastChallengeComplete() {
         return get("ui.toast.challenge_complete");
     }
 
     @Override
-    public @Nullable SoundBase uiToastIn() {
+    public @NotNull Feature.Identity<SoundBase> uiToastIn() {
         return get("ui.toast.in");
     }
 
     @Override
-    public @Nullable SoundBase uiToastOut() {
+    public @NotNull Feature.Identity<SoundBase> uiToastOut() {
         return get("ui.toast.out");
     }
 
     @Override
-    public @Nullable SoundBase weatherRain() {
+    public @NotNull Feature.Identity<SoundBase> weatherRain() {
         return get("weather.rain");
     }
 
     @Override
-    public @Nullable SoundBase weatherRainAbove() {
+    public @NotNull Feature.Identity<SoundBase> weatherRainAbove() {
         return get("weather.rain.above");
     }
 
-    private @Nullable SoundBase get(@NotNull String id) {
+    private @NotNull Feature.Identity<SoundBase> get(@NotNull String id) {
         return this.nexo.getFeature(Feature.Type.SOUND, Location.of("minecraft", id));
     }
 

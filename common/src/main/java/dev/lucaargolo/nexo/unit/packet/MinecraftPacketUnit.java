@@ -18,7 +18,7 @@ public class MinecraftPacketUnit<D, R extends PacketReceiver> extends PacketUnit
     private final @NotNull D value;
 
     public MinecraftPacketUnit(@NotNull NexoMinecraft nexo, @NotNull PacketBase<D, R> feature, @Nullable Role role, @NotNull D value) {
-        super(nexo, feature, role);
+        super(nexo.minecraft(), feature, role);
         this.nexo = nexo;
         this.value = Objects.requireNonNull(value, "value");
     }

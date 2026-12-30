@@ -2,217 +2,219 @@ package dev.lucaargolo.nexo.api.platform.minecraft.feature.world.structure;
 
 import dev.lucaargolo.nexo.api.feature.world.structure.StructureBase;
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.Nullable;
+import dev.lucaargolo.nexo.api.feature.Feature;
+import dev.lucaargolo.nexo.api.util.Location;
+import org.jetbrains.annotations.NotNull;
 
 @ApiStatus.NonExtendable
 public interface MinecraftStructures {
 
-    default @Nullable StructureBase abandonedCampBambooJungle() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> abandonedCampBambooJungle() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "abandoned_camp_bamboo_jungle"));
     }
 
-    default @Nullable StructureBase abandonedCampBirchForest() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> abandonedCampBirchForest() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "abandoned_camp_birch_forest"));
     }
 
-    default @Nullable StructureBase abandonedCampCherryGrove() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> abandonedCampCherryGrove() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "abandoned_camp_cherry_grove"));
     }
 
-    default @Nullable StructureBase abandonedCampDappledForest() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> abandonedCampDappledForest() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "abandoned_camp_dappled_forest"));
     }
 
-    default @Nullable StructureBase abandonedCampFlowerForest() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> abandonedCampFlowerForest() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "abandoned_camp_flower_forest"));
     }
 
-    default @Nullable StructureBase abandonedCampForest() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> abandonedCampForest() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "abandoned_camp_forest"));
     }
 
-    default @Nullable StructureBase abandonedCampMeadow() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> abandonedCampMeadow() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "abandoned_camp_meadow"));
     }
 
-    default @Nullable StructureBase abandonedCampOldGrowthBirchForest() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> abandonedCampOldGrowthBirchForest() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "abandoned_camp_old_growth_birch_forest"));
     }
 
-    default @Nullable StructureBase abandonedCampOldGrowthPineTaiga() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> abandonedCampOldGrowthPineTaiga() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "abandoned_camp_old_growth_pine_taiga"));
     }
 
-    default @Nullable StructureBase abandonedCampOldGrowthSpruceTaiga() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> abandonedCampOldGrowthSpruceTaiga() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "abandoned_camp_old_growth_spruce_taiga"));
     }
 
-    default @Nullable StructureBase abandonedCampPaleGarden() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> abandonedCampPaleGarden() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "abandoned_camp_pale_garden"));
     }
 
-    default @Nullable StructureBase abandonedCampSavanna() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> abandonedCampSavanna() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "abandoned_camp_savanna"));
     }
 
-    default @Nullable StructureBase abandonedCampSnowyTaiga() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> abandonedCampSnowyTaiga() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "abandoned_camp_snowy_taiga"));
     }
 
-    default @Nullable StructureBase abandonedCampSparseJungle() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> abandonedCampSparseJungle() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "abandoned_camp_sparse_jungle"));
     }
 
-    default @Nullable StructureBase abandonedCampSwamp() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> abandonedCampSwamp() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "abandoned_camp_swamp"));
     }
 
-    default @Nullable StructureBase abandonedCampTaiga() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> abandonedCampTaiga() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "abandoned_camp_taiga"));
     }
 
-    default @Nullable StructureBase abandonedCampWindsweptForest() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> abandonedCampWindsweptForest() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "abandoned_camp_windswept_forest"));
     }
 
-    default @Nullable StructureBase abandonedCampWoodedBadlands() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> abandonedCampWoodedBadlands() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "abandoned_camp_wooded_badlands"));
     }
 
-    default @Nullable StructureBase ancientCity() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> ancientCity() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "ancient_city"));
     }
 
-    default @Nullable StructureBase bastionRemnant() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> bastionRemnant() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "bastion_remnant"));
     }
 
-    default @Nullable StructureBase buriedTreasure() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> buriedTreasure() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "buried_treasure"));
     }
 
-    default @Nullable StructureBase desertPyramid() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> desertPyramid() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "desert_pyramid"));
     }
 
-    default @Nullable StructureBase endCity() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> endCity() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "end_city"));
     }
 
-    default @Nullable StructureBase fortress() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> fortress() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "fortress"));
     }
 
-    default @Nullable StructureBase igloo() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> igloo() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "igloo"));
     }
 
-    default @Nullable StructureBase junglePyramid() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> junglePyramid() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "jungle_pyramid"));
     }
 
-    default @Nullable StructureBase mansion() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> mansion() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "mansion"));
     }
 
-    default @Nullable StructureBase mineshaft() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> mineshaft() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "mineshaft"));
     }
 
-    default @Nullable StructureBase mineshaftMesa() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> mineshaftMesa() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "mineshaft_mesa"));
     }
 
-    default @Nullable StructureBase monument() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> monument() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "monument"));
     }
 
-    default @Nullable StructureBase netherFossil() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> netherFossil() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "nether_fossil"));
     }
 
-    default @Nullable StructureBase oceanRuinCold() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> oceanRuinCold() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "ocean_ruin_cold"));
     }
 
-    default @Nullable StructureBase oceanRuinWarm() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> oceanRuinWarm() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "ocean_ruin_warm"));
     }
 
-    default @Nullable StructureBase pillagerOutpost() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> pillagerOutpost() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "pillager_outpost"));
     }
 
-    default @Nullable StructureBase ruinedPortal() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> ruinedPortal() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "ruined_portal"));
     }
 
-    default @Nullable StructureBase ruinedPortalDesert() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> ruinedPortalDesert() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "ruined_portal_desert"));
     }
 
-    default @Nullable StructureBase ruinedPortalJungle() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> ruinedPortalJungle() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "ruined_portal_jungle"));
     }
 
-    default @Nullable StructureBase ruinedPortalMountain() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> ruinedPortalMountain() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "ruined_portal_mountain"));
     }
 
-    default @Nullable StructureBase ruinedPortalNether() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> ruinedPortalNether() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "ruined_portal_nether"));
     }
 
-    default @Nullable StructureBase ruinedPortalOcean() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> ruinedPortalOcean() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "ruined_portal_ocean"));
     }
 
-    default @Nullable StructureBase ruinedPortalSwamp() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> ruinedPortalSwamp() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "ruined_portal_swamp"));
     }
 
-    default @Nullable StructureBase shipwreck() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> shipwreck() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "shipwreck"));
     }
 
-    default @Nullable StructureBase shipwreckBeached() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> shipwreckBeached() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "shipwreck_beached"));
     }
 
-    default @Nullable StructureBase stronghold() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> stronghold() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "stronghold"));
     }
 
-    default @Nullable StructureBase swampHut() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> swampHut() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "swamp_hut"));
     }
 
-    default @Nullable StructureBase trailRuins() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> trailRuins() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "trail_ruins"));
     }
 
-    default @Nullable StructureBase trialChambers() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> trialChambers() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "trial_chambers"));
     }
 
-    default @Nullable StructureBase villageDesert() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> villageDesert() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "village_desert"));
     }
 
-    default @Nullable StructureBase villagePlains() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> villagePlains() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "village_plains"));
     }
 
-    default @Nullable StructureBase villageSavanna() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> villageSavanna() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "village_savanna"));
     }
 
-    default @Nullable StructureBase villageSnowy() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> villageSnowy() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "village_snowy"));
     }
 
-    default @Nullable StructureBase villageTaiga() {
-        return null;
+    default @NotNull Feature.Identity<StructureBase> villageTaiga() {
+        return Feature.Identity.unbound(Feature.Type.STRUCTURE, Location.of("minecraft", "village_taiga"));
     }
 
 }

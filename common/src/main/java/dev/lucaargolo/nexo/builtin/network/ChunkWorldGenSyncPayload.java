@@ -1,6 +1,8 @@
 package dev.lucaargolo.nexo.builtin.network;
 
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.Nexo;
 import dev.lucaargolo.nexo.api.feature.data.ArrayData;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.data.IntegerData;
@@ -38,13 +40,14 @@ public record ChunkWorldGenSyncPayload(int chunkX, int chunkZ, byte @Nullable []
 
     public static final @NotNull ChunkWorldGenSyncPayload INITIAL = new ChunkWorldGenSyncPayload(0, 0, null);
 
-    public static @NotNull DataBase<ChunkWorldGenSyncPayload> data() {
+    public static @NotNull DataBase<ChunkWorldGenSyncPayload> data(@NotNull Feature.Identity<?> identity) {
+        Nexo nexo = identity.nexo();
         return SimpleData.builder(INITIAL)
-                .field("chunk_x", IntegerData.INT, ChunkWorldGenSyncPayload::chunkX)
-                .field("chunk_z", IntegerData.INT, ChunkWorldGenSyncPayload::chunkZ)
-                .nullableField("world_gen", ArrayData.BYTES, ChunkWorldGenSyncPayload::worldGen)
+                .field("chunk_x", IntegerData.get(nexo), ChunkWorldGenSyncPayload::chunkX)
+                .field("chunk_z", IntegerData.get(nexo), ChunkWorldGenSyncPayload::chunkZ)
+                .nullableField("world_gen", ArrayData.bytes(nexo), ChunkWorldGenSyncPayload::worldGen)
                 .apply(ChunkWorldGenSyncPayload::new)
-                .build();
+                .build(identity);
     }
 
     public static void send(@NotNull NexoMinecraft nexo, @NotNull ServerPlayer player, @NotNull LevelChunk chunk) {
@@ -54,7 +57,10 @@ public record ChunkWorldGenSyncPayload(int chunkX, int chunkZ, byte @Nullable []
         }
         ChunkWorldGenSyncPayload payload = of(player.serverLevel(), chunk);
         if (payload != null) {
-            nexo.unit(packet, payload).send(nexo.entityToUnit(player));
+            var unit = nexo.unit(packet.identity(), payload);
+            if (unit != null) {
+                unit.send(nexo.entityToUnit(player));
+            }
         }
     }
 
@@ -75,7 +81,10 @@ public record ChunkWorldGenSyncPayload(int chunkX, int chunkZ, byte @Nullable []
         ChunkPos pos = chunk.getPos();
         ChunkWorldGenSyncPayload payload = new ChunkWorldGenSyncPayload(pos.x, pos.z, bytes);
         for (ServerPlayer player : players) {
-            nexo.unit(packet, payload).send(nexo.entityToUnit(player));
+            var unit = nexo.unit(packet.identity(), payload);
+            if (unit != null) {
+                unit.send(nexo.entityToUnit(player));
+            }
         }
     }
 

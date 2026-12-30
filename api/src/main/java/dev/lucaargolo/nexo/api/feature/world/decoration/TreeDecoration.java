@@ -18,17 +18,19 @@ import java.util.random.RandomGenerator;
 public final class TreeDecoration extends DecorationBase {
 
     public TreeDecoration(
+            @NotNull Feature.Identity<?> identity,
             @NotNull Placement placement,
             @NotNull TreeRole role,
             @NotNull Set<@NotNull Location> biomes,
             @NotNull Set<@NotNull Location> worlds,
             @NotNull Set<Feature.@NotNull Tag> biomeTags
     ) {
-        super(role, Stage.VEGETATION, placement, biomes, worlds, biomeTags);
+        super(identity, role, Stage.VEGETATION, placement, biomes, worlds, biomeTags);
     }
 
-    private TreeDecoration(@NotNull Builder builder) {
+    private TreeDecoration(@NotNull Feature.Identity<?> identity, @NotNull Builder builder) {
         this(
+                identity,
                 builder.placement,
                 new TreeRole(builder.trunk, builder.foliage, builder.shape, builder.minHeight, builder.maxHeight, builder.soil),
                 builder.biomes,
@@ -53,11 +55,17 @@ public final class TreeDecoration extends DecorationBase {
                 return false;
             }
         }
-        if (tree.soil() != null) {
-            world.setBlock(pos.set(origin).add(0, -1, 0), world.nexo().unit(tree.soil()));
-        }
         BlockUnit trunk = world.nexo().unit(tree.trunk());
         BlockUnit leaves = world.nexo().unit(tree.foliage());
+        if (trunk == null || leaves == null) {
+            return false;
+        }
+        if (tree.soil() != null) {
+            BlockUnit soil = world.nexo().unit(tree.soil());
+            if (soil != null) {
+                world.setBlock(pos.set(origin).add(0, -1, 0), soil);
+            }
+        }
         for (int y = 0; y < height; y++) {
             world.setBlock(pos.set(origin).add(0, y, 0), trunk);
         }
@@ -88,24 +96,24 @@ public final class TreeDecoration extends DecorationBase {
         return true;
     }
 
-    public static @NotNull Builder builder(@NotNull BlockBase trunk, @NotNull BlockBase foliage) {
+    public static @NotNull Builder builder(@NotNull Feature.Identity<? extends BlockBase> trunk, @NotNull Feature.Identity<? extends BlockBase> foliage) {
         return new Builder(trunk, foliage);
     }
 
     public static final class Builder {
 
-        private final @NotNull BlockBase trunk;
-        private final @NotNull BlockBase foliage;
+        private final @NotNull Feature.Identity<? extends BlockBase> trunk;
+        private final @NotNull Feature.Identity<? extends BlockBase> foliage;
         private @NotNull TreeRole.Shape shape = TreeRole.Shape.ROUND;
         private int minHeight = 4;
         private int maxHeight = 6;
-        private @Nullable BlockBase soil;
+        private @Nullable Feature.Identity<? extends BlockBase> soil;
         private @NotNull Placement placement = Placement.surface(1);
         private final @NotNull Set<@NotNull Location> biomes = new LinkedHashSet<>();
         private final @NotNull Set<@NotNull Location> worlds = new LinkedHashSet<>();
         private final @NotNull Set<Feature.@NotNull Tag> biomeTags = new LinkedHashSet<>();
 
-        private Builder(@NotNull BlockBase trunk, @NotNull BlockBase foliage) {
+        private Builder(@NotNull Feature.Identity<? extends BlockBase> trunk, @NotNull Feature.Identity<? extends BlockBase> foliage) {
             this.trunk = Objects.requireNonNull(trunk, "trunk");
             this.foliage = Objects.requireNonNull(foliage, "foliage");
         }
@@ -115,7 +123,7 @@ public final class TreeDecoration extends DecorationBase {
             return this;
         }
 
-        public @NotNull Builder soil(@Nullable BlockBase soil) {
+        public @NotNull Builder soil(@Nullable Feature.Identity<? extends BlockBase> soil) {
             this.soil = soil;
             return this;
         }
@@ -161,8 +169,8 @@ public final class TreeDecoration extends DecorationBase {
             return this;
         }
 
-        public @NotNull TreeDecoration build() {
-            return new TreeDecoration(this);
+        public @NotNull TreeDecoration build(@NotNull Feature.Identity<?> identity) {
+            return new TreeDecoration(identity, this);
         }
 
     }

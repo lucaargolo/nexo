@@ -1,6 +1,7 @@
 package dev.lucaargolo.test.test;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.item.ItemCategoryBase;
 import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.feature.test.SimpleTest;
@@ -20,6 +21,7 @@ import org.jetbrains.annotations.NotNull;
 import org.joml.Vector3f;
 
 import java.util.List;
+import java.util.Objects;
 
 import static dev.lucaargolo.test.util.ModelTestHelper.model;
 import static dev.lucaargolo.test.util.ModelTestHelper.registerBlock;
@@ -71,7 +73,7 @@ public final class MinecraftModelTest {
 
     private MinecraftModelTest() {}
 
-    public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
+    public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
         // Portable blocks & items
         registerBlock(nexo, category, BLOCK_CUSTOM, model(nexo, NexoTestMod.id("models/block_custom.json")));
         registerBlock(nexo, category, BLOCK_CUSTOM_ROTATED, model(nexo, NexoTestMod.id("models/block_custom_rotated.json")));
@@ -96,9 +98,10 @@ public final class MinecraftModelTest {
             registerItem(nexo, category, ITEM_MINECRAFT_BUILTIN_CHAIN, TestAssertions.assertNotNull(nexo.minecraft().models().itemDiamondSword(), "Missing item/diamond_sword model"));
         }
 
-        ScreenBase<Text> itemsScreen = ModelTestHelper.registerItemsScreen(nexo, NexoTestMod.id("model_items_screen"), 4);
+        Feature.Identity<ScreenBase<Text>> itemsScreen = ModelTestHelper.registerItemsScreen(nexo, NexoTestMod.id("model_items_screen"), 4);
 
-        nexo.registerFeature(SimpleTest.client()
+        Location blocksTestId = NexoTestMod.id("minecraft_model_blocks");
+        nexo.registerFeature(Feature.Type.TEST, blocksTestId, id -> SimpleTest.client()
                 .resolution(400, 160)
                 .onClient(ctx -> {
                     int[] xs = {-3, -1, 1, 3};
@@ -117,9 +120,10 @@ public final class MinecraftModelTest {
                     ImageAssertions.assertNotBlank(shot, "Portable block models screenshot must not be blank");
                     ImageAssertions.assertMatchesGolden(ctx.nexo(), "minecraft_model/blocks", shot);
                 })
-                .build(), NexoTestMod.id("minecraft_model_blocks"));
+                .build(id));
 
-        nexo.registerFeature(SimpleTest.client()
+        Location itemsUiTestId = NexoTestMod.id("minecraft_model_items_ui");
+        nexo.registerFeature(Feature.Type.TEST, itemsUiTestId, id -> SimpleTest.client()
                 .resolution(192, 64)
                 .onClient(ctx -> {
                     assertPortableItemTransforms(ctx.nexo());
@@ -133,7 +137,7 @@ public final class MinecraftModelTest {
                         ctx.runCommand("item replace entity @p hotbar." + i + " with " + PORTABLE_ITEMS.get(i));
                     }
                     ctx.waitTicks(10);
-                    ctx.openScreen(ctx.nexo().unit(itemsScreen));
+                    ctx.openScreen(Objects.requireNonNull(ctx.nexo().unit(itemsScreen)));
                     ctx.waitTicks(10);
                     ctx.waitFrames(8);
 
@@ -141,9 +145,10 @@ public final class MinecraftModelTest {
                     ImageAssertions.assertNotBlank(shot, "Portable item models GUI screenshot must not be blank");
                     ImageAssertions.assertMatchesGolden(ctx.nexo(), "minecraft_model/items_ui", shot);
                 })
-                .build(), NexoTestMod.id("minecraft_model_items_ui"));
+                .build(id));
 
-        nexo.registerFeature(SimpleTest.client()
+        Location fpTestId = NexoTestMod.id("minecraft_model_item_first_person");
+        nexo.registerFeature(Feature.Type.TEST, fpTestId, id -> SimpleTest.client()
                 .resolution(320, 180)
                 .onClient(ctx -> {
                     ctx.setFov(70.0F);
@@ -167,9 +172,10 @@ public final class MinecraftModelTest {
                     ImageAssertions.assertNotBlank(fpParent, "First-person parented item screenshot must not be blank");
                     ImageAssertions.assertMatchesGolden(ctx.nexo(), "minecraft_model/item_parent_first_person", fpParent);
                 })
-                .build(), NexoTestMod.id("minecraft_model_item_first_person"));
+                .build(id));
 
-        nexo.registerFeature(SimpleTest.client()
+        Location tpTestId = NexoTestMod.id("minecraft_model_item_third_person");
+        nexo.registerFeature(Feature.Type.TEST, tpTestId, id -> SimpleTest.client()
                 .resolution(160, 160)
                 .onClient(ctx -> {
                     ctx.setFov(35.0F);
@@ -193,11 +199,12 @@ public final class MinecraftModelTest {
                     ImageAssertions.assertNotBlank(tpParent, "Third-person parented item screenshot must not be blank");
                     ImageAssertions.assertMatchesGolden(ctx.nexo(), "minecraft_model/item_parent_third_person", tpParent);
                 })
-                .build(), NexoTestMod.id("minecraft_model_item_third_person"));
+                .build(id));
 
         // Minecraft-specific model tests — rely on vanilla textures & parent models
         if (nexo.getPlatform().is("minecraft")) {
-            nexo.registerFeature(SimpleTest.client()
+            Location mcBlocksTestId = NexoTestMod.id("minecraft_model_minecraft_blocks");
+            nexo.registerFeature(Feature.Type.TEST, mcBlocksTestId, id -> SimpleTest.client()
                     .resolution(400, 160)
                     .onClient(ctx -> {
                         int[] xs = {-3, -1, 1, 3};
@@ -216,9 +223,10 @@ public final class MinecraftModelTest {
                         ImageAssertions.assertNotBlank(shot, "Minecraft block models screenshot must not be blank");
                         ImageAssertions.assertMatchesGolden(ctx.nexo(), "minecraft_model/minecraft_blocks", shot);
                     })
-                    .build(), NexoTestMod.id("minecraft_model_minecraft_blocks"));
+                    .build(id));
 
-            nexo.registerFeature(SimpleTest.client()
+            Location mcItemsUiTestId = NexoTestMod.id("minecraft_model_minecraft_items_ui");
+            nexo.registerFeature(Feature.Type.TEST, mcItemsUiTestId, id -> SimpleTest.client()
                     .resolution(192, 64)
                     .onClient(ctx -> {
                         assertMinecraftItemTransforms(ctx.nexo());
@@ -232,7 +240,7 @@ public final class MinecraftModelTest {
                             ctx.runCommand("item replace entity @p hotbar." + i + " with " + MINECRAFT_ITEMS.get(i));
                         }
                         ctx.waitTicks(10);
-                        ctx.openScreen(ctx.nexo().unit(itemsScreen));
+                        ctx.openScreen(Objects.requireNonNull(ctx.nexo().unit(itemsScreen)));
                         ctx.waitTicks(10);
                         ctx.waitFrames(8);
 
@@ -240,7 +248,7 @@ public final class MinecraftModelTest {
                         ImageAssertions.assertNotBlank(shot, "Minecraft item models GUI screenshot must not be blank");
                         ImageAssertions.assertMatchesGolden(ctx.nexo(), "minecraft_model/minecraft_items_ui", shot);
                     })
-                    .build(), NexoTestMod.id("minecraft_model_minecraft_items_ui"));
+                    .build(id));
         }
     }
 

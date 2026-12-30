@@ -3,16 +3,12 @@ package dev.lucaargolo.nexo.api;
 import dev.lucaargolo.nexo.api.event.Event;
 import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.VaultProvider;
-import dev.lucaargolo.nexo.api.feature.block.BlockBase;
-import dev.lucaargolo.nexo.api.feature.fluid.FluidBase;
 import dev.lucaargolo.nexo.api.feature.item.ItemBase;
 import dev.lucaargolo.nexo.api.feature.loot.LootBase;
 import dev.lucaargolo.nexo.api.feature.packet.PacketBase;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.feature.particle.EmitterBase;
 import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
-import dev.lucaargolo.nexo.api.feature.recipe.RecipeBase;
-import dev.lucaargolo.nexo.api.feature.screen.ScreenBase;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
 import dev.lucaargolo.nexo.api.resource.language.Language;
 import dev.lucaargolo.nexo.api.platform.MinecraftPlatform;
@@ -20,15 +16,11 @@ import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.ResourceLoader;
 import dev.lucaargolo.nexo.api.role.Role;
 import dev.lucaargolo.nexo.api.unit.Unit;
-import dev.lucaargolo.nexo.api.unit.block.BlockUnit;
-import dev.lucaargolo.nexo.api.unit.fluid.FluidUnit;
 import dev.lucaargolo.nexo.api.unit.item.ItemUnit;
 import dev.lucaargolo.nexo.api.unit.loot.LootUnit;
 import dev.lucaargolo.nexo.api.unit.packet.PacketUnit;
 import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
 import dev.lucaargolo.nexo.api.unit.particle.ParticleUnit;
-import dev.lucaargolo.nexo.api.unit.recipe.RecipeUnit;
-import dev.lucaargolo.nexo.api.unit.screen.ScreenUnit;
 import dev.lucaargolo.nexo.api.unit.sound.SoundUnit;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Location;
@@ -44,7 +36,9 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import java.util.function.BiFunction;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.function.Predicate;
 
 @ApiStatus.NonExtendable
@@ -70,21 +64,18 @@ public interface Nexo {
 
     byte @Nullable [] loadResource(@NotNull Location location);
 
-    boolean validate(@NotNull Identity identity);
+    @ApiStatus.Internal
+    boolean validate(@NotNull Platform platform);
 
-    boolean validate(@NotNull Unit<?> unit);
-
-    boolean validate(@NotNull Key<?> key);
-
-    @Nullable <T extends Feature<T, U>, U extends Unit<T>> T getFeature(@NotNull Feature.Type<T, U> type, @NotNull Location location);
+    @NotNull <T extends Feature<T, U>, U extends Unit<T>> Feature.Identity<T> getFeature(@NotNull Feature.Type<T, U> type, @NotNull Location location);
 
     @NotNull <T extends Feature<T, U>, U extends Unit<T>> Collection<@NotNull T> getFeatures(@NotNull Feature.Type<T, U> type);
 
     @NotNull <T extends Feature<T, U>, U extends Unit<T>> Collection<@NotNull T> getFeatures(@NotNull Feature.Type<T, U> type, @NotNull Feature.Tag tag);
 
-    @NotNull Set<Feature.@NotNull Tag> getTags(@NotNull Feature<?, ?> feature);
+    @NotNull Set<Feature.@NotNull Tag> getTags(@NotNull Feature.Identity<?> feature);
 
-    boolean isTagged(@NotNull Feature<?, ?> feature, @NotNull Feature.Tag tag);
+    boolean isTagged(@NotNull Feature.Identity<?> feature, @NotNull Feature.Tag tag);
 
     @NotNull <T extends Feature<T, U>, U extends Unit<T>> Set<Feature.@NotNull Tag> getTags(@NotNull Feature.Type<T, U> type);
 
@@ -94,11 +85,12 @@ public interface Nexo {
             @NotNull Consumer<Feature.Tag.@NotNull Builder<T>> builder
     );
 
-    default <T extends Feature<T, U>, U extends Unit<T>> void tag(@NotNull T feature, @NotNull Feature.Tag... tags) {
+    default <T extends Feature<T, U>, U extends Unit<T>> void tag(@NotNull Feature.Identity<? extends T> feature, @NotNull Feature.Tag... tags) {
         Objects.requireNonNull(feature, "feature");
         Objects.requireNonNull(tags, "tags");
+        Feature.Type<T, U> type = Nexo.<Feature.Type<T, U>>type(Feature.Type.class).cast(feature.type());
         for (Feature.Tag tag : tags) {
-            tag(feature.type(), tag, b -> b.add(feature));
+            tag(type, tag, b -> b.add(feature.location()));
         }
     }
 
@@ -113,13 +105,75 @@ public interface Nexo {
         });
     }
 
-    @NotNull <T extends Feature<T, U>, U extends Unit<T>, F extends T> F registerFeature(@NotNull F feature, @NotNull Location location);
+    default @NotNull <T extends Feature<?, ?>, F extends T> Feature.Identity<F> registerFeature(
+            @NotNull Feature.Type<T, ?> type,
+            @NotNull Location location,
+            @NotNull Function<Feature.@NotNull Identity<?>, @Nullable F> factory
+    ) {
+        return registerFeature(type, location, Resource.Policy.LENIENT, (identity, policy) -> factory.apply(identity));
+    }
 
-    @Nullable <V> Resource<V> getResource(@NotNull Resource.Type<V> type, @NotNull Location location);
+    default @NotNull <T extends Feature<?, ?>, F extends T> Feature.Identity<F> registerFeature(
+            @NotNull Feature.Type<T, ?> type,
+            @NotNull Location location,
+            @NotNull BiFunction<Feature.@NotNull Identity<?>, Resource.@NotNull Policy, @Nullable F> factory
+    ) {
+        return registerFeature(type, location, Resource.Policy.LENIENT, factory);
+    }
 
-    @NotNull <V> Resource<V> registerResource(@NotNull Resource.Type<V> type, @NotNull Location location);
+    default @NotNull <T extends Feature<?, ?>, F extends T> Feature.Identity<F> registerFeature(
+            @NotNull Feature.Type<T, ?> type,
+            @NotNull Location location,
+            @NotNull Resource.Policy policy,
+            @NotNull Function<Feature.@NotNull Identity<?>, @Nullable F> factory
+    ) {
+        return registerFeature(type, location, policy, (identity, ignored) -> factory.apply(identity));
+    }
 
-    @NotNull <V> Resource<V> registerResource(@NotNull Resource.Type<V> type, @NotNull Location location, byte @NotNull [] data);
+    @NotNull <T extends Feature<?, ?>, F extends T> Feature.Identity<F> registerFeature(
+            @NotNull Feature.Type<T, ?> type,
+            @NotNull Location location,
+            @NotNull Resource.Policy policy,
+            @NotNull BiFunction<Feature.@NotNull Identity<?>, Resource.@NotNull Policy, @Nullable F> factory
+    );
+
+    default @NotNull <T extends Feature<?, ?>, F extends T> Feature.Identity<F> registerFeature(
+            @NotNull Feature.Type<T, ?> type,
+            @NotNull Location location,
+            @Nullable Resource<? extends Function<Feature.@NotNull Identity<?>, @Nullable F>> resource
+    ) {
+        return registerFeature(type, location, Resource.Policy.LENIENT, resource);
+    }
+
+    default @NotNull <T extends Feature<?, ?>, F extends T> Feature.Identity<F> registerFeature(
+            @NotNull Feature.Type<T, ?> type,
+            @NotNull Location location,
+            @NotNull Resource.Policy policy,
+            @Nullable Resource<? extends Function<Feature.@NotNull Identity<?>, @Nullable F>> resource
+    ) {
+        return registerFeature(type, location, policy, (identity, ignored) -> {
+            Function<Feature.Identity<?>, F> factory = resource != null ? resource.orNull() : null;
+            return factory != null ? factory.apply(identity) : null;
+        });
+    }
+
+    default @Nullable <V> Resource<V> getResource(@NotNull Resource.Type<V> type, @NotNull Location location) {
+        return getResource(type, location, Resource.Policy.LENIENT);
+    }
+
+    @Nullable <V> Resource<V> getResource(@NotNull Resource.Type<V> type, @NotNull Location location, @NotNull Resource.Policy policy);
+
+    default @NotNull <V> Resource<V> registerResource(@NotNull Resource.Type<V> type, @NotNull Location location) {
+        return registerResource(type, location, Resource.Policy.LENIENT);
+    }
+
+    @NotNull <V> Resource<V> registerResource(@NotNull Resource.Type<V> type, @NotNull Location location, @NotNull Resource.Policy policy);
+
+    default @NotNull <V> Resource<V> registerResource(@NotNull Resource.Type<V> type, @NotNull Location location, byte @NotNull [] data) {
+        return registerResource(type, location, data, Resource.Policy.LENIENT);
+    }
+
+    @NotNull <V> Resource<V> registerResource(@NotNull Resource.Type<V> type, @NotNull Location location, byte @NotNull [] data, @NotNull Resource.Policy policy);
 
     <V> void registerLoader(@NotNull Resource.Type<V> type, @NotNull ResourceLoader<V> loader);
 
@@ -135,46 +189,24 @@ public interface Nexo {
 
     @Nullable <E extends Event<T>, T> T emit(@NotNull E event);
 
-    @NotNull BlockUnit unit(@NotNull BlockBase block);
+    <T extends Feature<T, U>, U extends Unit<T>> @Nullable U unit(@NotNull Feature.Identity<? extends T> feature);
 
-    @NotNull FluidUnit unit(@NotNull FluidBase fluid);
+    <T extends Feature<T, U>, U extends Unit<T>> @Nullable U unit(@NotNull Feature.Identity<? extends T> feature, @NotNull VaultProvider vaults);
 
-    @NotNull ItemUnit unit(@NotNull ItemBase item);
+    @Nullable ItemUnit unit(@NotNull Feature.Identity<? extends ItemBase> item, int amount);
 
-    @NotNull ItemUnit unit(@NotNull ItemBase item, int amount);
+    @Nullable <D, R extends PacketReceiver> PacketUnit<D, R> unit(@NotNull Feature.Identity<? extends PacketBase<D, R>> packet, @NotNull D value);
 
-    @NotNull <D, R extends PacketReceiver> PacketUnit<D, R> unit(@NotNull PacketBase<D, R> packet, @NotNull D value);
+    @Nullable LootUnit unit(@NotNull Feature.Identity<? extends LootBase> loot, @NotNull VaultProvider vaults, @Nullable Role role);
 
-    default @NotNull <D, R extends PacketReceiver> PacketUnit<D, R> unit(@NotNull PacketBase<D, R> packet) {
-        return unit(packet, packet.data().initial());
-    }
-
-    @NotNull <D> ScreenUnit<D> unit(@NotNull ScreenBase<D> screen);
-
-    @NotNull RecipeUnit unit(@NotNull RecipeBase recipe);
-
-    @NotNull RecipeUnit unit(@NotNull RecipeBase recipe, @NotNull VaultProvider vaults);
-
-    @NotNull LootUnit unit(@NotNull LootBase loot);
-
-    @NotNull LootUnit unit(@NotNull LootBase loot, @NotNull VaultProvider vaults);
-
-    @NotNull LootUnit unit(@NotNull LootBase loot, @NotNull VaultProvider vaults, @Nullable Role role);
-
-    default @NotNull SoundUnit unit(@NotNull SoundBase sound) {
-        return unit(sound, 1.0F, 1.0F);
-    }
-
-    default @NotNull SoundUnit unit(@NotNull SoundBase sound, float volume) {
+    default @Nullable SoundUnit unit(@NotNull Feature.Identity<? extends SoundBase> sound, float volume) {
         return unit(sound, volume, 1.0F);
     }
 
-    @NotNull SoundUnit unit(@NotNull SoundBase sound, float volume, float pitch);
-
-    @NotNull ParticleUnit unit(@NotNull ParticleBase particle);
+    @Nullable SoundUnit unit(@NotNull Feature.Identity<? extends SoundBase> sound, float volume, float pitch);
 
     @Nullable ParticleUnit spawnParticle(
-            @NotNull ParticleBase particle,
+            @NotNull Feature.Identity<? extends ParticleBase> particle,
             @NotNull Vector3d pos,
             @NotNull Vector3d velocity,
             int count,
@@ -183,17 +215,17 @@ public interface Nexo {
             @Nullable Consumer<ParticleUnit> configurator
     );
 
-    default @Nullable ParticleUnit spawnParticle(@NotNull ParticleBase particle, @NotNull Vector3d pos, @NotNull Vector3d velocity) {
+    default @Nullable ParticleUnit spawnParticle(@NotNull Feature.Identity<? extends ParticleBase> particle, @NotNull Vector3d pos, @NotNull Vector3d velocity) {
         return spawnParticle(particle, pos, velocity, 1, new Vector3d(), false, null);
     }
 
-    default @Nullable ParticleUnit spawnParticle(@NotNull ParticleBase particle, @NotNull Vector3d pos) {
+    default @Nullable ParticleUnit spawnParticle(@NotNull Feature.Identity<? extends ParticleBase> particle, @NotNull Vector3d pos) {
         return spawnParticle(particle, pos, new Vector3d(), 1, new Vector3d(), false, null);
     }
 
     @Nullable ParticleUnit spawnParticle(
             @NotNull PacketReceiver receiver,
-            @NotNull ParticleBase particle,
+            @NotNull Feature.Identity<? extends ParticleBase> particle,
             @NotNull Vector3d pos,
             @NotNull Vector3d velocity,
             int count,
@@ -204,63 +236,82 @@ public interface Nexo {
 
     default @Nullable ParticleUnit spawnParticle(
             @NotNull PacketReceiver receiver,
-            @NotNull ParticleBase particle,
+            @NotNull Feature.Identity<? extends ParticleBase> particle,
             @NotNull Vector3d pos,
             @NotNull Vector3d velocity
     ) {
         return spawnParticle(receiver, particle, pos, velocity, 1, new Vector3d(), false, null);
     }
 
-    default @Nullable ParticleUnit spawnParticle(@NotNull PacketReceiver receiver, @NotNull ParticleBase particle, @NotNull Vector3d pos) {
+    default @Nullable ParticleUnit spawnParticle(
+            @NotNull PacketReceiver receiver,
+            @NotNull Feature.Identity<? extends ParticleBase> particle,
+            @NotNull Vector3d pos
+    ) {
         return spawnParticle(receiver, particle, pos, new Vector3d(), 1, new Vector3d(), false, null);
     }
 
-    @Nullable EmitterUnit spawnEmitter(@NotNull EmitterBase emitter, @NotNull Vector3d pos);
+    @Nullable EmitterUnit spawnEmitter(@NotNull Feature.Identity<? extends EmitterBase> emitter, @NotNull Vector3d pos);
 
-    @Nullable EmitterUnit spawnEmitter(@NotNull PacketReceiver receiver, @NotNull EmitterBase emitter, @NotNull Vector3d pos, boolean force);
+    @Nullable EmitterUnit spawnEmitter(
+            @NotNull PacketReceiver receiver,
+            @NotNull Feature.Identity<? extends EmitterBase> emitter,
+            @NotNull Vector3d pos,
+            boolean force
+    );
 
     void clearParticles();
 
-    @Nullable SoundUnit playSound(@NotNull SoundBase sound, @Nullable Key<Key.SoundChannel> channel, float volume, float pitch, boolean looping);
-
-    default @Nullable SoundUnit playSound(@NotNull SoundBase sound, float volume, float pitch) {
-        return playSound(sound, sound.channel(), volume, pitch, false);
-    }
-
-    default @Nullable SoundUnit playSound(@NotNull SoundBase sound) {
-        return playSound(sound, sound.channel(), 1.0F, 1.0F, false);
-    }
-
     @Nullable SoundUnit playSound(
-            @NotNull PacketReceiver receiver,
-            @NotNull SoundBase sound,
+            @NotNull Feature.Identity<? extends SoundBase> sound,
             @Nullable Key<Key.SoundChannel> channel,
             float volume,
             float pitch,
             boolean looping
     );
 
-    default @Nullable SoundUnit playSound(@NotNull PacketReceiver receiver, @NotNull SoundBase sound, float volume, float pitch) {
-        return playSound(receiver, sound, sound.channel(), volume, pitch, false);
+    default @Nullable SoundUnit playSound(@NotNull Feature.Identity<? extends SoundBase> sound, float volume, float pitch) {
+        SoundBase resolved = sound.orElse(null);
+        return resolved != null ? playSound(sound, resolved.channel(), volume, pitch, false) : null;
     }
 
-    default @Nullable SoundUnit playSound(@NotNull PacketReceiver receiver, @NotNull SoundBase sound) {
-        return playSound(receiver, sound, sound.channel(), 1.0F, 1.0F, false);
+    default @Nullable SoundUnit playSound(@NotNull Feature.Identity<? extends SoundBase> sound) {
+        SoundBase resolved = sound.orElse(null);
+        return resolved != null ? playSound(sound, resolved.channel(), 1.0F, 1.0F, false) : null;
     }
 
-    void stopSound(@Nullable SoundBase sound, @Nullable Key<Key.SoundChannel> channel);
+    @Nullable SoundUnit playSound(
+            @NotNull PacketReceiver receiver,
+            @NotNull Feature.Identity<? extends SoundBase> sound,
+            @Nullable Key<Key.SoundChannel> channel,
+            float volume,
+            float pitch,
+            boolean looping
+    );
 
-    default void stopSound(@Nullable SoundBase sound) {
+    default @Nullable SoundUnit playSound(@NotNull PacketReceiver receiver, @NotNull Feature.Identity<? extends SoundBase> sound, float volume, float pitch) {
+        SoundBase resolved = sound.orElse(null);
+        return resolved != null ? playSound(receiver, sound, resolved.channel(), volume, pitch, false) : null;
+    }
+
+    default @Nullable SoundUnit playSound(@NotNull PacketReceiver receiver, @NotNull Feature.Identity<? extends SoundBase> sound) {
+        SoundBase resolved = sound.orElse(null);
+        return resolved != null ? playSound(receiver, sound, resolved.channel(), 1.0F, 1.0F, false) : null;
+    }
+
+    void stopSound(@Nullable Feature.Identity<? extends SoundBase> sound, @Nullable Key<Key.SoundChannel> channel);
+
+    default void stopSound(@Nullable Feature.Identity<? extends SoundBase> sound) {
         stopSound(sound, null);
     }
 
     default void stopSound() {
-        stopSound((SoundBase) null, null);
+        stopSound((Feature.Identity<? extends SoundBase>) null, null);
     }
 
-    void stopSound(@NotNull PacketReceiver receiver, @Nullable SoundBase sound, @Nullable Key<Key.SoundChannel> channel);
+    void stopSound(@NotNull PacketReceiver receiver, @Nullable Feature.Identity<? extends SoundBase> sound, @Nullable Key<Key.SoundChannel> channel);
 
-    default void stopSound(@NotNull PacketReceiver receiver, @Nullable SoundBase sound) {
+    default void stopSound(@NotNull PacketReceiver receiver, @Nullable Feature.Identity<? extends SoundBase> sound) {
         stopSound(receiver, sound, null);
     }
 
@@ -274,16 +325,9 @@ public interface Nexo {
     }
 
     @ApiStatus.NonExtendable
-    interface Identity {
+    interface Platform {
 
         @NotNull Nexo nexo();
-
-        @NotNull Location location();
-
-    }
-
-    @ApiStatus.NonExtendable
-    interface Platform {
 
         @NotNull String id();
 

@@ -1,6 +1,7 @@
 package dev.lucaargolo.test.test;
 
 import dev.lucaargolo.nexo.api.Nexo;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.block.BlockBase;
 import dev.lucaargolo.nexo.api.feature.block.SimpleBlock;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
@@ -15,6 +16,7 @@ import dev.lucaargolo.nexo.api.unit.world.WorldUnit;
 import dev.lucaargolo.nexo.api.util.Color;
 import dev.lucaargolo.nexo.api.util.Key;
 import dev.lucaargolo.nexo.api.util.Light;
+import dev.lucaargolo.nexo.api.util.Location;
 import dev.lucaargolo.nexo.api.util.math.FloatCurve;
 import dev.lucaargolo.test.NexoTestMod;
 import dev.lucaargolo.test.util.TestAssertions;
@@ -30,20 +32,23 @@ public final class BlockLightTest {
 
     private BlockLightTest() {}
 
-    public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
+    public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
         Key<Key.LightLayer> blockLight = Objects.requireNonNull(nexo.minecraft().lightLayers().block());
-        DataBase<Integer> dynamicLevel = nexo.registerFeature(new IntegerData(0), NexoTestMod.id("dynamic_lamp_level"));
+        Location dynamicLevelId = NexoTestMod.id("dynamic_lamp_level");
+        Feature.Identity<IntegerData> dynamicLevel = nexo.registerFeature(Feature.Type.data(), dynamicLevelId, id -> new IntegerData(id, 0));
 
-        BlockBase staticLamp = nexo.registerFeature(new SimpleBlock(null) {
+        Location staticLampId = NexoTestMod.id("static_lamp");
+        Feature.Identity<BlockBase> staticLamp = nexo.registerFeature(Feature.Type.BLOCK, staticLampId, id -> new SimpleBlock(id, null) {
             @Override
             public @NotNull Light light(@NotNull BlockUnit block) {
                 return Light.minecraft(12);
             }
-        }, NexoTestMod.id("static_lamp"));
+        });
 
-        BlockBase dynamicLamp = nexo.registerFeature(new SimpleBlock(null) {
+        Location dynamicLampId = NexoTestMod.id("dynamic_lamp");
+        Feature.Identity<BlockBase> dynamicLamp = nexo.registerFeature(Feature.Type.BLOCK, dynamicLampId, id -> new SimpleBlock(id, null) {
             @Override
-            public @NotNull List<@NotNull DataBase<?>> initialData() {
+            public @NotNull List<Identity<? extends DataBase<?>>> initialData() {
                 return List.of(dynamicLevel);
             }
 
@@ -52,27 +57,30 @@ public final class BlockLightTest {
                 Integer level = block.getData(dynamicLevel);
                 return level != null ? Light.minecraft(level) : Light.NONE;
             }
-        }, NexoTestMod.id("dynamic_lamp"));
+        });
 
-        FluidBase luminousFluid = nexo.registerFeature(new SimpleFluid(
-                Objects.requireNonNull(nexo.minecraft().fluids().lava()).sprite(),
+        Location luminousFluidId = NexoTestMod.id("luminous_fluid");
+        Feature.Identity<FluidBase> luminousFluid = nexo.registerFeature(Feature.Type.FLUID, luminousFluidId, id -> new SimpleFluid(
+                id,
+                nexo.minecraft().fluids().lava().get().sprite(),
                 Color.ofArgb(0xFFFF4400)
         ) {
             @Override
             public @NotNull Light light(@NotNull FluidUnit unit) {
                 return Light.simple(Color.ofRgb(0xFF4400), 1.0F);
             }
-        }, NexoTestMod.id("luminous_fluid"));
+        });
 
-        nexo.registerFeature(SimpleTest.multiplayer(1)
+        Location blockLightTestId = NexoTestMod.id("block_light");
+        nexo.registerFeature(Feature.Type.TEST, blockLightTestId, id -> SimpleTest.multiplayer(1)
                 .onClient(test -> test.await("done"))
                 .onServer(test -> {
                     WorldUnit overworld = Objects.requireNonNull(test.world());
-                    BlockBase air = Objects.requireNonNull(nexo.minecraft().blocks().air());
-                    BlockBase stone = Objects.requireNonNull(nexo.minecraft().blocks().stone());
-                    BlockBase glowstone = Objects.requireNonNull(nexo.minecraft().blocks().glowstone());
-                    FluidBase water = Objects.requireNonNull(nexo.minecraft().fluids().water());
-                    FluidBase lava = Objects.requireNonNull(nexo.minecraft().fluids().lava());
+                    Feature.Identity<BlockBase> air = nexo.minecraft().blocks().air();
+                    Feature.Identity<BlockBase> stone = nexo.minecraft().blocks().stone();
+                    Feature.Identity<BlockBase> glowstone = nexo.minecraft().blocks().glowstone();
+                    Feature.Identity<FluidBase> water = nexo.minecraft().fluids().water();
+                    Feature.Identity<FluidBase> lava = nexo.minecraft().fluids().lava();
 
                     Vector3i staticPos = new Vector3i(20, 70, 20);
                     Vector3i staticAdjacent = new Vector3i(21, 70, 20);
@@ -105,26 +113,26 @@ public final class BlockLightTest {
                         TestAssertions.assertTrue(Float.isInfinite(directional.radius()), "Directional light should have infinite radius");
 
                         // 2. Vanilla block and fluid light queries
-                        TestAssertions.assertEquals(Light.minecraft(15), glowstone.light(nexo.unit(glowstone)), "Glowstone should emit light 15");
-                        TestAssertions.assertEquals(Light.NONE, stone.light(nexo.unit(stone)), "Stone should emit no light");
-                        TestAssertions.assertEquals(Light.minecraft(15), lava.light(nexo.unit(lava)), "Lava should emit light 15");
-                        TestAssertions.assertEquals(Light.NONE, water.light(nexo.unit(water)), "Water should emit no light");
+                        TestAssertions.assertEquals(Light.minecraft(15), glowstone.get().light(Objects.requireNonNull(nexo.unit(glowstone))), "Glowstone should emit light 15");
+                        TestAssertions.assertEquals(Light.NONE, stone.get().light(Objects.requireNonNull(nexo.unit(stone))), "Stone should emit no light");
+                        TestAssertions.assertEquals(Light.minecraft(15), lava.get().light(Objects.requireNonNull(nexo.unit(lava))), "Lava should emit light 15");
+                        TestAssertions.assertEquals(Light.NONE, water.get().light(Objects.requireNonNull(nexo.unit(water))), "Water should emit no light");
 
                         // 3. Static custom luminous block
-                        overworld.setBlock(staticPos, nexo.unit(staticLamp));
-                        overworld.setBlock(staticAdjacent, nexo.unit(air));
+                        overworld.setBlock(staticPos, Objects.requireNonNull(nexo.unit(staticLamp)));
+                        overworld.setBlock(staticAdjacent, Objects.requireNonNull(nexo.unit(air)));
                         test.waitTicks(5);
 
                         TestAssertions.assertEquals(Light.minecraft(12), overworld.light(blockLight, staticPos), "Static lamp should emit block light 12");
                         TestAssertions.assertEquals(Light.minecraft(11), overworld.light(blockLight, staticAdjacent), "Adjacent air to static lamp should have block light 11");
 
-                        overworld.setBlock(staticPos, nexo.unit(air));
+                        overworld.setBlock(staticPos, Objects.requireNonNull(nexo.unit(air)));
                         test.waitTicks(5);
                         TestAssertions.assertEquals(Light.NONE, overworld.light(blockLight, staticPos), "Removing static lamp should clear block light");
 
                         // 4. Dynamic custom luminous block (automatic tick-based light update)
-                        overworld.setBlock(dynamicPos, nexo.unit(dynamicLamp));
-                        overworld.setBlock(dynamicAdjacent, nexo.unit(air));
+                        overworld.setBlock(dynamicPos, Objects.requireNonNull(nexo.unit(dynamicLamp)));
+                        overworld.setBlock(dynamicAdjacent, Objects.requireNonNull(nexo.unit(air)));
                         test.waitTicks(5);
 
                         TestAssertions.assertEquals(Light.NONE, overworld.light(blockLight, dynamicPos), "Dynamic lamp at level 0 should emit no light");
@@ -143,51 +151,59 @@ public final class BlockLightTest {
                         TestAssertions.assertEquals(Light.NONE, overworld.light(blockLight, dynamicPos), "Dynamic lamp reset to 0 should clear block light");
 
                         // 5. Custom luminous fluid placed in world
-                        TestAssertions.assertEquals(Light.simple(Color.ofRgb(0xFF4400), 1.0F), luminousFluid.light(nexo.unit(luminousFluid)), "Luminous fluid should report its Light");
-                        overworld.setFluid(fluidPos, nexo.unit(luminousFluid));
+                        TestAssertions.assertEquals(
+                                Light.simple(Color.ofRgb(0xFF4400), 1.0F),
+                                luminousFluid.get().light(Objects.requireNonNull(nexo.unit(luminousFluid))),
+                                "Luminous fluid should report its Light"
+                        );
+                        overworld.setFluid(fluidPos, Objects.requireNonNull(nexo.unit(luminousFluid)));
                         test.waitTicks(5);
 
                         TestAssertions.assertEquals(Light.minecraft(15), overworld.light(blockLight, fluidPos), "Placed luminous fluid should emit block light 15");
                     } finally {
-                        overworld.setBlock(staticPos, nexo.unit(air));
-                        overworld.setBlock(dynamicPos, nexo.unit(air));
+                        overworld.setBlock(staticPos, Objects.requireNonNull(nexo.unit(air)));
+                        overworld.setBlock(dynamicPos, Objects.requireNonNull(nexo.unit(air)));
                         overworld.setFluid(fluidPos, null);
-                        overworld.setBlock(fluidPos, nexo.unit(air));
+                        overworld.setBlock(fluidPos, Objects.requireNonNull(nexo.unit(air)));
                         test.signal("done");
                     }
                 })
-                .build(), NexoTestMod.id("block_light"));
+                .build(id));
 
-        BlockBase farLamp = nexo.registerFeature(new SimpleBlock(null) {
+        Location farLampId = NexoTestMod.id("far_lamp");
+        Feature.Identity<BlockBase> farLamp = nexo.registerFeature(Feature.Type.BLOCK, farLampId, id -> new SimpleBlock(id, null) {
             @Override
             public @NotNull Light light(@NotNull BlockUnit block) {
                 return Light.point(Color.WHITE, 0.5F, 24.0F, FloatCurve.constant(1.0F));
             }
-        }, NexoTestMod.id("far_lamp"));
+        });
 
-        BlockBase spotLamp = nexo.registerFeature(new SimpleBlock(null) {
+        Location spotLampId = NexoTestMod.id("spot_lamp");
+        Feature.Identity<BlockBase> spotLamp = nexo.registerFeature(Feature.Type.BLOCK, spotLampId, id -> new SimpleBlock(id, null) {
             @Override
             public @NotNull Light light(@NotNull BlockUnit block) {
                 return Light.spot(Color.WHITE, 1.0F, 16.0F, new Vector3f(1.0F, 0.0F, 0.0F), 0.25F, 0.45F);
             }
-        }, NexoTestMod.id("spot_lamp"));
+        });
 
-        BlockBase xrayLamp = nexo.registerFeature(new SimpleBlock(null) {
+        Location xrayLampId = NexoTestMod.id("xray_lamp");
+        Feature.Identity<BlockBase> xrayLamp = nexo.registerFeature(Feature.Type.BLOCK, xrayLampId, id -> new SimpleBlock(id, null) {
             @Override
             public @NotNull Light light(@NotNull BlockUnit block) {
                 return Light.point(Color.WHITE, 1.0F, 12.0F, FloatCurve.constant(1.0F)).withShadows(false);
             }
-        }, NexoTestMod.id("xray_lamp"));
+        });
 
-        nexo.registerFeature(SimpleTest.multiplayer(1)
+        Location extendedLightTestId = NexoTestMod.id("extended_light");
+        nexo.registerFeature(Feature.Type.TEST, extendedLightTestId, id -> SimpleTest.multiplayer(1)
                 .onClient(test -> test.await("done"))
                 .onServer(test -> {
                     WorldUnit overworld = Objects.requireNonNull(test.world());
-                    BlockBase air = Objects.requireNonNull(nexo.minecraft().blocks().air());
-                    BlockBase stone = Objects.requireNonNull(nexo.minecraft().blocks().stone());
-                    BlockBase piston = Objects.requireNonNull(nexo.minecraft().blocks().piston());
-                    BlockBase stickyPiston = Objects.requireNonNull(nexo.minecraft().blocks().stickyPiston());
-                    BlockBase redstoneBlock = Objects.requireNonNull(nexo.minecraft().blocks().redstoneBlock());
+                    Feature.Identity<BlockBase> air = nexo.minecraft().blocks().air();
+                    Feature.Identity<BlockBase> stone = nexo.minecraft().blocks().stone();
+                    Feature.Identity<BlockBase> piston = nexo.minecraft().blocks().piston();
+                    Feature.Identity<BlockBase> stickyPiston = nexo.minecraft().blocks().stickyPiston();
+                    Feature.Identity<BlockBase> redstoneBlock = nexo.minecraft().blocks().redstoneBlock();
 
                     Vector3i farPos = new Vector3i(20, 80, 20);
                     Vector3i farSample = new Vector3i(38, 80, 20);
@@ -204,7 +220,7 @@ public final class BlockLightTest {
                         Duration lightTimeout = Duration.ofSeconds(5);
 
                         // 1. Large radius (>15) with decoupled intensity (0.5 -> level 8, radius 24)
-                        overworld.setBlock(farPos, nexo.unit(farLamp));
+                        overworld.setBlock(farPos, Objects.requireNonNull(nexo.unit(farLamp)));
                         test.waitUntil(() -> !overworld.light(blockLight, farSample).isEmpty(), lightTimeout);
 
                         Light farLight = overworld.light(blockLight, farSample);
@@ -216,27 +232,27 @@ public final class BlockLightTest {
 
                         // 2. Placing a solid block over a helper light node and breaking it restores the light
                         Vector3i replacePos = new Vector3i(22, 80, 20);
-                        overworld.setBlock(replacePos, nexo.unit(stone));
+                        overworld.setBlock(replacePos, Objects.requireNonNull(nexo.unit(stone)));
                         test.waitTicks(2);
                         BlockUnit placedStone = TestAssertions.assertNotNull(overworld.getBlock(replacePos), "Stone should replace helper light");
-                        TestAssertions.assertEquals(stone, placedStone.feature(), "Placed block should be stone");
+                        TestAssertions.assertEquals(stone.get(), placedStone.feature(), "Placed block should be stone");
 
-                        overworld.setBlock(replacePos, nexo.unit(air));
+                        overworld.setBlock(replacePos, Objects.requireNonNull(nexo.unit(air)));
                         test.waitUntil(() -> !overworld.light(blockLight, replacePos).isEmpty(), lightTimeout);
 
                         // 3. Overlapping extended lights: breaking one keeps shared area lit, breaking both clears it
-                        overworld.setBlock(farOverlap, nexo.unit(farLamp));
+                        overworld.setBlock(farOverlap, Objects.requireNonNull(nexo.unit(farLamp)));
                         test.waitTicks(3);
-                        overworld.setBlock(farPos, nexo.unit(air));
+                        overworld.setBlock(farPos, Objects.requireNonNull(nexo.unit(air)));
                         test.waitTicks(5);
                         TestAssertions.assertTrue(!overworld.light(blockLight, farSample).isEmpty(),
                                 "Second overlapping far lamp should keep shared area lit");
 
-                        overworld.setBlock(farOverlap, nexo.unit(air));
+                        overworld.setBlock(farOverlap, Objects.requireNonNull(nexo.unit(air)));
                         test.waitUntil(() -> overworld.light(blockLight, farSample).isEmpty(), lightTimeout);
 
                         // 4. Spotlight cone directionality + occlusion/unocclusion
-                        overworld.setBlock(spotPos, nexo.unit(spotLamp));
+                        overworld.setBlock(spotPos, Objects.requireNonNull(nexo.unit(spotLamp)));
                         test.waitUntil(() -> !overworld.light(blockLight, spotFront).isEmpty(), lightTimeout);
                         TestAssertions.assertEquals(Light.NONE, overworld.light(blockLight, spotBack),
                                 "Spotlight should not illuminate 10 blocks behind its cone (-X)");
@@ -244,7 +260,7 @@ public final class BlockLightTest {
                         // Place a 5x5 stone wall at x = spotPos.x + 2 to occlude the cone
                         for (int dy = -2; dy <= 2; dy++) {
                             for (int dz = -2; dz <= 2; dz++) {
-                                overworld.setBlock(new Vector3i(spotPos.x + 2, spotPos.y + dy, spotPos.z + dz), nexo.unit(stone));
+                                overworld.setBlock(new Vector3i(spotPos.x + 2, spotPos.y + dy, spotPos.z + dz), Objects.requireNonNull(nexo.unit(stone)));
                             }
                         }
                         test.waitUntil(() -> overworld.light(blockLight, spotFront).isEmpty(), lightTimeout);
@@ -252,7 +268,7 @@ public final class BlockLightTest {
                         // Remove wall -> cone should restore
                         for (int dy = -2; dy <= 2; dy++) {
                             for (int dz = -2; dz <= 2; dz++) {
-                                overworld.setBlock(new Vector3i(spotPos.x + 2, spotPos.y + dy, spotPos.z + dz), nexo.unit(air));
+                                overworld.setBlock(new Vector3i(spotPos.x + 2, spotPos.y + dy, spotPos.z + dz), Objects.requireNonNull(nexo.unit(air)));
                             }
                         }
                         test.waitUntil(() -> !overworld.light(blockLight, spotFront).isEmpty(), lightTimeout);
@@ -262,36 +278,36 @@ public final class BlockLightTest {
                         Vector3i stickyStone = new Vector3i(spotPos.x + 2, spotPos.y, spotPos.z + 1);
                         Vector3i stickyTarget = new Vector3i(spotPos.x + 2, spotPos.y, spotPos.z);
                         Vector3i stickyPower = new Vector3i(spotPos.x + 2, spotPos.y, spotPos.z + 3);
-                        overworld.setBlock(stickyPos, withFacing(nexo.unit(stickyPiston), "north"));
-                        overworld.setBlock(stickyStone, nexo.unit(stone));
-                        overworld.setBlock(stickyPower, nexo.unit(redstoneBlock));
+                        overworld.setBlock(stickyPos, withFacing(Objects.requireNonNull(nexo.unit(stickyPiston)), "north"));
+                        overworld.setBlock(stickyStone, Objects.requireNonNull(nexo.unit(stone)));
+                        overworld.setBlock(stickyPower, Objects.requireNonNull(nexo.unit(redstoneBlock)));
                         test.waitUntil(() -> {
                             BlockUnit b = overworld.getBlock(stickyTarget);
-                            return b != null && b.feature().equals(stone);
+                            return b != null && b.feature().identity().equals(stone);
                         }, lightTimeout);
 
-                        overworld.setBlock(stickyPower, nexo.unit(air));
+                        overworld.setBlock(stickyPower, Objects.requireNonNull(nexo.unit(air)));
                         test.waitUntil(() -> overworld.getBlock(stickyTarget) == null
                                 && !overworld.light(blockLight, stickyTarget).isEmpty(), lightTimeout);
 
-                        overworld.setBlock(stickyPos, nexo.unit(air));
-                        overworld.setBlock(stickyStone, nexo.unit(air));
-                        overworld.setBlock(spotPos, nexo.unit(air));
+                        overworld.setBlock(stickyPos, Objects.requireNonNull(nexo.unit(air)));
+                        overworld.setBlock(stickyStone, Objects.requireNonNull(nexo.unit(air)));
+                        overworld.setBlock(spotPos, Objects.requireNonNull(nexo.unit(air)));
                         test.waitUntil(() -> overworld.light(blockLight, spotFront).isEmpty(), lightTimeout);
 
                         // 6. Shadowless light passes through a solid wall
                         for (int dy = -2; dy <= 2; dy++) {
                             for (int dz = -2; dz <= 2; dz++) {
-                                overworld.setBlock(new Vector3i(xrayPos.x + 2, xrayPos.y + dy, xrayPos.z + dz), nexo.unit(stone));
+                                overworld.setBlock(new Vector3i(xrayPos.x + 2, xrayPos.y + dy, xrayPos.z + dz), Objects.requireNonNull(nexo.unit(stone)));
                             }
                         }
-                        overworld.setBlock(xrayPos, nexo.unit(xrayLamp));
+                        overworld.setBlock(xrayPos, Objects.requireNonNull(nexo.unit(xrayLamp)));
                         test.waitUntil(() -> !overworld.light(blockLight, xrayFar).isEmpty(), lightTimeout);
 
-                        overworld.setBlock(xrayPos, nexo.unit(air));
+                        overworld.setBlock(xrayPos, Objects.requireNonNull(nexo.unit(air)));
                         for (int dy = -2; dy <= 2; dy++) {
                             for (int dz = -2; dz <= 2; dz++) {
-                                overworld.setBlock(new Vector3i(xrayPos.x + 2, xrayPos.y + dy, xrayPos.z + dz), nexo.unit(air));
+                                overworld.setBlock(new Vector3i(xrayPos.x + 2, xrayPos.y + dy, xrayPos.z + dz), Objects.requireNonNull(nexo.unit(air)));
                             }
                         }
                         test.waitUntil(() -> overworld.light(blockLight, xrayFar).isEmpty(), lightTimeout);
@@ -300,36 +316,37 @@ public final class BlockLightTest {
                         Vector3i pusherPos = new Vector3i(pistonSourcePos.x - 1, pistonSourcePos.y, pistonSourcePos.z);
                         Vector3i pusherPower = new Vector3i(pistonSourcePos.x - 2, pistonSourcePos.y, pistonSourcePos.z);
                         Vector3i pistonFarSample = new Vector3i(pistonMovedPos.x + 18, pistonMovedPos.y, pistonMovedPos.z);
-                        overworld.setBlock(pistonSourcePos, nexo.unit(farLamp));
-                        overworld.setBlock(pusherPos, withFacing(nexo.unit(piston), "east"));
+                        overworld.setBlock(pistonSourcePos, Objects.requireNonNull(nexo.unit(farLamp)));
+                        overworld.setBlock(pusherPos, withFacing(Objects.requireNonNull(nexo.unit(piston)), "east"));
                         test.waitTicks(3);
-                        overworld.setBlock(pusherPower, nexo.unit(redstoneBlock));
+                        overworld.setBlock(pusherPower, Objects.requireNonNull(nexo.unit(redstoneBlock)));
                         test.waitUntil(() -> {
                             BlockUnit b = overworld.getBlock(pistonMovedPos);
-                            return b != null && b.feature().equals(farLamp)
+                            return b != null && b.feature().identity().equals(farLamp)
                                     && !overworld.light(blockLight, pistonFarSample).isEmpty();
                         }, lightTimeout);
 
-                        overworld.setBlock(pusherPower, nexo.unit(air));
-                        overworld.setBlock(pusherPos, nexo.unit(air));
-                        overworld.setBlock(pistonMovedPos, nexo.unit(air));
+                        overworld.setBlock(pusherPower, Objects.requireNonNull(nexo.unit(air)));
+                        overworld.setBlock(pusherPos, Objects.requireNonNull(nexo.unit(air)));
+                        overworld.setBlock(pistonMovedPos, Objects.requireNonNull(nexo.unit(air)));
                         test.waitUntil(() -> overworld.light(blockLight, pistonFarSample).isEmpty(), lightTimeout);
                     } finally {
-                        overworld.setBlock(farPos, nexo.unit(air));
-                        overworld.setBlock(farOverlap, nexo.unit(air));
-                        overworld.setBlock(spotPos, nexo.unit(air));
-                        overworld.setBlock(xrayPos, nexo.unit(air));
-                        overworld.setBlock(pistonSourcePos, nexo.unit(air));
-                        overworld.setBlock(pistonMovedPos, nexo.unit(air));
+                        overworld.setBlock(farPos, Objects.requireNonNull(nexo.unit(air)));
+                        overworld.setBlock(farOverlap, Objects.requireNonNull(nexo.unit(air)));
+                        overworld.setBlock(spotPos, Objects.requireNonNull(nexo.unit(air)));
+                        overworld.setBlock(xrayPos, Objects.requireNonNull(nexo.unit(air)));
+                        overworld.setBlock(pistonSourcePos, Objects.requireNonNull(nexo.unit(air)));
+                        overworld.setBlock(pistonMovedPos, Objects.requireNonNull(nexo.unit(air)));
                         test.signal("done");
                     }
                 })
-                .build(), NexoTestMod.id("extended_light"));
+                .build(id));
     }
 
     private static @NotNull BlockUnit withFacing(@NotNull BlockUnit unit, @NotNull String facing) {
-        for (DataBase<?> data : unit.feature().initialData()) {
-            if (data.location().path().endsWith("/facing") && data instanceof DataBase.Constrained<?> constrained) {
+        for (Feature.Identity<? extends DataBase<?>> dataIdentity : unit.feature().initialData()) {
+            DataBase<?> data = dataIdentity.orElse(null);
+            if (data != null && data.location().path().endsWith("/facing") && data instanceof DataBase.Constrained<?> constrained) {
                 return setMatchingValue(unit, constrained, facing);
             }
         }
@@ -341,9 +358,10 @@ public final class BlockLightTest {
             @NotNull DataBase.Constrained<T> data,
             @NotNull String name
     ) {
+        Feature.Identity<DataBase<T>> dataIdentity = Nexo.<Feature.Identity<DataBase<T>>>type(Feature.Identity.class).cast(data.identity());
         for (T value : data.values()) {
             if (value.toString().equalsIgnoreCase(name)) {
-                return unit.setData(data, value);
+                return unit.setData(dataIdentity, value);
             }
         }
         throw new AssertionError("No facing value '" + name + "' in " + data.location());

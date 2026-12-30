@@ -7,7 +7,11 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
 
-public record OreRole(@NotNull Map<Feature.@NotNull Tag, @NotNull BlockBase> targets, int veinSize, float airExposureDiscard) implements Role {
+public record OreRole(
+        @NotNull Map<Feature.@NotNull Tag, Feature.@NotNull Identity<? extends BlockBase>> targets,
+        int veinSize,
+        float airExposureDiscard
+) implements Role {
 
     public OreRole {
         targets = Map.copyOf(targets);

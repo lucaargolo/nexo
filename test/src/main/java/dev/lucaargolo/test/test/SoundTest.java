@@ -48,7 +48,7 @@ public final class SoundTest {
 
     private SoundTest() {}
 
-    public static void register(@NotNull Nexo nexo, @NotNull ItemCategoryBase category) {
+    public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
         Key<Key.SoundChannel> BLOCKS_CHANNEL = TestAssertions.assertNotNull(nexo.minecraft().soundChannels().blocks(), "Missing blocks channel");
         Key<Key.SoundChannel> NEUTRAL_CHANNEL = TestAssertions.assertNotNull(nexo.minecraft().soundChannels().neutral(), "Missing neutral channel");
         Key<Key.SoundChannel> MASTER_CHANNEL = TestAssertions.assertNotNull(nexo.minecraft().soundChannels().master(), "Missing master channel");
@@ -63,19 +63,19 @@ public final class SoundTest {
         Resource<Audio> oggResource = nexo.registerResource(Resource.Type.AUDIO, OGG_AUDIO);
         Resource<Audio> mp3Resource = nexo.registerResource(Resource.Type.AUDIO, MP3_AUDIO);
 
-        SoundBase wavSound = nexo.registerFeature(SimpleSound.of(WAV_AUDIO, BLOCKS_CHANNEL), WAV_SOUND);
-        SoundBase oggSound = nexo.registerFeature(SimpleSound.of(OGG_AUDIO, NEUTRAL_CHANNEL), OGG_SOUND);
-        SoundBase mp3Sound = nexo.registerFeature(SimpleSound.builder()
+        Feature.Identity<SimpleSound> wavSound = nexo.registerFeature(Feature.Type.SOUND, WAV_SOUND, id -> SimpleSound.of(id, WAV_AUDIO, BLOCKS_CHANNEL));
+        Feature.Identity<SimpleSound> oggSound = nexo.registerFeature(Feature.Type.SOUND, OGG_SOUND, id -> SimpleSound.of(id, OGG_AUDIO, NEUTRAL_CHANNEL));
+        Feature.Identity<SimpleSound> mp3Sound = nexo.registerFeature(Feature.Type.SOUND, MP3_SOUND, id -> SimpleSound.builder()
                 .clip(MP3_AUDIO, 0.8F, 1.2F, 2)
                 .clip(WAV_AUDIO, 1.0F, 1.0F, 1)
                 .channel(MASTER_CHANNEL)
                 .subtitle(Text.translatable("subtitle.nexo_test.mp3"))
                 .fixedRange(24.0F)
                 .tag(CUSTOM_SOUND_TAG)
-                .build(), MP3_SOUND);
+                .build(id));
 
         Resource<Model> blockModel = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom.json"));
-        BlockBase soundBlock = nexo.registerFeature(new SimpleBlock(blockModel) {
+        Feature.Identity<BlockBase> soundBlock = nexo.registerFeature(Feature.Type.BLOCK, SOUND_BLOCK, id -> new SimpleBlock(id, blockModel) {
             @Override
             public @Nullable SoundUnit sound(@NotNull Key<Key.BlockSound> type, @NotNull BlockUnit block) {
                 if (type.equals(BREAK_SOUND) || type.equals(STEP_SOUND)) {
@@ -89,60 +89,63 @@ public final class SoundTest {
                 }
                 return null;
             }
-        }, SOUND_BLOCK);
-        nexo.registerFeature(new BlockItem(soundBlock, category), SOUND_BLOCK);
+        });
+        nexo.registerFeature(Feature.Type.ITEM, SOUND_BLOCK, id -> new BlockItem(id, soundBlock, category));
 
         // 1. Audio decoding (WAV, OGG, MP3) & SoundBase / BlockBase metadata
-        nexo.registerFeature(SimpleTest.loading()
+        Location loadingTestId = NexoTestMod.id("sound_loading");
+        nexo.registerFeature(Feature.Type.TEST, loadingTestId, id -> SimpleTest.loading()
                 .onLoad(ctx -> {
                     assertValidAudio("WAV", wavResource);
                     assertValidAudio("OGG", oggResource);
                     assertValidAudio("MP3", mp3Resource);
 
-                    TestAssertions.assertEquals(wavSound, nexo.getFeature(Feature.Type.SOUND, WAV_SOUND), "WAV sound must be registered");
-                    TestAssertions.assertEquals(2, mp3Sound.clips().size(), "MP3 sound must keep both weighted clips");
-                    TestAssertions.assertEquals(MASTER_CHANNEL, mp3Sound.channel(), "MP3 sound must preserve channel");
-                    TestAssertions.assertEquals(24.0F, mp3Sound.fixedRange(), "MP3 sound must preserve fixedRange");
-                    TestAssertions.assertTrue(mp3Sound.is(CUSTOM_SOUND_TAG), "MP3 sound must preserve custom tag");
+                    TestAssertions.assertEquals(wavSound.get(), nexo.getFeature(Feature.Type.SOUND, WAV_SOUND).get(), "WAV sound must be registered");
+                    TestAssertions.assertEquals(2, mp3Sound.get().clips().size(), "MP3 sound must keep both weighted clips");
+                    TestAssertions.assertEquals(MASTER_CHANNEL, mp3Sound.get().channel(), "MP3 sound must preserve channel");
+                    TestAssertions.assertEquals(24.0F, mp3Sound.get().fixedRange(), "MP3 sound must preserve fixedRange");
+                    TestAssertions.assertTrue(mp3Sound.get().is(CUSTOM_SOUND_TAG), "MP3 sound must preserve custom tag");
 
-                    SoundUnit volUnit = nexo.unit(wavSound, 0.6F);
+                    SoundUnit volUnit = TestAssertions.assertNotNull(nexo.unit(wavSound, 0.6F), "volUnit");
                     TestAssertions.assertEquals(0.6F, volUnit.volume(), "Nexo.unit(sound, volume) must set volume");
                     TestAssertions.assertEquals(1.0F, volUnit.pitch(), "Nexo.unit(sound, volume) must default pitch to 1.0");
-                    SoundUnit volPitchUnit = nexo.unit(wavSound, 0.6F, 1.4F);
+                    SoundUnit volPitchUnit = TestAssertions.assertNotNull(nexo.unit(wavSound, 0.6F, 1.4F), "volPitchUnit");
                     TestAssertions.assertEquals(0.6F, volPitchUnit.volume(), "Nexo.unit(sound, volume, pitch) must set volume");
                     TestAssertions.assertEquals(1.4F, volPitchUnit.pitch(), "Nexo.unit(sound, volume, pitch) must set pitch");
 
                     SoundBase vanillaBreak = TestAssertions.assertNotNull(
-                            nexo.minecraft().sounds().blockStoneBreak(),
+                            nexo.minecraft().sounds().blockStoneBreak().orElse(null),
                             "Vanilla SoundEvent must be indexed as SoundBase"
                     );
 
                     // Custom block default sounds
-                    BlockUnit customBlockUnit = nexo.unit(soundBlock);
-                    SoundUnit customBreak = TestAssertions.assertNotNull(soundBlock.sound(BREAK_SOUND, customBlockUnit), "Custom block break sound");
-                    SoundUnit customPlace = TestAssertions.assertNotNull(soundBlock.sound(PLACE_SOUND, customBlockUnit), "Custom block place sound");
-                    SoundUnit customHit = TestAssertions.assertNotNull(soundBlock.sound(HIT_SOUND, customBlockUnit), "Custom block hit sound");
-                    SoundUnit customStep = TestAssertions.assertNotNull(soundBlock.sound(STEP_SOUND, customBlockUnit), "Custom block step sound");
-                    SoundUnit customFall = TestAssertions.assertNotNull(soundBlock.sound(FALL_SOUND, customBlockUnit), "Custom block fall sound");
-                    TestAssertions.assertEquals(wavSound, customBreak.feature(), "Custom block break sound feature");
-                    TestAssertions.assertEquals(oggSound, customPlace.feature(), "Custom block place sound feature");
-                    TestAssertions.assertEquals(mp3Sound, customHit.feature(), "Custom block hit sound feature");
-                    TestAssertions.assertEquals(wavSound, customStep.feature(), "Custom block step sound feature");
-                    TestAssertions.assertEquals(oggSound, customFall.feature(), "Custom block fall sound feature");
+                    BlockUnit customBlockUnit = TestAssertions.assertNotNull(nexo.unit(soundBlock), "customBlockUnit");
+                    SoundUnit customBreak = TestAssertions.assertNotNull(soundBlock.get().sound(BREAK_SOUND, customBlockUnit), "Custom block break sound");
+                    SoundUnit customPlace = TestAssertions.assertNotNull(soundBlock.get().sound(PLACE_SOUND, customBlockUnit), "Custom block place sound");
+                    SoundUnit customHit = TestAssertions.assertNotNull(soundBlock.get().sound(HIT_SOUND, customBlockUnit), "Custom block hit sound");
+                    SoundUnit customStep = TestAssertions.assertNotNull(soundBlock.get().sound(STEP_SOUND, customBlockUnit), "Custom block step sound");
+                    SoundUnit customFall = TestAssertions.assertNotNull(soundBlock.get().sound(FALL_SOUND, customBlockUnit), "Custom block fall sound");
+                    TestAssertions.assertEquals(wavSound.get(), customBreak.feature(), "Custom block break sound feature");
+                    TestAssertions.assertEquals(oggSound.get(), customPlace.feature(), "Custom block place sound feature");
+                    TestAssertions.assertEquals(mp3Sound.get(), customHit.feature(), "Custom block hit sound feature");
+                    TestAssertions.assertEquals(wavSound.get(), customStep.feature(), "Custom block step sound feature");
+                    TestAssertions.assertEquals(oggSound.get(), customFall.feature(), "Custom block fall sound feature");
                     TestAssertions.assertEquals(0.75F, customBreak.volume(), "Custom block break sound volume");
                     TestAssertions.assertEquals(1.25F, customBreak.pitch(), "Custom block break sound pitch");
 
                     // Wrapped vanilla block default sounds
-                    BlockBase stone = TestAssertions.assertNotNull(nexo.minecraft().blocks().stone(), "Vanilla stone block must exist");
-                    BlockUnit stoneUnit = nexo.unit(stone);
+                    Feature.Identity<BlockBase> stoneRef = nexo.minecraft().blocks().stone();
+                    BlockBase stone = TestAssertions.assertNotNull(stoneRef.orElse(null), "Vanilla stone block must exist");
+                    BlockUnit stoneUnit = TestAssertions.assertNotNull(nexo.unit(stoneRef), "stoneUnit");
                     SoundUnit stoneBreak = TestAssertions.assertNotNull(stone.sound(BREAK_SOUND, stoneUnit), "Vanilla stone break sound must be wrapped");
                     TestAssertions.assertEquals(vanillaBreak, stoneBreak.feature(), "Vanilla stone break sound must match minecraft:block.stone.break");
                     TestAssertions.assertNotNull(stone.sound(PLACE_SOUND, stoneUnit), "Vanilla stone place sound must be wrapped");
                 })
-                .build(), NexoTestMod.id("sound_loading"));
+                .build(id));
 
         // 2. Playback APIs (World, Entity, Server -> Client, SoundPlayEvent cancellation & modification, SoundUnit.stop)
-        nexo.registerFeature(SimpleTest.multiplayer(1)
+        Location playbackTestId = NexoTestMod.id("sound_playback");
+        nexo.registerFeature(Feature.Type.TEST, playbackTestId, id -> SimpleTest.multiplayer(1)
                 .onServer(ctx -> {
                     WorldUnit world = TestAssertions.assertNotNull(ctx.world(), "Multiplayer test must provide world");
                     EntityUnit player = TestAssertions.assertNotNull(ctx.player(), "Multiplayer test must provide connected player");
@@ -207,7 +210,7 @@ public final class SoundTest {
                     localUiSound.stop();
                     TestAssertions.assertTrue(nexo.playSound(PacketReceiver.server(), wavSound) == null, "Client cannot send sound to server");
                 })
-                .build(), NexoTestMod.id("sound_playback"));
+                .build(id));
     }
 
     private static void assertValidAudio(@NotNull String label, @NotNull Resource<Audio> resource) {

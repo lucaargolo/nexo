@@ -6,7 +6,6 @@ import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
 import dev.lucaargolo.nexo.api.platform.minecraft.feature.particle.MinecraftParticles;
 import dev.lucaargolo.nexo.api.util.Location;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 public final class MinecraftParticlesImpl implements MinecraftParticles {
 
@@ -17,551 +16,551 @@ public final class MinecraftParticlesImpl implements MinecraftParticles {
     }
 
     @Override
-    public @Nullable ParticleBase angryVillager() {
+    public @NotNull Feature.Identity<ParticleBase> angryVillager() {
         return get("angry_villager");
     }
 
     @Override
-    public @Nullable ParticleBase ash() {
+    public @NotNull Feature.Identity<ParticleBase> ash() {
         return get("ash");
     }
 
     @Override
-    public @Nullable ParticleBase block() {
+    public @NotNull Feature.Identity<ParticleBase> block() {
         return get("block");
     }
 
     @Override
-    public @Nullable ParticleBase blockMarker() {
+    public @NotNull Feature.Identity<ParticleBase> blockMarker() {
         return get("block_marker");
     }
 
     @Override
-    public @Nullable ParticleBase bubble() {
+    public @NotNull Feature.Identity<ParticleBase> bubble() {
         return get("bubble");
     }
 
     @Override
-    public @Nullable ParticleBase bubbleColumnUp() {
+    public @NotNull Feature.Identity<ParticleBase> bubbleColumnUp() {
         return get("bubble_column_up");
     }
 
     @Override
-    public @Nullable ParticleBase bubblePop() {
+    public @NotNull Feature.Identity<ParticleBase> bubblePop() {
         return get("bubble_pop");
     }
 
     @Override
-    public @Nullable ParticleBase campfireCosySmoke() {
+    public @NotNull Feature.Identity<ParticleBase> campfireCosySmoke() {
         return get("campfire_cosy_smoke");
     }
 
     @Override
-    public @Nullable ParticleBase campfireSignalSmoke() {
+    public @NotNull Feature.Identity<ParticleBase> campfireSignalSmoke() {
         return get("campfire_signal_smoke");
     }
 
     @Override
-    public @Nullable ParticleBase cherryLeaves() {
+    public @NotNull Feature.Identity<ParticleBase> cherryLeaves() {
         return get("cherry_leaves");
     }
 
     @Override
-    public @Nullable ParticleBase cloud() {
+    public @NotNull Feature.Identity<ParticleBase> cloud() {
         return get("cloud");
     }
 
     @Override
-    public @Nullable ParticleBase composter() {
+    public @NotNull Feature.Identity<ParticleBase> composter() {
         return get("composter");
     }
 
     @Override
-    public @Nullable ParticleBase crimsonSpore() {
+    public @NotNull Feature.Identity<ParticleBase> crimsonSpore() {
         return get("crimson_spore");
     }
 
     @Override
-    public @Nullable ParticleBase crit() {
+    public @NotNull Feature.Identity<ParticleBase> crit() {
         return get("crit");
     }
 
     @Override
-    public @Nullable ParticleBase currentDown() {
+    public @NotNull Feature.Identity<ParticleBase> currentDown() {
         return get("current_down");
     }
 
     @Override
-    public @Nullable ParticleBase damageIndicator() {
+    public @NotNull Feature.Identity<ParticleBase> damageIndicator() {
         return get("damage_indicator");
     }
 
     @Override
-    public @Nullable ParticleBase dolphin() {
+    public @NotNull Feature.Identity<ParticleBase> dolphin() {
         return get("dolphin");
     }
 
     @Override
-    public @Nullable ParticleBase dragonBreath() {
+    public @NotNull Feature.Identity<ParticleBase> dragonBreath() {
         return get("dragon_breath");
     }
 
     @Override
-    public @Nullable ParticleBase drippingDripstoneLava() {
+    public @NotNull Feature.Identity<ParticleBase> drippingDripstoneLava() {
         return get("dripping_dripstone_lava");
     }
 
     @Override
-    public @Nullable ParticleBase drippingDripstoneWater() {
+    public @NotNull Feature.Identity<ParticleBase> drippingDripstoneWater() {
         return get("dripping_dripstone_water");
     }
 
     @Override
-    public @Nullable ParticleBase drippingHoney() {
+    public @NotNull Feature.Identity<ParticleBase> drippingHoney() {
         return get("dripping_honey");
     }
 
     @Override
-    public @Nullable ParticleBase drippingLava() {
+    public @NotNull Feature.Identity<ParticleBase> drippingLava() {
         return get("dripping_lava");
     }
 
     @Override
-    public @Nullable ParticleBase drippingObsidianTear() {
+    public @NotNull Feature.Identity<ParticleBase> drippingObsidianTear() {
         return get("dripping_obsidian_tear");
     }
 
     @Override
-    public @Nullable ParticleBase drippingWater() {
+    public @NotNull Feature.Identity<ParticleBase> drippingWater() {
         return get("dripping_water");
     }
 
     @Override
-    public @Nullable ParticleBase dust() {
+    public @NotNull Feature.Identity<ParticleBase> dust() {
         return get("dust");
     }
 
     @Override
-    public @Nullable ParticleBase dustColorTransition() {
+    public @NotNull Feature.Identity<ParticleBase> dustColorTransition() {
         return get("dust_color_transition");
     }
 
     @Override
-    public @Nullable ParticleBase dustPillar() {
+    public @NotNull Feature.Identity<ParticleBase> dustPillar() {
         return get("dust_pillar");
     }
 
     @Override
-    public @Nullable ParticleBase dustPlume() {
+    public @NotNull Feature.Identity<ParticleBase> dustPlume() {
         return get("dust_plume");
     }
 
     @Override
-    public @Nullable ParticleBase effect() {
+    public @NotNull Feature.Identity<ParticleBase> effect() {
         return get("effect");
     }
 
     @Override
-    public @Nullable ParticleBase eggCrack() {
+    public @NotNull Feature.Identity<ParticleBase> eggCrack() {
         return get("egg_crack");
     }
 
     @Override
-    public @Nullable ParticleBase elderGuardian() {
+    public @NotNull Feature.Identity<ParticleBase> elderGuardian() {
         return get("elder_guardian");
     }
 
     @Override
-    public @Nullable ParticleBase electricSpark() {
+    public @NotNull Feature.Identity<ParticleBase> electricSpark() {
         return get("electric_spark");
     }
 
     @Override
-    public @Nullable ParticleBase enchant() {
+    public @NotNull Feature.Identity<ParticleBase> enchant() {
         return get("enchant");
     }
 
     @Override
-    public @Nullable ParticleBase enchantedHit() {
+    public @NotNull Feature.Identity<ParticleBase> enchantedHit() {
         return get("enchanted_hit");
     }
 
     @Override
-    public @Nullable ParticleBase endRod() {
+    public @NotNull Feature.Identity<ParticleBase> endRod() {
         return get("end_rod");
     }
 
     @Override
-    public @Nullable ParticleBase entityEffect() {
+    public @NotNull Feature.Identity<ParticleBase> entityEffect() {
         return get("entity_effect");
     }
 
     @Override
-    public @Nullable ParticleBase explosion() {
+    public @NotNull Feature.Identity<ParticleBase> explosion() {
         return get("explosion");
     }
 
     @Override
-    public @Nullable ParticleBase explosionEmitter() {
+    public @NotNull Feature.Identity<ParticleBase> explosionEmitter() {
         return get("explosion_emitter");
     }
 
     @Override
-    public @Nullable ParticleBase fallingDripstoneLava() {
+    public @NotNull Feature.Identity<ParticleBase> fallingDripstoneLava() {
         return get("falling_dripstone_lava");
     }
 
     @Override
-    public @Nullable ParticleBase fallingDripstoneWater() {
+    public @NotNull Feature.Identity<ParticleBase> fallingDripstoneWater() {
         return get("falling_dripstone_water");
     }
 
     @Override
-    public @Nullable ParticleBase fallingDust() {
+    public @NotNull Feature.Identity<ParticleBase> fallingDust() {
         return get("falling_dust");
     }
 
     @Override
-    public @Nullable ParticleBase fallingHoney() {
+    public @NotNull Feature.Identity<ParticleBase> fallingHoney() {
         return get("falling_honey");
     }
 
     @Override
-    public @Nullable ParticleBase fallingLava() {
+    public @NotNull Feature.Identity<ParticleBase> fallingLava() {
         return get("falling_lava");
     }
 
     @Override
-    public @Nullable ParticleBase fallingNectar() {
+    public @NotNull Feature.Identity<ParticleBase> fallingNectar() {
         return get("falling_nectar");
     }
 
     @Override
-    public @Nullable ParticleBase fallingObsidianTear() {
+    public @NotNull Feature.Identity<ParticleBase> fallingObsidianTear() {
         return get("falling_obsidian_tear");
     }
 
     @Override
-    public @Nullable ParticleBase fallingSporeBlossom() {
+    public @NotNull Feature.Identity<ParticleBase> fallingSporeBlossom() {
         return get("falling_spore_blossom");
     }
 
     @Override
-    public @Nullable ParticleBase fallingWater() {
+    public @NotNull Feature.Identity<ParticleBase> fallingWater() {
         return get("falling_water");
     }
 
     @Override
-    public @Nullable ParticleBase firework() {
+    public @NotNull Feature.Identity<ParticleBase> firework() {
         return get("firework");
     }
 
     @Override
-    public @Nullable ParticleBase fishing() {
+    public @NotNull Feature.Identity<ParticleBase> fishing() {
         return get("fishing");
     }
 
     @Override
-    public @Nullable ParticleBase flame() {
+    public @NotNull Feature.Identity<ParticleBase> flame() {
         return get("flame");
     }
 
     @Override
-    public @Nullable ParticleBase flash() {
+    public @NotNull Feature.Identity<ParticleBase> flash() {
         return get("flash");
     }
 
     @Override
-    public @Nullable ParticleBase glow() {
+    public @NotNull Feature.Identity<ParticleBase> glow() {
         return get("glow");
     }
 
     @Override
-    public @Nullable ParticleBase glowSquidInk() {
+    public @NotNull Feature.Identity<ParticleBase> glowSquidInk() {
         return get("glow_squid_ink");
     }
 
     @Override
-    public @Nullable ParticleBase gust() {
+    public @NotNull Feature.Identity<ParticleBase> gust() {
         return get("gust");
     }
 
     @Override
-    public @Nullable ParticleBase gustEmitterLarge() {
+    public @NotNull Feature.Identity<ParticleBase> gustEmitterLarge() {
         return get("gust_emitter_large");
     }
 
     @Override
-    public @Nullable ParticleBase gustEmitterSmall() {
+    public @NotNull Feature.Identity<ParticleBase> gustEmitterSmall() {
         return get("gust_emitter_small");
     }
 
     @Override
-    public @Nullable ParticleBase happyVillager() {
+    public @NotNull Feature.Identity<ParticleBase> happyVillager() {
         return get("happy_villager");
     }
 
     @Override
-    public @Nullable ParticleBase heart() {
+    public @NotNull Feature.Identity<ParticleBase> heart() {
         return get("heart");
     }
 
     @Override
-    public @Nullable ParticleBase infested() {
+    public @NotNull Feature.Identity<ParticleBase> infested() {
         return get("infested");
     }
 
     @Override
-    public @Nullable ParticleBase instantEffect() {
+    public @NotNull Feature.Identity<ParticleBase> instantEffect() {
         return get("instant_effect");
     }
 
     @Override
-    public @Nullable ParticleBase item() {
+    public @NotNull Feature.Identity<ParticleBase> item() {
         return get("item");
     }
 
     @Override
-    public @Nullable ParticleBase itemCobweb() {
+    public @NotNull Feature.Identity<ParticleBase> itemCobweb() {
         return get("item_cobweb");
     }
 
     @Override
-    public @Nullable ParticleBase itemSlime() {
+    public @NotNull Feature.Identity<ParticleBase> itemSlime() {
         return get("item_slime");
     }
 
     @Override
-    public @Nullable ParticleBase itemSnowball() {
+    public @NotNull Feature.Identity<ParticleBase> itemSnowball() {
         return get("item_snowball");
     }
 
     @Override
-    public @Nullable ParticleBase landingHoney() {
+    public @NotNull Feature.Identity<ParticleBase> landingHoney() {
         return get("landing_honey");
     }
 
     @Override
-    public @Nullable ParticleBase landingLava() {
+    public @NotNull Feature.Identity<ParticleBase> landingLava() {
         return get("landing_lava");
     }
 
     @Override
-    public @Nullable ParticleBase landingObsidianTear() {
+    public @NotNull Feature.Identity<ParticleBase> landingObsidianTear() {
         return get("landing_obsidian_tear");
     }
 
     @Override
-    public @Nullable ParticleBase largeSmoke() {
+    public @NotNull Feature.Identity<ParticleBase> largeSmoke() {
         return get("large_smoke");
     }
 
     @Override
-    public @Nullable ParticleBase lava() {
+    public @NotNull Feature.Identity<ParticleBase> lava() {
         return get("lava");
     }
 
     @Override
-    public @Nullable ParticleBase mycelium() {
+    public @NotNull Feature.Identity<ParticleBase> mycelium() {
         return get("mycelium");
     }
 
     @Override
-    public @Nullable ParticleBase nautilus() {
+    public @NotNull Feature.Identity<ParticleBase> nautilus() {
         return get("nautilus");
     }
 
     @Override
-    public @Nullable ParticleBase note() {
+    public @NotNull Feature.Identity<ParticleBase> note() {
         return get("note");
     }
 
     @Override
-    public @Nullable ParticleBase ominousSpawning() {
+    public @NotNull Feature.Identity<ParticleBase> ominousSpawning() {
         return get("ominous_spawning");
     }
 
     @Override
-    public @Nullable ParticleBase poof() {
+    public @NotNull Feature.Identity<ParticleBase> poof() {
         return get("poof");
     }
 
     @Override
-    public @Nullable ParticleBase portal() {
+    public @NotNull Feature.Identity<ParticleBase> portal() {
         return get("portal");
     }
 
     @Override
-    public @Nullable ParticleBase raidOmen() {
+    public @NotNull Feature.Identity<ParticleBase> raidOmen() {
         return get("raid_omen");
     }
 
     @Override
-    public @Nullable ParticleBase rain() {
+    public @NotNull Feature.Identity<ParticleBase> rain() {
         return get("rain");
     }
 
     @Override
-    public @Nullable ParticleBase reversePortal() {
+    public @NotNull Feature.Identity<ParticleBase> reversePortal() {
         return get("reverse_portal");
     }
 
     @Override
-    public @Nullable ParticleBase scrape() {
+    public @NotNull Feature.Identity<ParticleBase> scrape() {
         return get("scrape");
     }
 
     @Override
-    public @Nullable ParticleBase sculkCharge() {
+    public @NotNull Feature.Identity<ParticleBase> sculkCharge() {
         return get("sculk_charge");
     }
 
     @Override
-    public @Nullable ParticleBase sculkChargePop() {
+    public @NotNull Feature.Identity<ParticleBase> sculkChargePop() {
         return get("sculk_charge_pop");
     }
 
     @Override
-    public @Nullable ParticleBase sculkSoul() {
+    public @NotNull Feature.Identity<ParticleBase> sculkSoul() {
         return get("sculk_soul");
     }
 
     @Override
-    public @Nullable ParticleBase shriek() {
+    public @NotNull Feature.Identity<ParticleBase> shriek() {
         return get("shriek");
     }
 
     @Override
-    public @Nullable ParticleBase smallFlame() {
+    public @NotNull Feature.Identity<ParticleBase> smallFlame() {
         return get("small_flame");
     }
 
     @Override
-    public @Nullable ParticleBase smallGust() {
+    public @NotNull Feature.Identity<ParticleBase> smallGust() {
         return get("small_gust");
     }
 
     @Override
-    public @Nullable ParticleBase smoke() {
+    public @NotNull Feature.Identity<ParticleBase> smoke() {
         return get("smoke");
     }
 
     @Override
-    public @Nullable ParticleBase sneeze() {
+    public @NotNull Feature.Identity<ParticleBase> sneeze() {
         return get("sneeze");
     }
 
     @Override
-    public @Nullable ParticleBase snowflake() {
+    public @NotNull Feature.Identity<ParticleBase> snowflake() {
         return get("snowflake");
     }
 
     @Override
-    public @Nullable ParticleBase sonicBoom() {
+    public @NotNull Feature.Identity<ParticleBase> sonicBoom() {
         return get("sonic_boom");
     }
 
     @Override
-    public @Nullable ParticleBase soul() {
+    public @NotNull Feature.Identity<ParticleBase> soul() {
         return get("soul");
     }
 
     @Override
-    public @Nullable ParticleBase soulFireFlame() {
+    public @NotNull Feature.Identity<ParticleBase> soulFireFlame() {
         return get("soul_fire_flame");
     }
 
     @Override
-    public @Nullable ParticleBase spit() {
+    public @NotNull Feature.Identity<ParticleBase> spit() {
         return get("spit");
     }
 
     @Override
-    public @Nullable ParticleBase splash() {
+    public @NotNull Feature.Identity<ParticleBase> splash() {
         return get("splash");
     }
 
     @Override
-    public @Nullable ParticleBase sporeBlossomAir() {
+    public @NotNull Feature.Identity<ParticleBase> sporeBlossomAir() {
         return get("spore_blossom_air");
     }
 
     @Override
-    public @Nullable ParticleBase squidInk() {
+    public @NotNull Feature.Identity<ParticleBase> squidInk() {
         return get("squid_ink");
     }
 
     @Override
-    public @Nullable ParticleBase sweepAttack() {
+    public @NotNull Feature.Identity<ParticleBase> sweepAttack() {
         return get("sweep_attack");
     }
 
     @Override
-    public @Nullable ParticleBase totemOfUndying() {
+    public @NotNull Feature.Identity<ParticleBase> totemOfUndying() {
         return get("totem_of_undying");
     }
 
     @Override
-    public @Nullable ParticleBase trialOmen() {
+    public @NotNull Feature.Identity<ParticleBase> trialOmen() {
         return get("trial_omen");
     }
 
     @Override
-    public @Nullable ParticleBase trialSpawnerDetection() {
+    public @NotNull Feature.Identity<ParticleBase> trialSpawnerDetection() {
         return get("trial_spawner_detection");
     }
 
     @Override
-    public @Nullable ParticleBase trialSpawnerDetectionOminous() {
+    public @NotNull Feature.Identity<ParticleBase> trialSpawnerDetectionOminous() {
         return get("trial_spawner_detection_ominous");
     }
 
     @Override
-    public @Nullable ParticleBase underwater() {
+    public @NotNull Feature.Identity<ParticleBase> underwater() {
         return get("underwater");
     }
 
     @Override
-    public @Nullable ParticleBase vaultConnection() {
+    public @NotNull Feature.Identity<ParticleBase> vaultConnection() {
         return get("vault_connection");
     }
 
     @Override
-    public @Nullable ParticleBase vibration() {
+    public @NotNull Feature.Identity<ParticleBase> vibration() {
         return get("vibration");
     }
 
     @Override
-    public @Nullable ParticleBase warpedSpore() {
+    public @NotNull Feature.Identity<ParticleBase> warpedSpore() {
         return get("warped_spore");
     }
 
     @Override
-    public @Nullable ParticleBase waxOff() {
+    public @NotNull Feature.Identity<ParticleBase> waxOff() {
         return get("wax_off");
     }
 
     @Override
-    public @Nullable ParticleBase waxOn() {
+    public @NotNull Feature.Identity<ParticleBase> waxOn() {
         return get("wax_on");
     }
 
     @Override
-    public @Nullable ParticleBase whiteAsh() {
+    public @NotNull Feature.Identity<ParticleBase> whiteAsh() {
         return get("white_ash");
     }
 
     @Override
-    public @Nullable ParticleBase whiteSmoke() {
+    public @NotNull Feature.Identity<ParticleBase> whiteSmoke() {
         return get("white_smoke");
     }
 
     @Override
-    public @Nullable ParticleBase witch() {
+    public @NotNull Feature.Identity<ParticleBase> witch() {
         return get("witch");
     }
 
-    private @Nullable ParticleBase get(@NotNull String id) {
+    private @NotNull Feature.Identity<ParticleBase> get(@NotNull String id) {
         return this.nexo.getFeature(Feature.Type.PARTICLE, Location.of("minecraft", id));
     }
 

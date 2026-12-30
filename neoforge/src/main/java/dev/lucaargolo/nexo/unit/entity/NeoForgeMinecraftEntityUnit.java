@@ -3,6 +3,7 @@ package dev.lucaargolo.nexo.unit.entity;
 import dev.lucaargolo.nexo.api.Nexo;
 import com.google.common.collect.ImmutableSet;
 import dev.lucaargolo.nexo.NexoMinecraft;
+import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.Vault;
 import dev.lucaargolo.nexo.api.feature.data.DataBase;
 import dev.lucaargolo.nexo.api.feature.data.DataModifier;
@@ -50,91 +51,119 @@ public class NeoForgeMinecraftEntityUnit<E extends Entity> extends MinecraftEnti
     }
 
     @Override
-    public @Nullable <D> D getBaseData(@NotNull DataBase<D> data) {
-        if (data instanceof MinecraftAttributeData) {
-            AttributeInstance instance = this.attributeInstance(data);
+    public @Nullable <D> D getBaseData(@NotNull Feature.Identity<? extends DataBase<D>> data) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return null;
+        }
+        if (resolved instanceof MinecraftAttributeData) {
+            AttributeInstance instance = this.attributeInstance(resolved);
             return instance != null ? Nexo.<D>type(Double.class).cast(instance.getBaseValue()) : null;
         }
-        return NeoForgeAttachmentData.getData(this.nexo, this.feature.initialData(), this.entity, data);
+        return NeoForgeAttachmentData.getData(this.nexo, this.feature.initialData(), this.entity, resolved);
     }
 
     @Override
-    public @Nullable <D> D getData(@NotNull DataBase<D> data) {
-        if (data instanceof MinecraftAttributeData) {
-            AttributeInstance instance = this.attributeInstance(data);
+    public @Nullable <D> D getData(@NotNull Feature.Identity<? extends DataBase<D>> data) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return null;
+        }
+        if (resolved instanceof MinecraftAttributeData) {
+            AttributeInstance instance = this.attributeInstance(resolved);
             return instance != null ? Nexo.<D>type(Double.class).cast(instance.getValue()) : null;
         }
         D base = this.getBaseData(data);
-        return NeoForgeAttachmentData.applyModifiers(this.nexo, this.entity, data, base);
+        return NeoForgeAttachmentData.applyModifiers(this.nexo, this.entity, resolved, base);
     }
 
     @Override
-    public <D> @NotNull EntityUnit setData(@NotNull DataBase<D> data, @Nullable D d) {
-        if (data instanceof MinecraftAttributeData attributeData) {
-            AttributeInstance instance = this.attributeInstance(data);
+    public <D> @NotNull EntityUnit setData(@NotNull Feature.Identity<? extends DataBase<D>> data, @Nullable D d) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return this;
+        }
+        if (resolved instanceof MinecraftAttributeData attributeData) {
+            AttributeInstance instance = this.attributeInstance(resolved);
             if (instance != null) {
                 instance.setBaseValue(d != null ? ((Number) d).doubleValue() : attributeData.initial());
             }
             return this;
         }
-        NeoForgeAttachmentData.setData(this.nexo, this.entity, data, d);
+        NeoForgeAttachmentData.setData(this.nexo, this.entity, resolved, d);
         return this;
     }
 
     @Override
-    public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull DataBase<D> data) {
-        if (data instanceof MinecraftAttributeData attributeData) {
-            AttributeInstance instance = this.attributeInstance(data);
+    public <D> @NotNull Collection<@NotNull DataModifier<D>> getModifiers(@NotNull Feature.Identity<? extends DataBase<D>> data) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return List.of();
+        }
+        if (resolved instanceof MinecraftAttributeData attributeData) {
+            AttributeInstance instance = this.attributeInstance(resolved);
             if (instance == null) {
                 return List.of();
             }
             Collection<DataModifier<Double>> extra = NeoForgeAttachmentData.getModifiers(this.nexo, this.entity, attributeData);
             return Nexo.<Collection<DataModifier<D>>>type(Collection.class).cast(this.getAttributeModifiers(instance, extra));
         }
-        return NeoForgeAttachmentData.getModifiers(this.nexo, this.entity, data);
+        return NeoForgeAttachmentData.getModifiers(this.nexo, this.entity, resolved);
     }
 
     @Override
-    public <D> @NotNull EntityUnit addModifier(@NotNull DataBase<D> data, @NotNull DataModifier<D> modifier) {
-        if (data instanceof MinecraftAttributeData) {
-            AttributeInstance instance = this.attributeInstance(data);
+    public <D> @NotNull EntityUnit addModifier(@NotNull Feature.Identity<? extends DataBase<D>> data, @NotNull DataModifier<D> modifier) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return this;
+        }
+        if (resolved instanceof MinecraftAttributeData) {
+            AttributeInstance instance = this.attributeInstance(resolved);
             if (instance != null) {
                 if (this.addNativeAttributeModifier(instance, modifier)) {
-                    NeoForgeAttachmentData.removeModifier(this.nexo, this.entity, data, modifier.id());
+                    NeoForgeAttachmentData.removeModifier(this.nexo, this.entity, resolved, modifier.id());
                 } else {
-                    NeoForgeAttachmentData.addModifier(this.nexo, this.entity, data, modifier);
+                    NeoForgeAttachmentData.addModifier(this.nexo, this.entity, resolved, modifier);
                     this.markAttributeDirty(instance);
                 }
             }
             return this;
         }
-        NeoForgeAttachmentData.addModifier(this.nexo, this.entity, data, modifier);
+        NeoForgeAttachmentData.addModifier(this.nexo, this.entity, resolved, modifier);
         return this;
     }
 
     @Override
-    public <D> @NotNull EntityUnit removeModifier(@NotNull DataBase<D> data, @NotNull Location id) {
-        if (data instanceof MinecraftAttributeData) {
-            AttributeInstance instance = this.attributeInstance(data);
+    public <D> @NotNull EntityUnit removeModifier(@NotNull Feature.Identity<? extends DataBase<D>> data, @NotNull Location id) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return this;
+        }
+        if (resolved instanceof MinecraftAttributeData) {
+            AttributeInstance instance = this.attributeInstance(resolved);
             if (instance != null) {
                 this.removeNativeAttributeModifier(instance, id);
                 this.markAttributeDirty(instance);
             }
         }
-        NeoForgeAttachmentData.removeModifier(this.nexo, this.entity, data, id);
+        NeoForgeAttachmentData.removeModifier(this.nexo, this.entity, resolved, id);
         return this;
     }
 
     @Override
-    public <D> @NotNull EntityUnit clearModifiers(@NotNull DataBase<D> data) {
-        if (data instanceof MinecraftAttributeData) {
-            AttributeInstance instance = this.attributeInstance(data);
+    public <D> @NotNull EntityUnit clearModifiers(@NotNull Feature.Identity<? extends DataBase<D>> data) {
+        DataBase<D> resolved = data.orElse(null);
+        if (resolved == null) {
+            return this;
+        }
+        if (resolved instanceof MinecraftAttributeData) {
+            AttributeInstance instance = this.attributeInstance(resolved);
             if (instance != null) {
                 this.clearNativeAttributeModifiers(instance);
                 this.markAttributeDirty(instance);
             }
         }
-        NeoForgeAttachmentData.clearModifiers(this.nexo, this.entity, data);
+        NeoForgeAttachmentData.clearModifiers(this.nexo, this.entity, resolved);
         return this;
     }
 

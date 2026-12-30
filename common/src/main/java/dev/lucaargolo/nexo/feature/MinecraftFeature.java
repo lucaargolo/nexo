@@ -69,15 +69,16 @@ import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
+import java.util.NoSuchElementException;
+import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.BiFunction;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
 public final class MinecraftFeature {
-
-    private static final Set<Nexo.Identity> VALID = ConcurrentHashMap.newKeySet();
 
     public static final Type<DataBase<?>, DataComponentType<?>> DATA = MinecraftFeature.base(
             Nexo.type(DataComponentType.class),
@@ -314,22 +315,23 @@ public final class MinecraftFeature {
         throw new UnsupportedOperationException("Unsupported feature type: " + type);
     }
 
-    public static boolean validate(@NotNull NexoMinecraft nexo, @NotNull Nexo.Identity identity) {
-        if (!(identity instanceof Identity<?> minecraftIdentity) || minecraftIdentity.nexo != nexo) {
-            return false;
-        }
-        return VALID.remove(identity);
+    public static boolean isMinecraft(@NotNull Feature<?, ?> feature) {
+        return feature.identity() instanceof Identity<?, ?> identity && identity.minecraft;
     }
 
-    public static boolean isMinecraft(@NotNull Feature<?, ?> feature) {
-        return feature.identity() instanceof Identity<?> identity && identity.minecraft;
+    public static <S extends Feature<?, ?>, R extends Feature<?, ?>> @NotNull Feature.Identity<R> filter(
+            @NotNull NexoMinecraft nexo,
+            @NotNull Feature.Identity<S> delegate,
+            @NotNull Function<@NotNull S, @Nullable R> mapper
+    ) {
+        return new FilteredIdentity<>(nexo, delegate, mapper);
     }
 
     private static <T extends Feature<?, ?>, M> Type<T, M> base(
             @NotNull Class<M> minecraftType,
             @NotNull Feature.Type<T, ?> type,
             @NotNull ResourceKey<Registry<M>> registry,
-            @NotNull BiFunction<NexoMinecraft, Location, ? extends Identity<M>> identityFactory,
+            @NotNull IdentityFactory<T, M> identityFactory,
             @NotNull BiFunction<NexoMinecraft, T, T> registrar,
             @NotNull BiFunction<NexoMinecraft, Holder<M>, T> holderIndex,
             @NotNull Map<Class<?>, CraftStrategy<T, ?>> crafters
@@ -341,7 +343,7 @@ public final class MinecraftFeature {
             @NotNull Class<M> minecraftType,
             @NotNull Feature.Type<T, ?> type,
             @NotNull ResourceKey<Registry<M>> registry,
-            @NotNull BiFunction<NexoMinecraft, Location, ? extends Identity<M>> identityFactory,
+            @NotNull IdentityFactory<T, M> identityFactory,
             @NotNull BiFunction<NexoMinecraft, T, T> registrar,
             @NotNull BiFunction<NexoMinecraft, Holder<M>, T> holderIndex,
             @NotNull Map<Class<?>, CraftStrategy<T, ?>> crafters
@@ -352,7 +354,7 @@ public final class MinecraftFeature {
     private static <T extends Feature<?, ?>, M> Type<T, M> direct(
             @NotNull Class<M> minecraftType,
             @NotNull Feature.Type<T, ?> type,
-            @NotNull BiFunction<NexoMinecraft, Location, ? extends Identity<M>> identityFactory,
+            @NotNull IdentityFactory<T, M> identityFactory,
             @NotNull BiFunction<NexoMinecraft, T, T> registrar,
             @NotNull Map<Class<?>, CraftStrategy<T, ?>> crafters
     ) {
@@ -365,14 +367,22 @@ public final class MinecraftFeature {
         DIRECT
     }
 
+    @FunctionalInterface
+    public interface IdentityFactory<T extends Feature<?, ?>, M> {
+
+        @NotNull Identity<T, M> create(@NotNull NexoMinecraft nexo, @NotNull Feature.Type<T, ?> type, @NotNull Location location);
+
+    }
+
     public static final class Type<T extends Feature<?, ?>, M> {
 
-        private final Map<Location, T> indexed = new ConcurrentHashMap<>();
+        private final Map<Location, Identity<T, M>> identities = new ConcurrentHashMap<>();
+        private final Map<Location, T> registered = new ConcurrentHashMap<>();
         private final @NotNull Class<M> minecraftType;
         private final @NotNull Feature.Type<T, ?> type;
         private final @Nullable ResourceKey<Registry<M>> registry;
         private final @NotNull RegistryType registryType;
-        private final @NotNull BiFunction<NexoMinecraft, Location, ? extends Identity<M>> identityFactory;
+        private final @NotNull IdentityFactory<T, M> identityFactory;
         private final @NotNull BiFunction<NexoMinecraft, T, T> registrar;
         private final @Nullable BiFunction<NexoMinecraft, Holder<M>, T> index;
         private final @NotNull Map<Class<?>, CraftStrategy<T, ?>> crafters;
@@ -382,7 +392,7 @@ public final class MinecraftFeature {
                 @NotNull Feature.Type<T, ?> type,
                 @Nullable ResourceKey<Registry<M>> registry,
                 @NotNull RegistryType registryType,
-                @NotNull BiFunction<NexoMinecraft, Location, ? extends Identity<M>> identityFactory,
+                @NotNull IdentityFactory<T, M> identityFactory,
                 @NotNull BiFunction<NexoMinecraft, T, T> registrar,
                 @Nullable BiFunction<NexoMinecraft, Holder<M>, T> index,
                 @NotNull Map<Class<?>, CraftStrategy<T, ?>> crafters
@@ -397,9 +407,8 @@ public final class MinecraftFeature {
             this.crafters = crafters;
         }
 
-        private @NotNull T indexed(@NotNull T feature) {
-            T previous = indexed.putIfAbsent(feature.location(), feature);
-            return previous == null ? feature : previous;
+        public @Nullable T registered(@NotNull Location location) {
+            return this.registered.get(location);
         }
 
         public Class<M> minecraftType() {
@@ -415,7 +424,19 @@ public final class MinecraftFeature {
         }
 
         public @NotNull T index(@NotNull T feature) {
-            return this.indexed(feature);
+            T registeredFeature = this.registered.get(feature.location());
+            T target = registeredFeature != null ? registeredFeature : feature;
+            Identity<T, M> handle = identity(target);
+            T existing = handle.orNull();
+            if (existing != null) {
+                return existing;
+            }
+            handle.bind(target);
+            return target;
+        }
+
+        public @NotNull Identity<T, M> identity(@NotNull NexoMinecraft nexo, @NotNull Location location) {
+            return this.identities.computeIfAbsent(location, loc -> this.identityFactory.create(nexo, this.type, loc));
         }
 
         public boolean isInstance(Feature<?, ?> feature) {
@@ -426,25 +447,34 @@ public final class MinecraftFeature {
             return this.type;
         }
 
-        public void identify(@NotNull NexoMinecraft nexo, @NotNull Feature<?, ?> feature, @NotNull Location location, boolean minecraft) {
-            Identity<M> identity = this.identityFactory.apply(nexo, location);
-            identity.minecraft = minecraft;
-            VALID.add(identity);
-            feature.identify(nexo, identity);
+        public @NotNull Identity<T, M> createIdentity(@NotNull NexoMinecraft nexo, @NotNull Location location, boolean minecraft) {
+            Identity<T, M> identity = identity(nexo, location);
+            if (!this.registered.containsKey(location) && identity.orNull() == null) {
+                identity.minecraft = minecraft;
+            }
+            return identity;
         }
 
-        public void identifyMinecraft(@NotNull NexoMinecraft nexo, @NotNull T feature, @NotNull Holder<M> holder) {
-            identify(nexo, feature, NexoMinecraft.id(holder), true);
-            identity(feature).bind(holder);
+        public @NotNull Identity<T, M> createMinecraftIdentity(@NotNull NexoMinecraft nexo, @NotNull Holder<M> holder) {
+            Identity<T, M> identity = createIdentity(nexo, NexoMinecraft.id(holder), true);
+            identity.bind(holder);
+            return identity;
         }
 
         public @NotNull T register(NexoMinecraft nexo, Feature<?, ?> feature) {
             T typed = type.cast(feature);
-            T previous = this.indexed(typed);
-            if (previous != typed) {
+            T previous = this.registered.putIfAbsent(typed.location(), typed);
+            if (previous != null && previous != typed) {
                 throw new IllegalStateException("Feature " + feature.location() + " is already registered for type " + type.identifier());
             }
-            return registrar.apply(nexo, typed);
+            try {
+                T result = registrar.apply(nexo, typed);
+                identity(nexo, typed.location()).bind(result);
+                return result;
+            } catch (RuntimeException e) {
+                this.registered.remove(typed.location(), typed);
+                throw e;
+            }
         }
 
         public @NotNull T index(NexoMinecraft nexo, Holder<M> holder) {
@@ -452,28 +482,46 @@ public final class MinecraftFeature {
                 throw new UnsupportedOperationException("Direct feature types do not support indexing");
             }
             Location location = NexoMinecraft.id(holder);
-            T feature = this.lookup(location);
+            Identity<T, M> handle = identity(nexo, location);
+            T feature = handle.orElse(null);
             if (feature == null) {
-                feature = this.indexed(this.index.apply(nexo, holder));
+                T registeredFeature = this.registered.get(location);
+                feature = registeredFeature != null ? registeredFeature : this.index.apply(nexo, holder);
             }
             bind(feature, holder);
             return feature;
         }
 
         public boolean unindex(@NotNull Location location, @NotNull T expected) {
-            return this.indexed.remove(location, expected);
+            Identity<T, M> handle = this.identities.get(location);
+            return handle != null && handle.unbindIfSame(expected);
+        }
+
+        public void unbindAll() {
+            for (Identity<T, M> handle : this.identities.values()) {
+                handle.unbind();
+            }
         }
 
         public void bind(@NotNull T feature, @NotNull Holder<M> holder) {
-            identity(feature).bind(holder);
+            Identity<T, M> handle = identity(feature);
+            handle.bind(holder);
+            handle.bind(feature);
         }
 
         public @Nullable T lookup(Location location) {
-            return this.indexed.get(location);
+            Identity<T, M> handle = this.identities.get(location);
+            return handle != null ? handle.orElse(null) : null;
         }
 
         public @NotNull Collection<@NotNull T> values() {
-            List<T> values = new ArrayList<>(indexed.values());
+            List<T> values = new ArrayList<>();
+            for (Identity<T, M> handle : this.identities.values()) {
+                T current = handle.orElse(null);
+                if (current != null) {
+                    values.add(current);
+                }
+            }
             values.sort(Comparator.comparing(feature -> feature.location().toString()));
             return List.copyOf(values);
         }
@@ -520,32 +568,38 @@ public final class MinecraftFeature {
             };
         }
 
-        private @NotNull Identity<M> identity(@NotNull T feature) {
-            Nexo.Identity identity = feature.identity();
-            if (!(identity instanceof Identity<?> valid) || valid.nexo() != feature.nexo()) {
+        private @NotNull Identity<T, M> identity(@NotNull T feature) {
+            Feature.Identity<?> identity = feature.identity();
+            if (!(identity instanceof Identity<?, ?> valid) || valid.nexo() != feature.nexo()) {
                 throw new IllegalStateException("Feature " + feature.location() + " does not have a valid identity");
             }
-            Class<Identity<M>> identityType = Nexo.type(Identity.class);
+            Class<Identity<T, M>> identityType = Nexo.type(Identity.class);
             return identityType.cast(valid);
         }
 
     }
 
-    public static class Identity<M> implements Nexo.Identity {
+    public static class Identity<T extends Feature<?, ?>, M> extends Feature.Identity<T> {
 
-        private final @NotNull NexoMinecraft nexo;
+        private final @NotNull Feature.Type<T, ?> type;
         private final @NotNull Location location;
         private boolean minecraft;
+        private volatile @NotNull Feature.Status status = Feature.Status.UNBOUND;
+        private volatile @Nullable T value;
+        private volatile @Nullable Throwable error;
         private @Nullable Holder<M> holder;
+        private final @NotNull List<@NotNull Consumer<? super @NotNull T>> bindListeners = new CopyOnWriteArrayList<>();
+        private final @NotNull List<@NotNull Consumer<? super @NotNull T>> unbindListeners = new CopyOnWriteArrayList<>();
+        private final @NotNull List<@NotNull Consumer<@NotNull Throwable>> errorListeners = new CopyOnWriteArrayList<>();
 
-        public Identity(@NotNull NexoMinecraft nexo, @NotNull Location location) {
-            this.nexo = nexo;
-            this.location = location;
+        public Identity(@NotNull NexoMinecraft nexo, @NotNull Feature.Type<T, ?> type, @NotNull Location location) {
+            super(nexo.minecraft());
+            this.type = Objects.requireNonNull(type, "type");
+            this.location = Objects.requireNonNull(location, "location");
         }
 
-        public Identity(@NotNull NexoMinecraft nexo, @NotNull Holder<M> holder) {
-            this(nexo, NexoMinecraft.id(holder));
-            this.holder = holder;
+        public final @NotNull M value() {
+            return this.holder().value();
         }
 
         public final @NotNull Holder<M> holder() {
@@ -557,13 +611,65 @@ public final class MinecraftFeature {
         }
 
         @Override
-        public final @NotNull Nexo nexo() {
-            return this.nexo;
+        public final @NotNull Feature.Type<?, ?> type() {
+            return this.type;
         }
 
         @Override
         public final @NotNull Location location() {
             return this.location;
+        }
+
+        @Override
+        public final @NotNull Feature.Status status() {
+            return this.status;
+        }
+
+        @Override
+        public final @Nullable T orNull() {
+            T current = this.value;
+            return this.status == Feature.Status.BOUND ? current : null;
+        }
+
+        @Override
+        public final @NotNull T get() {
+            T current = this.value;
+            if (this.status != Feature.Status.BOUND || current == null) {
+                Throwable failure = this.error;
+                if (failure != null) {
+                    NoSuchElementException exception = new NoSuchElementException("Feature " + this.type.identifier() + " " + this.location + " failed to bind");
+                    exception.initCause(failure);
+                    throw exception;
+                }
+                throw new NoSuchElementException("Feature " + this.type.identifier() + " " + this.location + " is not bound");
+            }
+            return current;
+        }
+
+        @Override
+        public final void onBind(@NotNull Consumer<? super @NotNull T> listener) {
+            Objects.requireNonNull(listener, "listener");
+            this.bindListeners.add(listener);
+            T current = this.value;
+            if (this.status == Feature.Status.BOUND && current != null) {
+                listener.accept(current);
+            }
+        }
+
+        @Override
+        public final void onUnbind(@NotNull Consumer<? super @NotNull T> listener) {
+            Objects.requireNonNull(listener, "listener");
+            this.unbindListeners.add(listener);
+        }
+
+        @Override
+        public final void onError(@NotNull Consumer<@NotNull Throwable> listener) {
+            Objects.requireNonNull(listener, "listener");
+            this.errorListeners.add(listener);
+            Throwable failure = this.error;
+            if (this.status == Feature.Status.ERRORED && failure != null) {
+                listener.accept(failure);
+            }
         }
 
         public final void bind(@NotNull Holder<M> holder) {
@@ -574,12 +680,65 @@ public final class MinecraftFeature {
             this.holder = holder;
         }
 
-        public final @Nullable Holder<M> holderOrNull() {
-            return this.holder;
+        public final void bind(@NotNull T feature) {
+            Objects.requireNonNull(feature, "feature");
+            T previous = this.value;
+            if (previous == feature && this.status == Feature.Status.BOUND) {
+                return;
+            }
+            this.value = feature;
+            this.error = null;
+            this.status = Feature.Status.BOUND;
+            if (previous != null) {
+                for (Consumer<? super T> listener : this.unbindListeners) {
+                    listener.accept(previous);
+                }
+            }
+            for (Consumer<? super T> listener : this.bindListeners) {
+                listener.accept(feature);
+            }
         }
 
-        public final @NotNull M value() {
-            return this.holder().value();
+        public final boolean unbindIfSame(@NotNull T expected) {
+            if (this.value != expected) {
+                return false;
+            }
+            unbind();
+            return true;
+        }
+
+        public final void unbind() {
+            T previous = this.value;
+            this.value = null;
+            this.holder = null;
+            this.error = null;
+            this.status = Feature.Status.UNBOUND;
+            if (previous != null) {
+                for (Consumer<? super T> listener : this.unbindListeners) {
+                    listener.accept(previous);
+                }
+            }
+        }
+
+        public final void fail(@NotNull Throwable throwable) {
+            Objects.requireNonNull(throwable, "throwable");
+            T previous = this.value;
+            this.value = null;
+            this.holder = null;
+            this.error = throwable;
+            this.status = Feature.Status.ERRORED;
+            if (previous != null) {
+                for (Consumer<? super T> listener : this.unbindListeners) {
+                    listener.accept(previous);
+                }
+            }
+            for (Consumer<Throwable> listener : this.errorListeners) {
+                listener.accept(throwable);
+            }
+        }
+
+        public final @Nullable Holder<M> holderOrNull() {
+            return this.holder;
         }
 
     }
@@ -668,6 +827,83 @@ public final class MinecraftFeature {
             }
             return this.delegate.craft(nexo, feature);
         }
+    }
+
+    private static final class FilteredIdentity<S extends Feature<?, ?>, R extends Feature<?, ?>> extends Feature.Identity<R> {
+
+        private final @NotNull Feature.Identity<S> delegate;
+        private final @NotNull Function<@NotNull S, @Nullable R> mapper;
+
+        private FilteredIdentity(@NotNull NexoMinecraft nexo, @NotNull Feature.Identity<S> delegate, @NotNull Function<@NotNull S, @Nullable R> mapper) {
+            super(nexo.minecraft());
+            this.delegate = Objects.requireNonNull(delegate, "delegate");
+            this.mapper = Objects.requireNonNull(mapper, "mapper");
+        }
+
+        @Override
+        public @NotNull Location location() {
+            return this.delegate.location();
+        }
+
+        @Override
+        public @NotNull Feature.Type<?, ?> type() {
+            return this.delegate.type();
+        }
+
+        @Override
+        public @NotNull Feature.Status status() {
+            S raw = this.delegate.orNull();
+            if (raw != null) {
+                R mapped = this.mapper.apply(raw);
+                return mapped != null ? Feature.Status.BOUND : Feature.Status.UNBOUND;
+            }
+            Feature.Status delegateStatus = this.delegate.status();
+            return delegateStatus == Feature.Status.ERRORED ? Feature.Status.ERRORED : Feature.Status.UNBOUND;
+        }
+
+        @Override
+        public @Nullable R orNull() {
+            S raw = this.delegate.orNull();
+            return raw != null ? this.mapper.apply(raw) : null;
+        }
+
+        @Override
+        public @NotNull R get() {
+            S raw = this.delegate.get();
+            R mapped = this.mapper.apply(raw);
+            if (mapped == null) {
+                throw new NoSuchElementException("Feature " + type().identifier() + " " + location() + " does not match expected type");
+            }
+            return mapped;
+        }
+
+        @Override
+        public void onBind(@NotNull Consumer<? super @NotNull R> listener) {
+            Objects.requireNonNull(listener, "listener");
+            this.delegate.onBind(value -> {
+                R mapped = this.mapper.apply(value);
+                if (mapped != null) {
+                    listener.accept(mapped);
+                }
+            });
+        }
+
+        @Override
+        public void onUnbind(@NotNull Consumer<? super @NotNull R> listener) {
+            Objects.requireNonNull(listener, "listener");
+            this.delegate.onUnbind(value -> {
+                R mapped = this.mapper.apply(value);
+                if (mapped != null) {
+                    listener.accept(mapped);
+                }
+            });
+        }
+
+        @Override
+        public void onError(@NotNull Consumer<@NotNull Throwable> listener) {
+            this.delegate.onError(listener);
+        }
+
     }
 
 }

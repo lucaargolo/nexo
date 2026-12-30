@@ -11,10 +11,12 @@ import java.util.function.Supplier;
 
 public abstract class ItemCategoryBase extends Feature<ItemCategoryBase, ItemCategoryUnit> {
 
-    public ItemCategoryBase() {}
+    public ItemCategoryBase(@NotNull Feature.Identity<?> identity) {
+        super(identity);
+    }
 
-    public ItemCategoryBase(@NotNull Supplier<Role> role) {
-        super(role);
+    public ItemCategoryBase(@NotNull Feature.Identity<?> identity, @NotNull Supplier<Role> role) {
+        super(identity, role);
     }
 
     @Override
