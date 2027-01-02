@@ -54,28 +54,28 @@ public final class RaycastTest {
         registerDebugOverlay(nexo);
 
         Location particleId = NexoTestMod.id("raycast_test_particle");
-        Feature.Identity<SimpleParticle> nexoParticle = nexo.registerFeature(Feature.Type.PARTICLE, particleId, id -> SimpleParticle.builder()
+        Feature.Identity<SimpleParticle> nexoParticle = nexo.features().register(Feature.Type.PARTICLE, particleId, id -> SimpleParticle.builder()
                 .lifetime(100)
                 .size(0.6F)
                 .gravity(0.0F)
                 .build(id));
 
         Location emitterId = NexoTestMod.id("raycast_test_emitter");
-        Feature.Identity<SimpleEmitter> sphereEmitter = nexo.registerFeature(Feature.Type.EMITTER, emitterId, id -> SimpleEmitter.builder(nexoParticle.location())
+        Feature.Identity<SimpleEmitter> sphereEmitter = nexo.features().register(Feature.Type.EMITTER, emitterId, id -> SimpleEmitter.builder(nexoParticle.location())
                         .duration(100)
                         .rateOverTime(0.0F)
                         .shape(EmitterBase.Shape.sphere(1.0F))
                         .build(id));
 
         Location biomeAId = NexoTestMod.id("raycast_biome_a");
-        Feature.Identity<SimpleBiome> biomeA = nexo.registerFeature(Feature.Type.BIOME, biomeAId, id -> SimpleBiome.builder().climate(10.0F, 0.5F).build(id));
+        Feature.Identity<SimpleBiome> biomeA = nexo.features().register(Feature.Type.BIOME, biomeAId, id -> SimpleBiome.builder().climate(10.0F, 0.5F).build(id));
         Location biomeBId = NexoTestMod.id("raycast_biome_b");
-        Feature.Identity<SimpleBiome> biomeB = nexo.registerFeature(Feature.Type.BIOME, biomeBId, id -> SimpleBiome.builder().climate(20.0F, 0.1F).build(id));
+        Feature.Identity<SimpleBiome> biomeB = nexo.features().register(Feature.Type.BIOME, biomeBId, id -> SimpleBiome.builder().climate(20.0F, 0.1F).build(id));
         Feature.Identity<BlockBase> stoneForWorld = nexo.minecraft().v1211().blocks().stone();
         Location biomeWorldId = NexoTestMod.id("raycast_biome_world");
         if (stoneForWorld.isPresent()) {
             BiomeProvider splitBiomes = BiomeProvider.of(Set.of(biomeA, biomeB), (x, y, z, seed) -> x < 0 ? biomeA : biomeB);
-            nexo.registerFeature(Feature.Type.WORLD, biomeWorldId, id -> SimpleWorld.builder()
+            nexo.features().register(Feature.Type.WORLD, biomeWorldId, id -> SimpleWorld.builder()
                     .bounds(0, 32)
                     .seaLevel(0)
                     .biomeProvider(splitBiomes)
@@ -84,7 +84,7 @@ public final class RaycastTest {
         }
 
         Location testId = NexoTestMod.id("raycast");
-        nexo.registerFeature(Feature.Type.TEST, testId, id -> SimpleTest.multiplayer(1)
+        nexo.features().register(Feature.Type.TEST, testId, id -> SimpleTest.multiplayer(1)
                 .onClient(test -> {
                     test.await("server_ready");
                     WorldUnit clientWorld = TestAssertions.assertNotNull(test.world(), "Expected client world");
@@ -143,9 +143,9 @@ public final class RaycastTest {
                     Vector3i stonePos = new Vector3i(4, -60, 4);
                     Vector3i glassPos = new Vector3i(4, -60, 6);
                     Vector3i waterPos = new Vector3i(6, -60, 4);
-                    world.setBlock(stonePos, Objects.requireNonNull(nexo.unit(stoneRef)));
-                    world.setBlock(glassPos, Objects.requireNonNull(nexo.unit(glassRef)));
-                    world.setFluid(waterPos, Objects.requireNonNull(nexo.unit(waterRef)));
+                    world.setBlock(stonePos, Objects.requireNonNull(nexo.units().create(stoneRef)));
+                    world.setBlock(glassPos, Objects.requireNonNull(nexo.units().create(glassRef)));
+                    world.setFluid(waterPos, Objects.requireNonNull(nexo.units().create(waterRef)));
 
                     // 1. Default raycast (BLOCK) hits stone on NORTH face
                     Raycast.Hit blockHit = world.raycast(new Vector3d(4.5, -59.5, 1.5), new Vector3d(4.5, -59.5, 8.5));
@@ -210,7 +210,7 @@ public final class RaycastTest {
                             "Expected flat_generation_world for StructureHit/DecorationHit test"
                     );
                     StructureBase crossChunk = TestAssertions.assertNotNull(
-                            nexo.getFeature(Feature.Type.STRUCTURE, NexoTestMod.id("test_cross_chunk")).orElse(null),
+                            nexo.features().get(Feature.Type.STRUCTURE, NexoTestMod.id("test_cross_chunk")).orElse(null),
                             "Expected test_cross_chunk structure"
                     );
                     // Ensure chunk (0, 0) is loaded and generated
@@ -224,7 +224,7 @@ public final class RaycastTest {
 
                     // 9. DecorationHit: ray hitting nexo_test:test_deep_marker at y = -32 in chunk (0, 0)
                     DecorationBase deepMarker = TestAssertions.assertNotNull(
-                            nexo.getFeature(Feature.Type.DECORATION, NexoTestMod.id("test_deep_marker")).orElse(null),
+                            nexo.features().get(Feature.Type.DECORATION, NexoTestMod.id("test_deep_marker")).orElse(null),
                             "Expected test_deep_marker decoration"
                     );
                     Vector3i markerPos = null;
@@ -258,9 +258,9 @@ public final class RaycastTest {
                     TestAssertions.assertEquals(markerPos, dHit.position(), "DecorationHit position should match marker block");
 
                     // 9b. Heightmap-based DecorationHit: ray hitting a generated ruby_tree in nexo_test:flat_generation_world
-                    BlockBase rubyLog = TestAssertions.assertNotNull(nexo.getFeature(Feature.Type.BLOCK, NexoTestMod.id("ruby_log")).orElse(null), "Expected ruby_log block");
+                    BlockBase rubyLog = TestAssertions.assertNotNull(nexo.features().get(Feature.Type.BLOCK, NexoTestMod.id("ruby_log")).orElse(null), "Expected ruby_log block");
                     DecorationBase rubyTree = TestAssertions.assertNotNull(
-                            nexo.getFeature(Feature.Type.DECORATION, NexoTestMod.id("ruby_tree")).orElse(null),
+                            nexo.features().get(Feature.Type.DECORATION, NexoTestMod.id("ruby_tree")).orElse(null),
                             "Expected ruby_tree decoration"
                     );
                     Vector3i treePos = null;
@@ -316,9 +316,9 @@ public final class RaycastTest {
                     TestAssertions.assertTrue(vdHit.decoration().feature().location().namespace().equals("minecraft"), "Vanilla DecorationHit should resolve a minecraft PlacedFeature");
 
                     // Clean up placed blocks
-                    world.setBlock(stonePos, Objects.requireNonNull(nexo.unit(airRef)));
-                    world.setBlock(glassPos, Objects.requireNonNull(nexo.unit(airRef)));
-                    world.setBlock(waterPos, Objects.requireNonNull(nexo.unit(airRef)));
+                    world.setBlock(stonePos, Objects.requireNonNull(nexo.units().create(airRef)));
+                    world.setBlock(glassPos, Objects.requireNonNull(nexo.units().create(airRef)));
+                    world.setBlock(waterPos, Objects.requireNonNull(nexo.units().create(airRef)));
 
                     test.signal("server_ready");
                     test.await("client_done");
@@ -337,7 +337,7 @@ public final class RaycastTest {
         addRaycastBranch(nexo, serverCmd, "decoration", Feature.Type.DECORATION);
         addRaycastBranch(nexo, serverCmd, "all", Feature.Type.BLOCK, Feature.Type.FLUID, Feature.Type.ENTITY, Feature.Type.STRUCTURE, Feature.Type.DECORATION);
         Location serverCmdId = NexoTestMod.id("raycast_server_command");
-        nexo.registerFeature(Feature.Type.COMMAND, serverCmdId, serverCmd::build);
+        nexo.features().register(Feature.Type.COMMAND, serverCmdId, serverCmd::build);
 
         SimpleCommand.Builder clientCmd = SimpleCommand.client("raycast_client");
         addRaycastBranch(nexo, clientCmd, "block", Feature.Type.BLOCK);
@@ -351,7 +351,7 @@ public final class RaycastTest {
         addRaycastBranch(nexo, clientCmd, "decoration", Feature.Type.DECORATION);
         addRaycastBranch(nexo, clientCmd, "all", Feature.Type.BLOCK, Feature.Type.FLUID, Feature.Type.ENTITY, Feature.Type.PARTICLE, Feature.Type.EMITTER, Feature.Type.STRUCTURE, Feature.Type.DECORATION);
         Location clientCmdId = NexoTestMod.id("raycast_client_command");
-        nexo.registerFeature(Feature.Type.COMMAND, clientCmdId, clientCmd::build);
+        nexo.features().register(Feature.Type.COMMAND, clientCmdId, clientCmd::build);
     }
 
     private static void addRaycastBranch(
@@ -401,7 +401,7 @@ public final class RaycastTest {
     private static void registerDebugOverlay(@NotNull Nexo nexo) {
         DebugState debug = new DebugState();
         Location debugCmdId = NexoTestMod.id("raycast_debug_command");
-        nexo.registerFeature(Feature.Type.COMMAND, debugCmdId, id -> SimpleCommand.client("raycast_debug")
+        nexo.features().register(Feature.Type.COMMAND, debugCmdId, id -> SimpleCommand.client("raycast_debug")
                         .literal("off", b -> b.executes(cmd -> {
                             debug.structures = false;
                             debug.decorations = false;
@@ -427,7 +427,7 @@ public final class RaycastTest {
                         .build(id));
 
         Material<Void> lineMaterial = Material.untextured().withBlendMode(BlendMode.ALPHA);
-        nexo.on(WorldRenderEvent.class, event -> {
+        nexo.events().on(WorldRenderEvent.class, event -> {
             if (!debug.structures && !debug.decorations) {
                 return true;
             }

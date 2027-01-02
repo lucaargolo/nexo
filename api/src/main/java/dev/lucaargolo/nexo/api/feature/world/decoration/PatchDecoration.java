@@ -42,7 +42,7 @@ public final class PatchDecoration extends DecorationBase {
     @Override
     public boolean generate(@NotNull WorldUnit world, @NotNull Vector3i origin, @NotNull RandomGenerator random) {
         PatchRole patch = get(PatchRole.class);
-        BlockUnit unit = world.nexo().unit(patch.block());
+        BlockUnit unit = world.nexo().units().create(patch.block());
         if (unit == null) {
             return false;
         }

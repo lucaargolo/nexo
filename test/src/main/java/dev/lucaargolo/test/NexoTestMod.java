@@ -37,12 +37,12 @@ public class NexoTestMod {
     public static final String MOD_ID = "nexo_test";
 
     public NexoTestMod(@NotNull Nexo nexo) {
-        nexo.registerResource(Resource.Type.IMAGE, id("custom_png"));
-        nexo.registerResource(Resource.Type.IMAGE, id("custom_jpeg"));
-        nexo.registerResource(Resource.Type.IMAGE, id("custom_webp"));
+        nexo.resources().register(Resource.Type.IMAGE, id("custom_png"));
+        nexo.resources().register(Resource.Type.IMAGE, id("custom_jpeg"));
+        nexo.resources().register(Resource.Type.IMAGE, id("custom_webp"));
 
         Location categoryId = id("test");
-        Feature.Identity<ItemCategoryBase> category = nexo.registerFeature(Feature.Type.ITEM_CATEGORY, categoryId, id -> new SimpleItemCategory(id));
+        Feature.Identity<ItemCategoryBase> category = nexo.features().register(Feature.Type.ITEM_CATEGORY, categoryId, id -> new SimpleItemCategory(id));
         FeatureDeferredTest.register(nexo, category);
         MinecraftModelTest.register(nexo, category);
         ObjModelTest.register(nexo, category);

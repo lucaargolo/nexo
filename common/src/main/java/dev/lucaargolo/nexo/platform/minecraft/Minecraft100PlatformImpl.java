@@ -1659,7 +1659,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         protected @NotNull Feature.Identity<BlockBase> get(@NotNull String id) {
-            return this.nexo.getFeature(Feature.Type.BLOCK, Location.of("minecraft", id));
+            return this.nexo.features().get(Feature.Type.BLOCK, Location.of("minecraft", id));
         }
 
     }
@@ -2998,7 +2998,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         protected @NotNull Feature.Identity<ItemBase> get(@NotNull String id) {
-            return this.nexo.getFeature(Feature.Type.ITEM, Location.of("minecraft", id));
+            return this.nexo.features().get(Feature.Type.ITEM, Location.of("minecraft", id));
         }
 
     }
@@ -3032,7 +3032,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         protected @NotNull Feature.Identity<FluidBase> get(@NotNull String id) {
-            return this.nexo.getFeature(Feature.Type.FLUID, Location.of("minecraft", id));
+            return this.nexo.features().get(Feature.Type.FLUID, Location.of("minecraft", id));
         }
 
     }
@@ -3046,7 +3046,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         protected @NotNull Feature.Identity<ItemCategoryBase> get(@NotNull String id) {
-            return this.nexo.getFeature(Feature.Type.ITEM_CATEGORY, Location.of("minecraft", id));
+            return this.nexo.features().get(Feature.Type.ITEM_CATEGORY, Location.of("minecraft", id));
         }
 
     }
@@ -3245,7 +3245,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         protected @NotNull Feature.Identity<EntityBase> get(@NotNull String id) {
-            return this.nexo.getFeature(Feature.Type.ENTITY, Location.of("minecraft", id));
+            return this.nexo.features().get(Feature.Type.ENTITY, Location.of("minecraft", id));
         }
 
     }
@@ -3684,7 +3684,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         protected @NotNull Feature.Identity<SoundBase> get(@NotNull String id) {
-            return this.nexo.getFeature(Feature.Type.SOUND, Location.of("minecraft", id));
+            return this.nexo.features().get(Feature.Type.SOUND, Location.of("minecraft", id));
         }
 
     }
@@ -3828,7 +3828,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         protected @NotNull Feature.Identity<ParticleBase> get(@NotNull String id) {
-            return this.nexo.getFeature(Feature.Type.PARTICLE, Location.of("minecraft", id));
+            return this.nexo.features().get(Feature.Type.PARTICLE, Location.of("minecraft", id));
         }
 
     }
@@ -4676,7 +4676,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         protected @NotNull Feature.Identity<BiomeBase> get(@NotNull String id) {
-            return this.nexo.getFeature(Feature.Type.BIOME, Location.of("minecraft", id));
+            return this.nexo.features().get(Feature.Type.BIOME, Location.of("minecraft", id));
         }
 
     }
@@ -4735,7 +4735,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         protected @NotNull Feature.Identity<DecorationBase> get(@NotNull String id) {
-            return this.nexo.getFeature(Feature.Type.DECORATION, Location.of("minecraft", id));
+            return this.nexo.features().get(Feature.Type.DECORATION, Location.of("minecraft", id));
         }
 
     }
@@ -4769,7 +4769,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         protected @NotNull Feature.Identity<StructureBase> get(@NotNull String id) {
-            return this.nexo.getFeature(Feature.Type.STRUCTURE, Location.of("minecraft", id));
+            return this.nexo.features().get(Feature.Type.STRUCTURE, Location.of("minecraft", id));
         }
 
     }
@@ -4798,7 +4798,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         protected @NotNull Feature.Identity<WorldBase> get(@NotNull String id) {
-            return this.nexo.getFeature(Feature.Type.WORLD, Location.of("minecraft", id));
+            return this.nexo.features().get(Feature.Type.WORLD, Location.of("minecraft", id));
         }
 
     }
@@ -4922,7 +4922,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         protected @NotNull Feature.Identity<CommandBase> get(@NotNull String id) {
-            return this.nexo.getFeature(Feature.Type.COMMAND, Location.of("minecraft", id));
+            return this.nexo.features().get(Feature.Type.COMMAND, Location.of("minecraft", id));
         }
 
     }
@@ -4936,7 +4936,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         protected @NotNull Feature.Identity<DataBase<?>> get(@NotNull String id) {
-            return this.nexo.getFeature(Feature.Type.data(), Location.of("minecraft", id));
+            return this.nexo.features().get(Feature.Type.data(), Location.of("minecraft", id));
         }
 
     }
@@ -4952,7 +4952,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         protected @NotNull Feature.Identity<DataBase<Double>> getDouble(@NotNull String id) {
             return MinecraftFeature.filter(
                     this.nexo,
-                    this.nexo.getFeature(Feature.Type.data(), Location.of("minecraft", id)),
+                    this.nexo.features().get(Feature.Type.data(), Location.of("minecraft", id)),
                     data -> data.initial() instanceof Double ? Nexo.<DataBase<Double>>type(DataBase.class).cast(data) : null
             );
         }
@@ -4970,7 +4970,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         protected @NotNull Feature.Identity<DataBase.Constrained<?>> getConstrained(@NotNull String id) {
             return MinecraftFeature.filter(
                     this.nexo,
-                    this.nexo.getFeature(Feature.Type.data(), Location.of("minecraft", id)),
+                    this.nexo.features().get(Feature.Type.data(), Location.of("minecraft", id)),
                     data -> data instanceof DataBase.Constrained<?> constrained ? constrained : null
             );
         }
@@ -4986,7 +4986,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         protected @Nullable Resource<Shader> get(@NotNull String path) {
-            return this.nexo.getResource(Resource.Type.SHADER, Location.of("minecraft", path), this.nexo.minecraft().v1211());
+            return this.nexo.resources().get(Resource.Type.SHADER, Location.of("minecraft", path), this.nexo.minecraft().v1211());
         }
 
     }
@@ -5590,7 +5590,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         protected @Nullable Resource<Image> get(@NotNull String path) {
-            return this.nexo.getResource(Resource.Type.IMAGE, Location.of("minecraft", path), this.nexo.minecraft().v1211());
+            return this.nexo.resources().get(Resource.Type.IMAGE, Location.of("minecraft", path), this.nexo.minecraft().v1211());
         }
 
     }
@@ -7569,7 +7569,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         protected @Nullable Resource<Model> get(@NotNull String path) {
-            return this.nexo.getResource(Resource.Type.MODEL, Location.of("minecraft", path), this.nexo.minecraft().v1211());
+            return this.nexo.resources().get(Resource.Type.MODEL, Location.of("minecraft", path), this.nexo.minecraft().v1211());
         }
 
     }
@@ -7593,7 +7593,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         protected @Nullable Resource<Font> get(@NotNull String path) {
-            return this.nexo.getResource(Resource.Type.FONT, Location.of("minecraft", path), this.nexo.minecraft().v1211());
+            return this.nexo.resources().get(Resource.Type.FONT, Location.of("minecraft", path), this.nexo.minecraft().v1211());
         }
 
     }
@@ -7617,7 +7617,7 @@ public final class Minecraft100PlatformImpl extends VersionedMinecraftPlatformIm
         }
 
         protected @Nullable Resource<Language> get(@NotNull String path) {
-            return this.nexo.getResource(Resource.Type.LANGUAGE, Location.of("minecraft", path), this.nexo.minecraft().v1211());
+            return this.nexo.resources().get(Resource.Type.LANGUAGE, Location.of("minecraft", path), this.nexo.minecraft().v1211());
         }
 
     }

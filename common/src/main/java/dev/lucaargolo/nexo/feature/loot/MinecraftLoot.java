@@ -209,7 +209,7 @@ public final class MinecraftLoot extends LootBase {
         ItemListVault dropVault = new ItemListVault(nexo, items);
         VaultProvider provider = singleVaultProvider(ItemUnit.class, "drops", dropVault);
         LootUnit unit = new MinecraftLootUnit(nexo, lootFeature, runtimeRole, world, provider);
-        LootUnit result = nexo.emit(new LootGenerateEvent(unit, world, RandomGenerator.getDefault()));
+        LootUnit result = nexo.events().emit(new LootGenerateEvent(unit, world, RandomGenerator.getDefault()));
         if (result == null) {
             items.clear();
         }

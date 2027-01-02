@@ -293,7 +293,7 @@ public final class NexoBuiltinHandler {
                 Location.of(NexoMinecraft.MOD_ID, "universe_sync_data"),
                 UniverseSyncPayload::data
         );
-        this.universeSync = this.nexo.registerFeature(
+        this.universeSync = this.nexo.features().register(
                 Feature.Type.<UniverseSyncPayload, EntityUnit>packet(),
                 Location.of(NexoMinecraft.MOD_ID, "universe_sync"),
                 id -> SimplePacket.builder(universeSyncData, EntityUnit.class)
@@ -302,7 +302,7 @@ public final class NexoBuiltinHandler {
         ).get();
 
         Feature.Identity<DataBase<PlaySoundPayload>> playSoundData = registerData(Location.of(NexoMinecraft.MOD_ID, "sound_play_data"), PlaySoundPayload::data);
-        this.playSound = this.nexo.registerFeature(
+        this.playSound = this.nexo.features().register(
                 Feature.Type.<PlaySoundPayload, EntityUnit>packet(),
                 Location.of(NexoMinecraft.MOD_ID, "sound_play"),
                 id -> SimplePacket.builder(playSoundData, EntityUnit.class)
@@ -311,7 +311,7 @@ public final class NexoBuiltinHandler {
         ).get();
 
         Feature.Identity<DataBase<StopSoundPayload>> stopSoundData = registerData(Location.of(NexoMinecraft.MOD_ID, "sound_stop_data"), StopSoundPayload::data);
-        this.stopSound = this.nexo.registerFeature(
+        this.stopSound = this.nexo.features().register(
                 Feature.Type.<StopSoundPayload, EntityUnit>packet(),
                 Location.of(NexoMinecraft.MOD_ID, "sound_stop"),
                 id -> SimplePacket.builder(stopSoundData, EntityUnit.class)
@@ -323,7 +323,7 @@ public final class NexoBuiltinHandler {
                 Location.of(NexoMinecraft.MOD_ID, "particle_spawn_data"),
                 SpawnParticlePayload::data
         );
-        this.spawnParticle = this.nexo.registerFeature(
+        this.spawnParticle = this.nexo.features().register(
                 Feature.Type.<SpawnParticlePayload, EntityUnit>packet(),
                 Location.of(NexoMinecraft.MOD_ID, "particle_spawn"),
                 id -> SimplePacket.builder(spawnParticleData, EntityUnit.class)
@@ -335,7 +335,7 @@ public final class NexoBuiltinHandler {
                 Location.of(NexoMinecraft.MOD_ID, "particle_emitter_data"),
                 SpawnEmitterPayload::data
         );
-        this.spawnEmitter = this.nexo.registerFeature(
+        this.spawnEmitter = this.nexo.features().register(
                 Feature.Type.<SpawnEmitterPayload, EntityUnit>packet(),
                 Location.of(NexoMinecraft.MOD_ID, "particle_emitter"),
                 id -> SimplePacket.builder(spawnEmitterData, EntityUnit.class)
@@ -343,7 +343,7 @@ public final class NexoBuiltinHandler {
                         .build(id)
         ).get();
 
-        this.stopEmitter = this.nexo.registerFeature(
+        this.stopEmitter = this.nexo.features().register(
                 Feature.Type.<UUID, EntityUnit>packet(),
                 Location.of(NexoMinecraft.MOD_ID, "particle_stop_emitter"),
                 id -> SimplePacket.builder(uuidData, EntityUnit.class)
@@ -355,7 +355,7 @@ public final class NexoBuiltinHandler {
                 Location.of(NexoMinecraft.MOD_ID, "chunk_worldgen_sync_data"),
                 ChunkWorldGenSyncPayload::data
         );
-        this.chunkWorldGenSync = this.nexo.registerFeature(
+        this.chunkWorldGenSync = this.nexo.features().register(
                 Feature.Type.<ChunkWorldGenSyncPayload, EntityUnit>packet(),
                 Location.of(NexoMinecraft.MOD_ID, "chunk_worldgen_sync"),
                 id -> SimplePacket.builder(chunkWorldGenSyncData, EntityUnit.class)
@@ -393,7 +393,7 @@ public final class NexoBuiltinHandler {
             @NotNull Location location,
             @NotNull Function<Feature.@NotNull Identity<?>, @NotNull D> factory
     ) {
-        return this.nexo.registerFeature(Feature.Type.data(), location, factory);
+        return this.nexo.features().register(Feature.Type.data(), location, factory);
     }
 
 }

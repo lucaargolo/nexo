@@ -37,7 +37,7 @@ public class SimpleBlock extends BlockBase {
     @Override
     public @Nullable ItemBase item() {
         if (this.item == null) {
-            this.item = this.nexo().getFeature(Type.ITEM, this.location());
+            this.item = this.nexo().features().get(Type.ITEM, this.location());
         }
         return this.item.orElse(null);
     }
@@ -45,7 +45,7 @@ public class SimpleBlock extends BlockBase {
     @Override
     public @Nullable LootBase loot() {
         if (this.loot == null) {
-            this.loot = this.nexo().getFeature(Type.LOOT, this.location());
+            this.loot = this.nexo().features().get(Type.LOOT, this.location());
         }
         return this.loot.orElse(null);
     }

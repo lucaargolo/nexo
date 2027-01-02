@@ -68,12 +68,12 @@ public interface LootEntry {
 
     static @NotNull LootEntry item(@NotNull String vaultKey, @NotNull Feature.Identity<? extends ItemBase> item, int weight, int minCount, int maxCount) {
         Objects.requireNonNull(item, "item");
-        return unit(vaultKey, ItemUnit.class, loot -> loot.nexo().unit(item, 1), weight, minCount, maxCount);
+        return unit(vaultKey, ItemUnit.class, loot -> loot.nexo().units().create(item, 1), weight, minCount, maxCount);
     }
 
     static @NotNull LootEntry fluid(@NotNull String vaultKey, @NotNull Feature.Identity<? extends FluidBase> fluid, int weight, int minAmount, int maxAmount) {
         Objects.requireNonNull(fluid, "fluid");
-        return unit(vaultKey, FluidUnit.class, loot -> loot.nexo().unit(fluid), weight, minAmount, maxAmount);
+        return unit(vaultKey, FluidUnit.class, loot -> loot.nexo().units().create(fluid), weight, minAmount, maxAmount);
     }
 
     static <U extends Unit<?>> @NotNull LootEntry unit(

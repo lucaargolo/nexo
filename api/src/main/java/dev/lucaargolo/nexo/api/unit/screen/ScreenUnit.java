@@ -106,7 +106,7 @@ public abstract class ScreenUnit<D> extends Unit<ScreenBase<D>> {
 
     public @Nullable SoundUnit playSound(@NotNull Feature.Identity<? extends SoundBase> sound, float volume, float pitch) {
         SoundBase resolved = sound.orElse(null);
-        return resolved != null ? nexo.playSound(sound, resolved.channel(), volume, pitch, false) : null;
+        return resolved != null ? nexo.sounds().play(sound, resolved.channel(), volume, pitch, false) : null;
     }
 
     public @Nullable SoundUnit playSound(@NotNull Feature.Identity<? extends SoundBase> sound) {

@@ -69,7 +69,7 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
         this.nexo.clearResourceCache();
         TextureManager manager = Minecraft.getInstance().getTextureManager();
         imagesToRegister.forEach((location, data) -> {
-            Image reloaded = this.nexo.load(Resource.Type.IMAGE, location);
+            Image reloaded = this.nexo.resources().load(Resource.Type.IMAGE, location);
             registerTexture(manager, location, reloaded != null ? reloaded.data() : data);
         });
 
@@ -156,7 +156,7 @@ public final class MinecraftAtlasHandler implements PreparableReloadListener {
             ResourceLocation id = NexoMinecraft.rl(location.withoutExtension());
             NativeImage image = null;
             try {
-                Resource<Image> resource = nexo.getResource(Resource.Type.IMAGE, location);
+                Resource<Image> resource = nexo.resources().get(Resource.Type.IMAGE, location);
                 byte[] data = resource != null ? resource.data() : null;
                 if (data == null && isImageResource(texture.right())) {
                     data = ((Resource<?>) texture.right()).data();

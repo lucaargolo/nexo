@@ -99,7 +99,7 @@ public final class ClientMinecraftUniverse implements Universe, DataModifierTarg
     public @NotNull List<@NotNull DataBase<?>> data() {
         List<@NotNull DataBase<?>> list = new ArrayList<>();
         for (Location location : this.values.keySet()) {
-            DataBase<?> data = this.nexo.getFeature(Feature.Type.data(), location).orElse(null);
+            DataBase<?> data = this.nexo.features().get(Feature.Type.data(), location).orElse(null);
             if (data != null) {
                 list.add(data);
             }
@@ -224,7 +224,7 @@ public final class ClientMinecraftUniverse implements Universe, DataModifierTarg
                     : MinecraftDataModifiers.Store.EMPTY;
             return;
         }
-        DataBase<?> dataBase = this.nexo.getFeature(Feature.Type.data(), payload.location()).orElse(null);
+        DataBase<?> dataBase = this.nexo.features().get(Feature.Type.data(), payload.location()).orElse(null);
         Object decoded = dataBase != null && payload.encoded() != null ? dataBase.read(ByteBuffer.wrap(payload.encoded())) : null;
         if (decoded == null) {
             this.values.remove(payload.location());

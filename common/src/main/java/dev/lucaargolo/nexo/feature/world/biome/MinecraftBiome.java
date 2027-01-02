@@ -119,7 +119,7 @@ public class MinecraftBiome extends BiomeBase {
             return null;
         }
         SoundBase sound = MinecraftFeature.SOUND.convert((NexoMinecraft) nexo(), holder.value());
-        return nexo().unit(sound.identity());
+        return nexo().units().create(sound.identity());
     }
 
     @Override

@@ -93,7 +93,7 @@ public abstract class MinecraftRenderingHandler {
     }
 
     public void init() {
-        nexo.on(FeatureRegisteredEvent.class, Event.Priority.NORMAL, event -> {
+        nexo.events().on(FeatureRegisteredEvent.class, Event.Priority.NORMAL, event -> {
             Feature<?, ?> feature = event.value();
             if (MinecraftFeature.isMinecraft(feature)) {
                 if (feature instanceof BlockBase block && MinecraftFluid.entry(nexo, feature.location()) != null) {
@@ -211,7 +211,7 @@ public abstract class MinecraftRenderingHandler {
         boolean drawn;
         try (DynamicMinecraftGraphics3D graphics = new DynamicMinecraftGraphics3D(this.nexo, poses, buffers, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY)) {
             graphics.depthMode(DepthMode.ENABLED);
-            this.nexo.emit(new WorldRenderEvent(world, graphics, cameraPos, tickDelta));
+            this.nexo.events().emit(new WorldRenderEvent(world, graphics, cameraPos, tickDelta));
             drawn = graphics.hasDrawn();
         }
         if (drawn) {

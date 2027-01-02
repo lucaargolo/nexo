@@ -89,7 +89,7 @@ public final class ColorData extends DataBase<Color> {
     }
 
     public static @NotNull Identity<ColorData> get(@NotNull Nexo nexo) {
-        return Nexo.<Identity<ColorData>>type(Identity.class).cast(nexo.getFeature(Type.data(), LOCATION));
+        return Nexo.<Identity<ColorData>>type(Identity.class).cast(nexo.features().get(Type.data(), LOCATION));
     }
 
 }

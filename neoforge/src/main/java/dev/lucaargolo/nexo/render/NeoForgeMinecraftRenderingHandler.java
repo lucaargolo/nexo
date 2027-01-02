@@ -173,7 +173,7 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
         if (entry == null) {
             return;
         }
-        FluidBase fluid = this.nexo.getFeature(Feature.Type.FLUID, block.location()).orElse(null);
+        FluidBase fluid = this.nexo.features().get(Feature.Type.FLUID, block.location()).orElse(null);
         NeoForgeMinecraftRegistryHandler registryHandler = (NeoForgeMinecraftRegistryHandler) this.nexo.getRegistryHandler();
         this.fluidTypesToRegister.add(event -> event.registerFluidType(createFluidExtensions(fluid), registryHandler.getFluidType(entry)));
         this.blockModels.put(NexoMinecraft.rl(block.location()), () -> BlockModel.fromString("{\"textures\":{\"particle\":\"minecraft:block/water_still\"}}"));
@@ -251,14 +251,14 @@ public class NeoForgeMinecraftRenderingHandler extends MinecraftRenderingHandler
 
             @Override
             public int getTintColor() {
-                FluidUnit unit = fluid != null ? NeoForgeMinecraftRenderingHandler.this.nexo.unit(fluid.identity()) : null;
+                FluidUnit unit = fluid != null ? NeoForgeMinecraftRenderingHandler.this.nexo.units().create(fluid.identity()) : null;
                 return (fluid != null && unit != null ? fluid.color(unit) : DEFAULT_WATER_TINT).argb();
             }
 
             @Override
             public int getTintColor(@NotNull FluidState state, @NotNull BlockAndTintGetter getter, @NotNull BlockPos pos) {
                 if (fluid != null) {
-                    FluidUnit unit = NeoForgeMinecraftRenderingHandler.this.nexo.unit(fluid.identity());
+                    FluidUnit unit = NeoForgeMinecraftRenderingHandler.this.nexo.units().create(fluid.identity());
                     if (unit != null) {
                         return fluid.color(unit).argb();
                     }

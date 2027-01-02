@@ -115,7 +115,7 @@ public class MinecraftBlock extends BlockBase {
         List<Feature.@NotNull Identity<? extends DataBase<?>>> initialData = new ArrayList<>();
         for (Property<?> property : block.getStateDefinition().getProperties()) {
             Location location = NexoMinecraft.id(holder).withPath(l -> l.path() + "/" + property.getName());
-            Feature.Identity<DataBase<?>> data = nexo.registerFeature(Type.data(), location, id -> MinecraftPropertyData.of(id, property, defaultState::getValue));
+            Feature.Identity<DataBase<?>> data = nexo.features().register(Type.data(), location, id -> MinecraftPropertyData.of(id, property, defaultState::getValue));
             initialData.add(data);
         }
         this.initialData = List.copyOf(initialData);
@@ -231,7 +231,7 @@ public class MinecraftBlock extends BlockBase {
             return null;
         }
         SoundBase sound = MinecraftFeature.SOUND.convert(this.nexo, event);
-        return this.nexo.unit(sound.identity(), soundType.getVolume(), soundType.getPitch());
+        return this.nexo.units().create(sound.identity(), soundType.getVolume(), soundType.getPitch());
     }
 
     @Override

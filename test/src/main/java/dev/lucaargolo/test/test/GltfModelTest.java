@@ -47,7 +47,7 @@ public final class GltfModelTest {
         registerBlock(nexo, category, BLOCK_GLTF_VERTEX_COLORS, model(nexo, NexoTestMod.id("models/gltf/gltf_vertex_colors.gltf")));
         registerBlock(nexo, category, BLOCK_GLTF_BINARY, model(nexo, NexoTestMod.id("models/gltf/gltf_binary.glb")));
 
-        if (nexo.getPlatform().is("minecraft")) {
+        if (nexo.platform().is("minecraft")) {
             registerBlock(nexo, category, BLOCK_GLTF_MINECRAFT_TEXTURE, model(nexo, NexoTestMod.id("models/gltf/gltf_minecraft_texture.gltf")));
             registerBlock(nexo, category, BLOCK_GLTF_MINECRAFT_MIXED, model(nexo, NexoTestMod.id("models/gltf/gltf_minecraft_mixed.gltf")));
         }
@@ -56,7 +56,7 @@ public final class GltfModelTest {
 
         // Portable glTF/GLB tests
         Location blocksTestId = NexoTestMod.id("gltf_model_blocks");
-        nexo.registerFeature(Feature.Type.TEST, blocksTestId, id -> SimpleTest.client()
+        nexo.features().register(Feature.Type.TEST, blocksTestId, id -> SimpleTest.client()
                 .resolution(400, 160)
                 .onClient(ctx -> {
                     int[] xs = {-3, -1, 1, 3};
@@ -82,7 +82,7 @@ public final class GltfModelTest {
                 .build(id));
 
         Location itemsUiTestId = NexoTestMod.id("gltf_model_items_ui");
-        nexo.registerFeature(Feature.Type.TEST, itemsUiTestId, id -> SimpleTest.client()
+        nexo.features().register(Feature.Type.TEST, itemsUiTestId, id -> SimpleTest.client()
                 .resolution(192, 64)
                 .onClient(ctx -> {
                     ctx.setFov(70.0F);
@@ -94,7 +94,7 @@ public final class GltfModelTest {
                         ctx.runCommand("item replace entity @p hotbar." + i + " with " + PORTABLE_BLOCKS.get(i));
                     }
                     ctx.waitTicks(2);
-                    ctx.openScreen(Objects.requireNonNull(ctx.nexo().unit(portableItemsScreen)));
+                    ctx.openScreen(Objects.requireNonNull(ctx.nexo().units().create(portableItemsScreen)));
                     ctx.waitUntil(() -> ctx.screen() != null);
                     ctx.waitTicks(1);
                     ctx.waitFrames(6);
@@ -106,11 +106,11 @@ public final class GltfModelTest {
                 .build(id));
 
         // Minecraft-specific glTF tests
-        if (nexo.getPlatform().is("minecraft")) {
+        if (nexo.platform().is("minecraft")) {
             Feature.Identity<ScreenBase<Text>> minecraftItemsScreen = ModelTestHelper.registerItemsScreen(nexo, NexoTestMod.id("gltf_minecraft_items_screen"), 2);
 
             Location mcBlocksTestId = NexoTestMod.id("gltf_model_minecraft_blocks");
-            nexo.registerFeature(Feature.Type.TEST, mcBlocksTestId, id -> SimpleTest.client()
+            nexo.features().register(Feature.Type.TEST, mcBlocksTestId, id -> SimpleTest.client()
                     .resolution(240, 160)
                     .onClient(ctx -> {
                         int[] xs = {-1, 1};
@@ -136,7 +136,7 @@ public final class GltfModelTest {
                     .build(id));
 
             Location mcItemsUiTestId = NexoTestMod.id("gltf_model_minecraft_items_ui");
-            nexo.registerFeature(Feature.Type.TEST, mcItemsUiTestId, id -> SimpleTest.client()
+            nexo.features().register(Feature.Type.TEST, mcItemsUiTestId, id -> SimpleTest.client()
                     .resolution(128, 64)
                     .onClient(ctx -> {
                         ctx.setFov(70.0F);
@@ -148,7 +148,7 @@ public final class GltfModelTest {
                             ctx.runCommand("item replace entity @p hotbar." + i + " with " + MINECRAFT_BLOCKS.get(i));
                         }
                         ctx.waitTicks(2);
-                        ctx.openScreen(Objects.requireNonNull(ctx.nexo().unit(minecraftItemsScreen)));
+                        ctx.openScreen(Objects.requireNonNull(ctx.nexo().units().create(minecraftItemsScreen)));
                         ctx.waitUntil(() -> ctx.screen() != null);
                         ctx.waitTicks(1);
                         ctx.waitFrames(6);

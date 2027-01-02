@@ -126,11 +126,11 @@ public abstract class Feature<T extends Feature<T, U>, U extends Unit<T>> {
     }
 
     public final @NotNull Set<@NotNull Tag> tags() {
-        return nexo().getTags(identity());
+        return nexo().features().tags(identity());
     }
 
     public final boolean is(@NotNull Tag tag) {
-        return nexo().isTagged(identity(), tag);
+        return nexo().features().isTagged(identity(), tag);
     }
 
     public enum Status {

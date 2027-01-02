@@ -28,9 +28,9 @@ public final class ItemPropertyTest {
         Key<Key.ItemRarity> rare = Objects.requireNonNull(nexo.minecraft().v1211().itemRarities().rare());
 
         Location copiedItemId = NexoTestMod.id("copied_netherite_item");
-        Feature.Identity<ItemBase> copiedItemRef = nexo.registerFeature(Feature.Type.ITEM, copiedItemId, id -> new SimpleItem(id, (Resource<Model>) null, category, netheriteIngotRef));
+        Feature.Identity<ItemBase> copiedItemRef = nexo.features().register(Feature.Type.ITEM, copiedItemId, id -> new SimpleItem(id, (Resource<Model>) null, category, netheriteIngotRef));
         Location customItemId = NexoTestMod.id("custom_property_item");
-        Feature.Identity<ItemBase> customItemRef = nexo.registerFeature(Feature.Type.ITEM, customItemId, id -> new SimpleItem(id, (Resource<Model>) null, category, netheriteIngotRef) {
+        Feature.Identity<ItemBase> customItemRef = nexo.features().register(Feature.Type.ITEM, customItemId, id -> new SimpleItem(id, (Resource<Model>) null, category, netheriteIngotRef) {
             @Override
             public int maxAmount() {
                 return 1;
@@ -47,7 +47,7 @@ public final class ItemPropertyTest {
             }
         });
         Location durableItemId = NexoTestMod.id("durable_property_item");
-        Feature.Identity<ItemBase> durableItemRef = nexo.registerFeature(Feature.Type.ITEM, durableItemId, id -> new SimpleItem(id, (Resource<Model>) null, category) {
+        Feature.Identity<ItemBase> durableItemRef = nexo.features().register(Feature.Type.ITEM, durableItemId, id -> new SimpleItem(id, (Resource<Model>) null, category) {
             @Override
             public int durability() {
                 return 250;
@@ -55,7 +55,7 @@ public final class ItemPropertyTest {
         });
 
         Location testId = NexoTestMod.id("item_property");
-        nexo.registerFeature(Feature.Type.TEST, testId, id -> SimpleTest.server()
+        nexo.features().register(Feature.Type.TEST, testId, id -> SimpleTest.server()
                 .onServer(test -> {
                     var items = nexo.minecraft().v1211().items();
                     var rarities = nexo.minecraft().v1211().itemRarities();
@@ -94,11 +94,11 @@ public final class ItemPropertyTest {
                     TestAssertions.assertEquals(1, customItem.maxAmount(), "custom item maxAmount");
                     TestAssertions.assertEquals(rare, customItem.rarity(), "custom item rarity");
                     TestAssertions.assertEquals(bucket, customItem.remainder(), "custom item remainder");
-                    ItemUnit customUnit = Objects.requireNonNull(nexo.unit(customItemRef));
+                    ItemUnit customUnit = Objects.requireNonNull(nexo.units().create(customItemRef));
                     TestAssertions.assertEquals(1, customUnit.maxAmount(), "custom item unit maxAmount");
 
                     TestAssertions.assertEquals(250, durableItem.durability(), "durable item durability");
-                    ItemUnit durableUnit = Objects.requireNonNull(nexo.unit(durableItemRef));
+                    ItemUnit durableUnit = Objects.requireNonNull(nexo.units().create(durableItemRef));
                     TestAssertions.assertEquals(1, durableUnit.maxAmount(), "durable item unit maxAmount");
                 })
                 .build(id));

@@ -393,7 +393,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
 
     private void sampleShape(@NotNull EmitterBase.Shape shape, @NotNull SplittableRandom random, @NotNull Vector3d outOffset, @NotNull Vector3d outDir) {
         if (shape instanceof EmitterBase.Shape.MeshSurface(var modelLocation)) {
-            Resource<Model> resource = nexo.getResource(Resource.Type.MODEL, modelLocation, nexo.minecraft().v1211());
+            Resource<Model> resource = nexo.resources().get(Resource.Type.MODEL, modelLocation, nexo.minecraft().v1211());
             if (resource != null) {
                 Model model = resource.value();
                 List<Mesh> meshes = model.meshes();
@@ -900,7 +900,7 @@ public class ClientMinecraftParticleHandler extends MinecraftParticleHandler {
                 return false;
             }
 
-            ParticleBase particleFeature = nexo.getFeature(Feature.Type.PARTICLE, config.particle()).orElse(null);
+            ParticleBase particleFeature = nexo.features().get(Feature.Type.PARTICLE, config.particle()).orElse(null);
             if (particleFeature != null) {
                 int toSpawn = 0;
                 if (config.rateOverTime() > 0.0F) {

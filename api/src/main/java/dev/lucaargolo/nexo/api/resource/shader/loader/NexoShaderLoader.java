@@ -38,7 +38,7 @@ public final class NexoShaderLoader implements ResourceLoader.Standalone<Shader>
 
         Location base = path.withoutExtension();
         Location siblingPath = base.withPathSuffix(isVertex ? ".fsh" : ".vsh");
-        byte[] siblingData = nexo.loadResource(siblingPath);
+        byte[] siblingData = nexo.resources().read(siblingPath);
         if (siblingData == null) {
             throw new IllegalArgumentException("Missing sibling shader stage " + siblingPath + " for " + path);
         }

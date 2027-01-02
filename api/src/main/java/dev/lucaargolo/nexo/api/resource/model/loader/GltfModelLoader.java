@@ -53,7 +53,7 @@ public final class GltfModelLoader implements ResourceLoader.Standalone<Model> {
         Set<String> externalImageUris = new HashSet<>();
         for (GltfReference reference : asset.getReferences()) {
             Location resource = path.resolve(reference.getUri());
-            byte[] referencedData = nexo.loadResource(resource);
+            byte[] referencedData = nexo.resources().read(resource);
             if (referencedData == null) {
                 if (reference.getName().startsWith("image")) {
                     externalImageUris.add(reference.getUri());

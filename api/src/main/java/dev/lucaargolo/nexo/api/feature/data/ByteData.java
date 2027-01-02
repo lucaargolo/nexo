@@ -48,7 +48,7 @@ public final class ByteData extends DataBase<Byte> {
     }
 
     public static @NotNull Identity<ByteData> get(@NotNull Nexo nexo) {
-        return Nexo.<Identity<ByteData>>type(Identity.class).cast(nexo.getFeature(Type.data(), LOCATION));
+        return Nexo.<Identity<ByteData>>type(Identity.class).cast(nexo.features().get(Type.data(), LOCATION));
     }
 
 }

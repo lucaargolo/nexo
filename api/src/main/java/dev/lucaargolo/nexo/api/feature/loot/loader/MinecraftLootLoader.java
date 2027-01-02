@@ -507,7 +507,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader.Platform<Fun
                 if (policy == Resource.Policy.STRICT) {
                     throw new IllegalArgumentException("Unknown Minecraft loot item '" + requested + "' in " + path);
                 }
-                nexo.getLogger().debug("Skipping unknown Minecraft loot item '{}' in {}", requested, path);
+                nexo.logger().debug("Skipping unknown Minecraft loot item '{}' in {}", requested, path);
                 return null;
             }
             return new EntrySpec(weight, condition, (loot, world, random, simulate) ->
@@ -540,7 +540,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader.Platform<Fun
             Feature.Tag tag = platform.tag(Feature.Type.ITEM, requested);
             boolean expand = entryObj.has("expand") && entryObj.get("expand").getAsBoolean();
             SimpleLoot.GenerateAction action = (loot, world, random, simulate) -> {
-                Collection<ItemBase> items = nexo.getFeatures(Feature.Type.ITEM, tag);
+                Collection<ItemBase> items = nexo.features().all(Feature.Type.ITEM, tag);
                 if (items.isEmpty()) {
                     return false;
                 }
@@ -2320,7 +2320,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader.Platform<Fun
         if (target == null) {
             return false;
         }
-        ItemUnit unit = nexo.unit(stack.item(), stack.count());
+        ItemUnit unit = nexo.units().create(stack.item(), stack.count());
         if (unit == null) {
             return false;
         }
@@ -3415,7 +3415,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader.Platform<Fun
     }
 
     private static @Nullable ItemUnit materializeStack(@NotNull Nexo nexo, @NotNull MutableStack stack) {
-        ItemUnit unit = nexo.unit(stack.item(), Math.max(1, stack.count()));
+        ItemUnit unit = nexo.units().create(stack.item(), Math.max(1, stack.count()));
         if (unit == null) {
             return null;
         }
@@ -3690,7 +3690,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader.Platform<Fun
         if (resolved.isPresent() || !"minecraft".equals(location.namespace())) {
             return resolved;
         }
-        return platform.nexo().getFeature(type, location);
+        return platform.nexo().features().get(type, location);
     }
 
     private static @NotNull String normalizeId(@NotNull String raw) {
@@ -4107,16 +4107,16 @@ public abstract class MinecraftLootLoader implements ResourceLoader.Platform<Fun
         if (sourceFeature == null) {
             return null;
         }
-        ItemUnit empty = nexo.unit(platform.feature(Feature.Type.ITEM, Location.of("minecraft", "air")), 0);
+        ItemUnit empty = nexo.units().create(platform.feature(Feature.Type.ITEM, Location.of("minecraft", "air")), 0);
         if (empty != null) {
-            ItemUnit input = nexo.unit(sourceFeature.identity(), 1);
+            ItemUnit input = nexo.units().create(sourceFeature.identity(), 1);
             if (input != null) {
-                for (RecipeBase recipe : nexo.getFeatures(Feature.Type.RECIPE)) {
+                for (RecipeBase recipe : nexo.features().all(Feature.Type.RECIPE)) {
                     if (!recipe.has(SmeltingRole.class) && !recipe.is(SMELTING_RECIPE_TAG)) {
                         continue;
                     }
                     SmeltVaults vaults = new SmeltVaults(empty, input);
-                    RecipeUnit unit = nexo.unit(recipe.identity(), vaults);
+                    RecipeUnit unit = nexo.units().create(recipe.identity(), vaults);
                     if (unit == null) {
                         continue;
                     }
@@ -4290,7 +4290,7 @@ public abstract class MinecraftLootLoader implements ResourceLoader.Platform<Fun
         private @NotNull List<@NotNull EntrySpec> expand(int weight, @NotNull LootCondition condition) {
             Nexo resolvedNexo = this.nexo;
             List<StackModifier> resolvedModifiers = this.modifiers;
-            Collection<ItemBase> items = resolvedNexo.getFeatures(Feature.Type.ITEM, this.tag);
+            Collection<ItemBase> items = resolvedNexo.features().all(Feature.Type.ITEM, this.tag);
             if (items.isEmpty()) {
                 return List.of();
             }

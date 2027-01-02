@@ -36,22 +36,22 @@ public final class FeatureDeferredTest {
 
     public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
         Location deferredBlockId = NexoTestMod.id("deferred_lifecycle_block");
-        Feature.Identity<BlockBase> preLookup = nexo.getFeature(Feature.Type.BLOCK, deferredBlockId);
+        Feature.Identity<BlockBase> preLookup = nexo.features().get(Feature.Type.BLOCK, deferredBlockId);
         AtomicReference<BlockBase> boundInCallback = new AtomicReference<>();
         preLookup.onBind(boundInCallback::set);
 
-        Feature.Identity<SimpleBlock> registered = nexo.registerFeature(Feature.Type.BLOCK, deferredBlockId, id -> new SimpleBlock(id, null));
+        Feature.Identity<SimpleBlock> registered = nexo.features().register(Feature.Type.BLOCK, deferredBlockId, id -> new SimpleBlock(id, null));
 
         Location lenientErrorId = NexoTestMod.id("deferred_lenient_error");
         AtomicReference<Throwable> lenientError = new AtomicReference<>();
-        Feature.Identity<BlockBase> lenientHandle = nexo.getFeature(Feature.Type.BLOCK, lenientErrorId);
+        Feature.Identity<BlockBase> lenientHandle = nexo.features().get(Feature.Type.BLOCK, lenientErrorId);
         lenientHandle.onError(lenientError::set);
-        nexo.registerFeature(Feature.Type.BLOCK, lenientErrorId, Resource.Policy.LENIENT, (id, policy) -> {
+        nexo.features().register(Feature.Type.BLOCK, lenientErrorId, Resource.Policy.LENIENT, (id, policy) -> {
             throw new IllegalStateException("Expected lenient build failure");
         });
 
         Location testId = NexoTestMod.id("feature_deferred");
-        nexo.registerFeature(Feature.Type.TEST, testId, id -> SimpleTest.server()
+        nexo.features().register(Feature.Type.TEST, testId, id -> SimpleTest.server()
                 .onServer(test -> {
                     // 1. Pre-registration lookup shares the same live Deferred handle and fires onBind
                     TestAssertions.assertEquals(Feature.Status.BOUND, preLookup.status(), "Pre-lookup deferred must be BOUND after registration");
@@ -87,7 +87,7 @@ public final class FeatureDeferredTest {
                     Location strictErrorId = NexoTestMod.id("deferred_strict_error");
                     boolean strictThrew = false;
                     try {
-                        nexo.registerFeature(Feature.Type.BLOCK, strictErrorId, Resource.Policy.STRICT, (blockId, policy) -> {
+                        nexo.features().register(Feature.Type.BLOCK, strictErrorId, Resource.Policy.STRICT, (blockId, policy) -> {
                             throw new IllegalStateException("Expected strict build failure");
                         });
                     } catch (IllegalStateException expected) {
@@ -96,7 +96,7 @@ public final class FeatureDeferredTest {
                     TestAssertions.assertTrue(strictThrew, "STRICT policy must rethrow build failure");
                     TestAssertions.assertEquals(
                             Feature.Status.ERRORED,
-                            nexo.getFeature(Feature.Type.BLOCK, strictErrorId).status(),
+                            nexo.features().get(Feature.Type.BLOCK, strictErrorId).status(),
                             "STRICT failing feature must be marked ERRORED"
                     );
 
@@ -107,21 +107,21 @@ public final class FeatureDeferredTest {
                     TestAssertions.assertEquals(Feature.Status.BOUND, plains.status(), "Plains biome must be BOUND during server test");
 
                     // 7. Unbound Feature.Identity arguments return null/false/empty/no-op without throwing
-                    Feature.Identity<ItemBase> missingItem = nexo.getFeature(Feature.Type.ITEM, NexoTestMod.id("nonexistent_item"));
-                    Feature.Identity<SoundBase> missingSound = nexo.getFeature(Feature.Type.SOUND, NexoTestMod.id("nonexistent_sound"));
-                    Feature.Identity<ParticleBase> missingParticle = nexo.getFeature(Feature.Type.PARTICLE, NexoTestMod.id("nonexistent_particle"));
-                    Feature.Identity<BiomeBase> missingBiome = nexo.getFeature(Feature.Type.BIOME, NexoTestMod.id("nonexistent_biome"));
-                    Feature.Identity<StructureBase> missingStructure = nexo.getFeature(Feature.Type.STRUCTURE, NexoTestMod.id("nonexistent_structure"));
-                    Feature.Identity<DecorationBase> missingDecoration = nexo.getFeature(Feature.Type.DECORATION, NexoTestMod.id("nonexistent_decoration"));
-                    Feature.Identity<LootBase> missingLoot = nexo.getFeature(Feature.Type.LOOT, NexoTestMod.id("nonexistent_loot"));
+                    Feature.Identity<ItemBase> missingItem = nexo.features().get(Feature.Type.ITEM, NexoTestMod.id("nonexistent_item"));
+                    Feature.Identity<SoundBase> missingSound = nexo.features().get(Feature.Type.SOUND, NexoTestMod.id("nonexistent_sound"));
+                    Feature.Identity<ParticleBase> missingParticle = nexo.features().get(Feature.Type.PARTICLE, NexoTestMod.id("nonexistent_particle"));
+                    Feature.Identity<BiomeBase> missingBiome = nexo.features().get(Feature.Type.BIOME, NexoTestMod.id("nonexistent_biome"));
+                    Feature.Identity<StructureBase> missingStructure = nexo.features().get(Feature.Type.STRUCTURE, NexoTestMod.id("nonexistent_structure"));
+                    Feature.Identity<DecorationBase> missingDecoration = nexo.features().get(Feature.Type.DECORATION, NexoTestMod.id("nonexistent_decoration"));
+                    Feature.Identity<LootBase> missingLoot = nexo.features().get(Feature.Type.LOOT, NexoTestMod.id("nonexistent_loot"));
                     Feature.Identity<DataBase<Integer>> missingData = Feature.Identity.unbound(Feature.Type.DATA, NexoTestMod.id("nonexistent_data"));
 
-                    TestAssertions.assertTrue(nexo.unit(futureBlock) == null, "unit(unboundBlock) must return null");
-                    TestAssertions.assertTrue(nexo.unit(missingItem, 1) == null, "unit(unboundItem, amount) must return null");
-                    TestAssertions.assertTrue(nexo.getTags(futureBlock).isEmpty(), "getTags(unbound) must return empty set");
-                    TestAssertions.assertFalse(nexo.isTagged(futureBlock, Feature.Tag.of(NexoTestMod.id("any"))), "isTagged(unbound) must return false");
-                    TestAssertions.assertTrue(nexo.playSound(missingSound) == null, "playSound(unbound) must return null");
-                    TestAssertions.assertTrue(nexo.spawnParticle(missingParticle, new Vector3d()) == null, "spawnParticle(unbound) must return null");
+                    TestAssertions.assertTrue(nexo.units().create(futureBlock) == null, "unit(unboundBlock) must return null");
+                    TestAssertions.assertTrue(nexo.units().create(missingItem, 1) == null, "unit(unboundItem, amount) must return null");
+                    TestAssertions.assertTrue(nexo.features().tags(futureBlock).isEmpty(), "getTags(unbound) must return empty set");
+                    TestAssertions.assertFalse(nexo.features().isTagged(futureBlock, Feature.Tag.of(NexoTestMod.id("any"))), "isTagged(unbound) must return false");
+                    TestAssertions.assertTrue(nexo.sounds().play(missingSound) == null, "playSound(unbound) must return null");
+                    TestAssertions.assertTrue(nexo.particles().spawn(missingParticle, new Vector3d()) == null, "spawnParticle(unbound) must return null");
 
                     WorldUnit world = TestAssertions.assertNotNull(test.world(), "Expected active world");
                     TestAssertions.assertTrue(world.findBiome(missingBiome, new Vector3i(), 64) == null, "findBiome(unbound) must return null");

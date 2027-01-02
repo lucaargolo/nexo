@@ -9,6 +9,7 @@ import dev.lucaargolo.nexo.api.feature.packet.PacketBase;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.feature.particle.EmitterBase;
 import dev.lucaargolo.nexo.api.feature.particle.ParticleBase;
+import dev.lucaargolo.nexo.api.feature.particle.Particles;
 import dev.lucaargolo.nexo.api.unit.Unit;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
 import dev.lucaargolo.nexo.api.unit.particle.EmitterUnit;
@@ -45,7 +46,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
-public class MinecraftParticleHandler {
+public class MinecraftParticleHandler implements Particles {
 
     private static final double NORMAL_RANGE = 64.0;
     private static final double FORCE_RANGE = 512.0;
@@ -65,6 +66,69 @@ public class MinecraftParticleHandler {
 
     public @NotNull Collection<@NotNull EmitterBase> registeredEmitters() {
         return Collections.unmodifiableCollection(registeredEmitters.values());
+    }
+
+    @Override
+    public @NotNull Particles to(@NotNull PacketReceiver receiver) {
+        Objects.requireNonNull(receiver, "receiver");
+        return new Particles() {
+
+            @Override
+            public @NotNull Particles to(@NotNull PacketReceiver other) {
+                return MinecraftParticleHandler.this.to(other);
+            }
+
+            @Override
+            public @Nullable ParticleUnit spawn(
+                    @NotNull Feature.Identity<? extends ParticleBase> particle,
+                    @NotNull Vector3d pos,
+                    @NotNull Vector3d velocity,
+                    int count,
+                    @NotNull Vector3d spread,
+                    boolean force,
+                    @Nullable Consumer<ParticleUnit> configurator
+            ) {
+                ParticleBase resolved = particle.orElse(null);
+                return resolved != null ? spawnReceiver(receiver, resolved, pos, velocity, count, spread, force, configurator) : null;
+            }
+
+            @Override
+            public @Nullable EmitterUnit spawnEmitter(@NotNull Feature.Identity<? extends EmitterBase> emitter, @NotNull Vector3d pos, boolean force) {
+                EmitterBase resolved = emitter.orElse(null);
+                return resolved != null ? spawnEmitterReceiver(receiver, resolved, pos, force) : null;
+            }
+
+            @Override
+            public void clear() {
+                clearLocal();
+            }
+
+        };
+    }
+
+    @Override
+    public @Nullable ParticleUnit spawn(
+            @NotNull Feature.Identity<? extends ParticleBase> particle,
+            @NotNull Vector3d pos,
+            @NotNull Vector3d velocity,
+            int count,
+            @NotNull Vector3d spread,
+            boolean force,
+            @Nullable Consumer<ParticleUnit> configurator
+    ) {
+        ParticleBase resolved = particle.orElse(null);
+        return resolved != null ? spawnLocal(resolved, pos, velocity, count, spread, force, configurator) : null;
+    }
+
+    @Override
+    public @Nullable EmitterUnit spawnEmitter(@NotNull Feature.Identity<? extends EmitterBase> emitter, @NotNull Vector3d pos, boolean force) {
+        EmitterBase resolved = emitter.orElse(null);
+        return resolved != null ? spawnEmitterLocal(resolved, pos) : null;
+    }
+
+    @Override
+    public void clear() {
+        clearLocal();
     }
 
     public void init() {}
@@ -137,14 +201,14 @@ public class MinecraftParticleHandler {
             return null;
         }
         if (receiver == PacketReceiver.server()) {
-            nexo.getLogger().error("Cannot send particle {} from client to server", particle.location());
+            nexo.logger().error("Cannot send particle {} from client to server", particle.location());
             return null;
         }
 
         long seed = ThreadLocalRandom.current().nextLong();
         MinecraftParticleUnit sampleUnit = buildSampleUnit(null, particle, pos, velocity, seed, configurator);
         ParticleSpawnEvent event = new ParticleSpawnEvent(sampleUnit);
-        if (nexo.emit(event) == null) {
+        if (nexo.events().emit(event) == null) {
             return null;
         }
 
@@ -208,7 +272,7 @@ public class MinecraftParticleHandler {
         if (!level.isClientSide() && level instanceof ServerLevel serverLevel) {
             MinecraftParticleUnit sampleUnit = buildSampleUnit(level, particle, pos, velocity, seed, configurator);
             ParticleSpawnEvent event = new ParticleSpawnEvent(sampleUnit);
-            if (nexo.emit(event) == null) {
+            if (nexo.events().emit(event) == null) {
                 return null;
             }
 
@@ -324,7 +388,7 @@ public class MinecraftParticleHandler {
         Objects.requireNonNull(emitter, "emitter");
         Objects.requireNonNull(pos, "pos");
         if (receiver == PacketReceiver.server()) {
-            nexo.getLogger().error("Cannot send particle emitter from client to server");
+            nexo.logger().error("Cannot send particle emitter from client to server");
             return null;
         }
         UUID id = UUID.randomUUID();
@@ -354,7 +418,7 @@ public class MinecraftParticleHandler {
         if (!nexo.getSide().isClient()) {
             return;
         }
-        ParticleBase particle = nexo.getFeature(Feature.Type.PARTICLE, payload.particle()).orElse(null);
+        ParticleBase particle = nexo.features().get(Feature.Type.PARTICLE, payload.particle()).orElse(null);
         if (particle == null) {
             return;
         }
@@ -379,9 +443,9 @@ public class MinecraftParticleHandler {
         if (!nexo.getSide().isClient()) {
             return;
         }
-        EmitterBase emitter = nexo.getFeature(Feature.Type.EMITTER, payload.emitter()).orElse(null);
+        EmitterBase emitter = nexo.features().get(Feature.Type.EMITTER, payload.emitter()).orElse(null);
         if (emitter == null) {
-            nexo.getLogger().warn("Received unknown particle emitter {}", payload.emitter());
+            nexo.logger().warn("Received unknown particle emitter {}", payload.emitter());
             return;
         }
         addClientEmitter(payload.id(), emitter, payload.pos(), payload.attachedEntityId(), payload.force());
@@ -450,7 +514,7 @@ public class MinecraftParticleHandler {
                     );
             MinecraftParticleUnit unit = buildSampleUnit(level, particle, spawnPos, velocity, random.nextLong(), configurator);
             ParticleSpawnEvent event = new ParticleSpawnEvent(unit);
-            if (nexo.emit(event) == null) {
+            if (nexo.events().emit(event) == null) {
                 continue;
             }
             if (particle instanceof MinecraftParticle) {
@@ -489,7 +553,7 @@ public class MinecraftParticleHandler {
     private void sendSpawnPacket(@NotNull PacketReceiver receiver, @NotNull SpawnParticlePayload payload) {
         PacketBase<SpawnParticlePayload, EntityUnit> packet = this.nexo.getBuiltinHandler().spawnParticle();
         if (packet != null) {
-            var unit = this.nexo.unit(packet.identity(), payload);
+            var unit = this.nexo.units().create(packet.identity(), payload);
             if (unit != null) {
                 unit.send(receiver);
             }
@@ -499,7 +563,7 @@ public class MinecraftParticleHandler {
     private void sendEmitterPacket(@NotNull PacketReceiver receiver, @NotNull SpawnEmitterPayload payload) {
         PacketBase<SpawnEmitterPayload, EntityUnit> packet = this.nexo.getBuiltinHandler().spawnEmitter();
         if (packet != null) {
-            var unit = this.nexo.unit(packet.identity(), payload);
+            var unit = this.nexo.units().create(packet.identity(), payload);
             if (unit != null) {
                 unit.send(receiver);
             }
@@ -509,7 +573,7 @@ public class MinecraftParticleHandler {
     private void sendStopEmitterPacket(@NotNull PacketReceiver receiver, @NotNull UUID id) {
         PacketBase<UUID, EntityUnit> packet = this.nexo.getBuiltinHandler().stopEmitter();
         if (packet != null) {
-            var unit = this.nexo.unit(packet.identity(), id);
+            var unit = this.nexo.units().create(packet.identity(), id);
             if (unit != null) {
                 unit.send(receiver);
             }

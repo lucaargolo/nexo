@@ -56,17 +56,17 @@ public abstract class VersionedMinecraftPlatformImpl implements MinecraftPlatfor
     @Override
     public <T extends Feature<T, U>, U extends Unit<T>> @NotNull Feature.Identity<T> feature(@NotNull Feature.Type<T, U> type, @NotNull Location location) {
         if (!"minecraft".equals(location.namespace())) {
-            return this.nexo.getFeature(type, location);
+            return this.nexo.features().get(type, location);
         }
         Map<String, String> map = featureMap().get(type);
         String resolved = map == null ? null : map.get(location.path());
         if (resolved == null) {
             if (map == null) {
-                return this.nexo.getFeature(type, location);
+                return this.nexo.features().get(type, location);
             }
             return Feature.Identity.unbound(type, location);
         }
-        return this.nexo.getFeature(type, Location.of("minecraft", resolved));
+        return this.nexo.features().get(type, Location.of("minecraft", resolved));
     }
 
     @Override

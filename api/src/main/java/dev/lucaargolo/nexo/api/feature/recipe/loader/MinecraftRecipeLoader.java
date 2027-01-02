@@ -890,7 +890,7 @@ public abstract class MinecraftRecipeLoader
             if (policy == Resource.Policy.STRICT) {
                 throw new IllegalArgumentException("Unknown Minecraft item '" + requested + "' in " + path);
             }
-            nexo.getLogger().debug("Skipping unknown Minecraft item '{}' in {}", requested, path);
+            nexo.logger().debug("Skipping unknown Minecraft item '{}' in {}", requested, path);
             return null;
         }
         return Ingredient.item(identity);
@@ -923,7 +923,7 @@ public abstract class MinecraftRecipeLoader
             if (policy == Resource.Policy.STRICT) {
                 throw new IllegalArgumentException("Unknown Minecraft result item '" + requested + "' in " + path);
             }
-            nexo.getLogger().debug("Skipping recipe {} with unknown Minecraft result item '{}'", path, requested);
+            nexo.logger().debug("Skipping recipe {} with unknown Minecraft result item '{}'", path, requested);
             return null;
         }
         return new ResultSpec(identity, count, List.of());
@@ -1070,7 +1070,7 @@ public abstract class MinecraftRecipeLoader
                 if (policy == Resource.Policy.STRICT) {
                     throw new IllegalArgumentException("Unknown data component '" + location + "' in " + path);
                 }
-                nexo.getLogger().debug("Skipping unknown data component '{}' in {}", location, path);
+                nexo.logger().debug("Skipping unknown data component '{}' in {}", location, path);
                 continue;
             }
             if (!removal && location.equals(POTION_CONTENTS) && hasPotionsPredicate(entry.getValue())) {
@@ -1078,7 +1078,7 @@ public abstract class MinecraftRecipeLoader
                     List<Location> potions = parsePotionsPredicate(entry.getValue(), path);
                     predicates.add(new ComponentPredicate(identity, null, potions));
                 } catch (IllegalArgumentException exception) {
-                    nexo.getLogger().debug("Skipping unsupported data component predicate '{}' in {}", location, path);
+                    nexo.logger().debug("Skipping unsupported data component predicate '{}' in {}", location, path);
                 }
                 continue;
             }
@@ -1089,7 +1089,7 @@ public abstract class MinecraftRecipeLoader
                 try {
                     value = deserializeComponent(identity, entry.getValue(), location, path);
                 } catch (IllegalArgumentException exception) {
-                    nexo.getLogger().debug("Skipping unsupported data component predicate '{}' in {}", location, path);
+                    nexo.logger().debug("Skipping unsupported data component predicate '{}' in {}", location, path);
                     continue;
                 }
             }
@@ -1231,7 +1231,7 @@ public abstract class MinecraftRecipeLoader
                 if (policy == Resource.Policy.STRICT) {
                     throw new IllegalArgumentException("Unknown data component '" + location + "' in " + path);
                 }
-                nexo.getLogger().debug("Skipping unknown data component '{}' in {}", location, path);
+                nexo.logger().debug("Skipping unknown data component '{}' in {}", location, path);
                 continue;
             }
             if (removal) {
@@ -1277,12 +1277,12 @@ public abstract class MinecraftRecipeLoader
     private static @Nullable ItemUnit createResultItem(@NotNull Nexo nexo, @NotNull ResultSpec result, @Nullable ItemUnit source, int count) {
         Feature.Identity<ItemBase> item = result.item();
         if (item != null) {
-            return nexo.unit(item, count);
+            return nexo.units().create(item, count);
         }
         if (source == null) {
             return null;
         }
-        return nexo.unit(source.feature().identity(), count);
+        return nexo.units().create(source.feature().identity(), count);
     }
 
     private static void applyResultPatches(@NotNull ItemUnit crafted, @NotNull ResultSpec result) {
@@ -1920,7 +1920,7 @@ public abstract class MinecraftRecipeLoader
         if (extracted <= 0 || remainder == null) {
             return;
         }
-        ItemUnit remainderUnit = nexo.unit(remainder.identity(), 1);
+        ItemUnit remainderUnit = nexo.units().create(remainder.identity(), 1);
         if (remainderUnit == null) {
             return;
         }
@@ -2219,7 +2219,7 @@ public abstract class MinecraftRecipeLoader
         if (resolved.isPresent() || !"minecraft".equals(location.namespace())) {
             return resolved;
         }
-        return nexo.getFeature(type, location);
+        return nexo.features().get(type, location);
     }
 
     private static @Nullable Vault.Grid<ItemUnit> findInputGrid(@NotNull RecipeUnit recipe) {

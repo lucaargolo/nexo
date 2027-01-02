@@ -112,7 +112,7 @@ public class BlockItem extends ItemBase {
         }
 
         protected static @Nullable BlockUnit block(@NotNull ItemUnit unit) {
-            return unit.role() instanceof BlockItemRole(BlockBase block) ? unit.nexo().unit(block.identity()) : null;
+            return unit.role() instanceof BlockItemRole(BlockBase block) ? unit.nexo().units().create(block.identity()) : null;
         }
     }
 

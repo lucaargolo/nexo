@@ -36,9 +36,9 @@ public final class ScreenTest {
 
     public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
         Location tagDataId = NexoTestMod.id("screen_item_tag");
-        Feature.Identity<StringData> tagData = nexo.registerFeature(Feature.Type.DATA, tagDataId, (id, policy) -> new StringData(id, ""));
+        Feature.Identity<StringData> tagData = nexo.features().register(Feature.Type.DATA, tagDataId, (id, policy) -> new StringData(id, ""));
         Location bagItemId = NexoTestMod.id("screen_test_bag");
-        Feature.Identity<SimpleItem> bagItem = nexo.registerFeature(Feature.Type.ITEM, bagItemId, (id, policy) -> new SimpleItem(id, (Resource<Model>) null, category));
+        Feature.Identity<SimpleItem> bagItem = nexo.features().register(Feature.Type.ITEM, bagItemId, (id, policy) -> new SimpleItem(id, (Resource<Model>) null, category));
 
         AtomicInteger dynamicServerOpens = new AtomicInteger();
         AtomicInteger dynamicServerCloses = new AtomicInteger();
@@ -49,7 +49,7 @@ public final class ScreenTest {
         AtomicReference<Unit<?>> dynamicClientLastOwner = new AtomicReference<>();
 
         Location dynamicScreenId = NexoTestMod.id("screen_dynamic_test");
-        Feature.Identity<ScreenBase<String>> dynamicScreen = nexo.registerFeature(Feature.Type.<String>screen(), dynamicScreenId, (id, policy) -> new ScreenBase<>(id, () -> new InventoryRole(List.of()), StringData.get(nexo)) {
+        Feature.Identity<ScreenBase<String>> dynamicScreen = nexo.features().register(Feature.Type.<String>screen(), dynamicScreenId, (id, policy) -> new ScreenBase<>(id, () -> new InventoryRole(List.of()), StringData.get(nexo)) {
             @Override
             public void onOpen(@NotNull EntityUnit entity, @NotNull String data, @Nullable Unit<?> owner) {
                 if (entity.side().isServer()) {
@@ -80,7 +80,7 @@ public final class ScreenTest {
         AtomicReference<Unit<?>> clientCloseOwner = new AtomicReference<>();
 
         Location clientScreenId = NexoTestMod.id("screen_client_test");
-        Feature.Identity<ScreenBase<String>> clientScreen = nexo.registerFeature(Feature.Type.<String>screen(), clientScreenId, (id, policy) -> new ScreenBase<>(id, StringData.get(nexo)) {
+        Feature.Identity<ScreenBase<String>> clientScreen = nexo.features().register(Feature.Type.<String>screen(), clientScreenId, (id, policy) -> new ScreenBase<>(id, StringData.get(nexo)) {
             @Override
             public void onOpen(@NotNull EntityUnit entity, @NotNull String data, @Nullable Unit<?> owner) {
                 clientOpens.incrementAndGet();
@@ -97,7 +97,7 @@ public final class ScreenTest {
         });
 
         Location lifecycleTestId = NexoTestMod.id("screen_lifecycle");
-        nexo.registerFeature(Feature.Type.TEST, lifecycleTestId, (id, policy) -> SimpleTest.multiplayer(1)
+        nexo.features().register(Feature.Type.TEST, lifecycleTestId, (id, policy) -> SimpleTest.multiplayer(1)
                 .onClient(test -> {
                     test.await("opened_inventory_item");
                     test.waitUntil(() -> {
@@ -150,7 +150,7 @@ public final class ScreenTest {
                     test.signal("closed_detached_item");
 
                     EntityUnit clientPlayer = TestAssertions.assertNotNull(test.player(), "Expected client player to be present");
-                    test.openScreen(Objects.requireNonNull(nexo.unit(clientScreen)), clientPlayer, "client-only-data");
+                    test.openScreen(Objects.requireNonNull(nexo.units().create(clientScreen)), clientPlayer, "client-only-data");
                     test.waitUntil(() -> {
                         ScreenUnit<?> screen = test.screen();
                         return screen != null && screen.feature().identity().equals(clientScreen);
@@ -189,13 +189,13 @@ public final class ScreenTest {
                         throw new AssertionError("Expected player inventory vault");
                     }
 
-                    ItemUnit bag = Objects.requireNonNull(nexo.unit(bagItem));
+                    ItemUnit bag = Objects.requireNonNull(nexo.units().create(bagItem));
                     bag.setData(tagData, "live-tag");
                     slotted.slot(0).insert(bag, 1, false);
                     ItemUnit liveBag = slotted.slot(0).get();
                     TestAssertions.assertEquals(bagItem.get(), liveBag.feature(), "Expected bag item in slot 0");
 
-                    boolean opened = Objects.requireNonNull(nexo.unit(dynamicScreen)).open(player, "bag-in-inventory", liveBag);
+                    boolean opened = Objects.requireNonNull(nexo.units().create(dynamicScreen)).open(player, "bag-in-inventory", liveBag);
                     TestAssertions.assertTrue(opened, "Expected dynamic screen to open with inventory ItemUnit owner");
                     TestAssertions.assertEquals(1, dynamicServerOpens.get(), "Dynamic screen onOpen should fire once on server");
                     TestAssertions.assertEquals("bag-in-inventory", dynamicServerLastData.get(), "Dynamic screen onOpen server data mismatch");
@@ -210,23 +210,23 @@ public final class ScreenTest {
                     TestAssertions.assertTrue(stone.isPresent(), "Expected vanilla stone block");
                     TestAssertions.assertTrue(air.isPresent(), "Expected vanilla air block");
                     Vector3i blockPos = new Vector3i(0, -63, 2);
-                    world.setBlock(blockPos, Objects.requireNonNull(nexo.unit(stone)));
+                    world.setBlock(blockPos, Objects.requireNonNull(nexo.units().create(stone)));
                     test.waitTicks(2);
                     BlockUnit blockOwner = world.getBlock(blockPos);
 
-                    boolean openedForInvalidation = Objects.requireNonNull(nexo.unit(dynamicScreen)).open(player, "block-invalidation", blockOwner);
+                    boolean openedForInvalidation = Objects.requireNonNull(nexo.units().create(dynamicScreen)).open(player, "block-invalidation", blockOwner);
                     TestAssertions.assertTrue(openedForInvalidation, "Expected dynamic screen to open for stillValid test");
                     TestAssertions.assertEquals(2, dynamicServerOpens.get(), "Dynamic screen onOpen should fire on second server open");
                     test.signal("opened_invalidation_block");
 
                     test.await("ready_for_invalidation");
-                    world.setBlock(blockPos, Objects.requireNonNull(nexo.unit(air)));
+                    world.setBlock(blockPos, Objects.requireNonNull(nexo.units().create(air)));
                     test.waitUntil(() -> dynamicServerCloses.get() == 2);
                     test.await("invalidated_block");
 
-                    ItemUnit detachedBag = Objects.requireNonNull(nexo.unit(bagItem));
+                    ItemUnit detachedBag = Objects.requireNonNull(nexo.units().create(bagItem));
                     detachedBag.setData(tagData, "detached-tag");
-                    boolean openedDetached = Objects.requireNonNull(nexo.unit(dynamicScreen)).open(player, "bag-detached", detachedBag);
+                    boolean openedDetached = Objects.requireNonNull(nexo.units().create(dynamicScreen)).open(player, "bag-detached", detachedBag);
                     TestAssertions.assertTrue(openedDetached, "Expected dynamic screen to open with detached ItemUnit owner");
                     TestAssertions.assertEquals(3, dynamicServerOpens.get(), "Dynamic screen onOpen should fire on third server open");
                     test.signal("opened_detached_item");

@@ -66,7 +66,7 @@ public final class SpringDecoration extends DecorationBase {
             }
         }
         if (rockCount == 3 && airCount == 1) {
-            FluidUnit fluid = world.nexo().unit(spring.fluid());
+            FluidUnit fluid = world.nexo().units().create(spring.fluid());
             return fluid != null && world.setFluid(origin, fluid);
         }
         return false;

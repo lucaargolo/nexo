@@ -361,7 +361,7 @@ public final class MinecraftParticleUnit extends ParticleUnit {
             if (sub.probability() < 1.0F && random.nextFloat() > sub.probability()) {
                 continue;
             }
-            ParticleBase childFeature = nexo.getFeature(Feature.Type.PARTICLE, sub.particle()).orElse(null);
+            ParticleBase childFeature = nexo.features().get(Feature.Type.PARTICLE, sub.particle()).orElse(null);
             if (childFeature == null) {
                 continue;
             }

@@ -76,17 +76,19 @@ public final class MinecraftResourceType<V> {
         this(type, onRegister, true);
     }
 
-    public @NotNull Resource<V> lookup(@NotNull NexoMinecraft nexo, @NotNull Location location, @Nullable Nexo.Platform platform, @NotNull Resource.Policy policy) {
+    public @NotNull Resource<V> lookup(@NotNull NexoMinecraft nexo, @NotNull Location location, @NotNull Resource.Options options) {
         Resource<V> registered = nexo.getResources(this.type).get(location);
         if (registered != null) {
             return registered;
         }
+        Nexo.Platform platform = options.platform();
+        Resource.Policy policy = options.policy();
         Map<CacheKey, Resource<V>> cache = nexo.getResourceCache(this.type);
         CacheKey key = new CacheKey(location, platform);
         Resource<V> cached = cache.get(key);
         if (cached != null) {
             if (policy == Resource.Policy.STRICT && !cached.resolved()) {
-                V loaded = nexo.load(this.type, location, platform, policy);
+                V loaded = nexo.resources().load(this.type, location, options);
                 if (loaded == null) {
                     throw new IllegalStateException("Could not load " + this.type.name() + " " + location);
                 }
@@ -97,33 +99,18 @@ public final class MinecraftResourceType<V> {
             return cached;
         }
 
-        V loaded = nexo.load(this.type, location, platform, policy);
+        V loaded = nexo.resources().load(this.type, location, options);
         if (loaded == null && policy == Resource.Policy.STRICT) {
             throw new IllegalStateException("Could not load " + this.type.name() + " " + location);
         }
         return cache.computeIfAbsent(key, ignored -> loaded != null
                 ? new Resource<>(this.type, location, loaded, null)
-                : new Resource<>(this.type, location, null, () -> nexo.load(this.type, location, platform, policy))
+                : new Resource<>(this.type, location, null, () -> nexo.resources().load(this.type, location, options))
         );
     }
 
-    public @NotNull Resource<V> register(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Location location,
-            @Nullable Nexo.Platform platform,
-            @NotNull Resource.Policy policy
-    ) {
-        return register(nexo, location, nexo.load(this.type, location, platform, policy));
-    }
-
-    public @NotNull Resource<V> register(
-            @NotNull NexoMinecraft nexo,
-            @NotNull Location location,
-            byte @NotNull [] data,
-            @Nullable Nexo.Platform platform,
-            @NotNull Resource.Policy policy
-    ) {
-        return register(nexo, location, nexo.load(this.type, location, data, platform, policy));
+    public @NotNull Resource<V> register(@NotNull NexoMinecraft nexo, @NotNull Location location, @NotNull Resource.Options options) {
+        return register(nexo, location, nexo.resources().load(this.type, location, options));
     }
 
     private @NotNull Resource<V> register(@NotNull NexoMinecraft nexo, @NotNull Location location, @Nullable V loaded) {

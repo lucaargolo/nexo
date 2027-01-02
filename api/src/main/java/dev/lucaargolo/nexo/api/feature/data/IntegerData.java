@@ -48,7 +48,7 @@ public final class IntegerData extends DataBase<Integer> {
     }
 
     public static @NotNull Identity<IntegerData> get(@NotNull Nexo nexo) {
-        return Nexo.<Identity<IntegerData>>type(Identity.class).cast(nexo.getFeature(Type.data(), LOCATION));
+        return Nexo.<Identity<IntegerData>>type(Identity.class).cast(nexo.features().get(Type.data(), LOCATION));
     }
 
 }

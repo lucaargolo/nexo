@@ -32,7 +32,7 @@ public final class MinecraftStructure {
         MinecraftRegistryHandler handler = nexo.getRegistryHandler();
         ResourceLocation id = NexoMinecraft.rl(structure.location());
         ResourceLocation selector = id.withPrefix("has_structure/");
-        nexo.tag(Feature.Type.BIOME, Feature.Tag.of(NexoMinecraft.id(selector)), builder -> {
+        nexo.features().tag(Feature.Type.BIOME, Feature.Tag.of(NexoMinecraft.id(selector)), builder -> {
             if (structure.biomes().isEmpty() && structure.biomeTags().isEmpty()) {
                 MinecraftFeature.BIOME.values().forEach(biome -> builder.addOptional(biome.location()));
             } else {

@@ -96,8 +96,8 @@ public interface Ingredient<U extends Unit<?>> extends Predicate<U> {
                 amount,
                 true,
                 candidate -> candidate.feature().is(tag) && hasEnough(candidate, amount),
-                () -> nexo.getFeatures(Feature.Type.ITEM, tag).stream()
-                        .map(item -> nexo.unit(item.identity(), amount))
+                () -> nexo.features().all(Feature.Type.ITEM, tag).stream()
+                        .map(item -> nexo.units().create(item.identity(), amount))
                         .filter(Objects::nonNull)
                         .toList()
         );
@@ -116,9 +116,9 @@ public interface Ingredient<U extends Unit<?>> extends Predicate<U> {
                 amount,
                 true,
                 candidate -> candidate.feature().is(tag) && hasEnough(candidate, amount),
-                () -> nexo.getFeatures(Feature.Type.FLUID, tag).stream()
+                () -> nexo.features().all(Feature.Type.FLUID, tag).stream()
                         .map(fluid -> {
-                            FluidUnit unit = nexo.unit(fluid.identity());
+                            FluidUnit unit = nexo.units().create(fluid.identity());
                             if (unit == null) {
                                 return null;
                             }

@@ -156,7 +156,7 @@ public abstract class MinecraftTestHandler {
                 .toList();
 
         NexoMinecraft.LOGGER.info("========================================");
-        NexoMinecraft.LOGGER.info("Nexo Test Suite: running {} test(s) on {}", selected.size(), nexo.getPlatform());
+        NexoMinecraft.LOGGER.info("Nexo Test Suite: running {} test(s) on {}", selected.size(), nexo.platform());
         NexoMinecraft.LOGGER.info("========================================");
 
         if (selected.isEmpty()) {
@@ -709,7 +709,7 @@ public abstract class MinecraftTestHandler {
         int passed = 0;
         int failed = 0;
         NexoMinecraft.LOGGER.info("========================================");
-        NexoMinecraft.LOGGER.info("Nexo Test Results ({}):", nexo.getPlatform());
+        NexoMinecraft.LOGGER.info("Nexo Test Results ({}):", nexo.platform());
         for (TestOutcome outcome : outcomes) {
             if (outcome.passed()) {
                 passed++;
@@ -1463,7 +1463,7 @@ public abstract class MinecraftTestHandler {
             if (mc.level != null) {
                 mc.setScreen(null);
                 mc.particleEngine.setLevel(mc.level);
-                nexo.clearParticles();
+                nexo.particles().clear();
                 mc.gui.getChat().clearMessages(true);
                 if (mc.player != null) {
                     mc.player.tickCount = 0;

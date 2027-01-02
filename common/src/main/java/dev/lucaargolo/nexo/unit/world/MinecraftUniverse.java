@@ -114,7 +114,7 @@ public final class MinecraftUniverse implements Universe {
     public @NotNull List<@NotNull DataBase<?>> data() {
         List<@NotNull DataBase<?>> list = new ArrayList<>();
         for (Location location : this.storage().values.keySet()) {
-            DataBase<?> data = this.nexo.getFeature(Feature.Type.data(), location).orElse(null);
+            DataBase<?> data = this.nexo.features().get(Feature.Type.data(), location).orElse(null);
             if (data != null) {
                 list.add(data);
             }
@@ -217,7 +217,7 @@ public final class MinecraftUniverse implements Universe {
         EntityUnit target = this.nexo.entityToUnit(player);
         Storage storage = this.storage();
         for (Map.Entry<Location, Object> entry : storage.values.entrySet()) {
-            DataBase<?> data = this.nexo.getFeature(Feature.Type.data(), entry.getKey()).orElse(null);
+            DataBase<?> data = this.nexo.features().get(Feature.Type.data(), entry.getKey()).orElse(null);
             if (data != null && data.synced()) {
                 this.syncData(target, data, entry.getValue());
             }
@@ -239,7 +239,7 @@ public final class MinecraftUniverse implements Universe {
     private void syncData(@NotNull PacketReceiver receiver, @NotNull DataBase<?> data, @Nullable Object value) {
         PacketBase<UniverseSyncPayload, EntityUnit> packet = this.nexo.getBuiltinHandler().universeSync();
         if (packet != null) {
-            var unit = this.nexo.unit(packet.identity(), UniverseSyncPayload.of(data, value));
+            var unit = this.nexo.units().create(packet.identity(), UniverseSyncPayload.of(data, value));
             if (unit != null) {
                 unit.send(receiver);
             }
@@ -255,7 +255,7 @@ public final class MinecraftUniverse implements Universe {
                 encoded = new byte[buffer.remaining()];
                 buffer.get(encoded);
             }
-            var unit = this.nexo.unit(packet.identity(), new UniverseSyncPayload(MinecraftDataModifiers.LOCATION, encoded));
+            var unit = this.nexo.units().create(packet.identity(), new UniverseSyncPayload(MinecraftDataModifiers.LOCATION, encoded));
             if (unit != null) {
                 unit.send(receiver);
             }
@@ -291,7 +291,7 @@ public final class MinecraftUniverse implements Universe {
         public @NotNull CompoundTag save(@NotNull CompoundTag tag, @NotNull HolderLookup.Provider lookup) {
             RegistryOps<Tag> ops = lookup.createSerializationContext(NbtOps.INSTANCE);
             for (Map.Entry<Location, Object> entry : this.values.entrySet()) {
-                DataBase<?> data = this.nexo.getFeature(Feature.Type.data(), entry.getKey()).orElse(null);
+                DataBase<?> data = this.nexo.features().get(Feature.Type.data(), entry.getKey()).orElse(null);
                 if (data != null && data.persistent()) {
                     encode(tag, entry.getKey(), data, entry.getValue(), ops);
                 }
@@ -325,7 +325,7 @@ public final class MinecraftUniverse implements Universe {
                     NexoMinecraft.LOGGER.error("Ignoring malformed universe data key '{}'", key, exception);
                     continue;
                 }
-                DataBase<?> data = nexo.getFeature(Feature.Type.data(), location).orElse(null);
+                DataBase<?> data = nexo.features().get(Feature.Type.data(), location).orElse(null);
                 if (data != null && data.persistent()) {
                     decode(storage, location, data, ops, element);
                 }

@@ -118,6 +118,58 @@ public final class Resource<V> {
         STRICT
     }
 
+    public static final class Options {
+
+        public static final @NotNull Options DEFAULT = new Options(null, Policy.LENIENT, null);
+
+        private final @Nullable Nexo.Platform platform;
+        private final @NotNull Policy policy;
+        private final byte @Nullable [] data;
+
+        private Options(@Nullable Nexo.Platform platform, @NotNull Policy policy, byte @Nullable [] data) {
+            this.platform = platform;
+            this.policy = Objects.requireNonNull(policy, "policy");
+            this.data = data;
+        }
+
+        public @Nullable Nexo.Platform platform() {
+            return this.platform;
+        }
+
+        public @NotNull Options platform(@Nullable Nexo.Platform platform) {
+            return new Options(platform, this.policy, this.data);
+        }
+
+        public @NotNull Policy policy() {
+            return this.policy;
+        }
+
+        public @NotNull Options policy(@NotNull Policy policy) {
+            return new Options(this.platform, Objects.requireNonNull(policy, "policy"), this.data);
+        }
+
+        public byte @Nullable [] data() {
+            return this.data;
+        }
+
+        public @NotNull Options data(byte @Nullable [] data) {
+            return new Options(this.platform, this.policy, data);
+        }
+
+        public static @NotNull Options of(@NotNull Nexo.Platform platform) {
+            return new Options(Objects.requireNonNull(platform, "platform"), Policy.LENIENT, null);
+        }
+
+        public static @NotNull Options of(@NotNull Policy policy) {
+            return new Options(null, Objects.requireNonNull(policy, "policy"), null);
+        }
+
+        public static @NotNull Options of(byte @NotNull [] data) {
+            return new Options(null, Policy.LENIENT, Objects.requireNonNull(data, "data"));
+        }
+
+    }
+
     public static final class Type<V> {
 
         public static final @NotNull Type<Model> MODEL = new Type<>(

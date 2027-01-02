@@ -46,7 +46,7 @@ public final class OreDecoration extends DecorationBase {
                         continue;
                     }
                     if (random.nextFloat() >= ore.airExposureDiscard() || !exposed(world, pos)) {
-                        BlockUnit unit = world.nexo().unit(entry.getValue());
+                        BlockUnit unit = world.nexo().units().create(entry.getValue());
                         if (unit != null) {
                             placed |= world.setBlock(pos, unit);
                         }

@@ -23,7 +23,7 @@ public final class ImageAssertions {
     private ImageAssertions() {}
 
     public static void assertMatchesGolden(@NotNull Nexo nexo, @NotNull String relativePath, @NotNull Image actual) {
-        byte[] expectedBytes = nexo.loadResource(NexoTestMod.id("tests/" + relativePath + ".png"));
+        byte[] expectedBytes = nexo.resources().read(NexoTestMod.id("tests/" + relativePath + ".png"));
         if (expectedBytes == null) {
             try {
                 Path missingDir = CAPTURE_DIR.resolve("missing");

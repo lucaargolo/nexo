@@ -137,11 +137,11 @@ public abstract class MinecraftShaderLoader implements ResourceLoader.Platform<S
         Location vertexPath = resolveStageLocation(nexo, path, vertexElement.getAsString(), ".vsh");
         Location fragmentPath = resolveStageLocation(nexo, path, fragmentElement.getAsString(), ".fsh");
 
-        byte[] vertexData = nexo.loadResource(vertexPath);
+        byte[] vertexData = nexo.resources().read(vertexPath);
         if (vertexData == null) {
             throw new IllegalArgumentException("Missing vertex shader " + vertexPath + " referenced by " + path);
         }
-        byte[] fragmentData = nexo.loadResource(fragmentPath);
+        byte[] fragmentData = nexo.resources().read(fragmentPath);
         if (fragmentData == null) {
             throw new IllegalArgumentException("Missing fragment shader " + fragmentPath + " referenced by " + path);
         }
@@ -174,7 +174,7 @@ public abstract class MinecraftShaderLoader implements ResourceLoader.Platform<S
         boolean isVertex = lower.endsWith(".vsh");
         Location base = path.withoutExtension();
         Location siblingPath = base.withPathSuffix(isVertex ? ".fsh" : ".vsh");
-        byte[] siblingData = nexo.loadResource(siblingPath);
+        byte[] siblingData = nexo.resources().read(siblingPath);
 
         Location vertexPath;
         Location fragmentPath;
@@ -189,10 +189,10 @@ public abstract class MinecraftShaderLoader implements ResourceLoader.Platform<S
             fragment = isVertex ? sibling : primary;
         } else if (!isVertex) {
             Location resolvedVertex = resolveStrippedVertexSibling(nexo, path);
-            byte[] resolvedData = resolvedVertex != null ? nexo.loadResource(resolvedVertex) : null;
+            byte[] resolvedData = resolvedVertex != null ? nexo.resources().read(resolvedVertex) : null;
             if (resolvedData == null) {
                 resolvedVertex = resolveVertexFallback(nexo, path.namespace(), vertexFallbacks);
-                resolvedData = resolvedVertex != null ? nexo.loadResource(resolvedVertex) : null;
+                resolvedData = resolvedVertex != null ? nexo.resources().read(resolvedVertex) : null;
             }
             if (resolvedVertex == null || resolvedData == null) {
                 return null;
@@ -550,7 +550,7 @@ public abstract class MinecraftShaderLoader implements ResourceLoader.Platform<S
                     included.add(target);
                 }
 
-                byte[] includeBytes = nexo.loadResource(target);
+                byte[] includeBytes = nexo.resources().read(target);
                 if (includeBytes == null) {
                     throw new IllegalArgumentException("Missing shader include " + target + " referenced by " + currentPath);
                 }
@@ -593,18 +593,18 @@ public abstract class MinecraftShaderLoader implements ResourceLoader.Platform<S
         }
 
         Location minecraftInclude = Location.of("minecraft", "shaders/include/" + trimmed);
-        if (nexo.loadResource(minecraftInclude) != null) {
+        if (nexo.resources().read(minecraftInclude) != null) {
             return minecraftInclude;
         }
 
         Location nsInclude = Location.of(currentPath.namespace(), "shaders/include/" + trimmed);
-        if (!nsInclude.equals(minecraftInclude) && nexo.loadResource(nsInclude) != null) {
+        if (!nsInclude.equals(minecraftInclude) && nexo.resources().read(nsInclude) != null) {
             return nsInclude;
         }
 
         String dir = directoryOf(currentPath.path());
         Location relative = Location.of(currentPath.namespace(), normalizePath(dir + trimmed));
-        if (nexo.loadResource(relative) != null) {
+        if (nexo.resources().read(relative) != null) {
             return relative;
         }
 
@@ -651,7 +651,7 @@ public abstract class MinecraftShaderLoader implements ResourceLoader.Platform<S
     private static @NotNull Location resolveStageLocation(@NotNull Nexo nexo, @NotNull Location jsonPath, @NotNull String ref, @NotNull String extension) {
         List<Location> candidates = stageCandidates(jsonPath, ref, extension);
         for (Location candidate : candidates) {
-            if (nexo.loadResource(candidate) != null) {
+            if (nexo.resources().read(candidate) != null) {
                 return candidate;
             }
         }
@@ -973,7 +973,7 @@ public abstract class MinecraftShaderLoader implements ResourceLoader.Platform<S
             }
             stem = stem.substring(0, underscore);
             Location candidate = Location.of(fragmentPath.namespace(), dir + stem + ".vsh");
-            if (nexo.loadResource(candidate) != null) {
+            if (nexo.resources().read(candidate) != null) {
                 return candidate;
             }
         }
@@ -982,12 +982,12 @@ public abstract class MinecraftShaderLoader implements ResourceLoader.Platform<S
     private static @Nullable Location resolveVertexFallback(@NotNull Nexo nexo, @NotNull String namespace, @NotNull List<@NotNull String> fallbackPaths) {
         for (String fallback : fallbackPaths) {
             Location namespaced = Location.of(namespace, fallback);
-            if (nexo.loadResource(namespaced) != null) {
+            if (nexo.resources().read(namespaced) != null) {
                 return namespaced;
             }
             if (!namespace.equals("minecraft")) {
                 Location vanilla = Location.of("minecraft", fallback);
-                if (nexo.loadResource(vanilla) != null) {
+                if (nexo.resources().read(vanilla) != null) {
                     return vanilla;
                 }
             }

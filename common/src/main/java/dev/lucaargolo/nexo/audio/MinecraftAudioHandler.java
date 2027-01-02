@@ -9,6 +9,7 @@ import dev.lucaargolo.nexo.api.feature.Feature;
 import dev.lucaargolo.nexo.api.feature.packet.PacketBase;
 import dev.lucaargolo.nexo.api.feature.packet.PacketReceiver;
 import dev.lucaargolo.nexo.api.feature.sound.SoundBase;
+import dev.lucaargolo.nexo.api.feature.sound.Sounds;
 import dev.lucaargolo.nexo.api.resource.Resource;
 import dev.lucaargolo.nexo.api.resource.audio.Audio;
 import dev.lucaargolo.nexo.api.unit.entity.EntityUnit;
@@ -37,7 +38,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 
-public class MinecraftAudioHandler {
+public class MinecraftAudioHandler implements Sounds {
 
     private static final double DEFAULT_AUDIBLE_RANGE = 16.0;
 
@@ -52,6 +53,61 @@ public class MinecraftAudioHandler {
 
     public @NotNull Collection<@NotNull SoundBase> registeredSounds() {
         return Collections.unmodifiableCollection(registeredSounds.values());
+    }
+
+    @Override
+    public @NotNull Sounds to(@NotNull PacketReceiver receiver) {
+        Objects.requireNonNull(receiver, "receiver");
+        return new Sounds() {
+
+            @Override
+            public @NotNull Sounds to(@NotNull PacketReceiver other) {
+                return MinecraftAudioHandler.this.to(other);
+            }
+
+            @Override
+            public @Nullable SoundUnit play(
+                    @NotNull Feature.Identity<? extends SoundBase> sound,
+                    @Nullable Key<Key.SoundChannel> channel,
+                    float volume,
+                    float pitch,
+                    boolean looping
+            ) {
+                SoundBase resolved = sound.orElse(null);
+                return resolved != null ? playReceiver(receiver, resolved, channel, volume, pitch, looping) : null;
+            }
+
+            @Override
+            public void stop(@Nullable Feature.Identity<? extends SoundBase> sound, @Nullable Key<Key.SoundChannel> channel) {
+                SoundBase resolved = sound != null ? sound.orElse(null) : null;
+                if (sound != null && resolved == null) {
+                    return;
+                }
+                stopReceiver(receiver, resolved, channel);
+            }
+
+        };
+    }
+
+    @Override
+    public @Nullable SoundUnit play(
+            @NotNull Feature.Identity<? extends SoundBase> sound,
+            @Nullable Key<Key.SoundChannel> channel,
+            float volume,
+            float pitch,
+            boolean looping
+    ) {
+        SoundBase resolved = sound.orElse(null);
+        return resolved != null ? playLocal(resolved, channel, volume, pitch, looping) : null;
+    }
+
+    @Override
+    public void stop(@Nullable Feature.Identity<? extends SoundBase> sound, @Nullable Key<Key.SoundChannel> channel) {
+        SoundBase resolved = sound != null ? sound.orElse(null) : null;
+        if (sound != null && resolved == null) {
+            return;
+        }
+        stopLocal(resolved, channel);
     }
 
     public void init() {}
@@ -111,7 +167,7 @@ public class MinecraftAudioHandler {
                 false
         );
         SoundPlayEvent event = new SoundPlayEvent(soundUnit);
-        if (nexo.emit(event) == null) {
+        if (nexo.events().emit(event) == null) {
             return null;
         }
         soundUnit.volume(event.volume());
@@ -131,7 +187,7 @@ public class MinecraftAudioHandler {
         Objects.requireNonNull(sound, "sound");
 
         if (receiver == PacketReceiver.server()) {
-            nexo.getLogger().error("Cannot send sound {} from client to server", sound.location());
+            nexo.logger().error("Cannot send sound {} from client to server", sound.location());
             return null;
         }
 
@@ -145,7 +201,7 @@ public class MinecraftAudioHandler {
                         0, FloatCurve.constant(1.0F), null, null, seed, true
                 );
                 SoundPlayEvent event = new SoundPlayEvent(soundUnit);
-                if (nexo.emit(event) == null) {
+                if (nexo.events().emit(event) == null) {
                     return null;
                 }
                 soundUnit.volume(event.volume());
@@ -157,7 +213,7 @@ public class MinecraftAudioHandler {
             if (nexo.getSide().isClient() && unit.get() instanceof Player) {
                 return playLocal(sound, channel, volume, pitch, looping);
             }
-            nexo.getLogger().error("Cannot send sound {} to non-player entity {}", sound.location(), unit.feature().location());
+            nexo.logger().error("Cannot send sound {} to non-player entity {}", sound.location(), unit.feature().location());
             return null;
         }
 
@@ -168,7 +224,7 @@ public class MinecraftAudioHandler {
                         0, FloatCurve.constant(1.0F), null, null, seed, true
                 );
                 SoundPlayEvent event = new SoundPlayEvent(soundUnit);
-                if (nexo.emit(event) == null) {
+                if (nexo.events().emit(event) == null) {
                     return null;
                 }
                 soundUnit.volume(event.volume());
@@ -180,11 +236,11 @@ public class MinecraftAudioHandler {
             if (nexo.getSide().isClient()) {
                 return playLocal(sound, channel, volume, pitch, looping);
             }
-            nexo.getLogger().error("Cannot send sound {} to world {}", sound.location(), world.feature().location());
+            nexo.logger().error("Cannot send sound {} to world {}", sound.location(), world.feature().location());
             return null;
         }
 
-        nexo.getLogger().error("Cannot send sound {} to unsupported receiver {}", sound.location(), receiver);
+        nexo.logger().error("Cannot send sound {} to unsupported receiver {}", sound.location(), receiver);
         return null;
     }
 
@@ -224,7 +280,7 @@ public class MinecraftAudioHandler {
         );
 
         SoundPlayEvent event = new SoundPlayEvent(soundUnit);
-        if (nexo.emit(event) == null) {
+        if (nexo.events().emit(event) == null) {
             return null;
         }
         soundUnit.volume(event.volume());
@@ -290,7 +346,7 @@ public class MinecraftAudioHandler {
         );
 
         SoundPlayEvent event = new SoundPlayEvent(soundUnit);
-        if (nexo.emit(event) == null) {
+        if (nexo.events().emit(event) == null) {
             return null;
         }
         soundUnit.volume(event.volume());
@@ -325,7 +381,7 @@ public class MinecraftAudioHandler {
         Location soundLocation = sound != null ? sound.location() : null;
 
         if (receiver == PacketReceiver.server()) {
-            nexo.getLogger().error("Cannot stop sound on server from client");
+            nexo.logger().error("Cannot stop sound on server from client");
             return;
         }
 
@@ -335,7 +391,7 @@ public class MinecraftAudioHandler {
             } else if (nexo.getSide().isClient() && unit.get() instanceof Player) {
                 stopLocal(sound, channel);
             } else {
-                nexo.getLogger().error("Cannot stop sound on non-player entity {}", unit.feature().location());
+                nexo.logger().error("Cannot stop sound on non-player entity {}", unit.feature().location());
             }
             return;
         }
@@ -346,12 +402,12 @@ public class MinecraftAudioHandler {
             } else if (nexo.getSide().isClient()) {
                 stopLocal(sound, channel);
             } else {
-                nexo.getLogger().error("Cannot stop sound on world {}", world.feature().location());
+                nexo.logger().error("Cannot stop sound on world {}", world.feature().location());
             }
             return;
         }
 
-        nexo.getLogger().error("Cannot stop sound on unsupported receiver {}", receiver);
+        nexo.logger().error("Cannot stop sound on unsupported receiver {}", receiver);
     }
 
     public void stopUnit(@NotNull MinecraftSoundUnit unit, boolean serverOwned) {
@@ -376,9 +432,9 @@ public class MinecraftAudioHandler {
         if (!nexo.getSide().isClient()) {
             return;
         }
-        SoundBase sound = nexo.getFeature(Feature.Type.SOUND, payload.sound()).orElse(null);
+        SoundBase sound = nexo.features().get(Feature.Type.SOUND, payload.sound()).orElse(null);
         if (sound == null) {
-            nexo.getLogger().debug("Received play packet for unknown sound {}", payload.sound());
+            nexo.logger().debug("Received play packet for unknown sound {}", payload.sound());
             return;
         }
         EntityUnit entityUnit = payload.entityId() >= 0 ? resolveClientEntity(payload.entityId()) : null;
@@ -404,7 +460,7 @@ public class MinecraftAudioHandler {
                 false
         );
         SoundPlayEvent event = new SoundPlayEvent(unit);
-        if (nexo.emit(event) == null) {
+        if (nexo.events().emit(event) == null) {
             return;
         }
         unit.volume(event.volume());
@@ -458,7 +514,7 @@ public class MinecraftAudioHandler {
     private void sendPlayPacket(@NotNull PacketReceiver receiver, @NotNull PlaySoundPayload payload) {
         PacketBase<PlaySoundPayload, EntityUnit> packet = nexo.getBuiltinHandler().playSound();
         if (packet != null) {
-            var unit = nexo.unit(packet.identity(), payload);
+            var unit = nexo.units().create(packet.identity(), payload);
             if (unit != null) {
                 unit.send(receiver);
             }
@@ -468,7 +524,7 @@ public class MinecraftAudioHandler {
     private void sendStopPacket(@NotNull PacketReceiver receiver, @NotNull StopSoundPayload payload) {
         PacketBase<StopSoundPayload, EntityUnit> packet = nexo.getBuiltinHandler().stopSound();
         if (packet != null) {
-            var unit = nexo.unit(packet.identity(), payload);
+            var unit = nexo.units().create(packet.identity(), payload);
             if (unit != null) {
                 unit.send(receiver);
             }

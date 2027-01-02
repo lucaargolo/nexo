@@ -128,8 +128,8 @@ public class FabricMinecraftRenderingHandler extends MinecraftRenderingHandler {
         if (entry == null) {
             return;
         }
-        FluidBase fluid = this.nexo.getFeature(Feature.Type.FLUID, block.location()).orElse(null);
-        FluidUnit initialUnit = fluid != null ? this.nexo.unit(fluid.identity()) : null;
+        FluidBase fluid = this.nexo.features().get(Feature.Type.FLUID, block.location()).orElse(null);
+        FluidUnit initialUnit = fluid != null ? this.nexo.units().create(fluid.identity()) : null;
         Color defaultColor = fluid != null && initialUnit != null ? fluid.color(initialUnit) : Color.ofRgb(0x3F76E4);
         this.collectModel(block, NexoMinecraft.rl(block.location()), () -> BlockModel.fromString("{\"textures\":{\"particle\":\"minecraft:block/water_still\"}}"));
         BlockRenderLayerMap.INSTANCE.putFluids(RenderType.translucent(), entry.source(), entry.flowing());
@@ -142,7 +142,7 @@ public class FabricMinecraftRenderingHandler extends MinecraftRenderingHandler {
             @Override
             public int getFluidColor(@Nullable BlockAndTintGetter view, @Nullable BlockPos pos, @NotNull FluidState state) {
                 if (fluid != null) {
-                    FluidUnit unit = FabricMinecraftRenderingHandler.this.nexo.unit(fluid.identity());
+                    FluidUnit unit = FabricMinecraftRenderingHandler.this.nexo.units().create(fluid.identity());
                     if (unit != null) {
                         return fluid.color(unit).rgb();
                     }

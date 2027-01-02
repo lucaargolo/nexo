@@ -53,17 +53,17 @@ public final class LootTest {
         Resource<Model> itemModel = ModelTestHelper.model(nexo, NexoTestMod.id("models/item_custom.json"));
         Resource<Model> blockModel = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom.json"));
 
-        Feature.Identity<SimpleItem> lootGem = nexo.registerFeature(Feature.Type.ITEM, LOOT_GEM, (id, policy) -> new SimpleItem(id, itemModel, category));
-        Feature.Identity<SimpleItem> lootBonus = nexo.registerFeature(Feature.Type.ITEM, LOOT_BONUS, (id, policy) -> new SimpleItem(id, itemModel, category));
+        Feature.Identity<SimpleItem> lootGem = nexo.features().register(Feature.Type.ITEM, LOOT_GEM, (id, policy) -> new SimpleItem(id, itemModel, category));
+        Feature.Identity<SimpleItem> lootBonus = nexo.features().register(Feature.Type.ITEM, LOOT_BONUS, (id, policy) -> new SimpleItem(id, itemModel, category));
         Location lootTierId = NexoTestMod.id("loot_tier");
-        Feature.Identity<IntegerData> tierData = nexo.registerFeature(Feature.Type.DATA, lootTierId, (id, policy) -> new IntegerData(id, 1));
+        Feature.Identity<IntegerData> tierData = nexo.features().register(Feature.Type.DATA, lootTierId, (id, policy) -> new IntegerData(id, 1));
 
-        Feature.Identity<SimpleBlock> lootBlock = nexo.registerFeature(Feature.Type.BLOCK, LOOT_BLOCK, (id, policy) -> new SimpleBlock(id, blockModel));
-        nexo.registerFeature(Feature.Type.ITEM, LOOT_BLOCK, (id, policy) -> new BlockItem(id, lootBlock, category));
+        Feature.Identity<SimpleBlock> lootBlock = nexo.features().register(Feature.Type.BLOCK, LOOT_BLOCK, (id, policy) -> new SimpleBlock(id, blockModel));
+        nexo.features().register(Feature.Type.ITEM, LOOT_BLOCK, (id, policy) -> new BlockItem(id, lootBlock, category));
 
         // Nested bonus loot table
         Location nestedBonusId = NexoTestMod.id("loot_nested_bonus");
-        Feature.Identity<SimpleLoot> nestedBonus = nexo.registerFeature(Feature.Type.LOOT, nestedBonusId, (id, policy) -> SimpleLoot.builder()
+        Feature.Identity<SimpleLoot> nestedBonus = nexo.features().register(Feature.Type.LOOT, nestedBonusId, (id, policy) -> SimpleLoot.builder()
                 .pool(LootPool.builder()
                         .rolls(1)
                         .entry(LootEntry.item("drops", lootBonus, 1, 2, 2))
@@ -71,7 +71,7 @@ public final class LootTest {
                 .build(id));
 
         // Block loot registered at the same location as lootBlock (resolved by SimpleBlock.loot())
-        Feature.Identity<SimpleLoot> blockLoot = nexo.registerFeature(Feature.Type.LOOT, LOOT_BLOCK, (id, policy) -> SimpleLoot.builder(BlockLootRole::new)
+        Feature.Identity<SimpleLoot> blockLoot = nexo.features().register(Feature.Type.LOOT, LOOT_BLOCK, (id, policy) -> SimpleLoot.builder(BlockLootRole::new)
                         .tag(CUSTOM_LOOT_TAG)
                         .data(tierData)
                         .vault(ItemUnit.class, "drops", unit -> new TestVaults.MemoryItemGridVault(nexo, 3, 1))
@@ -92,14 +92,14 @@ public final class LootTest {
         // Multi-vault (item + fluid) loot table
         Feature.Identity<FluidBase> water = nexo.minecraft().v1211().fluids().water();
         Location mixedLootId = NexoTestMod.id("loot_mixed_vault");
-        Feature.Identity<SimpleLoot> mixedLoot = nexo.registerFeature(Feature.Type.LOOT, mixedLootId, (id, policy) -> SimpleLoot.builder()
+        Feature.Identity<SimpleLoot> mixedLoot = nexo.features().register(Feature.Type.LOOT, mixedLootId, (id, policy) -> SimpleLoot.builder()
                 .tag(CUSTOM_LOOT_TAG)
                 .pool(LootPool.builder()
                         .rolls(1)
                         .entry(LootEntry.item("items", lootGem, 1, 1, 1))
                         .build())
                 .generate((unit, world, random, simulate) -> {
-                    FluidUnit waterUnit = nexo.unit(water);
+                    FluidUnit waterUnit = nexo.units().create(water);
                     if (waterUnit == null) {
                         return false;
                     }
@@ -110,7 +110,7 @@ public final class LootTest {
 
         // 1. Custom loot pools, nested loot, data conditions, simulation, fluid vaults, and LootGenerateEvent
         Location customVaultsTestId = NexoTestMod.id("loot_custom_vaults");
-        nexo.registerFeature(Feature.Type.TEST, customVaultsTestId, (id, policy) -> SimpleTest.server()
+        nexo.features().register(Feature.Type.TEST, customVaultsTestId, (id, policy) -> SimpleTest.server()
                 .onServer(ctx -> {
                     WorldUnit world = TestAssertions.assertNotNull(ctx.world(), "LootTest server test requires an active world");
 
@@ -125,7 +125,7 @@ public final class LootTest {
                     TestAssertions.assertTrue(world.loots(CUSTOM_LOOT_TAG).contains(blockLoot.get()), "WorldUnit.loots(tag) must include tagged custom loot");
 
                     // Standalone owned vault + simulation
-                    LootUnit standalone = TestAssertions.assertNotNull(nexo.unit(blockLoot), "standalone loot unit");
+                    LootUnit standalone = TestAssertions.assertNotNull(nexo.units().create(blockLoot), "standalone loot unit");
                     TestAssertions.assertTrue(standalone.canGenerate(new Random(1234L)), "Simulation must succeed for empty owned vault");
                     Vault<ItemUnit> ownedDrops = TestAssertions.assertNotNull(standalone.vault(ItemUnit.class, "drops"), "Owned drops vault must exist");
                     TestAssertions.assertTrue(ownedDrops.isEmpty(), "Simulation must not mutate owned vault");
@@ -139,7 +139,7 @@ public final class LootTest {
                     TestVaults.MemoryItemGridVault externalDrops = new TestVaults.MemoryItemGridVault(nexo, 3, 1);
                     TestVaults.MapVaultProvider provider = new TestVaults.MapVaultProvider()
                             .put(ItemUnit.class, "drops", externalDrops);
-                    BlockUnit blockUnit = TestAssertions.assertNotNull(nexo.unit(lootBlock), "lootBlock unit");
+                    BlockUnit blockUnit = TestAssertions.assertNotNull(nexo.units().create(lootBlock), "lootBlock unit");
                     LootUnit tier2Unit = TestAssertions.assertNotNull(
                             world.loot(blockLoot, provider, new BlockLootRole(blockUnit, new Vector3i(0, 64, 0), null, null)),
                             "tier2 loot unit"
@@ -168,14 +168,14 @@ public final class LootTest {
                         if (event.loot().feature().identity().equals(blockLoot)) {
                             eventCount.incrementAndGet();
                             Vault<ItemUnit> drops = event.loot().vault(ItemUnit.class, "drops");
-                            ItemUnit bonusUnit = nexo.unit(lootBonus, 1);
+                            ItemUnit bonusUnit = nexo.units().create(lootBonus, 1);
                             if (drops != null && bonusUnit != null) {
                                 drops.insert(bonusUnit, 1, false);
                             }
                         }
                         return true;
                     };
-                    nexo.on(LootGenerateEvent.class, modifier);
+                    nexo.events().on(LootGenerateEvent.class, modifier);
                     try {
                         TestVaults.MemoryItemGridVault modDrops = new TestVaults.MemoryItemGridVault(nexo, 3, 1);
                         LootUnit modUnit = TestAssertions.assertNotNull(
@@ -187,11 +187,11 @@ public final class LootTest {
                         TestAssertions.assertEquals(3, countItem(modDrops, lootGem.get()), "Base drops must remain present");
                         TestAssertions.assertEquals(1, countItem(modDrops, lootBonus.get()), "Event listener must be able to inject bonus drops");
                     } finally {
-                        nexo.off(LootGenerateEvent.class, modifier);
+                        nexo.events().off(LootGenerateEvent.class, modifier);
                     }
 
                     Predicate<LootGenerateEvent> canceller = event -> !event.loot().feature().identity().equals(blockLoot);
-                    nexo.on(LootGenerateEvent.class, canceller);
+                    nexo.events().on(LootGenerateEvent.class, canceller);
                     try {
                         TestVaults.MemoryItemGridVault cancelDrops = new TestVaults.MemoryItemGridVault(nexo, 3, 1);
                         LootUnit cancelUnit = TestAssertions.assertNotNull(
@@ -200,15 +200,15 @@ public final class LootTest {
                         );
                         TestAssertions.assertFalse(cancelUnit.generate(new Random(7L)), "Canceled LootGenerateEvent must return false");
                     } finally {
-                        nexo.off(LootGenerateEvent.class, canceller);
+                        nexo.events().off(LootGenerateEvent.class, canceller);
                     }
                 })
                 .build(id));
 
         // 2. Vanilla Minecraft loot wrapping (BlockBase.loot(), chest loot, WorldUnit queries)
-        if (nexo.getPlatform().is("minecraft")) {
+        if (nexo.platform().is("minecraft")) {
             Location vanillaLootTestId = NexoTestMod.id("loot_minecraft_vanilla");
-            nexo.registerFeature(Feature.Type.TEST, vanillaLootTestId, (id, policy) -> SimpleTest.server()
+            nexo.features().register(Feature.Type.TEST, vanillaLootTestId, (id, policy) -> SimpleTest.server()
                     .onServer(ctx -> {
                         WorldUnit world = TestAssertions.assertNotNull(ctx.world(), "LootTest vanilla server test requires an active world");
 
@@ -223,7 +223,7 @@ public final class LootTest {
                         LootUnit dirtUnit = TestAssertions.assertNotNull(world.loot(
                                 dirtLoot.identity(),
                                 new TestVaults.MapVaultProvider().put(ItemUnit.class, "drops", dirtDrops),
-                                new BlockLootRole(Objects.requireNonNull(nexo.unit(dirtBlockRef)), new Vector3i(0, 64, 0), null, null)
+                                new BlockLootRole(Objects.requireNonNull(nexo.units().create(dirtBlockRef)), new Vector3i(0, 64, 0), null, null)
                         ), "dirt loot unit");
                         TestAssertions.assertTrue(dirtUnit.canGenerate(new Random(42L)), "Vanilla dirt loot simulation must succeed");
                         TestAssertions.assertTrue(dirtDrops.isEmpty(), "Vanilla dirt loot simulation must not mutate vault");

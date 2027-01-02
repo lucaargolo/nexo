@@ -65,7 +65,7 @@ public class MinecraftFluid extends FluidBase {
         List<Feature.@NotNull Identity<? extends DataBase<?>>> initialData = new ArrayList<>();
         for (Property<?> property : fluid.getStateDefinition().getProperties()) {
             Location location = NexoMinecraft.id(holder).withPath(l -> "fluid/" + l.path() + "/" + property.getName());
-            Feature.Identity<DataBase<?>> data = nexo.registerFeature(Type.data(), location, id -> MinecraftPropertyData.of(id, property, defaultState::getValue));
+            Feature.Identity<DataBase<?>> data = nexo.features().register(Type.data(), location, id -> MinecraftPropertyData.of(id, property, defaultState::getValue));
             initialData.add(data);
         }
         this.initialData = List.copyOf(initialData);
@@ -115,7 +115,7 @@ public class MinecraftFluid extends FluidBase {
             return null;
         }
         SoundBase wrapped = MinecraftFeature.SOUND.convert(this.nexo, sound);
-        return this.nexo.unit(wrapped.identity());
+        return this.nexo.units().create(wrapped.identity());
     }
 
     public static FluidBase register(NexoMinecraft nexo, FluidBase fluid) {
@@ -343,7 +343,7 @@ public class MinecraftFluid extends FluidBase {
                     .pushReaction(PushReaction.DESTROY)
                     .noLootTable()
                     .lightLevel(state -> {
-                        FluidUnit unit = nexo.unit(fluidBase.identity());
+                        FluidUnit unit = nexo.units().create(fluidBase.identity());
                         return unit != null ? MinecraftLight.toEmission(fluidBase.light(unit)) : 0;
                     })
                     .liquid());

@@ -135,43 +135,43 @@ public final class ArrayData<D> extends DataBase<@NotNull D @NotNull []> {
     }
 
     public static @NotNull Identity<ArrayData<Boolean>> booleans(@NotNull Nexo nexo) {
-        return Nexo.<Identity<ArrayData<Boolean>>>type(Identity.class).cast(nexo.getFeature(Type.data(), BOOLEAN_LOCATION));
+        return Nexo.<Identity<ArrayData<Boolean>>>type(Identity.class).cast(nexo.features().get(Type.data(), BOOLEAN_LOCATION));
     }
 
     public static @NotNull Identity<DataBase<byte @NotNull []>> bytes(@NotNull Nexo nexo) {
-        return Nexo.<Identity<DataBase<byte @NotNull []>>>type(Identity.class).cast(nexo.getFeature(Type.data(), BYTES_LOCATION));
+        return Nexo.<Identity<DataBase<byte @NotNull []>>>type(Identity.class).cast(nexo.features().get(Type.data(), BYTES_LOCATION));
     }
 
     public static @NotNull Identity<ArrayData<Short>> shorts(@NotNull Nexo nexo) {
-        return Nexo.<Identity<ArrayData<Short>>>type(Identity.class).cast(nexo.getFeature(Type.data(), SHORT_LOCATION));
+        return Nexo.<Identity<ArrayData<Short>>>type(Identity.class).cast(nexo.features().get(Type.data(), SHORT_LOCATION));
     }
 
     public static @NotNull Identity<ArrayData<Integer>> ints(@NotNull Nexo nexo) {
-        return Nexo.<Identity<ArrayData<Integer>>>type(Identity.class).cast(nexo.getFeature(Type.data(), INT_LOCATION));
+        return Nexo.<Identity<ArrayData<Integer>>>type(Identity.class).cast(nexo.features().get(Type.data(), INT_LOCATION));
     }
 
     public static @NotNull Identity<ArrayData<Long>> longs(@NotNull Nexo nexo) {
-        return Nexo.<Identity<ArrayData<Long>>>type(Identity.class).cast(nexo.getFeature(Type.data(), LONG_LOCATION));
+        return Nexo.<Identity<ArrayData<Long>>>type(Identity.class).cast(nexo.features().get(Type.data(), LONG_LOCATION));
     }
 
     public static @NotNull Identity<ArrayData<Float>> floats(@NotNull Nexo nexo) {
-        return Nexo.<Identity<ArrayData<Float>>>type(Identity.class).cast(nexo.getFeature(Type.data(), FLOAT_LOCATION));
+        return Nexo.<Identity<ArrayData<Float>>>type(Identity.class).cast(nexo.features().get(Type.data(), FLOAT_LOCATION));
     }
 
     public static @NotNull Identity<ArrayData<Double>> doubles(@NotNull Nexo nexo) {
-        return Nexo.<Identity<ArrayData<Double>>>type(Identity.class).cast(nexo.getFeature(Type.data(), DOUBLE_LOCATION));
+        return Nexo.<Identity<ArrayData<Double>>>type(Identity.class).cast(nexo.features().get(Type.data(), DOUBLE_LOCATION));
     }
 
     public static @NotNull Identity<ArrayData<Character>> chars(@NotNull Nexo nexo) {
-        return Nexo.<Identity<ArrayData<Character>>>type(Identity.class).cast(nexo.getFeature(Type.data(), CHAR_LOCATION));
+        return Nexo.<Identity<ArrayData<Character>>>type(Identity.class).cast(nexo.features().get(Type.data(), CHAR_LOCATION));
     }
 
     public static @NotNull Identity<ArrayData<String>> strings(@NotNull Nexo nexo) {
-        return Nexo.<Identity<ArrayData<String>>>type(Identity.class).cast(nexo.getFeature(Type.data(), STRING_LOCATION));
+        return Nexo.<Identity<ArrayData<String>>>type(Identity.class).cast(nexo.features().get(Type.data(), STRING_LOCATION));
     }
 
     public static @NotNull Identity<ArrayData<Text>> texts(@NotNull Nexo nexo) {
-        return Nexo.<Identity<ArrayData<Text>>>type(Identity.class).cast(nexo.getFeature(Type.data(), TEXT_LOCATION));
+        return Nexo.<Identity<ArrayData<Text>>>type(Identity.class).cast(nexo.features().get(Type.data(), TEXT_LOCATION));
     }
 
     private static <D> @NotNull D @NotNull [] createArray(@NotNull Class<@NotNull D> componentType, int size) {

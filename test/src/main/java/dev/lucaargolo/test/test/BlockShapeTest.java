@@ -42,7 +42,7 @@ public final class BlockShapeTest {
         Key<Key.BlockShape> SUPPORT = Objects.requireNonNull(nexo.minecraft().v1211().blockShapes().support());
         Key<Key.BlockShape> INTERACTION = Objects.requireNonNull(nexo.minecraft().v1211().blockShapes().interaction());
         Location shapedBlockId = NexoTestMod.id("shaped_block");
-        Feature.Identity<BlockBase> shapedBlockRef = nexo.registerFeature(Feature.Type.BLOCK, shapedBlockId, id -> new SimpleBlock(id, null) {
+        Feature.Identity<BlockBase> shapedBlockRef = nexo.features().register(Feature.Type.BLOCK, shapedBlockId, id -> new SimpleBlock(id, null) {
             @Override
             public @NotNull Shape shape(@NotNull Key<Key.BlockShape> layer, @NotNull BlockUnit block, @Nullable EntityUnit entity) {
                 if (layer.equals(OCCLUSION)) {
@@ -59,7 +59,7 @@ public final class BlockShapeTest {
         });
 
         Location testId = NexoTestMod.id("block_shapes");
-        nexo.registerFeature(Feature.Type.TEST, testId, id -> SimpleTest.multiplayer(1)
+        nexo.features().register(Feature.Type.TEST, testId, id -> SimpleTest.multiplayer(1)
                 .onClient(test -> test.await("done"))
                 .onServer(test -> {
                     WorldUnit overworld = Objects.requireNonNull(test.world());
@@ -79,10 +79,10 @@ public final class BlockShapeTest {
                     Vector3i airPos = new Vector3i(10, 65, 4);
 
                     try {
-                        overworld.setBlock(shapedPos, Objects.requireNonNull(nexo.unit(shapedBlockRef)));
-                        overworld.setBlock(stonePos, Objects.requireNonNull(nexo.unit(stoneRef)));
-                        overworld.setBlock(slabPos, Objects.requireNonNull(nexo.unit(oakSlabRef)));
-                        overworld.setBlock(airPos, Objects.requireNonNull(nexo.unit(airRef)));
+                        overworld.setBlock(shapedPos, Objects.requireNonNull(nexo.units().create(shapedBlockRef)));
+                        overworld.setBlock(stonePos, Objects.requireNonNull(nexo.units().create(stoneRef)));
+                        overworld.setBlock(slabPos, Objects.requireNonNull(nexo.units().create(oakSlabRef)));
+                        overworld.setBlock(airPos, Objects.requireNonNull(nexo.units().create(airRef)));
 
                         // 1. Custom Nexo block layers without entity
                         BlockUnit shapedUnit = TestAssertions.assertNotNull(overworld.getBlock(shapedPos), "Shaped block should exist");
@@ -96,7 +96,7 @@ public final class BlockShapeTest {
                         inventory.clear();
                         TestAssertions.assertEquals(BASE_SHAPE, shapedBlock.shape(OUTLINE, shapedUnit, player), "Outline shape with empty hand should be BASE_SHAPE");
 
-                        inventory.set(0, Objects.requireNonNull(nexo.unit(diamondRef)));
+                        inventory.set(0, Objects.requireNonNull(nexo.units().create(diamondRef)));
                         TestAssertions.assertEquals(EXPANDED_SHAPE, shapedBlock.shape(OUTLINE, shapedUnit, player), "Outline shape while holding diamond should be EXPANDED_SHAPE");
                         TestAssertions.assertEquals(BASE_SHAPE, shapedBlock.shape(COLLISION, shapedUnit, player), "Collision shape while holding diamond should remain BASE_SHAPE");
                         inventory.clear();
@@ -124,7 +124,7 @@ public final class BlockShapeTest {
                         TestAssertions.assertTrue(stone.shape(OCCLUSION, stoneUnit).isFull(), "Stone occlusion should be full");
                         TestAssertions.assertTrue(stone.shape(INTERACTION, stoneUnit).isEmpty(), "Stone interaction shape should be empty");
 
-                        BlockUnit airUnit = Objects.requireNonNull(nexo.unit(airRef));
+                        BlockUnit airUnit = Objects.requireNonNull(nexo.units().create(airRef));
                         TestAssertions.assertTrue(air.shape(OUTLINE, airUnit).isEmpty(), "Air outline should be empty");
                         TestAssertions.assertTrue(air.shape(COLLISION, airUnit).isEmpty(), "Air collision should be empty");
 
@@ -143,9 +143,9 @@ public final class BlockShapeTest {
                         TestAssertions.assertTrue(!overworld.collides(topQuarter.offset(slabPos.x, slabPos.y, slabPos.z)), "Bottom oak slab should not collide in top quarter");
                         TestAssertions.assertTrue(!overworld.collides(fullBox.offset(stonePos.x, stonePos.y + 2, stonePos.z)), "Air should not collide");
                     } finally {
-                        overworld.setBlock(shapedPos, Objects.requireNonNull(nexo.unit(airRef)));
-                        overworld.setBlock(stonePos, Objects.requireNonNull(nexo.unit(airRef)));
-                        overworld.setBlock(slabPos, Objects.requireNonNull(nexo.unit(airRef)));
+                        overworld.setBlock(shapedPos, Objects.requireNonNull(nexo.units().create(airRef)));
+                        overworld.setBlock(stonePos, Objects.requireNonNull(nexo.units().create(airRef)));
+                        overworld.setBlock(slabPos, Objects.requireNonNull(nexo.units().create(airRef)));
                         test.signal("done");
                     }
                 })

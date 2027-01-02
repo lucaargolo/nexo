@@ -49,7 +49,7 @@ public final class StructureTemplate {
     ) {
         boolean placed = false;
         for (Entry entry : entries) {
-            BlockUnit unit = world.nexo().unit(entry.block());
+            BlockUnit unit = world.nexo().units().create(entry.block());
             if (unit == null) {
                 continue;
             }

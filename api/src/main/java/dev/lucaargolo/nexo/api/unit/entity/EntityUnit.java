@@ -145,7 +145,7 @@ public abstract class EntityUnit extends Unit<EntityBase> implements SideProvide
             float pitch,
             boolean looping
     ) {
-        return nexo.playSound(this, sound, channel, volume, pitch, looping);
+        return nexo.sounds().to(this).play(sound, channel, volume, pitch, looping);
     }
 
     public @Nullable SoundUnit sendSound(@NotNull Feature.Identity<? extends SoundBase> sound, float volume, float pitch) {

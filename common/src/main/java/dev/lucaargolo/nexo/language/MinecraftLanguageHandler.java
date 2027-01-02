@@ -43,7 +43,7 @@ public final class MinecraftLanguageHandler {
         String selected = normalize(selectedLocale);
         this.locale = selected;
         this.rebuildEntries();
-        this.nexo.getLogger().debug("Selected Nexo language {} with {} translations", selected, this.language.entries().size());
+        this.nexo.logger().debug("Selected Nexo language {} with {} translations", selected, this.language.entries().size());
     }
 
     private void rebuildEntries() {

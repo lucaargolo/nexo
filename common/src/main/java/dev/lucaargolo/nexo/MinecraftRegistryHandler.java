@@ -75,7 +75,7 @@ public abstract class MinecraftRegistryHandler {
         Iterator<Feature<?, ?>> iterator = this.pendingFeatures.iterator();
         while (iterator.hasNext()) {
             FeatureRegisteredEvent event = new FeatureRegisteredEvent(iterator.next());
-            this.nexo.emit(event);
+            this.nexo.events().emit(event);
             iterator.remove();
         }
     }
@@ -88,7 +88,7 @@ public abstract class MinecraftRegistryHandler {
             this.pendingFeatures.add(value);
         } else {
             FeatureRegisteredEvent event = new FeatureRegisteredEvent(value);
-            this.nexo().emit(event);
+            this.nexo().events().emit(event);
         }
     }
 

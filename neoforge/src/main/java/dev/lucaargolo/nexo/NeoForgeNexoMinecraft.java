@@ -98,7 +98,7 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
             }
             Level level = event.getLevel();
             BlockUnit block = this.blockToUnit(level, event.getPos(), level.getBlockState(event.getPos()));
-            if (this.emit(new PlayerBlockInteractEvent(block, this.entityToUnit(event.getEntity()))) == null) {
+            if (this.events().emit(new PlayerBlockInteractEvent(block, this.entityToUnit(event.getEntity()))) == null) {
                 event.setCanceled(true);
                 event.setCancellationResult(InteractionResult.SUCCESS);
             }
@@ -111,7 +111,7 @@ public class NeoForgeNexoMinecraft extends NexoMinecraft {
     }
 
     @Override
-    public @Nullable Mod getMod(@NotNull String id) {
+    public @Nullable Mod mod(@NotNull String id) {
         return this.discoveryHandler.getMod(id);
     }
 

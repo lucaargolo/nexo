@@ -75,7 +75,7 @@ public final class BooleanData extends DataBase.Constrained<Boolean> {
     }
 
     public static @NotNull Identity<BooleanData> get(@NotNull Nexo nexo) {
-        return Nexo.<Identity<BooleanData>>type(Identity.class).cast(nexo.getFeature(Type.data(), LOCATION));
+        return Nexo.<Identity<BooleanData>>type(Identity.class).cast(nexo.features().get(Type.data(), LOCATION));
     }
 
 }

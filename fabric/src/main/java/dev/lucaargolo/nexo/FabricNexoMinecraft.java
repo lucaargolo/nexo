@@ -89,7 +89,7 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
                 return InteractionResult.PASS;
             }
             BlockUnit block = this.blockToUnit(level, hitResult.getBlockPos(), level.getBlockState(hitResult.getBlockPos()));
-            return this.emit(new PlayerBlockInteractEvent(block, this.entityToUnit(player))) == null ? InteractionResult.SUCCESS : InteractionResult.PASS;
+            return this.events().emit(new PlayerBlockInteractEvent(block, this.entityToUnit(player))) == null ? InteractionResult.SUCCESS : InteractionResult.PASS;
         });
         if (this.getSide() == Side.CLIENT) {
             this.initClient();
@@ -97,7 +97,7 @@ public class FabricNexoMinecraft extends NexoMinecraft implements ModInitializer
     }
 
     @Override
-    public @Nullable Mod getMod(@NotNull String id) {
+    public @Nullable Mod mod(@NotNull String id) {
         return this.discoveryHandler.getMod(id);
     }
 

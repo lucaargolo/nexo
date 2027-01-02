@@ -56,9 +56,9 @@ public final class ParticleTest {
     private ParticleTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
-        Feature.Identity<IntegerData> chargeData = nexo.registerFeature(Feature.Type.data(), PARTICLE_CHARGE_DATA, id -> new IntegerData(id, 1));
+        Feature.Identity<IntegerData> chargeData = nexo.features().register(Feature.Type.data(), PARTICLE_CHARGE_DATA, id -> new IntegerData(id, 1));
 
-        Feature.Identity<SimpleParticle> sparkParticle = nexo.registerFeature(Feature.Type.PARTICLE, SPARK_PARTICLE, id -> SimpleParticle.builder()
+        Feature.Identity<SimpleParticle> sparkParticle = nexo.features().register(Feature.Type.PARTICLE, SPARK_PARTICLE, id -> SimpleParticle.builder()
                 .texture(NexoTestMod.id("custom_png"), BlendMode.ADD)
                 .lifetime(10, 20)
                 .speed(0.1F, 0.3F)
@@ -78,7 +78,7 @@ public final class ParticleTest {
                 .tag(VFX_TAG)
                 .build(id));
 
-        Feature.Identity<SimpleParticle> trailParticle = nexo.registerFeature(Feature.Type.PARTICLE, TRAIL_PARTICLE, id -> SimpleParticle.builder()
+        Feature.Identity<SimpleParticle> trailParticle = nexo.features().register(Feature.Type.PARTICLE, TRAIL_PARTICLE, id -> SimpleParticle.builder()
                 .texture(NexoTestMod.id("custom_png"), BlendMode.ALPHA)
                 .lifetime(30)
                 .size(0.25F)
@@ -93,7 +93,7 @@ public final class ParticleTest {
                 .subEmitter(ParticleBase.SubEmitter.of(ParticleBase.SubEmitter.Trigger.DEATH, SPARK_PARTICLE, 3))
                 .build(id));
 
-        Feature.Identity<SimpleParticle> customRenderParticle = nexo.registerFeature(Feature.Type.PARTICLE, CUSTOM_RENDER_PARTICLE, id -> SimpleParticle.builder()
+        Feature.Identity<SimpleParticle> customRenderParticle = nexo.features().register(Feature.Type.PARTICLE, CUSTOM_RENDER_PARTICLE, id -> SimpleParticle.builder()
                         .lifetime(200)
                         .size(0.55F)
                         .emissive(true)
@@ -105,7 +105,7 @@ public final class ParticleTest {
                         })
                         .build(id));
 
-        Feature.Identity<SimpleParticle> visualUntextured = nexo.registerFeature(Feature.Type.PARTICLE, VISUAL_UNTEXTURED_PARTICLE, id -> SimpleParticle.builder()
+        Feature.Identity<SimpleParticle> visualUntextured = nexo.features().register(Feature.Type.PARTICLE, VISUAL_UNTEXTURED_PARTICLE, id -> SimpleParticle.builder()
                         .lifetime(200)
                         .size(0.65F)
                         .color(Color.ofArgb(0xFF00DDFF))
@@ -113,7 +113,7 @@ public final class ParticleTest {
                         .billboard(ParticleBase.Billboard.CAMERA)
                         .build(id));
 
-        Feature.Identity<SimpleParticle> visualAlpha = nexo.registerFeature(Feature.Type.PARTICLE, VISUAL_ALPHA_PARTICLE, id -> SimpleParticle.builder()
+        Feature.Identity<SimpleParticle> visualAlpha = nexo.features().register(Feature.Type.PARTICLE, VISUAL_ALPHA_PARTICLE, id -> SimpleParticle.builder()
                         .texture(NexoTestMod.id("custom_png"), BlendMode.ALPHA)
                         .lifetime(200)
                         .size(0.65F)
@@ -122,7 +122,7 @@ public final class ParticleTest {
                         .billboard(ParticleBase.Billboard.CAMERA)
                         .build(id));
 
-        Feature.Identity<SimpleParticle> visualAdditive = nexo.registerFeature(Feature.Type.PARTICLE, VISUAL_ADDITIVE_PARTICLE, id -> SimpleParticle.builder()
+        Feature.Identity<SimpleParticle> visualAdditive = nexo.features().register(Feature.Type.PARTICLE, VISUAL_ADDITIVE_PARTICLE, id -> SimpleParticle.builder()
                         .texture(NexoTestMod.id("custom_png"), BlendMode.ADD)
                         .lifetime(200)
                         .size(0.7F)
@@ -131,7 +131,7 @@ public final class ParticleTest {
                         .billboard(ParticleBase.Billboard.CAMERA)
                         .build(id));
 
-        Feature.Identity<SimpleParticle> visualSpriteSheet = nexo.registerFeature(Feature.Type.PARTICLE, VISUAL_SPRITESHEET_PARTICLE, id -> SimpleParticle.builder()
+        Feature.Identity<SimpleParticle> visualSpriteSheet = nexo.features().register(Feature.Type.PARTICLE, VISUAL_SPRITESHEET_PARTICLE, id -> SimpleParticle.builder()
                         .texture(NexoTestMod.id("custom_png"), BlendMode.ALPHA)
                         .lifetime(200)
                         .size(0.65F)
@@ -141,7 +141,7 @@ public final class ParticleTest {
                         .spriteSheet(ParticleBase.SpriteSheet.grid(2, 2))
                         .build(id));
 
-        Feature.Identity<SimpleParticle> visualRibbon = nexo.registerFeature(Feature.Type.PARTICLE, VISUAL_RIBBON_PARTICLE, id -> SimpleParticle.builder()
+        Feature.Identity<SimpleParticle> visualRibbon = nexo.features().register(Feature.Type.PARTICLE, VISUAL_RIBBON_PARTICLE, id -> SimpleParticle.builder()
                         .lifetime(200)
                         .size(0.4F)
                         .color(Color.ofArgb(0xFF44CCFF))
@@ -157,7 +157,7 @@ public final class ParticleTest {
                                 .build())
                         .build(id));
 
-        Feature.Identity<SimpleParticle> visualWorldDecal = nexo.registerFeature(Feature.Type.PARTICLE, VISUAL_WORLD_DECAL_PARTICLE, id -> SimpleParticle.builder()
+        Feature.Identity<SimpleParticle> visualWorldDecal = nexo.features().register(Feature.Type.PARTICLE, VISUAL_WORLD_DECAL_PARTICLE, id -> SimpleParticle.builder()
                         .texture(NexoTestMod.id("custom_png"), BlendMode.ALPHA)
                         .lifetime(200)
                         .size(1.1F)
@@ -168,13 +168,13 @@ public final class ParticleTest {
 
         // 1. Loading & pure math/module verification
         Location loadingTestId = NexoTestMod.id("particle_loading");
-        nexo.registerFeature(Feature.Type.TEST, loadingTestId, id -> SimpleTest.loading()
+        nexo.features().register(Feature.Type.TEST, loadingTestId, id -> SimpleTest.loading()
                 .onLoad(ctx -> {
-                    TestAssertions.assertEquals(sparkParticle.get(), nexo.getFeature(Feature.Type.PARTICLE, SPARK_PARTICLE).get(), "Spark particle must be registered");
-                    TestAssertions.assertEquals(trailParticle.get(), nexo.getFeature(Feature.Type.PARTICLE, TRAIL_PARTICLE).get(), "Trail particle must be registered");
+                    TestAssertions.assertEquals(sparkParticle.get(), nexo.features().get(Feature.Type.PARTICLE, SPARK_PARTICLE).get(), "Spark particle must be registered");
+                    TestAssertions.assertEquals(trailParticle.get(), nexo.features().get(Feature.Type.PARTICLE, TRAIL_PARTICLE).get(), "Trail particle must be registered");
                     TestAssertions.assertEquals(
                             customRenderParticle.get(),
-                            nexo.getFeature(Feature.Type.PARTICLE, CUSTOM_RENDER_PARTICLE).get(),
+                            nexo.features().get(Feature.Type.PARTICLE, CUSTOM_RENDER_PARTICLE).get(),
                             "Custom render particle must be registered"
                     );
                     TestAssertions.assertTrue(sparkParticle.get().is(VFX_TAG), "Spark particle must carry VFX_TAG");
@@ -224,7 +224,7 @@ public final class ParticleTest {
                     TestAssertions.assertTrue(accel.x < 0.0, "Positive point force must attract toward origin");
 
                     // ParticleUnit data
-                    ParticleUnit unit = TestAssertions.assertNotNull(nexo.unit(sparkParticle), "spark particle unit");
+                    ParticleUnit unit = TestAssertions.assertNotNull(nexo.units().create(sparkParticle), "spark particle unit");
                     TestAssertions.assertEquals(1, unit.getData(chargeData), "Initial particle data value");
                     unit.setData(chargeData, 7);
                     TestAssertions.assertEquals(7, unit.getData(chargeData), "Updated particle data value");
@@ -232,14 +232,14 @@ public final class ParticleTest {
                 .build(id));
 
         Location childEmitterId = NexoTestMod.id("test_child_emitter");
-        Feature.Identity<SimpleEmitter> childEmitter = nexo.registerFeature(Feature.Type.EMITTER, childEmitterId, id -> SimpleEmitter.builder(trailParticle.location())
+        Feature.Identity<SimpleEmitter> childEmitter = nexo.features().register(Feature.Type.EMITTER, childEmitterId, id -> SimpleEmitter.builder(trailParticle.location())
                         .duration(20)
                         .burst(2)
                         .shape(EmitterBase.Shape.sphere(0.5F))
                         .build(id));
 
         Location compoundEmitterId = NexoTestMod.id("test_compound_emitter");
-        Feature.Identity<SimpleEmitter> compoundEmitter = nexo.registerFeature(Feature.Type.EMITTER, compoundEmitterId, id -> SimpleEmitter.builder(sparkParticle.location())
+        Feature.Identity<SimpleEmitter> compoundEmitter = nexo.features().register(Feature.Type.EMITTER, compoundEmitterId, id -> SimpleEmitter.builder(sparkParticle.location())
                         .duration(40)
                         .looping(false)
                         .rateOverTime(2.0F)
@@ -251,7 +251,7 @@ public final class ParticleTest {
                         .build(id));
 
         Location localEmitterId = NexoTestMod.id("test_local_emitter");
-        Feature.Identity<SimpleEmitter> localEmitter = nexo.registerFeature(Feature.Type.EMITTER, localEmitterId, id -> SimpleEmitter.builder(trailParticle.location())
+        Feature.Identity<SimpleEmitter> localEmitter = nexo.features().register(Feature.Type.EMITTER, localEmitterId, id -> SimpleEmitter.builder(trailParticle.location())
                         .duration(10)
                         .burst(2)
                         .shape(EmitterBase.Shape.circle(1.0F, 0.2F, 360.0F))
@@ -259,7 +259,7 @@ public final class ParticleTest {
 
         // 2. Runtime spawning, events, vanilla interop, and Shuriken emitters
         Location runtimeTestId = NexoTestMod.id("particle_runtime");
-        nexo.registerFeature(Feature.Type.TEST, runtimeTestId, id -> SimpleTest.multiplayer(1)
+        nexo.features().register(Feature.Type.TEST, runtimeTestId, id -> SimpleTest.multiplayer(1)
                 .onServer(ctx -> {
                     WorldUnit world = TestAssertions.assertNotNull(ctx.world(), "Multiplayer test must provide world");
                     EntityUnit player = TestAssertions.assertNotNull(ctx.player(), "Multiplayer test must provide player");
@@ -276,7 +276,7 @@ public final class ParticleTest {
                         return true;
                     };
 
-                    nexo.on(ParticleSpawnEvent.class, listener);
+                    nexo.events().on(ParticleSpawnEvent.class, listener);
                     try {
                         Vector3d pos = player.position().add(0.0, 1.5, 0.0);
                         ParticleUnit spawned = TestAssertions.assertNotNull(
@@ -286,11 +286,11 @@ public final class ParticleTest {
                         TestAssertions.assertEquals(0.5F, spawned.size(), "ParticleSpawnEvent size override must apply");
                         TestAssertions.assertEquals(25, spawned.lifetime(), "ParticleSpawnEvent lifetime override must apply");
 
-                        TestAssertions.assertNotNull(nexo.spawnParticle(player, trailParticle, pos), "Nexo.spawnParticle(player, ...) must return ParticleUnit");
+                        TestAssertions.assertNotNull(nexo.particles().to(player).spawn(trailParticle, pos), "Nexo.particles().to(player).spawn(...) must return ParticleUnit");
 
                         TestAssertions.assertNotNull(
-                                nexo.spawnParticle(world, customRenderParticle, pos),
-                                "Nexo.spawnParticle(world, ...) must return ParticleUnit"
+                                nexo.particles().to(world).spawn(customRenderParticle, pos),
+                                "Nexo.particles().to(world).spawn(...) must return ParticleUnit"
                         );
 
                         // Vanilla particle bridge (simple + parameterized + emitter)
@@ -308,7 +308,7 @@ public final class ParticleTest {
                         TestAssertions.assertNotNull(world.spawnParticle(vanillaBlock, pos), "Spawning vanilla block must succeed");
 
                         // Reject client->server
-                        TestAssertions.assertTrue(nexo.spawnParticle(PacketReceiver.server(), sparkParticle, pos) == null, "spawnParticle to server must return null");
+                        TestAssertions.assertTrue(nexo.particles().to(PacketReceiver.server()).spawn(sparkParticle, pos) == null, "spawnParticle to server must return null");
 
                         // Cancellation
                         cancelNext.set(true);
@@ -330,43 +330,43 @@ public final class ParticleTest {
                         );
                         entityEmitter.stop();
                     } finally {
-                        nexo.off(ParticleSpawnEvent.class, listener);
+                        nexo.events().off(ParticleSpawnEvent.class, listener);
                     }
                 })
                 .onClient(ctx -> {
                     TestAssertions.assertNotNull(
-                            nexo.spawnParticle(sparkParticle, new Vector3d(0.0, 65.0, 0.0), new Vector3d(0.0, 0.1, 0.0)),
+                            nexo.particles().spawn(sparkParticle, new Vector3d(0.0, 65.0, 0.0), new Vector3d(0.0, 0.1, 0.0)),
                             "Client local spawnParticle must return ParticleUnit"
                     );
                     EmitterUnit emitterUnit = TestAssertions.assertNotNull(
-                            nexo.spawnEmitter(localEmitter, new Vector3d(0.0, 65.0, 0.0)),
+                            nexo.particles().spawnEmitter(localEmitter, new Vector3d(0.0, 65.0, 0.0)),
                             "Client local spawnEmitter must return EmitterUnit"
                     );
                     TestAssertions.assertTrue(emitterUnit.isActive(), "Client emitter unit must be active");
                     emitterUnit.stop();
                     TestAssertions.assertTrue(!emitterUnit.isActive(), "Stopped client emitter unit must be inactive");
-                    nexo.clearParticles();
+                    nexo.particles().clear();
                 })
                 .build(id));
 
         // 3. Visual test: Billboards (untextured, alpha sprite, additive sprite, flipbook, custom 3D mesh)
         Location billboardsTestId = NexoTestMod.id("particle_visual_billboards");
-        nexo.registerFeature(Feature.Type.TEST, billboardsTestId, id -> SimpleTest.client()
+        nexo.features().register(Feature.Type.TEST, billboardsTestId, id -> SimpleTest.client()
                 .resolution(400, 160)
                 .onClient(ctx -> {
-                    ctx.nexo().clearParticles();
+                    ctx.nexo().particles().clear();
                     ctx.setFov(45.0F);
                     ctx.setPerspective(TestUnit.Perspective.FIRST_PERSON);
                     ctx.setRenderHand(false);
                     ctx.setBackgroundColor(0.0F, 0.0F, 0.0F);
                     ctx.setCamera(0.5, 65.5, 0.0, 0.0F, 0.0F, 0.0F);
 
-                    ctx.nexo().spawnParticle(visualUntextured, new Vector3d(-1.5, 65.5, 4.0), new Vector3d(), 1, new Vector3d(), true, null);
-                    ctx.nexo().spawnParticle(visualAlpha, new Vector3d(-0.5, 65.5, 4.0), new Vector3d(), 1, new Vector3d(), true, null);
-                    ctx.nexo().spawnParticle(visualAdditive, new Vector3d(0.5, 65.5, 4.0), new Vector3d(), 1, new Vector3d(), true, null);
-                    ctx.nexo().spawnParticle(visualAdditive, new Vector3d(0.65, 65.65, 3.9), new Vector3d(), 1, new Vector3d(), true, null);
-                    ctx.nexo().spawnParticle(visualSpriteSheet, new Vector3d(1.5, 65.5, 4.0), new Vector3d(), 1, new Vector3d(), true, null);
-                    ctx.nexo().spawnParticle(customRenderParticle, new Vector3d(2.5, 65.5, 4.0), new Vector3d(), 1, new Vector3d(), true, null);
+                    ctx.nexo().particles().spawn(visualUntextured, new Vector3d(-1.5, 65.5, 4.0), new Vector3d(), 1, new Vector3d(), true, null);
+                    ctx.nexo().particles().spawn(visualAlpha, new Vector3d(-0.5, 65.5, 4.0), new Vector3d(), 1, new Vector3d(), true, null);
+                    ctx.nexo().particles().spawn(visualAdditive, new Vector3d(0.5, 65.5, 4.0), new Vector3d(), 1, new Vector3d(), true, null);
+                    ctx.nexo().particles().spawn(visualAdditive, new Vector3d(0.65, 65.65, 3.9), new Vector3d(), 1, new Vector3d(), true, null);
+                    ctx.nexo().particles().spawn(visualSpriteSheet, new Vector3d(1.5, 65.5, 4.0), new Vector3d(), 1, new Vector3d(), true, null);
+                    ctx.nexo().particles().spawn(customRenderParticle, new Vector3d(2.5, 65.5, 4.0), new Vector3d(), 1, new Vector3d(), true, null);
 
                     ctx.waitTicks(2);
                     ctx.waitFrames(6);
@@ -374,24 +374,24 @@ public final class ParticleTest {
                     Image shot = ctx.screenshot();
                     ImageAssertions.assertNotBlank(shot, "Particle billboards screenshot must not be blank");
                     ImageAssertions.assertMatchesGolden(ctx.nexo(), "particle/billboards", shot);
-                    ctx.nexo().clearParticles();
+                    ctx.nexo().particles().clear();
                 })
                 .build(id));
 
         // 4. Visual test: Ribbon trail + stretched velocity billboard + WORLD ground decal
         Location trailsTestId = NexoTestMod.id("particle_visual_trails");
-        nexo.registerFeature(Feature.Type.TEST, trailsTestId, id -> SimpleTest.client()
+        nexo.features().register(Feature.Type.TEST, trailsTestId, id -> SimpleTest.client()
                 .resolution(400, 160)
                 .onClient(ctx -> {
-                    ctx.nexo().clearParticles();
+                    ctx.nexo().particles().clear();
                     ctx.setFov(45.0F);
                     ctx.setPerspective(TestUnit.Perspective.FIRST_PERSON);
                     ctx.setRenderHand(false);
                     ctx.setBackgroundColor(0.0F, 0.0F, 0.0F);
                     ctx.setCamera(0.5, 66.6, 0.0, 0.0F, 18.0F, 0.0F);
 
-                    ctx.nexo().spawnParticle(visualRibbon, new Vector3d(-1.5, 65.8, 4.0), new Vector3d(0.18, 0.0, 0.0), 1, new Vector3d(), true, null);
-                    ctx.nexo().spawnParticle(visualWorldDecal, new Vector3d(0.5, 64.6, 4.0), new Vector3d(), 1, new Vector3d(), true, null);
+                    ctx.nexo().particles().spawn(visualRibbon, new Vector3d(-1.5, 65.8, 4.0), new Vector3d(0.18, 0.0, 0.0), 1, new Vector3d(), true, null);
+                    ctx.nexo().particles().spawn(visualWorldDecal, new Vector3d(0.5, 64.6, 4.0), new Vector3d(), 1, new Vector3d(), true, null);
 
                     ctx.waitTicks(16);
                     ctx.waitFrames(6);
@@ -399,17 +399,17 @@ public final class ParticleTest {
                     Image shot = ctx.screenshot();
                     ImageAssertions.assertNotBlank(shot, "Particle trails screenshot must not be blank");
                     ImageAssertions.assertMatchesGolden(ctx.nexo(), "particle/trails", shot);
-                    ctx.nexo().clearParticles();
+                    ctx.nexo().particles().clear();
                 })
                 .build(id));
 
         // 5. Visual test: Spawning a Nexo particle via Minecraft's /particle command
-        if (nexo.getPlatform().is("minecraft")) {
+        if (nexo.platform().is("minecraft")) {
             Location commandTestId = NexoTestMod.id("particle_visual_command");
-            nexo.registerFeature(Feature.Type.TEST, commandTestId, id -> SimpleTest.client()
+            nexo.features().register(Feature.Type.TEST, commandTestId, id -> SimpleTest.client()
                     .resolution(200, 160)
                     .onClient(ctx -> {
-                        ctx.nexo().clearParticles();
+                        ctx.nexo().particles().clear();
                         ctx.setFov(45.0F);
                         ctx.setPerspective(TestUnit.Perspective.FIRST_PERSON);
                         ctx.setRenderHand(false);
@@ -422,7 +422,7 @@ public final class ParticleTest {
 
                         Image shot = ctx.screenshot();
                         ImageAssertions.assertNotBlank(shot, "Particle spawned via /particle command must render visibly");
-                        ctx.nexo().clearParticles();
+                        ctx.nexo().particles().clear();
                     })
                     .build(id));
         }

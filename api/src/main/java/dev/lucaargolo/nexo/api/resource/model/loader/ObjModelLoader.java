@@ -64,7 +64,7 @@ public final class ObjModelLoader implements ResourceLoader.Standalone<Model> {
         Map<String, Material<?>> materials = new LinkedHashMap<>();
         for (String library : source.getMtlFileNames()) {
             Location mtlPath = path.resolve(library);
-            byte[] materialData = nexo.loadResource(mtlPath);
+            byte[] materialData = nexo.resources().read(mtlPath);
             if (materialData == null) {
                 throw new IllegalArgumentException("Missing OBJ material library: " + mtlPath);
             }

@@ -47,7 +47,7 @@ public final class ObjModelTest {
         registerBlock(nexo, category, BLOCK_OBJ_UNTEXTURED_MTL, model(nexo, NexoTestMod.id("models/obj/obj_untextured_mtl.obj")));
         registerBlock(nexo, category, BLOCK_OBJ_CUSTOM_JPEG, model(nexo, NexoTestMod.id("models/obj/obj_custom_jpeg.obj")));
 
-        if (nexo.getPlatform().is("minecraft")) {
+        if (nexo.platform().is("minecraft")) {
             registerBlock(nexo, category, BLOCK_OBJ_MINECRAFT_TEXTURES, model(nexo, NexoTestMod.id("models/obj/obj_minecraft_textures.obj")));
             registerBlock(nexo, category, BLOCK_OBJ_MINECRAFT_MIXED, model(nexo, NexoTestMod.id("models/obj/obj_minecraft_mixed.obj")));
         }
@@ -56,7 +56,7 @@ public final class ObjModelTest {
 
         // Portable OBJ tests
         Location blocksTestId = NexoTestMod.id("obj_model_blocks");
-        nexo.registerFeature(Feature.Type.TEST, blocksTestId, id -> SimpleTest.client()
+        nexo.features().register(Feature.Type.TEST, blocksTestId, id -> SimpleTest.client()
                 .resolution(400, 160)
                 .onClient(ctx -> {
                     int[] xs = {-3, -1, 1, 3};
@@ -82,7 +82,7 @@ public final class ObjModelTest {
                 .build(id));
 
         Location itemsUiTestId = NexoTestMod.id("obj_model_items_ui");
-        nexo.registerFeature(Feature.Type.TEST, itemsUiTestId, id -> SimpleTest.client()
+        nexo.features().register(Feature.Type.TEST, itemsUiTestId, id -> SimpleTest.client()
                 .resolution(192, 64)
                 .onClient(ctx -> {
                     ctx.setFov(70.0F);
@@ -94,7 +94,7 @@ public final class ObjModelTest {
                         ctx.runCommand("item replace entity @p hotbar." + i + " with " + PORTABLE_BLOCKS.get(i));
                     }
                     ctx.waitTicks(2);
-                    ctx.openScreen(Objects.requireNonNull(ctx.nexo().unit(portableItemsScreen)));
+                    ctx.openScreen(Objects.requireNonNull(ctx.nexo().units().create(portableItemsScreen)));
                     ctx.waitUntil(() -> ctx.screen() != null);
                     ctx.waitTicks(1);
                     ctx.waitFrames(6);
@@ -106,11 +106,11 @@ public final class ObjModelTest {
                 .build(id));
 
         // Minecraft-specific OBJ tests
-        if (nexo.getPlatform().is("minecraft")) {
+        if (nexo.platform().is("minecraft")) {
             Feature.Identity<ScreenBase<Text>> minecraftItemsScreen = ModelTestHelper.registerItemsScreen(nexo, NexoTestMod.id("obj_minecraft_items_screen"), 2);
 
             Location mcBlocksTestId = NexoTestMod.id("obj_model_minecraft_blocks");
-            nexo.registerFeature(Feature.Type.TEST, mcBlocksTestId, id -> SimpleTest.client()
+            nexo.features().register(Feature.Type.TEST, mcBlocksTestId, id -> SimpleTest.client()
                     .resolution(240, 160)
                     .onClient(ctx -> {
                         int[] xs = {-1, 1};
@@ -136,7 +136,7 @@ public final class ObjModelTest {
                     .build(id));
 
             Location mcItemsUiTestId = NexoTestMod.id("obj_model_minecraft_items_ui");
-            nexo.registerFeature(Feature.Type.TEST, mcItemsUiTestId, id -> SimpleTest.client()
+            nexo.features().register(Feature.Type.TEST, mcItemsUiTestId, id -> SimpleTest.client()
                     .resolution(128, 64)
                     .onClient(ctx -> {
                         ctx.setFov(70.0F);
@@ -148,7 +148,7 @@ public final class ObjModelTest {
                             ctx.runCommand("item replace entity @p hotbar." + i + " with " + MINECRAFT_BLOCKS.get(i));
                         }
                         ctx.waitTicks(2);
-                        ctx.openScreen(Objects.requireNonNull(ctx.nexo().unit(minecraftItemsScreen)));
+                        ctx.openScreen(Objects.requireNonNull(ctx.nexo().units().create(minecraftItemsScreen)));
                         ctx.waitUntil(() -> ctx.screen() != null);
                         ctx.waitTicks(1);
                         ctx.waitFrames(6);

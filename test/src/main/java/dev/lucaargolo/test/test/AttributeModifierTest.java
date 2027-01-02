@@ -29,23 +29,23 @@ public final class AttributeModifierTest {
     private AttributeModifierTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
-        Feature.Identity<IntegerData> powerData = nexo.registerFeature(Feature.Type.data(), POWER_DATA_ID, id -> new IntegerData(id, 10));
-        Feature.Identity<StringData> labelData = nexo.registerFeature(Feature.Type.data(), LABEL_DATA_ID, id -> new StringData(id, "base"));
-        Feature.Identity<BooleanData> flagData = nexo.registerFeature(Feature.Type.data(), FLAG_DATA_ID, id -> new BooleanData(id, false));
+        Feature.Identity<IntegerData> powerData = nexo.features().register(Feature.Type.data(), POWER_DATA_ID, id -> new IntegerData(id, 10));
+        Feature.Identity<StringData> labelData = nexo.features().register(Feature.Type.data(), LABEL_DATA_ID, id -> new StringData(id, "base"));
+        Feature.Identity<BooleanData> flagData = nexo.features().register(Feature.Type.data(), FLAG_DATA_ID, id -> new BooleanData(id, false));
 
         Location testId = NexoTestMod.id("attribute_modifiers");
-        nexo.registerFeature(Feature.Type.TEST, testId, id -> SimpleTest.multiplayer(1)
+        nexo.features().register(Feature.Type.TEST, testId, id -> SimpleTest.multiplayer(1)
                 .onServer(unit -> {
                     WorldUnit world = TestAssertions.assertNotNull(unit.world(), "AttributeModifierTest requires an active world");
                     EntityUnit player = TestAssertions.assertNotNull(unit.player(), "AttributeModifierTest requires an active player");
 
                     // 0. Internal modifier storage must never be registered as a public DataBase feature
                     TestAssertions.assertTrue(
-                            nexo.getFeature(Feature.Type.data(), Location.of("nexo_minecraft", "data_modifiers")).isEmpty(),
+                            nexo.features().get(Feature.Type.data(), Location.of("nexo_minecraft", "data_modifiers")).isEmpty(),
                             "nexo_minecraft:data_modifiers must not be exposed as a DataBase feature"
                     );
                     TestAssertions.assertTrue(
-                            nexo.getFeature(Feature.Type.data(), Location.of(Nexo.MOD_ID, "data_modifiers")).isEmpty(),
+                            nexo.features().get(Feature.Type.data(), Location.of(Nexo.MOD_ID, "data_modifiers")).isEmpty(),
                             "nexo:data_modifiers must not be exposed as a DataBase feature"
                     );
 
@@ -210,7 +210,7 @@ public final class AttributeModifierTest {
                     // 7. Generic modifiers on ItemUnit + WorldUnit + Universe
                     Feature.Identity<ItemBase> diamond = nexo.minecraft().v1211().items().diamond();
                     TestAssertions.assertTrue(diamond.isPresent(), "minecraft:diamond must be indexed");
-                    ItemUnit stack = TestAssertions.assertNotNull(nexo.unit(diamond), "diamond unit");
+                    ItemUnit stack = TestAssertions.assertNotNull(nexo.units().create(diamond), "diamond unit");
                     stack.setData(powerData, 10);
                     stack.addModifier(powerData, DataModifier.add(NexoTestMod.id("item_add"), 5.0, true));
                     stack.addModifier(powerData, DataModifier.multiplyTotal(NexoTestMod.id("item_mul"), 1.0, false));

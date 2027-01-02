@@ -36,7 +36,7 @@ public abstract class LootUnit extends Unit<LootBase> implements DataProvider<Lo
         if (simulate) {
             return generated;
         }
-        return this.nexo.emit(new LootGenerateEvent(this, this.world(), random)) != null && generated;
+        return this.nexo.events().emit(new LootGenerateEvent(this, this.world(), random)) != null && generated;
     }
 
     public boolean generate(@NotNull RandomGenerator random) {

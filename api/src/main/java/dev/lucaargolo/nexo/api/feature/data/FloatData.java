@@ -48,7 +48,7 @@ public final class FloatData extends DataBase<Float> {
     }
 
     public static @NotNull Identity<FloatData> get(@NotNull Nexo nexo) {
-        return Nexo.<Identity<FloatData>>type(Identity.class).cast(nexo.getFeature(Type.data(), LOCATION));
+        return Nexo.<Identity<FloatData>>type(Identity.class).cast(nexo.features().get(Type.data(), LOCATION));
     }
 
 }

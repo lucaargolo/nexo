@@ -64,20 +64,20 @@ public final class WorldGenerationTest {
     private WorldGenerationTest() {}
 
     public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
-        nexo.registerResource(Resource.Type.IMAGE, id("ruby_gem"));
-        nexo.registerResource(Resource.Type.IMAGE, id("ruby_ore"));
+        nexo.resources().register(Resource.Type.IMAGE, id("ruby_gem"));
+        nexo.resources().register(Resource.Type.IMAGE, id("ruby_ore"));
         Location rubyGemId = id("ruby_gem");
         Location rubyOreId = id("ruby_ore");
         Location rubyVeinsId = id("ruby_veins");
-        Feature.Identity<SimpleItem> ruby = nexo.registerFeature(Feature.Type.ITEM, rubyGemId, (id, policy) -> new SimpleItem(id, ModelTestHelper.model(nexo, id("models/ruby_gem.json")), category));
-        Feature.Identity<SimpleBlock> ore = nexo.registerFeature(Feature.Type.BLOCK, rubyOreId, (id, policy) -> new SimpleBlock(id, ModelTestHelper.model(nexo, id("models/ruby_ore.json"))));
-        nexo.registerFeature(Feature.Type.ITEM, ore.location(), (id, policy) -> new BlockItem(id, ore, category));
-        nexo.registerFeature(
+        Feature.Identity<SimpleItem> ruby = nexo.features().register(Feature.Type.ITEM, rubyGemId, (id, policy) -> new SimpleItem(id, ModelTestHelper.model(nexo, id("models/ruby_gem.json")), category));
+        Feature.Identity<SimpleBlock> ore = nexo.features().register(Feature.Type.BLOCK, rubyOreId, (id, policy) -> new SimpleBlock(id, ModelTestHelper.model(nexo, id("models/ruby_ore.json"))));
+        nexo.features().register(Feature.Type.ITEM, ore.location(), (id, policy) -> new BlockItem(id, ore, category));
+        nexo.features().register(
                 Feature.Type.LOOT,
                 ore.location(),
                 (id, policy) -> SimpleLoot.builder(BlockLootRole::new).pool(LootPool.builder().rolls(1).entry(LootEntry.item("drops", ruby, 1)).build()).build(id)
         );
-        nexo.registerFeature(Feature.Type.DECORATION, rubyVeinsId, (id, policy) -> OreDecoration.builder()
+        nexo.features().register(Feature.Type.DECORATION, rubyVeinsId, (id, policy) -> OreDecoration.builder()
                 .target(requireNonNull(nexo.minecraft().v1211().blockTags().stoneOreReplaceables()), ore)
                 .target(requireNonNull(nexo.minecraft().v1211().blockTags().deepslateOreReplaceables()), ore)
                 .veinSize(7)
@@ -93,18 +93,18 @@ public final class WorldGenerationTest {
         Feature.Identity<BlockBase> dirt = nexo.minecraft().v1211().blocks().dirt();
         Feature.Identity<BlockBase> grass = nexo.minecraft().v1211().blocks().grassBlock();
         Feature.Identity<BlockBase> poppy = nexo.minecraft().v1211().blocks().poppy();
-        nexo.registerResource(Resource.Type.IMAGE, id("ruby_log"));
-        nexo.registerResource(Resource.Type.IMAGE, id("ruby_log_top"));
-        nexo.registerResource(Resource.Type.IMAGE, id("ruby_leaves"));
+        nexo.resources().register(Resource.Type.IMAGE, id("ruby_log"));
+        nexo.resources().register(Resource.Type.IMAGE, id("ruby_log_top"));
+        nexo.resources().register(Resource.Type.IMAGE, id("ruby_leaves"));
         Location rubyLogId = id("ruby_log");
         Location rubyLeavesId = id("ruby_leaves");
-        Feature.Identity<SimpleBlock> trunk = nexo.registerFeature(Feature.Type.BLOCK, rubyLogId, (id, policy) -> new SimpleBlock(id, ModelTestHelper.model(nexo, id("models/ruby_log.json"))));
-        Feature.Identity<SimpleBlock> leaves = nexo.registerFeature(Feature.Type.BLOCK, rubyLeavesId, (id, policy) -> new SimpleBlock(id, ModelTestHelper.model(nexo, id("models/ruby_leaves.json"))));
-        nexo.registerFeature(Feature.Type.ITEM, trunk.location(), (id, policy) -> new BlockItem(id, trunk, category));
-        nexo.registerFeature(Feature.Type.ITEM, leaves.location(), (id, policy) -> new BlockItem(id, leaves, category));
-        nexo.tag(trunk, requireNonNull(nexo.minecraft().v1211().blockTags().logs()));
-        nexo.tag(leaves, requireNonNull(nexo.minecraft().v1211().blockTags().leaves()));
-        Feature.Identity<SimpleBiome> grove = nexo.registerFeature(Feature.Type.BIOME, GROVE, (id, policy) -> SimpleBiome.builder()
+        Feature.Identity<SimpleBlock> trunk = nexo.features().register(Feature.Type.BLOCK, rubyLogId, (id, policy) -> new SimpleBlock(id, ModelTestHelper.model(nexo, id("models/ruby_log.json"))));
+        Feature.Identity<SimpleBlock> leaves = nexo.features().register(Feature.Type.BLOCK, rubyLeavesId, (id, policy) -> new SimpleBlock(id, ModelTestHelper.model(nexo, id("models/ruby_leaves.json"))));
+        nexo.features().register(Feature.Type.ITEM, trunk.location(), (id, policy) -> new BlockItem(id, trunk, category));
+        nexo.features().register(Feature.Type.ITEM, leaves.location(), (id, policy) -> new BlockItem(id, leaves, category));
+        nexo.features().tag(trunk, requireNonNull(nexo.minecraft().v1211().blockTags().logs()));
+        nexo.features().tag(leaves, requireNonNull(nexo.minecraft().v1211().blockTags().leaves()));
+        Feature.Identity<SimpleBiome> grove = nexo.features().register(Feature.Type.BIOME, GROVE, (id, policy) -> SimpleBiome.builder()
                 .climate(15.0F, 0.8F)
                 .color(requireNonNull(nexo.minecraft().v1211().biomeColors().foliage()), Color.ofRgb(0xD15A73))
                 .color(requireNonNull(nexo.minecraft().v1211().biomeColors().grass()), Color.ofRgb(0x87DBAC))
@@ -113,7 +113,7 @@ public final class WorldGenerationTest {
                 .inject(new BiomeBase.Placement.Replace(overworld, forest, 0.15))
                 .build(id));
         Location rubyTreeId = id("ruby_tree");
-        Feature.Identity<TreeDecoration> rubyTree = nexo.registerFeature(Feature.Type.DECORATION, rubyTreeId, (id, policy) -> TreeDecoration.builder(trunk, leaves)
+        Feature.Identity<TreeDecoration> rubyTree = nexo.features().register(Feature.Type.DECORATION, rubyTreeId, (id, policy) -> TreeDecoration.builder(trunk, leaves)
                 .shape(TreeRole.Shape.WEEPING)
                 .height(7, 10)
                 .soil(dirt)
@@ -124,7 +124,7 @@ public final class WorldGenerationTest {
 
         Feature.Identity<FluidBase> water = nexo.minecraft().v1211().fluids().water();
         Location rubyFlowersId = id("ruby_flowers");
-        nexo.registerFeature(Feature.Type.DECORATION, rubyFlowersId, (id, policy) -> PatchDecoration.builder(poppy)
+        nexo.features().register(Feature.Type.DECORATION, rubyFlowersId, (id, policy) -> PatchDecoration.builder(poppy)
                 .tries(16)
                 .spread(4, 2)
                 .groundTag(requireNonNull(nexo.minecraft().v1211().blockTags().dirt()))
@@ -132,7 +132,7 @@ public final class WorldGenerationTest {
                 .biome(GROVE)
                 .build(id));
         Location rubySpringsId = id("ruby_springs");
-        nexo.registerFeature(
+        nexo.features().register(
                 Feature.Type.DECORATION,
                 rubySpringsId,
                 (id, policy) -> SpringDecoration.builder(water, requireNonNull(nexo.minecraft().v1211().blockTags().stoneOreReplaceables()))
@@ -149,9 +149,9 @@ public final class WorldGenerationTest {
         TerrainGenerator flat = TerrainGenerator.flat(List.of(new TerrainGenerator.Layer(stone, 30), new TerrainGenerator.Layer(dirt, 2)));
         TerrainGenerator caverns = TerrainGenerator.density(stone, water, (x, y, z, biome, seed) -> 16.0 - y + cavernNoise.sample(x * 0.05, y * 0.05, z * 0.05) * 6.0)
                 .carve((x, y, z, biome, seed) -> y > -24 && y < 4 && caveNoise.sample(x * 0.08, y * 0.08, z * 0.08) > 0.55);
-        nexo.registerFeature(Feature.Type.WORLD, HILLS, (id, policy) -> SimpleWorld.builder().bounds(-32, 64).seaLevel(16).biomeProvider(provider).terrainGenerator(hills).build(id));
-        nexo.registerFeature(Feature.Type.WORLD, FLAT, (id, policy) -> SimpleWorld.builder().bounds(-32, 32).seaLevel(-2).biomeProvider(provider).terrainGenerator(flat).build(id));
-        nexo.registerFeature(Feature.Type.WORLD, CAVERNS, (id, policy) -> SimpleWorld.builder()
+        nexo.features().register(Feature.Type.WORLD, HILLS, (id, policy) -> SimpleWorld.builder().bounds(-32, 64).seaLevel(16).biomeProvider(provider).terrainGenerator(hills).build(id));
+        nexo.features().register(Feature.Type.WORLD, FLAT, (id, policy) -> SimpleWorld.builder().bounds(-32, 32).seaLevel(-2).biomeProvider(provider).terrainGenerator(flat).build(id));
+        nexo.features().register(Feature.Type.WORLD, CAVERNS, (id, policy) -> SimpleWorld.builder()
                 .bounds(-32, 48)
                 .seaLevel(10)
                 .fixedTime(6000L)
@@ -167,7 +167,7 @@ public final class WorldGenerationTest {
         Feature.Identity<BlockBase> trim = nexo.minecraft().v1211().blocks().polishedDeepslate();
         Feature.Identity<BlockBase> paving = nexo.minecraft().v1211().blocks().andesite();
         Location treasureId = id("castle_treasure");
-        Feature.Identity<SimpleLoot> treasure = nexo.registerFeature(
+        Feature.Identity<SimpleLoot> treasure = nexo.features().register(
                         Feature.Type.LOOT,
                         treasureId,
                         (id, policy) -> SimpleLoot.builder(ContainerLootRole::new)
@@ -175,11 +175,11 @@ public final class WorldGenerationTest {
                                 .build(id)
                 );
         Location castleId = id("castle");
-        nexo.registerFeature(Feature.Type.STRUCTURE, castleId, (id, policy) -> SimpleStructure.builder(new Vector3i(25, 12, 25), (world, origin, orientation, random) -> {
-            BlockUnit masonry = requireNonNull(nexo.unit(bricks));
-            BlockUnit cap = requireNonNull(nexo.unit(trim));
-            BlockUnit floor = requireNonNull(nexo.unit(paving));
-            BlockUnit empty = requireNonNull(nexo.unit(air));
+        nexo.features().register(Feature.Type.STRUCTURE, castleId, (id, policy) -> SimpleStructure.builder(new Vector3i(25, 12, 25), (world, origin, orientation, random) -> {
+            BlockUnit masonry = requireNonNull(nexo.units().create(bricks));
+            BlockUnit cap = requireNonNull(nexo.units().create(trim));
+            BlockUnit floor = requireNonNull(nexo.units().create(paving));
+            BlockUnit empty = requireNonNull(nexo.units().create(air));
             for (int x = 0; x < 25; x++) {
                 for (int z = 0; z < 25; z++) {
                     boolean tower = (x < 5 || x >= 20) && (z < 5 || z >= 20);
@@ -217,7 +217,7 @@ public final class WorldGenerationTest {
                 List.of(List.of("BBB", "BBB", "BBB"), List.of("B.B", ".C.", "B.B"))
         );
         Location shrineId = id("ruby_shrine");
-        Feature.Identity<SimpleStructure> shrine = nexo.registerFeature(Feature.Type.STRUCTURE, shrineId, (id, policy) -> SimpleStructure.builder(shrineTemplate, (world, pos, block, marker, random) -> {
+        Feature.Identity<SimpleStructure> shrine = nexo.features().register(Feature.Type.STRUCTURE, shrineId, (id, policy) -> SimpleStructure.builder(shrineTemplate, (world, pos, block, marker, random) -> {
             if ("C".equals(marker)) {
                 BlockUnit container = world.getBlock(pos);
                 if (container != null) {
@@ -232,14 +232,14 @@ public final class WorldGenerationTest {
                 .build(id));
 
         Location crossChunkId = id("test_cross_chunk");
-        Feature.Identity<SimpleStructure> crossChunk = nexo.registerFeature(Feature.Type.STRUCTURE, crossChunkId, (id, policy) -> SimpleStructure.builder(new Vector3i(9, 2, 9), (world, origin, rotation, random) -> {
+        Feature.Identity<SimpleStructure> crossChunk = nexo.features().register(Feature.Type.STRUCTURE, crossChunkId, (id, policy) -> SimpleStructure.builder(new Vector3i(9, 2, 9), (world, origin, rotation, random) -> {
             Vector3i far = StructureBase.offset(origin, 8, 0, 8, rotation);
-            if (world.setBlock(far, requireNonNull(nexo.unit(bricks)))) {
+            if (world.setBlock(far, requireNonNull(nexo.units().create(bricks)))) {
                 BlockUnit placed = assertNotNull(world.getBlock(far), "Missing structure block");
                 WorldUnit owner = assertNotNull(placed.world(), "Missing structure world");
                 Vector3i outside = new Vector3i(far).add(0, 2, 0);
-                assertFalse(owner.setBlock(outside, requireNonNull(nexo.unit(bricks))), "Block escaped structure bounds");
-                assertFalse(owner.setFluid(outside, requireNonNull(nexo.unit(water))), "Fluid escaped structure bounds");
+                assertFalse(owner.setBlock(outside, requireNonNull(nexo.units().create(bricks))), "Block escaped structure bounds");
+                assertFalse(owner.setFluid(outside, requireNonNull(nexo.units().create(water))), "Fluid escaped structure bounds");
             }
             placeChest(world, origin, chest, treasure);
             return true;
@@ -249,10 +249,10 @@ public final class WorldGenerationTest {
                 .world(FLAT)
                 .build(id));
         Location deepMarkerId = id("test_deep_marker");
-        nexo.registerFeature(
+        nexo.features().register(
                 Feature.Type.DECORATION,
                 deepMarkerId,
-                (id, policy) -> SimpleDecoration.builder((world, pos, random) -> world.setBlock(pos, requireNonNull(nexo.unit(bricks))))
+                (id, policy) -> SimpleDecoration.builder((world, pos, random) -> world.setBlock(pos, requireNonNull(nexo.units().create(bricks))))
                         .stage(DecorationBase.Stage.TOP)
                         .placement(DecorationBase.Placement.uniform(1, -32, -31))
                         .biome(GROVE)
@@ -262,8 +262,8 @@ public final class WorldGenerationTest {
 
         Feature.Identity<BlockBase> glass = nexo.minecraft().v1211().blocks().glass();
         Location timelineLayer1Id = id("test_timeline_layer1");
-        Feature.Identity<SimpleDecoration> timelineLayer1 = nexo.registerFeature(Feature.Type.DECORATION, timelineLayer1Id, (id, policy) -> SimpleDecoration.builder((world, pos, random) -> {
-            world.setBlock(new Vector3i((pos.x & ~15) + 4, -1, (pos.z & ~15) + 4), requireNonNull(nexo.unit(glass)));
+        Feature.Identity<SimpleDecoration> timelineLayer1 = nexo.features().register(Feature.Type.DECORATION, timelineLayer1Id, (id, policy) -> SimpleDecoration.builder((world, pos, random) -> {
+            world.setBlock(new Vector3i((pos.x & ~15) + 4, -1, (pos.z & ~15) + 4), requireNonNull(nexo.units().create(glass)));
             return true;
         })
                 .stage(DecorationBase.Stage.UNDERGROUND)
@@ -272,8 +272,8 @@ public final class WorldGenerationTest {
                 .world(FLAT)
                 .build(id));
         Location timelineLayer2Id = id("test_timeline_layer2");
-        Feature.Identity<SimpleDecoration> timelineLayer2 = nexo.registerFeature(Feature.Type.DECORATION, timelineLayer2Id, (id, policy) -> SimpleDecoration.builder((world, pos, random) -> {
-            world.setBlock(new Vector3i((pos.x & ~15) + 4, -1, (pos.z & ~15) + 4), requireNonNull(nexo.unit(bricks)));
+        Feature.Identity<SimpleDecoration> timelineLayer2 = nexo.features().register(Feature.Type.DECORATION, timelineLayer2Id, (id, policy) -> SimpleDecoration.builder((world, pos, random) -> {
+            world.setBlock(new Vector3i((pos.x & ~15) + 4, -1, (pos.z & ~15) + 4), requireNonNull(nexo.units().create(bricks)));
             return true;
         })
                 .stage(DecorationBase.Stage.TOP)
@@ -283,7 +283,7 @@ public final class WorldGenerationTest {
                 .build(id));
 
         Location worldGenTestId = id("world_generation");
-        nexo.registerFeature(Feature.Type.TEST, worldGenTestId, (id, policy) -> SimpleTest.server().onServer(ctx -> {
+        nexo.features().register(Feature.Type.TEST, worldGenTestId, (id, policy) -> SimpleTest.server().onServer(ctx -> {
             WorldUnit world = assertNotNull(ctx.world(HILLS), "Missing heightmap world");
             WorldUnit plain = assertNotNull(ctx.world(FLAT), "Missing flat world");
             WorldUnit cavernsWorld = assertNotNull(ctx.world(CAVERNS), "Missing 3D density world");
@@ -306,7 +306,7 @@ public final class WorldGenerationTest {
             assertEquals(chest.get(), container.feature(), "Incorrect structure origin");
             assertTrue(container.world() == plain, "Generated chest retained a generation view after loading");
             Vault<ItemUnit> inventory = assertNotNull(container.vault(ItemUnit.class, "inventory"), "Missing chest inventory");
-            assertEquals(1, inventory.extract(requireNonNull(nexo.unit(ruby)), 64, true), "Expected exactly one generated ruby");
+            assertEquals(1, inventory.extract(requireNonNull(nexo.units().create(ruby)), 64, true), "Expected exactly one generated ruby");
             int markers = 0, trees = 0, veins = 0;
             boolean canopy = false;
             for (int x = 0; x < 16; x++) {
@@ -424,7 +424,7 @@ public final class WorldGenerationTest {
     }
 
     private static void placeChest(WorldUnit world, Vector3i pos, Feature.Identity<? extends BlockBase> chest, Feature.Identity<? extends LootBase> loot) {
-        if (world.setBlock(pos, requireNonNull(world.nexo().unit(chest)))) {
+        if (world.setBlock(pos, requireNonNull(world.nexo().units().create(chest)))) {
             BlockUnit container = requireNonNull(world.getBlock(pos));
             requireNonNull(world.loot(loot, container, new ContainerLootRole(pos, null))).generate(new SplittableRandom(world.seed() ^ pos.hashCode()));
         }

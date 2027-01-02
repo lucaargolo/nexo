@@ -61,10 +61,10 @@ public final class RecipeLoaderTest {
     public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
         // 1. File-backed recipe resource (26.4.1: iron_chain -> chain, turtle_scute, #planks)
         Location fileRecipeId = NexoTestMod.id("loader_shaped");
-        Feature.Identity<RecipeBase> fileRecipe = nexo.registerFeature(
+        Feature.Identity<RecipeBase> fileRecipe = nexo.features().register(
                 Feature.Type.RECIPE,
                 fileRecipeId,
-                nexo.getResource(Resource.Type.RECIPE, fileRecipeId, nexo.minecraft().v2641())
+                nexo.resources().get(Resource.Type.RECIPE, fileRecipeId, nexo.minecraft().v2641())
         );
 
         // 2. 1.21.1 shaped recipe (object ingredients + result.id)
@@ -351,7 +351,7 @@ public final class RecipeLoaderTest {
                 }
                 """, Resource.Policy.LENIENT);
 
-        nexo.registerFeature(Feature.Type.TEST, NexoTestMod.id("recipe_loader"), id -> SimpleTest.server()
+        nexo.features().register(Feature.Type.TEST, NexoTestMod.id("recipe_loader"), id -> SimpleTest.server()
                 .onServer(test -> {
                     // Verify file-backed recipe with mirrored matching & multi-version IDs (iron_chain->chain, scute->turtle_scute)
                     TestAssertions.assertTrue(fileRecipe.isPresent(), "File-backed recipe must be BOUND");
@@ -366,7 +366,7 @@ public final class RecipeLoaderTest {
                     grid.set(1, 0, requireItem(nexo, nexo.minecraft().v1211().items().turtleScute(), 1));
                     grid.set(2, 0, requireItem(nexo, nexo.minecraft().v2641().items().ironChain(), 1));
                     grid.set(2, 1, requireItem(nexo, nexo.minecraft().v1211().items().oakPlanks(), 1));
-                    RecipeUnit unit = Objects.requireNonNull(nexo.unit(fileRecipe, vaults(grid, out)));
+                    RecipeUnit unit = Objects.requireNonNull(nexo.units().create(fileRecipe, vaults(grid, out)));
                     TestAssertions.assertTrue(fileRecipe.get().matches(unit, test.world()), "Mirrored file recipe must match");
                     TestAssertions.assertTrue(fileRecipe.get().craft(unit, test.world(), false), "Mirrored file recipe must craft");
                     TestAssertions.assertEquals(2, out.get(0).amount(), "Crafted compass count must be 2");
@@ -377,7 +377,7 @@ public final class RecipeLoaderTest {
                     Vault.Grid<ItemUnit> v1211Grid = new TestVaults.MemoryItemGridVault(nexo, 2, 2);
                     Vault.Slotted<ItemUnit> v1211Out = new TestVaults.MemoryItemGridVault(nexo, 1, 1);
                     v1211Grid.set(0, 0, requireItem(nexo, nexo.minecraft().v1211().items().turtleScute(), 1));
-                    RecipeUnit v1211Unit = Objects.requireNonNull(nexo.unit(mc1211Shaped, vaults(v1211Grid, v1211Out)));
+                    RecipeUnit v1211Unit = Objects.requireNonNull(nexo.units().create(mc1211Shaped, vaults(v1211Grid, v1211Out)));
                     TestAssertions.assertTrue(mc1211Shaped.get().craft(v1211Unit, test.world(), false), "1.21.1 shaped recipe must craft");
                     TestAssertions.assertEquals(nexo.minecraft().v1211().items().clock().get(), v1211Out.get(0).feature(), "1.21.1 shaped result must be clock");
 
@@ -457,7 +457,7 @@ public final class RecipeLoaderTest {
                     Vault.Slotted<ItemUnit> legacy112Out = new TestVaults.MemoryItemGridVault(nexo, 1, 1);
                     legacy112Grid.set(0, 0, requireItem(nexo, nexo.minecraft().v1211().items().grassBlock(), 1));
                     legacy112Grid.set(0, 1, requireItem(nexo, nexo.minecraft().v1211().items().oakSign(), 1));
-                    RecipeUnit legacy112Unit = Objects.requireNonNull(nexo.unit(legacy112Shaped, vaults(legacy112Grid, legacy112Out)));
+                    RecipeUnit legacy112Unit = Objects.requireNonNull(nexo.units().create(legacy112Shaped, vaults(legacy112Grid, legacy112Out)));
                     TestAssertions.assertTrue(legacy112Shaped.get().craft(legacy112Unit, test.world(), false), "1.12.2 shaped recipe must craft with grass_block");
                     TestAssertions.assertEquals(nexo.minecraft().v1211().items().emerald().get(), legacy112Out.get(0).feature(), "1.12.2 shaped result must be emerald");
 
@@ -467,7 +467,7 @@ public final class RecipeLoaderTest {
                     Vault.Slotted<ItemUnit> legacy1202Out = new TestVaults.MemoryItemGridVault(nexo, 1, 1);
                     legacy1202Grid.set(0, 0, requireItem(nexo, nexo.minecraft().v1211().items().shortGrass(), 1));
                     legacy1202Grid.set(0, 1, requireItem(nexo, nexo.minecraft().v1211().items().turtleScute(), 1));
-                    RecipeUnit legacy1202Unit = Objects.requireNonNull(nexo.unit(legacy1202Shaped, vaults(legacy1202Grid, legacy1202Out)));
+                    RecipeUnit legacy1202Unit = Objects.requireNonNull(nexo.units().create(legacy1202Shaped, vaults(legacy1202Grid, legacy1202Out)));
                     TestAssertions.assertTrue(legacy1202Shaped.get().craft(legacy1202Unit, test.world(), false), "1.20.2 shaped recipe must craft with short_grass");
                     TestAssertions.assertEquals(nexo.minecraft().v1211().items().emerald().get(), legacy1202Out.get(0).feature(), "1.20.2 shaped result must be emerald");
 
@@ -479,7 +479,7 @@ public final class RecipeLoaderTest {
                     Vault.Grid<ItemUnit> dataGrid = new TestVaults.MemoryItemGridVault(nexo, 1, 1);
                     Vault.Slotted<ItemUnit> dataOut = new TestVaults.MemoryItemGridVault(nexo, 1, 1);
                     dataGrid.set(0, 0, requireItem(nexo, nexo.minecraft().v1211().items().stone(), 1));
-                    RecipeUnit dataUnit = Objects.requireNonNull(nexo.unit(legacy112DataIgnored, vaults(dataGrid, dataOut)));
+                    RecipeUnit dataUnit = Objects.requireNonNull(nexo.units().create(legacy112DataIgnored, vaults(dataGrid, dataOut)));
                     TestAssertions.assertTrue(legacy112DataIgnored.get().craft(dataUnit, test.world(), false), "Recipe with ignored data metadata must craft");
                     TestAssertions.assertEquals(nexo.minecraft().v1211().items().stone().get(), dataOut.get(0).feature(), "Data metadata must not change stone result");
 
@@ -491,7 +491,7 @@ public final class RecipeLoaderTest {
                     slGrid.set(0, 0, requireItem(nexo, nexo.minecraft().v1211().items().oakPlanks(), 1));
                     slGrid.set(1, 0, requireItem(nexo, nexo.minecraft().v1211().items().birchPlanks(), 1));
                     slGrid.set(2, 0, requireItem(nexo, nexo.minecraft().v1211().items().charcoal(), 1));
-                    RecipeUnit slUnit = Objects.requireNonNull(nexo.unit(shapeless, vaults(slGrid, slOut)));
+                    RecipeUnit slUnit = Objects.requireNonNull(nexo.units().create(shapeless, vaults(slGrid, slOut)));
                     TestAssertions.assertTrue(shapeless.get().craft(slUnit, test.world(), false), "Shapeless recipe must match via bipartite matching");
                     TestAssertions.assertEquals(4, slOut.get(0).amount(), "Shapeless output count must be 4");
 
@@ -501,7 +501,7 @@ public final class RecipeLoaderTest {
                     Vault.Slotted<ItemUnit> smeltIn = new TestVaults.MemoryItemGridVault(nexo, 1, 1);
                     Vault.Slotted<ItemUnit> smeltOut = new TestVaults.MemoryItemGridVault(nexo, 1, 1);
                     smeltIn.set(0, requireItem(nexo, nexo.minecraft().v1211().items().rawIron(), 1));
-                    RecipeUnit smeltUnit = Objects.requireNonNull(nexo.unit(legacySmelting, vaults(smeltIn, smeltOut)));
+                    RecipeUnit smeltUnit = Objects.requireNonNull(nexo.units().create(legacySmelting, vaults(smeltIn, smeltOut)));
                     TestAssertions.assertTrue(legacySmelting.get().craft(smeltUnit, test.world(), false), "Legacy smelting must craft");
                     TestAssertions.assertEquals(nexo.minecraft().v1211().items().ironIngot().get(), smeltOut.get(0).feature(), "Smelting output must be iron_ingot");
 
@@ -515,7 +515,7 @@ public final class RecipeLoaderTest {
                     Vault.Slotted<ItemUnit> cutIn = new TestVaults.MemoryItemGridVault(nexo, 1, 1);
                     Vault.Slotted<ItemUnit> cutOut = new TestVaults.MemoryItemGridVault(nexo, 1, 1);
                     cutIn.set(0, requireItem(nexo, nexo.minecraft().v1211().items().stone(), 1));
-                    RecipeUnit cutUnit = Objects.requireNonNull(nexo.unit(legacyStonecutting, vaults(cutIn, cutOut)));
+                    RecipeUnit cutUnit = Objects.requireNonNull(nexo.units().create(legacyStonecutting, vaults(cutIn, cutOut)));
                     TestAssertions.assertTrue(legacyStonecutting.get().craft(cutUnit, test.world(), false), "Stonecutting must craft");
                     TestAssertions.assertEquals(2, cutOut.get(0).amount(), "Stonecutting count must be 2");
 
@@ -527,7 +527,7 @@ public final class RecipeLoaderTest {
                     smIn.set(0, requireItem(nexo, nexo.minecraft().v1211().items().netheriteUpgradeSmithingTemplate(), 1));
                     smIn.set(1, requireItem(nexo, nexo.minecraft().v1211().items().diamondSword(), 1));
                     smIn.set(2, requireItem(nexo, nexo.minecraft().v1211().items().netheriteIngot(), 1));
-                    RecipeUnit smUnit = Objects.requireNonNull(nexo.unit(smithingTransform, vaults(smIn, smOut)));
+                    RecipeUnit smUnit = Objects.requireNonNull(nexo.units().create(smithingTransform, vaults(smIn, smOut)));
                     TestAssertions.assertTrue(smithingTransform.get().craft(smUnit, test.world(), false), "Smithing transform must craft");
                     TestAssertions.assertEquals(nexo.minecraft().v1211().items().netheriteSword().get(), smOut.get(0).feature(), "Result must be netherite_sword");
 
@@ -536,7 +536,7 @@ public final class RecipeLoaderTest {
                     Vault.Slotted<ItemUnit> lsmOut = new TestVaults.MemoryItemGridVault(nexo, 1, 1);
                     lsmIn.set(1, requireItem(nexo, nexo.minecraft().v1211().items().diamondPickaxe(), 1));
                     lsmIn.set(2, requireItem(nexo, nexo.minecraft().v1211().items().netheriteIngot(), 1));
-                    RecipeUnit lsmUnit = Objects.requireNonNull(nexo.unit(legacySmithing, vaults(lsmIn, lsmOut)));
+                    RecipeUnit lsmUnit = Objects.requireNonNull(nexo.units().create(legacySmithing, vaults(lsmIn, lsmOut)));
                     TestAssertions.assertTrue(legacySmithing.get().craft(lsmUnit, test.world(), false), "Legacy smithing must craft with empty template slot");
                     TestAssertions.assertEquals(nexo.minecraft().v1211().items().netheritePickaxe().get(), lsmOut.get(0).feature(), "Result must be netherite_pickaxe");
 
@@ -548,7 +548,7 @@ public final class RecipeLoaderTest {
                     trimIn.set(0, requireItem(nexo, nexo.minecraft().v1211().items().sentryArmorTrimSmithingTemplate(), 1));
                     trimIn.set(1, requireItem(nexo, nexo.minecraft().v1211().items().diamondChestplate(), 1));
                     trimIn.set(2, requireItem(nexo, nexo.minecraft().v1211().items().goldIngot(), 1));
-                    RecipeUnit trimUnit = Objects.requireNonNull(nexo.unit(legacy1202Trim, vaults(trimIn, trimOut)));
+                    RecipeUnit trimUnit = Objects.requireNonNull(nexo.units().create(legacy1202Trim, vaults(trimIn, trimOut)));
                     TestAssertions.assertTrue(legacy1202Trim.get().craft(trimUnit, test.world(), false), "1.20.2 smithing trim must craft");
                     ItemUnit trimmed = trimOut.get(0);
                     TestAssertions.assertEquals(nexo.minecraft().v1211().items().diamondChestplate().get(), trimmed.feature(), "Smithing trim must keep base item");
@@ -560,7 +560,7 @@ public final class RecipeLoaderTest {
                     Vault.Grid<ItemUnit> patchGrid = new TestVaults.MemoryItemGridVault(nexo, 1, 1);
                     Vault.Slotted<ItemUnit> patchOut = new TestVaults.MemoryItemGridVault(nexo, 1, 1);
                     patchGrid.set(0, 0, requireItem(nexo, nexo.minecraft().v1211().items().diamond(), 1));
-                    RecipeUnit patchUnit = Objects.requireNonNull(nexo.unit(legacy1202ComponentPatch, vaults(patchGrid, patchOut)));
+                    RecipeUnit patchUnit = Objects.requireNonNull(nexo.units().create(legacy1202ComponentPatch, vaults(patchGrid, patchOut)));
                     TestAssertions.assertTrue(legacy1202ComponentPatch.get().craft(patchUnit, test.world(), false), "Component patch recipe must craft");
                     ItemUnit patched = patchOut.get(0);
                     TestAssertions.assertEquals(nexo.minecraft().v1211().items().diamondSword().get(), patched.feature(), "Component patch result must be diamond_sword");
@@ -574,7 +574,7 @@ public final class RecipeLoaderTest {
                     Vault.Slotted<ItemUnit> brewOut = new TestVaults.MemoryItemGridVault(nexo, 1, 1);
                     brewGrid.set(0, 0, requireItem(nexo, nexo.minecraft().v1211().items().glassBottle(), 1));
                     brewGrid.set(1, 0, requireItem(nexo, nexo.minecraft().v1211().items().netherWart(), 1));
-                    RecipeUnit brewUnit = Objects.requireNonNull(nexo.unit(legacy1202Brewing, vaults(brewGrid, brewOut)));
+                    RecipeUnit brewUnit = Objects.requireNonNull(nexo.units().create(legacy1202Brewing, vaults(brewGrid, brewOut)));
                     TestAssertions.assertTrue(legacy1202Brewing.get().craft(brewUnit, test.world(), false), "Brewing recipe with runtime component predicate must craft");
                     ItemUnit brewed = brewOut.get(0);
                     TestAssertions.assertEquals(nexo.minecraft().v1211().items().potion().get(), brewed.feature(), "Brewing result must be potion");
@@ -597,7 +597,7 @@ public final class RecipeLoaderTest {
                             }
                         }
                     }
-                    RecipeUnit imbueUnit = Objects.requireNonNull(nexo.unit(legacy1202Imbue, vaults(imbueGrid, imbueOut)));
+                    RecipeUnit imbueUnit = Objects.requireNonNull(nexo.units().create(legacy1202Imbue, vaults(imbueGrid, imbueOut)));
                     TestAssertions.assertTrue(legacy1202Imbue.get().craft(imbueUnit, test.world(), false), "Imbue recipe must craft");
                     ItemUnit imbued = imbueOut.get(0);
                     TestAssertions.assertEquals(nexo.minecraft().v1211().items().splashPotion().get(), imbued.feature(), "Imbue result must be splash_potion");
@@ -611,7 +611,7 @@ public final class RecipeLoaderTest {
                     Vault.Slotted<ItemUnit> dyeOut = new TestVaults.MemoryItemGridVault(nexo, 1, 1);
                     dyeGrid.set(0, 0, requireItem(nexo, nexo.minecraft().v1211().items().leatherChestplate(), 1));
                     dyeGrid.set(1, 0, requireItem(nexo, nexo.minecraft().v1211().items().redDye(), 1));
-                    RecipeUnit dyeUnit = Objects.requireNonNull(nexo.unit(legacy1202Dye, vaults(dyeGrid, dyeOut)));
+                    RecipeUnit dyeUnit = Objects.requireNonNull(nexo.units().create(legacy1202Dye, vaults(dyeGrid, dyeOut)));
                     TestAssertions.assertTrue(legacy1202Dye.get().craft(dyeUnit, test.world(), false), "Dye recipe must craft");
                     ItemUnit dyed = dyeOut.get(0);
                     TestAssertions.assertEquals(nexo.minecraft().v1211().items().leatherChestplate().get(), dyed.feature(), "Dye result must keep leather_chestplate");
@@ -623,7 +623,7 @@ public final class RecipeLoaderTest {
                     Vault.Slotted<ItemUnit> trOut = new TestVaults.MemoryItemGridVault(nexo, 1, 1);
                     trGrid.set(0, 0, requireItem(nexo, nexo.minecraft().v1211().items().shulkerBox(), 1));
                     trGrid.set(1, 1, requireItem(nexo, nexo.minecraft().v1211().items().redDye(), 1));
-                    RecipeUnit trUnit = Objects.requireNonNull(nexo.unit(transmute, vaults(trGrid, trOut)));
+                    RecipeUnit trUnit = Objects.requireNonNull(nexo.units().create(transmute, vaults(trGrid, trOut)));
                     TestAssertions.assertTrue(transmute.get().craft(trUnit, test.world(), false), "Transmute must craft");
                     TestAssertions.assertEquals(nexo.minecraft().v1211().items().redShulkerBox().get(), trOut.get(0).feature(), "Result must be red_shulker_box");
 
@@ -635,14 +635,14 @@ public final class RecipeLoaderTest {
                     // Verify STRICT policies fail fast on missing item or unsupported type
                     boolean strictMissingThrew = false;
                     try {
-                        nexo.registerResource(
+                        nexo.resources().register(
                                 Resource.Type.RECIPE,
                                 missingItemId.withPathSuffix("_strict.json"),
-                                """
-                                {"type":"minecraft:crafting_shapeless","ingredients":["minecraft:nonexistent_future_item"],"result":{"id":"minecraft:diamond"}}
-                                """.getBytes(StandardCharsets.UTF_8),
-                                nexo.minecraft().v2641(),
-                                Resource.Policy.STRICT
+                                Resource.Options.of("""
+                                        {"type":"minecraft:crafting_shapeless","ingredients":["minecraft:nonexistent_future_item"],"result":{"id":"minecraft:diamond"}}
+                                        """.getBytes(StandardCharsets.UTF_8))
+                                        .platform(nexo.minecraft().v2641())
+                                        .policy(Resource.Policy.STRICT)
                         );
                     } catch (RuntimeException expected) {
                         strictMissingThrew = true;
@@ -651,14 +651,14 @@ public final class RecipeLoaderTest {
 
                     boolean strictUnsupportedThrew = false;
                     try {
-                        nexo.registerResource(
+                        nexo.resources().register(
                                 Resource.Type.RECIPE,
                                 NexoTestMod.id("loader_strict_unsupported.json"),
-                                """
-                                {"type":"minecraft:crafting_special_armordye"}
-                                """.getBytes(StandardCharsets.UTF_8),
-                                nexo.minecraft().v2641(),
-                                Resource.Policy.STRICT
+                                Resource.Options.of("""
+                                        {"type":"minecraft:crafting_special_armordye"}
+                                        """.getBytes(StandardCharsets.UTF_8))
+                                        .platform(nexo.minecraft().v2641())
+                                        .policy(Resource.Policy.STRICT)
                         );
                     } catch (RuntimeException expected) {
                         strictUnsupportedThrew = true;
@@ -677,18 +677,13 @@ public final class RecipeLoaderTest {
     ) {
         Location id = NexoTestMod.id(name);
         byte[] bytes = json.getBytes(StandardCharsets.UTF_8);
+        Resource.Options options = Resource.Options.of(bytes).platform(platform).policy(policy);
         if (policy == Resource.Policy.STRICT) {
-            Resource<Function<Feature.Identity<?>, RecipeBase>> resource = nexo.registerResource(
-                    Resource.Type.RECIPE,
-                    id.withPathSuffix(".json"),
-                    bytes,
-                    platform,
-                    policy
-            );
-            return nexo.registerFeature(Feature.Type.RECIPE, id, policy, resource);
+            Resource<Function<Feature.Identity<?>, RecipeBase>> resource = nexo.resources().register(Resource.Type.RECIPE, id.withPathSuffix(".json"), options);
+            return nexo.features().register(Feature.Type.RECIPE, id, policy, resource);
         }
-        return nexo.registerFeature(Feature.Type.RECIPE, id, policy, (identity, ignored) -> {
-            Function<Feature.Identity<?>, RecipeBase> factory = nexo.load(Resource.Type.RECIPE, id.withPathSuffix(".json"), bytes, platform, policy);
+        return nexo.features().register(Feature.Type.RECIPE, id, policy, (identity, ignored) -> {
+            Function<Feature.Identity<?>, RecipeBase> factory = nexo.resources().load(Resource.Type.RECIPE, id.withPathSuffix(".json"), options);
             return factory != null ? factory.apply(identity) : null;
         });
     }
@@ -707,7 +702,7 @@ public final class RecipeLoaderTest {
                 loader.load(nexo, platform, path, json.getBytes(StandardCharsets.UTF_8), policy),
                 () -> "Recipe loader must accept " + path
         );
-        return nexo.registerFeature(Feature.Type.RECIPE, id, policy, (identity, ignored) -> factory.apply(identity));
+        return nexo.features().register(Feature.Type.RECIPE, id, policy, (identity, ignored) -> factory.apply(identity));
     }
 
     private static @Nullable Object dataValue(@NotNull ItemUnit item, @NotNull Feature.Identity<DataBase<?>> rawData) {
@@ -730,7 +725,7 @@ public final class RecipeLoaderTest {
     }
 
     private static @NotNull ItemUnit requireItem(@NotNull Nexo nexo, @NotNull Feature.Identity<ItemBase> item, int count) {
-        return Objects.requireNonNull(nexo.unit(item, count));
+        return Objects.requireNonNull(nexo.units().create(item, count));
     }
 
     private static @NotNull VaultProvider vaults(@NotNull Vault<ItemUnit> input, @NotNull Vault<ItemUnit> output) {

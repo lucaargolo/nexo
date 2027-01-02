@@ -187,8 +187,8 @@ public class NeoForgeMinecraftRegistryHandler extends MinecraftRegistryHandler {
     public void registerFluidType(@NotNull MinecraftFluid.Entry entry) {
         ResourceLocation id = NexoMinecraft.rl(entry.location());
         this.registerDeferred(NeoForgeRegistries.FLUID_TYPES, id, () -> {
-            FluidBase fluid = this.nexo().getFeature(Feature.Type.FLUID, entry.location()).orElse(null);
-            FluidUnit unit = fluid != null ? this.nexo().unit(fluid.identity()) : null;
+            FluidBase fluid = this.nexo().features().get(Feature.Type.FLUID, entry.location()).orElse(null);
+            FluidUnit unit = fluid != null ? this.nexo().units().create(fluid.identity()) : null;
             int lightLevel = fluid != null && unit != null ? MinecraftLight.toEmission(fluid.light(unit)) : 0;
             return new FluidType(FluidType.Properties.create()
                     .descriptionId(entry.location().namespace() + ".fluid." + entry.location().path().replace('/', '.'))

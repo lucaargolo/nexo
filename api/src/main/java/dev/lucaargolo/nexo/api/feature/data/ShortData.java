@@ -48,7 +48,7 @@ public final class ShortData extends DataBase<Short> {
     }
 
     public static @NotNull Identity<ShortData> get(@NotNull Nexo nexo) {
-        return Nexo.<Identity<ShortData>>type(Identity.class).cast(nexo.getFeature(Type.data(), LOCATION));
+        return Nexo.<Identity<ShortData>>type(Identity.class).cast(nexo.features().get(Type.data(), LOCATION));
     }
 
 }

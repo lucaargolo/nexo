@@ -149,79 +149,79 @@ public class SimpleData<T> extends DataBase<T> {
     }
 
     public static @NotNull Identity<DataBase<UUID>> uuid(@NotNull Nexo nexo) {
-        return Nexo.<Identity<DataBase<UUID>>>type(Identity.class).cast(nexo.getFeature(Type.data(), UUID_LOCATION));
+        return Nexo.<Identity<DataBase<UUID>>>type(Identity.class).cast(nexo.features().get(Type.data(), UUID_LOCATION));
     }
 
     public static @NotNull Identity<DataBase<Location>> location(@NotNull Nexo nexo) {
-        return Nexo.<Identity<DataBase<Location>>>type(Identity.class).cast(nexo.getFeature(Type.data(), LOCATION_LOCATION));
+        return Nexo.<Identity<DataBase<Location>>>type(Identity.class).cast(nexo.features().get(Type.data(), LOCATION_LOCATION));
     }
 
     public static @NotNull Identity<DataBase<Vector2i>> vector2i(@NotNull Nexo nexo) {
-        return Nexo.<Identity<DataBase<Vector2i>>>type(Identity.class).cast(nexo.getFeature(Type.data(), VECTOR2I_LOCATION));
+        return Nexo.<Identity<DataBase<Vector2i>>>type(Identity.class).cast(nexo.features().get(Type.data(), VECTOR2I_LOCATION));
     }
 
     public static @NotNull Identity<DataBase<Vector3i>> vector3i(@NotNull Nexo nexo) {
-        return Nexo.<Identity<DataBase<Vector3i>>>type(Identity.class).cast(nexo.getFeature(Type.data(), VECTOR3I_LOCATION));
+        return Nexo.<Identity<DataBase<Vector3i>>>type(Identity.class).cast(nexo.features().get(Type.data(), VECTOR3I_LOCATION));
     }
 
     public static @NotNull Identity<DataBase<Vector4i>> vector4i(@NotNull Nexo nexo) {
-        return Nexo.<Identity<DataBase<Vector4i>>>type(Identity.class).cast(nexo.getFeature(Type.data(), VECTOR4I_LOCATION));
+        return Nexo.<Identity<DataBase<Vector4i>>>type(Identity.class).cast(nexo.features().get(Type.data(), VECTOR4I_LOCATION));
     }
 
     public static @NotNull Identity<DataBase<Vector2f>> vector2f(@NotNull Nexo nexo) {
-        return Nexo.<Identity<DataBase<Vector2f>>>type(Identity.class).cast(nexo.getFeature(Type.data(), VECTOR2F_LOCATION));
+        return Nexo.<Identity<DataBase<Vector2f>>>type(Identity.class).cast(nexo.features().get(Type.data(), VECTOR2F_LOCATION));
     }
 
     public static @NotNull Identity<DataBase<Vector3f>> vector3f(@NotNull Nexo nexo) {
-        return Nexo.<Identity<DataBase<Vector3f>>>type(Identity.class).cast(nexo.getFeature(Type.data(), VECTOR3F_LOCATION));
+        return Nexo.<Identity<DataBase<Vector3f>>>type(Identity.class).cast(nexo.features().get(Type.data(), VECTOR3F_LOCATION));
     }
 
     public static @NotNull Identity<DataBase<Vector4f>> vector4f(@NotNull Nexo nexo) {
-        return Nexo.<Identity<DataBase<Vector4f>>>type(Identity.class).cast(nexo.getFeature(Type.data(), VECTOR4F_LOCATION));
+        return Nexo.<Identity<DataBase<Vector4f>>>type(Identity.class).cast(nexo.features().get(Type.data(), VECTOR4F_LOCATION));
     }
 
     public static @NotNull Identity<DataBase<Vector2d>> vector2d(@NotNull Nexo nexo) {
-        return Nexo.<Identity<DataBase<Vector2d>>>type(Identity.class).cast(nexo.getFeature(Type.data(), VECTOR2D_LOCATION));
+        return Nexo.<Identity<DataBase<Vector2d>>>type(Identity.class).cast(nexo.features().get(Type.data(), VECTOR2D_LOCATION));
     }
 
     public static @NotNull Identity<DataBase<Vector3d>> vector3d(@NotNull Nexo nexo) {
-        return Nexo.<Identity<DataBase<Vector3d>>>type(Identity.class).cast(nexo.getFeature(Type.data(), VECTOR3D_LOCATION));
+        return Nexo.<Identity<DataBase<Vector3d>>>type(Identity.class).cast(nexo.features().get(Type.data(), VECTOR3D_LOCATION));
     }
 
     public static @NotNull Identity<DataBase<Vector4d>> vector4d(@NotNull Nexo nexo) {
-        return Nexo.<Identity<DataBase<Vector4d>>>type(Identity.class).cast(nexo.getFeature(Type.data(), VECTOR4D_LOCATION));
+        return Nexo.<Identity<DataBase<Vector4d>>>type(Identity.class).cast(nexo.features().get(Type.data(), VECTOR4D_LOCATION));
     }
 
     public static @NotNull Identity<DataBase<Quaternionf>> quaternionf(@NotNull Nexo nexo) {
-        return Nexo.<Identity<DataBase<Quaternionf>>>type(Identity.class).cast(nexo.getFeature(Type.data(), QUATERNIONF_LOCATION));
+        return Nexo.<Identity<DataBase<Quaternionf>>>type(Identity.class).cast(nexo.features().get(Type.data(), QUATERNIONF_LOCATION));
     }
 
     public static @NotNull Identity<DataBase<Quaterniond>> quaterniond(@NotNull Nexo nexo) {
-        return Nexo.<Identity<DataBase<Quaterniond>>>type(Identity.class).cast(nexo.getFeature(Type.data(), QUATERNIOND_LOCATION));
+        return Nexo.<Identity<DataBase<Quaterniond>>>type(Identity.class).cast(nexo.features().get(Type.data(), QUATERNIOND_LOCATION));
     }
 
     public static @NotNull Identity<DataBase<Matrix2f>> matrix2f(@NotNull Nexo nexo) {
-        return Nexo.<Identity<DataBase<Matrix2f>>>type(Identity.class).cast(nexo.getFeature(Type.data(), MATRIX2F_LOCATION));
+        return Nexo.<Identity<DataBase<Matrix2f>>>type(Identity.class).cast(nexo.features().get(Type.data(), MATRIX2F_LOCATION));
     }
 
     public static @NotNull Identity<DataBase<Matrix3f>> matrix3f(@NotNull Nexo nexo) {
-        return Nexo.<Identity<DataBase<Matrix3f>>>type(Identity.class).cast(nexo.getFeature(Type.data(), MATRIX3F_LOCATION));
+        return Nexo.<Identity<DataBase<Matrix3f>>>type(Identity.class).cast(nexo.features().get(Type.data(), MATRIX3F_LOCATION));
     }
 
     public static @NotNull Identity<DataBase<Matrix4f>> matrix4f(@NotNull Nexo nexo) {
-        return Nexo.<Identity<DataBase<Matrix4f>>>type(Identity.class).cast(nexo.getFeature(Type.data(), MATRIX4F_LOCATION));
+        return Nexo.<Identity<DataBase<Matrix4f>>>type(Identity.class).cast(nexo.features().get(Type.data(), MATRIX4F_LOCATION));
     }
 
     public static @NotNull Identity<DataBase<Matrix2d>> matrix2d(@NotNull Nexo nexo) {
-        return Nexo.<Identity<DataBase<Matrix2d>>>type(Identity.class).cast(nexo.getFeature(Type.data(), MATRIX2D_LOCATION));
+        return Nexo.<Identity<DataBase<Matrix2d>>>type(Identity.class).cast(nexo.features().get(Type.data(), MATRIX2D_LOCATION));
     }
 
     public static @NotNull Identity<DataBase<Matrix3d>> matrix3d(@NotNull Nexo nexo) {
-        return Nexo.<Identity<DataBase<Matrix3d>>>type(Identity.class).cast(nexo.getFeature(Type.data(), MATRIX3D_LOCATION));
+        return Nexo.<Identity<DataBase<Matrix3d>>>type(Identity.class).cast(nexo.features().get(Type.data(), MATRIX3D_LOCATION));
     }
 
     public static @NotNull Identity<DataBase<Matrix4d>> matrix4d(@NotNull Nexo nexo) {
-        return Nexo.<Identity<DataBase<Matrix4d>>>type(Identity.class).cast(nexo.getFeature(Type.data(), MATRIX4D_LOCATION));
+        return Nexo.<Identity<DataBase<Matrix4d>>>type(Identity.class).cast(nexo.features().get(Type.data(), MATRIX4D_LOCATION));
     }
 
     @FunctionalInterface

@@ -52,7 +52,7 @@ public final class CharacterData extends DataBase<Character> {
     }
 
     public static @NotNull Identity<CharacterData> get(@NotNull Nexo nexo) {
-        return Nexo.<Identity<CharacterData>>type(Identity.class).cast(nexo.getFeature(Type.data(), LOCATION));
+        return Nexo.<Identity<CharacterData>>type(Identity.class).cast(nexo.features().get(Type.data(), LOCATION));
     }
 
 }

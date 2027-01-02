@@ -36,10 +36,10 @@ public final class BlockSignalTest {
         Key<Key.Signal> REDSTONE_STRONG = Objects.requireNonNull(nexo.minecraft().v1211().signals().redstoneStrong());
         Key<Key.Signal> ANALOG = Objects.requireNonNull(nexo.minecraft().v1211().signals().analog());
         Location analogLevelId = NexoTestMod.id("analog_emitter_level");
-        Feature.Identity<IntegerData> analogLevel = nexo.registerFeature(Feature.Type.data(), analogLevelId, id -> new IntegerData(id, 0));
+        Feature.Identity<IntegerData> analogLevel = nexo.features().register(Feature.Type.data(), analogLevelId, id -> new IntegerData(id, 0));
 
         Location analogEmitterId = NexoTestMod.id("analog_emitter");
-        Feature.Identity<BlockBase> analogEmitter = nexo.registerFeature(Feature.Type.BLOCK, analogEmitterId, id -> new SimpleBlock(id, null) {
+        Feature.Identity<BlockBase> analogEmitter = nexo.features().register(Feature.Type.BLOCK, analogEmitterId, id -> new SimpleBlock(id, null) {
             @Override
             public @NotNull List<Identity<? extends DataBase<?>>> initialData() {
                 return List.of(analogLevel);
@@ -56,7 +56,7 @@ public final class BlockSignalTest {
         });
 
         Location directionalEmitterId = NexoTestMod.id("directional_emitter");
-        Feature.Identity<BlockBase> directionalEmitter = nexo.registerFeature(Feature.Type.BLOCK, directionalEmitterId, id -> new SimpleBlock(id, null) {
+        Feature.Identity<BlockBase> directionalEmitter = nexo.features().register(Feature.Type.BLOCK, directionalEmitterId, id -> new SimpleBlock(id, null) {
             @Override
             public float signal(@NotNull Key<Key.Signal> type, @NotNull BlockUnit block, @Nullable Orientation side) {
                 if (type.equals(REDSTONE_WEAK) && side == Orientation.EAST) {
@@ -71,7 +71,7 @@ public final class BlockSignalTest {
 
         AtomicReference<Vector3i> lastNeighbor = new AtomicReference<>();
         Location neighborWatcherId = NexoTestMod.id("neighbor_watcher");
-        Feature.Identity<BlockBase> neighborWatcher = nexo.registerFeature(Feature.Type.BLOCK, neighborWatcherId, id -> new SimpleBlock(id, null) {
+        Feature.Identity<BlockBase> neighborWatcher = nexo.features().register(Feature.Type.BLOCK, neighborWatcherId, id -> new SimpleBlock(id, null) {
             @Override
             public void onNeighborChange(@NotNull BlockUnit block, @NotNull Vector3i neighborPos) {
                 lastNeighbor.set(new Vector3i(neighborPos));
@@ -79,7 +79,7 @@ public final class BlockSignalTest {
         });
 
         Location testId = NexoTestMod.id("block_signals");
-        nexo.registerFeature(Feature.Type.TEST, testId, id -> SimpleTest.multiplayer(1)
+        nexo.features().register(Feature.Type.TEST, testId, id -> SimpleTest.multiplayer(1)
                 .onClient(test -> test.await("done"))
                 .onServer(test -> {
                     WorldUnit overworld = Objects.requireNonNull(test.world());
@@ -99,9 +99,9 @@ public final class BlockSignalTest {
                         Vector3i rsPos = new Vector3i(base.x, base.y, base.z);
                         Vector3i rsAdj = new Vector3i(base.x + 1, base.y, base.z);
                         Vector3i chestPos = new Vector3i(base.x + 4, base.y, base.z);
-                        overworld.setBlock(rsPos, Objects.requireNonNull(nexo.unit(redstoneBlock)));
-                        overworld.setBlock(rsAdj, Objects.requireNonNull(nexo.unit(air)));
-                        overworld.setBlock(chestPos, Objects.requireNonNull(nexo.unit(chest)));
+                        overworld.setBlock(rsPos, Objects.requireNonNull(nexo.units().create(redstoneBlock)));
+                        overworld.setBlock(rsAdj, Objects.requireNonNull(nexo.units().create(air)));
+                        overworld.setBlock(chestPos, Objects.requireNonNull(nexo.units().create(chest)));
                         test.waitTicks(2);
 
                         BlockUnit rsUnit = TestAssertions.assertNotNull(overworld.getBlock(rsPos), "Redstone block should exist");
@@ -111,19 +111,19 @@ public final class BlockSignalTest {
                         BlockUnit chestUnit = TestAssertions.assertNotNull(overworld.getBlock(chestPos), "Chest should exist");
                         TestAssertions.assertEquals(0.0F, overworld.signal(ANALOG, chestPos), "Empty chest analog signal should be 0.0");
                         Vault.Slotted<ItemUnit> chestInv = Objects.requireNonNull(chestUnit.slottedVault(ItemUnit.class, "inventory"));
-                        chestInv.set(0, Objects.requireNonNull(nexo.unit(diamond)));
+                        chestInv.set(0, Objects.requireNonNull(nexo.units().create(diamond)));
                         TestAssertions.assertTrue(overworld.signal(ANALOG, chestPos) > 0.0F, "Non-empty chest analog signal should be > 0.0");
 
                         // 2. Dynamic analog emitter read by vanilla comparator (automatic updates)
                         Vector3i analogPos = new Vector3i(base.x, base.y, base.z + 10);
                         Vector3i compPos = new Vector3i(analogPos.x + 1, analogPos.y, analogPos.z);
                         Vector3i wirePos = new Vector3i(analogPos.x + 2, analogPos.y, analogPos.z);
-                        overworld.setBlock(new Vector3i(compPos.x, compPos.y - 1, compPos.z), Objects.requireNonNull(nexo.unit(stone)));
-                        overworld.setBlock(new Vector3i(wirePos.x, wirePos.y - 1, wirePos.z), Objects.requireNonNull(nexo.unit(stone)));
-                        overworld.setBlock(analogPos, Objects.requireNonNull(nexo.unit(analogEmitter)));
+                        overworld.setBlock(new Vector3i(compPos.x, compPos.y - 1, compPos.z), Objects.requireNonNull(nexo.units().create(stone)));
+                        overworld.setBlock(new Vector3i(wirePos.x, wirePos.y - 1, wirePos.z), Objects.requireNonNull(nexo.units().create(stone)));
+                        overworld.setBlock(analogPos, Objects.requireNonNull(nexo.units().create(analogEmitter)));
                         // Vanilla comparator FACING points toward its input (west = analogPos)
-                        overworld.setBlock(compPos, withFacing(Objects.requireNonNull(nexo.unit(comparator)), "west"));
-                        overworld.setBlock(wirePos, Objects.requireNonNull(nexo.unit(redstoneWire)));
+                        overworld.setBlock(compPos, withFacing(Objects.requireNonNull(nexo.units().create(comparator)), "west"));
+                        overworld.setBlock(wirePos, Objects.requireNonNull(nexo.units().create(redstoneWire)));
                         test.waitTicks(4);
 
                         TestAssertions.assertEquals(0.0F, overworld.signal(REDSTONE_WEAK, wirePos), "Initial comparator wire signal should be 0.0");
@@ -144,12 +144,12 @@ public final class BlockSignalTest {
                         Vector3i westAfterStone = new Vector3i(dirPos.x - 2, dirPos.y, dirPos.z);
                         Vector3i northPos = new Vector3i(dirPos.x, dirPos.y, dirPos.z - 1);
 
-                        overworld.setBlock(dirPos, Objects.requireNonNull(nexo.unit(directionalEmitter)));
-                        overworld.setBlock(eastStone, Objects.requireNonNull(nexo.unit(stone)));
-                        overworld.setBlock(westStone, Objects.requireNonNull(nexo.unit(stone)));
-                        overworld.setBlock(eastAfterStone, Objects.requireNonNull(nexo.unit(air)));
-                        overworld.setBlock(westAfterStone, Objects.requireNonNull(nexo.unit(air)));
-                        overworld.setBlock(northPos, Objects.requireNonNull(nexo.unit(air)));
+                        overworld.setBlock(dirPos, Objects.requireNonNull(nexo.units().create(directionalEmitter)));
+                        overworld.setBlock(eastStone, Objects.requireNonNull(nexo.units().create(stone)));
+                        overworld.setBlock(westStone, Objects.requireNonNull(nexo.units().create(stone)));
+                        overworld.setBlock(eastAfterStone, Objects.requireNonNull(nexo.units().create(air)));
+                        overworld.setBlock(westAfterStone, Objects.requireNonNull(nexo.units().create(air)));
+                        overworld.setBlock(northPos, Objects.requireNonNull(nexo.units().create(air)));
                         test.waitTicks(3);
 
                         TestAssertions.assertEquals(1.0F, overworld.signal(REDSTONE_WEAK, eastStone, Orientation.WEST),
@@ -167,14 +167,14 @@ public final class BlockSignalTest {
                         Vector3i watchPos = new Vector3i(base.x, base.y, base.z + 30);
                         Vector3i watchNeighbor = new Vector3i(watchPos.x + 1, watchPos.y, watchPos.z);
                         lastNeighbor.set(null);
-                        overworld.setBlock(watchPos, Objects.requireNonNull(nexo.unit(neighborWatcher)));
-                        overworld.setBlock(watchNeighbor, Objects.requireNonNull(nexo.unit(stone)));
+                        overworld.setBlock(watchPos, Objects.requireNonNull(nexo.units().create(neighborWatcher)));
+                        overworld.setBlock(watchNeighbor, Objects.requireNonNull(nexo.units().create(stone)));
                         test.waitUntil(() -> watchNeighbor.equals(lastNeighbor.get()), timeout);
                     } finally {
                         for (int dz = 0; dz <= 30; dz += 10) {
                             for (int dx = -2; dx <= 4; dx++) {
                                 for (int dy = -1; dy <= 0; dy++) {
-                                    overworld.setBlock(new Vector3i(base.x + dx, base.y + dy, base.z + dz), Objects.requireNonNull(nexo.unit(air)));
+                                    overworld.setBlock(new Vector3i(base.x + dx, base.y + dy, base.z + dz), Objects.requireNonNull(nexo.units().create(air)));
                                 }
                             }
                         }

@@ -24,7 +24,7 @@ public final class ModelTestHelper {
     private ModelTestHelper() {}
 
     public static @NotNull Resource<Model> model(@NotNull Nexo nexo, @NotNull Location location) {
-        return requireNonNull(nexo.getResource(Resource.Type.MODEL, location, nexo.minecraft().v1211()), "Missing model resource: " + location);
+        return requireNonNull(nexo.resources().get(Resource.Type.MODEL, location, nexo.minecraft().v1211()), "Missing model resource: " + location);
     }
 
     public static void registerBlock(
@@ -33,8 +33,8 @@ public final class ModelTestHelper {
             @NotNull Location location,
             @NotNull Resource<Model> model
     ) {
-        Feature.Identity<BlockBase> block = nexo.registerFeature(Feature.Type.BLOCK, location, id -> new SimpleBlock(id, model));
-        nexo.registerFeature(Feature.Type.ITEM, block.location(), id -> new BlockItem(id, block, category));
+        Feature.Identity<BlockBase> block = nexo.features().register(Feature.Type.BLOCK, location, id -> new SimpleBlock(id, model));
+        nexo.features().register(Feature.Type.ITEM, block.location(), id -> new BlockItem(id, block, category));
     }
 
     public static void registerItem(
@@ -43,12 +43,12 @@ public final class ModelTestHelper {
             @NotNull Location location,
             @NotNull Resource<Model> model
     ) {
-        nexo.registerFeature(Feature.Type.ITEM, location, id -> new SimpleItem(id, model, category));
+        nexo.features().register(Feature.Type.ITEM, location, id -> new SimpleItem(id, model, category));
     }
 
     public static @NotNull Feature.Identity<ScreenBase<Text>> registerItemsScreen(@NotNull Nexo nexo, @NotNull Location location, int count) {
         int startX = 88 - (count * 20 - 4) / 2;
-        return nexo.registerFeature(Feature.Type.<Text>screen(), location, id -> new ScreenBase<>(id, () -> new InventoryRole(
+        return nexo.features().register(Feature.Type.<Text>screen(), location, id -> new ScreenBase<>(id, () -> new InventoryRole(
                 new InventoryRole.ItemInventory(
                         InventoryRole.Target.ENTITY,
                         "inventory",

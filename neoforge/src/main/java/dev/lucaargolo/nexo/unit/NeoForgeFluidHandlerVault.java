@@ -34,7 +34,7 @@ public class NeoForgeFluidHandlerVault implements Vault<FluidUnit> {
     public NeoForgeFluidHandlerVault(@NotNull NexoMinecraft nexo, @NotNull IFluidHandler handler, @Nullable ItemStack itemStack) {
         this.nexo = nexo;
         this.handler = handler;
-        FluidUnit water = Objects.requireNonNull(nexo.unit(MinecraftFeature.FLUID.convert(nexo, Fluids.WATER).identity()));
+        FluidUnit water = Objects.requireNonNull(nexo.units().create(MinecraftFeature.FLUID.convert(nexo, Fluids.WATER).identity()));
         this.empty = water.decrement(water.amount(), water.divisor());
         this.itemStack = itemStack;
     }

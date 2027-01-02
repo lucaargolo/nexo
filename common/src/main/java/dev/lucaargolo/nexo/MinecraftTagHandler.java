@@ -284,7 +284,7 @@ public final class MinecraftTagHandler {
             Block mcBlock = MinecraftFeature.BLOCK.convert(block);
             Holder<Block> holder = BuiltInRegistries.BLOCK.wrapAsHolder(mcBlock);
             T entry = elementType.cast(holder);
-            BlockUnit unit = this.nexo.unit(block.identity());
+            BlockUnit unit = this.nexo.units().create(block.identity());
             if (unit == null) {
                 continue;
             }
@@ -292,7 +292,7 @@ public final class MinecraftTagHandler {
             float effectiveThreshold = bare <= 0.0F ? 0.0F : Math.max(bare, 1.0F);
             int minRequiredTier = Integer.MAX_VALUE;
             for (ToolProbe probe : probes) {
-                ItemUnit netherite = this.nexo.unit(probe.netherite);
+                ItemUnit netherite = this.nexo.units().create(probe.netherite);
                 if (netherite == null || block.extractability(unit, null, netherite) <= effectiveThreshold) {
                     continue;
                 }
@@ -337,7 +337,7 @@ public final class MinecraftTagHandler {
                 }
             });
         }
-        this.nexo.emit(new TagLoadEvent(type, (tag, consumer) -> consumer.accept(builderFor.apply(tag))));
+        this.nexo.events().emit(new TagLoadEvent(type, (tag, consumer) -> consumer.accept(builderFor.apply(tag))));
     }
 
     private @NotNull Map<Feature.Tag, LocalBucket<?>> resolveLocal(@NotNull Feature.Type<?, ?> type) {
@@ -427,19 +427,19 @@ public final class MinecraftTagHandler {
     }
 
     private static int probeMinimumTier(@NotNull NexoMinecraft nexo, @NotNull BlockBase block, @NotNull BlockUnit unit, @NotNull ToolProbe probe) {
-        ItemUnit wooden = nexo.unit(probe.wooden);
+        ItemUnit wooden = nexo.units().create(probe.wooden);
         if (wooden != null && block.extractability(unit, null, wooden) > 0.0F) {
             return 0;
         }
-        ItemUnit stone = nexo.unit(probe.stone);
+        ItemUnit stone = nexo.units().create(probe.stone);
         if (stone != null && block.extractability(unit, null, stone) > 0.0F) {
             return 1;
         }
-        ItemUnit iron = nexo.unit(probe.iron);
+        ItemUnit iron = nexo.units().create(probe.iron);
         if (iron != null && block.extractability(unit, null, iron) > 0.0F) {
             return 2;
         }
-        ItemUnit diamond = nexo.unit(probe.diamond);
+        ItemUnit diamond = nexo.units().create(probe.diamond);
         if (diamond != null && block.extractability(unit, null, diamond) > 0.0F) {
             return 3;
         }

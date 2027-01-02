@@ -61,23 +61,23 @@ public final class ItemData extends DataBase<ItemUnit> {
     @Override
     public @NotNull ItemUnit deserialize(@NotNull JsonElement element) {
         JsonObject serialized = element.getAsJsonObject();
-        Feature.Identity<ItemBase> feature = this.nexo().getFeature(Feature.Type.ITEM, Location.parse(serialized.getAsJsonPrimitive("item").getAsString()));
+        Feature.Identity<ItemBase> feature = this.nexo().features().get(Feature.Type.ITEM, Location.parse(serialized.getAsJsonPrimitive("item").getAsString()));
         ItemUnit item;
         if (serialized.has("amount")) {
             int amount = serialized.getAsJsonPrimitive("amount").getAsInt();
             if (amount < 0) {
                 throw new IllegalArgumentException("Item amount must not be negative");
             }
-            item = this.nexo().unit(feature, amount);
+            item = this.nexo().units().create(feature, amount);
         } else {
-            item = this.nexo().unit(feature);
+            item = this.nexo().units().create(feature);
         }
         if (item == null) {
             throw new IllegalArgumentException("Unknown item feature in item data: " + serialized.getAsJsonPrimitive("item").getAsString());
         }
         JsonObject data = serialized.getAsJsonObject("data");
         for (var entry : data.entrySet()) {
-            DataBase<?> itemData = this.nexo().getFeature(Feature.Type.data(), Location.parse(entry.getKey())).orElse(null);
+            DataBase<?> itemData = this.nexo().features().get(Feature.Type.data(), Location.parse(entry.getKey())).orElse(null);
             if (itemData == null) {
                 throw new IllegalArgumentException("Unknown data feature in item data: " + entry.getKey());
             }

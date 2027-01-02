@@ -55,13 +55,13 @@ public final class TreeDecoration extends DecorationBase {
                 return false;
             }
         }
-        BlockUnit trunk = world.nexo().unit(tree.trunk());
-        BlockUnit leaves = world.nexo().unit(tree.foliage());
+        BlockUnit trunk = world.nexo().units().create(tree.trunk());
+        BlockUnit leaves = world.nexo().units().create(tree.foliage());
         if (trunk == null || leaves == null) {
             return false;
         }
         if (tree.soil() != null) {
-            BlockUnit soil = world.nexo().unit(tree.soil());
+            BlockUnit soil = world.nexo().units().create(tree.soil());
             if (soil != null) {
                 world.setBlock(pos.set(origin).add(0, -1, 0), soil);
             }

@@ -47,10 +47,10 @@ public final class LootLoaderTest {
     public static void register(@NotNull Nexo nexo, @NotNull Feature.Identity<? extends ItemCategoryBase> category) {
         // 1. File-backed loot table resource (1.20.2: scute->turtle_scute + set_count + limit_count)
         Location fileLootId = NexoTestMod.id("loader_chest");
-        Feature.Identity<LootBase> fileLoot = nexo.registerFeature(
+        Feature.Identity<LootBase> fileLoot = nexo.features().register(
                 Feature.Type.LOOT,
                 fileLootId,
-                nexo.getResource(Resource.Type.LOOT, fileLootId, nexo.minecraft().v1202())
+                nexo.resources().get(Resource.Type.LOOT, fileLootId, nexo.minecraft().v1202())
         );
 
         // 2. Legacy 1.9 loader format with implicit uniform rolls and grass -> grass_block.
@@ -358,7 +358,7 @@ public final class LootLoaderTest {
                 }
                 """, Resource.Policy.STRICT);
 
-        nexo.registerFeature(Feature.Type.TEST, NexoTestMod.id("loot_loader"), id -> SimpleTest.server()
+        nexo.features().register(Feature.Type.TEST, NexoTestMod.id("loot_loader"), id -> SimpleTest.server()
                 .onServer(test -> {
                     Random rng = new Random(42L);
 
@@ -366,7 +366,7 @@ public final class LootLoaderTest {
                     TestAssertions.assertTrue(fileLoot.isPresent(), "File-backed loot table must be BOUND");
                     TestAssertions.assertTrue(fileLoot.get().has(ContainerLootRole.class), "Chest loot must have ContainerLootRole");
                     Vault.Slotted<ItemUnit> drops1 = new TestVaults.MemoryItemGridVault(nexo, 4, 1);
-                    LootUnit unit1 = Objects.requireNonNull(nexo.unit(fileLoot, dropsVault(drops1)));
+                    LootUnit unit1 = Objects.requireNonNull(nexo.units().create(fileLoot, dropsVault(drops1)));
                     TestAssertions.assertTrue(fileLoot.get().generate(unit1, test.world(), rng, false), "File loot must generate");
                     TestAssertions.assertEquals(nexo.minecraft().v1211().items().turtleScute().get(), drops1.get(0).feature(), "scute must remap to turtle_scute");
                     TestAssertions.assertEquals(3, drops1.get(0).amount(), "limit_count must clamp 5 -> 3");
@@ -374,7 +374,7 @@ public final class LootLoaderTest {
                     // 2. 1.9 legacy loot (2 rolls x 2 grass_block = 4)
                     TestAssertions.assertTrue(loot19.isPresent(), "1.9 loot must be BOUND");
                     Vault.Slotted<ItemUnit> drops19 = new TestVaults.MemoryItemGridVault(nexo, 4, 1);
-                    LootUnit unit19 = Objects.requireNonNull(nexo.unit(loot19, dropsVault(drops19)));
+                    LootUnit unit19 = Objects.requireNonNull(nexo.units().create(loot19, dropsVault(drops19)));
                     TestAssertions.assertTrue(loot19.get().generate(unit19, test.world(), rng, false), "1.9 loot must generate");
                     TestAssertions.assertEquals(nexo.minecraft().v1211().items().grassBlock().get(), drops19.get(0).feature(), "1.9 grass must remap to grass_block");
                     TestAssertions.assertEquals(4, drops19.get(0).amount(), "2 rolls x 2 count must total 4");
@@ -382,50 +382,50 @@ public final class LootLoaderTest {
                     // 2b. Legacy set_data metadata function is accepted without changing the item
                     TestAssertions.assertTrue(loot19SetData.isPresent(), "1.9 loot with set_data must be BOUND");
                     Vault.Slotted<ItemUnit> dropsSetData = new TestVaults.MemoryItemGridVault(nexo, 4, 1);
-                    LootUnit unitSetData = Objects.requireNonNull(nexo.unit(loot19SetData, dropsVault(dropsSetData)));
+                    LootUnit unitSetData = Objects.requireNonNull(nexo.units().create(loot19SetData, dropsVault(dropsSetData)));
                     TestAssertions.assertTrue(loot19SetData.get().generate(unitSetData, test.world(), rng, false), "Loot with set_data must generate");
                     TestAssertions.assertEquals(nexo.minecraft().v1211().items().stone().get(), dropsSetData.get(0).feature(), "set_data must not change the item identity");
 
                     // 3. 1.14 alternatives + match_tool + top-level limit_count
                     TestAssertions.assertTrue(loot114.isPresent(), "1.14 loot must be BOUND");
                     TestAssertions.assertTrue(loot114.get().has(BlockLootRole.class), "Block loot must have BlockLootRole");
-                    ItemUnit pickaxe = Objects.requireNonNull(nexo.unit(nexo.minecraft().v1211().items().diamondPickaxe(), 1));
+                    ItemUnit pickaxe = Objects.requireNonNull(nexo.units().create(nexo.minecraft().v1211().items().diamondPickaxe(), 1));
                     Vault.Slotted<ItemUnit> dropsWithPick = new TestVaults.MemoryItemGridVault(nexo, 4, 1);
-                    LootUnit unitWithPick = Objects.requireNonNull(nexo.unit(loot114, dropsVault(dropsWithPick), new BlockLootRole(null, null, null, pickaxe)));
+                    LootUnit unitWithPick = Objects.requireNonNull(nexo.units().create(loot114, dropsVault(dropsWithPick), new BlockLootRole(null, null, null, pickaxe)));
                     TestAssertions.assertTrue(loot114.get().generate(unitWithPick, test.world(), rng, false), "1.14 loot with pickaxe must generate");
                     TestAssertions.assertEquals(nexo.minecraft().v1211().items().diamond().get(), dropsWithPick.get(0).feature(), "Diamond pickaxe must drop diamond");
                     TestAssertions.assertEquals(4, dropsWithPick.get(0).amount(), "Top-level limit_count must clamp 6 -> 4");
 
                     Vault.Slotted<ItemUnit> dropsNoPick = new TestVaults.MemoryItemGridVault(nexo, 4, 1);
-                    LootUnit unitNoPick = Objects.requireNonNull(nexo.unit(loot114, dropsVault(dropsNoPick), new BlockLootRole()));
+                    LootUnit unitNoPick = Objects.requireNonNull(nexo.units().create(loot114, dropsVault(dropsNoPick), new BlockLootRole()));
                     TestAssertions.assertTrue(loot114.get().generate(unitNoPick, test.world(), rng, false), "1.14 fallback must generate");
                     TestAssertions.assertEquals(nexo.minecraft().v1211().items().cobblestone().get(), dropsNoPick.get(0).feature(), "Without pickaxe must fall back to cobblestone");
 
                     // 4. 1.17 set_count add=true (2 + 3 = 5)
                     TestAssertions.assertTrue(loot117.isPresent(), "1.17 loot must be BOUND");
                     Vault.Slotted<ItemUnit> drops117 = new TestVaults.MemoryItemGridVault(nexo, 4, 1);
-                    LootUnit unit117 = Objects.requireNonNull(nexo.unit(loot117, dropsVault(drops117)));
+                    LootUnit unit117 = Objects.requireNonNull(nexo.units().create(loot117, dropsVault(drops117)));
                     TestAssertions.assertTrue(loot117.get().generate(unit117, test.world(), rng, false), "1.17 loot must generate");
                     TestAssertions.assertEquals(5, drops117.get(0).amount(), "set_count 2 + add 3 must equal 5");
 
                     // 5. 1.20 random_sequence + all_of/any_of
                     TestAssertions.assertTrue(loot120.isPresent(), "1.20 loot must be BOUND");
                     Vault.Slotted<ItemUnit> drops120 = new TestVaults.MemoryItemGridVault(nexo, 4, 1);
-                    LootUnit unit120 = Objects.requireNonNull(nexo.unit(loot120, dropsVault(drops120)));
+                    LootUnit unit120 = Objects.requireNonNull(nexo.units().create(loot120, dropsVault(drops120)));
                     TestAssertions.assertTrue(loot120.get().generate(unit120, test.world(), rng, false), "1.20 loot must generate");
                     TestAssertions.assertEquals(nexo.minecraft().v1211().items().goldIngot().get(), drops120.get(0).feature(), "1.20 loot must drop gold_ingot");
 
                     // 6. 1.20.5 inline loot_table value + set_item
                     TestAssertions.assertTrue(loot1205.isPresent(), "1.20.5 loot must be BOUND");
                     Vault.Slotted<ItemUnit> drops1205 = new TestVaults.MemoryItemGridVault(nexo, 4, 1);
-                    LootUnit unit1205 = Objects.requireNonNull(nexo.unit(loot1205, dropsVault(drops1205)));
+                    LootUnit unit1205 = Objects.requireNonNull(nexo.units().create(loot1205, dropsVault(drops1205)));
                     TestAssertions.assertTrue(loot1205.get().generate(unit1205, test.world(), rng, false), "1.20.5 inline loot must generate");
                     TestAssertions.assertEquals(nexo.minecraft().v1211().items().emerald().get(), drops1205.get(0).feature(), "set_item must replace stick with emerald");
 
                     // 7. 26.3 streamlined modifier & condition keys + iron_chain->chain
                     TestAssertions.assertTrue(loot263.isPresent(), "26.3 loot must be BOUND");
                     Vault.Slotted<ItemUnit> drops263 = new TestVaults.MemoryItemGridVault(nexo, 4, 1);
-                    LootUnit unit263 = Objects.requireNonNull(nexo.unit(loot263, dropsVault(drops263)));
+                    LootUnit unit263 = Objects.requireNonNull(nexo.units().create(loot263, dropsVault(drops263)));
                     TestAssertions.assertTrue(loot263.get().generate(unit263, test.world(), rng, false), "26.3 loot must generate");
                     TestAssertions.assertEquals(nexo.minecraft().v2641().items().ironChain().get(), drops263.get(0).feature(), "iron_chain must remap to chain");
                     TestAssertions.assertEquals(3, drops263.get(0).amount(), "26.3 single-object modifier must set count 3");
@@ -446,14 +446,14 @@ public final class LootLoaderTest {
                     // 9. STRICT policy throws on unknown Minecraft item
                     boolean strictThrew = false;
                     try {
-                        nexo.load(
+                        nexo.resources().load(
                                 Resource.Type.LOOT,
                                 NexoTestMod.id("loot_table/strict_missing.json"),
-                                """
-                                {"type":"minecraft:chest","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"minecraft:nonexistent_future_item"}]}]}
-                                """.getBytes(StandardCharsets.UTF_8),
-                                nexo.minecraft().v2630(),
-                                Resource.Policy.STRICT
+                                Resource.Options.of("""
+                                        {"type":"minecraft:chest","pools":[{"rolls":1,"entries":[{"type":"minecraft:item","name":"minecraft:nonexistent_future_item"}]}]}
+                                        """.getBytes(StandardCharsets.UTF_8))
+                                        .platform(nexo.minecraft().v2630())
+                                        .policy(Resource.Policy.STRICT)
                         );
                     } catch (RuntimeException expected) {
                         strictThrew = true;
@@ -464,7 +464,7 @@ public final class LootLoaderTest {
                     var runtimeData = nexo.minecraft().v1211().data();
                     TestAssertions.assertTrue(loot114Data.isPresent(), "1.14 loot with data functions must be BOUND");
                     Vault.Slotted<ItemUnit> drops114Data = new TestVaults.MemoryItemGridVault(nexo, 6, 1);
-                    LootUnit unit114Data = Objects.requireNonNull(nexo.unit(loot114Data, dropsVault(drops114Data)));
+                    LootUnit unit114Data = Objects.requireNonNull(nexo.units().create(loot114Data, dropsVault(drops114Data)));
                     TestAssertions.assertTrue(loot114Data.get().generate(unit114Data, test.world(), rng, false), "1.14 loot with data functions must generate");
                     TestAssertions.assertEquals(nexo.minecraft().v1211().items().paper().orNull(), drops114Data.get(0).feature(), "set_name item identity");
                     TestAssertions.assertTrue(
@@ -491,7 +491,7 @@ public final class LootLoaderTest {
 
                     TestAssertions.assertTrue(loot119Potion.isPresent(), "1.19 loot with set_potion must be BOUND");
                     Vault.Slotted<ItemUnit> drops119Potion = new TestVaults.MemoryItemGridVault(nexo, 1, 1);
-                    LootUnit unit119Potion = Objects.requireNonNull(nexo.unit(loot119Potion, dropsVault(drops119Potion)));
+                    LootUnit unit119Potion = Objects.requireNonNull(nexo.units().create(loot119Potion, dropsVault(drops119Potion)));
                     TestAssertions.assertTrue(loot119Potion.get().generate(unit119Potion, test.world(), rng, false), "1.19 set_potion loot must generate");
                     TestAssertions.assertTrue(
                             serializedData(drops119Potion.get(0), runtimeData.potionContents(), "set_potion must populate potion_contents").toString().contains("healing"),
@@ -503,14 +503,14 @@ public final class LootLoaderTest {
                     WorldUnit world = Objects.requireNonNull(test.world());
                     Vector3i potPos = new Vector3i(4, 65, 4);
                     TestAssertions.assertTrue(
-                            world.setBlock(potPos, Objects.requireNonNull(nexo.unit(nexo.minecraft().v1211().blocks().decoratedPot()))),
+                            world.setBlock(potPos, Objects.requireNonNull(nexo.units().create(nexo.minecraft().v1211().blocks().decoratedPot()))),
                             "Decorated pot must be placed in the test world"
                     );
                     BlockUnit decoratedPot = TestAssertions.assertNotNull(world.getBlock(potPos), "Placed decorated pot must have a block unit");
                     applyDataJson(decoratedPot, runtimeData.potDecorations(), "[\"minecraft:flow_pottery_sherd\"]");
                     Vault.Slotted<ItemUnit> drops1202Sherds = new TestVaults.MemoryItemGridVault(nexo, 1, 1);
                     LootUnit unit1202Sherds = Objects.requireNonNull(
-                            nexo.unit(loot1202Sherds, dropsVault(drops1202Sherds), new BlockLootRole(decoratedPot, potPos, null, null))
+                            nexo.units().create(loot1202Sherds, dropsVault(drops1202Sherds), new BlockLootRole(decoratedPot, potPos, null, null))
                     );
                     TestAssertions.assertTrue(
                             loot1202Sherds.get().generate(unit1202Sherds, world, rng, false),
@@ -521,7 +521,7 @@ public final class LootLoaderTest {
                             drops1202Sherds.get(0).feature(),
                             "Dynamic sherd loot must resolve runtime flow_pottery_sherd"
                     );
-                    world.setBlock(potPos, Objects.requireNonNull(nexo.unit(nexo.minecraft().v1211().blocks().air())));
+                    world.setBlock(potPos, Objects.requireNonNull(nexo.units().create(nexo.minecraft().v1211().blocks().air())));
                 })
                 .build(id));
     }
@@ -535,8 +535,12 @@ public final class LootLoaderTest {
     ) {
         Location id = NexoTestMod.id(name);
         byte[] bytes = json.getBytes(StandardCharsets.UTF_8);
-        Resource<Function<Feature.Identity<?>, LootBase>> resource = nexo.registerResource(Resource.Type.LOOT, id.withPathSuffix(".json"), bytes, platform, policy);
-        return nexo.registerFeature(Feature.Type.LOOT, id, policy, resource);
+        Resource<Function<Feature.Identity<?>, LootBase>> resource = nexo.resources().register(
+                Resource.Type.LOOT,
+                id.withPathSuffix(".json"),
+                Resource.Options.of(bytes).platform(platform).policy(policy)
+        );
+        return nexo.features().register(Feature.Type.LOOT, id, policy, resource);
     }
 
     private static @Nullable Object dataValue(@NotNull ItemUnit item, @NotNull Feature.Identity<DataBase<?>> rawData) {

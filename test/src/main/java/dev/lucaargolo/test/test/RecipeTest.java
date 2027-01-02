@@ -106,9 +106,9 @@ public final class RecipeTest {
         Location slotTexture = NexoTestMod.id("recipe_slot");
         Location craftingGuiTexture = NexoTestMod.id("crafting_station_gui");
         Location furnaceGuiTexture = NexoTestMod.id("fast_furnace_gui");
-        nexo.registerResource(Resource.Type.IMAGE, slotTexture);
-        nexo.registerResource(Resource.Type.IMAGE, craftingGuiTexture);
-        nexo.registerResource(Resource.Type.IMAGE, furnaceGuiTexture);
+        nexo.resources().register(Resource.Type.IMAGE, slotTexture);
+        nexo.resources().register(Resource.Type.IMAGE, craftingGuiTexture);
+        nexo.resources().register(Resource.Type.IMAGE, furnaceGuiTexture);
         Renderer<Graphics2D, Vault.Slot<?>> customSlotRenderer = (slot, graphics) -> {
             graphics.pushState();
             try {
@@ -127,40 +127,40 @@ public final class RecipeTest {
         Location furnaceDurationDataId = NexoTestMod.id("furnace_duration");
         Location furnaceLitDataId = NexoTestMod.id("furnace_lit");
         Location recipeCounterDataId = NexoTestMod.id("recipe_counter");
-        Feature.Identity<ItemData> itemData = nexo.registerFeature(Feature.Type.DATA, itemDataId, (id, policy) -> new ItemData(id));
-        Feature.Identity<ListData<ItemUnit>> stationGridData = nexo.registerFeature(Feature.Type.DATA, stationGridDataId, (id, policy) -> DataBase.list(id, itemData));
-        Feature.Identity<ListData<ItemUnit>> furnaceInputData = nexo.registerFeature(Feature.Type.DATA, furnaceInputDataId, (id, policy) -> DataBase.list(id, itemData));
-        Feature.Identity<ListData<ItemUnit>> furnaceOutputData = nexo.registerFeature(Feature.Type.DATA, furnaceOutputDataId, (id, policy) -> DataBase.list(id, itemData));
-        Feature.Identity<IntegerData> furnaceProgressData = nexo.registerFeature(Feature.Type.DATA, furnaceProgressDataId, (id, policy) -> new IntegerData(id, 0));
-        Feature.Identity<IntegerData> furnaceDurationData = nexo.registerFeature(Feature.Type.DATA, furnaceDurationDataId, (id, policy) -> new IntegerData(id, 0));
-        Feature.Identity<BooleanData> furnaceLitData = nexo.registerFeature(Feature.Type.DATA, furnaceLitDataId, (id, policy) -> new BooleanData(id, false));
-        Feature.Identity<IntegerData> recipeCounterData = nexo.registerFeature(Feature.Type.DATA, recipeCounterDataId, (id, policy) -> new IntegerData(id, 42));
+        Feature.Identity<ItemData> itemData = nexo.features().register(Feature.Type.DATA, itemDataId, (id, policy) -> new ItemData(id));
+        Feature.Identity<ListData<ItemUnit>> stationGridData = nexo.features().register(Feature.Type.DATA, stationGridDataId, (id, policy) -> DataBase.list(id, itemData));
+        Feature.Identity<ListData<ItemUnit>> furnaceInputData = nexo.features().register(Feature.Type.DATA, furnaceInputDataId, (id, policy) -> DataBase.list(id, itemData));
+        Feature.Identity<ListData<ItemUnit>> furnaceOutputData = nexo.features().register(Feature.Type.DATA, furnaceOutputDataId, (id, policy) -> DataBase.list(id, itemData));
+        Feature.Identity<IntegerData> furnaceProgressData = nexo.features().register(Feature.Type.DATA, furnaceProgressDataId, (id, policy) -> new IntegerData(id, 0));
+        Feature.Identity<IntegerData> furnaceDurationData = nexo.features().register(Feature.Type.DATA, furnaceDurationDataId, (id, policy) -> new IntegerData(id, 0));
+        Feature.Identity<BooleanData> furnaceLitData = nexo.features().register(Feature.Type.DATA, furnaceLitDataId, (id, policy) -> new BooleanData(id, false));
+        Feature.Identity<IntegerData> recipeCounterData = nexo.features().register(Feature.Type.DATA, recipeCounterDataId, (id, policy) -> new IntegerData(id, 42));
 
         // Portable test items reusing existing test models
         Resource<Model> itemModelA = ModelTestHelper.model(nexo, NexoTestMod.id("models/item_custom.json"));
         Resource<Model> itemModelB = ModelTestHelper.model(nexo, NexoTestMod.id("models/item_custom_rotated.json"));
         Resource<Model> blockModelA = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom.json"));
         Resource<Model> blockModelB = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom_rotated.json"));
-        Resource<Model> craftingStationModel = nexo.getPlatform().is("minecraft")
+        Resource<Model> craftingStationModel = nexo.platform().is("minecraft")
                 ? TestAssertions.assertNotNull(nexo.minecraft().v1211().models().blockCraftingTable(), "Missing block/crafting_table model")
                 : blockModelA;
-        Resource<Model> furnaceOffModel = nexo.getPlatform().is("minecraft")
+        Resource<Model> furnaceOffModel = nexo.platform().is("minecraft")
                 ? TestAssertions.assertNotNull(nexo.minecraft().v1211().models().blockFurnace(), "Missing block/furnace model")
                 : blockModelB;
-        Resource<Model> furnaceOnModel = nexo.getPlatform().is("minecraft")
+        Resource<Model> furnaceOnModel = nexo.platform().is("minecraft")
                 ? TestAssertions.assertNotNull(nexo.minecraft().v1211().models().blockFurnaceOn(), "Missing block/furnace_on model")
                 : blockModelA;
 
-        Feature.Identity<SimpleItem> testIngot = nexo.registerFeature(Feature.Type.ITEM, TEST_INGOT, (id, policy) -> new SimpleItem(id, itemModelA, category));
-        Feature.Identity<SimpleItem> testNugget = nexo.registerFeature(Feature.Type.ITEM, TEST_NUGGET, (id, policy) -> new SimpleItem(id, itemModelB, category));
-        Feature.Identity<SimpleItem> testContainer = nexo.registerFeature(Feature.Type.ITEM, TEST_CONTAINER, (id, policy) -> new SimpleItem(id, itemModelA, category));
-        Feature.Identity<SimpleItem> testFilledContainer = nexo.registerFeature(Feature.Type.ITEM, TEST_FILLED_CONTAINER, (id, policy) -> new SimpleItem(id, itemModelB, category));
-        Feature.Identity<SimpleItem> testCatalyst = nexo.registerFeature(Feature.Type.ITEM, TEST_CATALYST, (id, policy) -> new SimpleItem(id, itemModelA, category));
+        Feature.Identity<SimpleItem> testIngot = nexo.features().register(Feature.Type.ITEM, TEST_INGOT, (id, policy) -> new SimpleItem(id, itemModelA, category));
+        Feature.Identity<SimpleItem> testNugget = nexo.features().register(Feature.Type.ITEM, TEST_NUGGET, (id, policy) -> new SimpleItem(id, itemModelB, category));
+        Feature.Identity<SimpleItem> testContainer = nexo.features().register(Feature.Type.ITEM, TEST_CONTAINER, (id, policy) -> new SimpleItem(id, itemModelA, category));
+        Feature.Identity<SimpleItem> testFilledContainer = nexo.features().register(Feature.Type.ITEM, TEST_FILLED_CONTAINER, (id, policy) -> new SimpleItem(id, itemModelB, category));
+        Feature.Identity<SimpleItem> testCatalyst = nexo.features().register(Feature.Type.ITEM, TEST_CATALYST, (id, policy) -> new SimpleItem(id, itemModelA, category));
 
         // 1. Custom Shaped Recipe with remainder:
         //    2x1 pattern: [testFilledContainer, testIngot] -> 2x testNugget, leaving testContainer in slot (0, 0)
         Location shapedWithRemainderId = NexoTestMod.id("shaped_with_remainder");
-        Feature.Identity<SimpleRecipe> shapedWithRemainder = nexo.registerFeature(Feature.Type.RECIPE, shapedWithRemainderId, (id, policy) -> SimpleRecipe.builder(() -> new ShapedCraftingRole(2, 1, false))
+        Feature.Identity<SimpleRecipe> shapedWithRemainder = nexo.features().register(Feature.Type.RECIPE, shapedWithRemainderId, (id, policy) -> SimpleRecipe.builder(() -> new ShapedCraftingRole(2, 1, false))
                 .vault(ItemUnit.class, "grid", unit -> new TestVaults.MemoryItemGridVault(nexo, 3, 3))
                 .vault(ItemUnit.class, "output", unit -> new TestVaults.MemoryItemGridVault(nexo, 1, 1))
                 .data(recipeCounterData)
@@ -195,7 +195,7 @@ public final class RecipeTest {
                     if (grid == null || output == null) {
                         return false;
                     }
-                    ItemUnit result = Objects.requireNonNull(nexo.unit(testNugget, 1));
+                    ItemUnit result = Objects.requireNonNull(nexo.units().create(testNugget, 1));
                     if (output.insert(result, 1, true) < 1) {
                         return false;
                     }
@@ -204,7 +204,7 @@ public final class RecipeTest {
                         grid.extract(0, 0, grid.get(0, 0), 1, false);
                         grid.extract(1, 0, grid.get(1, 0), 1, false);
                         // Leave remainder container in input slot (0, 0)
-                        ItemUnit container = Objects.requireNonNull(nexo.unit(testContainer, 1));
+                        ItemUnit container = Objects.requireNonNull(nexo.units().create(testContainer, 1));
                         if (grid.isEmpty(0, 0)) {
                             grid.insert(0, 0, container, 1, false);
                         } else {
@@ -217,7 +217,7 @@ public final class RecipeTest {
 
         // 2. Custom Multi-Vault Recipe (Item + Fluid + Catalyst)
         Location mixingRecipeId = NexoTestMod.id("custom_mixing");
-        Feature.Identity<SimpleRecipe> mixingRecipe = nexo.registerFeature(Feature.Type.RECIPE, mixingRecipeId, (id, policy) -> SimpleRecipe.builder()
+        Feature.Identity<SimpleRecipe> mixingRecipe = nexo.features().register(Feature.Type.RECIPE, mixingRecipeId, (id, policy) -> SimpleRecipe.builder()
                 .tag(MIXING_TAG)
                 .vault(ItemUnit.class, "input", unit -> new TestVaults.MemoryItemGridVault(nexo, 2, 1))
                 .vault(ItemUnit.class, "output", unit -> new TestVaults.MemoryItemGridVault(nexo, 1, 1))
@@ -249,7 +249,7 @@ public final class RecipeTest {
                     if (!(input instanceof Vault.Slotted<ItemUnit> slotted) || output == null || !(tank instanceof Vault.Slotted<FluidUnit> fluidSlotted)) {
                         return false;
                     }
-                    ItemUnit result = Objects.requireNonNull(nexo.unit(testFilledContainer, 1));
+                    ItemUnit result = Objects.requireNonNull(nexo.units().create(testFilledContainer, 1));
                     if (output.insert(result, 1, true) < 1) {
                         return false;
                     }
@@ -265,7 +265,7 @@ public final class RecipeTest {
 
         // 3. Programmatic Nexo Smelting, Blasting, Cutting, Smithing recipes
         Location customSmeltingId = NexoTestMod.id("custom_smelting");
-        nexo.registerFeature(Feature.Type.RECIPE, customSmeltingId, (id, policy) -> SimpleRecipe.builder(() -> new SmeltingRole(100))
+        nexo.features().register(Feature.Type.RECIPE, customSmeltingId, (id, policy) -> SimpleRecipe.builder(() -> new SmeltingRole(100))
                 .tag(smeltingTag)
                 .matches((recipe, world) -> {
                     Vault<ItemUnit> input = findFirstItemVault(recipe);
@@ -283,7 +283,7 @@ public final class RecipeTest {
                     if (!(input instanceof Vault.Slotted<ItemUnit> slotted) || output == null) {
                         return false;
                     }
-                    ItemUnit result = Objects.requireNonNull(nexo.unit(testIngot, 1));
+                    ItemUnit result = Objects.requireNonNull(nexo.units().create(testIngot, 1));
                     if (output.insert(result, 1, true) < 1) {
                         return false;
                     }
@@ -296,7 +296,7 @@ public final class RecipeTest {
                 .build(id));
 
         Location customBlastingId = NexoTestMod.id("custom_blasting");
-        nexo.registerFeature(Feature.Type.RECIPE, customBlastingId, (id, policy) -> SimpleRecipe.builder(() -> new SmeltingRole(50))
+        nexo.features().register(Feature.Type.RECIPE, customBlastingId, (id, policy) -> SimpleRecipe.builder(() -> new SmeltingRole(50))
                 .tag(blastingTag)
                 .matches((recipe, world) -> {
                     Vault<ItemUnit> input = findFirstItemVault(recipe);
@@ -311,7 +311,7 @@ public final class RecipeTest {
                     if (!(input instanceof Vault.Slotted<ItemUnit> slotted) || output == null) {
                         return false;
                     }
-                    ItemUnit result = Objects.requireNonNull(nexo.unit(testIngot, 1));
+                    ItemUnit result = Objects.requireNonNull(nexo.units().create(testIngot, 1));
                     if (output.insert(result, 1, true) < 1) {
                         return false;
                     }
@@ -324,7 +324,7 @@ public final class RecipeTest {
                 .build(id));
 
         Location customCuttingId = NexoTestMod.id("custom_cutting");
-        nexo.registerFeature(Feature.Type.RECIPE, customCuttingId, (id, policy) -> SimpleRecipe.builder(CuttingRole::new)
+        nexo.features().register(Feature.Type.RECIPE, customCuttingId, (id, policy) -> SimpleRecipe.builder(CuttingRole::new)
                 .tag(stonecuttingTag)
                 .matches((recipe, world) -> {
                     Vault<ItemUnit> input = findFirstItemVault(recipe);
@@ -339,7 +339,7 @@ public final class RecipeTest {
                     if (!(input instanceof Vault.Slotted<ItemUnit> slotted) || output == null) {
                         return false;
                     }
-                    ItemUnit result = Objects.requireNonNull(nexo.unit(testNugget, 4));
+                    ItemUnit result = Objects.requireNonNull(nexo.units().create(testNugget, 4));
                     if (output.insert(result, 4, true) < 4) {
                         return false;
                     }
@@ -352,7 +352,7 @@ public final class RecipeTest {
                 .build(id));
 
         Location customSmithingId = NexoTestMod.id("custom_smithing");
-        nexo.registerFeature(Feature.Type.RECIPE, customSmithingId, (id, policy) -> SimpleRecipe.builder(SmithingRole::new)
+        nexo.features().register(Feature.Type.RECIPE, customSmithingId, (id, policy) -> SimpleRecipe.builder(SmithingRole::new)
                 .tag(smithingTag)
                 .matches((recipe, world) -> {
                     Vault<ItemUnit> input = findFirstItemVault(recipe);
@@ -371,7 +371,7 @@ public final class RecipeTest {
                     if (!(input instanceof Vault.Slotted<ItemUnit> slotted) || output == null) {
                         return false;
                     }
-                    ItemUnit result = Objects.requireNonNull(nexo.unit(testFilledContainer, 1));
+                    ItemUnit result = Objects.requireNonNull(nexo.units().create(testFilledContainer, 1));
                     if (output.insert(result, 1, true) < 1) {
                         return false;
                     }
@@ -398,7 +398,7 @@ public final class RecipeTest {
         Renderer<Graphics2D, Vault.Slot<?>> noSlotRenderer = (slot, graphics) -> {};
 
         Location craftingStationScreenId = NexoTestMod.id("crafting_station_screen");
-        Feature.Identity<ScreenBase<Text>> craftingStationScreen = nexo.registerFeature(Feature.Type.<Text>screen(), craftingStationScreenId, (id, policy) -> new ScreenBase<>(id, () -> new InventoryRole(
+        Feature.Identity<ScreenBase<Text>> craftingStationScreen = nexo.features().register(Feature.Type.<Text>screen(), craftingStationScreenId, (id, policy) -> new ScreenBase<>(id, () -> new InventoryRole(
                 new InventoryRole.ItemInventory(InventoryRole.Target.OWNER, "grid", InventoryRole.SlotDistribution.grid(3).margin(25, 57), 18, 18, customSlotRenderer),
                 new InventoryRole.ItemInventory(InventoryRole.Target.OWNER, "output", InventoryRole.SlotDistribution.row().margin(127, 75), 18, 18, customSlotRenderer),
                 new InventoryRole.ItemInventory(InventoryRole.Target.ENTITY, "inventory", playerInventoryDistribution, 18, 18, noSlotRenderer)
@@ -418,7 +418,7 @@ public final class RecipeTest {
             }
         });
 
-        Feature.Identity<SimpleBlock> craftingStationBlock = nexo.registerFeature(Feature.Type.BLOCK, CRAFTING_STATION, (id, policy) -> new SimpleBlock(id, craftingStationModel) {
+        Feature.Identity<SimpleBlock> craftingStationBlock = nexo.features().register(Feature.Type.BLOCK, CRAFTING_STATION, (id, policy) -> new SimpleBlock(id, craftingStationModel) {
             @Override
             public @NotNull List<Feature.@NotNull Identity<? extends DataBase<?>>> initialData() {
                 return List.of(stationGridData);
@@ -427,7 +427,7 @@ public final class RecipeTest {
             @Override
             public @NotNull Interaction onInteract(@NotNull BlockUnit block, @NotNull EntityUnit entity, @NotNull Vector3d location, @NotNull ItemUnit item) {
                 if (entity.side().isServer()) {
-                    Objects.requireNonNull(nexo.unit(craftingStationScreen)).open(entity, Text.literal("Crafting Station"), block);
+                    Objects.requireNonNull(nexo.units().create(craftingStationScreen)).open(entity, Text.literal("Crafting Station"), block);
                 }
                 return Interaction.SUCCESS;
             }
@@ -440,7 +440,7 @@ public final class RecipeTest {
                 return VaultFactory.of(type, ItemUnit.class, Collections.unmodifiableMap(map));
             }
         });
-        nexo.registerFeature(Feature.Type.ITEM, CRAFTING_STATION, (id, policy) -> new BlockItem(id, craftingStationBlock, category));
+        nexo.features().register(Feature.Type.ITEM, CRAFTING_STATION, (id, policy) -> new BlockItem(id, craftingStationBlock, category));
 
         // =========================================================================
         // Custom Block 2: Fast Furnace (2x faster smelting with live progress & lit model)
@@ -448,7 +448,7 @@ public final class RecipeTest {
         AtomicReference<BlockUnit> activeFurnaceView = new AtomicReference<>();
         AtomicBoolean pauseFurnaceTick = new AtomicBoolean(false);
         Location fastFurnaceScreenId = NexoTestMod.id("fast_furnace_screen");
-        Feature.Identity<ScreenBase<Text>> fastFurnaceScreen = nexo.registerFeature(Feature.Type.<Text>screen(), fastFurnaceScreenId, (id, policy) -> new ScreenBase<>(id, () -> new InventoryRole(
+        Feature.Identity<ScreenBase<Text>> fastFurnaceScreen = nexo.features().register(Feature.Type.<Text>screen(), fastFurnaceScreenId, (id, policy) -> new ScreenBase<>(id, () -> new InventoryRole(
                 new InventoryRole.ItemInventory(InventoryRole.Target.OWNER, "input", InventoryRole.SlotDistribution.row().margin(39, 75), 18, 18, customSlotRenderer),
                 new InventoryRole.ItemInventory(InventoryRole.Target.OWNER, "output", InventoryRole.SlotDistribution.row().margin(121, 75), 18, 18, customSlotRenderer),
                 new InventoryRole.ItemInventory(InventoryRole.Target.ENTITY, "inventory", playerInventoryDistribution, 18, 18, noSlotRenderer)
@@ -525,7 +525,7 @@ public final class RecipeTest {
             }
         };
 
-        Feature.Identity<SimpleBlock> fastFurnaceBlock = nexo.registerFeature(Feature.Type.BLOCK, FAST_FURNACE, (id, policy) -> new SimpleBlock(id, furnaceOffModel) {
+        Feature.Identity<SimpleBlock> fastFurnaceBlock = nexo.features().register(Feature.Type.BLOCK, FAST_FURNACE, (id, policy) -> new SimpleBlock(id, furnaceOffModel) {
             @Override
             public @NotNull StaticRenderer<Graphics3D, BlockUnit> renderer() {
                 return fastFurnaceRenderer;
@@ -541,7 +541,7 @@ public final class RecipeTest {
                 if (entity.side().isClient()) {
                     activeFurnaceView.set(block);
                 } else {
-                    Objects.requireNonNull(nexo.unit(fastFurnaceScreen)).open(entity, Text.literal("Fast Furnace"), block);
+                    Objects.requireNonNull(nexo.units().create(fastFurnaceScreen)).open(entity, Text.literal("Fast Furnace"), block);
                 }
                 return Interaction.SUCCESS;
             }
@@ -591,20 +591,20 @@ public final class RecipeTest {
                 };
             }
         });
-        nexo.registerFeature(Feature.Type.ITEM, FAST_FURNACE, (id, policy) -> new BlockItem(id, fastFurnaceBlock, category));
+        nexo.features().register(Feature.Type.ITEM, FAST_FURNACE, (id, policy) -> new BlockItem(id, fastFurnaceBlock, category));
 
         // =========================================================================
         // Test 1: Portable Recipe API & Edge Cases (Server)
         // =========================================================================
         Location recipePortableTestId = NexoTestMod.id("recipe_portable");
-        nexo.registerFeature(Feature.Type.TEST, recipePortableTestId, (id, policy) -> SimpleTest.server()
+        nexo.features().register(Feature.Type.TEST, recipePortableTestId, (id, policy) -> SimpleTest.server()
                 .onServer(ctx -> {
                     WorldUnit world = TestAssertions.assertNotNull(ctx.world(), "Server world must not be null");
                     Nexo api = ctx.nexo();
 
                     // 1a. Registration & lookup
-                    TestAssertions.assertEquals(shapedWithRemainder.get(), api.getFeature(Feature.Type.RECIPE, shapedWithRemainderId).orElse(null), "getFeature must find shaped recipe");
-                    TestAssertions.assertEquals(mixingRecipe.get(), api.getFeature(Feature.Type.RECIPE, mixingRecipeId).orElse(null), "getFeature must find mixing recipe");
+                    TestAssertions.assertEquals(shapedWithRemainder.get(), api.features().get(Feature.Type.RECIPE, shapedWithRemainderId).orElse(null), "getFeature must find shaped recipe");
+                    TestAssertions.assertEquals(mixingRecipe.get(), api.features().get(Feature.Type.RECIPE, mixingRecipeId).orElse(null), "getFeature must find mixing recipe");
                     TestAssertions.assertTrue(world.recipes().contains(shapedWithRemainder.get()), "world.recipes() must contain shaped recipe");
                     TestAssertions.assertTrue(world.recipes(MIXING_TAG).contains(mixingRecipe.get()), "world.recipes(MIXING_TAG) must contain mixing recipe");
                     TestAssertions.assertTrue(world.recipes(ShapedCraftingRole.class).contains(shapedWithRemainder.get()), "world.recipes(ShapedCraftingRole) must contain shaped recipe");
@@ -616,7 +616,7 @@ public final class RecipeTest {
                     TestAssertions.assertEquals(6, grid.slots(), "Grid slots = width * height");
                     TestAssertions.assertEquals(4, grid.index(1, 1), "Grid index(1, 1)");
                     TestAssertions.assertTrue(grid.isEmpty(1, 1), "Grid cell starts empty");
-                    grid.set(1, 1, Objects.requireNonNull(api.unit(testIngot, 3)));
+                    grid.set(1, 1, Objects.requireNonNull(api.units().create(testIngot, 3)));
                     TestAssertions.assertFalse(grid.isEmpty(1, 1), "Grid cell non-empty after set");
                     TestAssertions.assertEquals(3, grid.get(1, 1).amount(), "Grid cell amount after set");
                     TestAssertions.assertEquals(1, grid.extract(1, 1, grid.get(1, 1), 1, false), "Grid extract(x, y)");
@@ -627,7 +627,7 @@ public final class RecipeTest {
                     TestAssertions.assertThrows(IndexOutOfBoundsException.class, () -> grid.index(0, 2), "Out-of-bounds y must throw");
 
                     // 1c. Standalone RecipeUnit (VaultFactory + DataProvider)
-                    RecipeUnit standalone = TestAssertions.assertNotNull(api.unit(shapedWithRemainder), "Standalone RecipeUnit must not be null");
+                    RecipeUnit standalone = TestAssertions.assertNotNull(api.units().create(shapedWithRemainder), "Standalone RecipeUnit must not be null");
                     TestAssertions.assertEquals(42, standalone.getData(recipeCounterData), "Standalone RecipeUnit must initialize initialData");
                     standalone.setData(recipeCounterData, 99);
                     TestAssertions.assertEquals(99, standalone.getData(recipeCounterData), "Standalone RecipeUnit setData/getData");
@@ -642,8 +642,8 @@ public final class RecipeTest {
                     TestVaults.MapVaultProvider blockedProvider = new TestVaults.MapVaultProvider()
                             .put(ItemUnit.class, "grid", craftGrid)
                             .put(ItemUnit.class, "output", fullOutput);
-                    craftGrid.set(0, 0, Objects.requireNonNull(api.unit(testFilledContainer, 1)));
-                    craftGrid.set(1, 0, Objects.requireNonNull(api.unit(testIngot, 1)));
+                    craftGrid.set(0, 0, Objects.requireNonNull(api.units().create(testFilledContainer, 1)));
+                    craftGrid.set(1, 0, Objects.requireNonNull(api.units().create(testIngot, 1)));
 
                     RecipeUnit blockedUnit = world.findRecipe(ShapedCraftingRole.class, blockedProvider).orElseThrow();
                     TestAssertions.assertTrue(blockedUnit.matches(), "Recipe must match inputs even when output is blocked");
@@ -668,21 +668,21 @@ public final class RecipeTest {
 
                     // 1d-ii. Ingredient amount, catalyst, empty, and anyOf semantics
                     Ingredient<ItemUnit> threeIngots = Ingredient.item(testIngot, 3);
-                    TestAssertions.assertFalse(threeIngots.test(api.unit(testIngot, 2)), "Ingredient(amount=3) must reject stack of 2");
-                    TestAssertions.assertTrue(threeIngots.test(api.unit(testIngot, 3)), "Ingredient(amount=3) must accept stack of 3");
-                    TestAssertions.assertTrue(threeIngots.test(api.unit(testIngot, 5)), "Ingredient(amount=3) must accept stack of 5");
-                    Ingredient<ItemUnit> unitIngot = Ingredient.of(Objects.requireNonNull(api.unit(testIngot, 1)), 2);
-                    TestAssertions.assertFalse(unitIngot.test(api.unit(testIngot, 1)), "Unit ingredient(amount=2) must reject stack of 1");
-                    TestAssertions.assertTrue(unitIngot.test(api.unit(testIngot, 2)), "Unit ingredient(amount=2) must accept stack of 2");
+                    TestAssertions.assertFalse(threeIngots.test(api.units().create(testIngot, 2)), "Ingredient(amount=3) must reject stack of 2");
+                    TestAssertions.assertTrue(threeIngots.test(api.units().create(testIngot, 3)), "Ingredient(amount=3) must accept stack of 3");
+                    TestAssertions.assertTrue(threeIngots.test(api.units().create(testIngot, 5)), "Ingredient(amount=3) must accept stack of 5");
+                    Ingredient<ItemUnit> unitIngot = Ingredient.of(Objects.requireNonNull(api.units().create(testIngot, 1)), 2);
+                    TestAssertions.assertFalse(unitIngot.test(api.units().create(testIngot, 1)), "Unit ingredient(amount=2) must reject stack of 1");
+                    TestAssertions.assertTrue(unitIngot.test(api.units().create(testIngot, 2)), "Unit ingredient(amount=2) must accept stack of 2");
                     Ingredient<ItemUnit> anyTwo = Ingredient.anyOf(ItemUnit.class, 2, Ingredient.item(testIngot), Ingredient.item(testNugget));
-                    TestAssertions.assertFalse(anyTwo.test(api.unit(testNugget, 1)), "anyOf(amount=2) must reject stack of 1");
-                    TestAssertions.assertTrue(anyTwo.test(api.unit(testNugget, 2)), "anyOf(amount=2) must accept stack of 2");
+                    TestAssertions.assertFalse(anyTwo.test(api.units().create(testNugget, 1)), "anyOf(amount=2) must reject stack of 1");
+                    TestAssertions.assertTrue(anyTwo.test(api.units().create(testNugget, 2)), "anyOf(amount=2) must accept stack of 2");
                     Ingredient<ItemUnit> emptyIng = Ingredient.empty(ItemUnit.class);
-                    TestAssertions.assertTrue(emptyIng.test(api.unit(testIngot, 0)), "empty ingredient must accept zero-amount stack");
-                    TestAssertions.assertFalse(emptyIng.test(api.unit(testIngot, 1)), "empty ingredient must reject non-empty stack");
+                    TestAssertions.assertTrue(emptyIng.test(api.units().create(testIngot, 0)), "empty ingredient must accept zero-amount stack");
+                    TestAssertions.assertFalse(emptyIng.test(api.units().create(testIngot, 1)), "empty ingredient must reject non-empty stack");
                     Ingredient<ItemUnit> catalystIng = Ingredient.catalyst(Ingredient.item(testCatalyst, 1));
                     TestAssertions.assertFalse(catalystIng.consumed(), "catalyst ingredient must not be consumed");
-                    TestAssertions.assertTrue(catalystIng.test(api.unit(testCatalyst, 1)), "catalyst ingredient must match catalyst");
+                    TestAssertions.assertTrue(catalystIng.test(api.units().create(testCatalyst, 1)), "catalyst ingredient must match catalyst");
 
                     // 1e. Multi-type vaults (Item + Fluid + Catalyst)
                     TestVaults.MemoryItemGridVault mixInput = new TestVaults.MemoryItemGridVault(api, 2, 1);
@@ -692,12 +692,12 @@ public final class RecipeTest {
                             .put(ItemUnit.class, "input", mixInput)
                             .put(ItemUnit.class, "output", mixOutput)
                             .put(FluidUnit.class, "tank", mixTank);
-                    mixInput.set(0, Objects.requireNonNull(api.unit(testIngot, 1)));
-                    mixInput.set(1, Objects.requireNonNull(api.unit(testCatalyst, 1)));
+                    mixInput.set(0, Objects.requireNonNull(api.units().create(testIngot, 1)));
+                    mixInput.set(1, Objects.requireNonNull(api.units().create(testCatalyst, 1)));
                     TestAssertions.assertTrue(world.findRecipe(MIXING_TAG, mixProvider).isEmpty(), "Mixing must not match without fluid");
 
                     Feature.Identity<FluidBase> water = api.minecraft().v1211().fluids().water();
-                    FluidUnit waterUnit = Objects.requireNonNull(api.unit(water)).increment(1999, 1); // ensure >= 2000 mB regardless of initial amount
+                    FluidUnit waterUnit = Objects.requireNonNull(api.units().create(water)).increment(1999, 1); // ensure >= 2000 mB regardless of initial amount
                     mixTank.set(0, waterUnit);
                     int beforeFluid = mixTank.get(0).amount();
                     RecipeUnit mixUnit = world.findRecipe(MIXING_TAG, mixProvider).orElseThrow();
@@ -709,9 +709,9 @@ public final class RecipeTest {
 
                     // 1f. Ingredient & Role edge cases
                     Ingredient<ItemUnit> any = Ingredient.anyOf(ItemUnit.class, 1, Ingredient.item(testIngot), Ingredient.item(testNugget));
-                    TestAssertions.assertTrue(any.test(api.unit(testIngot)), "anyOf matches first");
-                    TestAssertions.assertTrue(any.test(api.unit(testNugget)), "anyOf matches second");
-                    TestAssertions.assertFalse(any.test(api.unit(testCatalyst)), "anyOf rejects third");
+                    TestAssertions.assertTrue(any.test(api.units().create(testIngot)), "anyOf matches first");
+                    TestAssertions.assertTrue(any.test(api.units().create(testNugget)), "anyOf matches second");
+                    TestAssertions.assertFalse(any.test(api.units().create(testCatalyst)), "anyOf rejects third");
                     TestAssertions.assertFalse(Ingredient.catalyst(Ingredient.item(testCatalyst)).consumed(), "catalyst consumed == false");
                     TestAssertions.assertTrue(Ingredient.empty(ItemUnit.class).test(TestVaults.emptyItem(api)), "empty ingredient matches empty item");
                     TestAssertions.assertThrows(IllegalArgumentException.class, () -> Ingredient.item(testIngot, 0), "Zero amount ingredient must throw");
@@ -726,9 +726,9 @@ public final class RecipeTest {
         // =========================================================================
         // Test 2: Minecraft Vanilla Wrapping & Programmatic Bridging + /reload
         // =========================================================================
-        if (nexo.getPlatform().is("minecraft")) {
+        if (nexo.platform().is("minecraft")) {
             Location recipeMinecraftTestId = NexoTestMod.id("recipe_minecraft");
-            nexo.registerFeature(Feature.Type.TEST, recipeMinecraftTestId, (id, policy) -> SimpleTest.server()
+            nexo.features().register(Feature.Type.TEST, recipeMinecraftTestId, (id, policy) -> SimpleTest.server()
                     .onServer(ctx -> {
                         WorldUnit world = TestAssertions.assertNotNull(ctx.world(), "Server world must not be null");
                         Nexo api = ctx.nexo();
@@ -753,7 +753,7 @@ public final class RecipeTest {
                         // 2a. Vanilla Shapeless: oak_log -> 4 oak_planks
                         TestVaults.MemoryItemGridVault logGrid = new TestVaults.MemoryItemGridVault(api, 3, 3);
                         TestVaults.MemoryItemGridVault logOut = new TestVaults.MemoryItemGridVault(api, 1, 1);
-                        logGrid.set(1, 1, Objects.requireNonNull(api.unit(oakLog, 1)));
+                        logGrid.set(1, 1, Objects.requireNonNull(api.units().create(oakLog, 1)));
                         TestVaults.MapVaultProvider logVaults = new TestVaults.MapVaultProvider()
                                 .put(ItemUnit.class, "grid", logGrid)
                                 .put(ItemUnit.class, "output", logOut);
@@ -771,7 +771,7 @@ public final class RecipeTest {
                                 if (x == 1 && y == 1) {
                                     continue;
                                 }
-                                chestGrid.set(x, y, Objects.requireNonNull(api.unit(oakPlanks, 1)));
+                                chestGrid.set(x, y, Objects.requireNonNull(api.units().create(oakPlanks, 1)));
                             }
                         }
                         TestVaults.MapVaultProvider chestVaults = new TestVaults.MapVaultProvider()
@@ -784,15 +784,15 @@ public final class RecipeTest {
                         // 2c. Vanilla Remainders: cake (3 milk buckets -> 3 empty buckets left in grid!)
                         TestVaults.MemoryItemGridVault cakeGrid = new TestVaults.MemoryItemGridVault(api, 3, 3);
                         TestVaults.MemoryItemGridVault cakeOut = new TestVaults.MemoryItemGridVault(api, 1, 1);
-                        cakeGrid.set(0, 0, Objects.requireNonNull(api.unit(milkBucket, 1)));
-                        cakeGrid.set(1, 0, Objects.requireNonNull(api.unit(milkBucket, 1)));
-                        cakeGrid.set(2, 0, Objects.requireNonNull(api.unit(milkBucket, 1)));
-                        cakeGrid.set(0, 1, Objects.requireNonNull(api.unit(sugar, 1)));
-                        cakeGrid.set(1, 1, Objects.requireNonNull(api.unit(egg, 1)));
-                        cakeGrid.set(2, 1, Objects.requireNonNull(api.unit(sugar, 1)));
-                        cakeGrid.set(0, 2, Objects.requireNonNull(api.unit(wheat, 1)));
-                        cakeGrid.set(1, 2, Objects.requireNonNull(api.unit(wheat, 1)));
-                        cakeGrid.set(2, 2, Objects.requireNonNull(api.unit(wheat, 1)));
+                        cakeGrid.set(0, 0, Objects.requireNonNull(api.units().create(milkBucket, 1)));
+                        cakeGrid.set(1, 0, Objects.requireNonNull(api.units().create(milkBucket, 1)));
+                        cakeGrid.set(2, 0, Objects.requireNonNull(api.units().create(milkBucket, 1)));
+                        cakeGrid.set(0, 1, Objects.requireNonNull(api.units().create(sugar, 1)));
+                        cakeGrid.set(1, 1, Objects.requireNonNull(api.units().create(egg, 1)));
+                        cakeGrid.set(2, 1, Objects.requireNonNull(api.units().create(sugar, 1)));
+                        cakeGrid.set(0, 2, Objects.requireNonNull(api.units().create(wheat, 1)));
+                        cakeGrid.set(1, 2, Objects.requireNonNull(api.units().create(wheat, 1)));
+                        cakeGrid.set(2, 2, Objects.requireNonNull(api.units().create(wheat, 1)));
                         TestVaults.MapVaultProvider cakeVaults = new TestVaults.MapVaultProvider()
                                 .put(ItemUnit.class, "grid", cakeGrid)
                                 .put(ItemUnit.class, "output", cakeOut);
@@ -806,7 +806,7 @@ public final class RecipeTest {
                         // 2d. Vanilla Smelting & Blasting tags
                         TestVaults.MemoryItemGridVault smeltIn = new TestVaults.MemoryItemGridVault(api, 1, 1);
                         TestVaults.MemoryItemGridVault smeltOut = new TestVaults.MemoryItemGridVault(api, 1, 1);
-                        smeltIn.set(0, Objects.requireNonNull(api.unit(rawIron, 1)));
+                        smeltIn.set(0, Objects.requireNonNull(api.units().create(rawIron, 1)));
                         TestVaults.MapVaultProvider smeltVaults = new TestVaults.MapVaultProvider()
                                 .put(ItemUnit.class, "input", smeltIn)
                                 .put(ItemUnit.class, "output", smeltOut);
@@ -821,7 +821,7 @@ public final class RecipeTest {
                         // 2e. Vanilla Stonecutting: multiple recipes match stone
                         TestVaults.MemoryItemGridVault cutIn = new TestVaults.MemoryItemGridVault(api, 1, 1);
                         TestVaults.MemoryItemGridVault cutOut = new TestVaults.MemoryItemGridVault(api, 1, 1);
-                        cutIn.set(0, Objects.requireNonNull(api.unit(stone, 1)));
+                        cutIn.set(0, Objects.requireNonNull(api.units().create(stone, 1)));
                         TestVaults.MapVaultProvider cutVaults = new TestVaults.MapVaultProvider()
                                 .put(ItemUnit.class, "input", cutIn)
                                 .put(ItemUnit.class, "output", cutOut);
@@ -831,9 +831,9 @@ public final class RecipeTest {
                         // 2f. Vanilla Smithing: diamond chestplate -> netherite chestplate
                         TestVaults.MemoryItemGridVault smithIn = new TestVaults.MemoryItemGridVault(api, 3, 1);
                         TestVaults.MemoryItemGridVault smithOut = new TestVaults.MemoryItemGridVault(api, 1, 1);
-                        smithIn.set(0, Objects.requireNonNull(api.unit(netheriteUpgrade, 1)));
-                        smithIn.set(1, Objects.requireNonNull(api.unit(diamondChestplate, 1)));
-                        smithIn.set(2, Objects.requireNonNull(api.unit(netheriteIngot, 1)));
+                        smithIn.set(0, Objects.requireNonNull(api.units().create(netheriteUpgrade, 1)));
+                        smithIn.set(1, Objects.requireNonNull(api.units().create(diamondChestplate, 1)));
+                        smithIn.set(2, Objects.requireNonNull(api.units().create(netheriteIngot, 1)));
                         TestVaults.MapVaultProvider smithVaults = new TestVaults.MapVaultProvider()
                                 .put(ItemUnit.class, "input", smithIn)
                                 .put(ItemUnit.class, "output", smithOut);
@@ -857,7 +857,7 @@ public final class RecipeTest {
             // Test 3: Multiplayer Server-to-Client Recipe Sync
             // =========================================================================
             Location recipeSyncTestId = NexoTestMod.id("recipe_sync");
-            nexo.registerFeature(Feature.Type.TEST, recipeSyncTestId, (id, policy) -> SimpleTest.multiplayer(1)
+            nexo.features().register(Feature.Type.TEST, recipeSyncTestId, (id, policy) -> SimpleTest.multiplayer(1)
                     .onServer(ctx -> {
                         WorldUnit serverWorld = TestAssertions.assertNotNull(ctx.world(), "Server world must not be null");
                         TestAssertions.assertTrue(serverWorld.recipes().stream().anyMatch(r -> r.location().equals(customSmeltingId)), "Server must have custom smelting recipe");
@@ -880,7 +880,7 @@ public final class RecipeTest {
         // Test 4: Visual Test — Persistent Crafting Station (Before & After Craft)
         // =========================================================================
         Location craftingVisualTestId = NexoTestMod.id("recipe_crafting_station_visual");
-        nexo.registerFeature(Feature.Type.TEST, craftingVisualTestId, (id, policy) -> SimpleTest.multiplayer(1)
+        nexo.features().register(Feature.Type.TEST, craftingVisualTestId, (id, policy) -> SimpleTest.multiplayer(1)
                 .resolution(384, 336)
                 .onServer(ctx -> {
                     Nexo api = ctx.nexo();
@@ -894,8 +894,8 @@ public final class RecipeTest {
                     Vault.Slotted<ItemUnit> output = (Vault.Slotted<ItemUnit>) TestAssertions.assertNotNull(station.vault(ItemUnit.class, "output"), "Station must have output vault");
 
                     // Populate persistent 3x3 grid — output slot immediately previews the crafted result!
-                    grid.set(0, 0, Objects.requireNonNull(api.unit(testFilledContainer, 1)));
-                    grid.set(1, 0, Objects.requireNonNull(api.unit(testIngot, 1)));
+                    grid.set(0, 0, Objects.requireNonNull(api.units().create(testFilledContainer, 1)));
+                    grid.set(1, 0, Objects.requireNonNull(api.units().create(testIngot, 1)));
                     TestAssertions.assertEquals(testFilledContainer.get(), grid.get(0, 0).feature(), "Grid must persist item at (0,0)");
                     TestAssertions.assertEquals(testIngot.get(), grid.get(1, 0).feature(), "Grid must persist item at (1,0)");
                     TestAssertions.assertEquals(testNugget.get(), output.get(0).feature(), "Output slot must preview crafted nugget");
@@ -905,7 +905,7 @@ public final class RecipeTest {
                     ctx.waitUntil(() -> !ctx.players().isEmpty());
                     ctx.waitTicks(5);
                     EntityUnit serverPlayer = ctx.player(0);
-                    Objects.requireNonNull(api.unit(craftingStationScreen)).open(serverPlayer, Text.literal("Crafting Station"), station);
+                    Objects.requireNonNull(api.units().create(craftingStationScreen)).open(serverPlayer, Text.literal("Crafting Station"), station);
 
                     ctx.signal("station_ready");
                     ctx.await("before_captured", Duration.ofSeconds(30));
@@ -954,7 +954,7 @@ public final class RecipeTest {
         // Test 5: Portable Visual Test — Fast Furnace (Idle -> 50% Progress -> Done)
         // =========================================================================
         Location furnaceVisualTestId = NexoTestMod.id("recipe_fast_furnace_visual");
-        nexo.registerFeature(Feature.Type.TEST, furnaceVisualTestId, (id, policy) -> SimpleTest.multiplayer(1)
+        nexo.features().register(Feature.Type.TEST, furnaceVisualTestId, (id, policy) -> SimpleTest.multiplayer(1)
                 .resolution(384, 336)
                 .onServer(ctx -> {
                     Nexo api = ctx.nexo();
@@ -976,14 +976,14 @@ public final class RecipeTest {
                     ctx.waitUntil(() -> !ctx.players().isEmpty());
                     ctx.waitTicks(5);
                     EntityUnit serverPlayer = ctx.player(0);
-                    Objects.requireNonNull(api.unit(fastFurnaceScreen)).open(serverPlayer, Text.literal("Fast Furnace"), furnace);
+                    Objects.requireNonNull(api.units().create(fastFurnaceScreen)).open(serverPlayer, Text.literal("Fast Furnace"), furnace);
 
                     ctx.signal("furnace_idle");
                     ctx.await("idle_captured", Duration.ofSeconds(30));
 
                     // Insert portable testNugget — fast furnace smelts custom_smelting 2x faster!
                     pauseFurnaceTick.set(false);
-                    input.set(0, Objects.requireNonNull(api.unit(testNugget, 1)));
+                    input.set(0, Objects.requireNonNull(api.units().create(testNugget, 1)));
                     ctx.waitUntil(() -> {
                         int progress = Objects.requireNonNullElse(furnace.getData(furnaceProgressData), 0);
                         int duration = Objects.requireNonNullElse(furnace.getData(furnaceDurationData), 0);
@@ -1053,12 +1053,12 @@ public final class RecipeTest {
                 })
                 .build(id));
 
-        if (nexo.getPlatform().is("minecraft")) {
+        if (nexo.platform().is("minecraft")) {
             // =========================================================================
             // Test 6: Minecraft Recipe Variant — Crafting Station (Vanilla Cake + Bucket Remainders)
             // =========================================================================
             Location mcCraftingVisualTestId = NexoTestMod.id("recipe_crafting_station_minecraft_visual");
-            nexo.registerFeature(Feature.Type.TEST, mcCraftingVisualTestId, (id, policy) -> SimpleTest.multiplayer(1)
+            nexo.features().register(Feature.Type.TEST, mcCraftingVisualTestId, (id, policy) -> SimpleTest.multiplayer(1)
                     .resolution(384, 336)
                     .onServer(ctx -> {
                         Nexo api = ctx.nexo();
@@ -1078,21 +1078,21 @@ public final class RecipeTest {
                         Feature.Identity<ItemBase> bucket = api.minecraft().v1211().items().bucket();
                         Feature.Identity<ItemBase> cake = api.minecraft().v1211().items().cake();
 
-                        grid.set(0, 0, Objects.requireNonNull(api.unit(milkBucket, 1)));
-                        grid.set(1, 0, Objects.requireNonNull(api.unit(milkBucket, 1)));
-                        grid.set(2, 0, Objects.requireNonNull(api.unit(milkBucket, 1)));
-                        grid.set(0, 1, Objects.requireNonNull(api.unit(sugar, 1)));
-                        grid.set(1, 1, Objects.requireNonNull(api.unit(egg, 1)));
-                        grid.set(2, 1, Objects.requireNonNull(api.unit(sugar, 1)));
-                        grid.set(0, 2, Objects.requireNonNull(api.unit(wheat, 1)));
-                        grid.set(1, 2, Objects.requireNonNull(api.unit(wheat, 1)));
-                        grid.set(2, 2, Objects.requireNonNull(api.unit(wheat, 1)));
+                        grid.set(0, 0, Objects.requireNonNull(api.units().create(milkBucket, 1)));
+                        grid.set(1, 0, Objects.requireNonNull(api.units().create(milkBucket, 1)));
+                        grid.set(2, 0, Objects.requireNonNull(api.units().create(milkBucket, 1)));
+                        grid.set(0, 1, Objects.requireNonNull(api.units().create(sugar, 1)));
+                        grid.set(1, 1, Objects.requireNonNull(api.units().create(egg, 1)));
+                        grid.set(2, 1, Objects.requireNonNull(api.units().create(sugar, 1)));
+                        grid.set(0, 2, Objects.requireNonNull(api.units().create(wheat, 1)));
+                        grid.set(1, 2, Objects.requireNonNull(api.units().create(wheat, 1)));
+                        grid.set(2, 2, Objects.requireNonNull(api.units().create(wheat, 1)));
                         TestAssertions.assertEquals(cake.get(), output.get(0).feature(), "Output slot must preview vanilla cake");
 
                         ctx.waitUntil(() -> !ctx.players().isEmpty());
                         ctx.waitTicks(5);
                         EntityUnit serverPlayer = ctx.player(0);
-                        Objects.requireNonNull(api.unit(craftingStationScreen)).open(serverPlayer, Text.literal("Crafting Station"), station);
+                        Objects.requireNonNull(api.units().create(craftingStationScreen)).open(serverPlayer, Text.literal("Crafting Station"), station);
 
                         ctx.signal("minecraft_station_ready");
                         ctx.await("minecraft_before_captured", Duration.ofSeconds(30));
@@ -1142,7 +1142,7 @@ public final class RecipeTest {
             // Test 7: Minecraft Recipe Variant — Fast Furnace (Vanilla Raw Iron -> Iron Ingot)
             // =========================================================================
             Location mcFurnaceVisualTestId = NexoTestMod.id("recipe_fast_furnace_minecraft_visual");
-            nexo.registerFeature(Feature.Type.TEST, mcFurnaceVisualTestId, (id, policy) -> SimpleTest.multiplayer(1)
+            nexo.features().register(Feature.Type.TEST, mcFurnaceVisualTestId, (id, policy) -> SimpleTest.multiplayer(1)
                     .resolution(384, 336)
                     .onServer(ctx -> {
                         Nexo api = ctx.nexo();
@@ -1161,13 +1161,13 @@ public final class RecipeTest {
                         ctx.waitUntil(() -> !ctx.players().isEmpty());
                         ctx.waitTicks(5);
                         EntityUnit serverPlayer = ctx.player(0);
-                        Objects.requireNonNull(api.unit(fastFurnaceScreen)).open(serverPlayer, Text.literal("Fast Furnace"), furnace);
+                        Objects.requireNonNull(api.units().create(fastFurnaceScreen)).open(serverPlayer, Text.literal("Fast Furnace"), furnace);
 
                         ctx.signal("minecraft_furnace_idle");
                         ctx.await("minecraft_idle_captured", Duration.ofSeconds(30));
 
                         pauseFurnaceTick.set(false);
-                        input.set(0, Objects.requireNonNull(api.unit(rawIron, 1)));
+                        input.set(0, Objects.requireNonNull(api.units().create(rawIron, 1)));
                         ctx.waitUntil(() -> {
                             int progress = Objects.requireNonNullElse(furnace.getData(furnaceProgressData), 0);
                             int duration = Objects.requireNonNullElse(furnace.getData(furnaceDurationData), 0);

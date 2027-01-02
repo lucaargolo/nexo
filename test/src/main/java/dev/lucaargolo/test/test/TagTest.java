@@ -50,31 +50,31 @@ public final class TagTest {
         Resource<Model> blockModel = ModelTestHelper.model(nexo, NexoTestMod.id("models/block_custom.json"));
         Resource<Model> itemModel = ModelTestHelper.model(nexo, NexoTestMod.id("models/item_custom.json"));
 
-        Feature.Identity<BlockBase> taggedBlockRef = nexo.registerFeature(Feature.Type.BLOCK, TAGGED_BLOCK, (id, policy) -> new SimpleBlock(id, blockModel) {
+        Feature.Identity<BlockBase> taggedBlockRef = nexo.features().register(Feature.Type.BLOCK, TAGGED_BLOCK, (id, policy) -> new SimpleBlock(id, blockModel) {
             @Override
             public @NotNull List<@NotNull Tag> initialTags() {
                 return List.of(mineablePickaxe, CUSTOM_BLOCKS);
             }
         });
-        nexo.registerFeature(Feature.Type.ITEM, TAGGED_BLOCK, (id, policy) -> new BlockItem(id, taggedBlockRef, category));
+        nexo.features().register(Feature.Type.ITEM, TAGGED_BLOCK, (id, policy) -> new BlockItem(id, taggedBlockRef, category));
 
-        Feature.Identity<ItemBase> itemARef = nexo.registerFeature(Feature.Type.ITEM, TAGGED_ITEM_A, (id, policy) -> new SimpleItem(id, itemModel, category) {
+        Feature.Identity<ItemBase> itemARef = nexo.features().register(Feature.Type.ITEM, TAGGED_ITEM_A, (id, policy) -> new SimpleItem(id, itemModel, category) {
             @Override
             public @NotNull List<@NotNull Tag> initialTags() {
                 return List.of(CHILD_ITEMS);
             }
         });
-        Feature.Identity<ItemBase> itemBRef = nexo.registerFeature(Feature.Type.ITEM, TAGGED_ITEM_B, (id, policy) -> new SimpleItem(id, itemModel, category));
+        Feature.Identity<ItemBase> itemBRef = nexo.features().register(Feature.Type.ITEM, TAGGED_ITEM_B, (id, policy) -> new SimpleItem(id, itemModel, category));
 
         // External tag additions (custom + vanilla + optional missing)
-        nexo.tag(Feature.Type.ITEM, CHILD_ITEMS, tag -> tag
+        nexo.features().tag(Feature.Type.ITEM, CHILD_ITEMS, tag -> tag
                 .add(itemBRef)
                 .add(nexo.minecraft().v1211().items().diamond())
                 .addOptional(Location.of("nonexistent_mod", "missing_gem"))
         );
 
         // Nested tags + removal of an element inherited from a nested vanilla tag
-        nexo.tag(Feature.Type.ITEM, PARENT_ITEMS, tag -> tag
+        nexo.features().tag(Feature.Type.ITEM, PARENT_ITEMS, tag -> tag
                 .addTag(CHILD_ITEMS)
                 .addTag(planks)
                 .addOptionalTag(Feature.Tag.of("nonexistent_mod", "missing_tag"))
@@ -82,11 +82,11 @@ public final class TagTest {
         );
 
         // Direct/non-registry nested recipe tag
-        nexo.tag(Feature.Type.RECIPE, ALL_COOKING, blasting);
+        nexo.features().tag(Feature.Type.RECIPE, ALL_COOKING, blasting);
 
         // Dynamic TagLoadEvent mutation
         AtomicBoolean eventFired = new AtomicBoolean(false);
-        nexo.on(TagLoadEvent.class, event -> {
+        nexo.events().on(TagLoadEvent.class, event -> {
             if (event.featureType().equals(Feature.Type.ITEM)) {
                 eventFired.set(true);
             }
@@ -98,7 +98,7 @@ public final class TagTest {
         });
 
         Location tagTestId = NexoTestMod.id("tag_system");
-        nexo.registerFeature(Feature.Type.TEST, tagTestId, (id, policy) -> SimpleTest.server()
+        nexo.features().register(Feature.Type.TEST, tagTestId, (id, policy) -> SimpleTest.server()
                 .onServer(unit -> {
                     WorldUnit world = TestAssertions.assertNotNull(unit.world(), "TagTest requires an active world");
                     BlockBase taggedBlock = taggedBlockRef.get();
@@ -109,7 +109,7 @@ public final class TagTest {
                     TestAssertions.assertTrue(taggedBlock.is(mineablePickaxe), "Custom block must be in minecraft:mineable/pickaxe");
                     TestAssertions.assertTrue(taggedBlock.is(CUSTOM_BLOCKS), "Custom block must be in nexo_test:custom_blocks");
                     TestAssertions.assertTrue(taggedBlock.tags().contains(mineablePickaxe), "Block.tags() must contain minecraft:mineable/pickaxe");
-                    TestAssertions.assertTrue(nexo.getFeatures(Feature.Type.BLOCK, CUSTOM_BLOCKS).contains(taggedBlock), "getFeatures(BLOCK, CUSTOM_BLOCKS) must contain taggedBlock");
+                    TestAssertions.assertTrue(nexo.features().all(Feature.Type.BLOCK, CUSTOM_BLOCKS).contains(taggedBlock), "getFeatures(BLOCK, CUSTOM_BLOCKS) must contain taggedBlock");
 
                     // 2. Vanilla + custom items in child tag
                     Feature.Identity<ItemBase> diamondRef = nexo.minecraft().v1211().items().diamond();
@@ -123,7 +123,7 @@ public final class TagTest {
                     ItemBase emerald = TestAssertions.assertNotNull(emeraldRef.orElse(null), "Vanilla items must be indexed: minecraft:emerald");
 
                     TestAssertions.assertTrue(itemA.is(CHILD_ITEMS), "itemA must be in CHILD_ITEMS via initialTags()");
-                    TestAssertions.assertTrue(itemB.is(CHILD_ITEMS), "itemB must be in CHILD_ITEMS via nexo.tag()");
+                    TestAssertions.assertTrue(itemB.is(CHILD_ITEMS), "itemB must be in CHILD_ITEMS via nexo.features().tag()");
                     TestAssertions.assertTrue(diamond.is(CHILD_ITEMS), "minecraft:diamond must be in CHILD_ITEMS");
 
                     // 3. Nested tags + removal from nested vanilla tag
@@ -133,7 +133,7 @@ public final class TagTest {
                     TestAssertions.assertFalse(oakPlanks.is(PARENT_ITEMS), "minecraft:oak_planks must be removed from PARENT_ITEMS");
                     TestAssertions.assertTrue(oakPlanks.is(planks), "Removing oak_planks from PARENT_ITEMS must not mutate minecraft:planks");
 
-                    Collection<ItemBase> parentMembers = nexo.getFeatures(Feature.Type.ITEM, PARENT_ITEMS);
+                    Collection<ItemBase> parentMembers = nexo.features().all(Feature.Type.ITEM, PARENT_ITEMS);
                     TestAssertions.assertTrue(parentMembers.contains(itemA), "getFeatures(PARENT_ITEMS) must include itemA");
                     TestAssertions.assertTrue(parentMembers.contains(diamond), "getFeatures(PARENT_ITEMS) must include diamond");
                     TestAssertions.assertTrue(parentMembers.contains(sprucePlanks), "getFeatures(PARENT_ITEMS) must include spruce_planks");
@@ -145,15 +145,15 @@ public final class TagTest {
                     TestAssertions.assertTrue(emerald.is(EVENT_ITEMS), "minecraft:emerald must be in EVENT_ITEMS added via TagLoadEvent");
 
                     // 5. getTags(type) & getFeatures(type)
-                    Set<Feature.Tag> allItemTags = nexo.getTags(Feature.Type.ITEM);
+                    Set<Feature.Tag> allItemTags = nexo.features().tags(Feature.Type.ITEM);
                     TestAssertions.assertTrue(allItemTags.contains(PARENT_ITEMS), "getTags(ITEM) must contain PARENT_ITEMS");
                     TestAssertions.assertTrue(allItemTags.contains(planks), "getTags(ITEM) must contain minecraft:planks");
-                    TestAssertions.assertTrue(nexo.getFeatures(Feature.Type.ITEM).contains(itemA), "getFeatures(ITEM) must contain itemA");
+                    TestAssertions.assertTrue(nexo.features().all(Feature.Type.ITEM).contains(itemA), "getFeatures(ITEM) must contain itemA");
 
                     // 6. Ingredient.itemTag(nexo, tag) live examples & matching
                     Ingredient<ItemUnit> childIngredient = Ingredient.itemTag(nexo, CHILD_ITEMS);
-                    TestAssertions.assertTrue(childIngredient.test(Objects.requireNonNull(nexo.unit(diamondRef))), "Tag ingredient must match diamond");
-                    TestAssertions.assertFalse(childIngredient.test(Objects.requireNonNull(nexo.unit(emeraldRef))), "Tag ingredient must not match emerald");
+                    TestAssertions.assertTrue(childIngredient.test(Objects.requireNonNull(nexo.units().create(diamondRef))), "Tag ingredient must match diamond");
+                    TestAssertions.assertFalse(childIngredient.test(Objects.requireNonNull(nexo.units().create(emeraldRef))), "Tag ingredient must not match emerald");
                     TestAssertions.assertTrue(childIngredient.examples().size() >= 3, "Tag ingredient examples() must include resolved members");
 
                     // 7. Direct/non-registry nested recipe tags

@@ -48,7 +48,7 @@ public final class LongData extends DataBase<Long> {
     }
 
     public static @NotNull Identity<LongData> get(@NotNull Nexo nexo) {
-        return Nexo.<Identity<LongData>>type(Identity.class).cast(nexo.getFeature(Type.data(), LOCATION));
+        return Nexo.<Identity<LongData>>type(Identity.class).cast(nexo.features().get(Type.data(), LOCATION));
     }
 
 }

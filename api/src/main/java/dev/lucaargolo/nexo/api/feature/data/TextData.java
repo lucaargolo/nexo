@@ -58,7 +58,7 @@ public final class TextData extends DataBase<Text> {
     }
 
     public static @NotNull Identity<TextData> get(@NotNull Nexo nexo) {
-        return Nexo.<Identity<TextData>>type(Identity.class).cast(nexo.getFeature(Type.data(), LOCATION));
+        return Nexo.<Identity<TextData>>type(Identity.class).cast(nexo.features().get(Type.data(), LOCATION));
     }
 
 }

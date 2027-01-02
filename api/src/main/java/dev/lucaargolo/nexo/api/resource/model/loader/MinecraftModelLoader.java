@@ -537,7 +537,7 @@ public abstract class MinecraftModelLoader implements ResourceLoader.Platform<Mo
                 throw new JsonParseException("Cyclic model parent chain: "
                         + String.join(" -> ", visited.stream().map(Location::toString).toList()) + " -> " + parentPath);
             }
-            byte[] parentData = nexo.loadResource(parentPath);
+            byte[] parentData = nexo.resources().read(parentPath);
             if (parentData == null) {
                 throw new JsonParseException("Missing parent model: " + parentPath);
             }
@@ -652,7 +652,7 @@ public abstract class MinecraftModelLoader implements ResourceLoader.Platform<Mo
             float zMax,
             @NotNull Matrix4f identity
     ) {
-        Image image = nexo.load(Resource.Type.IMAGE, textureLocation);
+        Image image = nexo.resources().load(Resource.Type.IMAGE, textureLocation);
         if (image == null) {
             return;
         }
